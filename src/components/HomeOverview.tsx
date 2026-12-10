@@ -145,7 +145,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </h1>
             <p className="text-slate-200 text-sm sm:text-lg leading-relaxed">
               {lang === 'ar'
-                ? 'دليلك السريع لأبطال، أدوات، وبيلدات وايلد ريفت وLoL PC وفاليورنت.'
+                ? 'دليلك السريع لأبطال، أدوات، وبيلدات وايلد ريفت وLoL PC وفالورانت.'
                 : 'Your fast hub for Wild Rift, LoL PC, and Valorant builds, items, and tournaments.'}
             </p>
           </div>
@@ -223,7 +223,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               className="px-6 py-3 rounded-full bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-red-500/20"
             >
               <Crosshair className="w-4 h-4" />
-              <span>{lang === 'ar' ? 'فاليورنت' : 'Valorant'}</span>
+              <span>{lang === 'ar' ? 'فالورانت' : 'Valorant'}</span>
             </button>
           </div>
         </div>
@@ -313,7 +313,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               },
               {
                 id: 'valorant' as NavSection,
-                titleAr: 'فاليورنت',
+                titleAr: 'فالورانت',
                 titleEn: 'VALORANT',
                 subAr: `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
                 subEn: `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`,

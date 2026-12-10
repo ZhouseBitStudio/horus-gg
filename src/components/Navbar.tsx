@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'valorant',
-      labelAr: 'فاليورنت',
+      labelAr: 'فالورانت',
       labelEn: 'Valorant',
       activeClass: 'bg-[#ff4655]/15 text-[#ff6b77] ring-1 ring-[#ff4655]/30',
       icon: <Crosshair className="w-4 h-4" />,

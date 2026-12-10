@@ -53,7 +53,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
           </h1>
           <p className="text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
             {lang === 'ar'
-              ? 'الأبطال والعملاء الجداد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفاليورنت.'
+              ? 'الأبطال والعملاء الجداد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
               : 'Confirmed roadmaps, datamines, and upcoming champions, agents & map changes.'}
           </p>
         </div>

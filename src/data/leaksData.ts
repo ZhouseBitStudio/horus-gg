@@ -65,7 +65,7 @@ export const LEAKS_DATA: LeakItem[] = [
     status: 'DATAMINED',
     etaAr: 'موسم 2027 (بعد Hush)',
     etaEn: '2027 Season (Post-Hush)',
-    titleAr: 'القادم في فاليورنت 2027: 3 إيجنتس جدد وتغييرات المابات',
+    titleAr: 'القادم في فالورانت 2027: 3 إيجنتس جدد وتغييرات المابات',
     titleEn: 'VALORANT 2027 Roadmap: 3 New Agents & Map Rotations',
     summaryAr:
       'بعد نزول الإيجنت رقم 31 (Hush — الدويليست الصينية في أكتوبر 2026)، تسريبات ملفات اللعبة بتأكد استمرار إضافة 3 إيجنتس جدد في 2027 مع مابات مستوحاة من قصص الإيجنتس.',

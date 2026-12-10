@@ -170,7 +170,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl sm:text-3xl font-black">
               {lang === 'ar'
-                ? 'فاليورنت — العملاء، الأسلحة، الخرائط، ومؤشرات التصويب'
+                ? 'فالورانت — العملاء، الأسلحة، الخرائط، ومؤشرات التصويب'
                 : 'Valorant — Agents, Weapons, Maps & Crosshairs'}
             </h1>
           </div>
@@ -280,7 +280,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-400">
               <Loader2 className="w-7 h-7 animate-spin text-[#ff4655]" />
               <span className="text-sm">
-                {lang === 'ar' ? 'جاري تحميل جميع عملاء فاليورنت...' : 'Loading all Valorant agents...'}
+                {lang === 'ar' ? 'جاري تحميل جميع عملاء فالورانت...' : 'Loading all Valorant agents...'}
               </span>
             </div>
           ) : (
@@ -893,7 +893,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${activeAgent.displayName} فاليورنت`)}`}
+                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${activeAgent.displayName} فالورانت`)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
@@ -922,7 +922,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <a
-                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${activeAgent.displayName} فاليورنت`)}`}
+                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${activeAgent.displayName} فالورانت`)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1.5"
