@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bookmark, Check, Copy, Crosshair, Flame, Gamepad2, Globe, Heart, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X } from 'lucide-react';
+import { Bookmark, Check, Copy, Crosshair, Flame, Gamepad2, Globe, Heart, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X } from 'lucide-react';
 import type { Lang, NavSection } from '../types';
 
 interface AppShellProps {
@@ -30,10 +30,11 @@ export const AppShell: React.FC<AppShellProps> = ({
   savedCount,
   showSavedOnly,
   onToggleSavedOnly,
-  liveVersion,
+  liveVersion: _liveVersion,
   children,
 }) => {
   const [showSupportModal, setShowSupportModal] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   React.useEffect(() => {
@@ -87,12 +88,12 @@ export const AppShell: React.FC<AppShellProps> = ({
               alt="HORUS GG"
               className="w-9 h-9 rounded-xl object-cover shadow-sm"
             />
-            <div className="leading-tight hidden sm:block">
-              <div className="font-display font-black text-base tracking-widest uppercase">
+            <div className="leading-tight">
+              <div className="font-display font-black text-sm sm:text-base tracking-widest uppercase">
                 HORUS <span className="text-[#f59e0b]">GG</span>
               </div>
-              <div className="text-[10px] tracking-wider uppercase" style={{ color: 'var(--text-secondary)' }}>
-                ESPORTS • {liveVersion}
+              <div className="text-[10px] tracking-wider uppercase hidden sm:block" style={{ color: 'var(--text-secondary)' }}>
+                {lang === 'ar' ? 'منصة الإيسبورتس' : 'ESPORTS HUB'}
               </div>
             </div>
           </button>
@@ -122,8 +123,8 @@ export const AppShell: React.FC<AppShellProps> = ({
           </nav>
 
           {/* Search + Controls */}
-          <div className="flex items-center gap-2 flex-1 lg:flex-initial justify-end max-w-md">
-            <div className="relative flex-1 lg:w-56">
+          <div className="flex items-center gap-2 flex-1 lg:flex-initial justify-end max-w-md min-w-0">
+            <div className="relative flex-1 min-w-0 lg:w-56">
               <Search
                 className="w-3.5 h-3.5 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
                 style={{ color: 'var(--text-secondary)' }}
@@ -132,11 +133,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder={lang === 'ar' ? 'ابحث عن بطل، عميل، أداة...' : 'Search champion, agent, item...'}
-                className="w-full text-xs py-2 ps-9 pe-3.5 rounded-full outline-none border transition-colors"
+                placeholder={lang === 'ar' ? 'ابحث...' : 'Search...'}
+                className="w-full text-xs py-2 ps-9 pe-3 rounded-full outline-none transition-colors"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border-subtle)',
                   color: 'var(--text-primary)',
                 }}
               />
@@ -144,12 +144,12 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <button
               onClick={() => setShowSupportModal(true)}
-              className="px-3 py-2 rounded-full border text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors hover:border-red-500/60"
+              className="p-2 sm:px-3 sm:py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors hover:opacity-90 shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
+              title={lang === 'ar' ? 'ادعمنا' : 'Support'}
             >
               <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
               <span className="hidden sm:inline">{lang === 'ar' ? 'ادعمنا' : 'Support'}</span>
@@ -158,22 +158,20 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               onClick={onToggleTheme}
               title={lang === 'ar' ? 'تبديل الوضع الليلي / النهاري' : 'Dark / Light Mode'}
-              className="p-2 rounded-full border cursor-pointer transition-colors"
+              className="hidden sm:flex p-2 rounded-full cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#c8aa6e]" /> : <Moon className="w-4 h-4 text-slate-700" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#f59e0b]" /> : <Moon className="w-4 h-4 text-slate-700" />}
             </button>
 
             <button
               onClick={onToggleLang}
-              className="px-3 py-2 rounded-full border text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="hidden sm:flex px-3 py-2 rounded-full text-xs font-bold items-center gap-1.5 cursor-pointer shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
             >
@@ -183,42 +181,97 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <button
               onClick={onToggleSavedOnly}
-              className="px-3 py-2 rounded-full border text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="hidden sm:flex px-3 py-2 rounded-full text-xs font-bold items-center gap-1.5 cursor-pointer shrink-0"
               style={{
-                backgroundColor: showSavedOnly ? 'rgba(200, 170, 110, 0.2)' : 'var(--bg-surface)',
-                borderColor: showSavedOnly ? '#c8aa6e' : 'var(--border-subtle)',
-                color: showSavedOnly ? '#c8aa6e' : 'var(--text-primary)',
+                backgroundColor: showSavedOnly ? 'rgba(245, 158, 11, 0.2)' : 'var(--bg-surface)',
+                color: showSavedOnly ? '#f59e0b' : 'var(--text-primary)',
               }}
             >
               <Bookmark className="w-3.5 h-3.5" fill={showSavedOnly ? 'currentColor' : 'none'} />
               <span className="font-display">{savedCount}</span>
             </button>
+
+            {/* Mobile Dropdown Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={lang === 'ar' ? 'القائمة' : 'Menu'}
+              className="lg:hidden p-2 rounded-full cursor-pointer transition-colors shrink-0"
+              style={{
+                backgroundColor: mobileMenuOpen ? 'var(--gold)' : 'var(--bg-surface)',
+                color: mobileMenuOpen ? '#090a0f' : 'var(--text-primary)',
+              }}
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
         </div>
 
-        {/* Mobile Nav Bar */}
-        <div
-          className="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar px-3 py-2 border-t"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          {navItems.map((item) => {
-            const active = activeSection === item.id;
-            return (
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div
+            className="lg:hidden border-t px-4 py-4 space-y-4 shadow-2xl"
+            style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => {
+                const active = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      onSelectSection(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className="px-3.5 py-2.5 rounded-xl flex items-center gap-2 text-xs font-extrabold cursor-pointer transition-colors text-start"
+                    style={{
+                      backgroundColor: active ? 'var(--gold)' : 'var(--bg-surface)',
+                      color: active ? '#090a0f' : 'var(--text-primary)',
+                    }}
+                  >
+                    {item.icon}
+                    <span className="truncate">{lang === 'ar' ? item.labelAr : item.labelEn}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               <button
-                key={item.id}
-                onClick={() => onSelectSection(item.id)}
-                className="px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold whitespace-nowrap cursor-pointer transition-colors"
+                onClick={onToggleTheme}
+                className="flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              >
+                {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-[#f59e0b]" /> : <Moon className="w-3.5 h-3.5" />}
+                <span>{theme === 'dark' ? (lang === 'ar' ? 'الوضع النهاري' : 'Light') : (lang === 'ar' ? 'الوضع الليلي' : 'Dark')}</span>
+              </button>
+
+              <button
+                onClick={onToggleLang}
+                className="flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              >
+                <Globe className="w-3.5 h-3.5 text-[#f59e0b]" />
+                <span>{lang === 'ar' ? 'English' : 'عربي'}</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  onToggleSavedOnly();
+                  setMobileMenuOpen(false);
+                }}
+                className="py-2 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 style={{
-                  backgroundColor: active ? 'var(--gold)' : 'var(--bg-surface)',
-                  color: active ? '#06080d' : 'var(--text-secondary)',
+                  backgroundColor: showSavedOnly ? 'rgba(245, 158, 11, 0.2)' : 'var(--bg-surface)',
+                  color: showSavedOnly ? '#f59e0b' : 'var(--text-primary)',
                 }}
               >
-                {item.icon}
-                <span>{lang === 'ar' ? item.labelAr : item.labelEn}</span>
+                <Bookmark className="w-3.5 h-3.5" fill={showSavedOnly ? 'currentColor' : 'none'} />
+                <span className="font-display">{savedCount}</span>
               </button>
-            );
-          })}
-        </div>
+            </div>
+          </div>
+        )}
       </header>
 
       <main className="flex-1">{children}</main>

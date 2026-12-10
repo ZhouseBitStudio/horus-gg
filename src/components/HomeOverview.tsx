@@ -133,7 +133,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-[#fbbf24] text-[11px] font-extrabold tracking-widest uppercase">
-            <span>{lang === 'ar' ? `HORUS GG • التحديث ${liveVersion}` : `HORUS GG • PATCH ${liveVersion}`}</span>
+            <span>{lang === 'ar' ? 'HORUS GG • منصة الإيسبورتس' : 'HORUS GG • ESPORTS HUB'}</span>
           </div>
 
           <div className="space-y-3 max-w-2xl">
@@ -235,9 +235,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <h2 className="text-xl sm:text-2xl font-black">
               {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
             </h2>
-            <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? `التحديث ${liveVersion}` : `Patch ${liveVersion}`}
-            </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
