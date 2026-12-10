@@ -685,7 +685,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           ] as const
         ).map((g) => {
           const active = !(mode === 'streamers' && streamersShowAll) && gameFilter === g.id;
-          const liveTotal = g.liveMatches + g.ongoingEvents;
+          const liveCount = g.liveMatches;
           return (
             <button
               key={g.id}
@@ -716,12 +716,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 </div>
               </div>
 
-              {mode === 'esports' && liveTotal > 0 ? (
-                <span className="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black flex items-center gap-1.5 shrink-0 shadow-sm">
+              {mode === 'esports' && liveCount > 0 ? (
+                <span className="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-black flex items-center gap-1.5 shrink-0">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span>
-                    {lang === 'ar' ? `${liveTotal} شغال الآن` : `${liveTotal} LIVE`}
-                  </span>
+                  <span>LIVE ({liveCount})</span>
                 </span>
               ) : (
                 <span
