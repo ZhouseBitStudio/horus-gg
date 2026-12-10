@@ -134,7 +134,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder={lang === 'ar' ? 'ابحث...' : 'Search...'}
-                className="w-full text-xs py-2 ps-9 pe-3 rounded-full outline-none transition-colors"
+                className="w-full text-sm py-2.5 ps-9 pe-3.5 rounded-full outline-none transition-colors"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   color: 'var(--text-primary)',
@@ -223,7 +223,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       onSelectSection(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className="px-3.5 py-2.5 rounded-xl flex items-center gap-2 text-xs font-extrabold cursor-pointer transition-colors text-start"
+                    className="px-4 py-3 rounded-xl flex items-center gap-2.5 text-sm font-extrabold cursor-pointer transition-colors text-start"
                     style={{
                       backgroundColor: active ? 'var(--gold)' : 'var(--bg-surface)',
                       color: active ? '#090a0f' : 'var(--text-primary)',
@@ -239,7 +239,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <div className="flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               <button
                 onClick={onToggleTheme}
-                className="flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                 style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
               >
                 {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-[#f59e0b]" /> : <Moon className="w-3.5 h-3.5" />}

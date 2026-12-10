@@ -138,12 +138,12 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
 
           <div className="space-y-3 max-w-2xl">
-            <h1 className="text-3xl sm:text-5xl font-black text-white leading-[1.15] tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-black text-white leading-[1.2] tracking-tight">
               {lang === 'ar'
                 ? 'منصتك الاحترافية لأبطال وأدوات وبطولات Riot'
                 : 'Pro Esports Hub for Champions, Items & Leagues'}
             </h1>
-            <p className="text-slate-300 text-xs sm:text-base leading-relaxed">
+            <p className="text-slate-200 text-sm sm:text-lg leading-relaxed">
               {lang === 'ar'
                 ? 'دليلك السريع لأبطال، أدوات، وبيلدات وايلد ريفت وLoL PC وفاليورنت.'
                 : 'Your fast hub for Wild Rift, LoL PC, and Valorant builds, items, and tournaments.'}
@@ -164,7 +164,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       ? 'ابحث عن بطل، أداة، صانع بث، أو بطولة...'
                       : 'Search champion, item, streamer, or tournament...'
                   }
-                  className="w-full py-3.5 ps-11 pe-4 rounded-2xl bg-black/60 backdrop-blur-md text-white placeholder:text-slate-400 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#f59e0b]/60 transition-all"
+                  className="w-full py-3.5 ps-11 pe-4 rounded-2xl bg-black/60 backdrop-blur-md text-white placeholder:text-slate-300 text-sm sm:text-base outline-none focus:ring-2 focus:ring-[#f59e0b]/60 transition-all"
                 />
               </div>
 
@@ -203,24 +203,24 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           )}
 
           {/* Clean Primary Action Pills */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               onClick={() => onNavigate('wild-rift')}
-              className="px-5 py-2.5 rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#090a0f] font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-6 py-3 rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#090a0f] font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-amber-500/20"
             >
               <Gamepad2 className="w-4 h-4" />
               <span>{lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}</span>
             </button>
             <button
               onClick={() => onNavigate('lol-pc')}
-              className="px-5 py-2.5 rounded-full bg-[#8b5cf6] hover:bg-[#a78bfa] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-6 py-3 rounded-full bg-[#8b5cf6] hover:bg-[#a78bfa] text-white font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-violet-500/20"
             >
               <Swords className="w-4 h-4" />
               <span>{lang === 'ar' ? 'لول بي سي' : 'LoL PC'}</span>
             </button>
             <button
               onClick={() => onNavigate('valorant')}
-              className="px-5 py-2.5 rounded-full bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-6 py-3 rounded-full bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-red-500/20"
             >
               <Crosshair className="w-4 h-4" />
               <span>{lang === 'ar' ? 'فاليورنت' : 'Valorant'}</span>
@@ -359,7 +359,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <h3 className="text-lg sm:text-xl font-black">
                 {lang === 'ar' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
               </h3>
-              <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
                   ? 'كل أدوات Wild Rift و LoL PC بصفحات مخصصة، الخصائص، ومكونات كل أداة.'
                   : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
@@ -397,7 +397,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <h3 className="text-lg sm:text-xl font-black">
                 {lang === 'ar' ? 'أشهر الستريمرز وقنواتهم الرسمية' : 'Top Streamers & Official Channels'}
               </h3>
-              <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
                   ? 'اكتشف صناع محتوى LoL PC و Wild Rift و Valorant مع المفضلة والترتيب الأبجدي.'
                   : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
@@ -634,12 +634,12 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             {statusLabel}
                           </span>
                         </div>
-                        <div className="text-xs sm:text-sm font-black line-clamp-2 group-hover:text-[#f59e0b] transition-colors">
+                        <div className="text-sm sm:text-base font-black line-clamp-2 group-hover:text-[#f59e0b] transition-colors">
                           {t.title}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 text-[11px] pt-2" style={{ color: 'var(--text-secondary)' }}>
+                      <div className="flex items-center justify-between gap-2 text-xs pt-2" style={{ color: 'var(--text-secondary)' }}>
                         <span className="truncate">{t.dates || 'TBA'}</span>
                         <div className="flex items-center gap-1.5 shrink-0">
                           {t.prize && <span className="text-[#f59e0b] font-extrabold">{t.prize}</span>}

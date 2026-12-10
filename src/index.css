@@ -2,18 +2,18 @@
 
 :root,
 [data-theme='dark'] {
-  --bg-base: #0d1017;
-  --bg-surface: #151924;
-  --bg-elevated: #1c2231;
-  --bg-muted: rgba(255, 255, 255, 0.05);
+  --bg-base: #111622;
+  --bg-surface: #1a2132;
+  --bg-elevated: #232c42;
+  --bg-muted: rgba(255, 255, 255, 0.065);
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-subtle: rgba(255, 255, 255, 0.055);
-  --border-strong: rgba(245, 158, 11, 0.45);
-  --tooltip-bg: #181d2a;
-  --header-bg: rgba(13, 16, 23, 0.88);
+  --text-secondary: #cbd5e1;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(245, 158, 11, 0.55);
+  --tooltip-bg: #1e2639;
+  --header-bg: rgba(17, 22, 34, 0.92);
   --gold: #f59e0b;
-  --panel-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --panel-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
 [data-theme='light'] {
@@ -36,6 +36,7 @@
 }
 
 html {
+  font-size: 16px;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
@@ -43,10 +44,12 @@ html {
 
 body {
   font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
   background-color: var(--bg-base);
   background-image:
-    radial-gradient(ellipse 80% 45% at 20% 0%, rgba(245, 158, 11, 0.08), transparent 60%),
-    radial-gradient(ellipse 70% 45% at 85% 15%, rgba(139, 92, 246, 0.08), transparent 60%);
+    radial-gradient(ellipse 80% 45% at 20% 0%, rgba(245, 158, 11, 0.11), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 15%, rgba(139, 92, 246, 0.11), transparent 60%);
   background-attachment: fixed;
   color: var(--text-primary);
   margin: 0;

@@ -1257,7 +1257,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
               {filteredChampions.map((champ) => {
                 const champFavKey = `champ:${game}:${champ.id}`;
                 const isChampFav = savedIds.includes(champFavKey);
@@ -1321,14 +1321,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3">
+                    <div className="p-3.5">
                       <div className="flex items-center justify-between gap-1">
-                        <div className="font-extrabold text-sm truncate" style={{ color: 'var(--text-primary)' }}>{champ.name}</div>
-                        <span className="text-[9px] font-bold shrink-0" style={{ color: accent }}>
+                        <div className="font-extrabold text-sm sm:text-base truncate" style={{ color: 'var(--text-primary)' }}>{champ.name}</div>
+                        <span className="text-[10px] font-bold shrink-0" style={{ color: accent }}>
                           {game === 'wild-rift' ? 'WR' : 'PC'}
                         </span>
                       </div>
-                      <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>{champ.title}</div>
+                      <div className="text-xs truncate mt-0.5" style={{ color: 'var(--text-secondary)' }}>{champ.title}</div>
                     </div>
                   </div>
                 );

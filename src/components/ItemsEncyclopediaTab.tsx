@@ -1100,12 +1100,12 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
       {/* Items Display: Grid or List View */}
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 sm:gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3.5">
           {itemsList.map((it) => (
             <button
               key={it.id}
               onClick={() => openItem(it, false)}
-              className="cv-auto riot-card group p-2.5 sm:p-3 flex flex-col items-center text-center gap-1.5 sm:gap-2 cursor-pointer transition-transform hover:-translate-y-1"
+              className="cv-auto riot-card group p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer transition-transform hover:-translate-y-1"
             >
               {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
                 <img
@@ -1113,15 +1113,15 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   alt={it.name}
                   loading="lazy"
                   decoding="async"
-                  className="w-14 h-14 rounded-xl group-hover:scale-105 transition-transform"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl"
                 />
               )}
-              <div className="text-xs font-extrabold line-clamp-2 leading-snug">
+              <div className="text-sm font-extrabold line-clamp-2 leading-snug">
                 {lang === 'ar' && it.nameAr ? it.nameAr : it.name}
               </div>
-              <div className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400 mt-auto">
-                <Coins className="w-3 h-3" />
-                <span>{it.gold}g</span>
+              <div className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 mt-auto">
+                <Coins className="w-3.5 h-3.5" />
+                <span>{it.gold} {lang === 'ar' ? 'ذهب' : 'g'}</span>
               </div>
             </button>
           ))}
