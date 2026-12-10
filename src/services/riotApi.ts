@@ -619,6 +619,13 @@ export async function fetchChampionDetail(
   }
 }
 
+const ARABIC_ITEM_NAME_FIXES: Record<string, string> = {
+  'قوة الثلاثوت': 'قوة الثالوث',
+  'معيق الخطوات': 'حذاء السرعة',
+  'قبعة موت رابدون': 'قبعة الموت رابدون',
+  'تحية اللورد دومينيك': 'تحيات اللورد دومينيك',
+};
+
 export async function fetchAllItems(
   version: string,
   lang: 'ar' | 'en' = 'ar'
@@ -630,7 +637,15 @@ export async function fetchAllItems(
     );
     if (!res.ok) return {};
     const json = await res.json();
-    return (json.data || {}) as Record<string, DDragonItemInfo>;
+    const data = (json.data || {}) as Record<string, DDragonItemInfo>;
+    if (lang === 'ar') {
+      for (const item of Object.values(data)) {
+        if (item?.name && ARABIC_ITEM_NAME_FIXES[item.name]) {
+          item.name = ARABIC_ITEM_NAME_FIXES[item.name];
+        }
+      }
+    }
+    return data;
   } catch {
     return {};
   }

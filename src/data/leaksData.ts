@@ -26,7 +26,7 @@ export const LEAKS_DATA: LeakItem[] = [
     summaryEn:
       'Foundational overhaul featuring a rebuilt client, Summoner\'s Rift visual update, Ranked Rush reset, and reworked runes & items.',
     highlightsAr: [
-      'عودة رونز Kleptomancy الأسطورية + Keystone جديد باسم Titanborn',
+      'عودة رون Kleptomancy الأسطوري + Keystone جديد باسم Titanborn',
       'تحديث شامل لشكل خريطة Summoner\'s Rift وأنظمة ما قبل الجيم',
       'تسريبات وتشويقات عن أبطال من Legends of Runeterra (مثل Xolaani و Jack و Cithria)',
     ],
@@ -45,12 +45,12 @@ export const LEAKS_DATA: LeakItem[] = [
     titleAr: 'وصول Aphelios و Renata Glasc لوايلد ريفت + ثيم Shurima في Patch 8.0',
     titleEn: 'Aphelios & Renata Glasc Join Wild Rift + Patch 8.0 Shurima',
     summaryAr:
-      'أعلنت Riot رسمياً عن قدوم البطلين Aphelios (Marksman) و Renata Glasc (Support) في 2027، مع تحويل خريطة وايلد ريفت لثيم Shurima بالكامل في باتش 8.0.',
+      'أعلنت Riot رسمياً عن قدوم البطلين Aphelios (Marksman) و Renata Glasc (Support) في 2027، مع تحويل خريطة وايلد ريفت لثيم Shurima بالكامل في التحديث 8.0.',
     summaryEn:
       'Riot confirmed Aphelios & Renata Glasc for Wild Rift 2027 alongside a full Shurima map visual overhaul in Patch 8.0.',
     highlightsAr: [
       'جدول الباتشات المعلن: 8.0 (6 يناير) • 8.1 (7 أبريل) • 8.2 (7 يوليو) • 8.3 (21 سبتمبر)',
-      'تغيير وتيرة الأبطال: بطلين كل ربع سنة + Rework كامل لبطل واحد كل سيزون',
+      'تغيير وتيرة الأبطال: بطلان كل ربع سنة + Rework كامل لبطل واحد كل موسم',
       'إضافة مهام الأدوار (Position Quests) وتحديث الأبراج والمينيونز لثيم Shurima',
     ],
     highlightsEn: [
@@ -65,15 +65,15 @@ export const LEAKS_DATA: LeakItem[] = [
     status: 'DATAMINED',
     etaAr: 'موسم 2027 (بعد Hush)',
     etaEn: '2027 Season (Post-Hush)',
-    titleAr: 'القادم في فالورانت 2027: 3 إيجنتس جدد وتغييرات المابات',
+    titleAr: 'القادم في فالورانت 2027: 3 عملاء جدد وتغييرات الخرائط',
     titleEn: 'VALORANT 2027 Roadmap: 3 New Agents & Map Rotations',
     summaryAr:
-      'بعد نزول الإيجنت رقم 31 (Hush — الدويليست الصينية في أكتوبر 2026)، تسريبات ملفات اللعبة بتأكد استمرار إضافة 3 إيجنتس جدد في 2027 مع مابات مستوحاة من قصص الإيجنتس.',
+      'بعد نزول العميل رقم 31 (Hush، الدويليست الصيني في أكتوبر 2026)، تسريبات ملفات اللعبة تؤكد استمرار إضافة 3 عملاء جدد في 2027 مع خرائط مستوحاة من قصص العملاء.',
     summaryEn:
       'Following Agent 31 (Hush, Oct 2026), datamines point to 3 new agents in 2027 and lore-tied hometown maps.',
     highlightsAr: [
-      'تشويقات عبر Player Cards وفيديوهات VCT لمواقع مابات جديدة في آسيا',
-      'تدوير مستمر للمابات التنافسية (Breeze, Abyss, Sunset, Icebox)',
+      'تشويقات عبر Player Cards وفيديوهات VCT لمواقع خرائط جديدة في آسيا',
+      'تدوير مستمر للخرائط التنافسية (Breeze, Abyss, Sunset, Icebox)',
       'تعديلات قادمة على أسلحة الـ Eco والـ Controllers',
     ],
     highlightsEn: [
@@ -86,7 +86,7 @@ export const LEAKS_DATA: LeakItem[] = [
     id: 'leak-lol-locke',
     game: 'lol-pc',
     status: 'CONFIRMED',
-    etaAr: 'متاح / آخر السيزون',
+    etaAr: 'متاح / آخر الموسم',
     etaEn: 'Late 2026',
     titleAr: 'البطل Locke (The Ashen Exorcist) وتوقف الأبطال المؤقت لأجل League Next',
     titleEn: 'Locke (Ashen Exorcist) & Champion Pipeline Shift',

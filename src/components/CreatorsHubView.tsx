@@ -4,12 +4,16 @@ import {
   ArrowRight,
   Award,
   BadgeCheck,
+  Calendar,
+  Check,
+  Copy,
   ExternalLink,
   Globe2,
   Heart,
   Play,
   Radio,
   Search,
+  Share2,
   Trophy,
   Tv,
   Users,
@@ -42,6 +46,7 @@ interface CreatorsHubViewProps {
 }
 
 interface ActiveTeamProfile {
+  id?: string;
   name: string;
   nameAr: string;
   handle?: string;
@@ -53,6 +58,37 @@ interface ActiveTeamProfile {
   games: ('wild-rift' | 'lol-pc' | 'valorant')[];
   platforms: { platform: StreamPlatform; url: string; label: string }[];
   tournaments: TournamentRecord[];
+}
+
+function cleanTournamentTitle(raw: string): string {
+  const parts = raw.split(/\s*[—–-]\s*/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 2 && parts[1].toLowerCase().includes(parts[0].toLowerCase())) {
+    return parts[1];
+  }
+  return raw;
+}
+
+function formatTournamentDates(raw: string, lang: Lang): string {
+  if (!raw) return lang === 'ar' ? 'يُحدد لاحقاً' : 'TBA';
+  const isoMatches = raw.match(/\d{4}-\d{2}-\d{2}/g);
+  if (isoMatches && isoMatches.length >= 1) {
+    const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+    const parsed = isoMatches
+      .map((d) => new Date(`${d}T00:00:00Z`))
+      .filter((d) => !Number.isNaN(d.getTime()))
+      .sort((a, b) => a.getTime() - b.getTime());
+    if (parsed.length === 1) return fmt.format(parsed[0]);
+    if (parsed.length >= 2) return `${fmt.format(parsed[0])} – ${fmt.format(parsed[parsed.length - 1])}`;
+  }
+  return raw.replace(/—/g, '–').replace(/→/g, '–');
+}
+
+function getTournamentSeriesPrefix(id: string): string {
+  return id.replace(/-\d{4}(-[a-z]+)?$/i, '');
 }
 
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
@@ -116,6 +152,18 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   const [streamerSort, setStreamerSort] = useState<'az' | 'featured' | 'live'>('az');
   const [selectedTournamentId, setSelectedTournamentId] = useState<string>(TOURNAMENTS_DATA[0]?.id || '');
   const [activeProfile, setActiveProfile] = useState<ActiveTeamProfile | null>(null);
+  const [copiedProfileLink, setCopiedProfileLink] = useState(false);
+  const tournamentDetailRef = React.useRef<HTMLDivElement | null>(null);
+  const scrollBeforeProfileRef = React.useRef<number>(0);
+
+  const selectTournament = (id: string) => {
+    setSelectedTournamentId(id);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        tournamentDetailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  };
   const [selectedMatch, setSelectedMatch] = useState<EsportsMatchEntry | null>(null);
   const [matchCenter, setMatchCenter] = useState<EsportsMatchCenterData>({ live: [], upcoming: [], results: [] });
   const [liveTournamentsFeed, setLiveTournamentsFeed] = useState<LiveTournamentFeedItem[]>([]);
@@ -176,10 +224,96 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           ? `#/streamers/${streamersShowAll ? 'all' : gameFilter}`
           : `#/esports/${mainTab}/${gameFilter}`;
       if (window.location.hash !== nextHash) {
-        window.history.replaceState(null, '', nextHash);
+        const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+        // Only normalize when not already pointing to a deep profile/tournament link
+        if (parts.length <= 3) {
+          window.history.replaceState(null, '', nextHash);
+        }
       }
+    } else {
+      document.title = `${activeProfile.name} | HORUS GG`;
     }
   }, [mainTab, activeProfile, mode, gameFilter, streamersShowAll, onGameChange]);
+
+  // Sync profile / tournament from URL hash on mount & Back/Forward
+  React.useEffect(() => {
+    const syncDeepHash = () => {
+      const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      if (mode === 'streamers' && parts[0] === 'streamers') {
+        const slug = parts[2] ? decodeURIComponent(parts[2]) : '';
+        if (!slug) {
+          if (activeProfile) {
+            setActiveProfile(null);
+            requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeProfileRef.current }));
+          }
+          return;
+        }
+        const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
+        if (found) {
+          const relatedTournaments = TOURNAMENTS_DATA.filter(
+            (t) =>
+              t.winner.toLowerCase().includes(found.name.toLowerCase()) ||
+              t.participatingTeams.some((pt) => pt.toLowerCase().includes(found.name.toLowerCase()))
+          );
+          setActiveProfile({
+            id: found.id,
+            name: found.name,
+            nameAr: found.nameAr,
+            handle: found.handle,
+            country: found.country,
+            avatarUrl: found.avatarUrl,
+            bioAr: found.specialtyAr,
+            bioEn: found.specialtyEn,
+            verified: found.verified,
+            games: found.games,
+            platforms: found.platforms,
+            tournaments: relatedTournaments,
+          });
+        }
+      } else if (mode === 'esports' && parts[0] === 'esports') {
+        if (parts[3] === 'profile' && parts[4]) {
+          const slug = decodeURIComponent(parts[4]);
+          const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
+          if (found) {
+            const relatedTournaments = TOURNAMENTS_DATA.filter(
+              (t) =>
+                t.winner.toLowerCase().includes(found.name.toLowerCase()) ||
+                t.participatingTeams.some((pt) => pt.toLowerCase().includes(found.name.toLowerCase()))
+            );
+            setActiveProfile({
+              id: found.id,
+              name: found.name,
+              nameAr: found.nameAr,
+              handle: found.handle,
+              country: found.country,
+              avatarUrl: found.avatarUrl,
+              bioAr: found.specialtyAr,
+              bioEn: found.specialtyEn,
+              verified: found.verified,
+              games: found.games,
+              platforms: found.platforms,
+              tournaments: relatedTournaments,
+            });
+          }
+        } else {
+          if (activeProfile) {
+            setActiveProfile(null);
+            requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeProfileRef.current }));
+          }
+          if (parts[3] && TOURNAMENTS_DATA.some((t) => t.id === parts[3])) {
+            setSelectedTournamentId(parts[3]);
+          }
+        }
+      }
+    };
+    syncDeepHash();
+    window.addEventListener('popstate', syncDeepHash);
+    window.addEventListener('hashchange', syncDeepHash);
+    return () => {
+      window.removeEventListener('popstate', syncDeepHash);
+      window.removeEventListener('hashchange', syncDeepHash);
+    };
+  }, [mode, creators]);
 
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
@@ -295,8 +429,19 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         t.participatingTeams.some((pt) => pt.toLowerCase().includes(clean.split(' (')[0]))
     );
 
+    scrollBeforeProfileRef.current = window.scrollY;
     if (matchedCreator) {
+      const targetGame = matchedCreator.games[0] || gameFilter;
+      const profileHash =
+        mode === 'streamers'
+          ? `#/streamers/${targetGame}/${encodeURIComponent(matchedCreator.id)}`
+          : `#/esports/${mainTab}/${targetGame}/profile/${encodeURIComponent(matchedCreator.id)}`;
+      if (window.location.hash !== profileHash) {
+        window.location.hash = profileHash;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setActiveProfile({
+        id: matchedCreator.id,
         name: matchedCreator.name,
         nameAr: matchedCreator.nameAr,
         handle: matchedCreator.handle,
@@ -313,7 +458,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     }
 
     const firstT = relatedTournaments[0];
+    const slug = encodeURIComponent(teamName.toLowerCase().replace(/\s+/g, '-'));
+    const fallbackHash = `#/esports/${mainTab}/${firstT?.game || gameFilter}/profile/${slug}`;
+    if (window.location.hash !== fallbackHash) {
+      window.location.hash = fallbackHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setActiveProfile({
+      id: slug,
       name: teamName,
       nameAr: teamName,
       country: firstT?.location || 'Esports',
@@ -386,16 +538,45 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   if (activeProfile) {
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
     return (
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-10">
-        {/* Back Button */}
-        <button
-          onClick={() => setActiveProfile(null)}
-          className="px-4 py-2 rounded-full text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
-          style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-        >
-          <BackIcon className="w-4 h-4" />
-          <span>{mode === 'streamers' ? (lang === 'ar' ? 'العودة لصناع المحتوى' : 'Back to Creators') : (lang === 'ar' ? 'العودة للبطولات والفرق' : 'Back to Esports')}</span>
-        </button>
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+        {/* Back + Share Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveProfile(null);
+              const baseHash =
+                mode === 'streamers'
+                  ? `#/streamers/${streamersShowAll ? 'all' : gameFilter}`
+                  : `#/esports/${mainTab}/${gameFilter}`;
+              window.location.hash = baseHash;
+              requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeProfileRef.current }));
+            }}
+            className="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+          >
+            <BackIcon className="w-4 h-4" />
+            <span>{mode === 'streamers' ? (lang === 'ar' ? 'العودة لصناع المحتوى' : 'Back to Creators') : (lang === 'ar' ? 'العودة للبطولات والفرق' : 'Back to Esports')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(window.location.href);
+                setCopiedProfileLink(true);
+                setTimeout(() => setCopiedProfileLink(false), 1800);
+              } catch {
+                // ignore
+              }
+            }}
+            className="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+          >
+            {copiedProfileLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4 text-[#3b82f6]" />}
+            <span>{copiedProfileLink ? (lang === 'ar' ? 'تم نسخ الرابط!' : 'Link Copied!') : (lang === 'ar' ? 'مشاركة البروفايل' : 'Share Profile')}</span>
+          </button>
+        </div>
 
         {/* Team / Creator Hero Banner */}
         <section className="riot-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -495,8 +676,36 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           </section>
         )}
 
+        {/* Profile Quick Stats & Highlights (Prevents empty space on creator profiles) */}
+        <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="riot-panel p-4 space-y-1">
+            <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar' ? 'الألعاب' : 'Games'}
+            </div>
+            <div className="font-black text-base">{activeProfile.games.map((g) => (g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'VALORANT')).join(' • ')}</div>
+          </div>
+          <div className="riot-panel p-4 space-y-1">
+            <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar' ? 'المنصات الرسمية' : 'Official Channels'}
+            </div>
+            <div className="font-black text-base">{activeProfile.platforms.length}</div>
+          </div>
+          <div className="riot-panel p-4 space-y-1">
+            <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar' ? 'الدولة / الإقليم' : 'Region'}
+            </div>
+            <div className="font-black text-base">{activeProfile.country || 'Global'}</div>
+          </div>
+          <div className="riot-panel p-4 space-y-1">
+            <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar' ? 'مشاركات البطولات' : 'Tournaments'}
+            </div>
+            <div className="font-black text-base">{activeProfile.tournaments.length}</div>
+          </div>
+        </section>
+
         {/* Tournaments History */}
-        {activeProfile.tournaments.length > 0 && (
+        {activeProfile.tournaments.length > 0 ? (
           <section className="space-y-4">
             <h2 className="text-base font-extrabold text-amber-400 flex items-center gap-2">
               <Trophy className="w-4 h-4" />
@@ -516,6 +725,48 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </p>
                 </div>
               ))}
+            </div>
+          </section>
+        ) : (
+          <section className="riot-panel p-5 sm:p-6 space-y-3">
+            <h2 className="text-base font-extrabold text-[#3b82f6] flex items-center gap-2">
+              <Tv className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'محتوى القناة والروابط السريعة' : 'Channel Highlights & Quick Links'}</span>
+            </h2>
+            <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar'
+                ? `تابع أحدث مقاطع البث المباشر والشروحات الخاصة بـ ${activeProfile.name} على المنصات المرتبطة أو ابحث عن أحدث مقاطعه على يوتيوب.`
+                : `Follow ${activeProfile.name}'s latest streams, guides, and gameplay highlights across linked platforms.`}
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <a
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(activeProfile.name)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold inline-flex items-center gap-2"
+                style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+              >
+                <Play className="w-3.5 h-3.5 text-red-400" />
+                <span>{lang === 'ar' ? `أحدث فيديوهات ${activeProfile.name}` : `Latest ${activeProfile.name} Videos`}</span>
+                <ExternalLink className="w-3 h-3 opacity-60" />
+              </a>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    setCopiedProfileLink(true);
+                    setTimeout(() => setCopiedProfileLink(false), 1800);
+                  } catch {
+                    // ignore
+                  }
+                }}
+                className="px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer"
+                style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+              >
+                <Copy className="w-3.5 h-3.5 text-[#3b82f6]" />
+                <span>{lang === 'ar' ? 'نسخ رابط الصفحة' : 'Copy Page URL'}</span>
+              </button>
             </div>
           </section>
         )}
@@ -726,7 +977,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   className="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"
                   style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
                 >
-                  {active ? (lang === 'ar' ? 'مفتوح' : 'Active') : (lang === 'ar' ? 'عرض' : 'Open')}
+                  {active ? (lang === 'ar' ? 'محددة' : 'Selected') : (lang === 'ar' ? 'اختر' : 'Select')}
                 </span>
               )}
             </button>
@@ -927,10 +1178,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           <div className="flex items-center gap-1.5">
                             <span className={`px-2 py-0.5 rounded-full text-[9px] font-black ${statusCls}`}>{statusLabel}</span>
                             <span className="text-[10px] truncate" style={{ color: 'var(--text-secondary)' }}>
-                              {item.dates || 'TBA'}
+                              {formatTournamentDates(item.dates || '', lang)}
                             </span>
                           </div>
-                          <div className="text-xs font-extrabold truncate">{item.title}</div>
+                          <div className="text-xs font-extrabold truncate">{cleanTournamentTitle(item.title)}</div>
                         </div>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-60" />
                       </a>
@@ -967,13 +1218,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     return (
                       <div
                         key={t.id}
-                        onClick={() => setSelectedTournamentId(t.id)}
+                        onClick={() => selectTournament(t.id)}
                         role="button"
                         tabIndex={0}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            setSelectedTournamentId(t.id);
+                            selectTournament(t.id);
                           }
                         }}
                         className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors"
@@ -1042,7 +1293,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
               {/* Right: Selected Tournament Explanation + Matches Inside It (Football Style) */}
               {activeTournament && (
-                <div className="lg:col-span-7 riot-panel p-6 sm:p-8 space-y-6 lg:sticky lg:top-24">
+                <div ref={tournamentDetailRef} className="lg:col-span-7 riot-panel p-6 sm:p-8 space-y-6 lg:sticky lg:top-24 scroll-mt-24">
                   <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="flex items-center gap-4">
                       <button
@@ -1271,6 +1522,64 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   </div>
                 )}
+
+                {/* Tournament History Across Years */}
+                {(() => {
+                  const seriesPrefix = getTournamentSeriesPrefix(activeTournament.id);
+                  const seriesEditions = TOURNAMENTS_DATA.filter(
+                    (item) =>
+                      getTournamentSeriesPrefix(item.id) === seriesPrefix ||
+                      (item.game === activeTournament.game && item.scope === activeTournament.scope && item.id !== activeTournament.id && seriesPrefix.length < 4)
+                  ).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
+
+                  if (seriesEditions.length <= 1) return null;
+                  const latestEdition = seriesEditions[0];
+                  return (
+                    <div className="pt-4 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[#3b82f6]">
+                          <Calendar className="w-4 h-4" />
+                          <span>{lang === 'ar' ? 'تاريخ البطولة عبر السنوات' : 'Tournament History Across Years'}</span>
+                        </div>
+                        <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                          {lang === 'ar' ? `الأحدث: ${latestEdition.year}` : `Latest: ${latestEdition.year}`}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {seriesEditions.map((ed, idx) => {
+                          const isCurrent = ed.id === activeTournament.id;
+                          return (
+                            <button
+                              key={ed.id}
+                              type="button"
+                              onClick={() => selectTournament(ed.id)}
+                              className="px-3.5 py-2.5 min-h-[48px] rounded-xl border text-start flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                              style={{
+                                backgroundColor: isCurrent ? 'rgba(59, 130, 246, 0.14)' : 'var(--bg-muted)',
+                                borderColor: isCurrent ? '#3b82f6' : 'var(--border-subtle)',
+                              }}
+                            >
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="font-display font-black text-xs text-[#3b82f6]">{ed.year}</span>
+                                  {idx === 0 && (
+                                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[9px] font-extrabold">
+                                      {lang === 'ar' ? 'الأحدث' : 'Latest'}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="text-xs font-bold truncate">{ed.winner}</div>
+                              </div>
+                              <div className="text-[10px] shrink-0 text-end" style={{ color: 'var(--text-secondary)' }}>
+                                {ed.score || ed.location}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Participating Teams */}
                 <div className="pt-4 border-t space-y-2" style={{ borderColor: 'var(--border-subtle)' }}>

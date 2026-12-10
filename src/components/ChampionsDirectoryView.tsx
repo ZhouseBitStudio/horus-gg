@@ -170,7 +170,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       ? `#/${game}/${champReturnTab}/${activeChamp.id}`
       : `#/${game}/${subTab}`;
     if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+      // Normalize bare #/lol-pc or #/wild-rift without adding a duplicate history entry
+      if (parts.length <= 1 && !activeChamp) {
+        window.history.replaceState(null, '', nextHash);
+      } else {
+        window.history.pushState(null, '', nextHash);
+      }
     }
   }, [game, subTab, activeChamp, champReturnTab, allChampions.length]);
 
@@ -1150,7 +1155,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           </div>
           <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
             {lang === 'ar'
-              ? `بيانات رسمية من Riot لـ ${filteredChampions.length} بطل — اضغط على أي بطل لعرض القصة، السكيلات، السكينات والبيلدات`
+              ? `بيانات رسمية من Riot لـ ${filteredChampions.length} بطل — اضغط على أي بطل لعرض القصة، المهارات، السكينات والبيلدات`
               : `Official Riot roster (${filteredChampions.length} champions) — click any champion for lore, skills, skins & multi-builds`}
           </p>
           <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs sm:text-sm font-extrabold">

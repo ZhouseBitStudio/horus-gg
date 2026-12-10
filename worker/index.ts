@@ -347,6 +347,21 @@ export default {
       });
     }
 
+    if (pathname.startsWith('/assets/')) {
+      const assetRes = await env.ASSETS.fetch(request);
+      const contentType = assetRes.headers.get('Content-Type') || '';
+      if (assetRes.status === 404 || contentType.includes('text/html')) {
+        return new Response('Not Found', {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Cache-Control': 'no-store',
+          },
+        });
+      }
+      return assetRes;
+    }
+
     return env.ASSETS.fetch(request);
   },
 };

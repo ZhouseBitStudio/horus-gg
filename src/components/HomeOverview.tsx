@@ -10,11 +10,9 @@ import {
   Globe2,
   Heart,
   History,
-  Package,
   Radio,
   Search,
   Swords,
-  Trophy,
   Tv,
   Users,
   X,
@@ -32,6 +30,7 @@ import {
   getDDragonSplash,
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from '../types';
+import type { SearchSuggestion } from './GlobalSearchView';
 
 interface HomeOverviewProps {
   lang: Lang;
@@ -41,6 +40,9 @@ interface HomeOverviewProps {
   creators: CreatorProfile[];
   searchQuery?: string;
   onSearchChange?: (q: string) => void;
+  onSubmitSearch?: (q: string) => void;
+  searchSuggestions?: SearchSuggestion[];
+  theme?: 'dark' | 'light';
   onNavigate: (section: NavSection) => void;
 }
 
@@ -52,6 +54,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   creators,
   searchQuery = '',
   onSearchChange,
+  onSubmitSearch,
+  searchSuggestions = [],
+  theme = 'dark',
   onNavigate,
 }) => {
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
@@ -86,12 +91,38 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   }, [creators]);
   const featuredStreamers = useMemo(() => streamersList.filter((c) => c.featured).slice(0, 7), [streamersList]);
   const homeDisplayedTournaments = useMemo(() => {
-    if (homeTourneyTab === 'past') {
-      return liveTournaments.filter((t) => t.status === 'completed').slice(0, 3);
+    const pool =
+      homeTourneyTab === 'past'
+        ? liveTournaments.filter((t) => t.status === 'completed')
+        : (() => {
+            const ongoingOrUpcoming = liveTournaments.filter((t) => t.status === 'ongoing' || t.status === 'upcoming');
+            return ongoingOrUpcoming.length > 0 ? ongoingOrUpcoming : liveTournaments;
+          })();
+
+    // Ensure LoL PC, Wild Rift, and VALORANT are all represented instead of showing 3 VALORANT-only events
+    const picked: LiveTournamentFeedItem[] = [];
+    const gamesOrder: ('lol-pc' | 'wild-rift' | 'valorant')[] = ['lol-pc', 'wild-rift', 'valorant'];
+    for (const g of gamesOrder) {
+      const match = pool.find((t) => t.game === g && !picked.some((p) => p.id === t.id));
+      if (match) {
+        picked.push(match);
+      } else {
+        const fallback = TOURNAMENTS_DATA.find((t) => t.game === g);
+        if (fallback) {
+          picked.push({
+            id: fallback.id,
+            game: fallback.game,
+            status: homeTourneyTab === 'past' ? 'completed' : 'upcoming',
+            title: lang === 'ar' ? fallback.nameAr : fallback.nameEn,
+            dates: fallback.year,
+            prize: fallback.prizePool,
+            url: `#/esports/tournaments/${fallback.game}/${fallback.id}`,
+          });
+        }
+      }
     }
-    const ongoingOrUpcoming = liveTournaments.filter((t) => t.status === 'ongoing' || t.status === 'upcoming');
-    return (ongoingOrUpcoming.length > 0 ? ongoingOrUpcoming : liveTournaments).slice(0, 3);
-  }, [liveTournaments, homeTourneyTab]);
+    return picked.slice(0, 3);
+  }, [liveTournaments, homeTourneyTab, lang]);
 
   const homeMatches = useMemo(() => {
     const todayUpcoming = matchCenter.upcoming.filter((m) => m.isToday);
@@ -127,7 +158,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(9,10,15,0.2) 0%, rgba(9,10,15,0.68) 65%, var(--bg-base) 100%)',
+              theme === 'light'
+                ? 'linear-gradient(180deg, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0.58) 72%, rgba(15,23,42,0.72) 100%)'
+                : 'linear-gradient(180deg, rgba(9,10,15,0.2) 0%, rgba(9,10,15,0.68) 65%, var(--bg-base) 100%)',
           }}
         />
         <div
@@ -135,19 +168,23 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           style={{
             background:
               lang === 'ar'
-                ? 'linear-gradient(270deg, rgba(9,10,15,0.94) 0%, rgba(9,10,15,0.58) 48%, transparent 100%)'
-                : 'linear-gradient(90deg, rgba(9,10,15,0.94) 0%, rgba(9,10,15,0.58) 48%, transparent 100%)',
+                ? theme === 'light'
+                  ? 'linear-gradient(270deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
+                  : 'linear-gradient(270deg, rgba(9,10,15,0.94) 0%, rgba(9,10,15,0.58) 48%, transparent 100%)'
+                : theme === 'light'
+                  ? 'linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
+                  : 'linear-gradient(90deg, rgba(9,10,15,0.94) 0%, rgba(9,10,15,0.58) 48%, transparent 100%)',
           }}
         />
 
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
           <div className="space-y-3 max-w-2xl">
-            <h1 className="text-3xl sm:text-5xl font-black text-white leading-[1.2] tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-black text-white leading-[1.2] tracking-tight drop-shadow-sm">
               {lang === 'ar'
                 ? 'منصتك الاحترافية لأبطال وأدوات وبطولات Riot'
                 : 'Pro Esports Hub for Champions, Items & Leagues'}
             </h1>
-            <p className="text-slate-200 text-sm sm:text-lg leading-relaxed">
+            <p className="text-slate-100 text-sm sm:text-lg leading-relaxed drop-shadow-sm">
               {lang === 'ar'
                 ? 'دليلك السريع لأبطال، أدوات، وبيلدات وايلد ريفت وLoL PC وفالورانت.'
                 : 'Your fast hub for Wild Rift, LoL PC, and Valorant builds, items, and tournaments.'}
@@ -156,86 +193,123 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
           {/* Clean Borderless Search */}
           {onSearchChange && (
-            <div className="max-w-lg space-y-2.5">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (searchQuery.trim() && onSubmitSearch) {
+                  onSubmitSearch(searchQuery.trim());
+                }
+              }}
+              className="max-w-lg space-y-2.5"
+            >
               <div className="relative">
-                <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-4 text-slate-400 pointer-events-none" />
+                <Search
+                  className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
+                  style={{ color: theme === 'light' ? 'var(--text-secondary)' : '#cbd5e1' }}
+                />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
+                  aria-label={lang === 'ar' ? 'ابحث عن بطل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, item, creator, or tournament'}
                   placeholder={
                     lang === 'ar'
-                      ? 'ابحث عن بطل، أداة، صانع بث، أو بطولة...'
-                      : 'Search champion, item, streamer, or tournament...'
+                      ? 'ابحث عن بطل، أداة، صانع محتوى، أو بطولة...'
+                      : 'Search champion, item, creator, or tournament...'
                   }
-                  className="w-full py-3.5 ps-11 pe-4 rounded-xl bg-black/65 backdrop-blur-md border border-white/10 text-white placeholder:text-slate-300 text-sm sm:text-base outline-none focus:border-[#3b82f6] transition-colors"
+                  className="w-full min-h-[48px] py-3.5 ps-11 pe-4 rounded-xl backdrop-blur-md border text-sm sm:text-base outline-none focus:border-[#3b82f6] transition-colors"
+                  style={
+                    theme === 'light'
+                      ? {
+                          backgroundColor: 'var(--bg-surface)',
+                          borderColor: 'var(--border-subtle)',
+                          color: 'var(--text-primary)',
+                        }
+                      : {
+                          backgroundColor: 'rgba(0,0,0,0.65)',
+                          borderColor: 'rgba(255,255,255,0.12)',
+                          color: '#ffffff',
+                        }
+                  }
                 />
               </div>
 
-              {q && (quickMatches.creators.length > 0 || quickMatches.tournaments.length > 0) && (
-                <div className="p-3 rounded-2xl bg-black/80 backdrop-blur-md flex flex-wrap gap-2">
-                  {quickMatches.creators.map((c) => (
-                    <button
-                      key={c.id}
-                      onClick={() => onNavigate('streamers')}
-                      className="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer bg-[#2563eb]/20 text-[#60a5fa]"
+              {q && (searchSuggestions.length > 0 || quickMatches.creators.length > 0 || quickMatches.tournaments.length > 0) && (
+                <div
+                  className="p-3 rounded-2xl backdrop-blur-md border flex flex-wrap items-center gap-2"
+                  style={{
+                    backgroundColor: theme === 'light' ? 'var(--bg-surface)' : 'rgba(9,10,15,0.9)',
+                    borderColor: 'var(--border-subtle)',
+                  }}
+                >
+                  {searchSuggestions.slice(0, 6).map((s) => (
+                    <a
+                      key={s.id}
+                      href={s.href}
+                      className="px-3 py-1.5 min-h-[36px] rounded-full text-xs font-bold inline-flex items-center gap-1.5 bg-[#2563eb]/15 text-[#3b82f6] hover:bg-[#2563eb]/25 transition-colors"
                     >
-                      <Tv className="w-3 h-3" />
-                      <span>{c.name}</span>
-                    </button>
+                      <span>{s.title}</span>
+                    </a>
                   ))}
-                  {quickMatches.tournaments.map((t) => (
+                  {onSubmitSearch && (
                     <button
-                      key={t.id}
-                      onClick={() => onNavigate('esports')}
-                      className="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer bg-[#a78bfa]/20 text-[#c4b5fd]"
+                      type="submit"
+                      className="px-3 py-1.5 min-h-[36px] rounded-full text-xs font-extrabold bg-[#2563eb] text-white cursor-pointer"
                     >
-                      <Trophy className="w-3 h-3" />
-                      <span>{lang === 'ar' ? t.nameAr : t.nameEn}</span>
+                      {lang === 'ar' ? 'عرض كل النتائج ←' : 'All Results →'}
                     </button>
-                  ))}
-                  <button
-                    onClick={() => onNavigate('items')}
-                    className="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer bg-white/10 text-white"
-                  >
-                    <Package className="w-3 h-3" />
-                    <span>{lang === 'ar' ? `الأدوات: "${searchQuery}"` : `Items: "${searchQuery}"`}</span>
-                  </button>
+                  )}
                 </div>
               )}
-            </div>
+            </form>
           )}
 
-          {/* Clean Primary Action Buttons */}
+          {/* Clean Primary Action Links */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <button
-              onClick={() => onNavigate('wild-rift')}
-              className="px-5 py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#3b82f6] text-white font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
+            <a
+              href="#/wild-rift/all"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('wild-rift');
+              }}
+              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#2563eb] hover:bg-[#3b82f6] text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Gamepad2 className="w-4 h-4" />
               <span>{lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}</span>
-            </button>
-            <button
-              onClick={() => onNavigate('lol-pc')}
-              className="px-5 py-2.5 rounded-lg bg-[#8b5cf6] hover:bg-[#a78bfa] text-white font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
+            </a>
+            <a
+              href="#/lol-pc/all"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('lol-pc');
+              }}
+              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#8b5cf6] hover:bg-[#a78bfa] text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Swords className="w-4 h-4" />
               <span>{lang === 'ar' ? 'لول بي سي' : 'LoL PC'}</span>
-            </button>
-            <button
-              onClick={() => onNavigate('valorant')}
-              className="px-5 py-2.5 rounded-lg bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
+            </a>
+            <a
+              href="#/valorant"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('valorant');
+              }}
+              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Crosshair className="w-4 h-4" />
               <span>{lang === 'ar' ? 'فالورانت' : 'Valorant'}</span>
-            </button>
-            <button
-              onClick={() => onNavigate('matches')}
-              className="px-5 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
+            </a>
+            <a
+              href="#/esports/matches"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('matches');
+              }}
+              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Radio className="w-4 h-4 text-red-400" />
               <span>{lang === 'ar' ? 'مباريات اليوم' : "Today's Matches"}</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -372,12 +446,16 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 <Users className="w-5 h-5 text-[#3b82f6]" />
                 <span>{lang === 'ar' ? 'أبرز الفرق' : 'Featured Teams'}</span>
               </h2>
-              <button
-                onClick={() => onNavigate('esports')}
-                className="text-xs sm:text-sm font-extrabold text-[#3b82f6] hover:underline cursor-pointer shrink-0"
+              <a
+                href="#/esports/tournaments/lol-pc"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('esports');
+                }}
+                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-extrabold text-[#3b82f6] hover:underline cursor-pointer shrink-0"
               >
                 {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
-              </button>
+              </a>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {teamsList.map((tm) => {
@@ -385,10 +463,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 const gColor = mainGame === 'valorant' ? '#ff4655' : mainGame === 'wild-rift' ? '#3b82f6' : '#a78bfa';
                 const gLabel = mainGame === 'valorant' ? 'VALORANT' : mainGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
                 return (
-                  <button
+                  <a
                     key={tm.id}
-                    onClick={() => onNavigate('esports')}
-                    className="riot-card px-3.5 py-3 flex items-center gap-3 text-start cursor-pointer"
+                    href={`#/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
+                    className="riot-card px-3.5 py-3 min-h-[60px] flex items-center gap-3 text-start cursor-pointer"
                   >
                     {tm.avatarUrl ? (
                       <img src={tm.avatarUrl} alt={tm.name} className="w-10 h-10 rounded-lg object-cover shrink-0" />
@@ -409,7 +487,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         {gLabel}
                       </div>
                     </div>
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -466,7 +544,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 <ArrowIcon className="w-5 h-5 text-[#a78bfa]" />
               </div>
               <h3 className="text-lg font-black">
-                {lang === 'ar' ? 'أشهر الستريمرز وقنواتهم الرسمية' : 'Top Streamers & Official Channels'}
+                {lang === 'ar' ? 'أشهر صناع المحتوى وقنواتهم الرسمية' : 'Top Creators & Official Channels'}
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
@@ -649,12 +727,16 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {lang === 'ar' ? 'السابقة' : 'Past'}
                   </button>
                 </div>
-                <button
-                  onClick={() => onNavigate('esports')}
-                  className="text-xs font-extrabold text-[#3b82f6] hover:underline cursor-pointer hidden sm:inline"
+                <a
+                  href="#/esports/tournaments/lol-pc"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('esports');
+                  }}
+                  className="min-h-[44px] inline-flex items-center text-xs font-extrabold text-[#3b82f6] hover:underline cursor-pointer"
                 >
                   {lang === 'ar' ? 'كل البطولات ←' : 'All →'}
-                </button>
+                </a>
               </div>
             </div>
 
@@ -684,12 +766,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         ? 'bg-amber-500/15 text-amber-400'
                         : 'bg-zinc-500/15 text-zinc-400';
 
+                  const isInternal = t.url.startsWith('#');
                   return (
                     <a
                       key={t.id}
                       href={t.url}
-                      target="_blank"
-                      rel="noreferrer"
+                      target={isInternal ? undefined : '_blank'}
+                      rel={isInternal ? undefined : 'noreferrer'}
                       className="riot-card p-4 flex flex-col justify-between gap-3 transition-all group hover:-translate-y-0.5 relative overflow-hidden"
                       style={{ borderInlineStart: `3px solid ${gameColor}` }}
                     >
@@ -711,10 +794,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       </div>
 
                       <div className="flex items-center justify-between gap-2 text-xs pt-2" style={{ color: 'var(--text-secondary)' }}>
-                        <span className="truncate">{t.dates || 'TBA'}</span>
+                        <span className="truncate">{(t.dates || 'TBA').replace(/—|→/g, '–')}</span>
                         <div className="flex items-center gap-1.5 shrink-0">
                           {t.prize && <span className="text-[#3b82f6] font-extrabold">{t.prize}</span>}
-                          <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100" />
+                          {!isInternal && <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100" />}
                         </div>
                       </div>
                     </a>
@@ -757,12 +840,16 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </button>
             </div>
 
-            <button
-              onClick={() => onNavigate(homeNewsTab === 'patches' ? 'wild-rift' : 'leaks')}
-              className="text-xs font-extrabold text-[#3b82f6] hover:underline cursor-pointer"
+            <a
+              href={homeNewsTab === 'patches' ? '#/wild-rift/all' : '#/leaks'}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(homeNewsTab === 'patches' ? 'wild-rift' : 'leaks');
+              }}
+              className="min-h-[44px] inline-flex items-center text-xs font-extrabold text-[#3b82f6] hover:underline cursor-pointer"
             >
               {lang === 'ar' ? 'عرض الكل ←' : 'View All →'}
-            </button>
+            </a>
           </div>
 
           {homeNewsTab === 'patches' ? (

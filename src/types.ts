@@ -1,6 +1,20 @@
 export type Lang = 'ar' | 'en';
 
-export type NavSection = 'home' | 'wild-rift' | 'lol-pc' | 'items' | 'valorant' | 'leaks' | 'esports' | 'matches' | 'streamers';
+export type NavSection =
+  | 'home'
+  | 'wild-rift'
+  | 'lol-pc'
+  | 'items'
+  | 'valorant'
+  | 'leaks'
+  | 'esports'
+  | 'matches'
+  | 'streamers'
+  | 'search'
+  | 'about'
+  | 'contact'
+  | 'privacy'
+  | 'not-found';
 
 export type MobaLane = 'all' | 'top' | 'jungle' | 'mid' | 'adc' | 'support';
 

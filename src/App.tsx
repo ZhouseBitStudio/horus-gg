@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { HomeOverview } from './components/HomeOverview';
+import { GlobalSearchView, buildGlobalSearchMatches } from './components/GlobalSearchView';
 import { MOBA_BUILDS, PRO_TRICKS } from './data/buildsData';
 import { INITIAL_CREATORS } from './data/creatorsData';
 import { CROSSHAIR_PRESETS, VALORANT_SETUPS, VALORANT_TRICKS } from './data/valorantData';
@@ -40,12 +41,29 @@ function getHashParts(): string[] {
   return window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
 }
 
-const VALID_SECTIONS: NavSection[] = ['home', 'wild-rift', 'lol-pc', 'items', 'valorant', 'leaks', 'esports', 'matches', 'streamers'];
+const VALID_SECTIONS: NavSection[] = [
+  'home',
+  'wild-rift',
+  'lol-pc',
+  'items',
+  'valorant',
+  'leaks',
+  'esports',
+  'matches',
+  'streamers',
+  'search',
+  'about',
+  'contact',
+  'privacy',
+];
 
 function resolveSectionFromParts(parts: string[]): NavSection {
+  if (parts.length === 0) return 'home';
+  if (parts[0] === 'tools') return 'items';
+  if (parts[0] === 'matches') return 'matches';
   if (parts[0] === 'esports' && parts[1] === 'matches') return 'matches';
   const first = parts[0] as NavSection;
-  return VALID_SECTIONS.includes(first) ? first : 'home';
+  return VALID_SECTIONS.includes(first) ? first : 'not-found';
 }
 
 export function App() {
@@ -78,7 +96,17 @@ export function App() {
       return 'dark';
     }
   });
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => {
+    const parts = getHashParts();
+    if (parts[0] === 'search' && parts[1]) {
+      try {
+        return decodeURIComponent(parts.slice(1).join('/'));
+      } catch {
+        return parts.slice(1).join('/');
+      }
+    }
+    return '';
+  });
   const [showSavedOnly, setShowSavedOnly] = useState(false);
 
   const [liveVersion, setLiveVersion] = useState('16.24.1');
@@ -228,12 +256,60 @@ export function App() {
     });
   }, [allCreators, q]);
 
+  const searchSuggestions = useMemo(
+    () => buildGlobalSearchMatches(searchQuery, lang, allChampions, allItems, allAgents, allCreators, 8),
+    [searchQuery, lang, allChampions, allItems, allAgents, allCreators]
+  );
+
+  useEffect(() => {
+    const titles: Record<NavSection, { ar: string; en: string }> = {
+      home: { ar: 'HORUS GG | حورس GG — منصة الإيسبورتس والألعاب', en: 'HORUS GG — Esports & Gaming Hub' },
+      'wild-rift': { ar: 'أبطال وايلد ريفت وبيلداتهم | HORUS GG', en: 'Wild Rift Champions & Builds | HORUS GG' },
+      'lol-pc': { ar: 'أبطال LoL PC وبيلداتهم | HORUS GG', en: 'League of Legends Champions & Builds | HORUS GG' },
+      items: { ar: 'موسوعة الأدوات | HORUS GG', en: 'Items Encyclopedia | HORUS GG' },
+      valorant: { ar: 'عملاء وأسلحة فالورانت | HORUS GG', en: 'VALORANT Agents & Weapons | HORUS GG' },
+      leaks: { ar: 'التسريبات والتحديثات القادمة | HORUS GG', en: 'Upcoming Leaks & Updates | HORUS GG' },
+      esports: { ar: 'البطولات والفرق | HORUS GG', en: 'Esports Tournaments & Teams | HORUS GG' },
+      matches: { ar: 'مباريات اليوم والبث المباشر | HORUS GG', en: 'Today Matches & Live Streams | HORUS GG' },
+      streamers: { ar: 'صناع المحتوى | HORUS GG', en: 'Content Creators | HORUS GG' },
+      search: { ar: searchQuery ? `نتائج البحث: ${searchQuery} | HORUS GG` : 'البحث الشامل | HORUS GG', en: searchQuery ? `Search: ${searchQuery} | HORUS GG` : 'Global Search | HORUS GG' },
+      about: { ar: 'عن الموقع | HORUS GG', en: 'About | HORUS GG' },
+      contact: { ar: 'تواصل معنا | HORUS GG', en: 'Contact Us | HORUS GG' },
+      privacy: { ar: 'سياسة الخصوصية | HORUS GG', en: 'Privacy Policy | HORUS GG' },
+      'not-found': { ar: 'الصفحة غير موجودة (404) | HORUS GG', en: 'Page Not Found (404) | HORUS GG' },
+    };
+    const t = titles[activeSection] || titles.home;
+    document.title = lang === 'ar' ? t.ar : t.en;
+  }, [activeSection, lang, searchQuery]);
+
   useEffect(() => {
     const syncFromHash = () => {
       const parts = getHashParts();
-      const first = parts[0] as NavSection;
-      if (VALID_SECTIONS.includes(first)) {
-        setActiveSection(resolveSectionFromParts(parts));
+      const first = parts[0] as string | undefined;
+      if (first === 'tools') {
+        const next = `#/items/${itemsGame}`;
+        window.history.replaceState(null, '', next);
+        setActiveSection('items');
+        setItemSlug(undefined);
+        return;
+      }
+      if (first === 'matches') {
+        window.history.replaceState(null, '', '#/esports/matches');
+        setActiveSection('matches');
+        setItemSlug(undefined);
+        return;
+      }
+      setActiveSection(resolveSectionFromParts(parts));
+      if (first === 'search') {
+        if (parts[1]) {
+          try {
+            setSearchQuery(decodeURIComponent(parts.slice(1).join('/')));
+          } catch {
+            setSearchQuery(parts.slice(1).join('/'));
+          }
+        }
+        setItemSlug(undefined);
+        return;
       }
       if (first === 'items') {
         setItemsGame(parts[1] === 'lol-pc' ? 'lol-pc' : 'wild-rift');
@@ -251,27 +327,41 @@ export function App() {
         setItemSlug(undefined);
       }
     };
+    syncFromHash();
     window.addEventListener('hashchange', syncFromHash);
     window.addEventListener('popstate', syncFromHash);
     return () => {
       window.removeEventListener('hashchange', syncFromHash);
       window.removeEventListener('popstate', syncFromHash);
     };
-  }, []);
+  }, [itemsGame]);
 
   const handleSelectSection = (section: NavSection) => {
     if (section === 'wild-rift' || section === 'lol-pc') {
       setItemsGame(section);
     }
     setActiveSection(section);
-    if (section === 'items') {
+    if (section === 'wild-rift' || section === 'lol-pc') {
+      window.location.hash = `#/${section}/all`;
+    } else if (section === 'items') {
       window.location.hash = `#/items/${itemsGame}`;
     } else if (section === 'matches') {
       window.location.hash = '#/esports/matches';
+    } else if (section === 'search') {
+      window.location.hash = searchQuery.trim() ? `#/search/${encodeURIComponent(searchQuery.trim())}` : '#/search';
     } else {
       window.location.hash = `#/${section}`;
     }
     setNavResetNonce((n) => n + 1);
+  };
+
+  const handleSubmitSearch = (qText: string) => {
+    const clean = qText.trim();
+    if (!clean) return;
+    setSearchQuery(clean);
+    setActiveSection('search');
+    window.location.hash = `#/search/${encodeURIComponent(clean)}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const backdropGame: 'wild-rift' | 'lol-pc' | 'valorant' | null =
@@ -293,6 +383,8 @@ export function App() {
       onSelectSection={handleSelectSection}
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
+      onSubmitSearch={handleSubmitSearch}
+      searchSuggestions={searchSuggestions}
       lang={lang}
       onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
       theme={theme}
@@ -317,10 +409,125 @@ export function App() {
             totalChampionsCount={allChampions.length}
             totalAgentsCount={allAgents.length}
             creators={allCreators}
+            onNavigate={handleSelectSection}
             searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onSubmitSearch={handleSubmitSearch}
+            searchSuggestions={searchSuggestions}
+            theme={theme}
+          />
+        )}
+
+        {activeSection === 'search' && (
+          <GlobalSearchView
+            query={searchQuery}
+            lang={lang}
+            allChampions={allChampions}
+            allItems={allItems}
+            allAgents={allAgents}
+            creators={allCreators}
             onSearchChange={setSearchQuery}
             onNavigate={handleSelectSection}
           />
+        )}
+
+        {activeSection === 'not-found' && (
+          <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-5">
+            <div className="text-6xl font-display font-black text-[#3b82f6]">404</div>
+            <h1 className="text-2xl sm:text-3xl font-black">
+              {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page Not Found'}
+            </h1>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar'
+                ? 'الرابط الذي طلبته غير صحيح أو تم نقله. يمكنك العودة للرئيسية أو استخدام البحث للوصول لأي بطل أو أداة أو بطولة.'
+                : 'The requested URL does not exist or has been moved. Return to home or use search to find champions, items, or tournaments.'}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a
+                href="#/home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectSection('home');
+                }}
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[#2563eb] hover:bg-[#3b82f6] text-white font-extrabold text-sm inline-flex items-center justify-center"
+              >
+                {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
+              </a>
+              <a
+                href="#/esports/tournaments/lol-pc"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectSection('esports');
+                }}
+                className="px-6 py-3 min-h-[44px] rounded-full font-extrabold text-sm inline-flex items-center justify-center"
+                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              >
+                {lang === 'ar' ? 'تصفح البطولات' : 'Browse Tournaments'}
+              </a>
+            </div>
+          </div>
+        )}
+
+        {(activeSection === 'about' || activeSection === 'contact' || activeSection === 'privacy') && (
+          <div className="max-w-[820px] mx-auto px-4 sm:px-6 py-12 space-y-6">
+            <a
+              href="#/home"
+              onClick={(e) => {
+                e.preventDefault();
+                handleSelectSection('home');
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold"
+              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            >
+              {lang === 'ar' ? '← العودة للرئيسية' : '← Back to Home'}
+            </a>
+            <div className="riot-panel p-6 sm:p-8 space-y-4">
+              <h1 className="text-2xl font-black">
+                {activeSection === 'about'
+                  ? lang === 'ar'
+                    ? 'عن منصة HORUS GG'
+                    : 'About HORUS GG'
+                  : activeSection === 'contact'
+                    ? lang === 'ar'
+                      ? 'تواصل معنا'
+                      : 'Contact Us'
+                    : lang === 'ar'
+                      ? 'سياسة الخصوصية'
+                      : 'Privacy Policy'}
+              </h1>
+              {activeSection === 'about' && (
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {lang === 'ar'
+                    ? 'HORUS GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والبيلدات والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
+                    : 'HORUS GG is a bilingual esports and gaming platform dedicated to League of Legends PC, Wild Rift, and VALORANT—providing champion builds, items, live tournaments, matches, and content creators.'}
+                </p>
+              )}
+              {activeSection === 'contact' && (
+                <div className="space-y-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  <p>
+                    {lang === 'ar'
+                      ? 'للاقتراحات، إضافة صانع محتوى، أو الإبلاغ عن خطأ، يمكنك التواصل معنا مباشرة عبر واتساب:'
+                      : 'For suggestions, creator submissions, or bug reports, reach out directly on WhatsApp:'}
+                  </p>
+                  <a
+                    href="https://wa.me/201005130715"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#2563eb] text-white font-extrabold text-sm"
+                  >
+                    {lang === 'ar' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
+                  </a>
+                </div>
+              )}
+              {activeSection === 'privacy' && (
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {lang === 'ar'
+                    ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك فقط (مثل اللغة المختارة، الوضع الليلي أو النهاري، وقائمة المفضلة) ولا يجمع أو يبيع أي بيانات شخصية.'
+                    : 'HORUS GG stores your preferences locally in your browser only (language, theme, and favorites) and does not collect or sell personal data.'}
+                </p>
+              )}
+            </div>
+          </div>
         )}
 
         {(activeSection === 'wild-rift' || activeSection === 'lol-pc') && (
@@ -471,22 +678,70 @@ export function App() {
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div
-          className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+          className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 space-y-6 text-xs"
           style={{ color: 'var(--text-secondary)' }}
         >
-          <div>
-            <span className="font-display font-bold" style={{ color: 'var(--text-primary)' }}>
-              HORUS GG
-            </span>{' '}
-            —{' '}
-            {lang === 'ar'
-              ? 'منصة الإيسبورتس: الأبطال، القصص، التسريبات، البطولات والستريمرز'
-              : 'Esports Platform: Champions, Lore, Leaks, Tournaments & Creators'}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="space-y-2">
+              <div className="font-display font-black text-base tracking-wider" style={{ color: 'var(--text-primary)' }}>
+                HORUS <span className="text-[#3b82f6]">GG</span>
+              </div>
+              <p className="leading-relaxed">
+                {lang === 'ar'
+                  ? 'منصة الإيسبورتس والألعاب: الأبطال، البيلدات، الأدوات، البطولات، وصناع المحتوى.'
+                  : 'Esports & Gaming Platform: Champions, Builds, Items, Tournaments & Content Creators.'}
+              </p>
+            </div>
+            <div className="space-y-2">
+              <div className="font-extrabold text-xs" style={{ color: 'var(--text-primary)' }}>
+                {lang === 'ar' ? 'الأقسام الرئيسية' : 'Quick Links'}
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                <a href="#/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}
+                </a>
+                <a href="#/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'لول بي سي' : 'LoL PC'}
+                </a>
+                <a href="#/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'الأدوات' : 'Items'}
+                </a>
+                <a href="#/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'فالورانت' : 'VALORANT'}
+                </a>
+                <a href="#/esports/tournaments/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'البطولات' : 'Tournaments'}
+                </a>
+                <a href="#/streamers/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
+                </a>
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="font-extrabold text-xs" style={{ color: 'var(--text-primary)' }}>
+                {lang === 'ar' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                <a href="#/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'عن الموقع' : 'About'}
+                </a>
+                <a href="#/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'تواصل معنا' : 'Contact'}
+                </a>
+                <a href="#/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[#3b82f6] py-1">
+                  {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
+                </a>
+                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#3b82f6] py-1">
+                  WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
-          <div className="text-[11px]">
-            {lang === 'ar'
-              ? `HORUS GG • التحديث ${liveVersion}`
-              : `HORUS GG • Patch ${liveVersion}`}
+          <div className="pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div>HORUS GG © 2026</div>
+            <div>
+              {lang === 'ar' ? `التحديث ${liveVersion}` : `Patch ${liveVersion}`}
+            </div>
           </div>
         </div>
       </footer>
