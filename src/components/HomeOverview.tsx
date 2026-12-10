@@ -75,7 +75,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   }, []);
 
   const streamersList = useMemo(() => creators.filter((c) => c.kind !== 'team'), [creators]);
-  const teamsList = useMemo(() => creators.filter((c) => c.kind === 'team').slice(0, 6), [creators]);
+  const teamsList = useMemo(() => {
+    const allTeams = creators.filter((c) => c.kind === 'team');
+    const priorityIds = ['creator-nigma', 'creator-kr-t1', 'creator-falcons', 'creator-geekay', 'creator-losratones', 'creator-anubis'];
+    const prioritized = priorityIds
+      .map((id) => allTeams.find((t) => t.id === id))
+      .filter((t): t is CreatorProfile => Boolean(t));
+    const rest = allTeams.filter((t) => !priorityIds.includes(t.id));
+    return [...prioritized, ...rest].slice(0, 6);
+  }, [creators]);
   const featuredStreamers = useMemo(() => streamersList.filter((c) => c.featured).slice(0, 7), [streamersList]);
   const homeDisplayedTournaments = useMemo(() => {
     if (homeTourneyTab === 'past') {
@@ -237,7 +245,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
                   <Users className="w-5 h-5 text-[#f59e0b]" />
-                  <span>{lang === 'ar' ? 'أبرز الفرق المشاركة' : 'Featured Esports Teams'}</span>
+                  <span>{lang === 'ar' ? 'أبرز الفرق' : 'Featured Teams'}</span>
                 </h2>
                 <button
                   onClick={() => onNavigate('esports')}
@@ -358,19 +366,22 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       <h3 className="text-2xl font-black text-white">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
                       <p className="text-xs sm:text-sm text-slate-200 mt-1">{lang === 'ar' ? g.subAr : g.subEn}</p>
                     </div>
-                    {/* Game-Specific Quick Shortcuts */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
+                    {/* Game-Specific Clean Inline Links (Not Pill Buttons) */}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 border-t border-white/15 text-xs font-bold text-slate-200">
                       {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            window.location.hash = `#/items/${g.id}`;
-                          }}
-                          className="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md cursor-pointer transition-colors"
-                        >
-                          {lang === 'ar' ? 'الأدوات' : 'Items'}
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              window.location.hash = `#/items/${g.id}`;
+                            }}
+                            className="hover:text-[#f59e0b] hover:underline cursor-pointer transition-colors"
+                          >
+                            {lang === 'ar' ? 'الأدوات' : 'Items'}
+                          </button>
+                          <span className="text-white/30">•</span>
+                        </>
                       )}
                       <button
                         type="button"
@@ -378,17 +389,18 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           e.stopPropagation();
                           window.location.hash = `#/esports/tournaments/${g.id}`;
                         }}
-                        className="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md cursor-pointer transition-colors"
+                        className="hover:text-[#f59e0b] hover:underline cursor-pointer transition-colors"
                       >
                         {lang === 'ar' ? 'البطولات والفرق' : 'Esports'}
                       </button>
+                      <span className="text-white/30">•</span>
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           window.location.hash = `#/streamers/${g.id}`;
                         }}
-                        className="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md cursor-pointer transition-colors"
+                        className="hover:text-[#f59e0b] hover:underline cursor-pointer transition-colors"
                       >
                         {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
                       </button>

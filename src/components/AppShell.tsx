@@ -97,7 +97,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             src={activeBackdrop.img}
             alt=""
             className={`w-full h-full object-cover object-top transition-opacity duration-500 ${
-              theme === 'dark' ? 'opacity-[0.16]' : 'opacity-[0.07]'
+              theme === 'dark' ? 'opacity-[0.22]' : 'opacity-[0.09]'
             }`}
           />
           <div className="absolute inset-0" style={{ background: activeBackdrop.glow }} />
@@ -105,7 +105,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, transparent 0%, var(--bg-base) 82%)',
+                'linear-gradient(180deg, transparent 0%, var(--bg-base) 90%)',
             }}
           />
         </div>

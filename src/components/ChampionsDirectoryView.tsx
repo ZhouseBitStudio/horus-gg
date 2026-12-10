@@ -1153,26 +1153,27 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               ? `بيانات رسمية من Riot لـ ${filteredChampions.length} بطل — اضغط على أي بطل لعرض القصة، السكيلات، السكينات والبيلدات`
               : `Official Riot roster (${filteredChampions.length} champions) — click any champion for lore, skills, skins & multi-builds`}
           </p>
-          <div className="flex flex-wrap items-center gap-2 mt-3">
+          <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs sm:text-sm font-extrabold">
             <button
               type="button"
               onClick={() => {
                 window.location.hash = `#/esports/tournaments/${game}`;
               }}
-              className="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
-              style={{ backgroundColor: 'var(--bg-surface)', color: accent }}
+              className="hover:underline cursor-pointer transition-colors"
+              style={{ color: accent }}
             >
               {lang === 'ar'
                 ? `بطولات وفرق ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'} ←`
                 : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Esports →`}
             </button>
+            <span style={{ color: 'var(--border-subtle)' }}>|</span>
             <button
               type="button"
               onClick={() => {
                 window.location.hash = `#/streamers/${game}`;
               }}
-              className="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
-              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              className="hover:underline cursor-pointer transition-colors"
+              style={{ color: 'var(--text-primary)' }}
             >
               {lang === 'ar'
                 ? `صناع محتوى ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'} ←`
