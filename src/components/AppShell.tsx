@@ -242,6 +242,28 @@ export const AppShell: React.FC<AppShellProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Mobile Top Search Row (Always visible in top header without crowding icons) */}
+        <div className="lg:hidden px-4 pb-3">
+          <div className="relative">
+            <Search
+              className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
+              style={{ color: 'var(--text-secondary)' }}
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder={lang === 'ar' ? 'ابحث عن بطل، أداة، ستريمر، أو بطولة...' : 'Search champion, item, streamer...'}
+              className="w-full text-sm py-2.5 ps-10 pe-4 rounded-xl outline-none border"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+              }}
+            />
+          </div>
+        </div>
       </header>
 
       {/* Mobile Side Drawer (Classic Slide-Over Sidebar from the Menu button side) */}
