@@ -77,7 +77,22 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     }
   }, [mode, mainTab]);
   const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>('live');
-  const [gameFilter, setGameFilter] = useState<'wild-rift' | 'lol-pc' | 'valorant'>('lol-pc');
+  const [gameFilter, setGameFilter] = useState<'wild-rift' | 'lol-pc' | 'valorant'>(() => {
+    const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const hashGame = mode === 'streamers' ? parts[1] : parts[2];
+    if (hashGame === 'wild-rift' || hashGame === 'lol-pc' || hashGame === 'valorant') {
+      return hashGame;
+    }
+    try {
+      const saved = localStorage.getItem(`horus_game_${mode}`);
+      if (saved === 'wild-rift' || saved === 'lol-pc' || saved === 'valorant') {
+        return saved;
+      }
+    } catch {
+      // ignore
+    }
+    return 'lol-pc';
+  });
   const userPickedGameRef = React.useRef(false);
   const [scopeFilter, setScopeFilter] = useState<'all' | 'global' | 'mena' | 'regional'>('all');
   const [platformFilter, setPlatformFilter] = useState<'all' | StreamPlatform>('all');
@@ -99,13 +114,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         setMatchCenter(data);
         if (data.live.length === 0 && data.upcoming.length > 0) {
           setMatchSubTab('upcoming');
-        }
-        if (!userPickedGameRef.current) {
-          const lolLive = data.live.filter((m) => m.game === 'lol-pc').length;
-          const valLive = data.live.filter((m) => m.game === 'valorant').length;
-          if (lolLive === 0 && valLive > 0) {
-            setGameFilter('valorant');
-          }
         }
       }
     });
@@ -138,13 +146,18 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   }, [liveTournamentsFeed, gameFilter, tourneyFeedTab, localEsportsSearch]);
 
   React.useEffect(() => {
+    try {
+      localStorage.setItem(`horus_game_${mode}`, gameFilter);
+    } catch {
+      // ignore
+    }
     if (!activeProfile) {
-      const nextHash = mode === 'streamers' ? '#/streamers' : `#/esports/${mainTab}`;
+      const nextHash = mode === 'streamers' ? `#/streamers/${gameFilter}` : `#/esports/${mainTab}/${gameFilter}`;
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, '', nextHash);
       }
     }
-  }, [mainTab, activeProfile, mode]);
+  }, [mainTab, activeProfile, mode, gameFilter]);
 
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
