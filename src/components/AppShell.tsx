@@ -158,7 +158,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               onClick={onToggleTheme}
               title={lang === 'ar' ? 'تبديل الوضع الليلي / النهاري' : 'Dark / Light Mode'}
-              className="hidden sm:flex p-2 rounded-full cursor-pointer transition-colors shrink-0"
+              className="p-2 rounded-full cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text-primary)',
@@ -169,7 +169,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <button
               onClick={onToggleLang}
-              className="hidden sm:flex px-3 py-2 rounded-full text-xs font-bold items-center gap-1.5 cursor-pointer shrink-0"
+              className="px-2.5 sm:px-3 py-2 rounded-full text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text-primary)',
@@ -191,10 +191,10 @@ export const AppShell: React.FC<AppShellProps> = ({
               <span className="font-display">{savedCount}</span>
             </button>
 
-            {/* Mobile Dropdown Menu Toggle */}
+            {/* Mobile Side Drawer Toggle */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              onClick={() => setMobileMenuOpen(true)}
               aria-label={lang === 'ar' ? 'القائمة' : 'Menu'}
               className="lg:hidden p-2 rounded-full cursor-pointer transition-colors shrink-0"
               style={{
@@ -202,77 +202,87 @@ export const AppShell: React.FC<AppShellProps> = ({
                 color: mobileMenuOpen ? '#090a0f' : 'var(--text-primary)',
               }}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              <Menu className="w-4 h-4" />
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div
-            className="lg:hidden border-t px-4 py-4 space-y-4 shadow-2xl"
-            style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
+      {/* Mobile Side Drawer (Classic Slide-Over Sidebar) */}
+      {mobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-start"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <aside
+            className="w-72 max-w-[82vw] h-full p-5 flex flex-col justify-between shadow-2xl overflow-y-auto"
+            style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}
+            onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid grid-cols-2 gap-2">
-              {navItems.map((item) => {
-                const active = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      onSelectSection(item.id);
-                      setMobileMenuOpen(false);
-                    }}
-                    className="px-4 py-3 rounded-xl flex items-center gap-2.5 text-sm font-extrabold cursor-pointer transition-colors text-start"
-                    style={{
-                      backgroundColor: active ? 'var(--gold)' : 'var(--bg-surface)',
-                      color: active ? '#090a0f' : 'var(--text-primary)',
-                    }}
-                  >
-                    {item.icon}
-                    <span className="truncate">{lang === 'ar' ? item.labelAr : item.labelEn}</span>
-                  </button>
-                );
-              })}
+            <div className="space-y-5">
+              <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                <div className="flex items-center gap-2.5">
+                  <img src="/logo.png" alt="HORUS GG" className="w-8 h-8 rounded-lg object-cover" />
+                  <span className="font-display font-black text-base tracking-wider uppercase">
+                    HORUS <span className="text-[#f59e0b]">GG</span>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-full hover:bg-white/10 cursor-pointer"
+                  aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <nav className="flex flex-col gap-1.5">
+                {navItems.map((item) => {
+                  const active = activeSection === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        onSelectSection(item.id);
+                        setMobileMenuOpen(false);
+                      }}
+                      className="w-full px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-extrabold cursor-pointer transition-colors text-start"
+                      style={{
+                        backgroundColor: active ? 'var(--gold)' : 'transparent',
+                        color: active ? '#090a0f' : 'var(--text-primary)',
+                      }}
+                    >
+                      {item.icon}
+                      <span>{lang === 'ar' ? item.labelAr : item.labelEn}</span>
+                    </button>
+                  );
+                })}
+              </nav>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-              <button
-                onClick={onToggleTheme}
-                className="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-              >
-                {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-[#f59e0b]" /> : <Moon className="w-3.5 h-3.5" />}
-                <span>{theme === 'dark' ? (lang === 'ar' ? 'الوضع النهاري' : 'Light') : (lang === 'ar' ? 'الوضع الليلي' : 'Dark')}</span>
-              </button>
-
-              <button
-                onClick={onToggleLang}
-                className="flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-              >
-                <Globe className="w-3.5 h-3.5 text-[#f59e0b]" />
-                <span>{lang === 'ar' ? 'English' : 'عربي'}</span>
-              </button>
-
+            <div className="pt-4 border-t space-y-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
               <button
                 onClick={() => {
                   onToggleSavedOnly();
                   setMobileMenuOpen(false);
                 }}
-                className="py-2 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-between cursor-pointer"
                 style={{
                   backgroundColor: showSavedOnly ? 'rgba(245, 158, 11, 0.2)' : 'var(--bg-surface)',
                   color: showSavedOnly ? '#f59e0b' : 'var(--text-primary)',
                 }}
               >
-                <Bookmark className="w-3.5 h-3.5" fill={showSavedOnly ? 'currentColor' : 'none'} />
+                <span className="flex items-center gap-2">
+                  <Bookmark className="w-4 h-4" fill={showSavedOnly ? 'currentColor' : 'none'} />
+                  <span>{lang === 'ar' ? 'المفضلة' : 'Favorites'}</span>
+                </span>
                 <span className="font-display">{savedCount}</span>
               </button>
             </div>
-          </div>
-        )}
-      </header>
+          </aside>
+        </div>
+      )}
 
       <main className="flex-1">{children}</main>
 

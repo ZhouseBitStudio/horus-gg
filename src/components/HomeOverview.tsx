@@ -230,6 +230,28 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       </section>
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-12 sm:space-y-14">
+        {/* Quick Access Bar for All Sections right on Home */}
+        <section className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 pt-2">
+          {[
+            { id: 'wild-rift' as NavSection, ar: 'وايلد ريفت', en: 'Wild Rift', icon: <Gamepad2 className="w-4 h-4 text-[#f59e0b]" /> },
+            { id: 'lol-pc' as NavSection, ar: 'لول بي سي', en: 'LoL PC', icon: <Swords className="w-4 h-4 text-[#a78bfa]" /> },
+            { id: 'items' as NavSection, ar: 'الأدوات', en: 'Items', icon: <Package className="w-4 h-4 text-[#f59e0b]" /> },
+            { id: 'valorant' as NavSection, ar: 'فاليورنت', en: 'Valorant', icon: <Crosshair className="w-4 h-4 text-[#ff4655]" /> },
+            { id: 'esports' as NavSection, ar: 'البطولات والفرق', en: 'Esports', icon: <Trophy className="w-4 h-4 text-[#f59e0b]" /> },
+            { id: 'streamers' as NavSection, ar: 'صناع المحتوى', en: 'Streamers', icon: <Tv className="w-4 h-4 text-[#a78bfa]" /> },
+            { id: 'leaks' as NavSection, ar: 'التسريبات', en: 'Leaks', icon: <Radio className="w-4 h-4 text-[#f59e0b]" /> },
+          ].map((item) => (
+            <button
+              key={item.id}
+              onClick={() => onNavigate(item.id)}
+              className="riot-card px-3.5 py-3 flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold cursor-pointer hover:-translate-y-0.5 transition-transform"
+            >
+              {item.icon}
+              <span className="truncate">{lang === 'ar' ? item.ar : item.en}</span>
+            </button>
+          ))}
+        </section>
+
         {/* 2. Quick Featured Teams Strip + Three Game Portals */}
         <section className="space-y-6">
           {teamsList.length > 0 && (
