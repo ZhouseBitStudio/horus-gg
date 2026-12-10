@@ -246,10 +246,10 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       </header>
 
-      {/* Mobile Side Drawer (Classic Slide-Over Sidebar) */}
+      {/* Mobile Side Drawer (Classic Slide-Over Sidebar from the Menu button side) */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-start"
+          className="lg:hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end"
           onClick={() => setMobileMenuOpen(false)}
         >
           <aside

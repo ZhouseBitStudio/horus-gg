@@ -230,28 +230,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       </section>
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-12 sm:space-y-14">
-        {/* Quick Access Bar for All Sections right on Home */}
-        <section className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 pt-2">
-          {[
-            { id: 'wild-rift' as NavSection, ar: 'وايلد ريفت', en: 'Wild Rift', icon: <Gamepad2 className="w-4 h-4 text-[#f59e0b]" /> },
-            { id: 'lol-pc' as NavSection, ar: 'لول بي سي', en: 'LoL PC', icon: <Swords className="w-4 h-4 text-[#a78bfa]" /> },
-            { id: 'items' as NavSection, ar: 'الأدوات', en: 'Items', icon: <Package className="w-4 h-4 text-[#f59e0b]" /> },
-            { id: 'valorant' as NavSection, ar: 'فاليورنت', en: 'Valorant', icon: <Crosshair className="w-4 h-4 text-[#ff4655]" /> },
-            { id: 'esports' as NavSection, ar: 'البطولات والفرق', en: 'Esports', icon: <Trophy className="w-4 h-4 text-[#f59e0b]" /> },
-            { id: 'streamers' as NavSection, ar: 'صناع المحتوى', en: 'Streamers', icon: <Tv className="w-4 h-4 text-[#a78bfa]" /> },
-            { id: 'leaks' as NavSection, ar: 'التسريبات', en: 'Leaks', icon: <Radio className="w-4 h-4 text-[#f59e0b]" /> },
-          ].map((item) => (
-            <button
-              key={item.id}
-              onClick={() => onNavigate(item.id)}
-              className="riot-card px-3.5 py-3 flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold cursor-pointer hover:-translate-y-0.5 transition-transform"
-            >
-              {item.icon}
-              <span className="truncate">{lang === 'ar' ? item.ar : item.en}</span>
-            </button>
-          ))}
-        </section>
-
         {/* 2. Prominent Featured Esports Teams + Three Game Portals */}
         <section className="space-y-6">
           {teamsList.length > 0 && (
@@ -344,10 +322,18 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 tag: 'TACTICAL FPS',
               },
             ].map((g) => (
-              <button
+              <div
                 key={g.id}
                 onClick={() => onNavigate(g.id)}
-                className="group relative h-64 rounded-3xl overflow-hidden text-start cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onNavigate(g.id);
+                  }
+                }}
+                className="group relative min-h-[280px] rounded-3xl overflow-hidden text-start cursor-pointer transition-transform duration-300 hover:-translate-y-1"
                 style={{ backgroundColor: '#0f141e' }}
               >
                 <img
@@ -356,8 +342,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover object-top opacity-75 group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06080d] via-[#06080d]/45 to-transparent" />
-                <div className="relative z-10 h-full p-6 flex flex-col justify-between">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06080d] via-[#06080d]/55 to-transparent" />
+                <div className="relative z-10 h-full p-6 flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between">
                     <span
                       className="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-black/60 backdrop-blur-md"
@@ -367,12 +353,49 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     </span>
                     <ArrowIcon className="w-5 h-5 text-white/75 group-hover:text-white transition-colors" />
                   </div>
-                  <div>
-                    <h3 className="text-2xl font-black text-white">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
-                    <p className="text-xs sm:text-sm text-slate-300 mt-1">{lang === 'ar' ? g.subAr : g.subEn}</p>
+                  <div className="space-y-3">
+                    <div>
+                      <h3 className="text-2xl font-black text-white">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
+                      <p className="text-xs sm:text-sm text-slate-200 mt-1">{lang === 'ar' ? g.subAr : g.subEn}</p>
+                    </div>
+                    {/* Game-Specific Quick Shortcuts */}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            window.location.hash = `#/items/${g.id}`;
+                          }}
+                          className="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md cursor-pointer transition-colors"
+                        >
+                          {lang === 'ar' ? 'الأدوات' : 'Items'}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          window.location.hash = `#/esports/tournaments/${g.id}`;
+                        }}
+                        className="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md cursor-pointer transition-colors"
+                      >
+                        {lang === 'ar' ? 'البطولات والفرق' : 'Esports'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          window.location.hash = `#/streamers/${g.id}`;
+                        }}
+                        className="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md cursor-pointer transition-colors"
+                      >
+                        {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         </section>

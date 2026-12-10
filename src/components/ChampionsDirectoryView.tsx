@@ -1153,6 +1153,32 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               ? `بيانات رسمية من Riot لـ ${filteredChampions.length} بطل — اضغط على أي بطل لعرض القصة، السكيلات، السكينات والبيلدات`
               : `Official Riot roster (${filteredChampions.length} champions) — click any champion for lore, skills, skins & multi-builds`}
           </p>
+          <div className="flex flex-wrap items-center gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => {
+                window.location.hash = `#/esports/tournaments/${game}`;
+              }}
+              className="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
+              style={{ backgroundColor: 'var(--bg-surface)', color: accent }}
+            >
+              {lang === 'ar'
+                ? `بطولات وفرق ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'} ←`
+                : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Esports →`}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                window.location.hash = `#/streamers/${game}`;
+              }}
+              className="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
+              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            >
+              {lang === 'ar'
+                ? `صناع محتوى ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'} ←`
+                : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Creators →`}
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1 border p-1.5 rounded-2xl self-start max-w-full" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>

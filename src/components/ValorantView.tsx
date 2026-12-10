@@ -179,6 +179,28 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               ? 'العملاء، القدرات، الأسلحة، الخرائط، وإعدادات التصويب.'
               : 'Agents, abilities, weapons, maps, and pro crosshair setups.'}
           </p>
+          <div className="flex flex-wrap items-center gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => {
+                window.location.hash = '#/esports/tournaments/valorant';
+              }}
+              className="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
+              style={{ backgroundColor: 'var(--bg-surface)', color: '#ff4655' }}
+            >
+              {lang === 'ar' ? 'بطولات وفرق VALORANT ←' : 'VALORANT Esports →'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                window.location.hash = '#/streamers/valorant';
+              }}
+              className="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
+              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            >
+              {lang === 'ar' ? 'صناع محتوى VALORANT ←' : 'VALORANT Creators →'}
+            </button>
+          </div>
         </div>
 
         <div
