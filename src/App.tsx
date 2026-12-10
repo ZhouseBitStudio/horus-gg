@@ -40,12 +40,17 @@ function getHashParts(): string[] {
   return window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
 }
 
-const VALID_SECTIONS: NavSection[] = ['home', 'wild-rift', 'lol-pc', 'items', 'valorant', 'leaks', 'esports', 'streamers'];
+const VALID_SECTIONS: NavSection[] = ['home', 'wild-rift', 'lol-pc', 'items', 'valorant', 'leaks', 'esports', 'matches', 'streamers'];
+
+function resolveSectionFromParts(parts: string[]): NavSection {
+  if (parts[0] === 'esports' && parts[1] === 'matches') return 'matches';
+  const first = parts[0] as NavSection;
+  return VALID_SECTIONS.includes(first) ? first : 'home';
+}
 
 export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>(() => {
-    const first = getHashParts()[0] as NavSection;
-    return VALID_SECTIONS.includes(first) ? first : 'home';
+    return resolveSectionFromParts(getHashParts());
   });
   const [itemsGame, setItemsGame] = useState<'wild-rift' | 'lol-pc'>(() => {
     const parts = getHashParts();
@@ -228,7 +233,7 @@ export function App() {
       const parts = getHashParts();
       const first = parts[0] as NavSection;
       if (VALID_SECTIONS.includes(first)) {
-        setActiveSection(first);
+        setActiveSection(resolveSectionFromParts(parts));
       }
       if (first === 'items') {
         setItemsGame(parts[1] === 'lol-pc' ? 'lol-pc' : 'wild-rift');
@@ -259,7 +264,13 @@ export function App() {
       setItemsGame(section);
     }
     setActiveSection(section);
-    window.location.hash = section === 'items' ? `#/items/${itemsGame}` : `#/${section}`;
+    if (section === 'items') {
+      window.location.hash = `#/items/${itemsGame}`;
+    } else if (section === 'matches') {
+      window.location.hash = '#/esports/matches';
+    } else {
+      window.location.hash = `#/${section}`;
+    }
     setNavResetNonce((n) => n + 1);
   };
 
@@ -272,7 +283,7 @@ export function App() {
           ? 'valorant'
           : activeSection === 'items'
             ? itemsGame
-            : activeSection === 'esports' || activeSection === 'streamers'
+            : activeSection === 'esports' || activeSection === 'matches' || activeSection === 'streamers'
               ? esportsGame
               : null;
 
@@ -419,10 +430,11 @@ export function App() {
 
         {activeSection === 'leaks' && <LeaksView lang={lang} />}
 
-        {activeSection === 'esports' && (
+        {(activeSection === 'esports' || activeSection === 'matches') && (
           <CreatorsHubView
-            key="esports"
+            key={`esports-${activeSection}`}
             mode="esports"
+            initialTab={activeSection === 'matches' ? 'matches' : 'tournaments'}
             lang={lang}
             creators={filteredCreators}
             searchQuery={searchQuery}

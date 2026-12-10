@@ -67,9 +67,10 @@ export const AppShell: React.FC<AppShellProps> = ({
     { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <Swords className="w-3.5 h-3.5" /> },
     { id: 'items', labelAr: 'الأدوات', labelEn: 'ITEMS', icon: <Package className="w-3.5 h-3.5" /> },
     { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <Crosshair className="w-3.5 h-3.5" /> },
-    { id: 'leaks', labelAr: 'التسريبات', labelEn: 'LEAKS', icon: <Radio className="w-3.5 h-3.5" /> },
+    { id: 'matches', labelAr: 'مباريات اليوم', labelEn: 'MATCHES', icon: <Radio className="w-3.5 h-3.5 text-red-400" /> },
     { id: 'esports', labelAr: 'البطولات والفرق', labelEn: 'ESPORTS', icon: <Trophy className="w-3.5 h-3.5" /> },
     { id: 'streamers', labelAr: 'صناع المحتوى', labelEn: 'CREATORS', icon: <Tv className="w-3.5 h-3.5" /> },
+    { id: 'leaks', labelAr: 'التسريبات', labelEn: 'LEAKS', icon: <Radio className="w-3.5 h-3.5" /> },
   ];
 
   const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
@@ -127,11 +128,8 @@ export const AppShell: React.FC<AppShellProps> = ({
               className="w-9 h-9 rounded-xl object-cover shadow-sm"
             />
             <div className="leading-tight">
-              <div className="font-display font-black text-sm sm:text-base tracking-widest uppercase">
+              <div className="font-display font-black text-base tracking-widest uppercase">
                 HORUS <span className="text-[#f59e0b]">GG</span>
-              </div>
-              <div className="text-[10px] tracking-wider uppercase hidden sm:block" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'منصة الإيسبورتس' : 'ESPORTS HUB'}
               </div>
             </div>
           </button>
@@ -160,9 +158,9 @@ export const AppShell: React.FC<AppShellProps> = ({
             })}
           </nav>
 
-          {/* Search + Controls */}
-          <div className="flex items-center gap-2 flex-1 lg:flex-initial justify-end max-w-md min-w-0">
-            <div className="relative flex-1 min-w-0 lg:w-56">
+          {/* Search (Desktop) + Controls */}
+          <div className="flex items-center gap-2 justify-end shrink-0">
+            <div className="relative hidden lg:block w-52">
               <Search
                 className="w-3.5 h-3.5 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
                 style={{ color: 'var(--text-secondary)' }}
@@ -172,7 +170,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder={lang === 'ar' ? 'ابحث...' : 'Search...'}
-                className="w-full text-sm py-2.5 ps-9 pe-3.5 rounded-full outline-none transition-colors"
+                className="w-full text-sm py-2 ps-9 pe-3.5 rounded-full outline-none transition-colors"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   color: 'var(--text-primary)',
@@ -182,15 +180,15 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <button
               onClick={() => setShowSupportModal(true)}
-              className="p-2 sm:px-3 sm:py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors hover:opacity-90 shrink-0"
+              className="p-2.5 sm:px-3.5 sm:py-2 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors hover:opacity-90 shrink-0"
               style={{
-                backgroundColor: 'var(--bg-surface)',
+                backgroundColor: 'rgba(239, 68, 68, 0.14)',
                 color: 'var(--text-primary)',
               }}
-              title={lang === 'ar' ? 'ادعمنا' : 'Support'}
+              title={lang === 'ar' ? 'دعم المنصة' : 'Support'}
             >
-              <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-              <span className="hidden sm:inline">{lang === 'ar' ? 'ادعمنا' : 'Support'}</span>
+              <Heart className="w-4 h-4 text-red-500 fill-red-500" />
+              <span className="hidden sm:inline">{lang === 'ar' ? 'دعم المنصة' : 'Support'}</span>
             </button>
 
             <button
@@ -273,6 +271,21 @@ export const AppShell: React.FC<AppShellProps> = ({
                 >
                   <X className="w-4 h-4" />
                 </button>
+              </div>
+
+              <div className="relative">
+                <Search
+                  className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
+                  style={{ color: 'var(--text-secondary)' }}
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => onSearchChange(e.target.value)}
+                  placeholder={lang === 'ar' ? 'ابحث عن بطل، أداة، ستريمر...' : 'Search champion, item, streamer...'}
+                  className="w-full text-sm py-2.5 ps-10 pe-3.5 rounded-xl outline-none"
+                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                />
               </div>
 
               <nav className="flex flex-col gap-1.5">

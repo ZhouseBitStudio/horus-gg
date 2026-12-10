@@ -28,6 +28,7 @@ import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 
 interface CreatorsHubViewProps {
   mode?: 'esports' | 'streamers';
+  initialTab?: 'tournaments' | 'matches';
   lang: Lang;
   creators: CreatorProfile[];
   searchQuery?: string;
@@ -56,6 +57,7 @@ interface ActiveTeamProfile {
 
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
+  initialTab,
   lang,
   creators,
   searchQuery = '',
@@ -66,6 +68,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 }) => {
   const [mainTab, setMainTab] = useState<'tournaments' | 'matches' | 'creators'>(() => {
     if (mode === 'streamers') return 'creators';
+    if (initialTab) return initialTab;
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[1] === 'matches') return 'matches';
     return 'tournaments';
@@ -79,6 +82,16 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     }
   }, [mode, mainTab]);
   const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>('live');
+  const [streamersShowAll, setStreamersShowAll] = useState<boolean>(() => {
+    if (mode !== 'streamers') return false;
+    const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (parts[1] === 'all') return true;
+    try {
+      return localStorage.getItem('horus_streamers_all') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [gameFilter, setGameFilter] = useState<'wild-rift' | 'lol-pc' | 'valorant'>(() => {
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const hashGame = mode === 'streamers' ? parts[1] : parts[2];
@@ -151,16 +164,22 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     onGameChange?.(gameFilter);
     try {
       localStorage.setItem(`horus_game_${mode}`, gameFilter);
+      if (mode === 'streamers') {
+        localStorage.setItem('horus_streamers_all', streamersShowAll ? '1' : '0');
+      }
     } catch {
       // ignore
     }
     if (!activeProfile) {
-      const nextHash = mode === 'streamers' ? `#/streamers/${gameFilter}` : `#/esports/${mainTab}/${gameFilter}`;
+      const nextHash =
+        mode === 'streamers'
+          ? `#/streamers/${streamersShowAll ? 'all' : gameFilter}`
+          : `#/esports/${mainTab}/${gameFilter}`;
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, '', nextHash);
       }
     }
-  }, [mainTab, activeProfile, mode, gameFilter, onGameChange]);
+  }, [mainTab, activeProfile, mode, gameFilter, streamersShowAll, onGameChange]);
 
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
@@ -196,7 +215,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   const filteredCreators = useMemo(() => {
     const list = creators.filter((c) => {
       if (c.kind === 'team') return false;
-      const matchGame = c.games.includes(gameFilter);
+      const matchGame = (mode === 'streamers' && streamersShowAll) || c.games.includes(gameFilter);
       const matchPlat =
         platformFilter === 'all' || c.platforms.some((p) => p.platform === platformFilter);
       if (!matchGame || !matchPlat) return false;
@@ -227,7 +246,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       }
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
-  }, [creators, gameFilter, platformFilter, q, streamerSort, liveTwitchMap, savedIds]);
+  }, [creators, gameFilter, streamersShowAll, mode, platformFilter, q, streamerSort, liveTwitchMap, savedIds]);
 
   const filteredTeams = useMemo(() => {
     const list = creators.filter((c) => {
@@ -585,15 +604,15 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           />
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+        <div className="flex items-center gap-2.5 w-full sm:w-auto">
+          <span className="text-xs sm:text-sm font-bold shrink-0" style={{ color: 'var(--text-secondary)' }}>
             {lang === 'ar' ? 'ترتيب:' : 'Sort:'}
           </span>
           {mainTab === 'tournaments' ? (
             <select
               value={tournamentSort}
               onChange={(e) => setTournamentSort(e.target.value as typeof tournamentSort)}
-              className="px-4 py-2 rounded-full text-xs font-bold outline-none cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold outline-none cursor-pointer"
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
               <option value="newest">{lang === 'ar' ? 'الأحدث (2026 ← 2021)' : 'Newest First'}</option>
@@ -605,7 +624,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             <select
               value={streamerSort}
               onChange={(e) => setStreamerSort(e.target.value as typeof streamerSort)}
-              className="px-4 py-2 rounded-full text-xs font-bold outline-none cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold outline-none cursor-pointer"
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
               <option value="az">{lang === 'ar' ? 'الاسم (أ - ي / A - Z)' : 'Name (A - Z)'}</option>
@@ -615,6 +634,25 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           )}
         </div>
       </div>
+
+      {mode === 'streamers' && (
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setStreamersShowAll(true)}
+            className="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
+            style={{
+              backgroundColor: streamersShowAll ? '#f59e0b' : 'var(--bg-surface)',
+              color: streamersShowAll ? '#090a0f' : 'var(--text-primary)',
+            }}
+          >
+            {lang === 'ar' ? 'الكل' : 'All'}
+          </button>
+          <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+            {lang === 'ar' ? 'أو اختر لعبة محددة:' : 'or pick a game:'}
+          </span>
+        </div>
+      )}
 
       {/* Prominent 3 Separated Game Portals (LoL PC | Wild Rift | VALORANT) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -646,7 +684,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             },
           ] as const
         ).map((g) => {
-          const active = gameFilter === g.id;
+          const active = !(mode === 'streamers' && streamersShowAll) && gameFilter === g.id;
           const liveTotal = g.liveMatches + g.ongoingEvents;
           return (
             <button
@@ -654,6 +692,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               type="button"
               onClick={() => {
                 userPickedGameRef.current = true;
+                setStreamersShowAll(false);
                 setGameFilter(g.id);
               }}
               className="riot-panel p-4 text-start cursor-pointer transition-all flex items-center justify-between gap-3"
@@ -1708,7 +1747,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               items: filteredCreators.filter((c) => c.games.includes('valorant')),
             },
           ]
-        ).filter((sec) => sec.key === gameFilter && sec.items.length > 0);
+        ).filter((sec) => (mode === 'streamers' && streamersShowAll ? sec.items.length > 0 : sec.key === gameFilter && sec.items.length > 0));
 
         return (
           <div className="space-y-8">
