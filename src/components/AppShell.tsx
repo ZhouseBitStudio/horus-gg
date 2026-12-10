@@ -15,6 +15,7 @@ interface AppShellProps {
   showSavedOnly: boolean;
   onToggleSavedOnly: () => void;
   liveVersion: string;
+  backdropGame?: 'wild-rift' | 'lol-pc' | 'valorant' | null;
   children: React.ReactNode;
 }
 
@@ -31,6 +32,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   showSavedOnly,
   onToggleSavedOnly,
   liveVersion: _liveVersion,
+  backdropGame = null,
   children,
 }) => {
   const [showSupportModal, setShowSupportModal] = useState(false);
@@ -70,8 +72,44 @@ export const AppShell: React.FC<AppShellProps> = ({
     { id: 'streamers', labelAr: 'صناع المحتوى', labelEn: 'CREATORS', icon: <Tv className="w-3.5 h-3.5" /> },
   ];
 
+  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
+    'wild-rift': {
+      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg',
+      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 158, 11, 0.22), transparent 65%)',
+    },
+    'lol-pc': {
+      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg',
+      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 65%)',
+    },
+    valorant: {
+      img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png',
+      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.22), transparent 65%)',
+    },
+  };
+  const activeBackdrop = backdropGame ? GAME_BACKDROPS[backdropGame] : null;
+
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+    <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      {/* Dynamic Per-Game Atmospheric Backdrop */}
+      {activeBackdrop && (
+        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+          <img
+            src={activeBackdrop.img}
+            alt=""
+            className={`w-full h-full object-cover object-top transition-opacity duration-500 ${
+              theme === 'dark' ? 'opacity-[0.16]' : 'opacity-[0.07]'
+            }`}
+          />
+          <div className="absolute inset-0" style={{ background: activeBackdrop.glow }} />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, transparent 0%, var(--bg-base) 82%)',
+            }}
+          />
+        </div>
+      )}
       {/* Riot-Style Top Bar */}
       <header
         className="sticky top-0 z-40 border-b backdrop-blur-xl"
@@ -284,7 +322,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 relative z-10">{children}</main>
 
       {/* Support & Contact Modal (Vodafone Cash + WhatsApp) */}
       {showSupportModal && (

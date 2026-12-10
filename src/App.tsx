@@ -63,6 +63,7 @@ export function App() {
     return undefined;
   });
   const [navResetNonce, setNavResetNonce] = useState(0);
+  const [esportsGame, setEsportsGame] = useState<'wild-rift' | 'lol-pc' | 'valorant'>('lol-pc');
   const [lang, setLang] = useState<Lang>('ar');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
@@ -262,6 +263,19 @@ export function App() {
     setNavResetNonce((n) => n + 1);
   };
 
+  const backdropGame: 'wild-rift' | 'lol-pc' | 'valorant' | null =
+    activeSection === 'wild-rift'
+      ? 'wild-rift'
+      : activeSection === 'lol-pc'
+        ? 'lol-pc'
+        : activeSection === 'valorant'
+          ? 'valorant'
+          : activeSection === 'items'
+            ? itemsGame
+            : activeSection === 'esports' || activeSection === 'streamers'
+              ? esportsGame
+              : null;
+
   return (
     <AppShell
       activeSection={activeSection}
@@ -276,6 +290,7 @@ export function App() {
       showSavedOnly={showSavedOnly}
       onToggleSavedOnly={() => setShowSavedOnly((prev) => !prev)}
       liveVersion={liveVersion}
+      backdropGame={backdropGame}
     >
       <Suspense
         fallback={
@@ -417,6 +432,7 @@ export function App() {
             onAddCreator={handleAddCreator}
             savedIds={savedIds}
             onToggleSave={toggleSave}
+            onGameChange={setEsportsGame}
           />
         )}
 
@@ -433,6 +449,7 @@ export function App() {
             onAddCreator={handleAddCreator}
             savedIds={savedIds}
             onToggleSave={toggleSave}
+            onGameChange={setEsportsGame}
           />
         )}
       </Suspense>

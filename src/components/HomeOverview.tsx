@@ -252,40 +252,56 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           ))}
         </section>
 
-        {/* 2. Quick Featured Teams Strip + Three Game Portals */}
+        {/* 2. Prominent Featured Esports Teams + Three Game Portals */}
         <section className="space-y-6">
           {teamsList.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 py-1">
-              <div className="flex items-center gap-2 text-xs font-extrabold" style={{ color: 'var(--text-secondary)' }}>
-                <Users className="w-4 h-4 text-[#f59e0b]" />
-                <span>{lang === 'ar' ? 'أبرز الفرق:' : 'Top Teams:'}</span>
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
+                  <Users className="w-5 h-5 text-[#f59e0b]" />
+                  <span>{lang === 'ar' ? 'أبرز الفرق المشاركة' : 'Featured Esports Teams'}</span>
+                </h2>
+                <button
+                  onClick={() => onNavigate('esports')}
+                  className="text-xs sm:text-sm font-extrabold text-[#f59e0b] hover:underline cursor-pointer shrink-0"
+                >
+                  {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
+                </button>
               </div>
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
-                {teamsList.map((tm) => (
-                  <button
-                    key={tm.id}
-                    onClick={() => onNavigate('esports')}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 cursor-pointer transition-all hover:-translate-y-0.5 shrink-0"
-                    style={{ backgroundColor: 'var(--bg-surface)' }}
-                  >
-                    {tm.avatarUrl ? (
-                      <img src={tm.avatarUrl} alt={tm.name} className="w-5 h-5 rounded-full object-cover" />
-                    ) : (
-                      <span className="w-5 h-5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b] text-[10px] font-black flex items-center justify-center">
-                        {tm.name.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                    <span>{tm.name}</span>
-                    {tm.verified && <BadgeCheck className="w-3.5 h-3.5 text-[#f59e0b]" />}
-                  </button>
-                ))}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                {teamsList.map((tm) => {
+                  const mainGame = tm.games[0];
+                  const gColor = mainGame === 'valorant' ? '#ff4655' : mainGame === 'wild-rift' ? '#f59e0b' : '#a78bfa';
+                  const gLabel = mainGame === 'valorant' ? 'VALORANT' : mainGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
+                  return (
+                    <button
+                      key={tm.id}
+                      onClick={() => onNavigate('esports')}
+                      className="riot-card p-4 flex flex-col items-center text-center gap-2.5 cursor-pointer transition-transform hover:-translate-y-1"
+                    >
+                      {tm.avatarUrl ? (
+                        <img src={tm.avatarUrl} alt={tm.name} className="w-12 h-12 rounded-2xl object-cover shadow-md" />
+                      ) : (
+                        <span
+                          className="w-12 h-12 rounded-2xl text-sm font-black flex items-center justify-center"
+                          style={{ backgroundColor: `${gColor}22`, color: gColor }}
+                        >
+                          {tm.name.slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                      <div className="min-w-0 w-full space-y-1">
+                        <div className="flex items-center justify-center gap-1 font-extrabold text-sm truncate">
+                          <span className="truncate">{tm.name}</span>
+                          {tm.verified && <BadgeCheck className="w-4 h-4 text-[#f59e0b] shrink-0" />}
+                        </div>
+                        <div className="text-[11px] font-bold" style={{ color: gColor }}>
+                          {gLabel}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-              <button
-                onClick={() => onNavigate('esports')}
-                className="text-xs font-extrabold text-[#f59e0b] hover:underline cursor-pointer shrink-0"
-              >
-                {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
-              </button>
             </div>
           )}
 

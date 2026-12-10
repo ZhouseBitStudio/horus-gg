@@ -37,6 +37,7 @@ interface CreatorsHubViewProps {
   onAddCreator?: (creator: CreatorProfile) => void;
   savedIds?: string[];
   onToggleSave?: (id: string) => void;
+  onGameChange?: (game: 'wild-rift' | 'lol-pc' | 'valorant') => void;
 }
 
 interface ActiveTeamProfile {
@@ -61,6 +62,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   liveTwitchMap = {},
   savedIds = [],
   onToggleSave,
+  onGameChange,
 }) => {
   const [mainTab, setMainTab] = useState<'tournaments' | 'matches' | 'creators'>(() => {
     if (mode === 'streamers') return 'creators';
@@ -146,6 +148,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   }, [liveTournamentsFeed, gameFilter, tourneyFeedTab, localEsportsSearch]);
 
   React.useEffect(() => {
+    onGameChange?.(gameFilter);
     try {
       localStorage.setItem(`horus_game_${mode}`, gameFilter);
     } catch {
@@ -157,7 +160,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         window.history.replaceState(null, '', nextHash);
       }
     }
-  }, [mainTab, activeProfile, mode, gameFilter]);
+  }, [mainTab, activeProfile, mode, gameFilter, onGameChange]);
 
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
