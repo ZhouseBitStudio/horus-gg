@@ -168,7 +168,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       ? 'ابحث عن بطل، أداة، صانع بث، أو بطولة...'
                       : 'Search champion, item, streamer, or tournament...'
                   }
-                  className="w-full py-3.5 ps-11 pe-4 rounded-2xl bg-black/60 backdrop-blur-md text-white placeholder:text-slate-300 text-sm sm:text-base outline-none focus:ring-2 focus:ring-[#f59e0b]/60 transition-all"
+                  className="w-full py-3.5 ps-11 pe-4 rounded-xl bg-black/65 backdrop-blur-md border border-white/10 text-white placeholder:text-slate-300 text-sm sm:text-base outline-none focus:border-[#f59e0b] transition-colors"
                 />
               </div>
 
@@ -206,32 +206,32 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
           )}
 
-          {/* Clean Primary Action Pills */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          {/* Clean Primary Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <button
               onClick={() => onNavigate('wild-rift')}
-              className="px-6 py-3 rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#090a0f] font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-amber-500/20"
+              className="px-5 py-2.5 rounded-lg bg-[#f59e0b] hover:bg-[#fbbf24] text-[#090a0f] font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Gamepad2 className="w-4 h-4" />
               <span>{lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}</span>
             </button>
             <button
               onClick={() => onNavigate('lol-pc')}
-              className="px-6 py-3 rounded-full bg-[#8b5cf6] hover:bg-[#a78bfa] text-white font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-violet-500/20"
+              className="px-5 py-2.5 rounded-lg bg-[#8b5cf6] hover:bg-[#a78bfa] text-white font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Swords className="w-4 h-4" />
               <span>{lang === 'ar' ? 'لول بي سي' : 'LoL PC'}</span>
             </button>
             <button
               onClick={() => onNavigate('valorant')}
-              className="px-6 py-3 rounded-full bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors shadow-lg shadow-red-500/20"
+              className="px-5 py-2.5 rounded-lg bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Crosshair className="w-4 h-4" />
               <span>{lang === 'ar' ? 'فالورانت' : 'Valorant'}</span>
             </button>
             <button
               onClick={() => onNavigate('matches')}
-              className="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-5 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-extrabold text-sm flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Radio className="w-4 h-4 text-red-400" />
               <span>{lang === 'ar' ? 'مباريات اليوم' : "Today's Matches"}</span>
@@ -293,8 +293,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     onNavigate(g.id);
                   }
                 }}
-                className="group relative min-h-[280px] rounded-3xl overflow-hidden text-start cursor-pointer transition-transform duration-300 hover:-translate-y-1"
-                style={{ backgroundColor: '#0f141e' }}
+                className="group relative min-h-[260px] rounded-xl overflow-hidden text-start cursor-pointer border border-white/10"
+                style={{ backgroundColor: '#121620' }}
               >
                 <img
                   src={g.img}
@@ -364,9 +364,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
         </section>
 
-        {/* 2.5. Prominent Featured Teams (Below the 3 Games!) */}
+        {/* 2.5. Prominent Featured Teams (Clean Horizontal Strip Below the 3 Games) */}
         {teamsList.length > 0 && (
-          <section className="space-y-4">
+          <section className="space-y-3.5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
                 <Users className="w-5 h-5 text-[#f59e0b]" />
@@ -379,7 +379,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
               </button>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
               {teamsList.map((tm) => {
                 const mainGame = tm.games[0];
                 const gColor = mainGame === 'valorant' ? '#ff4655' : mainGame === 'wild-rift' ? '#f59e0b' : '#a78bfa';
@@ -388,22 +388,22 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <button
                     key={tm.id}
                     onClick={() => onNavigate('esports')}
-                    className="riot-card p-4 flex flex-col items-center text-center gap-2.5 cursor-pointer transition-transform hover:-translate-y-1"
+                    className="riot-card px-3.5 py-3 flex items-center gap-3 text-start cursor-pointer"
                   >
                     {tm.avatarUrl ? (
-                      <img src={tm.avatarUrl} alt={tm.name} className="w-12 h-12 rounded-2xl object-cover shadow-md" />
+                      <img src={tm.avatarUrl} alt={tm.name} className="w-10 h-10 rounded-lg object-cover shrink-0" />
                     ) : (
                       <span
-                        className="w-12 h-12 rounded-2xl text-sm font-black flex items-center justify-center"
+                        className="w-10 h-10 rounded-lg text-xs font-black flex items-center justify-center shrink-0"
                         style={{ backgroundColor: `${gColor}22`, color: gColor }}
                       >
                         {tm.name.slice(0, 2).toUpperCase()}
                       </span>
                     )}
-                    <div className="min-w-0 w-full space-y-1">
-                      <div className="flex items-center justify-center gap-1 font-extrabold text-sm truncate">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1 font-extrabold text-sm truncate">
                         <span className="truncate">{tm.name}</span>
-                        {tm.verified && <BadgeCheck className="w-4 h-4 text-[#f59e0b] shrink-0" />}
+                        {tm.verified && <BadgeCheck className="w-3.5 h-3.5 text-[#f59e0b] shrink-0" />}
                       </div>
                       <div className="text-[11px] font-bold" style={{ color: gColor }}>
                         {gLabel}
@@ -416,16 +416,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </section>
         )}
 
-        {/* 3. Two Distinct Feature Pillars (Items & Creators) */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* 3. Two Clean Feature Sections (Items & Creators) */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <button
             onClick={() => onNavigate('items')}
-            className="riot-card p-6 text-start cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.14), transparent 55%)',
-            }}
+            className="riot-card p-5 sm:p-6 text-start cursor-pointer flex flex-col justify-between gap-4"
           >
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#f59e0b]">
                   <GitBranch className="w-4 h-4" />
@@ -433,24 +430,24 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 </span>
                 <ArrowIcon className="w-5 h-5 text-[#f59e0b]" />
               </div>
-              <h3 className="text-lg sm:text-xl font-black">
+              <h3 className="text-lg font-black">
                 {lang === 'ar' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
                   ? 'كل أدوات Wild Rift و LoL PC بصفحات مخصصة، الخصائص، ومكونات كل أداة.'
                   : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
               </p>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
               {['3031', '3078', '3089', '3026', '3153', '3071'].map((id) => (
                 <img
                   key={id}
                   src={getItemIcon(id, liveVersion)!}
                   alt=""
                   loading="lazy"
-                  className="w-10 h-10 rounded-xl shadow-md"
+                  className="w-9 h-9 rounded-lg"
                 />
               ))}
             </div>
@@ -458,12 +455,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
           <button
             onClick={() => onNavigate('streamers')}
-            className="riot-card p-6 text-start cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.16), transparent 55%)',
-            }}
+            className="riot-card p-5 sm:p-6 text-start cursor-pointer flex flex-col justify-between gap-4"
           >
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#a78bfa]">
                   <Tv className="w-4 h-4" />
@@ -471,17 +465,17 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 </span>
                 <ArrowIcon className="w-5 h-5 text-[#a78bfa]" />
               </div>
-              <h3 className="text-lg sm:text-xl font-black">
+              <h3 className="text-lg font-black">
                 {lang === 'ar' ? 'أشهر الستريمرز وقنواتهم الرسمية' : 'Top Streamers & Official Channels'}
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
                   ? 'اكتشف صناع محتوى LoL PC و Wild Rift و Valorant مع المفضلة والترتيب الأبجدي.'
                   : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
               </p>
             </div>
 
-            <div className="flex items-center -space-x-2.5 rtl:space-x-reverse">
+            <div className="flex items-center -space-x-2 rtl:space-x-reverse">
               {featuredStreamers.map((c) =>
                 c.avatarUrl ? (
                   <img
@@ -489,7 +483,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     src={c.avatarUrl}
                     alt={c.name}
                     loading="lazy"
-                    className="w-10 h-10 rounded-full object-cover shadow-md"
+                    className="w-9 h-9 rounded-full object-cover"
                   />
                 ) : null
               )}
@@ -824,34 +818,34 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
 
           {homeNewsTab === 'patches' ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="riot-panel divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {PATCH_TIMELINE.slice(0, 3).map((p) => (
                 <button
                   key={p.id}
                   onClick={() => onNavigate('wild-rift')}
-                  className="riot-card p-4 text-start space-y-1.5 cursor-pointer hover:-translate-y-0.5 transition-transform"
+                  className="w-full px-5 py-3.5 text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
                 >
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-extrabold text-[#a78bfa]">{p.patch}</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-xs font-extrabold text-[#a78bfa] shrink-0">{p.patch}</span>
+                    <span className="text-sm font-bold truncate">{lang === 'ar' ? p.headlineAr : p.headlineEn}</span>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold line-clamp-2">{lang === 'ar' ? p.headlineAr : p.headlineEn}</div>
+                  <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
                 </button>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="riot-panel divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {LEAKS_DATA.slice(0, 3).map((lk) => (
                 <button
                   key={lk.id}
                   onClick={() => onNavigate('leaks')}
-                  className="riot-card p-4 text-start space-y-1.5 cursor-pointer hover:-translate-y-0.5 transition-transform"
+                  className="w-full px-5 py-3.5 text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
                 >
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-extrabold text-[#f59e0b] uppercase">{lk.game}</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-xs font-extrabold text-[#f59e0b] uppercase shrink-0">{lk.game}</span>
+                    <span className="text-sm font-bold truncate">{lang === 'ar' ? lk.titleAr : lk.titleEn}</span>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold line-clamp-2">{lang === 'ar' ? lk.titleAr : lk.titleEn}</div>
+                  <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
                 </button>
               ))}
             </div>
