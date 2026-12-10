@@ -790,7 +790,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                   : `Click to preview ${node.name}`
                                 : undefined
                             }
-                            className={`flex flex-col items-center gap-1 p-2.5 rounded-xl transition-all ${
+                            className={`flex flex-col items-center gap-1 p-1.5 sm:p-2.5 rounded-xl transition-all ${
                               node.id !== selectedItem.id ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'
                             }`}
                             style={{
@@ -807,14 +807,14 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 className={depth === 0 ? 'w-12 h-12 rounded-lg' : depth === 1 ? 'w-10 h-10 rounded-lg' : 'w-8 h-8 rounded-md'}
                               />
                             )}
-                            <span className="text-[11px] font-bold max-w-[100px] truncate text-center">
+                            <span className="text-[10px] sm:text-[11px] font-bold max-w-[74px] sm:max-w-[100px] truncate text-center">
                               {node.nameAr || node.name}
                             </span>
                             <span className="text-[10px] font-extrabold text-amber-400">
                               {node.gold} {lang === 'ar' ? 'ذهب' : 'g'}
                             </span>
                             {node.stats[0] && (
-                              <span className="text-[9px] font-semibold max-w-[104px] truncate text-center" style={{ color: 'var(--text-secondary)' }}>
+                              <span className="text-[9px] font-semibold max-w-[78px] sm:max-w-[104px] truncate text-center" style={{ color: 'var(--text-secondary)' }}>
                                 {node.stats[0]}
                               </span>
                             )}
@@ -823,7 +823,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           {subChildren.length > 0 && (
                             <div className="flex flex-col items-center w-full">
                               <div className="w-px h-3 bg-white/25" />
-                              <div className="flex items-start justify-center gap-3 relative pt-2 border-t border-white/25">
+                              <div className="flex items-start justify-center gap-1.5 sm:gap-3 relative pt-2 border-t border-white/25">
                                 {subChildren.map((child, idx) => renderNode(child, depth + 1, `${depth}-${idx}`))}
                               </div>
                             </div>
@@ -840,8 +840,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             {lang === 'ar' ? `تكلفة الدمج: ${combineCost} ذهب` : `Combine Cost: ${combineCost}g`}
                           </span>
                         </div>
-                        <div className="overflow-x-auto no-scrollbar py-2 flex justify-center">
-                          {renderNode(selectedItem, 0, 'root')}
+                        <div className="w-full overflow-x-auto py-2">
+                          <div className="mx-auto w-max px-2">
+                            {renderNode(selectedItem, 0, 'root')}
+                          </div>
                         </div>
 
                         {inspectedComponent && (
