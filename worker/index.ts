@@ -1,0 +1,352 @@
+interface Env {
+  ASSETS: {
+    fetch: (request: Request | string, init?: RequestInit) => Promise<Response>;
+  };
+  RIOT_API_KEY?: string;
+  TWITCH_CLIENT_ID?: string;
+  TWITCH_CLIENT_SECRET?: string;
+}
+
+const LOL_API_KEY = '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z';
+const LOL_LEAGUES = [
+  { id: '98767975604431411', name: 'Worlds' },
+  { id: '98767991325878492', name: 'MSI' },
+  { id: '113464388705111224', name: 'First Stand' },
+  { id: '98767991310872058', name: 'LCK' },
+  { id: '98767991314006698', name: 'LPL' },
+  { id: '98767991302996019', name: 'LEC' },
+  { id: '109545772895506419', name: 'Arabian League' },
+];
+
+const DEFAULT_TWITCH_LOGINS = [
+  'thebausffs', 'caedrel', 'tarik', 'tenz', 'gofns', 'officialboaster',
+  'gustavosacy', 'kyedae', 'loltyler1', 'lol_nemesis', 'rekkles', 'drututt',
+  'alois_nl', 'azzapp', 'keshaeuw', 'snowar12', 'maged_lol', 'helldemon_lol',
+  'faresgaming500', 'mrzar3a', 'daddyadly', 'jskillz_lol', 'datturaz',
+  'rin_ad', 'omaraminz', 'tunavalo', 'spyzera', 'abdelhadi2k', 'meroxii',
+  'xweebmaster', 'shadowza', 'itzstu4rt',
+];
+
+function jsonResponse(body: unknown, cacheControl: string, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': cacheControl,
+    },
+  });
+}
+
+async function handleChampionStats(): Promise<Response> {
+  try {
+    const [heroRaw, rankRes] = await Promise.all([
+      fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js').then((r) => r.text()),
+      fetch('https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2').then((r) => r.json()),
+    ]);
+
+    const heroList = JSON.parse(heroRaw).heroList || {};
+    const tier1 = (rankRes as { data?: Record<string, Record<string, Array<Record<string, unknown>>>> }).data?.['1'] || {};
+    const posLabel: Record<string, string> = {
+      '1': 'Mid',
+      '2': 'Baron (Top)',
+      '3': 'Dragon (ADC)',
+      '4': 'Support',
+      '5': 'Jungle',
+    };
+
+    const stats: Record<string, { winRate: number; pickRate: number; banRate: number; lane: string; date: string }> = {};
+    for (const [pos, arr] of Object.entries(tier1)) {
+      if (!Array.isArray(arr)) continue;
+      for (const row of arr) {
+        const hero = heroList[String(row.hero_id)];
+        const posterFile = hero?.poster ? String(hero.poster).split('/').pop() : '';
+        const key = posterFile ? posterFile.split('_')[0].replace(/[^a-zA-Z0-9]/g, '') : '';
+        if (!key) continue;
+        const wr = Number(row.win_rate_percent || 0);
+        const pr = Number(row.appear_rate_percent || 0);
+        const br = Number(row.forbid_rate_percent || 0);
+        if (!stats[key] || pr > stats[key].pickRate) {
+          stats[key] = {
+            winRate: wr,
+            pickRate: pr,
+            banRate: br,
+            lane: posLabel[pos] || 'Flex',
+            date: String(row.dtstatdate || ''),
+          };
+        }
+      }
+    }
+
+    return jsonResponse(
+      { ok: true, count: Object.keys(stats).length, stats, updatedAt: new Date().toISOString() },
+      'public, s-maxage=1800, stale-while-revalidate=3600'
+    );
+  } catch (err) {
+    return jsonResponse(
+      { ok: false, error: err instanceof Error ? err.message : 'Failed', stats: {} },
+      'public, max-age=60'
+    );
+  }
+}
+
+async function handleEsportsTournaments(): Promise<Response> {
+  const today = new Date().toISOString().slice(0, 10);
+  const events: Array<{
+    id: string;
+    game: 'lol-pc' | 'valorant';
+    status: 'ongoing' | 'upcoming' | 'completed';
+    title: string;
+    dates: string;
+    prize?: string;
+    thumb?: string;
+    url: string;
+  }> = [];
+
+  try {
+    const [vlrUp, vlrDone, ...lolResults] = await Promise.all([
+      fetch('https://vlrggapi.vercel.app/events?q=upcoming').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('https://vlrggapi.vercel.app/events?q=completed').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ...LOL_LEAGUES.map((lg) =>
+        fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
+          headers: { 'x-api-key': LOL_API_KEY },
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((j) => ({ league: lg.name, data: j }))
+          .catch(() => ({ league: lg.name, data: null }))
+      ),
+    ]);
+
+    for (const seg of (vlrUp as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []) {
+      events.push({
+        id: `vlr-up-${seg.event_id || seg.title}`,
+        game: 'valorant',
+        status: seg.status === 'ongoing' ? 'ongoing' : 'upcoming',
+        title: seg.title,
+        dates: seg.dates || '',
+        prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
+        thumb: seg.thumb,
+        url: seg.url_path || 'https://www.vlr.gg/events',
+      });
+    }
+
+    for (const seg of ((vlrDone as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []).slice(0, 12)) {
+      events.push({
+        id: `vlr-done-${seg.event_id || seg.title}`,
+        game: 'valorant',
+        status: 'completed',
+        title: seg.title,
+        dates: seg.dates || '',
+        prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
+        thumb: seg.thumb,
+        url: seg.url_path || 'https://www.vlr.gg/events',
+      });
+    }
+
+    for (const lr of lolResults) {
+      const list = (lr.data as { data?: { leagues?: Array<{ tournaments?: Array<Record<string, string>> }> } })?.data?.leagues?.[0]?.tournaments || [];
+      for (const t of list.slice(0, 5)) {
+        const start = t.startDate || '';
+        const end = t.endDate || '';
+        const status: 'ongoing' | 'upcoming' | 'completed' =
+          start && end && today >= start && today <= end
+            ? 'ongoing'
+            : start > today
+            ? 'upcoming'
+            : 'completed';
+        events.push({
+          id: `lol-ev-${t.id}`,
+          game: 'lol-pc',
+          status,
+          title: `${lr.league} — ${String(t.slug || '').replace(/_/g, ' ').toUpperCase()}`,
+          dates: start && end ? `${start} → ${end}` : start,
+          url: 'https://lolesports.com/schedule',
+        });
+      }
+    }
+
+    return jsonResponse(
+      { ok: true, count: events.length, events, updatedAt: new Date().toISOString() },
+      'public, s-maxage=600, stale-while-revalidate=1200'
+    );
+  } catch (err) {
+    return jsonResponse(
+      { ok: false, error: err instanceof Error ? err.message : 'Failed', events: [] },
+      'public, max-age=60'
+    );
+  }
+}
+
+async function handleRiotSync(url: URL, env: Env): Promise<Response> {
+  try {
+    const [versionsRes, valAgentsRes] = await Promise.all([
+      fetch('https://ddragon.leagueoflegends.com/api/versions.json'),
+      fetch('https://valorant-api.com/v1/agents?isPlayableCharacter=true'),
+    ]);
+
+    const versions: string[] = versionsRes.ok ? await versionsRes.json() : ['16.24.1'];
+    const valData = (valAgentsRes.ok ? await valAgentsRes.json() : { data: [] }) as { data?: unknown[] };
+
+    const riotApiKey = env.RIOT_API_KEY;
+    const region = url.searchParams.get('region') || 'euw1';
+    let serverStatus: unknown = null;
+    let challengerTop: unknown[] = [];
+
+    if (riotApiKey) {
+      const headers = { 'X-Riot-Token': riotApiKey };
+      const [statusRes, chalRes] = await Promise.all([
+        fetch(`https://${region}.api.riotgames.com/lol/status/v4/platform-data`, { headers }),
+        fetch(`https://${region}.api.riotgames.com/lol/league/v4/challengerleagues/by-queue/RANKED_SOLO_5x5`, { headers }),
+      ]);
+
+      if (statusRes.ok) serverStatus = await statusRes.json();
+      if (chalRes.ok) {
+        const chalJson = (await chalRes.json()) as { entries?: Array<{ leaguePoints: number }> };
+        challengerTop = (chalJson.entries || []).sort((a, b) => b.leaguePoints - a.leaguePoints).slice(0, 10);
+      }
+    }
+
+    return jsonResponse(
+      {
+        ok: true,
+        latestPatch: versions[0] || '16.24.1',
+        recentPatches: versions.slice(0, 10),
+        valorantAgentsCount: Array.isArray(valData.data) ? valData.data.length : 0,
+        riotKeyConfigured: Boolean(riotApiKey),
+        region,
+        serverStatus,
+        challengerTop,
+        updatedAt: new Date().toISOString(),
+      },
+      'public, s-maxage=300, stale-while-revalidate=600'
+    );
+  } catch (err) {
+    return jsonResponse(
+      { ok: false, error: err instanceof Error ? err.message : 'Sync failed', updatedAt: new Date().toISOString() },
+      'public, max-age=60'
+    );
+  }
+}
+
+async function handleTwitchLive(url: URL, env: Env): Promise<Response> {
+  const clientId = env.TWITCH_CLIENT_ID;
+  const clientSecret = env.TWITCH_CLIENT_SECRET;
+
+  if (!clientId || !clientSecret) {
+    return jsonResponse(
+      { configured: false, liveMap: {}, updatedAt: new Date().toISOString() },
+      'public, s-maxage=120, stale-while-revalidate=300'
+    );
+  }
+
+  try {
+    const tokenRes = await fetch('https://id.twitch.tv/oauth2/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: clientSecret,
+        grant_type: 'client_credentials',
+      }),
+    });
+    if (!tokenRes.ok) throw new Error(`Twitch token HTTP ${tokenRes.status}`);
+
+    const tokenJson = (await tokenRes.json()) as { access_token?: string };
+    const accessToken = tokenJson.access_token;
+    if (!accessToken) throw new Error('Missing Twitch access_token');
+
+    const rawParam = url.searchParams.get('logins');
+    const logins = rawParam
+      ? rawParam.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+      : DEFAULT_TWITCH_LOGINS;
+
+    const params = new URLSearchParams();
+    logins.slice(0, 100).forEach((l) => params.append('user_login', l));
+
+    const streamsRes = await fetch(`https://api.twitch.tv/helix/streams?${params.toString()}`, {
+      headers: { 'Client-ID': clientId, Authorization: `Bearer ${accessToken}` },
+    });
+    if (!streamsRes.ok) throw new Error(`Twitch streams HTTP ${streamsRes.status}`);
+
+    const streamsJson = (await streamsRes.json()) as {
+      data?: Array<{ user_login: string; title: string; game_name: string; viewer_count: number }>;
+    };
+
+    const liveMap: Record<string, { login: string; title: string; gameName: string; viewerCount: number }> = {};
+    for (const s of streamsJson.data || []) {
+      liveMap[s.user_login.toLowerCase()] = {
+        login: s.user_login.toLowerCase(),
+        title: s.title,
+        gameName: s.game_name,
+        viewerCount: s.viewer_count,
+      };
+    }
+
+    return jsonResponse(
+      { configured: true, liveMap, liveCount: Object.keys(liveMap).length, updatedAt: new Date().toISOString() },
+      'public, s-maxage=120, stale-while-revalidate=300'
+    );
+  } catch (err) {
+    return jsonResponse(
+      {
+        configured: true,
+        liveMap: {},
+        error: err instanceof Error ? err.message : 'Twitch sync failed',
+        updatedAt: new Date().toISOString(),
+      },
+      'public, max-age=60'
+    );
+  }
+}
+
+async function handleWrItems(): Promise<Response> {
+  try {
+    const raw = await fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/equip/equip.js').then((r) => r.text());
+    const parsed = JSON.parse(raw) as { equipList?: Array<{ equipId?: string; price?: string; iconPath?: string }> };
+    const itemsById: Record<string, { price: number; iconPath: string }> = {};
+    for (const eq of parsed.equipList || []) {
+      if (!eq.equipId) continue;
+      const price = Number(eq.price || 0);
+      if (price > 0) {
+        itemsById[eq.equipId] = { price, iconPath: eq.iconPath || '' };
+      }
+    }
+    return jsonResponse(
+      { ok: true, count: Object.keys(itemsById).length, itemsById, updatedAt: new Date().toISOString() },
+      'public, s-maxage=3600, stale-while-revalidate=7200'
+    );
+  } catch (err) {
+    return jsonResponse(
+      { ok: false, error: err instanceof Error ? err.message : 'Failed', itemsById: {} },
+      'public, max-age=60'
+    );
+  }
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    if (pathname === '/api/champion-stats') return handleChampionStats();
+    if (pathname === '/api/esports-tournaments') return handleEsportsTournaments();
+    if (pathname === '/api/riot-sync') return handleRiotSync(url, env);
+    if (pathname === '/api/twitch-live') return handleTwitchLive(url, env);
+    if (pathname === '/api/wr-items') return handleWrItems();
+
+    if (pathname.startsWith('/vlr-api/')) {
+      const targetPath = pathname.replace(/^\/vlr-api/, '') + url.search;
+      const upstream = await fetch(`https://vlrggapi.vercel.app${targetPath}`, {
+        headers: { Accept: 'application/json' },
+      });
+      return new Response(upstream.body, {
+        status: upstream.status,
+        headers: {
+          'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
+          'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
+        },
+      });
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};
