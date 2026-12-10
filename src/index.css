@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root,
+[data-theme='dark'] {
+  --bg-base: #090a0f;
+  --bg-surface: #12141c;
+  --bg-elevated: #1a1d28;
+  --bg-muted: rgba(255, 255, 255, 0.04);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.045);
+  --border-strong: rgba(245, 158, 11, 0.45);
+  --tooltip-bg: #161923;
+  --header-bg: rgba(9, 10, 15, 0.88);
+  --gold: #f59e0b;
+  --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme='light'] {
+  --bg-base: #f6f7fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef0f5;
+  --bg-muted: rgba(15, 23, 42, 0.04);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.05);
+  --border-strong: rgba(217, 119, 6, 0.45);
+  --tooltip-bg: #ffffff;
+  --header-bg: rgba(246, 247, 250, 0.9);
+  --gold: #d97706;
+  --panel-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-display {
+  font-family: 'Rajdhani', 'Cairo', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.riot-panel {
+  background-color: var(--bg-surface);
+  border-radius: 22px;
+  box-shadow: var(--panel-shadow);
+}
+
+.riot-card {
+  background-color: var(--bg-surface);
+  border-radius: 18px;
+  box-shadow: var(--panel-shadow);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.riot-card:hover {
+  background-color: var(--bg-elevated);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.35);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}

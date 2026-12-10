@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/vlr-api/(.*)",
+      "destination": "https://vlrggapi.vercel.app/$1"
+    },
+    {
+      "source": "/((?!api/|vlr-api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

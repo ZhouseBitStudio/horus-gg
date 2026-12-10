@@ -1,0 +1,192 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Coins, X } from 'lucide-react';
+import { getItemIcon } from '../data/cdn';
+import type { WildRiftItemMeta } from '../data/wildRiftItems';
+import type { DDragonItemInfo } from '../services/riotApi';
+import type { Lang } from '../types';
+
+interface ItemTooltipProps {
+  game?: 'wild-rift' | 'lol-pc';
+  itemId?: string;
+  name: string;
+  nameAr?: string;
+  itemData?: DDragonItemInfo;
+  wrItemData?: WildRiftItemMeta;
+  customNoteAr?: string;
+  customNoteEn?: string;
+  lang: Lang;
+  children: React.ReactNode;
+}
+
+function parseDDragonStats(html: string): { stats: string[]; body: string } {
+  const statsMatch = html.match(/<stats>([\s\S]*?)<\/stats>/i);
+  const statsRaw = statsMatch ? statsMatch[1] : '';
+  const stats = statsRaw
+    .split(/<br\s*\/?>/i)
+    .map((s) => s.replace(/<[^>]+>/g, '').trim())
+    .filter(Boolean);
+
+  const withoutStats = html.replace(/<stats>[\s\S]*?<\/stats>/gi, '');
+  const body = withoutStats
+    .replace(/<br\s*\/?>/gi, ' • ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return { stats, body };
+}
+
+export const ItemTooltip: React.FC<ItemTooltipProps> = ({
+  game = 'lol-pc',
+  itemId,
+  name,
+  nameAr,
+  itemData,
+  wrItemData,
+  customNoteAr,
+  customNoteEn,
+  lang,
+  children,
+}) => {
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!pinned) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setPinned(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [pinned]);
+
+  const open = hovered || pinned;
+
+  const isWR = game === 'wild-rift' && Boolean(wrItemData);
+  const officialName = isWR ? wrItemData!.name : itemData?.name;
+  const gold = isWR ? wrItemData!.gold : itemData?.gold?.total;
+
+  const parsedDDragon = itemData?.description ? parseDDragonStats(itemData.description) : { stats: [], body: '' };
+  const statsList = isWR
+    ? lang === 'ar'
+      ? wrItemData!.statsAr
+      : wrItemData!.statsEn
+    : parsedDDragon.stats;
+
+  const passiveText = isWR
+    ? lang === 'ar'
+      ? wrItemData!.passiveAr
+      : wrItemData!.passiveEn
+    : parsedDDragon.body || itemData?.plaintext || '';
+
+  const note = lang === 'ar' ? customNoteAr : customNoteEn;
+  const iconSrc = getItemIcon(itemId);
+
+  const displayTitle =
+    lang === 'ar'
+      ? [nameAr, officialName && officialName !== nameAr ? officialName : null]
+          .filter(Boolean)
+          .join(' • ')
+      : officialName || name;
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative inline-flex"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div onClick={() => setPinned((p) => !p)} className="inline-flex">
+        {children}
+      </div>
+
+      {open && (
+        <div
+          role="tooltip"
+          className={`absolute z-[80] bottom-full mb-2.5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-72 sm:w-80 p-4 rounded-2xl shadow-2xl border space-y-2.5 ${
+            pinned ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+          style={{
+            backgroundColor: 'var(--tooltip-bg)',
+            borderColor: 'var(--border-strong)',
+            color: 'var(--text-primary)',
+          }}
+        >
+          {/* Header */}
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              {iconSrc && (
+                <img src={iconSrc} alt={name} className="w-9 h-9 rounded-lg shrink-0" />
+              )}
+              <div className="min-w-0">
+                <div className="text-xs font-extrabold leading-snug">{displayTitle}</div>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span
+                    className="text-[10px] font-bold uppercase"
+                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#c8aa6e' }}
+                  >
+                    {game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
+                  </span>
+                  {gold ? (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">
+                      <Coins className="w-3 h-3" />
+                      {gold}g
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+
+            {pinned && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setPinned(false);
+                }}
+                className="p-1 rounded-full hover:bg-white/10 cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Role Note */}
+          {note && (
+            <div className="px-2.5 py-1.5 rounded-lg bg-emerald-500/12 text-[11px] font-semibold text-emerald-400 leading-relaxed">
+              {note}
+            </div>
+          )}
+
+          {/* Structured Stats Chips */}
+          {statsList.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {statsList.map((st, idx) => (
+                <span
+                  key={idx}
+                  className="px-2 py-0.5 rounded-md text-[10px] font-bold"
+                  style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+                >
+                  {st}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Passive / Effect */}
+          {passiveText && (
+            <p
+              className="text-[11px] leading-relaxed line-clamp-5 pt-1 border-t"
+              style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)' }}
+            >
+              {passiveText}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
