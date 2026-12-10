@@ -410,6 +410,24 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           into: it.into || [],
         });
       });
+      // Ensure every item in WILD_RIFT_ITEMS_DB (e.g. Crown of the Shattered Queen, Spirit Visage) is also resolvable
+      const existingNames = new Set(Array.from(map.values()).map((v) => v.name.trim().toLowerCase()));
+      Object.values(WILD_RIFT_ITEMS_DB).forEach((m) => {
+        if (!existingNames.has(m.name.trim().toLowerCase()) && !map.has(m.id)) {
+          map.set(m.id, {
+            id: m.id,
+            name: m.name,
+            nameAr: m.nameAr,
+            gold: m.gold,
+            tags: m.statsEn,
+            stats: lang === 'ar' ? m.statsAr : m.statsEn,
+            passive: lang === 'ar' ? m.passiveAr : m.passiveEn,
+            iconUrl: getItemIcon(m.id, liveVersion) || undefined,
+            from: [],
+            into: [],
+          });
+        }
+      });
     } else {
       Object.entries(allItems).forEach(([id, it]) => {
         const parsed = parseDDragonStats(it.description || '');
@@ -436,7 +454,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     }
     const rawKey = initialItemKey.trim();
     const key = rawKey.toLowerCase();
-    const normalizedKey = key.replace(/-/g, ' ');
+    const baseKey = key.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    const normalizedKey = baseKey.replace(/-/g, ' ');
+    const candidates = [key, baseKey, normalizedKey, `${normalizedKey}s`, normalizedKey.replace(/s$/, '')];
     const byId = allItemsLookup.get(rawKey) || allItemsLookup.get(key);
     if (byId) {
       setSelectedItem(byId);
@@ -447,10 +467,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       const itemName = item.name.trim().toLowerCase();
       const itemNameAr = item.nameAr?.trim().toLowerCase();
       if (
-        itemName === key ||
-        itemName === normalizedKey ||
-        itemNameAr === key ||
-        itemNameAr === normalizedKey
+        candidates.includes(itemName) ||
+        (itemNameAr && candidates.includes(itemNameAr))
       ) {
         setSelectedItem(item);
         setInspectedComponent(null);

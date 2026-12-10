@@ -527,7 +527,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
         keystone: 'Summon Aery',
         items: [
           { id: '3504', name: 'Ardent Censer', nameAr: 'آردنت سينسر (المبخرة)', noteAr: 'سرعة هجوم للـ ADC.', noteEn: 'Attack speed buff.' },
-          { id: '6616', name: 'Staff of Flowing Water', nameAr: 'ستاف أوف فلوينج ووتر', noteAr: 'سرعة مهارات وAP.', noteEn: 'Ability haste + AP.' },
+          { id: '6616', name: 'Staff of Flowing Waters', nameAr: 'عصا المياه المتدفقة', noteAr: 'سرعة مهارات وAP.', noteEn: 'Ability haste + AP.' },
           { id: '3107', name: 'Redemption', nameAr: 'ريديمبشن (الفداء)', noteAr: 'هيل جماعي.', noteEn: 'Team AoE heal.' },
           { id: '4644', name: 'Crown of the Shattered Queen', nameAr: 'كراون (تاج الملكة)', noteAr: 'درع حماية من البيرست.', noteEn: 'Spell shield.' },
           { id: '3165', name: 'Morellonomicon', nameAr: 'موريلو (مضاد هيل)', noteAr: 'مضاد هيل وHP.', noteEn: 'Anti-heal.' },
@@ -634,7 +634,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
         keystone: 'Summon Aery',
         items: [
           { id: '3504', name: 'Ardent Censer', nameAr: 'آردنت سينسر (المبخرة)', noteAr: 'سرعة هجوم للـ ADC.', noteEn: 'Attack speed buff.' },
-          { id: '6616', name: 'Staff of Flowing Water', nameAr: 'ستاف أوف فلوينج ووتر', noteAr: 'سرعة مهارات وAP.', noteEn: 'Ability haste + AP.' },
+          { id: '6616', name: 'Staff of Flowing Waters', nameAr: 'عصا المياه المتدفقة', noteAr: 'سرعة مهارات وAP.', noteEn: 'Ability haste + AP.' },
           { id: '3107', name: 'Redemption', nameAr: 'ريديمبشن (الفداء)', noteAr: 'هيل جماعي.', noteEn: 'Team AoE heal.' },
           { id: '4644', name: 'Crown of the Shattered Queen', nameAr: 'كراون (تاج الملكة)', noteAr: 'درع حماية.', noteEn: 'Spell shield.' },
           { id: '3165', name: 'Morellonomicon', nameAr: 'موريلو (مضاد هيل)', noteAr: 'مضاد هيل وHP.', noteEn: 'Anti-heal.' },
