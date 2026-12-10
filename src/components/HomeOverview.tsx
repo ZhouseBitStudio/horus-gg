@@ -729,58 +729,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
         </section>
 
-        {/* 2.5. Prominent Featured Teams (Below the 3 Games!) */}
-        {teamsList.length > 0 && (
-          <section className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#f59e0b]" />
-                <span>{lang === 'ar' ? 'أبرز الفرق' : 'Featured Teams'}</span>
-              </h2>
-              <button
-                onClick={() => onNavigate('esports')}
-                className="text-xs sm:text-sm font-extrabold text-[#f59e0b] hover:underline cursor-pointer shrink-0"
-              >
-                {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
-              </button>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-              {teamsList.map((tm) => {
-                const mainGame = tm.games[0];
-                const gColor = mainGame === 'valorant' ? '#ff4655' : mainGame === 'wild-rift' ? '#f59e0b' : '#a78bfa';
-                const gLabel = mainGame === 'valorant' ? 'VALORANT' : mainGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
-                return (
-                  <button
-                    key={tm.id}
-                    onClick={() => onNavigate('esports')}
-                    className="riot-card p-4 flex flex-col items-center text-center gap-2.5 cursor-pointer transition-transform hover:-translate-y-1"
-                  >
-                    {tm.avatarUrl ? (
-                      <img src={tm.avatarUrl} alt={tm.name} className="w-12 h-12 rounded-2xl object-cover shadow-md" />
-                    ) : (
-                      <span
-                        className="w-12 h-12 rounded-2xl text-sm font-black flex items-center justify-center"
-                        style={{ backgroundColor: `${gColor}22`, color: gColor }}
-                      >
-                        {tm.name.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                    <div className="min-w-0 w-full space-y-1">
-                      <div className="flex items-center justify-center gap-1 font-extrabold text-sm truncate">
-                        <span className="truncate">{tm.name}</span>
-                        {tm.verified && <BadgeCheck className="w-4 h-4 text-[#f59e0b] shrink-0" />}
-                      </div>
-                      <div className="text-[11px] font-bold" style={{ color: gColor }}>
-                        {gLabel}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
         {/* 4. Compact Tabbed Updates & Leaks (Zero Long Scroll) */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
