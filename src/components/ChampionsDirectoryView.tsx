@@ -1270,61 +1270,62 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         openChampion(champ, 'all');
                       }
                     }}
-                    className="group relative rounded-2xl overflow-hidden bg-[#091428] text-start transition-all cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl hover:-translate-y-1"
+                    className="riot-card group overflow-hidden text-start transition-all cursor-pointer flex flex-col hover:-translate-y-1"
                   >
-                    <img
-                      src={
-                        game === 'wild-rift'
-                          ? getWildRiftOfficialImage(champ.id) || getDDragonLoadingPortrait(champ.id, 0)
-                          : getDDragonLoadingPortrait(champ.id, 0)
-                      }
-                      alt={champ.name}
-                      loading="lazy"
-                      decoding="async"
-                      onError={(e) => {
-                        const sq = getDDragonChampSquare(liveVersion, champ.id);
-                        if (e.currentTarget.src !== sq) e.currentTarget.src = sq;
-                      }}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#010a13] via-transparent to-transparent" />
+                    <div className={`relative w-full overflow-hidden ${game === 'wild-rift' ? 'aspect-[285/323]' : 'aspect-[3/4]'}`}>
+                      <img
+                        src={
+                          game === 'wild-rift'
+                            ? getWildRiftOfficialImage(champ.id) || getDDragonLoadingPortrait(champ.id, 0)
+                            : getDDragonLoadingPortrait(champ.id, 0)
+                        }
+                        alt={champ.name}
+                        loading="lazy"
+                        decoding="async"
+                        onError={(e) => {
+                          const sq = getDDragonChampSquare(liveVersion, champ.id);
+                          if (e.currentTarget.src !== sq) e.currentTarget.src = sq;
+                        }}
+                        className="w-full h-full object-cover object-top"
+                      />
 
-                    <div className="absolute top-2 start-2 end-2 flex items-center justify-between gap-1">
-                      <span className="px-2 py-0.5 rounded-full bg-[#010a13]/85 text-[9px] font-bold text-[#c8aa6e] uppercase">
-                        {lang === 'ar' ? roleLabelMap[champ.tags[0]] || champ.tags[0] : champ.tags[0]}
-                      </span>
-                      <div className="flex items-center gap-1">
-                        {game === 'wild-rift' && liveStatsMap[champ.id] && (
-                          <span
-                            className={`px-2 py-0.5 rounded-full bg-[#010a13]/90 text-[9px] font-extrabold ${
-                              liveStatsMap[champ.id].winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'
-                            }`}
+                      <div className="absolute top-2 start-2 end-2 flex items-center justify-between gap-1">
+                        <span className="px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-sm text-[9px] font-bold text-[#f59e0b] uppercase">
+                          {lang === 'ar' ? roleLabelMap[champ.tags[0]] || champ.tags[0] : champ.tags[0]}
+                        </span>
+                        <div className="flex items-center gap-1">
+                          {game === 'wild-rift' && liveStatsMap[champ.id] && (
+                            <span
+                              className={`px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-sm text-[9px] font-extrabold ${
+                                liveStatsMap[champ.id].winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'
+                              }`}
+                            >
+                              {liveStatsMap[champ.id].winRate.toFixed(1)}% WR
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleSave(champFavKey);
+                            }}
+                            title={lang === 'ar' ? 'إضافة للمفضلة' : 'Favorite'}
+                            className="p-1.5 rounded-full bg-black/60 backdrop-blur-sm hover:scale-110 transition-transform cursor-pointer"
                           >
-                            {liveStatsMap[champ.id].winRate.toFixed(1)}% WR
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onToggleSave(champFavKey);
-                          }}
-                          title={lang === 'ar' ? 'إضافة للمفضلة' : 'Favorite'}
-                          className="p-1.5 rounded-full bg-black/60 backdrop-blur-sm hover:scale-110 transition-transform cursor-pointer"
-                        >
-                          <Heart className={`w-3.5 h-3.5 ${isChampFav ? 'text-red-500 fill-red-500' : 'text-white/75'}`} />
-                        </button>
+                            <Heart className={`w-3.5 h-3.5 ${isChampFav ? 'text-red-500 fill-red-500' : 'text-white/75'}`} />
+                          </button>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="absolute bottom-0 inset-x-0 p-3 bg-[#091428]/90">
+                    <div className="p-3">
                       <div className="flex items-center justify-between gap-1">
-                        <div className="font-extrabold text-sm text-[#f0e6d2] truncate">{champ.name}</div>
+                        <div className="font-extrabold text-sm truncate" style={{ color: 'var(--text-primary)' }}>{champ.name}</div>
                         <span className="text-[9px] font-bold shrink-0" style={{ color: accent }}>
                           {game === 'wild-rift' ? 'WR' : 'PC'}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#a09b8c] truncate">{champ.title}</div>
+                      <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>{champ.title}</div>
                     </div>
                   </div>
                 );
@@ -1389,7 +1390,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <img
                           src={getDDragonSplash(b.championKey, 0)}
                           alt={b.champion}
-                          className="w-full h-full object-cover object-[60%_20%] opacity-75 group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover object-[60%_20%] opacity-80"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#091428] via-transparent to-transparent" />
                         <div className="absolute bottom-3 start-4 end-4 flex items-end justify-between">
