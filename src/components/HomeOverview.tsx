@@ -59,6 +59,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   const [matchCenter, setMatchCenter] = React.useState<EsportsMatchCenterData>({ live: [], upcoming: [], results: [] });
   const [selectedMatch, setSelectedMatch] = React.useState<EsportsMatchEntry | null>(null);
   const [homeTourneyTab, setHomeTourneyTab] = React.useState<'upcoming' | 'past'>('upcoming');
+  const [homeNewsTab, setHomeNewsTab] = React.useState<'patches' | 'leaks'>('patches');
 
   React.useEffect(() => {
     let mounted = true;
@@ -106,7 +107,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   }, [q, creators]);
 
   return (
-    <div className="pb-14 space-y-12 sm:space-y-14">
+    <div className="pb-12 space-y-10 sm:space-y-12">
       {/* 1. Grand Cinematic Varus Hero */}
       <section className="relative min-h-[440px] sm:min-h-[510px] flex items-end overflow-hidden">
         <img
@@ -228,9 +229,44 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </div>
       </section>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-16 sm:space-y-20">
-        {/* 2. Three Spacious Game Portals */}
-        <section className="space-y-5">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-12 sm:space-y-14">
+        {/* 2. Quick Featured Teams Strip + Three Game Portals */}
+        <section className="space-y-6">
+          {teamsList.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 py-1">
+              <div className="flex items-center gap-2 text-xs font-extrabold" style={{ color: 'var(--text-secondary)' }}>
+                <Users className="w-4 h-4 text-[#f59e0b]" />
+                <span>{lang === 'ar' ? 'أبرز الفرق:' : 'Top Teams:'}</span>
+              </div>
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1">
+                {teamsList.map((tm) => (
+                  <button
+                    key={tm.id}
+                    onClick={() => onNavigate('esports')}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 cursor-pointer transition-all hover:-translate-y-0.5 shrink-0"
+                    style={{ backgroundColor: 'var(--bg-surface)' }}
+                  >
+                    {tm.avatarUrl ? (
+                      <img src={tm.avatarUrl} alt={tm.name} className="w-5 h-5 rounded-full object-cover" />
+                    ) : (
+                      <span className="w-5 h-5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b] text-[10px] font-black flex items-center justify-center">
+                        {tm.name.slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                    <span>{tm.name}</span>
+                    {tm.verified && <BadgeCheck className="w-3.5 h-3.5 text-[#f59e0b]" />}
+                  </button>
+                ))}
+              </div>
+              <button
+                onClick={() => onNavigate('esports')}
+                className="text-xs font-extrabold text-[#f59e0b] hover:underline cursor-pointer shrink-0"
+              >
+                {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
+              </button>
+            </div>
+          )}
+
           <div className="flex items-center justify-between">
             <h2 className="text-xl sm:text-2xl font-black">
               {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
@@ -303,64 +339,68 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
         </section>
 
-        {/* 3. Two Clean Feature Pillars (Items Tree + Esports & Streamers) */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* 3. Two Distinct Feature Pillars (Items & Creators) */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <button
             onClick={() => onNavigate('items')}
-            className="riot-card p-6 sm:p-8 text-start cursor-pointer flex flex-col justify-between gap-6"
+            className="riot-card p-6 text-start cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
+            style={{
+              backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.14), transparent 55%)',
+            }}
           >
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#f59e0b]">
                   <GitBranch className="w-4 h-4" />
-                  <span>{lang === 'ar' ? 'Items' : 'Items'}</span>
+                  <span>{lang === 'ar' ? 'الأدوات' : 'Items'}</span>
                 </span>
-                <ArrowIcon className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
+                <ArrowIcon className="w-5 h-5 text-[#f59e0b]" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-black">
-                {lang === 'ar' ? 'كل الأدوات الأساسية والكاملة والأحذية' : 'All Basic, Completed & Boot Items'}
+              <h3 className="text-lg sm:text-xl font-black">
+                {lang === 'ar' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
-                  ? '177 أداة لـ Wild Rift و 227 أداة لـ LoL PC بالتفاصيل الكاملة، بتعمل إيه، تنفع مع مين، ومكونات كل أداة.'
-                  : '177 Wild Rift items and 227 LoL PC items with full details, stats, and component trees.'}
+                  ? 'كل أدوات Wild Rift و LoL PC بصفحات مخصصة، الخصائص، ومكونات كل أداة.'
+                  : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
               </p>
             </div>
 
-            <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-2.5 flex-wrap">
               {['3031', '3078', '3089', '3026', '3153', '3071'].map((id) => (
                 <img
                   key={id}
                   src={getItemIcon(id, liveVersion)!}
                   alt=""
                   loading="lazy"
-                  className="w-11 h-11 rounded-xl border border-white/10"
+                  className="w-10 h-10 rounded-xl shadow-md"
                 />
               ))}
             </div>
           </button>
 
           <button
-            onClick={() => onNavigate('esports')}
-            className="riot-card p-6 sm:p-8 text-start cursor-pointer flex flex-col justify-between gap-6"
+            onClick={() => onNavigate('streamers')}
+            className="riot-card p-6 text-start cursor-pointer flex flex-col justify-between gap-5 relative overflow-hidden"
+            style={{
+              backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.16), transparent 55%)',
+            }}
           >
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#a78bfa]">
-                  <Trophy className="w-4 h-4" />
-                  <span>{lang === 'ar' ? 'البطولات والفرق وصناع المحتوى' : 'Tournaments, Teams & Creators'}</span>
+                  <Tv className="w-4 h-4" />
+                  <span>{lang === 'ar' ? 'صناع المحتوى' : 'Creators'}</span>
                 </span>
-                <ArrowIcon className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
+                <ArrowIcon className="w-5 h-5 text-[#a78bfa]" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-black">
-                {lang === 'ar'
-                  ? 'البطولات، الفرق، وصناع المحتوى'
-                  : 'Leagues, Teams & Creators'}
+              <h3 className="text-lg sm:text-xl font-black">
+                {lang === 'ar' ? 'أشهر الستريمرز وقنواتهم الرسمية' : 'Top Streamers & Official Channels'}
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
-                  ? 'تابع البطولات العالمية والعربية ونتائج المباريات وأشهر صناع المحتوى لكل لعبة.'
-                  : 'Follow global and regional tournaments, live scores, and top creators for each game.'}
+                  ? 'اكتشف صناع محتوى LoL PC و Wild Rift و Valorant مع المفضلة والترتيب الأبجدي.'
+                  : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
               </p>
             </div>
 
@@ -372,7 +412,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     src={c.avatarUrl}
                     alt={c.name}
                     loading="lazy"
-                    className="w-11 h-11 rounded-full object-cover ring-2 ring-[#0e131d]"
+                    className="w-10 h-10 rounded-full object-cover shadow-md"
                   />
                 ) : null
               )}
@@ -548,10 +588,12 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
 
             {homeDisplayedTournaments.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {homeDisplayedTournaments.map((t) => {
                   const gameBadge =
-                    t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'Valorant';
+                    t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT';
+                  const gameColor =
+                    t.game === 'lol-pc' ? '#a78bfa' : t.game === 'wild-rift' ? '#f59e0b' : '#ff4655';
                   const statusLabel =
                     t.status === 'ongoing'
                       ? lang === 'ar'
@@ -566,9 +608,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           : 'Past';
                   const statusCls =
                     t.status === 'ongoing'
-                      ? 'bg-amber-500/15 text-amber-400'
+                      ? 'bg-red-500/20 text-red-400'
                       : t.status === 'upcoming'
-                        ? 'bg-violet-500/15 text-violet-400'
+                        ? 'bg-amber-500/15 text-amber-400'
                         : 'bg-zinc-500/15 text-zinc-400';
 
                   return (
@@ -577,15 +619,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       href={t.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="riot-card p-4 flex flex-col justify-between gap-3 transition-all group hover:-translate-y-0.5"
+                      className="riot-card p-4 flex flex-col justify-between gap-3 transition-all group hover:-translate-y-0.5 relative overflow-hidden"
+                      style={{ borderInlineStart: `3px solid ${gameColor}` }}
                     >
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
+                          <span
+                            className="px-2.5 py-0.5 rounded-full text-[10px] font-black"
+                            style={{ backgroundColor: `${gameColor}20`, color: gameColor }}
+                          >
+                            {gameBadge}
+                          </span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${statusCls}`}>
                             {statusLabel}
-                          </span>
-                          <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                            {gameBadge}
                           </span>
                         </div>
                         <div className="text-xs sm:text-sm font-black line-clamp-2 group-hover:text-[#f59e0b] transition-colors">
@@ -593,7 +639,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 text-[11px] pt-2 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                      <div className="flex items-center justify-between gap-2 text-[11px] pt-2" style={{ color: 'var(--text-secondary)' }}>
                         <span className="truncate">{t.dates || 'TBA'}</span>
                         <div className="flex items-center gap-1.5 shrink-0">
                           {t.prize && <span className="text-[#f59e0b] font-extrabold">{t.prize}</span>}
@@ -609,98 +655,78 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {lang === 'ar' ? 'جاري تحميل جدول البطولات...' : 'Loading tournaments schedule...'}
               </div>
             )}
-
-            {/* Official Teams Quick Row */}
-            {teamsList.length > 0 && (
-              <div className="pt-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
-                    <Users className="w-3.5 h-3.5 text-[#f59e0b]" />
-                    <span>{lang === 'ar' ? 'أبرز الفرق المشاركة:' : 'Featured Esports Teams:'}</span>
-                  </div>
-                  <button
-                    onClick={() => onNavigate('esports')}
-                    className="text-[11px] font-bold text-[#f59e0b] hover:underline cursor-pointer"
-                  >
-                    {lang === 'ar' ? 'عرض كل الفرق ←' : 'View All Teams →'}
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {teamsList.map((tm) => (
-                    <button
-                      key={tm.id}
-                      onClick={() => onNavigate('esports')}
-                      className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors hover:opacity-90"
-                      style={{ backgroundColor: 'var(--bg-surface)' }}
-                    >
-                      {tm.avatarUrl ? (
-                        <img src={tm.avatarUrl} alt={tm.name} className="w-5 h-5 rounded-full object-cover" />
-                      ) : (
-                        <span className="w-5 h-5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b] text-[10px] font-black flex items-center justify-center">
-                          {tm.name.slice(0, 2).toUpperCase()}
-                        </span>
-                      )}
-                      <span>{tm.name}</span>
-                      {tm.verified && <BadgeCheck className="w-3.5 h-3.5 text-[#f59e0b]" />}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
-        {/* 4. Updates & Leaks (Clean Open 2-Column Editorial Layout, Zero Box-in-Box) */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base sm:text-lg font-black flex items-center gap-2">
-                <History className="w-4 h-4 text-[#a78bfa]" />
-                <span>{lang === 'ar' ? 'آخر التحديثات' : 'Latest Patch Notes'}</span>
-              </h2>
-              <button onClick={() => onNavigate('wild-rift')} className="text-xs font-bold text-[#a78bfa] hover:underline cursor-pointer">
-                {lang === 'ar' ? 'عرض الكل ←' : 'View All →'}
+        {/* 4. Compact Tabbed Updates & Leaks (Zero Long Scroll) */}
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 p-1 rounded-full" style={{ backgroundColor: 'var(--bg-surface)' }}>
+              <button
+                type="button"
+                onClick={() => setHomeNewsTab('patches')}
+                className={`px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors flex items-center gap-1.5 ${
+                  homeNewsTab === 'patches' ? 'bg-[#a78bfa] text-[#090a0f]' : ''
+                }`}
+                style={homeNewsTab !== 'patches' ? { color: 'var(--text-secondary)' } : undefined}
+              >
+                <History className="w-3.5 h-3.5" />
+                <span>{lang === 'ar' ? 'آخر التحديثات' : 'Patch Notes'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setHomeNewsTab('leaks')}
+                className={`px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors flex items-center gap-1.5 ${
+                  homeNewsTab === 'leaks' ? 'bg-[#f59e0b] text-[#090a0f]' : ''
+                }`}
+                style={homeNewsTab !== 'leaks' ? { color: 'var(--text-secondary)' } : undefined}
+              >
+                <Radio className="w-3.5 h-3.5" />
+                <span>{lang === 'ar' ? 'التسريبات القادمة' : 'Upcoming Leaks'}</span>
               </button>
             </div>
-            <div className="space-y-3">
+
+            <button
+              onClick={() => onNavigate(homeNewsTab === 'patches' ? 'wild-rift' : 'leaks')}
+              className="text-xs font-extrabold text-[#f59e0b] hover:underline cursor-pointer"
+            >
+              {lang === 'ar' ? 'عرض الكل ←' : 'View All →'}
+            </button>
+          </div>
+
+          {homeNewsTab === 'patches' ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {PATCH_TIMELINE.slice(0, 3).map((p) => (
-                <div key={p.id} className="riot-card p-4 space-y-1">
+                <button
+                  key={p.id}
+                  onClick={() => onNavigate('wild-rift')}
+                  className="riot-card p-4 text-start space-y-1.5 cursor-pointer hover:-translate-y-0.5 transition-transform"
+                >
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-extrabold text-[#a78bfa]">{p.patch}</span>
                     <span style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold">{lang === 'ar' ? p.headlineAr : p.headlineEn}</div>
-                </div>
+                  <div className="text-xs sm:text-sm font-bold line-clamp-2">{lang === 'ar' ? p.headlineAr : p.headlineEn}</div>
+                </button>
               ))}
             </div>
-          </div>
-
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base sm:text-lg font-black flex items-center gap-2">
-                <Radio className="w-4 h-4 text-[#f59e0b]" />
-                <span>{lang === 'ar' ? 'التسريبات القادمة' : 'Upcoming Leaks'}</span>
-              </h2>
-              <button onClick={() => onNavigate('leaks')} className="text-xs font-bold text-[#f59e0b] hover:underline cursor-pointer">
-                {lang === 'ar' ? 'كل التسريبات ←' : 'All Leaks →'}
-              </button>
-            </div>
-            <div className="space-y-3">
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {LEAKS_DATA.slice(0, 3).map((lk) => (
                 <button
                   key={lk.id}
                   onClick={() => onNavigate('leaks')}
-                  className="riot-card w-full text-start p-4 space-y-1 cursor-pointer block transition-transform hover:-translate-y-0.5"
+                  className="riot-card p-4 text-start space-y-1.5 cursor-pointer hover:-translate-y-0.5 transition-transform"
                 >
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-extrabold text-[#f59e0b] uppercase">{lk.game}</span>
                     <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold">{lang === 'ar' ? lk.titleAr : lk.titleEn}</div>
+                  <div className="text-xs sm:text-sm font-bold line-clamp-2">{lang === 'ar' ? lk.titleAr : lk.titleEn}</div>
                 </button>
               ))}
             </div>
-          </div>
+          )}
         </section>
 
         {/* 5. Red Support Us Button */}
