@@ -178,6 +178,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   useEffect(() => {
     const handlePopState = () => {
       const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      if (parts[0] !== game) return;
       const tab = parts[1];
       const champSlug = parts[2];
       if (tab === 'all' || tab === 'builds' || tab === 'items' || tab === 'spells' || tab === 'tricks' || tab === 'patches') {
@@ -192,10 +193,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [allChampions]);
+  }, [allChampions, game]);
 
+  const prevNavResetNonceRef = React.useRef(navResetNonce);
   useEffect(() => {
-    if (navResetNonce > 0) {
+    if (navResetNonce !== prevNavResetNonceRef.current) {
+      prevNavResetNonceRef.current = navResetNonce;
       setActiveChamp(null);
     }
   }, [navResetNonce]);
