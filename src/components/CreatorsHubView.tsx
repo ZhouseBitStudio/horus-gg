@@ -378,7 +378,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       case 'Facebook':
         return { backgroundColor: 'rgba(59, 130, 246, 0.18)', color: '#93c5fd' };
       default:
-        return { backgroundColor: 'rgba(245, 158, 11, 0.16)', color: '#fbbf24' };
+        return { backgroundColor: 'rgba(59, 130, 246, 0.16)', color: '#60a5fa' };
     }
   };
 
@@ -407,7 +407,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 shadow-lg"
               />
             ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#f59e0b]/30 to-[#8b5cf6]/30 flex items-center justify-center font-display font-black text-2xl text-white shrink-0">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#3b82f6]/30 to-[#8b5cf6]/30 flex items-center justify-center font-display font-black text-2xl text-white shrink-0">
                 {activeProfile.name.slice(0, 2).toUpperCase()}
               </div>
             )}
@@ -416,7 +416,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <h1 className="text-2xl sm:text-4xl font-black">
                   {activeProfile.name}
                 </h1>
-                {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#f59e0b]" />}
+                {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#3b82f6]" />}
               </div>
               <div className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
                 {activeProfile.handle ? `${activeProfile.handle} • ` : ''}
@@ -468,7 +468,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         {/* Roster */}
         {primaryRoster.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
+            <h2 className="text-base font-extrabold text-[#3b82f6] flex items-center gap-2">
               <Users className="w-4 h-4" />
               <span>{lang === 'ar' ? 'تشكيلة اللاعبين (Roster)' : 'Team Roster'}</span>
             </h2>
@@ -642,8 +642,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             onClick={() => setStreamersShowAll(true)}
             className="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
             style={{
-              backgroundColor: streamersShowAll ? '#f59e0b' : 'var(--bg-surface)',
-              color: streamersShowAll ? '#090a0f' : 'var(--text-primary)',
+              backgroundColor: streamersShowAll ? '#3b82f6' : 'var(--bg-surface)',
+              color: streamersShowAll ? '#ffffff' : 'var(--text-primary)',
             }}
           >
             {lang === 'ar' ? 'الكل' : 'All'}
@@ -669,7 +669,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {
               id: 'wild-rift' as const,
               title: 'Wild Rift',
-              color: '#f59e0b',
+              color: '#3b82f6',
               liveMatches: 0,
               ongoingEvents: liveTournamentsFeed.filter((t) => t.game === 'wild-rift' && t.status === 'ongoing').length,
               totalTourneys: TOURNAMENTS_DATA.filter((t) => t.game === 'wild-rift').length,
@@ -787,7 +787,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       {mainTab === 'tournaments' && (() => {
         const activeGame: 'lol-pc' | 'valorant' | 'wild-rift' = gameFilter;
         const gameColor =
-          activeGame === 'lol-pc' ? '#a78bfa' : activeGame === 'valorant' ? '#ff4655' : '#f59e0b';
+          activeGame === 'lol-pc' ? '#a78bfa' : activeGame === 'valorant' ? '#ff4655' : '#3b82f6';
 
         const gameTournaments = filteredTournaments.filter((t) => t.game === activeGame);
         const activeTournament =
@@ -852,7 +852,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         className="px-3 py-1 rounded-full text-xs font-extrabold transition-colors cursor-pointer"
                         style={{
                           backgroundColor: active ? gameColor : 'var(--bg-muted)',
-                          color: active ? '#06080d' : 'var(--text-secondary)',
+                          color: active ? '#ffffff' : 'var(--text-secondary)',
                         }}
                       >
                         {lang === 'ar' ? tab.labelAr : tab.labelEn}
@@ -1345,7 +1345,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           <span className="font-black text-sm sm:text-base group-hover:text-[#c8aa6e] transition-colors truncate">
                             {team.name}
                           </span>
-                          {team.verified && <BadgeCheck className="w-4 h-4 text-[#f59e0b] shrink-0" />}
+                          {team.verified && <BadgeCheck className="w-4 h-4 text-[#3b82f6] shrink-0" />}
                         </div>
                         <div className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
                           {team.country} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
@@ -1414,7 +1414,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   className="px-4 py-2 rounded-full text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors"
                   style={{
                     backgroundColor: matchSubTab === t.id ? 'var(--gold)' : 'var(--bg-surface)',
-                    color: matchSubTab === t.id ? '#06080d' : 'var(--text-secondary)',
+                    color: matchSubTab === t.id ? '#ffffff' : 'var(--text-secondary)',
                   }}
                 >
                   {t.dot && <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />}
@@ -1700,7 +1700,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <button
                 type="button"
                 onClick={() => openTeamOrCreator(creator.name, creator.avatarUrl)}
-                className="flex items-center justify-between gap-2 pt-3 border-t text-xs font-extrabold cursor-pointer transition-colors hover:text-[#f59e0b]"
+                className="flex items-center justify-between gap-2 pt-3 border-t text-xs font-extrabold cursor-pointer transition-colors hover:text-[#3b82f6]"
                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
               >
                 <div className="flex items-center gap-1.5">
@@ -1713,7 +1713,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {creator.platforms.map((p) => p.platform).join(' • ')}
                   </span>
                 </div>
-                <span className="text-[#f59e0b]">
+                <span className="text-[#3b82f6]">
                   {lang === 'ar' ? 'فتح القناة ←' : 'Open Profile →'}
                 </span>
               </button>
@@ -1727,7 +1727,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               key: 'wild-rift' as const,
               titleAr: 'صناع محتوى Wild Rift',
               titleEn: 'Wild Rift Content Creators',
-              color: '#f59e0b',
+              color: '#3b82f6',
               items: filteredCreators.filter((c) => c.games.includes('wild-rift')),
             },
             {

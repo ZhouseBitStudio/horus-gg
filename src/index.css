@@ -9,10 +9,10 @@
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(245, 158, 11, 0.5);
+  --border-strong: rgba(59, 130, 246, 0.5);
   --tooltip-bg: #1c222e;
   --header-bg: rgba(15, 18, 24, 0.94);
-  --gold: #f59e0b;
+  --gold: #3b82f6;
   --panel-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 

@@ -76,7 +76,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
     'wild-rift': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 158, 11, 0.22), transparent 65%)',
+      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 130, 246, 0.22), transparent 65%)',
     },
     'lol-pc': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg',
@@ -129,7 +129,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             />
             <div className="leading-tight">
               <div className="font-display font-black text-base tracking-widest uppercase">
-                HORUS <span className="text-[#f59e0b]">GG</span>
+                HORUS <span className="text-[#3b82f6]">GG</span>
               </div>
             </div>
           </button>
@@ -148,7 +148,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   className="px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-extrabold tracking-wide whitespace-nowrap transition-all cursor-pointer shrink-0"
                   style={{
                     backgroundColor: active ? 'var(--gold)' : 'transparent',
-                    color: active ? '#06080d' : 'var(--text-secondary)',
+                    color: active ? '#ffffff' : 'var(--text-secondary)',
                   }}
                 >
                   {item.icon}
@@ -200,7 +200,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 color: 'var(--text-primary)',
               }}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#f59e0b]" /> : <Moon className="w-4 h-4 text-slate-700" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#3b82f6]" /> : <Moon className="w-4 h-4 text-slate-700" />}
             </button>
 
             <button
@@ -211,7 +211,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 color: 'var(--text-primary)',
               }}
             >
-              <Globe className="w-3.5 h-3.5 text-[#f59e0b]" />
+              <Globe className="w-3.5 h-3.5 text-[#3b82f6]" />
               <span>{lang === 'ar' ? 'EN' : 'عربي'}</span>
             </button>
 
@@ -219,8 +219,8 @@ export const AppShell: React.FC<AppShellProps> = ({
               onClick={onToggleSavedOnly}
               className="hidden sm:flex px-3 py-2 rounded-full text-xs font-bold items-center gap-1.5 cursor-pointer shrink-0"
               style={{
-                backgroundColor: showSavedOnly ? 'rgba(245, 158, 11, 0.2)' : 'var(--bg-surface)',
-                color: showSavedOnly ? '#f59e0b' : 'var(--text-primary)',
+                backgroundColor: showSavedOnly ? 'rgba(59, 130, 246, 0.2)' : 'var(--bg-surface)',
+                color: showSavedOnly ? '#3b82f6' : 'var(--text-primary)',
               }}
             >
               <Bookmark className="w-3.5 h-3.5" fill={showSavedOnly ? 'currentColor' : 'none'} />
@@ -235,7 +235,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               className="lg:hidden p-2 rounded-full cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: mobileMenuOpen ? 'var(--gold)' : 'var(--bg-surface)',
-                color: mobileMenuOpen ? '#090a0f' : 'var(--text-primary)',
+                color: mobileMenuOpen ? '#ffffff' : 'var(--text-primary)',
               }}
             >
               <Menu className="w-4 h-4" />
@@ -260,7 +260,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <div className="flex items-center gap-2.5">
                   <img src="/logo.png" alt="HORUS GG" className="w-8 h-8 rounded-lg object-cover" />
                   <span className="font-display font-black text-base tracking-wider uppercase">
-                    HORUS <span className="text-[#f59e0b]">GG</span>
+                    HORUS <span className="text-[#3b82f6]">GG</span>
                   </span>
                 </div>
                 <button
@@ -301,7 +301,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       className="w-full px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-extrabold cursor-pointer transition-colors text-start"
                       style={{
                         backgroundColor: active ? 'var(--gold)' : 'transparent',
-                        color: active ? '#090a0f' : 'var(--text-primary)',
+                        color: active ? '#ffffff' : 'var(--text-primary)',
                       }}
                     >
                       {item.icon}
@@ -320,8 +320,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
                 className="w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-between cursor-pointer"
                 style={{
-                  backgroundColor: showSavedOnly ? 'rgba(245, 158, 11, 0.2)' : 'var(--bg-surface)',
-                  color: showSavedOnly ? '#f59e0b' : 'var(--text-primary)',
+                  backgroundColor: showSavedOnly ? 'rgba(59, 130, 246, 0.2)' : 'var(--bg-surface)',
+                  color: showSavedOnly ? '#3b82f6' : 'var(--text-primary)',
                 }}
               >
                 <span className="flex items-center gap-2">
@@ -396,7 +396,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               href={`https://wa.me/2${supportPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#090a0f] font-extrabold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 rounded-full bg-[#2563eb] hover:bg-[#3b82f6] text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>{lang === 'ar' ? `تواصل واتساب (${supportPhone})` : `WhatsApp (${supportPhone})`}</span>
