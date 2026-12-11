@@ -119,9 +119,27 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     return picked.slice(0, 3);
   }, [liveTournaments, homeTourneyTab, lang]);
 
-  const homeMatches = useMemo(() => {
-    const todayUpcoming = matchCenter.upcoming.filter((m) => m.isToday);
-    return [...matchCenter.live, ...todayUpcoming];
+  // Home spotlight: live matches when any are live, otherwise the nearest upcoming ones,
+  // never more than four. Two explicit states so the block is never empty or wrong.
+  const { homeSpotlight, spotlightMode } = useMemo(() => {
+    const live = matchCenter.live.slice(0, 4);
+    if (live.length > 0) {
+      return { homeSpotlight: live, spotlightMode: 'live' as const };
+    }
+    const nearness = (label?: string) => {
+      const t = String(label || '').toLowerCase();
+      if (!t) return 2;
+      if (/\bnow\b|\d+\s*m\b/.test(t)) return 0;
+      if (/\d+\s*h\b/.test(t)) return 1;
+      if (/\d+\s*(d|day|days)\b/.test(t)) return 2;
+      return 3;
+    };
+    const upcoming = matchCenter.upcoming
+      .map((m, i) => ({ m, i, r: nearness(m.timeLabel) }))
+      .sort((a, b) => a.r - b.r || a.i - b.i)
+      .map((x) => x.m)
+      .slice(0, 4);
+    return { homeSpotlight: upcoming, spotlightMode: 'upcoming' as const };
   }, [matchCenter]);
 
   const q = searchQuery.trim().toLowerCase();
@@ -601,124 +619,107 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
         {/* 3.5. Live 1v1 / Team vs Team Matches & Global Tournaments */}
         <section className="space-y-8">
-          {/* Live & Today Matches (Clean Open Scoreboard, Zero Outer Box) */}
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className={`w-2.5 h-2.5 rounded-full ${matchCenter.live.length > 0 ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
+          {/* Live matches if any, otherwise the nearest upcoming. The whole block opens the matches page. */}
+          <div
+            role="link"
+            tabIndex={0}
+            onClick={() => onNavigate('matches')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onNavigate('matches');
+              }
+            }}
+            className="group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]/50 rounded-sm"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
                 <h2 className="text-lg sm:text-xl font-black">
-                  {lang === 'ar'
-                    ? matchCenter.live.length > 0
-                      ? `مباريات اليوم المباشرة (${matchCenter.live.length} لايف)`
-                      : 'مباريات اليوم والمباشر'
-                    : matchCenter.live.length > 0
-                      ? `Live & Today's Matches (${matchCenter.live.length} LIVE)`
-                      : "Today's Matches & Live"}
+                  {spotlightMode === 'live'
+                    ? (lang === 'ar' ? 'مباريات مباشرة الآن' : 'Live right now')
+                    : (lang === 'ar' ? 'أقرب المباريات القادمة' : 'Next matches')}
                 </h2>
+                {spotlightMode === 'live' ? (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    {lang === 'ar' ? 'بيانات حية' : 'Live data'}
+                  </span>
+                ) : null}
               </div>
-              <button
-                onClick={() => onNavigate('matches')}
-                className="text-xs sm:text-sm font-extrabold text-[#f59e0b] hover:underline cursor-pointer"
-              >
-                {lang === 'ar' ? 'كل المباريات والنتائج ←' : 'All Matches →'}
-              </button>
+              <span className="text-xs sm:text-sm font-extrabold text-[#f59e0b] group-hover:underline shrink-0">
+                {lang === 'ar' ? 'كل المباريات والنتائج ←' : 'All matches & results →'}
+              </span>
             </div>
 
-            {homeMatches.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {homeMatches.map((m) => (
-                  <button
+            {homeSpotlight.length > 0 ? (
+              <div>
+                {homeSpotlight.map((m, idx) => (
+                  <div
                     key={m.id}
-                    type="button"
-                    onClick={() => setSelectedMatch(m)}
-                    className="riot-card w-full px-4 py-3.5 flex flex-col gap-2.5 cursor-pointer transition-transform hover:-translate-y-0.5 text-start"
+                    className="py-2.5"
+                    style={{ borderTop: idx === 0 ? 'none' : '1px solid var(--border-subtle)' }}
                   >
-                    {/* Tournament, Game & Round Details */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                      <div className="flex items-center gap-1.5 min-w-0 font-bold flex-wrap">
-                        <span style={{ color: m.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent }}>
-                          {m.game === 'valorant' ? (lang === 'ar' ? 'فالورانت' : 'VALORANT') : (lang === 'ar' ? 'رياضات لول' : 'LoL Esports')}
-                        </span>
-                        <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                        <span className="break-words">{m.event}</span>
-                        {m.roundInfo && (
-                          <>
-                            <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                            <span className="break-words" style={{ color: 'var(--text-secondary)' }}>{m.roundInfo}</span>
-                          </>
-                        )}
-                      </div>
+                    <div className="flex items-center gap-3">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${
-                          m.status === 'live'
-                            ? 'bg-red-600 text-white'
-                            : 'bg-amber-500/15 text-amber-400'
-                        }`}
+                        className={`w-12 shrink-0 text-[10px] font-extrabold text-center leading-tight ${m.status === 'live' ? 'text-red-400' : ''}`}
+                        style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}
                       >
                         {m.status === 'live' ? 'LIVE' : m.timeLabel}
                       </span>
-                    </div>
-
-                    {/* Scoreboard Row */}
-                    <div className="flex items-center justify-between gap-3 w-full">
-                      <div className="flex-1 flex items-center justify-end gap-2.5 min-w-0 text-end">
-                        <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
-                          {m.team1}
-                        </span>
-                        {m.team1Logo ? (
-                          <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-7 h-7 rounded-lg object-contain shrink-0" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                        ) : (
-                          <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
-                            {m.team1.slice(0, 2).toUpperCase()}
+                      <div className="flex-1 flex items-center justify-between gap-2 min-w-0">
+                        <div className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end">
+                          <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
+                            {m.team1}
                           </span>
-                        )}
-                      </div>
-
-                      <div className="shrink-0 min-w-[70px] text-center font-display font-semibold text-base tracking-wider">
-                        {m.score1 !== undefined && m.score2 !== undefined ? (
-                          <span>
-                            {m.score1} <span className="text-zinc-500">-</span> {m.score2}
+                          {m.team1Logo ? (
+                            <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-6 h-6 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+                          ) : (
+                            <span className="w-6 h-6 shrink-0 text-[9px] font-black flex items-center justify-center opacity-60">
+                              {m.team1.slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                        </div>
+                        <div className="shrink-0 min-w-[44px] text-center font-display font-semibold text-sm tracking-wider">
+                          {m.score1 !== undefined && m.score2 !== undefined ? (
+                            <span>
+                              {m.score1} <span className="text-zinc-500">-</span> {m.score2}
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                              {lang === 'ar' ? 'ضد' : 'VS'}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start">
+                          {m.team2Logo ? (
+                            <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-6 h-6 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+                          ) : (
+                            <span className="w-6 h-6 shrink-0 text-[9px] font-black flex items-center justify-center opacity-60">
+                              {m.team2.slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                          <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
+                            {m.team2}
                           </span>
-                        ) : (
-                          <span className="text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
-                            {lang === 'ar' ? 'ضد' : 'VS'}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex-1 flex items-center justify-start gap-2.5 min-w-0 text-start">
-                        {m.team2Logo ? (
-                          <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-7 h-7 rounded-lg object-contain shrink-0" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                        ) : (
-                          <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
-                            {m.team2.slice(0, 2).toUpperCase()}
-                          </span>
-                        )}
-                        <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
-                          {m.team2}
-                        </span>
+                        </div>
                       </div>
                     </div>
-                  </button>
+                    <div className="flex items-center gap-1.5 flex-wrap text-[10px] font-bold mt-1 ps-[60px]" style={{ color: 'var(--text-secondary)' }}>
+                      <span style={{ color: m.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent }}>
+                        {m.game === 'valorant' ? (lang === 'ar' ? 'فالورانت' : 'VALORANT') : (lang === 'ar' ? 'رياضات لول' : 'LoL Esports')}
+                      </span>
+                      <span>•</span>
+                      <span className="break-words">{m.event}</span>
+                      {m.roundInfo ? (<><span>•</span><span className="break-words">{m.roundInfo}</span></>) : null}
+                    </div>
+                  </div>
                 ))}
               </div>
             ) : (
-              <div
-                className="riot-card px-5 py-4 text-xs font-semibold flex flex-wrap items-center justify-between gap-2"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                <span>
-                  {lang === 'ar'
-                    ? 'لا توجد مباريات مباشرة أو مجدولة اليوم حالياً.'
-                    : 'No live or scheduled matches for today right now.'}
-                </span>
-                <button
-                  onClick={() => onNavigate('esports')}
-                  className="text-[#f59e0b] font-bold hover:underline cursor-pointer"
-                >
-                  {lang === 'ar' ? 'عرض جدول البطولات والنتائج ←' : 'View Schedule & Results →'}
-                </button>
-              </div>
+              <p className="text-xs sm:text-sm font-semibold py-2" style={{ color: 'var(--text-secondary)' }}>
+                {lang === 'ar' ? 'لا توجد مباريات مباشرة أو قادمة مسجّلة الآن.' : 'No live or upcoming matches on record right now.'}
+              </p>
             )}
           </div>
 
