@@ -238,11 +238,15 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
       out.roster = players
         .filter((p) => p.nickname && (p.roles || []).some((r) => r?.name))
         .slice(0, 5)
-        .map((p) => ({
-          name: p.nickname as string,
-          role: (p.roles || []).find((r) => r?.name)?.name,
-          image: playerImages.get((p.nickname as string).toLowerCase()),
-        }));
+        .map((p) => {
+          // The player feed hands out http urls, which the https site blocks, and
+          // a generic silhouette for players it has no portrait of. Neither is a
+          // photo of this player, so only a real https portrait is kept.
+          const raw = playerImages.get((p.nickname as string).toLowerCase());
+          const image = raw && !/default-headshot/i.test(raw) ? raw.replace(/^http:\/\//i, 'https://') : undefined;
+          const role = (p.roles || []).find((r) => r?.name && r.name !== 'none')?.name;
+          return { name: p.nickname as string, role, image };
+        });
 
       const since = new Date(Date.now() - 120 * 86400000).toISOString();
       const until = new Date(Date.now() + 14 * 86400000).toISOString();
