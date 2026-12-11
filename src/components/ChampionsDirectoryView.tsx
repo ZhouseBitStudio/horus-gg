@@ -753,7 +753,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               >
                                 <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name} className="w-9 h-9 rounded-lg shrink-0" />
                                 <div className="min-w-0">
-                                  <div className="text-xs font-bold truncate">
+                                  <div className="text-xs font-bold break-words">
                                     <span style={{ color: accent }}>{ab.key}:</span> {ab.name}
                                   </div>
                                   <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
@@ -1265,7 +1265,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             }}
                             className="w-full h-24 object-cover object-top"
                           />
-                          <div className="p-2.5 text-[11px] font-semibold truncate" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                          <div className="p-2.5 text-[11px] font-semibold break-words leading-tight" style={{ backgroundColor: 'var(--bg-surface)' }}>
                             {skin.name === 'default' ? activeChamp.name : skin.name}
                           </div>
                         </button>
@@ -1472,10 +1472,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         />
                       </div>
                       <div className="pe-10">
-                        <div className="font-semibold text-sm sm:text-base truncate" style={{ color: 'var(--text-primary)' }}>
+                        <div className="font-semibold text-sm sm:text-base break-words leading-tight" style={{ color: 'var(--text-primary)' }}>
                           {champ.name}
                         </div>
-                        <div className="text-[12px] flex items-center gap-2 truncate" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="text-[12px] flex items-center gap-2 flex-wrap" style={{ color: 'var(--text-secondary)' }}>
                           <span>{lang === 'ar' ? roleLabelMap[champ.tags[0]] || champ.tags[0] : champ.tags[0]}</span>
                           {game === 'wild-rift' && liveStatsMap[champ.id] && (
                             <>
@@ -1841,7 +1841,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     />
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <div className="font-extrabold text-sm truncate">
+                        <div className="font-extrabold text-sm break-words">
                           {lang === 'ar' && info ? `${info.nameAr} • ${sp.name}` : sp.name}
                         </div>
                         <span className="text-[11px] font-display font-bold text-[#38bdf8] shrink-0">
