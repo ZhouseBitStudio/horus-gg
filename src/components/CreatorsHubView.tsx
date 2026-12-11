@@ -32,6 +32,7 @@ import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 interface CreatorsHubViewProps {
   mode?: 'esports' | 'streamers';
   initialTab?: 'tournaments' | 'teams' | 'matches';
+  initialMatchSubTab?: 'live' | 'upcoming' | 'results';
   lang: Lang;
   creators: CreatorProfile[];
   searchQuery?: string;
@@ -66,6 +67,7 @@ function getTournamentSeriesPrefix(id: string): string {
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
   initialTab,
+  initialMatchSubTab,
   lang,
   creators,
   searchQuery = '',
@@ -90,7 +92,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       setMainTab('tournaments');
     }
   }, [mode, mainTab]);
-  const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>('live');
+  const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>(initialMatchSubTab ?? 'live');
   const [streamersShowAll, setStreamersShowAll] = useState<boolean>(() => {
     if (mode !== 'streamers') return false;
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -209,6 +211,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
   React.useEffect(() => {
     if (mainTab !== 'matches') return;
+    if (initialMatchSubTab) return;
     const liveCount = matchCenter.live.filter((m) => m.game === gameFilter).length;
     const upCount = matchCenter.upcoming.filter((m) => m.game === gameFilter).length;
     const resCount = matchCenter.results.filter((m) => m.game === gameFilter).length;
@@ -218,7 +221,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     } else if (matchSubTab === 'upcoming' && upCount === 0 && resCount > 0) {
       setMatchSubTab('results');
     }
-  }, [mainTab, gameFilter, matchCenter, matchSubTab]);
+  }, [mainTab, gameFilter, matchCenter, matchSubTab, initialMatchSubTab]);
 
   React.useEffect(() => {
     onGameChange?.(gameFilter);
