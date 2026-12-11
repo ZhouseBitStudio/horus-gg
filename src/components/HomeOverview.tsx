@@ -509,8 +509,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       >
                         {tm.name.slice(0, 2).toUpperCase()}
                       </span>
-                      <div className="flex items-center gap-1.5 font-semibold text-sm truncate">
-                        <span className="truncate">{tm.name}</span>
+                      <div className="flex items-center gap-1.5 font-semibold text-sm min-w-0 flex-wrap">
+                        <span className="break-words">{tm.name}</span>
                         {tm.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                       </div>
                     </div>
@@ -635,16 +635,16 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   >
                     {/* Tournament, Game & Round Details */}
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                      <div className="flex items-center gap-1.5 min-w-0 font-bold">
+                      <div className="flex items-center gap-1.5 min-w-0 font-bold flex-wrap">
                         <span style={{ color: m.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent }}>
                           {m.game === 'valorant' ? (lang === 'ar' ? 'فالورانت' : 'VALORANT') : (lang === 'ar' ? 'رياضات لول' : 'LoL Esports')}
                         </span>
                         <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                        <span className="truncate">{m.event}</span>
+                        <span className="break-words">{m.event}</span>
                         {m.roundInfo && (
                           <>
                             <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                            <span className="truncate" style={{ color: 'var(--text-secondary)' }}>{m.roundInfo}</span>
+                            <span className="break-words" style={{ color: 'var(--text-secondary)' }}>{m.roundInfo}</span>
                           </>
                         )}
                       </div>
@@ -662,7 +662,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {/* Scoreboard Row */}
                     <div className="flex items-center justify-between gap-3 w-full">
                       <div className="flex-1 flex items-center justify-end gap-2.5 min-w-0 text-end">
-                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
                           {m.team1}
                         </span>
                         {m.team1Logo ? (
@@ -694,7 +694,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             {m.team2.slice(0, 2).toUpperCase()}
                           </span>
                         )}
-                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
                           {m.team2}
                         </span>
                       </div>
@@ -824,7 +824,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             <span>{statusLabel}</span>
                           </span>
                         </div>
-                        <div className="text-sm sm:text-[15px] font-bold truncate group-hover:text-[#f59e0b] transition-colors">
+                        <div className="text-sm sm:text-[15px] font-bold break-words group-hover:text-[#f59e0b] transition-colors">
                           {t.title}
                         </div>
                       </div>
@@ -1001,7 +1001,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {selectedMatch.team1.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team1}</span>
+                <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
               </div>
 
               <div className="text-center shrink-0 px-2">
@@ -1022,7 +1022,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {selectedMatch.team2.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team2}</span>
+                <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
               </div>
             </div>
 
