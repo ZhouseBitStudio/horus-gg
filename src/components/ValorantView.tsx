@@ -349,9 +349,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="absolute bottom-0 inset-x-0 p-3 z-10">
                       <div className="flex items-center justify-between gap-1">
                         <div className="font-extrabold text-base text-white break-words">{agent.displayName}</div>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded font-bold bg-[#ff4655]/25 text-[#ff6b77] shrink-0">
-                          Valorant
-                        </span>
                       </div>
                       {meta?.releaseEpisode && (
                         <div className="text-[10px] text-slate-400 mt-0.5">{meta.releaseEpisode}</div>
