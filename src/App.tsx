@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { HomeOverview } from './components/HomeOverview';
 import { GlobalSearchView, buildGlobalSearchMatches } from './components/GlobalSearchView';
@@ -72,6 +72,18 @@ export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>(() => {
     return resolveSectionFromParts(getHashParts());
   });
+  // Whenever the visitor moves to another section, start that section from its
+  // top. Without this, a click from deep down a long page (the Items card on the
+  // home page, a footer link) kept the old scroll offset and dropped the visitor
+  // into the middle, or the end, of the section they had just opened.
+  const previousSectionRef = useRef<NavSection | null>(null);
+  useEffect(() => {
+    const previous = previousSectionRef.current;
+    previousSectionRef.current = activeSection;
+    if (previous !== null && previous !== activeSection) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, [activeSection]);
   const [itemsGame, setItemsGame] = useState<'wild-rift' | 'lol-pc'>(() => {
     const parts = getHashParts();
     return parts[0] === 'items' && parts[1] === 'lol-pc' ? 'lol-pc' : 'wild-rift';
