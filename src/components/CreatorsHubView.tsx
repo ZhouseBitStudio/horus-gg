@@ -1299,7 +1299,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             className="px-4 py-2.5 min-h-[44px] flex items-center justify-between gap-3"
                           >
                             <div className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end">
-                              <span className={`font-semibold text-xs break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>{m.team1}</span>
+                              <span className={`font-semibold text-[11px] sm:text-xs break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>{m.team1}</span>
                             </div>
                             <div className="shrink-0 min-w-[100px] text-center">
                               <bdi dir="ltr" className="font-display font-semibold text-sm">
@@ -1310,7 +1310,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                               </div>
                             </div>
                             <div className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start">
-                              <span className={`font-semibold text-xs break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>{m.team2}</span>
+                              <span className={`font-semibold text-[11px] sm:text-xs break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>{m.team2}</span>
                             </div>
                           </div>
                         ))}
@@ -1320,7 +1320,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         className="px-4 py-3 rounded-xl border flex items-center justify-between gap-3"
                         style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                       >
-                        <div className="flex-1 text-end font-semibold text-xs sm:text-sm break-words leading-tight" style={{ color: 'var(--brand-gold)' }}>
+                        <div className="flex-1 text-end font-semibold text-[11px] sm:text-sm break-words leading-tight" style={{ color: 'var(--brand-gold)' }}>
                           {activeTournament.winner}
                         </div>
                         <div className="shrink-0 px-3 text-center">
@@ -1331,7 +1331,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {lang === 'ar' ? 'النهائي' : 'Finals'}
                           </div>
                         </div>
-                        <div className="flex-1 text-start font-semibold text-xs sm:text-sm break-words leading-tight" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="flex-1 text-start font-semibold text-[11px] sm:text-sm break-words leading-tight" style={{ color: 'var(--text-secondary)' }}>
                           {activeTournament.runnerUp}
                         </div>
                       </div>
@@ -1574,7 +1574,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       )}
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-semibold text-sm group-hover:underline break-words leading-tight">
+                          <span className="font-semibold text-[13px] sm:text-sm group-hover:underline break-words leading-tight">
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -1814,7 +1814,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {selectedMatch.team1.slice(0, 2).toUpperCase()}
                         </div>
                       )}
-                      <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
+                      <span className="font-black text-[13px] sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
                     </div>
 
                     <div className="text-center shrink-0 px-2">
@@ -1835,7 +1835,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {selectedMatch.team2.slice(0, 2).toUpperCase()}
                         </div>
                       )}
-                      <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
+                      <span className="font-black text-[13px] sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
                     </div>
                   </div>
 
