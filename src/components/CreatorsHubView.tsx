@@ -2019,7 +2019,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
               {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
               <bdi dir="auto" className="break-words">{m.event}</bdi>
-              <span className="shrink-0 tabular-nums">{m.timeLabel}</span>
+              <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
             </div>
           </button>
         );
