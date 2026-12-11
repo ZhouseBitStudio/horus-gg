@@ -150,7 +150,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200, 170, 110, 0.22), transparent 65%)',
     },
     valorant: {
-      img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png',
+      img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/listviewicon.png',
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.22), transparent 65%)',
     },
   };
