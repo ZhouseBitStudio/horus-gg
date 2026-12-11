@@ -21,6 +21,8 @@ import {
   X,
 } from 'lucide-react';
 import { TOURNAMENTS_DATA, type TournamentRecord } from '../data/tournamentsData';
+import { TOURNAMENT_API_MAP } from '../data/tournamentApiMap';
+import { TournamentLiveDetail } from './TournamentLiveDetail';
 import {
   type EsportsMatchCenterData,
   type EsportsMatchEntry,
@@ -1275,6 +1277,15 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       {lang === 'ar' ? activeTournament.notesAr : activeTournament.notesEn}
                     </p>
                   </div>
+
+                  {/* Live enrichment from the free esports APIs (Riot Esports / VLR.gg) */}
+                  <TournamentLiveDetail
+                    descriptor={TOURNAMENT_API_MAP[activeTournament.id]}
+                    lang={lang}
+                    gameColor={gameColor}
+                    curatedPrizePool={activeTournament.prizePool}
+                    curatedTeamCount={activeTournament.teamsCount || activeTournament.participatingTeams.length}
+                  />
 
                   {/* Matches Inside This Tournament (Football-App Style) */}
                   <div className="space-y-2.5">
