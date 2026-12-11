@@ -5,17 +5,16 @@ import {
   BadgeCheck,
   ExternalLink,
   GitBranch,
-  History,
-  Radio,
+  Globe2,
   Search,
   Tv,
+  Users,
   X,
 } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
-import { NameText } from './MixedText';
 import { getGameColors } from '../utils/gameColors';
 import {
   type EsportsMatchCenterData,
@@ -120,23 +119,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     return picked.slice(0, 3);
   }, [liveTournaments, homeTourneyTab, lang]);
 
-  // The three stat tiles must agree with the page they open: the matches section
-  // remembers one game (horus_game_esports), so the counts are taken for that game.
-  const statTiles = useMemo(() => {
-    let g: 'wild-rift' | 'lol-pc' | 'valorant' = 'lol-pc';
-    try {
-      const saved = localStorage.getItem('horus_game_esports');
-      if (saved === 'wild-rift' || saved === 'lol-pc' || saved === 'valorant') g = saved;
-    } catch {
-      // ignore
-    }
-    return [
-      { label: lang === 'ar' ? 'مباشر الآن' : 'Live now', value: matchCenter.live.filter((m) => m.game === g).length, accent: '#ef4444', dot: true, filter: 'live' as const },
-      { label: lang === 'ar' ? 'قادمة' : 'Upcoming', value: matchCenter.upcoming.filter((m) => m.game === g).length, accent: 'var(--text-primary)', filter: 'upcoming' as const },
-      { label: lang === 'ar' ? 'نتائج مسجلة' : 'Results', value: matchCenter.results.filter((m) => m.game === g).length, accent: 'var(--text-secondary)', filter: 'results' as const },
-    ];
-  }, [matchCenter, lang]);
-
   const homeMatches = useMemo(() => {
     const todayUpcoming = matchCenter.upcoming.filter((m) => m.isToday);
     return [...matchCenter.live, ...todayUpcoming];
@@ -159,10 +141,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   }, [q, creators]);
 
   return (
-    <div className="pb-14 space-y-6 sm:space-y-8">
+    <div className="pb-12 space-y-10 sm:space-y-12">
       {/* 1. Grand Cinematic Varus Hero */}
       <section className="relative min-h-[440px] sm:min-h-[510px] flex items-end overflow-hidden">
-        <img fetchPriority="high" decoding="async"
+        <img
           src={getDDragonSplash('Varus', 0)}
           alt="Varus — HORUS GG"
           className={`absolute inset-0 w-full h-full object-cover object-[70%_20%] sm:object-[65%_20%] ${
@@ -194,33 +176,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-5">
           <div className="space-y-2 max-w-2xl">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider"
-              style={{ backgroundColor: 'rgba(245,158,11,0.12)', color: '#fbbf24', border: '1px solid rgba(245,158,11,0.35)' }}
-            >
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: '#fbbf24' }} />
-              {lang === 'ar' ? 'منصة الإيسبورتس' : 'Esports Hub'}
-            </span>
-            <h1 className="font-bold text-white leading-[1.2] tracking-tight max-w-[30ch]">
-              {lang === 'ar' ? (
-                <>
-                  منصة الإيسبورتس لأبطال وأدوات <span className="whitespace-nowrap">وبطولات Riot</span>
-                </>
-              ) : (
-                'Esports Hub for Champions, Items & Leagues'
-              )}
+            <h1 className="text-[28px] sm:text-[40px] font-bold text-white leading-[1.25] tracking-tight">
+              {lang === 'ar'
+                ? 'منصة الإيسبورتس لأبطال وأدوات وبطولات Riot'
+                : 'Esports Hub for Champions, Items & Leagues'}
             </h1>
-            <p className="text-slate-200 leading-[1.65]" style={{ fontSize: 'var(--fs-body)' }}>
-              {lang === 'ar' ? (
-                <>
-                  أبطال، أدوات، بطولات، وصناع محتوى{' '}
-                  <span className="whitespace-nowrap">وايلد ريفت</span> و
-                  <span className="whitespace-nowrap">LoL PC</span> و
-                  <span className="whitespace-nowrap">فالورانت</span>.
-                </>
-              ) : (
-                'Champions, items, tournaments, and creators for Wild Rift, LoL PC & VALORANT.'
-              )}
+            <p className="text-slate-200 text-[15px] sm:text-[16px] leading-[1.65]">
+              {lang === 'ar'
+                ? 'أبطال، أدوات، بطولات، وصناع محتوى وايلد ريفت وLoL PC وفالورانت.'
+                : 'Champions, items, tournaments, and creators for Wild Rift, LoL PC & VALORANT.'}
             </p>
           </div>
 
@@ -299,52 +263,41 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </div>
       </section>
 
-      <div className="page-wrap page-stack">
-        {/* 1.5. Today at a glance: three stat tiles */}
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
+        {/* 1.5. Selected Game & Live Status Strip (Single Flat Row) */}
         <section
-          className="grid grid-cols-3 border-y"
-          style={{ borderColor: 'var(--border-strong)' }}
+          className="riot-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3"
           aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
         >
-          {statTiles.map((t, i) => (
-            <a
-              key={t.label}
-              href="#/esports/matches"
-              onClick={(e) => {
-                e.preventDefault();
-                window.dispatchEvent(new CustomEvent('horus:open-matches', { detail: t.filter }));
-              }}
-              aria-label={`${t.label} — ${t.value}`}
-              className={`px-3 py-3 sm:px-5 sm:py-4 flex flex-col gap-1.5 cursor-pointer transition-colors hover:bg-white/[0.04] ${i > 0 ? 'border-s' : ''}`}
-              style={{ borderColor: 'var(--border-subtle)' }}
-            >
-              <span
-                className="flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.14em]"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                {t.dot && <span className="h-1.5 w-1.5 rounded-full bg-red-500" />}
-                {t.label}
-              </span>
-              <span
-                className="font-display font-bold leading-none tabular-nums"
-                style={{ fontSize: 'clamp(24px, 7vw, 34px)', color: t.accent }}
-              >
-                {t.value}
-              </span>
-            </a>
-          ))}
-        </section>
-
-        <section className="flex flex-wrap items-center justify-between gap-2 -mt-2">
-          <div className="flex items-center gap-4 text-xs font-semibold">
+          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+            <span className="eyebrow-label uppercase" style={{ color: 'var(--brand-gold)' }}>
+              {lang === 'ar' ? 'حالة اليوم' : 'TODAY'}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-red-500" />
+              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباشر الآن:' : 'Live:'}</span>
+              <span className="font-display font-semibold">{matchCenter.live.length}</span>
+            </span>
+            <span style={{ color: 'var(--border-subtle)' }}>|</span>
+            <span className="inline-flex items-center gap-2">
+              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباريات اليوم القادمة:' : 'Upcoming today:'}</span>
+              <span className="font-display font-semibold">{matchCenter.upcoming.filter((m) => m.isToday).length}</span>
+            </span>
+            <span style={{ color: 'var(--border-subtle)' }}>|</span>
+            <span className="inline-flex items-center gap-2">
+              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'النتائج المسجلة:' : 'Results:'}</span>
+              <span className="font-display font-semibold">{matchCenter.results.length}</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3 text-xs font-semibold">
             <a
               href="#/esports/matches/lol-pc"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('matches');
               }}
-              className="inline-flex items-center gap-1.5 uppercase tracking-[0.1em] hover:opacity-80"
-              style={{ color: 'var(--text-secondary)' }}
+              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              style={{ color: 'var(--accent-blue)' }}
             >
               <span>{lang === 'ar' ? 'مباريات اليوم' : 'Matches'}</span>
               <ArrowIcon className="w-3.5 h-3.5" />
@@ -355,8 +308,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate('esports');
               }}
-              className="inline-flex items-center gap-1.5 uppercase tracking-[0.1em] hover:opacity-80"
-              style={{ color: 'var(--text-secondary)' }}
+              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              style={{ color: 'var(--accent-blue)' }}
             >
               <span>{lang === 'ar' ? 'البطولات' : 'Tournaments'}</span>
             </a>
@@ -364,16 +317,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </section>
 
         {/* 2. Choose Your Game (3 Game Tiles) */}
-        <section>
-          <div className="section-head">
-            <div className="section-head__text">
-              <h2 className="section-head__title">
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-[20px] font-bold">
                 {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
               </h2>
+              <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
+                {lang === 'ar' ? 'أبطال، أدوات، وبطولات الألعاب الثلاث' : 'Champions, items & tournaments across 3 titles'}
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 id: 'wild-rift' as NavSection,
@@ -417,8 +373,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     onNavigate(g.id);
                   }
                 }}
-                className="group relative min-h-[200px] sm:min-h-[240px] rounded-[2px] overflow-hidden text-start cursor-pointer"
-                style={{ backgroundColor: '#0f131a', borderColor: 'var(--border-subtle)' }}
+                className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer"
+                style={{ backgroundColor: '#0f131a' }}
               >
                 <img
                   src={g.img}
@@ -427,10 +383,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
-                <div className="relative z-10 h-full p-4 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4">
+                <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between">
                     <span
-                      className="text-[10px] font-bold uppercase tracking-[0.18em]"
+                      className="eyebrow-label uppercase"
                       style={{ color: g.accent }}
                     >
                       {g.tag}
@@ -439,8 +395,47 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white leading-none">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
-                      <p className="text-xs sm:text-sm text-slate-200 mt-1 max-w-[46ch]">{lang === 'ar' ? g.subAr : g.subEn}</p>
+                      <h3 className="text-2xl font-black text-white">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
+                      <p className="text-xs sm:text-sm text-slate-200 mt-1">{lang === 'ar' ? g.subAr : g.subEn}</p>
+                    </div>
+                    {/* Game-Specific Clean Inline Links (Not Pill Buttons) */}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 border-t border-white/15 text-xs font-bold text-slate-200">
+                      {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              window.location.hash = `#/items/${g.id}`;
+                            }}
+                            className="hover:text-[#f59e0b] hover:underline cursor-pointer transition-colors"
+                          >
+                            {lang === 'ar' ? 'الأدوات' : 'Items'}
+                          </button>
+                          <span className="text-white/30">•</span>
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          window.location.hash = `#/esports/tournaments/${g.id}`;
+                        }}
+                        className="hover:text-[#f59e0b] hover:underline cursor-pointer transition-colors"
+                      >
+                        {lang === 'ar' ? 'البطولات والفرق' : 'Esports'}
+                      </button>
+                      <span className="text-white/30">•</span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          window.location.hash = `#/streamers/${g.id}`;
+                        }}
+                        className="hover:text-[#f59e0b] hover:underline cursor-pointer transition-colors"
+                      >
+                        {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -452,9 +447,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         {/* 2.5. Prominent Featured Teams (Clean Horizontal Strip Below the 3 Games) */}
         {teamsList.length > 0 && (
           <section className="space-y-3.5">
-            <div className="flex items-end justify-between gap-3 border-b pb-2" style={{ borderColor: 'var(--border-strong)' }}>
-              <h2 className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'أبرز الفرق' : 'Featured Teams'}
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-[20px] font-bold flex items-center gap-2">
+                <Users className="w-5 h-5" style={{ color: 'var(--accent-blue)' }} />
+                <span>{lang === 'ar' ? 'أبرز الفرق' : 'Featured Teams'}</span>
               </h2>
               <a
                 href="#/esports/teams"
@@ -462,8 +458,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   e.preventDefault();
                   onNavigate('teams');
                 }}
-                className="min-h-[44px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.1em] hover:opacity-80 cursor-pointer shrink-0"
-                style={{ color: 'var(--text-secondary)' }}
+                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-semibold hover:underline cursor-pointer shrink-0"
+                style={{ color: 'var(--accent-blue)' }}
               >
                 {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
               </a>
@@ -476,22 +472,22 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <a
                     key={tm.id}
                     href={`#/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
-                    className="px-3 py-2 min-h-[44px] flex items-center justify-between gap-3 text-start cursor-pointer hover:bg-white/[0.03] transition-colors border-b"
+                    className="px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 text-start cursor-pointer hover:bg-white/[0.03] transition-colors border-b"
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {tm.avatarUrl ? (
-                        <img loading="lazy" decoding="async" src={tm.avatarUrl} alt={tm.name} className="w-7 h-7 rounded-[2px] object-cover shrink-0" />
+                        <img src={tm.avatarUrl} alt={tm.name} className="w-8 h-8 rounded-lg object-cover shrink-0" />
                       ) : (
                         <span
-                          className="w-7 h-7 rounded-[2px] text-[11px] font-semibold flex items-center justify-center shrink-0"
+                          className="w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center shrink-0"
                           style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                         >
                           {tm.name.slice(0, 2).toUpperCase()}
                         </span>
                       )}
-                      <div className="flex items-center gap-1.5 font-semibold text-sm min-w-0">
-                        <span className="break-words leading-tight">{tm.name}</span>
+                      <div className="flex items-center gap-1.5 font-semibold text-sm truncate">
+                        <span className="truncate">{tm.name}</span>
                         {tm.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                       </div>
                     </div>
@@ -587,7 +583,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className={`w-2.5 h-2.5 rounded-full ${matchCenter.live.length > 0 ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
-                <h2 className="section-head__title">
+                <h2 className="text-lg sm:text-xl font-black">
                   {lang === 'ar'
                     ? matchCenter.live.length > 0
                       ? `مباريات اليوم المباشرة (${matchCenter.live.length} لايف)`
@@ -621,11 +617,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           {m.game === 'valorant' ? 'VALORANT' : 'LoL Esports'}
                         </span>
                         <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                        <span className="break-words">{m.event}</span>
+                        <span className="truncate">{m.event}</span>
                         {m.roundInfo && (
                           <>
                             <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                            <span className="break-words" style={{ color: 'var(--text-secondary)' }}>{m.roundInfo}</span>
+                            <span className="truncate" style={{ color: 'var(--text-secondary)' }}>{m.roundInfo}</span>
                           </>
                         )}
                       </div>
@@ -643,11 +639,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {/* Scoreboard Row */}
                     <div className="flex items-center justify-between gap-3 w-full">
                       <div className="flex-1 flex items-center justify-end gap-2.5 min-w-0 text-end">
-                        <span className={`font-black text-xs sm:text-sm break-words leading-tight min-w-0 ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
                           {m.team1}
                         </span>
                         {m.team1Logo ? (
-                          <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-7 h-7 rounded-lg object-contain shrink-0" />
+                          <img src={m.team1Logo} alt={m.team1} className="w-7 h-7 rounded-lg object-contain shrink-0" />
                         ) : (
                           <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                             {m.team1.slice(0, 2).toUpperCase()}
@@ -669,13 +665,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
                       <div className="flex-1 flex items-center justify-start gap-2.5 min-w-0 text-start">
                         {m.team2Logo ? (
-                          <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-7 h-7 rounded-lg object-contain shrink-0" />
+                          <img src={m.team2Logo} alt={m.team2} className="w-7 h-7 rounded-lg object-contain shrink-0" />
                         ) : (
                           <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                             {m.team2.slice(0, 2).toUpperCase()}
                           </span>
                         )}
-                        <span className={`font-black text-xs sm:text-sm break-words leading-tight min-w-0 ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
                           {m.team2}
                         </span>
                       </div>
@@ -705,20 +701,30 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
           {/* Upcoming & Past Global Tournaments + Official Teams (Open Canvas, No Outer Box) */}
           <div className="space-y-5 pt-2">
-            <div className="flex items-end justify-between gap-3 border-b pb-2" style={{ borderColor: 'var(--border-strong)' }}>
-              <h2 className="text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'البطولات العالمية' : 'Global Tournaments'}
-              </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base sm:text-lg font-black flex items-center gap-2">
+                  <Globe2 className="w-5 h-5 text-[#f59e0b]" />
+                  <span>{lang === 'ar' ? 'البطولات العالمية (القادمة والسابقة)' : 'Global Tournaments (Upcoming & Past)'}</span>
+                </h2>
+                <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                  {lang === 'ar'
+                    ? 'جدول البطولات الكبرى في LoL PC و Valorant و Wild Rift'
+                    : 'Major championships schedule across LoL PC, Valorant, and Wild Rift'}
+                </p>
+              </div>
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-3">
+                <div
+                  className="flex items-center gap-0.5 p-0.5 rounded-md border"
+                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                >
                   <button
                     type="button"
                     onClick={() => setHomeTourneyTab('upcoming')}
-                    className="text-[11px] font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded text-xs font-semibold cursor-pointer transition-colors"
                     style={{
-                      color: homeTourneyTab === 'upcoming' ? 'var(--text-primary)' : 'var(--text-secondary)',
-                      borderBottom: homeTourneyTab === 'upcoming' ? '2px solid var(--text-primary)' : '2px solid transparent',
-                      paddingBottom: 2,
+                      backgroundColor: homeTourneyTab === 'upcoming' ? 'var(--bg-elevated)' : 'transparent',
+                      color: homeTourneyTab === 'upcoming' ? '#f59e0b' : 'var(--text-secondary)',
                     }}
                   >
                     {lang === 'ar' ? 'القادمة والجارية' : 'Upcoming'}
@@ -726,11 +732,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <button
                     type="button"
                     onClick={() => setHomeTourneyTab('past')}
-                    className="text-[11px] font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded text-xs font-semibold cursor-pointer transition-colors"
                     style={{
-                      color: homeTourneyTab === 'past' ? 'var(--text-primary)' : 'var(--text-secondary)',
-                      borderBottom: homeTourneyTab === 'past' ? '2px solid var(--text-primary)' : '2px solid transparent',
-                      paddingBottom: 2,
+                      backgroundColor: homeTourneyTab === 'past' ? 'var(--bg-elevated)' : 'transparent',
+                      color: homeTourneyTab === 'past' ? '#f59e0b' : 'var(--text-secondary)',
                     }}
                   >
                     {lang === 'ar' ? 'السابقة' : 'Past'}
@@ -742,8 +747,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     e.preventDefault();
                     onNavigate('esports');
                   }}
-                  className="min-h-[44px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.1em] hover:opacity-80 cursor-pointer"
-                  style={{ color: 'var(--text-secondary)' }}
+                  className="min-h-[44px] inline-flex items-center text-xs font-bold text-[#f59e0b] hover:underline cursor-pointer"
                 >
                   {lang === 'ar' ? 'كل البطولات ←' : 'All →'}
                 </a>
@@ -782,7 +786,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       href={t.url}
                       target={isInternal ? undefined : '_blank'}
                       rel={isInternal ? undefined : 'noreferrer'}
-                      className="px-3 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-white/[0.03] transition-colors group"
+                      className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-white/[0.03] transition-colors group"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 min-w-0">
                         <div className="flex items-center gap-2.5 shrink-0">
@@ -797,8 +801,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             <span>{statusLabel}</span>
                           </span>
                         </div>
-                        <div className="text-sm font-semibold break-words group-hover:text-white transition-colors">
-                          <NameText text={t.title} secondaryClassName="block text-[11px] font-medium opacity-80" />
+                        <div className="text-sm sm:text-[15px] font-bold truncate group-hover:text-[#f59e0b] transition-colors">
+                          {t.title}
                         </div>
                       </div>
 
@@ -829,30 +833,25 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
         {/* 4. Compact Tabbed Updates & Leaks (Zero Long Scroll) */}
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 p-1 rounded-full" style={{ backgroundColor: 'var(--bg-surface)' }}>
-              <button
-                type="button"
-                onClick={() => setHomeNewsTab('patches')}
-                className={`px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors flex items-center gap-1.5 ${
-                  homeNewsTab === 'patches' ? 'bg-[#f59e0b] text-[#0b0e14]' : ''
-                }`}
-                style={homeNewsTab !== 'patches' ? { color: 'var(--text-secondary)' } : undefined}
-              >
-                <History className="w-3.5 h-3.5" />
-                <span>{lang === 'ar' ? 'آخر التحديثات' : 'Patch Notes'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setHomeNewsTab('leaks')}
-                className={`px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors flex items-center gap-1.5 ${
-                  homeNewsTab === 'leaks' ? 'bg-[#f59e0b] text-[#0b0e14]' : ''
-                }`}
-                style={homeNewsTab !== 'leaks' ? { color: 'var(--text-secondary)' } : undefined}
-              >
-                <Radio className="w-3.5 h-3.5" />
-                <span>{lang === 'ar' ? 'التسريبات القادمة' : 'Upcoming Leaks'}</span>
-              </button>
+          <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="flex items-center gap-5">
+              {([
+                { id: 'patches' as const, ar: 'آخر التحديثات', en: 'Patch notes' },
+                { id: 'leaks' as const, ar: 'التسريبات القادمة', en: 'Upcoming leaks' },
+              ]).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setHomeNewsTab(t.id)}
+                  className="pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer border-b-2 transition-colors"
+                  style={{
+                    borderColor: homeNewsTab === t.id ? 'var(--text-primary)' : 'transparent',
+                    color: homeNewsTab === t.id ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {lang === 'ar' ? t.ar : t.en}
+                </button>
+              ))}
             </div>
 
             <a
@@ -861,39 +860,40 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate(homeNewsTab === 'patches' ? 'wild-rift' : 'leaks');
               }}
-              className="min-h-[44px] inline-flex items-center text-xs font-extrabold text-[#38bdf8] hover:underline cursor-pointer"
+              className="min-h-[44px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer hover:opacity-80"
+              style={{ color: 'var(--text-secondary)' }}
             >
-              {lang === 'ar' ? 'عرض الكل ←' : 'View All →'}
+              {lang === 'ar' ? 'عرض الكل' : 'View all'}
             </a>
           </div>
 
           {homeNewsTab === 'patches' ? (
-            <div className="riot-panel divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               {PATCH_TIMELINE.slice(0, 3).map((p) => (
                 <button
                   key={p.id}
                   onClick={() => onNavigate('wild-rift')}
-                  className="w-full px-5 py-3.5 text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
+                  className="w-full py-3 text-start flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 cursor-pointer hover:opacity-80 transition-opacity"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-extrabold text-[#38bdf8] shrink-0">{p.patch}</span>
-                    <span className="text-sm font-bold break-words">{lang === 'ar' ? p.headlineAr : p.headlineEn}</span>
+                  <div className="flex items-baseline gap-3 min-w-0">
+                    <span className="font-display tabular-nums text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.patch}</span>
+                    <span className="text-[13px] sm:text-sm font-medium leading-snug break-words">{lang === 'ar' ? p.headlineAr : p.headlineEn}</span>
                   </div>
-                  <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
+                  <span className="text-[11px] tabular-nums shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
                 </button>
               ))}
             </div>
           ) : (
-            <div className="riot-panel divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               {LEAKS_DATA.slice(0, 3).map((lk) => (
                 <button
                   key={lk.id}
                   onClick={() => onNavigate('leaks')}
-                  className="w-full px-5 py-3.5 text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
+                  className="w-full py-3 text-start flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 cursor-pointer hover:opacity-80 transition-opacity"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-baseline gap-3 min-w-0">
                     <span
-                      className="text-xs font-extrabold uppercase shrink-0"
+                      className="text-[10px] font-semibold uppercase tracking-[0.14em] shrink-0"
                       style={{
                         color:
                           lk.game.toLowerCase().includes('lol') || lk.game.toLowerCase().includes('league')
@@ -905,9 +905,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     >
                       {lk.game}
                     </span>
-                    <span className="text-sm font-bold break-words">{lang === 'ar' ? lk.titleAr : lk.titleEn}</span>
+                    <span className="text-[13px] sm:text-sm font-medium leading-snug break-words">{lang === 'ar' ? lk.titleAr : lk.titleEn}</span>
                   </div>
-                  <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
+                  <span className="text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
                 </button>
               ))}
             </div>
@@ -972,13 +972,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             >
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                 {selectedMatch.team1Logo ? (
-                  <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
+                  <img src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
                 ) : (
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                     {selectedMatch.team1.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team1}</span>
+                <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team1}</span>
               </div>
 
               <div className="text-center shrink-0 px-2">
@@ -993,13 +993,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                 {selectedMatch.team2Logo ? (
-                  <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
+                  <img src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
                 ) : (
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                     {selectedMatch.team2.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team2}</span>
+                <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team2}</span>
               </div>
             </div>
 
