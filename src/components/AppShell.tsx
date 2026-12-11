@@ -166,16 +166,16 @@ export const AppShell: React.FC<AppShellProps> = ({
             alt=""
             decoding="async"
             className={`w-full h-full object-cover object-top animate-backdrop-enter brightness-50 saturate-75 ${
-              theme === 'dark' ? 'opacity-[0.04]' : 'opacity-[0.025]'
+              theme === 'dark' ? 'opacity-[0.06]' : 'opacity-[0.03]'
             }`}
           />
-          {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500 opacity-30" style={{ background: activeBackdrop.glow }} />}
+          {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500 opacity-35" style={{ background: activeBackdrop.glow }} />}
           <div
             className="absolute inset-0"
             style={{
               background:
                 theme === 'dark'
-                  ? 'linear-gradient(180deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.72) 40%, #030406 82%)'
+                  ? 'linear-gradient(180deg, rgba(11,14,20,0.82) 0%, rgba(11,14,20,0.62) 40%, var(--bg-base) 82%)'
                   : 'linear-gradient(180deg, rgba(244,245,247,0.45) 0%, rgba(244,245,247,0.2) 40%, var(--bg-base) 82%)',
             }}
           />
