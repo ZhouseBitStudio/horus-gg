@@ -183,7 +183,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       )}
       {/* Riot-Style Top Bar */}
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur-xl"
+        className="fixed top-0 inset-x-0 z-40 border-b backdrop-blur-xl"
         style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="max-w-[1440px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-3">
@@ -279,7 +279,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setMoreMenuOpen(false)} />
                   <div
-                    className="animate-dropdown-in absolute top-full mt-2 end-0 z-50 w-56 rounded-xl p-1.5 border shadow-2xl space-y-1 backdrop-blur-xl"
+                    className="absolute top-full mt-2 end-0 z-50 w-56 rounded-xl p-1.5 border shadow-2xl space-y-1 backdrop-blur-xl"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     {moreNavItems.map((item) => {
@@ -377,7 +377,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             {/* Side Drawer Toggle (Search + All Sections) */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={lang === 'ar' ? 'فتح القائمة والبحث' : 'Open menu and search'}
               aria-expanded={mobileMenuOpen}
               className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg cursor-pointer transition-colors shrink-0"
@@ -395,14 +395,14 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Side Drawer (Contains Search + Navigation, NO Favorites row) */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end"
+          className="fixed inset-0 z-50 bg-black/70 flex justify-end"
           onClick={() => setMobileMenuOpen(false)}
         >
           <aside
             role="dialog"
             aria-modal="true"
             aria-label={lang === 'ar' ? 'القائمة والبحث' : 'Menu and Search'}
-            className="animate-drawer-in w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-s overflow-y-auto shadow-2xl"
+            className="w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-s overflow-y-auto shadow-2xl"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -509,7 +509,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      <main className="flex-1 relative z-10">{children}</main>
+      <main className="flex-1 relative z-10 pt-16">{children}</main>
 
       {/* Support & Contact Modal (Vodafone Cash + WhatsApp) */}
       {showSupportModal && (
