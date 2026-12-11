@@ -192,6 +192,7 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
     results: Array<{ date: string; tournament: string; opponent: string; score: string; win: boolean }>;
     next?: { date: string; tournament: string; opponent: string };
   } = { ok: true, name, roster: [], results: [] };
+  const playerImages = new Map<string, string>();
 
   try {
     const teamsRes = await fetch('https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US', {
@@ -207,13 +208,13 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
       const team = (json?.data?.teams || []).find((t) => (t.name || '').toLowerCase() === wanted);
       if (team) {
         out.logo = team.image || mapped?.logo;
+        for (const p of team.players || []) {
+          if (p.summonerName && p.image) playerImages.set(p.summonerName.toLowerCase(), p.image);
+        }
         out.code = team.code;
         // Only players with a role, capped at the starting five: the feed mixes
         // academy and substitute entries into one record, and a mixed roster
         // would be wrong to show.
-        // Riot's team record aggregates academy and substitute entries, so it is
-        // not a reliable starting five. Until the ids are mapped, no roster is
-        // shown rather than a wrong one.
         out.roster = [];
       }
     }
@@ -225,6 +226,24 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
     const mapped = TEAM_ID_MAP.find((t) => t.name.toLowerCase() === name.toLowerCase());
     const teamId = mapped?.gridId ?? null;
     if (teamId) {
+      // Roster from the official feed for this exact GRID team id: players with a
+      // role are the starting five, and role-less entries are dropped rather than
+      // shown as an unlabelled name.
+      const rosterData = await gridCentral<{
+        players?: { edges?: Array<{ node?: { nickname?: string; roles?: Array<{ name?: string }> } }> };
+      }>(env, `query{players(first:12, filter:{teamIdFilter:{id:"${teamId}"}}){edges{node{nickname roles{name}}}}}`);
+      const players = (rosterData?.players?.edges || [])
+        .map((e) => e.node)
+        .filter(Boolean) as Array<{ nickname?: string; roles?: Array<{ name?: string }> }>;
+      out.roster = players
+        .filter((p) => p.nickname && (p.roles || []).some((r) => r?.name))
+        .slice(0, 5)
+        .map((p) => ({
+          name: p.nickname as string,
+          role: (p.roles || []).find((r) => r?.name)?.name,
+          image: playerImages.get((p.nickname as string).toLowerCase()),
+        }));
+
       const since = new Date(Date.now() - 120 * 86400000).toISOString();
       const until = new Date(Date.now() + 14 * 86400000).toISOString();
       const data = await gridCentral<{
