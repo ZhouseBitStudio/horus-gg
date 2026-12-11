@@ -272,6 +272,135 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
   );
 };
 
+// Role names as the site says them; GRID sends the LoL role keys.
+const ROLE_LABEL: Record<string, { ar: string; en: string }> = {
+  top: { ar: 'توب', en: 'Top' },
+  jungle: { ar: 'جانجل', en: 'Jungle' },
+  mid: { ar: 'ميد', en: 'Mid' },
+  bottom: { ar: 'بوت', en: 'Bot' },
+  support: { ar: 'سبورت', en: 'Support' },
+};
+
+// One player card: portrait first, initials on the same footprint when the feed
+// has no photo of that player, so the row never collapses or shows a stranger.
+const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en' }> = ({ name, role, image, lang }) => {
+  const [failed, setFailed] = useState(false);
+  const show = Boolean(image) && !failed;
+  const initials =
+    (name || '')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim()
+      .slice(0, 2)
+      .toUpperCase() || '?';
+  const roleLabel = role ? ROLE_LABEL[role]?.[lang] || role : '';
+  return (
+    <div
+      className="group relative rounded-2xl overflow-hidden"
+      style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}
+    >
+      <div
+        className="relative aspect-[4/5] overflow-hidden"
+        style={{ background: 'linear-gradient(180deg, rgba(245,158,11,0.18) 0%, rgba(0,0,0,0) 72%)' }}
+      >
+        {show ? (
+          <img
+            src={image}
+            alt={name}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.45 }}>
+            {initials}
+          </div>
+        )}
+        {roleLabel && (
+          <span
+            className="absolute top-2 end-2 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider"
+            style={{ backgroundColor: 'rgba(0,0,0,0.7)', color: 'var(--brand-gold)' }}
+          >
+            {roleLabel}
+          </span>
+        )}
+        <div className="absolute inset-x-0 bottom-0 h-16" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.75))' }} />
+        <div className="absolute inset-x-0 bottom-0 p-3">
+          <div className="font-black text-sm truncate" style={{ color: '#fff' }}>
+            {name}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// The roster as the player feed knows it, which is the only place a portrait can
+// come from. Falls back to the curated roster names when the feed has none.
+const TeamRosterPanel: React.FC<{
+  name: string;
+  lang: 'ar' | 'en';
+  fallback: Array<{ ign: string; role?: string; realName?: string; country?: string; mvp?: boolean }>;
+}> = ({ name, lang, fallback }) => {
+  const [roster, setRoster] = useState<Array<{ name: string; role?: string; image?: string }>>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    const candidates = [name, name.split(/[(|]/)[0].trim()].filter((v, i, a) => v && a.indexOf(v) === i);
+    (async () => {
+      for (const candidate of candidates) {
+        try {
+          const res = await fetch(`/api/team-profile?name=${encodeURIComponent(candidate)}`);
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (alive && json?.ok && (json.roster || []).length > 0) {
+            setRoster(json.roster);
+            setLoading(false);
+            return;
+          }
+        } catch {
+          /* try the next candidate */
+        }
+      }
+      if (alive) setLoading(false);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [name]);
+
+  if (loading) return null;
+
+  const list =
+    roster.length > 0
+      ? roster
+      : fallback.map((p) => ({ name: p.ign, role: p.role, image: undefined as string | undefined }));
+
+  return (
+    <section data-team-tab="players" className="space-y-4">
+      <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
+        <Users className="w-4 h-4" />
+        <span>{lang === 'ar' ? 'تشكيلة اللاعبين' : 'Team Roster'}</span>
+      </h2>
+      {list.length === 0 ? (
+        <div className="riot-panel p-5">
+          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {lang === 'ar' ? 'مفيش تشكيلة مسجلة للفريق ده لحد دلوقتي.' : 'No roster recorded for this team yet.'}
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {list.map((player, idx) => (
+            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+};
+
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
   initialTab,
@@ -963,40 +1092,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </section>
 
         {/* Roster */}
-        {primaryRoster.length > 0 && (
-          <section data-team-tab="players" className="space-y-4">
-            <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
-              <Users className="w-4 h-4" />
-              <span>
-                {lang === 'ar'
-                  ? 'تشكيلة اللاعبين (Roster)'
-                  : activeProfile.kind === 'creator'
-                    ? 'Roster'
-                    : 'Team Roster'}
-              </span>
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {primaryRoster.map((player, idx) => (
-                <div
-                  key={idx}
-                  className="px-4 py-3 rounded-2xl flex items-center gap-3"
-                  style={{ backgroundColor: 'var(--bg-surface)' }}
-                >
-                  {player.country && <span className="text-lg">{countryLabel(player.country, lang)}</span>}
-                  <div>
-                    <div className="font-extrabold text-sm flex items-center gap-1.5">
-                      <span>{player.ign}</span>
-                      {player.mvp && <Award className="w-4 h-4 text-amber-400" />}
-                    </div>
-                    <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      {player.role}{player.realName ? ` • ${player.realName}` : ''}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        <TeamRosterPanel
+          name={activeProfile.name}
+          lang={lang === 'ar' ? 'ar' : 'en'}
+          fallback={primaryRoster}
+        />
 
         {/* Profile Quick Stats & Highlights (Prevents empty space on creator profiles) */}
         <section data-team-tab="overview" className={`grid grid-cols-2 gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
