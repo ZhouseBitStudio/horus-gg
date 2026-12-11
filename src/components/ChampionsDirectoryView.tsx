@@ -40,6 +40,7 @@ import {
   fetchChampionDetail,
   getDDragonChampSquare,
   getDDragonLoadingPortrait,
+  getDDragonLoadingPortraitRemote,
   getDDragonPassiveIcon,
   getDDragonSpellIcon,
   getDDragonSplash,
@@ -1459,8 +1460,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           loading="lazy"
                           decoding="async"
                           onError={(e) => {
+                            const remote = getDDragonLoadingPortraitRemote(champ.id, 0);
                             const sq = getDDragonChampSquare(liveVersion, champ.id);
-                            if (e.currentTarget.src !== sq) e.currentTarget.src = sq;
+                            if (!e.currentTarget.src.endsWith(remote.slice(-24))) {
+                              e.currentTarget.src = remote;
+                            } else if (e.currentTarget.src !== sq) {
+                              e.currentTarget.src = sq;
+                            }
                           }}
                           className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                         />
