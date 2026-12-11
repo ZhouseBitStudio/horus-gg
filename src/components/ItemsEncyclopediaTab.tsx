@@ -67,31 +67,63 @@ export function splitPassiveSections(text: string): Array<{ name: string; text: 
 }
 
 // Colour the numbers in a passive by what they describe, like the game does.
+const DAMAGE_COLORS: Record<'phys' | 'magic' | 'true', string> = {
+  phys: '#fb923c',
+  magic: '#c084fc',
+  true: '#f8fafc',
+};
+
+function damageTypeOf(word: string): 'phys' | 'magic' | 'true' | null {
+  if (/سحري/.test(word)) return 'magic';
+  if (/حقيقي/.test(word)) return 'true';
+  if (/فيزيائي|مادي|عادي/.test(word)) return 'phys';
+  return null;
+}
+
 function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\d+(?:[.,]\d+)?%?)/g);
-  let consumed = 0;
-  return (
-    <>
-      {parts.map((part, i) => {
-        const before = text.slice(Math.max(0, consumed - 70), consumed);
-        consumed += part.length;
-        if (!/^\d/.test(part)) return <span key={i}>{part}</span>;
-        let color = '#e2e8f0';
-        if (/ضرر سحري|قوة المهارات|سحري/.test(before)) color = '#c084fc';
-        else if (/ضرر فيزيائي|ضرر هجوم|فيزيائي/.test(before)) color = '#fbbf24';
-        else if (/ضرر حقيقي|حقيقي/.test(before)) color = '#f8fafc';
+  const tokenRe = /(\d+(?:[.,]\d+)?%?)|(ضرر\s+(?:فيزيائي|فيزيائية|مادي|مادية|سحري|سحرية|حقيقي|حقيقية))|((?:فيزيائي|فيزيائية|مادي|مادية|سحري|سحرية|حقيقي|حقيقية))/g;
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let key = 0;
+  let lastType: 'phys' | 'magic' | 'true' | null = null;
+  let lastTypeIndex = -1;
+  let m: RegExpExecArray | null;
+  while ((m = tokenRe.exec(text)) !== null) {
+    if (m.index > lastIndex) nodes.push(<span key={key++}>{text.slice(lastIndex, m.index)}</span>);
+    if (m[1]) {
+      const near = lastType && m.index - lastTypeIndex <= 90 ? lastType : null;
+      const before = text.slice(Math.max(0, m.index - 70), m.index);
+      let color = near ? DAMAGE_COLORS[near] : '#e2e8f0';
+      if (!near) {
+        if (/قوة المهارات|سحري/.test(before)) color = DAMAGE_COLORS.magic;
+        else if (/ضرر هجوم|فيزيائي/.test(before)) color = DAMAGE_COLORS.phys;
         else if (/علاج|يعالج|تعالج|معاودة/.test(before)) color = '#4ade80';
         else if (/درع|تدريع|الدروع/.test(before)) color = '#93c5fd';
         else if (/ذهب/.test(before)) color = '#fcd34d';
         else if (/ثانية|ثواني/.test(before)) color = '#94a3b8';
-        return (
-          <span key={i} dir="ltr" className="font-bold tabular-nums inline-block" style={{ color }}>
-            {part}
-          </span>
-        );
-      })}
-    </>
-  );
+      }
+      nodes.push(
+        <span key={key++} dir="ltr" className="font-bold tabular-nums inline-block" style={{ color }}>
+          {m[1]}
+        </span>
+      );
+    } else {
+      const word = m[2] || m[3] || '';
+      const t = damageTypeOf(word);
+      if (t) {
+        lastType = t;
+        lastTypeIndex = m.index;
+      }
+      nodes.push(
+        <span key={key++} className="font-extrabold" style={{ color: t ? DAMAGE_COLORS[t] : undefined }}>
+          {word}
+        </span>
+      );
+    }
+    lastIndex = tokenRe.lastIndex;
+  }
+  if (lastIndex < text.length) nodes.push(<span key={key++}>{text.slice(lastIndex)}</span>);
+  return <>{nodes}</>;
 }
 
 interface ItemsEncyclopediaTabProps {
