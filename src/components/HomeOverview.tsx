@@ -675,7 +675,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       </span>
                       <div className="flex-1 flex items-center justify-between gap-2 min-w-0">
                         <div className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end">
-                          <span className={`font-black text-base sm:text-lg break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
+                          <span className={`font-black text-sm sm:text-lg break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team1}
                           </span>
                           {m.team1Logo ? (
@@ -705,7 +705,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                               {m.team2.slice(0, 2).toUpperCase()}
                             </span>
                           )}
-                          <span className={`font-black text-base sm:text-lg break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
+                          <span className={`font-black text-sm sm:text-lg break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team2}
                           </span>
                         </div>
