@@ -758,7 +758,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <span className="px-4 py-3 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                   <span>{lang === 'ar' ? 'مباشر الآن' : 'LIVE NOW'}</span>
-                  <bdi dir="ltr" className="font-display">• {live.viewerCount.toLocaleString()}</bdi>
+                  {live.viewerCount > 0 && (
+                    <bdi dir="ltr" className="font-display">• {live.viewerCount.toLocaleString()}</bdi>
+                  )}
                 </span>
               );
             })()}
@@ -1996,7 +1998,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {liveStream && (
                       <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-semibold inline-flex items-center gap-1">
                         <span>LIVE</span>
-                        <bdi dir="ltr" className="font-display">• {liveStream.viewerCount.toLocaleString()}</bdi>
+                        {liveStream.viewerCount > 0 && (
+                          <bdi dir="ltr" className="font-display">• {liveStream.viewerCount.toLocaleString()}</bdi>
+                        )}
                       </span>
                     )}
                   </div>
