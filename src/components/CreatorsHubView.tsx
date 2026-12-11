@@ -149,6 +149,18 @@ const kickSlugOf = (url?: string) => url?.split('kick.com/')[1]?.split(/[/?#]/)[
 const twitchSlugOf = (url?: string) => url?.split('twitch.tv/')[1]?.split(/[/?#]/)[0]?.toLowerCase();
 const youtubeHandleOf = (url?: string) => (url?.includes('@') ? url.split('@')[1]?.split(/[/?#]/)[0]?.toLowerCase() : undefined);
 
+
+// Tournament titles carry the edition year for routing and data, but the visible
+// heading reads as the competition alone: the World Championship, MSI, LCK.
+const stripYearFromTitle = (value: string) =>
+  value
+    .replace(/\(?\b(?:19|20)\d{2}\b\)?/g, '')
+    .replace(/\(\s*Season\s*\)/gi, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s*[–-]\s*$/, '')
+    .trim();
+
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
   initialTab,
@@ -888,7 +900,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               {activeProfile.tournaments.map((t) => (
                 <div key={t.id} className="py-4 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-extrabold text-base">{lang === 'ar' ? t.nameAr : t.nameEn}</div>
+                    <div className="font-extrabold text-base">{stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}</div>
                     <span className="text-xs font-bold text-amber-400">
                       {lang === 'ar' ? `البطل: ${t.winner}` : `Winner: ${t.winner}`} • {t.year}
                     </span>
@@ -1296,10 +1308,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           )}
                           <div className="min-w-0">
                             <div className="font-extrabold text-sm break-words">
-                              {lang === 'ar' ? t.nameAr : t.nameEn}
+                              {stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}
                             </div>
                             <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>
-                              {t.winner} • {t.year}
+                              {t.winner}
                             </div>
                           </div>
                         </div>
@@ -1445,11 +1457,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           <span>•</span>
                           <span className="inline-flex items-center gap-1">
                             <Globe2 className="w-3.5 h-3.5" />
-                            {activeTournament.location} ({activeTournament.year})
+                            {activeTournament.location}
                           </span>
                         </div>
                         <h2 className="text-xl sm:text-2xl font-black leading-snug">
-                          {lang === 'ar' ? activeTournament.nameAr : activeTournament.nameEn}
+                          {stripYearFromTitle(lang === 'ar' ? activeTournament.nameAr : activeTournament.nameEn)}
                         </h2>
                         <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#38bdf8]">
                           <Trophy className="w-4 h-4" />
