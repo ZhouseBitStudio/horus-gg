@@ -55,6 +55,8 @@ export default async function handler(_req: unknown, res: VercelResponseLike) {
         prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
         thumb: seg.thumb,
         url: seg.url_path || 'https://www.vlr.gg/events',
+        eventId: seg.event_id,
+        region: seg.region,
       });
     }
 
@@ -68,6 +70,8 @@ export default async function handler(_req: unknown, res: VercelResponseLike) {
         prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
         thumb: seg.thumb,
         url: seg.url_path || 'https://www.vlr.gg/events',
+        eventId: seg.event_id,
+        region: seg.region,
       });
     }
 
