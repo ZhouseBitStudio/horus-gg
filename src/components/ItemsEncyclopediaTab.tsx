@@ -377,6 +377,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [localItemSearch, setLocalItemSearch] = useState<string>('');
   const [itemSort, setItemSort] = useState<'gold-desc' | 'gold-asc' | 'az' | 'za'>('gold-desc');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [visibleCount, setVisibleCount] = useState<number>(48);
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
 
@@ -634,6 +635,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       })
       .map(([id]) => allItemsLookup.get(id)!);
   }, [game, allItems, itemCatFilter, q, itemSort, allItemsLookup]);
+
+  React.useEffect(() => {
+    setVisibleCount(48);
+  }, [q, game, itemCatFilter, itemSort]);
 
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
@@ -1105,11 +1110,19 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     );
   }
 
+  const visibleItems = itemsList.slice(0, visibleCount);
+  const sortLabels: Record<string, { ar: string; en: string }> = {
+    'gold-desc': { ar: 'الأغلى سعراً', en: 'Highest gold' },
+    'gold-asc': { ar: 'الأرخص سعراً', en: 'Lowest gold' },
+    az: { ar: 'الاسم (A - Z)', en: 'Name (A - Z)' },
+    za: { ar: 'الاسم (Z - A)', en: 'Name (Z - A)' },
+  };
+
   return (
     <div className="page-stack">
-      {/* Search + Sort + Grid/List Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="relative flex-1 max-w-md">
+      {/* Toolbar: search, sort and view mode read as one instrument bar */}
+      <div className="ui-panel flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1 sm:max-w-sm">
           <Search
             className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
             style={{ color: 'var(--text-secondary)' }}
@@ -1119,8 +1132,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             value={localItemSearch}
             onChange={(e) => setLocalItemSearch(e.target.value)}
             placeholder={lang === 'ar' ? 'ابحث عن أداة بالاسم...' : 'Search item by name...'}
-            className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none transition-colors"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+            className="w-full h-10 ps-10 pe-3 rounded-lg border text-[13px] outline-none transition-colors"
+            style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           />
         </div>
 
@@ -1139,14 +1152,15 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           />
 
           <div
-            className="flex items-center gap-0.5 p-0.5 rounded-md border h-9"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+            className="flex items-center gap-0.5 p-0.5 rounded-lg border h-10"
+            style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
           >
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               title={lang === 'ar' ? 'عرض شبكة' : 'Grid View'}
-              className="h-7 px-2 rounded flex items-center justify-center cursor-pointer transition-colors"
+              aria-pressed={viewMode === 'grid'}
+              className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
                 backgroundColor: viewMode === 'grid' ? 'var(--bg-elevated)' : 'transparent',
                 color: viewMode === 'grid' ? accent : 'var(--text-secondary)',
@@ -1158,7 +1172,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               type="button"
               onClick={() => setViewMode('list')}
               title={lang === 'ar' ? 'عرض قائمة' : 'List View'}
-              className="h-7 px-2 rounded flex items-center justify-center cursor-pointer transition-colors"
+              aria-pressed={viewMode === 'list'}
+              className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
                 backgroundColor: viewMode === 'list' ? 'var(--bg-elevated)' : 'transparent',
                 color: viewMode === 'list' ? accent : 'var(--text-secondary)',
@@ -1170,19 +1185,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         </div>
       </div>
 
-      {/* Header & Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="text-xs sm:text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
-          {game === 'wild-rift'
-            ? lang === 'ar'
-              ? `أدوات وايلد ريفت (${itemsList.length}) — اضغط على أي أداة للتفاصيل والشرح`
-              : `Wild Rift Items (${itemsList.length}) — Click any item for details`
-            : lang === 'ar'
-            ? `أدوات LoL PC — باتش ${liveVersion} (${itemsList.length}) — اضغط على أي أداة`
-            : `LoL PC Items — Patch ${liveVersion} (${itemsList.length}) — Click any item`}
-        </div>
-
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+      {/* Filter chips + meta line */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {[
             { id: 'all', ar: 'الكل', en: 'All' },
             ...(game === 'wild-rift' ? [{ id: 'Completed', ar: 'أدوات كاملة', en: 'Completed' }] : []),
@@ -1203,10 +1208,13 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           ].map((cat) => (
             <button
               key={cat.id}
+              type="button"
               onClick={() => setItemCatFilter(cat.id)}
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer whitespace-nowrap transition-colors"
+              aria-pressed={itemCatFilter === cat.id}
+              className="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap transition-colors border"
               style={{
-                backgroundColor: itemCatFilter === cat.id ? accent : 'var(--bg-muted)',
+                backgroundColor: itemCatFilter === cat.id ? accent : 'transparent',
+                borderColor: itemCatFilter === cat.id ? accent : 'var(--border-subtle)',
                 color: itemCatFilter === cat.id ? '#010a13' : 'var(--text-secondary)',
               }}
             >
@@ -1214,16 +1222,33 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </button>
           ))}
         </div>
+
+        <div
+          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-semibold"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          <span>
+            <span style={{ color: 'var(--text-primary)' }}>{itemsList.length}</span>{' '}
+            {lang === 'ar' ? 'أداة' : 'items'}
+          </span>
+          <span style={{ color: 'var(--border-subtle)' }}>|</span>
+          <span>{lang === 'ar' ? `باتش ${liveVersion}` : `Patch ${liveVersion}`}</span>
+          <span style={{ color: 'var(--border-subtle)' }}>|</span>
+          <span>
+            {lang === 'ar' ? 'مرتبة حسب: ' : 'Sorted by: '}
+            {sortLabels[itemSort] ? (lang === 'ar' ? sortLabels[itemSort].ar : sortLabels[itemSort].en) : ''}
+          </span>
+        </div>
       </div>
 
       {/* Items Display: Grid or List View */}
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3.5">
-          {itemsList.map((it) => (
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
+          {visibleItems.map((it) => (
             <button
               key={it.id}
               onClick={() => openItem(it, false)}
-              className="cv-auto riot-card group p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer transition-transform hover:-translate-y-1"
+              className="cv-auto ui-card group p-2 sm:p-2.5 flex flex-col items-center text-center gap-1.5 cursor-pointer transition-transform hover:-translate-y-0.5"
             >
               {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
                 <img
@@ -1231,46 +1256,49 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   alt={it.name}
                   loading="lazy"
                   decoding="async"
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl"
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg"
                 />
               )}
-              <div className="text-sm font-extrabold line-clamp-2 leading-snug">
+              <div className="text-[11px] sm:text-xs font-bold leading-tight">
                 {lang === 'ar' && it.nameAr ? it.nameAr : it.name}
               </div>
-              <div className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 mt-auto">
-                <Coins className="w-3.5 h-3.5" />
-                <span>{it.gold} {lang === 'ar' ? 'ذهب' : 'g'}</span>
+              <div
+                className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold mt-auto"
+                style={{ color: 'var(--brand-gold)' }}
+              >
+                <Coins className="w-3 h-3" />
+                <span>{it.gold}</span>
               </div>
             </button>
           ))}
         </div>
       ) : (
-        <div className="space-y-2.5">
-          {itemsList.map((it) => (
+        <div className="space-y-2">
+          {visibleItems.map((it) => (
             <button
               key={it.id}
               onClick={() => openItem(it, false)}
-              className="cv-auto riot-card w-full p-3.5 sm:p-4 flex items-center justify-between gap-4 text-start cursor-pointer"
+              className="cv-auto ui-card w-full p-2.5 sm:p-3 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
+              <div className="flex items-center gap-3 min-w-0">
                 {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
                   <img
                     src={it.iconUrl || getItemIcon(it.id, liveVersion)!}
                     alt={it.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-12 h-12 rounded-xl shrink-0"
+                    className="w-10 h-10 rounded-lg shrink-0"
                   />
                 )}
                 <div className="min-w-0 space-y-1">
-                  <div className="font-extrabold text-sm truncate">
-                    {lang === 'ar' && it.nameAr ? `${it.nameAr} • ${it.name}` : it.name}
+                  <div className="font-bold text-[13px] leading-tight">
+                    {lang === 'ar' && it.nameAr ? it.nameAr : it.name}
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1">
                     {it.stats.slice(0, 3).map((st, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                        className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
                         style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
                       >
                         {st}
@@ -1279,12 +1307,30 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   </div>
                 </div>
               </div>
-              <div className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-400 shrink-0">
+              <div
+                className="inline-flex items-center gap-1 text-xs font-bold shrink-0"
+                style={{ color: 'var(--brand-gold)' }}
+              >
                 <Coins className="w-3.5 h-3.5" />
-                <span>{it.gold} {lang === 'ar' ? 'ذهب' : 'g'}</span>
+                <span>{it.gold}</span>
               </div>
             </button>
           ))}
+        </div>
+      )}
+
+      {visibleCount < itemsList.length && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((c) => c + 48)}
+            className="min-h-[44px] px-6 rounded-lg border text-sm font-bold cursor-pointer transition-colors"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+          >
+            {lang === 'ar'
+              ? `عرض المزيد (${Math.min(visibleCount, itemsList.length)} من ${itemsList.length})`
+              : `Show more (${Math.min(visibleCount, itemsList.length)} of ${itemsList.length})`}
+          </button>
         </div>
       )}
     </div>
