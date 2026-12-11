@@ -143,10 +143,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   }, [q, creators]);
 
   return (
-    <div className="pb-12 space-y-10 sm:space-y-12">
+    <div className="pb-14 space-y-6 sm:space-y-8">
       {/* 1. Grand Cinematic Varus Hero */}
       <section className="relative min-h-[440px] sm:min-h-[510px] flex items-end overflow-hidden">
-        <img
+        <img fetchPriority="high" decoding="async"
           src={getDDragonSplash('Varus', 0)}
           alt="Varus — HORUS GG"
           className={`absolute inset-0 w-full h-full object-cover object-[70%_20%] sm:object-[65%_20%] ${
@@ -359,7 +359,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 titleEn: 'VALORANT',
                 subAr: `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
                 subEn: `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`,
-                img: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
+                img: '/valorant-hero.jpg',
                 accent: getGameColors('valorant', theme).accent,
                 tag: 'TACTICAL FPS',
               },
@@ -479,7 +479,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {tm.avatarUrl ? (
-                        <img src={tm.avatarUrl} alt={tm.name} className="w-8 h-8 rounded-lg object-cover shrink-0" />
+                        <img loading="lazy" decoding="async" src={tm.avatarUrl} alt={tm.name} className="w-8 h-8 rounded-lg object-cover shrink-0" />
                       ) : (
                         <span
                           className="w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center shrink-0"
@@ -645,7 +645,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           {m.team1}
                         </span>
                         {m.team1Logo ? (
-                          <img src={m.team1Logo} alt={m.team1} className="w-7 h-7 rounded-lg object-contain shrink-0" />
+                          <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-7 h-7 rounded-lg object-contain shrink-0" />
                         ) : (
                           <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                             {m.team1.slice(0, 2).toUpperCase()}
@@ -667,7 +667,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
                       <div className="flex-1 flex items-center justify-start gap-2.5 min-w-0 text-start">
                         {m.team2Logo ? (
-                          <img src={m.team2Logo} alt={m.team2} className="w-7 h-7 rounded-lg object-contain shrink-0" />
+                          <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-7 h-7 rounded-lg object-contain shrink-0" />
                         ) : (
                           <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                             {m.team2.slice(0, 2).toUpperCase()}
@@ -978,7 +978,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             >
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                 {selectedMatch.team1Logo ? (
-                  <img src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
+                  <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
                 ) : (
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                     {selectedMatch.team1.slice(0, 2).toUpperCase()}
@@ -999,7 +999,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                 {selectedMatch.team2Logo ? (
-                  <img src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
+                  <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
                 ) : (
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                     {selectedMatch.team2.slice(0, 2).toUpperCase()}
