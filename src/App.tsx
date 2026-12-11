@@ -1,4 +1,5 @@
 import { BRAND_MARK } from './components/brandMark';
+import { GRID_MARK } from './components/gridMark';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { HomeOverview } from './components/HomeOverview';
@@ -776,6 +777,24 @@ export function App() {
             onGameChange={setEsportsGame}
           />
         )}
+        {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
+          <div className="page-wrap -mt-4 mb-6">
+            <p
+              className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] leading-snug text-center"
+              style={{ color: 'var(--text-secondary)' }}
+              dir={lang === 'ar' ? 'rtl' : 'ltr'}
+            >
+              <img src={GRID_MARK} alt="GRID" className="h-3 w-auto opacity-80 shrink-0" draggable={false} />
+              <span>
+                {lang === 'ar' ? (
+                  <>بيانات Riot الرسمية للرياضات الإلكترونية مقدَّمة من <bdi>GRID</bdi></>
+                ) : (
+                  'Official Riot Esports Data powered by GRID'
+                )}
+              </span>
+            </p>
+          </div>
+        )}
 
         {activeSection === 'streamers' && (
           <CreatorsHubView
@@ -874,6 +893,27 @@ export function App() {
           </div>
           <div className="pt-4 border-t space-y-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
             <div>HORUS GG © 2026</div>
+            <div
+              className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] leading-snug text-center"
+              dir={lang === 'ar' ? 'rtl' : 'ltr'}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <img src={GRID_MARK} alt="GRID" className="h-3 w-auto opacity-70 shrink-0" draggable={false} />
+                {lang === 'ar' ? (
+                  <>بيانات Riot الرسمية للرياضات الإلكترونية مقدَّمة من <bdi>GRID</bdi></>
+                ) : (
+                  'Official Riot Esports Data powered by GRID'
+                )}
+              </span>
+              <span aria-hidden="true" className="opacity-40">·</span>
+              <span>
+                {lang === 'ar' ? (
+                  <><bdi>HORUS GG</bdi> وأي منتج عليه غير معتمدين أو مدعومين من <bdi>Riot Games</bdi> أو <bdi>GRID</bdi>.</>
+                ) : (
+                  'HORUS GG and any product on it are not endorsed or sponsored by Riot Games or GRID.'
+                )}
+              </span>
+            </div>
             <div className="flex justify-center">
               <button
                 type="button"
