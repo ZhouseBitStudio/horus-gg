@@ -15,6 +15,7 @@ import { getItemIcon } from '../data/cdn';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
+import { NameText } from './MixedText';
 import { getGameColors } from '../utils/gameColors';
 import {
   type EsportsMatchCenterData,
@@ -797,7 +798,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           </span>
                         </div>
                         <div className="text-sm font-semibold break-words group-hover:text-white transition-colors">
-                          {t.title}
+                          <NameText text={t.title} secondaryClassName="block text-[11px] font-medium opacity-80" />
                         </div>
                       </div>
 
