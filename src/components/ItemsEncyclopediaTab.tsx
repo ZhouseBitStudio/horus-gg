@@ -1112,7 +1112,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="page-stack">
       {/* Search + Sort + Grid/List Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">

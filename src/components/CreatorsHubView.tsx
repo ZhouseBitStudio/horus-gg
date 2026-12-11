@@ -566,7 +566,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   if (activeProfile) {
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
     return (
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
+      <div className="page-wrap py-8 sm:py-10 page-stack">
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button

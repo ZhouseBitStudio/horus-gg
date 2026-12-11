@@ -40,7 +40,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   };
 
   return (
-    <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
+    <div className="page-wrap py-8 sm:py-10 page-stack">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         <div className="space-y-2">

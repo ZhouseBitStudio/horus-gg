@@ -591,7 +591,7 @@ export function App() {
         )}
 
         {activeSection === 'items' && (
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+          <div className="page-wrap py-8 sm:py-10 page-stack">
             {!itemSlug && (
               <div
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b"
@@ -719,7 +719,7 @@ export function App() {
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div
-          className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 space-y-6 text-xs"
+          className="page-wrap py-10 space-y-6 text-xs"
           style={{ color: 'var(--text-secondary)' }}
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">

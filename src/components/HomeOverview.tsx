@@ -265,7 +265,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </div>
       </section>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
+      <div className="page-wrap page-stack">
         {/* 1.5. Selected Game & Live Status Strip (Single Flat Row) */}
         <section
           className="riot-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3"

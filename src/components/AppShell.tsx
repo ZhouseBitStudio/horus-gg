@@ -186,7 +186,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         className="fixed top-0 inset-x-0 z-40 border-b backdrop-blur-xl"
         style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-subtle)' }}
       >
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="page-wrap h-16 flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand */}
           <a
             href="#/home"

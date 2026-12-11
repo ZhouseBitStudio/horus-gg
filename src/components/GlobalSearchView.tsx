@@ -199,7 +199,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
   ];
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
+    <div className="page-wrap py-8 sm:py-10 page-stack">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a
           href="#/home"
