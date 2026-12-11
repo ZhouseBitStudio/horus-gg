@@ -743,6 +743,14 @@ async function fetchLolTournamentDetail(leagueId: string, slug: string): Promise
   };
 }
 
+// A row is "today" when the calendar day in Cairo matches today in Cairo, so a
+// late-evening match does not fall out of the block at midnight UTC.
+function isCairoToday(date: Date): boolean {
+  if (Number.isNaN(date.getTime())) return false;
+  const fmt = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  return fmt(date) === fmt(new Date());
+}
+
 async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
   const game = url.searchParams.get('game') || '';
   try {
