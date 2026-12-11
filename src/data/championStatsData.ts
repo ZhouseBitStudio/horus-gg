@@ -8,6 +8,9 @@ export function getLiveChampionData(
   return game === 'wild-rift' ? WR_CHAMPION_DATA[champId] : LOL_CHAMPION_DATA[champId];
 }
 
+/** Wrap a Latin or numeric run so it cannot reorder the Arabic around it. */
+const iso = (v: string | number) => `\u2068${v}\u2069`;
+
 function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-rift' | 'lol-pc'): { ar: string; en: string } {
   const meta = game === 'wild-rift' ? CHAMPION_DATA_META.wildRift : CHAMPION_DATA_META.lol;
   const best = live.strongAgainst[0];
@@ -17,12 +20,12 @@ function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-
     const list = live.counteredBy.map((m) => m.id);
     if (!list.length) {
       return {
-        ar: `مصدر ${counters.source} (باتش ${counters.patch}) مابيسجلش أبطال محددة بتغلب ${champId}، فمفيش قايمة مخترعة هنا.`,
+        ar: `أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)}) لا تسجل أبطالاً محددين يتغلبون على ${iso(champId)}، فلم تُعرض قائمة مخترعة.`,
         en: `${counters.source} (patch ${counters.patch}) does not list specific champions that beat ${champId}, so none are shown rather than invented.`,
       };
     }
     return {
-      ar: `حسب أرقام ${counters.source} (باتش ${counters.patch})، ${champId} بيتغلب من ${list.join(' و ')}.`,
+      ar: `وفق أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)})، يخسر ${iso(champId)} أمام ${list.map(iso).join(' و ')}.`,
       en: `Per ${counters.source} measured matchups (patch ${counters.patch}), ${champId} is countered by ${list.join(', ')}.`,
     };
   }
@@ -30,14 +33,14 @@ function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-
   const partsAr: string[] = [];
   if (best && best.wr != null) {
     partsEn.push(`best matchup ${best.id} at ${best.wr.toFixed(1)}% (${best.games?.toLocaleString()} games)`);
-    partsAr.push(`أفضل مواجهة ${best.id} بنسبة فوز ${best.wr.toFixed(1)}% (${best.games?.toLocaleString()} ماتش)`);
+    partsAr.push(`أفضل مواجهة ضد ${iso(best.id)} بنسبة فوز ${iso(`${best.wr.toFixed(1)}%`)} في ${iso(best.games?.toLocaleString() ?? '')} مباراة`);
   }
   if (worst && worst.wr != null) {
     partsEn.push(`hardest ${worst.id} at ${worst.wr.toFixed(1)}%`);
-    partsAr.push(`أصعب مواجهة ${worst.id} بنسبة ${worst.wr.toFixed(1)}%`);
+    partsAr.push(`أصعب مواجهة ضد ${iso(worst.id)} بنسبة فوز ${iso(`${worst.wr.toFixed(1)}%`)}`);
   }
   return {
-    ar: `أرقام ${meta.source} في ${meta.bracket} على باتش ${meta.patch}: ${partsAr.join('، ')}.`,
+    ar: `أرقام ${iso(meta.source)} في ${iso(meta.bracket)} على باتش ${iso(meta.patch)}: ${partsAr.join('، ')}.`,
     en: `${meta.source} ${meta.bracket} numbers on patch ${meta.patch}: ${partsEn.join(', ')}.`,
   };
 }
