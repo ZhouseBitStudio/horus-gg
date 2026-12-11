@@ -1297,25 +1297,31 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
 
                     {editionMatches.length > 0 ? (
-                      <div className="riot-panel divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+                      <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                         {editionMatches.map((m) => (
                           <div
                             key={m.id}
-                            className="px-4 py-2.5 min-h-[44px] flex items-center justify-between gap-3"
+                            className="py-2.5 min-h-[44px] grid grid-cols-[1fr_auto_1fr] items-center gap-3"
                           >
-                            <div className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end">
-                              <span className={`font-semibold text-xs truncate ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>{m.team1}</span>
+                            <div className="flex items-center justify-between gap-2 min-w-0">
+                              <span className={`font-semibold text-xs break-words ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>{m.team1}</span>
+                              {m.score1 !== undefined && (
+                                <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score1}</span>
+                              )}
                             </div>
-                            <div className="shrink-0 min-w-[100px] text-center">
-                              <bdi dir="ltr" className="font-display font-semibold text-sm">
-                                {m.score1 !== undefined && m.score2 !== undefined ? `${m.score1} - ${m.score2}` : (lang === 'ar' ? 'ضد' : 'VS')}
-                              </bdi>
-                              <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                                {lang === 'ar' ? m.stageAr : m.stageEn} • <bdi dir="ltr">{m.date}{m.timeCairo ? ` ${m.timeCairo} (توقيت القاهرة)` : ''}</bdi>
+                            <div className="shrink-0 min-w-[92px] text-center px-1">
+                              <div className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
+                                {lang === 'ar' ? 'ضد' : 'vs'}
+                              </div>
+                              <div className="text-[10px] leading-tight" style={{ color: 'var(--text-secondary)' }}>
+                                {lang === 'ar' ? m.stageAr : m.stageEn} • <bdi dir="ltr">{m.date}{m.timeCairo ? ` ${m.timeCairo}` : ''}</bdi>
                               </div>
                             </div>
-                            <div className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start">
-                              <span className={`font-semibold text-xs truncate ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>{m.team2}</span>
+                            <div className="flex items-center justify-between gap-2 min-w-0">
+                              {m.score2 !== undefined && (
+                                <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score2}</span>
+                              )}
+                              <span className={`font-semibold text-xs break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>{m.team2}</span>
                             </div>
                           </div>
                         ))}
