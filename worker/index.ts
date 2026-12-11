@@ -316,12 +316,45 @@ async function gridTeamCrest(env: Env, name: string): Promise<string | undefined
     // cache is best effort
   }
 
-  const data = await gridCentral<{
+  const key = (v?: string) => (v || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  // Only trust an exact name match, or a single unambiguous hit: a loose match
+  // would put another org's crest on the row.
+  const pick = (rows: Array<{ name?: string; logo?: string }>): string | undefined => {
+    const exact = rows.filter((r) => r.logo && key(r.name) === key(trimmed));
+    if (exact.length) return exact[0].logo;
+    return rows.length === 1 ? rows[0].logo : undefined;
+  };
+
+  const escaped = trimmed.replace(/["\\]/g, '');
+  let logo: string | undefined;
+
+  // logoUrl first; if the field is not available to this key the query errors
+  // out, so fall back to the team's asset list and take the main logo.
+  const direct = await gridCentral<{
     teams?: { edges?: Array<{ node?: { name?: string; logoUrl?: string } }> };
-  }>(env, `query{teams(first:20, filter:{name:{contains:"${trimmed.replace(/["\\]/g, '')}"}}){edges{node{name logoUrl}}}}`);
-  const rows = (data?.teams?.edges || []).map((e) => e.node).filter(Boolean) as Array<{ name?: string; logoUrl?: string }>;
-  const exact = rows.filter((r) => (r.name || '').toLowerCase() === trimmed.toLowerCase() && r.logoUrl);
-  const logo = exact[0]?.logoUrl || rows.find((r) => r.logoUrl)?.logoUrl;
+  }>(env, `query{teams(first:20, filter:{name:{contains:"${escaped}"}}){edges{node{name logoUrl}}}}`);
+  if (direct) {
+    logo = pick((direct.teams?.edges || []).map((e) => ({ name: e.node?.name, logo: e.node?.logoUrl })));
+  }
+  if (!logo) {
+    const assets = await gridCentral<{
+      teams?: { edges?: Array<{ node?: { name?: string; assets?: Array<{ assetType?: string; url?: string }> } }> };
+    }>(env, `query{teams(first:20, filter:{name:{contains:"${escaped}"}}){edges{node{name assets{assetType url}}}}}`);
+    if (assets) {
+      logo = pick(
+        (assets.teams?.edges || []).map((e) => {
+          const list = e.node?.assets || [];
+          const main =
+            list.find((a) => a.assetType === 'MAIN_LOGO') ||
+            list.find((a) => a.assetType === 'LIGHT_LOGO') ||
+            list.find((a) => a.assetType === 'DARK_LOGO') ||
+            list[0];
+          return { name: e.node?.name, logo: main?.url };
+        })
+      );
+    }
+  }
+
   try {
     await edgeCache?.put(
       cacheKey,
