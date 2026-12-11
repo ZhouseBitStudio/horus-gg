@@ -31,7 +31,10 @@ import {
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 
-const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => {
+// A crest on its own is unreadable on this page: a dark logo sinks into the
+// backdrop and a light one glares. Every crest sits on the same light tile, so
+// both read, and every team gets one size and one radius.
+const TeamMark: React.FC<{ logo?: string; name: string; size?: number }> = ({ logo, name, size = 32 }) => {
   const [failed, setFailed] = React.useState(false);
   const initials = (name || '')
     .replace(/[^\p{L}\p{N} ]+/gu, ' ')
@@ -43,14 +46,28 @@ const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => 
     .toUpperCase();
   const showLogo = Boolean(logo) && !failed;
   return (
-    <span className="shrink-0 inline-flex items-center justify-center" style={{ width: 32, height: 32 }}>
+    <span
+      className="shrink-0 inline-flex items-center justify-center overflow-hidden"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: Math.round(size / 4),
+        padding: Math.max(3, Math.round(size * 0.1)),
+        backgroundColor: '#f4f4f5',
+        boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.35), 0 1px 3px rgba(0,0,0,0.4)',
+      }}
+    >
       {showLogo ? (
-        <img loading="lazy" decoding="async" src={logo} alt={name} width={32} height={32} className="w-8 h-8 object-contain" onError={() => setFailed(true)} />
+        <img
+          loading="lazy"
+          decoding="async"
+          src={logo}
+          alt={name}
+          className="w-full h-full object-contain"
+          onError={() => setFailed(true)}
+        />
       ) : (
-        <span
-          className="inline-flex items-center justify-center rounded-full text-[10px] font-bold leading-none tracking-tight"
-          style={{ width: 32, height: 32, border: '1px solid var(--border-strong)', color: 'var(--text-primary)' }}
-        >
+        <span className="font-black leading-none" style={{ color: '#3f3f46', fontSize: Math.round(size * 0.32) }}>
           {initials || '?'}
         </span>
       )}
@@ -2150,13 +2167,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     style={{ backgroundColor: 'var(--bg-muted)' }}
                   >
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                      {selectedMatch.team1Logo ? (
-                        <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
-                      ) : (
-                        <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
-                          {selectedMatch.team1.slice(0, 2).toUpperCase()}
-                        </div>
-                      )}
+                      <TeamMark logo={selectedMatch.team1Logo} name={selectedMatch.team1} size={48} />
                       <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team1}</span>
                     </div>
 
@@ -2171,13 +2182,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
 
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                      {selectedMatch.team2Logo ? (
-                        <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
-                      ) : (
-                        <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
-                          {selectedMatch.team2.slice(0, 2).toUpperCase()}
-                        </div>
-                      )}
+                      <TeamMark logo={selectedMatch.team2Logo} name={selectedMatch.team2} size={48} />
                       <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team2}</span>
                     </div>
                   </div>
