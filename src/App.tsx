@@ -20,6 +20,7 @@ import {
   fetchTwitchLiveStreams,
   fetchKickLiveStreams,
   fetchYouTubeLiveStreams,
+  fetchTwitchOpenLiveStreams,
 } from './services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from './types';
 
@@ -204,15 +205,24 @@ export function App() {
     const kickSlugs = allCreators
       .flatMap((c) => c.platforms.filter((p) => p.platform === 'Kick').map((p) => p.url.split('kick.com/')[1]?.split(/[/?#]/)[0] || ''))
       .filter(Boolean);
+    // The Twitch API route needs credentials that are not configured, so the
+    // channel page is read directly as well; whichever answers lights the badge.
+    const twitchLogins = allCreators
+      .flatMap((c) => c.platforms.filter((p) => p.platform === 'Twitch').map((p) => p.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0] || ''))
+      .filter(Boolean);
+    fetchTwitchOpenLiveStreams(twitchLogins).then((map) => {
+      if (!active) return;
+      setLiveTwitchMap((prev) => ({ ...map, ...prev }));
+    });
+
     fetchKickLiveStreams(kickSlugs).then((map) => {
       if (!active) return;
       setLiveKickMap(map);
     });
 
-    // YouTube is checked for creators whose only live-capable channel is YouTube;
-    // creators with Twitch or Kick are already covered by those two.
+    // Every creator with a YouTube channel is checked, not just the YouTube-only
+    // ones: a creator can be live on YouTube while their Twitch channel is dark.
     const ytHandles = allCreators
-      .filter((c) => !c.platforms.some((p) => p.platform === 'Twitch' || p.platform === 'Kick'))
       .flatMap((c) =>
         c.platforms
           .filter((p) => p.platform === 'YouTube' && p.url.includes('@'))
