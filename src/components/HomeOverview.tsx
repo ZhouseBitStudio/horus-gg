@@ -16,7 +16,6 @@ import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { getGameColors } from '../utils/gameColors';
-import { teamProfileHash } from '../utils/teamLink';
 import {
   type EsportsMatchCenterData,
   type EsportsMatchEntry,
@@ -74,6 +73,15 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
       )}
     </span>
   );
+};
+
+// A team's page lives at #/esports/teams/<game>/profile/<slug>. The display name
+// rides along in the query so a team outside the curated list still opens with its
+// real name instead of a de-slugged approximation.
+const teamProfileHash = (name: string, game: 'valorant' | 'lol-pc' | 'wild-rift'): string => {
+  const clean = (name || '').trim();
+  if (!clean) return '#/esports/teams';
+  return `#/esports/teams/${game}/profile/${encodeURIComponent(clean.toLowerCase().replace(/\s+/g, '-'))}?n=${encodeURIComponent(clean)}`;
 };
 
 interface HomeOverviewProps {
