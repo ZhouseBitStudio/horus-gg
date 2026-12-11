@@ -12,9 +12,9 @@
   --border-strong: rgba(255, 255, 255, 0.08);
   --tooltip-bg: #0d1017;
   --header-bg: #030406;
-  --brand-gold: #c8aa6e;
-  --accent-blue: #c8aa6e;
-  --gold: #c8aa6e;
+  --brand-gold: #38bdf8;
+  --accent-blue: #38bdf8;
+  --gold: #38bdf8;
   --panel-shadow: none;
 }
 
@@ -26,12 +26,12 @@
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --border-subtle: #e2e8f0;
-  --border-strong: #b48a3a;
+  --border-strong: #0284c7;
   --tooltip-bg: #ffffff;
   --header-bg: rgba(244, 245, 247, 0.94);
-  --brand-gold: #b48a3a;
-  --accent-blue: #b48a3a;
-  --gold: #b48a3a;
+  --brand-gold: #0284c7;
+  --accent-blue: #0284c7;
+  --gold: #0284c7;
   --panel-shadow: none;
 }
 

@@ -71,7 +71,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
   videoId,
   title,
   badgeText,
-  accentColor = '#c8aa6e',
+  accentColor = '#38bdf8',
   lang,
 }) => {
   const storageKey = `horus_yt_pos_${videoId}`;

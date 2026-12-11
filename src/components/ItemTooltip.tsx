@@ -126,7 +126,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
                 <div className="flex items-center gap-2 mt-0.5">
                   <span
                     className="text-[10px] font-bold uppercase"
-                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#c8aa6e' }}
+                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#38bdf8' }}
                   >
                     {game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
                   </span>

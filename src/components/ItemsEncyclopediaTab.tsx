@@ -1079,7 +1079,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               <button
                 key={`pop-${it.id}`}
                 onClick={() => openItem(it, false)}
-                className="p-2.5 rounded-xl border flex flex-col items-center text-center gap-1.5 cursor-pointer hover:border-[#c8aa6e] transition-all"
+                className="p-2.5 rounded-xl border flex flex-col items-center text-center gap-1.5 cursor-pointer hover:border-[#38bdf8] transition-all"
                 style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
               >
                 {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (

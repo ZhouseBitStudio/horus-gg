@@ -28,7 +28,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   );
 
   const gameMeta = {
-    'lol-pc': { label: 'LoL PC', color: '#c8aa6e' },
+    'lol-pc': { label: 'LoL PC', color: '#38bdf8' },
     'wild-rift': { label: 'Wild Rift', color: '#0ac8b9' },
     valorant: { label: 'Valorant', color: '#ff4655' },
   };
@@ -84,7 +84,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       {/* Live Riot Official Patch Versions Feed */}
       {liveVersions.length > 0 && (
         <div className="riot-panel p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#c8aa6e]">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#38bdf8]">
             <History className="w-4 h-4" />
             <span>{lang === 'ar' ? 'أحدث إصدارات وتحديثات Riot الرسمية' : 'Latest Official Riot Patch Releases'}</span>
           </div>
@@ -95,7 +95,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
                 className="px-3 py-1 rounded-full text-xs font-bold"
                 style={{
                   backgroundColor: idx === 0 ? 'rgba(200, 170, 110, 0.2)' : 'var(--bg-muted)',
-                  color: idx === 0 ? '#c8aa6e' : 'var(--text-primary)',
+                  color: idx === 0 ? '#38bdf8' : 'var(--text-primary)',
                 }}
               >
                 {idx === 0 ? `${ver} (${lang === 'ar' ? 'الحالي' : 'Live'})` : ver}
@@ -106,7 +106,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       )}
 
       {/* Editorial Timeline Flow (No Boxy Rectangles!) */}
-      <div className="relative ps-6 sm:ps-10 space-y-10 before:content-[''] before:absolute before:top-2 before:bottom-2 before:start-2 sm:before:start-3 before:w-[2px] before:bg-gradient-to-b before:from-purple-500 before:via-[#0ac8b9] before:to-[#c8aa6e]/30">
+      <div className="relative ps-6 sm:ps-10 space-y-10 before:content-[''] before:absolute before:top-2 before:bottom-2 before:start-2 sm:before:start-3 before:w-[2px] before:bg-gradient-to-b before:from-purple-500 before:via-[#0ac8b9] before:to-[#38bdf8]/30">
         {filtered.map((item) => {
           const gm = gameMeta[item.game];
           const st = statusLabel[item.status];
