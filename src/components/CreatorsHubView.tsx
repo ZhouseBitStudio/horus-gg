@@ -66,6 +66,7 @@ interface CreatorsHubViewProps {
   creators: CreatorProfile[];
   searchQuery?: string;
   liveTwitchMap?: Record<string, LiveTwitchStreamInfo>;
+  liveKickMap?: Record<string, LiveTwitchStreamInfo>;
   lastSyncedAt?: string;
   onManualSync?: () => void;
   onAddCreator?: (creator: CreatorProfile) => void;
@@ -96,12 +97,55 @@ function getTournamentSeriesPrefix(id: string): string {
 }
 
 // Country flags are regional-indicator pairs that Windows Chrome does not draw,
-// so they show as boxes or bare letters. Render the country name as text instead.
+// so they show as boxes or bare letters. Decorative emoji (trophy, globe) go too,
+// so every row reads as plain country text.
 const plainCountry = (value?: string) =>
   (value || '')
     .replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
+
+// English names for the Arabic country strings held in the data. Arabic mode keeps
+// the data text untouched; English mode reads this map and falls back to the plain text.
+const COUNTRY_EN: Record<string, string> = {
+  'مصر': 'Egypt',
+  'مصر / العالم العربي': 'Egypt / Arab World',
+  'العالم العربي': 'Arab World',
+  'عالمي': 'Global',
+  'الإمارات / MENA': 'UAE / MENA',
+  'السعودية': 'Saudi Arabia',
+  'السعودية / MENA': 'Saudi Arabia / MENA',
+  'هولندا': 'Netherlands',
+  'هولندا / أمريكا': 'Netherlands / USA',
+  'الولايات المتحدة': 'United States',
+  'المملكة المتحدة': 'United Kingdom',
+  'بريطانيا': 'Britain',
+  'فرنسا': 'France',
+  'ألمانيا': 'Germany',
+  'إسبانيا': 'Spain',
+  'إيطاليا': 'Italy',
+  'السويد': 'Sweden',
+  'بولندا': 'Poland',
+  'سلوفينيا': 'Slovenia',
+  'البرازيل': 'Brazil',
+  'كندا': 'Canada',
+  'الصين': 'China',
+  'الصين / هونغ كونغ': 'China / Hong Kong',
+  'كوريا الجنوبية': 'South Korea',
+  'سنغافورة': 'Singapore',
+};
+
+const countryLabel = (value: string | undefined, lang: Lang) => {
+  const plain = plainCountry(value);
+  if (!plain) return '';
+  if (lang === 'ar') return plain;
+  return COUNTRY_EN[plain] || plain;
+};
+
+// Kick channel slugs live in the platform URL: https://kick.com/<slug>.
+const kickSlugOf = (url?: string) => url?.split('kick.com/')[1]?.split(/[/?#]/)[0]?.toLowerCase();
+const twitchSlugOf = (url?: string) => url?.split('twitch.tv/')[1]?.split(/[/?#]/)[0]?.toLowerCase();
 
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
@@ -111,6 +155,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   creators,
   searchQuery = '',
   liveTwitchMap = {},
+  liveKickMap = {},
   savedIds = [],
   onToggleSave,
   onGameChange,
@@ -665,7 +710,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </div>
               <div className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
                 {activeProfile.handle ? `${activeProfile.handle} • ` : ''}
-                {plainCountry(activeProfile.country)}
+                {countryLabel(activeProfile.country, lang)}
               </div>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {activeProfile.games.map((g) => (
@@ -697,6 +742,21 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <ExternalLink className="w-3.5 h-3.5 opacity-80" />
               </a>
             ))}
+            {(() => {
+              const kick = activeProfile.platforms.find((p) => p.platform === 'Kick');
+              const tw = activeProfile.platforms.find((p) => p.platform === 'Twitch');
+              const kickLive = liveKickMap[kickSlugOf(kick?.url) || ''];
+              const twLive = liveTwitchMap[twitchSlugOf(tw?.url) || ''];
+              const live = twLive ?? kickLive;
+              if (!live) return null;
+              return (
+                <span className="px-4 py-3 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                  <span>{lang === 'ar' ? 'مباشر الآن' : 'LIVE NOW'}</span>
+                  <bdi dir="ltr" className="font-display">• {live.viewerCount.toLocaleString()}</bdi>
+                </span>
+              );
+            })()}
           </div>
         </section>
 
@@ -734,7 +794,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   className="px-4 py-3 rounded-2xl flex items-center gap-3"
                   style={{ backgroundColor: 'var(--bg-surface)' }}
                 >
-                  {player.country && <span className="text-lg">{plainCountry(player.country)}</span>}
+                  {player.country && <span className="text-lg">{countryLabel(player.country, lang)}</span>}
                   <div>
                     <div className="font-extrabold text-sm flex items-center gap-1.5">
                       <span>{player.ign}</span>
@@ -751,7 +811,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         )}
 
         {/* Profile Quick Stats & Highlights (Prevents empty space on creator profiles) */}
-        <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <section className={`grid grid-cols-2 gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
           <div className="riot-panel p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الألعاب' : 'Games'}
@@ -768,14 +828,16 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الدولة / الإقليم' : 'Region'}
             </div>
-            <div className="font-black text-base">{plainCountry(activeProfile.country) || 'Global'}</div>
+            <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || 'Global'}</div>
           </div>
+          {activeProfile.kind !== 'creator' && (
           <div className="riot-panel p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'مشاركات البطولات' : 'Tournaments'}
             </div>
             <div className="font-black text-base">{activeProfile.tournaments.length}</div>
           </div>
+          )}
         </section>
 
         {/* Tournaments History */}
@@ -1425,7 +1487,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         style={{ backgroundColor: 'var(--bg-muted)' }}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          {player.country && <span className="text-base">{plainCountry(player.country)}</span>}
+                          {player.country && <span className="text-base">{countryLabel(player.country, lang)}</span>}
                           <div className="min-w-0">
                             <div className="font-extrabold text-sm flex items-center gap-1.5 break-words">
                               <span>{player.ign}</span>
@@ -1613,7 +1675,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                         </div>
                         <div className="text-[12px] break-words" style={{ color: 'var(--text-secondary)' }}>
-                          {plainCountry(team.country)} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
+                          {countryLabel(team.country, lang)} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
                         </div>
                       </div>
                     </button>
@@ -1877,8 +1939,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       {mainTab === 'creators' && (() => {
         const renderCreatorCard = (creator: CreatorProfile) => {
           const twitchPlatform = creator.platforms.find((p) => p.platform === 'Twitch');
-          const twitchLogin = twitchPlatform?.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0]?.toLowerCase();
-          const liveStream = twitchLogin ? liveTwitchMap[twitchLogin] : undefined;
+          const kickPlatform = creator.platforms.find((p) => p.platform === 'Kick');
+          const twitchLogin = twitchSlugOf(twitchPlatform?.url);
+          const kickLogin = kickSlugOf(kickPlatform?.url);
+          const liveStream =
+            (twitchLogin ? liveTwitchMap[twitchLogin] : undefined) ??
+            (kickLogin ? liveKickMap[kickLogin] : undefined);
 
           const isFavCreator = savedIds.includes(creator.id);
           const creatorGame = creator.games[0] || gameFilter;
@@ -1927,7 +1993,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     )}
                   </div>
                   <div className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
-                    {creator.handle} • {plainCountry(creator.country)}
+                    {creator.handle} • {countryLabel(creator.country, lang)}
                   </div>
                   <p className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? creator.specialtyAr : creator.specialtyEn}
