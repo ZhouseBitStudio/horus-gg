@@ -175,6 +175,131 @@ async function handleMatchVods(url: URL): Promise<Response> {
   }
 }
 
+
+// Team page data: identity and roster from Riot's public teams feed, recent
+// results from Riot Open Access (GRID). Only values that are present in the
+// source are returned - nothing is filled in to avoid a gap.
+async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
+  const name = (url.searchParams.get('name') || '').trim().slice(0, 60);
+  if (name.length < 2) return jsonResponse({ ok: false, error: 'bad name' }, 'public, max-age=60');
+  const out: {
+    ok: boolean;
+    name: string;
+    logo?: string;
+    code?: string;
+    roster: Array<{ name: string; role?: string; image?: string }>;
+    results: Array<{ date: string; tournament: string; opponent: string; score: string; win: boolean }>;
+    next?: { date: string; tournament: string; opponent: string };
+  } = { ok: true, name, roster: [], results: [] };
+
+  try {
+    const teamsRes = await fetch('https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US', {
+      headers: { 'x-api-key': LOL_API_KEY },
+      cf: { cacheEverything: true, cacheTtl: 3600 },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (teamsRes.ok) {
+      const json = (await teamsRes.json()) as {
+        data?: { teams?: Array<{ name?: string; code?: string; image?: string; players?: Array<{ summonerName?: string; role?: string; image?: string }> }> };
+      };
+      const wanted = name.toLowerCase();
+      const team = (json?.data?.teams || []).find((t) => (t.name || '').toLowerCase() === wanted);
+      if (team) {
+        out.logo = team.image;
+        out.code = team.code;
+        out.roster = (team.players || [])
+          .filter((p) => p.summonerName)
+          .map((p) => ({ name: p.summonerName as string, role: p.role, image: p.image }));
+      }
+    }
+  } catch {
+    // identity is optional; results may still be available
+  }
+
+  try {
+    const teamId = await gridTeamId(env, name);
+    if (teamId) {
+      const since = new Date(Date.now() - 120 * 86400000).toISOString();
+      const until = new Date(Date.now() + 14 * 86400000).toISOString();
+      const data = await gridCentral<{
+        allSeries?: { edges?: Array<{ node?: { id?: string; startTimeScheduled?: string; title?: { name?: string }; tournament?: { name?: string }; teams?: Array<{ baseInfo?: { id?: string; name?: string } }> } }> };
+      }>(
+        env,
+        `query{allSeries(first:20, filter:{teamIds:{in:["${teamId}"]}, startTimeScheduled:{gte:"${since}", lte:"${until}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{id name}}}}}}`
+      );
+      const now = Date.now();
+      const nodes = (data?.allSeries?.edges || []).map((e) => e.node).filter(Boolean) as Array<{
+        id?: string;
+        startTimeScheduled?: string;
+        tournament?: { name?: string };
+        teams?: Array<{ baseInfo?: { id?: string; name?: string } }>;
+      }>;
+      for (const node of nodes) {
+        if (!node?.id || !node.startTimeScheduled) continue;
+        const when = new Date(node.startTimeScheduled);
+        if (Number.isNaN(when.getTime())) continue;
+        const names = (node.teams || []).map((t) => t?.baseInfo?.name).filter((n): n is string => Boolean(n));
+        const opponent = names.find((n) => n.toLowerCase() !== name.toLowerCase());
+        if (!opponent) continue;
+        const event = (node.tournament?.name || 'LoL Esports').replace(/\s*\([^)]*\)\s*$/, '');
+        if (when.getTime() > now) {
+          if (!out.next) out.next = { date: when.toISOString().slice(0, 10), tournament: event, opponent };
+          continue;
+        }
+        const state = await gridSeriesScore(env, node.id);
+        if (!state) continue;
+        const mine = state.teams.find((t) => t.name.toLowerCase() === name.toLowerCase());
+        const theirs = state.teams.find((t) => t.name.toLowerCase() !== name.toLowerCase());
+        if (!mine || !theirs) continue;
+        out.results.push({
+          date: when.toISOString().slice(0, 10),
+          tournament: event,
+          opponent: theirs.name,
+          score: `${mine.score}-${theirs.score}`,
+          win: mine.score > theirs.score,
+        });
+      }
+      out.results.sort((a, b) => (a.date < b.date ? 1 : -1));
+      out.results = out.results.slice(0, 10);
+    }
+  } catch {
+    // results are optional
+  }
+
+  return jsonResponse(out, 'public, s-maxage=600, stale-while-revalidate=1800');
+}
+
+async function gridTeamId(env: Env, name: string): Promise<string | null> {
+  const data = await gridCentral<{ teams?: { edges?: Array<{ node?: { id?: string; name?: string } }> } }>(
+    env,
+    `query{teams(first:5, filter:{name:{contains:"${name.replace(/["\\]/g, '')}"}}){edges{node{id name}}}}`
+  );
+  const rows = (data?.teams?.edges || []).map((e) => e.node).filter(Boolean) as Array<{ id?: string; name?: string }>;
+  const exact = rows.find((r) => (r.name || '').toLowerCase() === name.toLowerCase());
+  return (exact || rows[0])?.id ?? null;
+}
+
+async function gridSeriesScore(env: Env, seriesId: string): Promise<{ teams: Array<{ name: string; score: number }> } | null> {
+  const key = env.GRID_API_KEY;
+  if (!key) return null;
+  try {
+    const res = await fetch('https://api-op.grid.gg/live-data-feed/series-state/graphql', {
+      method: 'POST',
+      headers: { 'x-api-key': key, 'content-type': 'application/json' },
+      body: JSON.stringify({ query: `query{seriesState(id:"${seriesId}"){finished teams{name score}}}` }),
+      cf: { cacheEverything: true, cacheTtl: 3600 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { data?: { seriesState?: { finished?: boolean; teams?: Array<{ name?: string; score?: number }> } } };
+    const state = json?.data?.seriesState;
+    if (!state?.finished || !state.teams) return null;
+    return { teams: state.teams.filter((t) => t.name).map((t) => ({ name: t.name as string, score: Number(t.score || 0) })) };
+  } catch {
+    return null;
+  }
+}
+
 async function handleEsportsTournaments(env: Env): Promise<Response> {
   const today = new Date().toISOString().slice(0, 10);
   const events: Array<{
@@ -1346,6 +1471,7 @@ export default {
     if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches(env));
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments(env));
     if (pathname === '/api/match-vods') return withSecurityHeaders(await handleMatchVods(url));
+    if (pathname === '/api/team-profile') return withSecurityHeaders(await handleTeamProfile(url, env));
     if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url));
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
