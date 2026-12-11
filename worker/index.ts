@@ -619,12 +619,56 @@ async function twitchHelixLiveMap(
   }
 }
 
+// Twitch's own web client calls gql.twitch.tv with this public client id, so live
+// state and viewer counts need no account and no key. One batched query covers
+// every channel we track; a null stream means offline, never the reverse.
+const TWITCH_GQL_CLIENT_ID = 'kimne78kx3ncx6brgo4mv6wki5h1ko';
+const TWITCH_GQL_STREAM = 'query StreamRef($login:String!){user(login:$login){displayName stream{id viewersCount}}}';
+
+async function twitchGqlLiveMap(
+  logins: string[]
+): Promise<Record<string, { viewerCount: number; platform: 'Twitch' }> | null> {
+  if (logins.length === 0) return {};
+  try {
+    const res = await fetch('https://gql.twitch.tv/gql', {
+      method: 'POST',
+      headers: { 'Client-ID': TWITCH_GQL_CLIENT_ID, 'content-type': 'application/json' },
+      body: JSON.stringify(
+        logins.map((login) => ({ operationName: 'StreamRef', variables: { login }, query: TWITCH_GQL_STREAM }))
+      ),
+      cf: { cacheEverything: true, cacheTtl: 150 },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as Array<{ data?: { user?: { stream?: { id?: string; viewersCount?: number } | null } | null } }>;
+    if (!Array.isArray(json) || json.length !== logins.length) return null;
+    const liveMap: Record<string, { viewerCount: number; platform: 'Twitch' }> = {};
+    json.forEach((row, i) => {
+      const stream = row?.data?.user?.stream;
+      if (stream?.id) liveMap[logins[i]] = { viewerCount: Number(stream.viewersCount || 0), platform: 'Twitch' };
+    });
+    return liveMap;
+  } catch {
+    return null;
+  }
+}
+
 async function handleTwitchLiveOpen(url: URL, env: Env): Promise<Response> {
   const slugs = (url.searchParams.get('slugs') || '')
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter((s) => /^[a-z0-9_]{2,30}$/.test(s))
     .slice(0, 40);
+
+  // The public web client first: one batched call, viewer counts included, cached
+  // for 2.5 minutes at the edge so a burst of visitors never multiplies requests.
+  const gql = await twitchGqlLiveMap(slugs);
+  if (gql) {
+    return jsonResponse(
+      { configured: true, source: 'gql', liveMap: gql },
+      'public, max-age=120, s-maxage=150, stale-while-revalidate=60'
+    );
+  }
 
   const clientId = env.TWITCH_CLIENT_ID;
   const clientSecret = env.TWITCH_CLIENT_SECRET;
