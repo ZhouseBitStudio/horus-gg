@@ -1616,8 +1616,8 @@ function withSecurityHeaders(res: Response, options?: { isHtml?: boolean; cacheC
 async function handleGridProbe(env: Env): Promise<Response> {
   const key = env.GRID_API_KEY;
   if (!key) return jsonResponse({ ok: false, reason: 'no GRID_API_KEY' }, 'no-store');
-  const gte = new Date(Date.now() - 3 * 86400000).toISOString();
-  const lte = new Date(Date.now() + 7 * 86400000).toISOString();
+  const gte = new Date(Date.now() - 14 * 86400000).toISOString();
+  const lte = new Date(Date.now() + 14 * 86400000).toISOString();
   const call = async (query: string, endpoint = 'https://api-op.grid.gg/central-data/graphql') => {
     try {
       const res = await fetch(endpoint, {
@@ -1631,44 +1631,61 @@ async function handleGridProbe(env: Env): Promise<Response> {
       return { status: 0, text: String(err) };
     }
   };
+  const fields = 'id startTimeScheduled title{name} tournament{name} teams{baseInfo{name}}';
   const out: Record<string, unknown> = { ok: true, gte, lte };
-  const q = `query{allSeries(first:50, filter:{startTimeScheduled:{gte:"${gte}", lte:"${lte}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{name}}}}}}`;
-  const r = await call(q);
-  out.centralStatus = r.status;
-  try {
-    const j = JSON.parse(r.text) as {
-      data?: { allSeries?: { edges?: Array<{ node?: { id?: string; startTimeScheduled?: string; title?: { name?: string }; tournament?: { name?: string }; teams?: Array<{ baseInfo?: { name?: string } }> } }> } };
-      errors?: unknown;
-    };
-    out.errors = j.errors ?? null;
-    const edges = j.data?.allSeries?.edges || [];
-    const titles: Record<string, number> = {};
-    for (const e of edges) {
-      const t = e?.node?.title?.name || 'unknown';
-      titles[t] = (titles[t] || 0) + 1;
+  const q1 = `query{allSeries(first:50, filter:{startTimeScheduled:{gte:"${gte}", lte:"${lte}"}}){edges{node{${fields}}}}}`;
+  const q2 = `query{allSeries(first:50, filter:{titleId:{in:["valorant"]}, startTimeScheduled:{gte:"${gte}", lte:"${lte}"}}){edges{node{${fields}}}}}`;
+  const [r1, r2] = await Promise.all([call(q1), call(q2)]);
+  type Edge = { node?: { id?: string; startTimeScheduled?: string; title?: { name?: string }; tournament?: { name?: string }; teams?: Array<{ baseInfo?: { name?: string } }> } };
+  const parse = (text: string) => {
+    try {
+      const j = JSON.parse(text) as { data?: { allSeries?: { edges?: Edge[] } }; errors?: unknown };
+      return { errors: j.errors ?? null, edges: j.data?.allSeries?.edges || [] };
+    } catch (err) {
+      return { errors: String(err), edges: [] as Edge[] };
     }
-    out.totalSeries = edges.length;
-    out.titles = titles;
-    const val = edges.filter((e) => /^valorant$/i.test(e?.node?.title?.name || ''));
-    out.valorantCount = val.length;
-    out.valorant = val.slice(0, 20).map((e) => ({
-      id: e.node?.id,
-      start: e.node?.startTimeScheduled,
-      tournament: e.node?.tournament?.name,
-      teams: (e.node?.teams || []).map((t) => t?.baseInfo?.name),
-    }));
-    out.valorantTournaments = [...new Set(val.map((e) => e.node?.tournament?.name || 'unknown'))];
-    const past = val.find((e) => new Date(e.node?.startTimeScheduled || 0).getTime() < Date.now());
-    if (past?.node?.id) {
-      const ss = await call(
-        `query{seriesState(id:"${past.node.id}"){finished started teams{name score}}}`,
-        'https://api-op.grid.gg/live-data-feed/series-state/graphql'
-      );
-      out.seriesState = { id: past.node.id, status: ss.status, body: ss.text.slice(0, 700) };
-    }
-  } catch (err) {
-    out.raw = r.text.slice(0, 900);
-    out.parseError = String(err);
+  };
+  const p1 = parse(r1.text);
+  const p2 = parse(r2.text);
+  out.windowStatus = r1.status;
+  out.windowErrors = p1.errors;
+  out.windowTotal = p1.edges.length;
+  const titles: Record<string, number> = {};
+  for (const e of p1.edges) {
+    const t = e?.node?.title?.name || 'unknown';
+    titles[t] = (titles[t] || 0) + 1;
+  }
+  out.windowTitles = titles;
+  out.titleFilterStatus = r2.status;
+  out.titleFilterErrors = p2.errors;
+  out.titleFilterTotal = p2.edges.length;
+  const val = [...p1.edges, ...p2.edges].filter(
+    (e) => /^valorant$/i.test(e?.node?.title?.name || '') && !GRID_TEST_ROW.test(e?.node?.tournament?.name || '')
+  );
+  const seen = new Set<string>();
+  const uniq = val.filter((e) => {
+    const id = e.node?.id || '';
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+  out.valorantCount = uniq.length;
+  out.valorantTournaments = [...new Set(uniq.map((e) => e.node?.tournament?.name || 'unknown'))];
+  out.valorant = uniq.slice(0, 40).map((e) => ({
+    id: e.node?.id,
+    start: e.node?.startTimeScheduled,
+    tournament: e.node?.tournament?.name,
+    teams: (e.node?.teams || []).map((t) => t?.baseInfo?.name),
+  }));
+  const past = uniq.filter((e) => new Date(e.node?.startTimeScheduled || 0).getTime() < Date.now()).slice(0, 2);
+  out.seriesStates = [];
+  for (const p of past) {
+    if (!p.node?.id) continue;
+    const ss = await call(
+      `query{seriesState(id:"${p.node.id}"){finished started teams{name score}}}`,
+      'https://api-op.grid.gg/live-data-feed/series-state/graphql'
+    );
+    (out.seriesStates as unknown[]).push({ id: p.node.id, tournament: p.node?.tournament?.name, status: ss.status, body: ss.text.slice(0, 400) });
   }
   return jsonResponse(out, 'no-store');
 }
