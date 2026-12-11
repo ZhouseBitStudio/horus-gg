@@ -93,6 +93,14 @@ function getTournamentSeriesPrefix(id: string): string {
   return id.replace(/-\d{4}(-[a-z]+)?$/i, '');
 }
 
+// Country flags are regional-indicator pairs that Windows Chrome does not draw,
+// so they show as boxes or bare letters. Render the country name as text instead.
+const plainCountry = (value?: string) =>
+  (value || '')
+    .replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
   initialTab,
@@ -650,7 +658,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </div>
               <div className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
                 {activeProfile.handle ? `${activeProfile.handle} • ` : ''}
-                {activeProfile.country}
+                {plainCountry(activeProfile.country)}
               </div>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {activeProfile.games.map((g) => (
@@ -709,7 +717,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   className="px-4 py-3 rounded-2xl flex items-center gap-3"
                   style={{ backgroundColor: 'var(--bg-surface)' }}
                 >
-                  {player.country && <span className="text-lg">{player.country}</span>}
+                  {player.country && <span className="text-lg">{plainCountry(player.country)}</span>}
                   <div>
                     <div className="font-extrabold text-sm flex items-center gap-1.5">
                       <span>{player.ign}</span>
@@ -743,7 +751,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الدولة / الإقليم' : 'Region'}
             </div>
-            <div className="font-black text-base">{activeProfile.country || 'Global'}</div>
+            <div className="font-black text-base">{plainCountry(activeProfile.country) || 'Global'}</div>
           </div>
           <div className="riot-panel p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
@@ -1400,7 +1408,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         style={{ backgroundColor: 'var(--bg-muted)' }}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          {player.country && <span className="text-base">{player.country}</span>}
+                          {player.country && <span className="text-base">{plainCountry(player.country)}</span>}
                           <div className="min-w-0">
                             <div className="font-extrabold text-sm flex items-center gap-1.5 break-words">
                               <span>{player.ign}</span>
@@ -1588,7 +1596,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                         </div>
                         <div className="text-[12px] break-words" style={{ color: 'var(--text-secondary)' }}>
-                          {team.country} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
+                          {plainCountry(team.country)} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
                         </div>
                       </div>
                     </button>
@@ -1902,7 +1910,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     )}
                   </div>
                   <div className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
-                    {creator.handle} • {creator.country}
+                    {creator.handle} • {plainCountry(creator.country)}
                   </div>
                   <p className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? creator.specialtyAr : creator.specialtyEn}
