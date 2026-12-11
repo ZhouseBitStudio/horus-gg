@@ -8,6 +8,124 @@ import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
 
+// --- Item description rendering -------------------------------------------
+// Values are coloured the way the game's own tooltips colour them: one colour
+// per stat or damage type, so a stat block reads at a glance.
+const STAT_COLORS: Array<[RegExp, string]> = [
+  [/قوة المهارات/, '#7dd3fc'],
+  [/ضرر هجوم/, '#fbbf24'],
+  [/سرعة الهجوم/, '#fb923c'],
+  [/الضربة الحرجة/, '#f87171'],
+  [/صحة/, '#4ade80'],
+  [/مانا/, '#60a5fa'],
+  [/دروع/, '#facc15'],
+  [/مقاومة سحر/, '#c084fc'],
+  [/تسريع المهارات/, '#2dd4bf'],
+  [/سرعة الحركة/, '#a3e635'],
+  [/سرقة الحياة|الامتصاص الشامل/, '#fb7185'],
+  [/الصلابة|مقاومة الإبطاء/, '#94a3b8'],
+  [/فتك|اختراق/, '#f59e0b'],
+  [/علاج|دروع/, '#34d399'],
+  [/ذهب/, '#fcd34d'],
+];
+
+function statColor(label: string): string {
+  for (const [re, color] of STAT_COLORS) {
+    if (re.test(label)) return color;
+  }
+  return 'var(--text-primary)';
+}
+
+function splitStatChip(chip: string): { value: string; label: string } {
+  const m = chip.match(/^([+\-]?[\d.,]+%?)\s+(.*)$/);
+  return m ? { value: m[1], label: m[2] } : { value: '', label: chip };
+}
+
+// A description is one entry per passive ("النحت: ... الحماس: ..."), so split it
+// into a named block per passive instead of one wall of text.
+export function splitPassiveSections(text: string): Array<{ name: string; text: string }> {
+  const t = (text || '').trim();
+  if (!t) return [];
+  const re = /(?:^|[.؟!]\s+)([^.،:؛\n]{2,45}):\s+/g;
+  const marks: Array<{ start: number; bodyStart: number; name: string }> = [];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(t)) !== null) {
+    marks.push({ start: m.index, bodyStart: m.index + m[0].length, name: m[1].trim() });
+    if (re.lastIndex === m.index) re.lastIndex += 1;
+  }
+  if (marks.length === 0) return [{ name: '', text: t }];
+  const out: Array<{ name: string; text: string }> = [];
+  if (marks[0].start > 0) {
+    const lead = t.slice(0, marks[0].start).trim().replace(/[.،]$/, '');
+    if (lead) out.push({ name: '', text: lead });
+  }
+  marks.forEach((mark, i) => {
+    const end = i + 1 < marks.length ? marks[i + 1].start : t.length;
+    out.push({ name: mark.name, text: t.slice(mark.bodyStart, end).trim().replace(/[.،]$/, '') });
+  });
+  return out;
+}
+
+// Colour the numbers in a passive by what they describe, like the game does.
+const DAMAGE_COLORS: Record<'phys' | 'magic' | 'true', string> = {
+  phys: '#fb923c',
+  magic: '#c084fc',
+  true: '#f8fafc',
+};
+
+function damageTypeOf(word: string): 'phys' | 'magic' | 'true' | null {
+  if (/سحري/.test(word)) return 'magic';
+  if (/حقيقي/.test(word)) return 'true';
+  if (/فيزيائي|مادي|عادي/.test(word)) return 'phys';
+  return null;
+}
+
+function RichText({ text }: { text: string }) {
+  const tokenRe = /(\d+(?:[.,]\d+)?%?)|(ضرر\s+(?:فيزيائي|فيزيائية|مادي|مادية|سحري|سحرية|حقيقي|حقيقية))|((?:فيزيائي|فيزيائية|مادي|مادية|سحري|سحرية|حقيقي|حقيقية))/g;
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let key = 0;
+  let lastType: 'phys' | 'magic' | 'true' | null = null;
+  let lastTypeIndex = -1;
+  let m: RegExpExecArray | null;
+  while ((m = tokenRe.exec(text)) !== null) {
+    if (m.index > lastIndex) nodes.push(<span key={key++}>{text.slice(lastIndex, m.index)}</span>);
+    if (m[1]) {
+      const near = lastType && m.index - lastTypeIndex <= 90 ? lastType : null;
+      const before = text.slice(Math.max(0, m.index - 70), m.index);
+      let color = near ? DAMAGE_COLORS[near] : '#e2e8f0';
+      if (!near) {
+        if (/قوة المهارات|سحري/.test(before)) color = DAMAGE_COLORS.magic;
+        else if (/ضرر هجوم|فيزيائي/.test(before)) color = DAMAGE_COLORS.phys;
+        else if (/علاج|يعالج|تعالج|معاودة/.test(before)) color = '#4ade80';
+        else if (/درع|تدريع|الدروع/.test(before)) color = '#93c5fd';
+        else if (/ذهب/.test(before)) color = '#fcd34d';
+        else if (/ثانية|ثواني/.test(before)) color = '#94a3b8';
+      }
+      nodes.push(
+        <span key={key++} dir="ltr" className="font-bold tabular-nums inline-block" style={{ color }}>
+          {m[1]}
+        </span>
+      );
+    } else {
+      const word = m[2] || m[3] || '';
+      const t = damageTypeOf(word);
+      if (t) {
+        lastType = t;
+        lastTypeIndex = m.index;
+      }
+      nodes.push(
+        <span key={key++} className="font-extrabold" style={{ color: t ? DAMAGE_COLORS[t] : undefined }}>
+          {word}
+        </span>
+      );
+    }
+    lastIndex = tokenRe.lastIndex;
+  }
+  if (lastIndex < text.length) nodes.push(<span key={key++}>{text.slice(lastIndex)}</span>);
+  return <>{nodes}</>;
+}
+
 interface ItemsEncyclopediaTabProps {
   game: 'wild-rift' | 'lol-pc';
   lang: Lang;
@@ -346,6 +464,25 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         }
       });
     } else {
+      // Riot's data ships extra duplicates that share a name with the real item
+      // (Ornn masterworks such as 323504 next to 3504). Only the base id is a
+      // normal purchase, so it is the only one that belongs in the tree.
+      const isVariantDuplicate = (id: string, name: string) => {
+        if (!/^(32|66)/.test(id) || id.length < 5) return false;
+        const base = allItems[id.slice(2)];
+        return Boolean(base) && base.name === name;
+      };
+      const displayIds = new Set<string>();
+      const seenName = new Set<string>();
+      Object.entries(allItems).forEach(([id, it]) => {
+        if (!it.gold?.purchasable && !it.tags?.includes('Trinket')) return;
+        if (it.maps && it.maps['11'] === false) return;
+        if (isVariantDuplicate(id, it.name)) return;
+        const key = it.name.trim().toLowerCase();
+        if (seenName.has(key)) return;
+        seenName.add(key);
+        displayIds.add(id);
+      });
       Object.entries(allItems).forEach(([id, it]) => {
         const parsed = parseDDragonStats(it.description || '');
         const ar = lang === 'ar' ? LOL_ITEMS_AR[id] : undefined;
@@ -358,8 +495,41 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           passive: ar ? ar.descAr : parsed.body || it.plaintext || '',
           iconUrl: getItemIcon(id, liveVersion) || undefined,
           from: it.from || [],
-          into: it.into || [],
+          into: [],
         });
+      });
+      // The support quest chain is missing from Riot's component arrays, so the
+      // starter line rendered as if those items had no components at all.
+      const recipeFix: Record<string, string[]> = {
+        '3866': ['3865'], // Runic Compass <- World Atlas
+        '3867': ['3866'], // Bounty of Worlds <- Runic Compass
+      };
+      const upgrades = new Map<string, string[]>();
+      map.forEach((item) => {
+        const canonical = (fid: string) => {
+          const target = map.get(fid);
+          return target && isVariantDuplicate(fid, target.name) ? fid.slice(2) : fid;
+        };
+        const raw = recipeFix[item.id] ?? item.from;
+        const seen = new Set<string>();
+        item.from = (raw || [])
+          .map(canonical)
+          .filter((fid) => {
+            if (!map.has(fid) || fid === item.id || seen.has(fid)) return false;
+            seen.add(fid);
+            return true;
+          });
+        if (!displayIds.has(item.id)) return;
+        item.from.forEach((fid) => {
+          const list = upgrades.get(fid) || [];
+          list.push(item.id);
+          upgrades.set(fid, list);
+        });
+      });
+      // Derive "builds into" from real components so retired and off-mode items
+      // never show up as upgrades.
+      map.forEach((item) => {
+        item.into = upgrades.get(item.id) || [];
       });
     }
     return map;
@@ -563,41 +733,82 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </div>
           </div>
 
-          {/* Stats */}
+          {/* Stats: one row per stat, the value coloured like the in-game tooltip */}
           {selectedItem.stats.length > 0 && (
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'الخصائص والمميزات' : 'Stats'}
+                {lang === 'ar' ? 'الخصائص' : 'Stats'}
               </div>
-              <div className="flex flex-wrap gap-2">
-                {selectedItem.stats.map((st, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold"
-                    style={{ backgroundColor: 'var(--bg-muted)' }}
-                  >
-                    {st}
-                  </span>
-                ))}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {selectedItem.stats.map((st, idx) => {
+                  const { value, label } = splitStatChip(st);
+                  return (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl"
+                      style={{ backgroundColor: 'var(--bg-muted)' }}
+                    >
+                      <span
+                        className="text-[11px] sm:text-xs font-bold leading-tight"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        {label}
+                      </span>
+                      {value && (
+                        <span
+                          dir="ltr"
+                          className="text-sm font-black tabular-nums shrink-0"
+                          style={{ color: statColor(label) }}
+                        >
+                          {value}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* What it does */}
-          <div className="space-y-2">
+          {/* What it does: one block per passive, so long items stay readable */}
+          <div className="space-y-3">
             <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'بتعمل إيه الأداة دي؟' : 'Item Effect & Passive'}
             </div>
-            <p className="text-sm leading-relaxed p-4 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
-              {selectedItem.passive ||
-                (selectedItem.stats.length > 0
-                  ? lang === 'ar'
-                    ? `أداة أساسية تمنح: ${selectedItem.stats.join(' • ')}`
-                    : `Component item granting: ${selectedItem.stats.join(' • ')}`
-                  : lang === 'ar'
-                  ? 'أداة أساسية لرفع القوة القتالية.'
-                  : 'Core combat item.')}
-            </p>
+            <div className="rounded-2xl p-4 sm:p-5" style={{ backgroundColor: 'var(--bg-muted)' }}>
+              <div className="space-y-4 max-w-[66ch]">
+                {(selectedItem.passive
+                  ? splitPassiveSections(selectedItem.passive)
+                  : [
+                      {
+                        name: '',
+                        text: selectedItem.stats.length > 0
+                          ? lang === 'ar'
+                            ? `أداة أساسية تمنح: ${selectedItem.stats.join(' • ')}`
+                            : `Component item granting: ${selectedItem.stats.join(' • ')}`
+                          : lang === 'ar'
+                          ? 'أداة أساسية لرفع القوة القتالية.'
+                          : 'Core combat item.',
+                      },
+                    ]
+                ).map((section, idx) => (
+                  <div
+                    key={idx}
+                    className={idx > 0 ? 'pt-4 border-t' : ''}
+                    style={idx > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}
+                  >
+                    {section.name && (
+                      <div className="text-[13px] font-black mb-1.5" style={{ color: accent }}>
+                        {section.name}
+                      </div>
+                    )}
+                    <p className="text-[13px] sm:text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
+                      <RichText text={section.text} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Interactive In-Game Crafting Tree (Builds Into & Builds From) */}
