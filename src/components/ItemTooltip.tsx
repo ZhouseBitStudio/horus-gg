@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Coins, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import type { WildRiftItemMeta } from '../data/wildRiftItems';
@@ -98,6 +98,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ left: number; below: boolean } | null>(null);
 
   useEffect(() => {
     if (!pinned) return;
@@ -111,6 +113,26 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   }, [pinned]);
 
   const open = hovered || pinned;
+
+  // Keep the tooltip inside the viewport: clamp horizontally and flip below when
+  // there is not enough room above the trigger.
+  useLayoutEffect(() => {
+    if (!open) {
+      setPos(null);
+      return;
+    }
+    const el = tooltipRef.current;
+    const c = containerRef.current;
+    if (!el || !c) return;
+    const cr = c.getBoundingClientRect();
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const vw = window.innerWidth;
+    const desired = cr.left + cr.width / 2 - w / 2;
+    const clamped = Math.max(8, Math.min(desired, vw - 8 - w));
+    const below = cr.top < h + 16;
+    setPos({ left: Math.round(clamped - cr.left), below });
+  }, [open, lang, pinned]);
 
   const isWR = game === 'wild-rift' && Boolean(wrItemData);
   const officialName = isWR ? wrItemData!.name : itemData?.name;
@@ -163,11 +185,15 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
 
       {open && (
         <div
+          ref={tooltipRef}
           role="tooltip"
-          className={`absolute z-[80] bottom-full mb-2.5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-72 sm:w-80 p-4 rounded-2xl shadow-2xl border space-y-2.5 ${
+          className={`absolute z-[80] ${pos?.below ? 'top-full mt-2.5' : 'bottom-full mb-2.5'} w-72 sm:w-80 max-w-[calc(100vw-16px)] p-4 rounded-2xl shadow-2xl border space-y-2.5 ${
             pinned ? 'pointer-events-auto' : 'pointer-events-none'
           }`}
           style={{
+            left: pos ? pos.left : 0,
+            right: 'auto',
+            visibility: pos ? 'visible' : 'hidden',
             backgroundColor: 'var(--tooltip-bg)',
             borderColor: 'var(--border-strong)',
             color: 'var(--text-primary)',
