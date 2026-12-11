@@ -196,7 +196,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               onSelectSection('home');
             }}
             aria-label={lang === 'ar' ? 'HORUS GG الرئيسية' : 'HORUS GG Home'}
-            className="flex items-center gap-2.5 text-start shrink-0 cursor-pointer group min-h-[44px]"
+            className="flex items-center gap-2.5 text-start shrink-0 cursor-pointer group min-h-[44px]" dir="ltr"
           >
             <img
               src={BRAND_MARK}
@@ -412,7 +412,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           >
             <div className="space-y-5">
               <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2.5" dir="ltr">
                   <img src={BRAND_MARK} alt="HORUS GG" width={28} height={28} draggable={false} className="w-7 h-7 shrink-0 object-contain select-none" />
                   <span className="font-display font-semibold text-base tracking-wider uppercase">
                     HORUS <span style={{ color: 'var(--brand-gold)' }}>GG</span>
