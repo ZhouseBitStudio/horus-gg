@@ -1239,7 +1239,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {/* Tournaments List + Edition Detail Panel */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left: Clean Game Tournaments List */}
-              <div className={`${activeTournament ? 'lg:col-span-5' : 'lg:col-span-12'} riot-panel overflow-hidden`}>
+              <div className={activeTournament ? 'hidden' : 'lg:col-span-12 riot-panel overflow-hidden'}>
                 <div
                   className="px-4 py-3 border-b text-xs font-extrabold flex items-center justify-between"
                   style={{ borderColor: 'var(--border-subtle)', color: gameColor }}
@@ -1337,7 +1337,84 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
               {/* Right: Selected Tournament Explanation + Matches Inside It (Football Style) */}
               {activeTournament && (
-                <div ref={tournamentDetailRef} className="lg:col-span-7 riot-panel p-6 sm:p-8 space-y-6 lg:sticky lg:top-24 scroll-mt-24">
+                <div ref={tournamentDetailRef} className="lg:col-span-12 riot-panel p-6 sm:p-8 space-y-6 scroll-mt-24">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      onClick={() => {
+                        setSelectedTournamentId('');
+                        window.location.hash = `#/esports/tournaments/${activeGame}`;
+                      }}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors"
+                      style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+                    >
+                      {lang === 'ar' ? '→ كل البطولات' : '← All tournaments'}
+                    </button>
+                    {(() => {
+                      const today = new Date().toISOString().slice(0, 10);
+                      const start = activeTournament.windowStart || '';
+                      const end = activeTournament.windowEnd || '';
+                      const state: 'live' | 'soon' | 'done' =
+                        start && end && today >= start && today <= end ? 'live' : start > today ? 'soon' : 'done';
+                      const label =
+                        state === 'live'
+                          ? lang === 'ar'
+                            ? 'جارية الآن'
+                            : 'Running now'
+                          : state === 'soon'
+                          ? lang === 'ar'
+                            ? 'لم تبدأ بعد'
+                            : 'Upcoming'
+                          : lang === 'ar'
+                          ? 'انتهت'
+                          : 'Finished';
+                      const color = state === 'live' ? '#22c55e' : state === 'soon' ? '#f59e0b' : 'var(--text-secondary)';
+                      return (
+                        <span
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold"
+                          style={{ backgroundColor: 'var(--bg-muted)', color }}
+                        >
+                          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
+                          {label}
+                        </span>
+                      );
+                    })()}
+                  </div>
+                  {(() => {
+                    const compSlug = (t: TournamentRecord) => (t.editionKey || '').split('/').pop() || '';
+                    const family = filteredTournaments
+                      .filter(
+                        (t) =>
+                          t.game === activeTournament.game &&
+                          compSlug(t) !== '' &&
+                          compSlug(t) === compSlug(activeTournament) &&
+                          t.id !== activeTournament.id
+                      )
+                      .sort((a, b) => Number(b.year) - Number(a.year))
+                      .slice(0, 8);
+                    if (family.length === 0) return null;
+                    return (
+                      <div className="pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <div className="text-xs font-extrabold mb-2" style={{ color: 'var(--text-primary)' }}>
+                          {lang === 'ar' ? 'أبطال النسخ السابقة' : 'Past champions'}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {family.map((ed) => (
+                            <div
+                              key={ed.id}
+                              className="px-3 py-2 rounded-lg text-[11px] flex items-center gap-2"
+                              style={{ backgroundColor: 'var(--bg-muted)' }}
+                            >
+                              <span className="font-black" style={{ color: gameColor }}>
+                                {ed.year}
+                              </span>
+                              <span>{ed.winner}</span>
+                              {ed.score ? <span style={{ color: 'var(--text-secondary)' }}>{ed.score}</span> : null}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
                   <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="flex items-center gap-4">
                       <button
