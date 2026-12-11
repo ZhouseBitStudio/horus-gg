@@ -603,26 +603,27 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               )}
 
               {game === 'lol-pc' && champDetail && (
-                <div className="grid grid-cols-5 gap-3 text-center px-4 py-3 rounded-2xl bg-black/55 backdrop-blur-md border border-white/10">
-                  <div>
-                    <div className="text-[10px] text-zinc-400">HP</div>
-                    <div className="text-xs sm:text-sm font-display font-bold text-emerald-400">{champDetail.stats.hp}</div>
+                <div className="rounded-[5px] bg-black/55 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
+                  <div className="text-[9px] font-semibold uppercase tracking-[0.2em] text-zinc-400 mb-1.5">
+                    {lang === 'ar' ? 'الإحصائيات الأساسية' : 'Base stats'}
                   </div>
-                  <div>
-                    <div className="text-[10px] text-zinc-400">AD</div>
-                    <div className="text-xs sm:text-sm font-display font-bold text-rose-400">{champDetail.stats.attackdamage}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] text-zinc-400">ARM</div>
-                    <div className="text-xs sm:text-sm font-display font-bold text-[#38bdf8]">{champDetail.stats.armor}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] text-zinc-400">SPD</div>
-                    <div className="text-xs sm:text-sm font-display font-bold text-[#0ac8b9]">{champDetail.stats.movespeed}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] text-zinc-400">RNG</div>
-                    <div className="text-xs sm:text-sm font-display font-bold text-white">{champDetail.stats.attackrange}</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-1">
+                    {[
+                      { ar: 'الصحة', en: 'Health', v: champDetail.stats.hp },
+                      { ar: 'المانا', en: 'Mana', v: champDetail.stats.mp },
+                      { ar: 'ضرر الهجوم', en: 'Attack damage', v: champDetail.stats.attackdamage },
+                      { ar: 'الدرع', en: 'Armor', v: champDetail.stats.armor },
+                      
+                      { ar: 'سرعة الحركة', en: 'Move speed', v: champDetail.stats.movespeed },
+                      { ar: 'المدى', en: 'Range', v: champDetail.stats.attackrange },
+                    ].map((row) => (
+                      <div key={row.en} className="flex items-baseline justify-between gap-3 text-[11px] leading-5">
+                        <span className="text-zinc-400">{lang === 'ar' ? row.ar : row.en}</span>
+                        <span className="font-display font-semibold tabular-nums text-white">
+                          {row.v}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
@@ -865,22 +866,28 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} builds`}
                     </h2>
                   </div>
-                  <div className="flex flex-wrap items-center gap-5">
-                    {allBuildOptions.map((opt, idx) => (
-                      <button
-                        key={opt.id}
-                        onClick={() => setSelectedBuildIdx(idx)}
-                        title={lang === 'ar' ? opt.summaryAr : opt.summaryEn}
-                        className="pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer border-b-2 transition-colors"
-                        style={{
-                          borderColor: selectedBuildIdx === idx ? 'var(--text-primary)' : 'transparent',
-                          color: selectedBuildIdx === idx ? 'var(--text-primary)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        {lang === 'ar' ? opt.labelAr : opt.labelEn}
-                      </button>
-                    ))}
-                  </div>
+                  {allBuildOptions.length > 1 ? (
+                    <div className="flex flex-wrap items-center gap-5">
+                      {allBuildOptions.map((opt, idx) => (
+                        <button
+                          key={opt.id}
+                          onClick={() => setSelectedBuildIdx(idx)}
+                          title={lang === 'ar' ? opt.summaryAr : opt.summaryEn}
+                          className="pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer border-b-2 transition-colors"
+                          style={{
+                            borderColor: selectedBuildIdx === idx ? 'var(--text-primary)' : 'transparent',
+                            color: selectedBuildIdx === idx ? 'var(--text-primary)' : 'var(--text-secondary)',
+                          }}
+                        >
+                          {lang === 'ar' ? opt.labelAr : opt.labelEn}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] pb-1.5" style={{ color: 'var(--text-secondary)' }}>
+                      {lang === 'ar' ? currentBuild.labelAr : currentBuild.labelEn}
+                    </div>
+                  )}
                 </div>
 
                 <p className="text-[13px] leading-relaxed mt-3 max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
@@ -888,7 +895,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </p>
 
                 {/* Items in purchase order, with the gold each one costs */}
-                <div className="flex flex-wrap items-start gap-y-5 mt-5">
+                <div className="flex flex-wrap items-start gap-y-5 mt-5 sm:justify-between">
                   {currentBuild.items.map((it, idx) => {
                     const gold = itemGold(it.id);
                     return (
