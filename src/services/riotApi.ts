@@ -333,6 +333,15 @@ export interface EsportsMatchCenterData {
   results: EsportsMatchEntry[];
 }
 
+// "2h 55m from now" means today; "1d 3h", "1w 2d" and "2mo" do not. Matching bare
+// letters wrongly fired on the "w" inside "now", which marked every upcoming match
+// as not-today and left the home page's today strip empty.
+function isTodayRelativeLabel(label?: string): boolean {
+  const s = String(label || '').toLowerCase();
+  if (!s) return false;
+  return !/\d+\s*(d|w|mo|day|days|week|weeks|month|months)\b/.test(s);
+}
+
 export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData> {
   const live: EsportsMatchEntry[] = [];
   const upcoming: EsportsMatchEntry[] = [];
@@ -406,8 +415,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
       const j = (await vlrUpRes.json()) as { data?: { segments?: Array<Record<string, string>> } };
       for (const m of (j.data?.segments || []).slice(0, 14)) {
         const until = String(m.time_until_match || '').toLowerCase();
-        const isTodayMatch =
-          Boolean(until) && !until.includes('d') && !until.includes('w') && !until.includes('mo');
+        const isTodayMatch = isTodayRelativeLabel(until);
         upcoming.push({
           id: `vlr-up-${m.team1}-${m.team2}-${m.unix_timestamp || m.match_event}`,
           status: 'upcoming',
