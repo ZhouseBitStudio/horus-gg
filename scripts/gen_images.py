@@ -12,7 +12,8 @@ def fetch(url, timeout=30):
 
 
 def save_webp(data, out, width, quality):
-    im = Image.open(io.BytesIO(data)).convert("RGB")
+    im = Image.open(io.BytesIO(data))
+    im = im.convert("RGBA") if (im.mode in ("RGBA", "LA", "P") or "transparency" in im.info) else im.convert("RGB")
     if im.width > width:
         im = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
     im.save(out, "WEBP", quality=quality, method=6)
