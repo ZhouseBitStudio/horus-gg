@@ -644,12 +644,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     ? (lang === 'ar' ? 'مباريات مباشرة الآن' : 'Live right now')
                     : (lang === 'ar' ? 'أقرب المباريات القادمة' : 'Next matches')}
                 </h2>
-                {spotlightMode === 'live' ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    {lang === 'ar' ? 'بيانات حية' : 'Live data'}
-                  </span>
-                ) : null}
               </div>
               <span className="text-xs sm:text-sm font-extrabold text-[#f59e0b] group-hover:underline shrink-0">
                 {lang === 'ar' ? 'كل المباريات والنتائج ←' : 'All matches & results →'}
