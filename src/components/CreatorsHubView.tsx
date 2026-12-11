@@ -76,6 +76,8 @@ interface CreatorsHubViewProps {
 
 interface ActiveTeamProfile {
   id?: string;
+  // 'creator' marks a streamer/creator profile so copy never calls them a team.
+  kind?: 'team' | 'creator';
   name: string;
   nameAr: string;
   handle?: string;
@@ -200,6 +202,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     );
     return {
       id: found.id,
+      kind: 'creator',
       name: found.name,
       nameAr: found.nameAr,
       handle: found.handle,
@@ -308,6 +311,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           );
           setActiveProfile({
             id: found.id,
+            kind: 'creator',
             name: found.name,
             nameAr: found.nameAr,
             handle: found.handle,
@@ -341,6 +345,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             );
             setActiveProfile({
               id: found.id,
+              kind: 'creator',
               name: found.name,
               nameAr: found.nameAr,
               handle: found.handle,
@@ -499,6 +504,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setActiveProfile({
         id: matchedCreator.id,
+        kind: 'creator',
         name: matchedCreator.name,
         nameAr: matchedCreator.nameAr,
         handle: matchedCreator.handle,
@@ -523,6 +529,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setActiveProfile({
       id: slug,
+      kind: 'team',
       name: teamName,
       nameAr: teamName,
       country: firstT?.location || 'Esports',
@@ -696,7 +703,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         {/* About */}
         <section className="space-y-2">
           <h2 className="text-base font-extrabold text-[#f59e0b]">
-            {lang === 'ar' ? 'نبذة عن الفريق / صانع المحتوى' : 'About'}
+            {lang === 'ar'
+              ? activeProfile.kind === 'creator'
+                ? 'نبذة عن صانع المحتوى'
+                : 'نبذة عن الفريق'
+              : 'About'}
           </h2>
           <p className="text-sm leading-relaxed max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
             {lang === 'ar' ? activeProfile.bioAr : activeProfile.bioEn}
@@ -708,7 +719,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           <section className="space-y-4">
             <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
               <Users className="w-4 h-4" />
-              <span>{lang === 'ar' ? 'تشكيلة اللاعبين (Roster)' : 'Team Roster'}</span>
+              <span>
+                {lang === 'ar'
+                  ? 'تشكيلة اللاعبين (Roster)'
+                  : activeProfile.kind === 'creator'
+                    ? 'Roster'
+                    : 'Team Roster'}
+              </span>
             </h2>
             <div className="flex flex-wrap gap-3">
               {primaryRoster.map((player, idx) => (
