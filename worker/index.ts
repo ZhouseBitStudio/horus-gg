@@ -322,46 +322,123 @@ async function handleWrItems(): Promise<Response> {
   }
 }
 
+const CSP_POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: https://ddragon.leagueoflegends.com https://media.valorant-api.com https://valorant-api.com https://owcdn.net https://cmsassets.rgpub.io https://game.gtimg.cn https://static-cdn.jtvnw.net",
+  "connect-src 'self' https://esports-api.lolesports.com https://ddragon.leagueoflegends.com https://valorant-api.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
+
+function withSecurityHeaders(res: Response, options?: { isHtml?: boolean; cacheControl?: string }): Response {
+  const headers = new Headers(res.headers);
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  headers.set('X-Frame-Options', 'DENY');
+  headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  headers.set('Vary', 'Accept-Encoding');
+  if (options?.isHtml) {
+    headers.set('Content-Security-Policy', CSP_POLICY);
+  }
+  if (options?.cacheControl) {
+    headers.set('Cache-Control', options.cacheControl);
+  }
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
 
-    if (pathname === '/api/champion-stats') return handleChampionStats();
-    if (pathname === '/api/esports-tournaments') return handleEsportsTournaments();
-    if (pathname === '/api/riot-sync') return handleRiotSync(url, env);
-    if (pathname === '/api/twitch-live') return handleTwitchLive(url, env);
-    if (pathname === '/api/wr-items') return handleWrItems();
+    // Enforce HTTPS (301 redirect) for non-local HTTP requests
+    if (url.protocol === 'http:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+
+    if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
+    if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments());
+    if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
+    if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
+    if (pathname === '/api/wr-items') return withSecurityHeaders(await handleWrItems());
 
     if (pathname.startsWith('/vlr-api/')) {
       const targetPath = pathname.replace(/^\/vlr-api/, '') + url.search;
       const upstream = await fetch(`https://vlrggapi.vercel.app${targetPath}`, {
         headers: { Accept: 'application/json' },
       });
-      return new Response(upstream.body, {
-        status: upstream.status,
-        headers: {
-          'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
-          'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
-        },
-      });
+      return withSecurityHeaders(
+        new Response(upstream.body, {
+          status: upstream.status,
+          headers: {
+            'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
+            'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
+          },
+        })
+      );
     }
 
     if (pathname.startsWith('/assets/')) {
       const assetRes = await env.ASSETS.fetch(request);
       const contentType = assetRes.headers.get('Content-Type') || '';
       if (assetRes.status === 404 || contentType.includes('text/html')) {
-        return new Response('Not Found', {
-          status: 404,
-          headers: {
-            'Content-Type': 'text/plain; charset=utf-8',
-            'Cache-Control': 'no-store',
-          },
-        });
+        return withSecurityHeaders(
+          new Response('Not Found', {
+            status: 404,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          }),
+          { cacheControl: 'no-store' }
+        );
       }
-      return assetRes;
+      return withSecurityHeaders(assetRes, {
+        cacheControl: 'public, max-age=31536000, immutable',
+      });
     }
 
-    return env.ASSETS.fetch(request);
+    const isRoot = pathname === '/' || pathname === '/index.html';
+    const isStaticPublicFile =
+      pathname === '/robots.txt' ||
+      pathname === '/sitemap.xml' ||
+      pathname === '/favicon.png' ||
+      pathname === '/favicon.svg' ||
+      pathname === '/logo.png' ||
+      pathname.startsWith('/avatars/') ||
+      pathname.startsWith('/wr-spells/');
+
+    if (!isRoot && !isStaticPublicFile) {
+      return withSecurityHeaders(
+        new Response('Not Found', {
+          status: 404,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        }),
+        { cacheControl: 'no-store' }
+      );
+    }
+
+    const res = await env.ASSETS.fetch(request);
+    const contentType = res.headers.get('Content-Type') || '';
+    if (!isRoot && contentType.includes('text/html')) {
+      return withSecurityHeaders(
+        new Response('Not Found', {
+          status: 404,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        }),
+        { cacheControl: 'no-store' }
+      );
+    }
+
+    return withSecurityHeaders(res, {
+      isHtml: isRoot || contentType.includes('text/html'),
+    });
   },
 };

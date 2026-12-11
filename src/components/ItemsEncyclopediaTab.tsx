@@ -114,6 +114,8 @@ function parseDDragonStats(html: string): { stats: string[]; body: string } {
   const body = withoutStats
     .replace(/<br\s*\/?>/gi, ' • ')
     .replace(/<[^>]+>/g, '')
+    .replace(/(\s*•\s*)+/g, ' • ')
+    .replace(/^\s*•\s*|\s*•\s*$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 

@@ -6,13 +6,29 @@ export interface RosterMember {
   mvp?: boolean;
 }
 
+export interface TournamentMatchRecord {
+  id: string;
+  stageAr: string;
+  stageEn: string;
+  date: string; // YYYY-MM-DD
+  timeCairo?: string;
+  team1: string;
+  team2: string;
+  score1?: number;
+  score2?: number;
+  winnerIndex?: 1 | 2;
+}
+
 export interface TournamentRecord {
   id: string;
+  editionKey?: string;
   game: 'lol-pc' | 'valorant' | 'wild-rift';
   scope: 'global' | 'mena' | 'regional';
   nameAr: string;
   nameEn: string;
   year: string;
+  windowStart?: string;
+  windowEnd?: string;
   location: string;
   prizePool?: string;
   teamsCount?: number;
@@ -20,11 +36,14 @@ export interface TournamentRecord {
   winnerLogo?: string;
   runnerUp?: string;
   score?: string;
+  status?: 'complete' | 'partial' | 'unavailable';
+  lastVerified?: string;
   notesAr: string;
   notesEn: string;
   roster: RosterMember[];
   coach?: string;
   participatingTeams: string[];
+  matches?: TournamentMatchRecord[];
   officialSourceUrl?: string;
   sourceLabel?: string;
   broadcastChannels?: { label: string; url: string }[];
@@ -34,17 +53,24 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   // ================= LOL PC: WORLDS =================
   {
     id: 'lol-worlds-2026',
+    editionKey: 'lol-pc/2026/worlds',
     game: 'lol-pc',
     scope: 'global',
     nameAr: 'بطولة العالم ليج أوف ليجيندز (Worlds 2026)',
     nameEn: 'League of Legends World Championship 2026',
     year: '2026',
+    windowStart: '2026-10-15',
+    windowEnd: '2026-11-14',
     location: 'Global Finals',
-    prizePool: '$2,250,000+',
-    teamsCount: 20,
+    prizePool: 'US$5,000,000',
+    teamsCount: 19,
     winner: 'Bilibili Gaming (BLG)',
-    notesAr: 'توج فريق BLG الصيني بلقب العالم 2026 وحصل Knight على جائزة أفضل لاعب في النهائي (Finals MVP).',
-    notesEn: 'Bilibili Gaming claimed the 2026 Worlds title with Knight earning Finals MVP.',
+    runnerUp: 'Gen.G',
+    score: '3 - 1',
+    status: 'complete',
+    lastVerified: '2026-12-11',
+    notesAr: 'توج فريق BLG الصيني بلقب العالم 2026 بنتيجة 3-1 أمام Gen.G، وحصل Knight على جائزة أفضل لاعب في النهائي (Finals MVP).',
+    notesEn: 'Bilibili Gaming claimed the 2026 Worlds title (3-1 vs Gen.G) with Knight earning Finals MVP.',
     coach: 'Daeny / Ben',
     roster: [
       { ign: 'Bin', realName: 'Chen Ze-Bin', role: 'Top', country: '🇨🇳' },
@@ -53,7 +79,36 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { ign: 'Viper', realName: 'Park Do-hyeon', role: 'Bot', country: '🇰🇷' },
       { ign: 'ON', realName: 'Luo Wenjun', role: 'Support', country: '🇨🇳' },
     ],
-    participatingTeams: ['Bilibili Gaming (BLG)', 'T1', 'Gen.G', 'Hanwha Life', 'G2 Esports', 'TES', 'FlyQuest'],
+    participatingTeams: [
+      'Bilibili Gaming (BLG)',
+      'Gen.G',
+      'T1',
+      'Hanwha Life',
+      'G2 Esports',
+      'TES',
+      "Anyone's Legend",
+      'Invictus Gaming',
+      'Karmine Corp',
+      'Movistar KOI',
+      'CTBC Flying Oyster',
+      'MVK',
+      'LØS',
+      'FURIA',
+      'Cloud9 KIA',
+      'Team Liquid Alienware',
+      'Team Secret Whales',
+      'LYON',
+      'Dplus KIA',
+    ],
+    matches: [
+      { id: 'w26-final', stageAr: 'النهائي', stageEn: 'Grand Final', date: '2026-11-14', team1: 'Bilibili Gaming (BLG)', team2: 'Gen.G', score1: 3, score2: 1, winnerIndex: 1 },
+      { id: 'w26-sw-1', stageAr: 'المرحلة السويسرية', stageEn: 'Swiss Stage', date: '2026-10-24', timeCairo: '01:00', team1: 'Team Liquid Alienware', team2: 'CTBC Flying Oyster', score1: 0, score2: 1, winnerIndex: 2 },
+      { id: 'w26-sw-2', stageAr: 'المرحلة السويسرية', stageEn: 'Swiss Stage', date: '2026-10-24', timeCairo: '01:00', team1: 'LØS', team2: 'T1', score1: 0, score2: 1, winnerIndex: 2 },
+      { id: 'w26-sw-3', stageAr: 'المرحلة السويسرية', stageEn: 'Swiss Stage', date: '2026-10-24', timeCairo: '01:00', team1: 'LYON', team2: 'Team Secret Whales', score1: 1, score2: 0, winnerIndex: 1 },
+      { id: 'w26-sw-4', stageAr: 'المرحلة السويسرية', stageEn: 'Swiss Stage', date: '2026-10-24', timeCairo: '01:00', team1: 'TES', team2: "Anyone's Legend", score1: 1, score2: 0, winnerIndex: 1 },
+      { id: 'w26-sw-5', stageAr: 'المرحلة السويسرية', stageEn: 'Swiss Stage', date: '2026-10-24', timeCairo: '01:00', team1: 'Movistar KOI', team2: 'CTBC Flying Oyster', score1: 1, score2: 0, winnerIndex: 1 },
+      { id: 'w26-sw-6', stageAr: 'المرحلة السويسرية', stageEn: 'Swiss Stage', date: '2026-10-24', timeCairo: '01:00', team1: 'LØS', team2: 'G2 Esports', score1: 0, score2: 1, winnerIndex: 2 },
+    ],
     officialSourceUrl: 'https://liquipedia.net/leagueoflegends/World_Championship/2026',
     sourceLabel: 'Liquipedia',
     broadcastChannels: [
@@ -63,16 +118,21 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-worlds-2025',
+    editionKey: 'lol-pc/2025/worlds',
     game: 'lol-pc',
     scope: 'global',
     nameAr: 'بطولة العالم ليج أوف ليجيندز (Worlds 2025)',
     nameEn: 'League of Legends World Championship 2025',
     year: '2025',
+    windowStart: '2025-10-14',
+    windowEnd: '2025-11-09',
     location: 'Global Finals',
-    prizePool: '$2,225,000',
-    teamsCount: 20,
+    prizePool: 'US$5,000,000',
+    teamsCount: 17,
     winner: 'T1',
     winnerLogo: '/avatars/t1.jpg',
+    status: 'partial',
+    lastVerified: '2026-12-11',
     notesAr: 'حافظ فريق T1 الكوري على لقبه العالمي في 2025، وحصل Gumayusi على جائزة Finals MVP.',
     notesEn: 'T1 defended their World Championship crown in 2025; Gumayusi won Finals MVP.',
     coach: 'kkOma (Kim Jeong-gyun)',
@@ -93,11 +153,14 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-worlds-2024',
+    editionKey: 'lol-pc/2024/worlds',
     game: 'lol-pc',
     scope: 'global',
     nameAr: 'بطولة العالم ليج أوف ليجيندز (Worlds 2024)',
     nameEn: 'League of Legends World Championship 2024',
     year: '2024',
+    windowStart: '2024-09-25',
+    windowEnd: '2024-11-02',
     location: 'London, UK',
     prizePool: '$2,225,000',
     teamsCount: 20,
@@ -105,6 +168,8 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     winnerLogo: '/avatars/t1.jpg',
     runnerUp: 'Bilibili Gaming (BLG)',
     score: '3 - 2',
+    status: 'complete',
+    lastVerified: '2026-12-11',
     notesAr: 'فاز T1 باللقب الخامس في تاريخه في لندن بنتيجة 3-2 أمام BLG وحصل Faker على Finals MVP.',
     notesEn: 'T1 won their 5th Worlds trophy in London (3-2 vs BLG); Faker won Finals MVP.',
     coach: 'kkOma (Kim Jeong-gyun)',
@@ -115,7 +180,10 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { ign: 'Gumayusi', realName: 'Lee Min-hyeong', role: 'Bot', country: '🇰🇷' },
       { ign: 'Keria', realName: 'Ryu Min-seok', role: 'Support', country: '🇰🇷' },
     ],
-    participatingTeams: ['T1', 'Bilibili Gaming', 'Gen.G', 'Weibo Gaming', 'Top Esports', 'FlyQuest', 'G2 Esports'],
+    participatingTeams: ['T1', 'Bilibili Gaming (BLG)', 'Gen.G', 'Weibo Gaming', 'Top Esports', 'FlyQuest', 'G2 Esports'],
+    matches: [
+      { id: 'w24-final', stageAr: 'النهائي', stageEn: 'Grand Final', date: '2024-11-02', team1: 'T1', team2: 'Bilibili Gaming (BLG)', score1: 3, score2: 2, winnerIndex: 1 },
+    ],
     officialSourceUrl: 'https://liquipedia.net/leagueoflegends/World_Championship/2024',
     sourceLabel: 'Liquipedia',
     broadcastChannels: [
@@ -194,7 +262,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     notesEn: 'Nigma Galaxy MENA captured the 2024 Spring title.',
     roster: [
       { ign: 'Ragner', realName: 'İbrahim Aslan', role: 'Top', country: '🇹🇷' },
-      { ign: 'Gilius / Stomaged', role: 'Jungle', country: '🇩🇪/🇹🇷' },
+      { ign: 'Gilius', role: 'Jungle', country: '🇩🇪' },
       { ign: 'Toucouille', realName: 'Magomed Gasanov', role: 'Mid', country: '🇫🇷' },
       { ign: 'Smiley', realName: 'Linas Šimkus', role: 'Bot', country: '🇱🇹' },
       { ign: 'AbaDed', realName: 'Eren Çöktü', role: 'Support', country: '🇹🇷' },
@@ -410,19 +478,24 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   // ================= LOL PC: MAJOR REGIONAL LEAGUES =================
   {
     id: 'lol-lck-2025',
+    editionKey: 'lol-pc/2026/lck',
     game: 'lol-pc',
     scope: 'regional',
-    nameAr: 'الدوري الكوري لول (LCK 2025–2026)',
-    nameEn: 'LCK Korea (2025–2026 Season)',
-    year: '2025–2026',
+    nameAr: 'الدوري الكوري لول (LCK 2026)',
+    nameEn: 'LCK Korea (2026 Season)',
+    year: '2026',
+    windowStart: '2026-01-14',
+    windowEnd: '2026-09-20',
     location: 'Seoul, South Korea',
     prizePool: '$300,000+',
     teamsCount: 10,
     winner: 'Gen.G Esports',
-    runnerUp: 'Hanwha Life / T1',
+    runnerUp: 'Hanwha Life Esports',
     score: '3 - 1',
-    notesAr: 'دوري LCK الكوري هو أقوى دوري إقليمي في العالم؛ توج Gen.G Esports بلقب موسم LCK بقيادة Chovy و Canyon.',
-    notesEn: 'Gen.G Esports claimed the LCK title led by Chovy and Canyon.',
+    status: 'complete',
+    lastVerified: '2026-12-11',
+    notesAr: 'دوري LCK الكوري هو أقوى دوري إقليمي في العالم؛ توج Gen.G Esports بلقب موسم 2026 بنتيجة 3-1 أمام Hanwha Life Esports.',
+    notesEn: 'Gen.G Esports claimed the 2026 LCK season title (3-1 vs Hanwha Life Esports).',
     coach: 'KIM (Kim Jeong-soo)',
     roster: [
       { ign: 'Kiin', realName: 'Kim Gi-in', role: 'Top', country: '🇰🇷' },
@@ -431,9 +504,12 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { ign: 'Ruler', realName: 'Park Jae-hyuk', role: 'Bot', country: '🇰🇷' },
       { ign: 'Duro', realName: 'Joo Min-kyu', role: 'Support', country: '🇰🇷' },
     ],
-    participatingTeams: ['Gen.G Esports', 'T1', 'Hanwha Life Esports', 'Dplus KIA', 'KT Rolster', 'DRX'],
-    officialSourceUrl: 'https://liquipedia.net/leagueoflegends/LCK/2025',
-    sourceLabel: 'Liquipedia',
+    participatingTeams: ['Gen.G Esports', 'Hanwha Life Esports', 'T1', 'Dplus KIA', 'KT Rolster', 'DRX'],
+    matches: [
+      { id: 'lck26-final', stageAr: 'نهائي الموسم', stageEn: 'Season Final', date: '2026-09-15', team1: 'Gen.G Esports', team2: 'Hanwha Life Esports', score1: 3, score2: 1, winnerIndex: 1 },
+    ],
+    officialSourceUrl: 'https://en.wikipedia.org/wiki/2026_LCK_season',
+    sourceLabel: 'Wikipedia / LCK',
     broadcastChannels: [
       { label: 'YouTube (@LCK)', url: 'https://www.youtube.com/@LCK' },
       { label: 'Twitch (lck)', url: 'https://www.twitch.tv/lck' },
@@ -441,29 +517,37 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lpl-2025',
+    editionKey: 'lol-pc/2026/lpl-split-3',
     game: 'lol-pc',
     scope: 'regional',
-    nameAr: 'الدوري الصيني لول (LPL 2025–2026)',
-    nameEn: 'LPL China (2025–2026 Season)',
-    year: '2025–2026',
+    nameAr: 'الدوري الصيني لول (LPL 2026)',
+    nameEn: 'LPL China (2026 Season)',
+    year: '2026',
+    windowStart: '2026-01-12',
+    windowEnd: '2026-09-20',
     location: 'China (Offline Venues)',
     prizePool: '$600,000+',
-    teamsCount: 16,
-    winner: 'Bilibili Gaming (BLG)',
-    runnerUp: 'Top Esports (TES)',
+    teamsCount: 12,
+    winner: "Anyone's Legend",
+    runnerUp: 'Bilibili Gaming (BLG)',
     score: '3 - 1',
-    notesAr: 'فاز Bilibili Gaming ببطولة LPL Split 3 وتصدر المشهد الصيني أمام Top Esports و JD Gaming.',
-    notesEn: 'Bilibili Gaming won LPL Split 3 ahead of Top Esports and JD Gaming.',
+    status: 'complete',
+    lastVerified: '2026-12-11',
+    notesAr: "فاز Anyone's Legend ببطولة LPL Split 3 (بطولة الموسم) أمام BLG، بينما فاز BLG بلقبي Split 1 (أمام JD Gaming) و Split 2 (أمام Top Esports). (14 فريق في Split 1-2 و12 في Split 3).",
+    notesEn: "Anyone's Legend won LPL Split 3 (Season Finals) over BLG; BLG won Split 1 (vs JD Gaming) and Split 2 (vs Top Esports).",
     roster: [
-      { ign: 'Bin', realName: 'Chen Zebin', role: 'Top', country: '🇨🇳' },
-      { ign: 'Xun', realName: 'Peng Lixun', role: 'Jungle', country: '🇨🇳' },
-      { ign: 'Knight', realName: 'Zhu Ding', role: 'Mid', country: '🇨🇳', mvp: true },
-      { ign: 'Elk', realName: 'Zhao Jiahao', role: 'Bot', country: '🇨🇳' },
-      { ign: 'ON', realName: 'Luo Wenjun', role: 'Support', country: '🇨🇳' },
+      { ign: 'Bin', realName: 'Chen Zebin', role: 'Top (BLG)', country: '🇨🇳' },
+      { ign: 'Xun', realName: 'Peng Lixun', role: 'Jungle (BLG)', country: '🇨🇳' },
+      { ign: 'Knight', realName: 'Zhuo Ding', role: 'Mid (BLG)', country: '🇨🇳', mvp: true },
+      { ign: 'Viper', realName: 'Park Do-hyeon', role: 'Bot (BLG 2026)', country: '🇰🇷' },
+      { ign: 'ON', realName: 'Luo Wenjun', role: 'Support (BLG)', country: '🇨🇳' },
     ],
-    participatingTeams: ['Bilibili Gaming', 'Top Esports', 'JD Gaming', 'LNG Esports', 'Weibo Gaming', 'IG'],
-    officialSourceUrl: 'https://liquipedia.net/leagueoflegends/LPL/2025',
-    sourceLabel: 'Liquipedia',
+    participatingTeams: ["Anyone's Legend", 'Bilibili Gaming (BLG)', 'Top Esports', 'JD Gaming', 'LNG Esports', 'Weibo Gaming', 'IG'],
+    matches: [
+      { id: 'lpl26-s3-final', stageAr: 'نهائي Split 3', stageEn: 'Split 3 Final', date: '2026-09-15', team1: "Anyone's Legend", team2: 'Bilibili Gaming (BLG)', score1: 3, score2: 1, winnerIndex: 1 },
+    ],
+    officialSourceUrl: 'https://en.wikipedia.org/wiki/2026_LPL_season',
+    sourceLabel: 'Wikipedia',
     broadcastChannels: [
       { label: 'YouTube (@LPLOfficial)', url: 'https://www.youtube.com/@LPLOfficial' },
       { label: 'Twitch (lpl)', url: 'https://www.twitch.tv/lpl' },
@@ -471,19 +555,22 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lec-2026',
+    editionKey: 'lol-pc/2026/lec',
     game: 'lol-pc',
     scope: 'regional',
-    nameAr: 'الدوري الأوروبي لول (LEC 2025–2026)',
-    nameEn: 'LEC EMEA (2025–2026 Season)',
-    year: '2025–2026',
-    location: 'Berlin, Germany',
+    nameAr: 'الدوري الأوروبي لول (LEC 2026)',
+    nameEn: 'LEC EMEA (2026 Season)',
+    year: '2026',
+    windowStart: '2026-01-17',
+    windowEnd: '2026-09-20',
+    location: 'Nice, France (Summer Finals) / Berlin',
     prizePool: '€80,000 / Split',
     teamsCount: 10,
     winner: 'G2 Esports',
-    runnerUp: 'Movistar KOI / Fnatic',
-    score: '3 - 0',
-    notesAr: 'فاز G2 Esports ببطولة الصيف 2025 و2026 في برلين، بينما حصد Movistar KOI لقبي Winter و Spring 2025.',
-    notesEn: 'G2 Esports won Summer 2025 & 2026 in Berlin; Movistar KOI claimed 2025 Winter & Spring.',
+    status: 'partial',
+    lastVerified: '2026-12-11',
+    notesAr: 'فاز G2 Esports بجميع بطولات 2026 الثلاث (Winter, Spring, Summer) وأُقيم نهائي الصيف في نيس (18–20 سبتمبر). في 2025 فاز Karmine Corp بـ Winter (3-0 أمام G2) و Movistar KOI بـ Spring.',
+    notesEn: 'G2 Esports swept all three 2026 splits with Summer Finals in Nice (Sep 18–20). In 2025, Karmine Corp won Winter (3-0 vs G2) and Movistar KOI won Spring.',
     coach: 'Dylan Falco',
     roster: [
       { ign: 'BrokenBlade', realName: 'Sergen Çelik', role: 'Top', country: '🇩🇪' },
@@ -493,8 +580,8 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { ign: 'Labrov', realName: 'Labros Papoutsakis', role: 'Support', country: '🇬🇷' },
     ],
     participatingTeams: ['G2 Esports', 'Movistar KOI', 'Fnatic', 'Karmine Corp', 'Team BDS', 'Team Heretics'],
-    officialSourceUrl: 'https://liquipedia.net/leagueoflegends/LEC/2026/Summer',
-    sourceLabel: 'Liquipedia',
+    officialSourceUrl: 'https://en.wikipedia.org/wiki/2026_LEC_season',
+    sourceLabel: 'Wikipedia / Liquipedia',
     broadcastChannels: [
       { label: 'YouTube (@LEC)', url: 'https://www.youtube.com/@LEC' },
       { label: 'Twitch (lec)', url: 'https://www.twitch.tv/lec' },
@@ -502,20 +589,25 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-emea-masters-2025',
+    editionKey: 'lol-pc/2025/emea-masters',
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'بطولة إيميا ماسترز و NLC 2025 (Los Ratones)',
     nameEn: 'EMEA Masters & NLC 2025 (Los Ratones)',
     year: '2025',
+    windowStart: '2025-01-15',
+    windowEnd: '2025-06-30',
     location: 'Europe (EMEA Masters)',
     prizePool: '€40,000+',
     teamsCount: 16,
     winner: 'Los Ratones',
     winnerLogo: '/avatars/losratones.jpg',
-    runnerUp: 'NORD Esports / EMEA Contenders',
+    runnerUp: 'Ici Japon Corp',
     score: '3 - 0',
-    notesAr: 'حقق فريق Los Ratones (الذي أسسه ويدربه Caedrel ويضم Thebausffs و Nemesis و Rekkles) إنجازاً تاريخياً بالفوز ببطولتي NLC و EMEA Masters 2025.',
-    notesEn: 'Los Ratones (founded and coached by Caedrel with Thebausffs, Velja, Nemesis, Crownie, and Rekkles) won NLC and EMEA Masters 2025.',
+    status: 'complete',
+    lastVerified: '2026-12-11',
+    notesAr: 'حقق فريق Los Ratones (الذي أسسه ويدربه Caedrel ويضم Thebausffs و Nemesis و Rekkles) إنجازاً تاريخياً بالفوز ببطولات NLC الثلاث و EMEA Masters Winter و Spring 2025 (3-0 أمام Ici Japon Corp في النهائي).',
+    notesEn: 'Los Ratones (coached by Caedrel) swept all 3 NLC splits plus EMEA Masters Winter & Spring 2025 (3-0 vs Ici Japon Corp).',
     coach: 'Caedrel (Marc Lamont)',
     roster: [
       { ign: 'Thebausffs', realName: 'Simon Hofverberg', role: 'Top', country: '🇸🇪', mvp: true },
@@ -524,7 +616,10 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { ign: 'Crownie', realName: 'Juš Marušič', role: 'Bot', country: '🇸🇮' },
       { ign: 'Rekkles', realName: 'Martin Larsson', role: 'Support', country: '🇸🇪' },
     ],
-    participatingTeams: ['Los Ratones', 'NORD Esports', 'Karmine Corp Blue', 'Barça eSports', 'Geekay Esports', 'Ici Japon Corp'],
+    participatingTeams: ['Los Ratones', 'Ici Japon Corp', 'NORD Esports', 'Karmine Corp Blue', 'Barça eSports', 'Geekay Esports'],
+    matches: [
+      { id: 'emea25-final', stageAr: 'النهائي', stageEn: 'Grand Final', date: '2025-03-23', team1: 'Los Ratones', team2: 'Ici Japon Corp', score1: 3, score2: 0, winnerIndex: 1 },
+    ],
     officialSourceUrl: 'https://liquipedia.net/leagueoflegends/EMEA_Masters/2025/Winter',
     sourceLabel: 'Liquipedia',
     broadcastChannels: [
@@ -573,8 +668,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     location: 'Los Angeles, USA',
     prizePool: '$250,000',
     teamsCount: 12,
-    winner: 'G2 Esports / 100 Thieves',
-    runnerUp: 'Sentinels / NRG',
+    winner: 'G2 Esports',
     notesAr: 'سيطر G2 Esports على VCT Americas 2025، وفاز 100 Thieves ببطولة Stage 2 في 2026.',
     notesEn: 'G2 Esports dominated VCT Americas 2025; 100 Thieves won Stage 2 in 2026.',
     roster: [
@@ -602,8 +696,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     location: 'Seoul, South Korea',
     prizePool: '$250,000',
     teamsCount: 12,
-    winner: 'Paper Rex / Gen.G',
-    runnerUp: 'DRX / T1',
+    winner: 'Paper Rex',
     notesAr: 'منافسة شرسة بين Paper Rex و Gen.G و DRX و T1 على صدارة إقليم Pacific.',
     notesEn: 'Fierce regional rivalry between Paper Rex, Gen.G, DRX, and T1 in VCT Pacific.',
     roster: [
@@ -622,3 +715,34 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     ],
   },
 ];
+
+export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENTS_DATA): string[] {
+  const errors: string[] = [];
+  for (const t of records) {
+    if (t.runnerUp && t.runnerUp.includes('/')) {
+      errors.push(`${t.id}: runnerUp contains "/" placeholder (${t.runnerUp})`);
+    }
+    if (t.matches && t.matches.length > 0) {
+      const allowed = new Set([
+        ...t.participatingTeams.map((s) => s.toLowerCase()),
+        t.winner.toLowerCase(),
+        ...(t.runnerUp ? [t.runnerUp.toLowerCase()] : []),
+      ]);
+      for (const m of t.matches) {
+        if (!allowed.has(m.team1.toLowerCase())) {
+          errors.push(`${t.id}/${m.id}: team1 "${m.team1}" is not in participatingTeams`);
+        }
+        if (!allowed.has(m.team2.toLowerCase())) {
+          errors.push(`${t.id}/${m.id}: team2 "${m.team2}" is not in participatingTeams`);
+        }
+        if (t.windowStart && m.date < t.windowStart) {
+          errors.push(`${t.id}/${m.id}: date ${m.date} is before windowStart ${t.windowStart}`);
+        }
+        if (t.windowEnd && m.date > t.windowEnd) {
+          errors.push(`${t.id}/${m.id}: date ${m.date} is after windowEnd ${t.windowEnd}`);
+        }
+      }
+    }
+  }
+  return errors;
+}

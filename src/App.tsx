@@ -49,6 +49,7 @@ const VALID_SECTIONS: NavSection[] = [
   'valorant',
   'leaks',
   'esports',
+  'teams',
   'matches',
   'streamers',
   'search',
@@ -62,6 +63,7 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   if (parts[0] === 'tools') return 'items';
   if (parts[0] === 'matches') return 'matches';
   if (parts[0] === 'esports' && parts[1] === 'matches') return 'matches';
+  if (parts[0] === 'esports' && parts[1] === 'teams') return 'teams';
   const first = parts[0] as NavSection;
   return VALID_SECTIONS.includes(first) ? first : 'not-found';
 }
@@ -269,7 +271,8 @@ export function App() {
       items: { ar: 'موسوعة الأدوات | HORUS GG', en: 'Items Encyclopedia | HORUS GG' },
       valorant: { ar: 'عملاء وأسلحة فالورانت | HORUS GG', en: 'VALORANT Agents & Weapons | HORUS GG' },
       leaks: { ar: 'التسريبات والتحديثات القادمة | HORUS GG', en: 'Upcoming Leaks & Updates | HORUS GG' },
-      esports: { ar: 'البطولات والفرق | HORUS GG', en: 'Esports Tournaments & Teams | HORUS GG' },
+      esports: { ar: 'البطولات | HORUS GG', en: 'Esports Tournaments | HORUS GG' },
+      teams: { ar: 'الفرق والمنظمات | HORUS GG', en: 'Esports Teams | HORUS GG' },
       matches: { ar: 'مباريات اليوم والبث المباشر | HORUS GG', en: 'Today Matches & Live Streams | HORUS GG' },
       streamers: { ar: 'صناع المحتوى | HORUS GG', en: 'Content Creators | HORUS GG' },
       search: { ar: searchQuery ? `نتائج البحث: ${searchQuery} | HORUS GG` : 'البحث الشامل | HORUS GG', en: searchQuery ? `Search: ${searchQuery} | HORUS GG` : 'Global Search | HORUS GG' },
@@ -346,7 +349,11 @@ export function App() {
     } else if (section === 'items') {
       window.location.hash = `#/items/${itemsGame}`;
     } else if (section === 'matches') {
-      window.location.hash = '#/esports/matches';
+      window.location.hash = `#/esports/matches/${esportsGame}`;
+    } else if (section === 'teams') {
+      window.location.hash = `#/esports/teams/${esportsGame}`;
+    } else if (section === 'esports') {
+      window.location.hash = `#/esports/tournaments/${esportsGame}`;
     } else if (section === 'search') {
       window.location.hash = searchQuery.trim() ? `#/search/${encodeURIComponent(searchQuery.trim())}` : '#/search';
     } else {
@@ -637,11 +644,11 @@ export function App() {
 
         {activeSection === 'leaks' && <LeaksView lang={lang} />}
 
-        {(activeSection === 'esports' || activeSection === 'matches') && (
+        {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
           <CreatorsHubView
             key={`esports-${activeSection}`}
             mode="esports"
-            initialTab={activeSection === 'matches' ? 'matches' : 'tournaments'}
+            initialTab={activeSection === 'matches' ? 'matches' : activeSection === 'teams' ? 'teams' : 'tournaments'}
             lang={lang}
             creators={filteredCreators}
             searchQuery={searchQuery}

@@ -3,16 +3,12 @@ import {
   ArrowUpLeft,
   ArrowUpRight,
   BadgeCheck,
-  Crosshair,
   ExternalLink,
-  Gamepad2,
   GitBranch,
   Globe2,
-  Heart,
   History,
   Radio,
   Search,
-  Swords,
   Tv,
   Users,
   X,
@@ -177,17 +173,17 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           }}
         />
 
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
-          <div className="space-y-3 max-w-2xl">
-            <h1 className="text-3xl sm:text-5xl font-black text-white leading-[1.2] tracking-tight drop-shadow-sm">
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-5">
+          <div className="space-y-2 max-w-2xl">
+            <h1 className="text-[28px] sm:text-[40px] font-bold text-white leading-[1.25] tracking-tight">
               {lang === 'ar'
-                ? 'منصتك الاحترافية لأبطال وأدوات وبطولات Riot'
-                : 'Pro Esports Hub for Champions, Items & Leagues'}
+                ? 'منصة الإيسبورتس لأبطال وأدوات وبطولات Riot'
+                : 'Esports Hub for Champions, Items & Leagues'}
             </h1>
-            <p className="text-slate-100 text-sm sm:text-lg leading-relaxed drop-shadow-sm">
+            <p className="text-slate-200 text-[15px] sm:text-[16px] leading-[1.65]">
               {lang === 'ar'
-                ? 'دليلك السريع لأبطال، أدوات، وبيلدات وايلد ريفت وLoL PC وفالورانت.'
-                : 'Your fast hub for Wild Rift, LoL PC, and Valorant builds, items, and tournaments.'}
+                ? 'أبطال، أدوات، بطولات، وصناع محتوى وايلد ريفت وLoL PC وفالورانت.'
+                : 'Champions, items, tournaments, and creators for Wild Rift, LoL PC & VALORANT.'}
             </p>
           </div>
 
@@ -264,63 +260,74 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </form>
           )}
 
-          {/* Clean Primary Action Links */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          {/* Single-Row Game Status Bar (First content after Hero, no 4 colored hero buttons) */}
+        </div>
+      </section>
+
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
+        {/* 1.5. Selected Game & Live Status Strip (Single Flat Row) */}
+        <section
+          className="riot-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+          aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
+        >
+          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+            <span className="eyebrow-label uppercase" style={{ color: 'var(--brand-gold)' }}>
+              {lang === 'ar' ? 'حالة اليوم' : 'TODAY'}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-red-500" />
+              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباشر الآن:' : 'Live:'}</span>
+              <span className="font-display font-semibold">{matchCenter.live.length}</span>
+            </span>
+            <span style={{ color: 'var(--border-subtle)' }}>|</span>
+            <span className="inline-flex items-center gap-2">
+              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباريات اليوم القادمة:' : 'Upcoming today:'}</span>
+              <span className="font-display font-semibold">{matchCenter.upcoming.filter((m) => m.isToday).length}</span>
+            </span>
+            <span style={{ color: 'var(--border-subtle)' }}>|</span>
+            <span className="inline-flex items-center gap-2">
+              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'النتائج المسجلة:' : 'Results:'}</span>
+              <span className="font-display font-semibold">{matchCenter.results.length}</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3 text-xs font-semibold">
             <a
-              href="#/wild-rift/all"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('wild-rift');
-              }}
-              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#2563eb] hover:bg-[#3b82f6] text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
-            >
-              <Gamepad2 className="w-4 h-4" />
-              <span>{lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}</span>
-            </a>
-            <a
-              href="#/lol-pc/all"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('lol-pc');
-              }}
-              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#8b5cf6] hover:bg-[#a78bfa] text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
-            >
-              <Swords className="w-4 h-4" />
-              <span>{lang === 'ar' ? 'لول بي سي' : 'LoL PC'}</span>
-            </a>
-            <a
-              href="#/valorant"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('valorant');
-              }}
-              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#ff4655] hover:bg-[#ff5e6b] text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
-            >
-              <Crosshair className="w-4 h-4" />
-              <span>{lang === 'ar' ? 'فالورانت' : 'Valorant'}</span>
-            </a>
-            <a
-              href="#/esports/matches"
+              href="#/esports/matches/lol-pc"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('matches');
               }}
-              className="px-5 py-2.5 min-h-[44px] rounded-lg bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              style={{ color: 'var(--accent-blue)' }}
             >
-              <Radio className="w-4 h-4 text-red-400" />
-              <span>{lang === 'ar' ? 'مباريات اليوم' : "Today's Matches"}</span>
+              <span>{lang === 'ar' ? 'مباريات اليوم' : 'Matches'}</span>
+              <ArrowIcon className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="#/esports/tournaments/lol-pc"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('esports');
+              }}
+              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              style={{ color: 'var(--accent-blue)' }}
+            >
+              <span>{lang === 'ar' ? 'البطولات' : 'Tournaments'}</span>
             </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-12 sm:space-y-14">
-        {/* 2. Choose Your Game (First Section!) */}
-        <section className="space-y-5">
+        {/* 2. Choose Your Game (3 Game Tiles) */}
+        <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl sm:text-2xl font-black">
-              {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
-            </h2>
+            <div>
+              <h2 className="text-[20px] font-bold">
+                {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
+              </h2>
+              <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
+                {lang === 'ar' ? 'أبطال، أدوات، وبطولات الألعاب الثلاث' : 'Champions, items & tournaments across 3 titles'}
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -442,51 +449,52 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         {teamsList.length > 0 && (
           <section className="space-y-3.5">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#3b82f6]" />
+              <h2 className="text-[20px] font-bold flex items-center gap-2">
+                <Users className="w-5 h-5" style={{ color: 'var(--accent-blue)' }} />
                 <span>{lang === 'ar' ? 'أبرز الفرق' : 'Featured Teams'}</span>
               </h2>
               <a
-                href="#/esports/tournaments/lol-pc"
+                href="#/esports/teams"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('esports');
+                  onNavigate('teams');
                 }}
-                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-extrabold text-[#3b82f6] hover:underline cursor-pointer shrink-0"
+                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-semibold hover:underline cursor-pointer shrink-0"
+                style={{ color: 'var(--accent-blue)' }}
               >
                 {lang === 'ar' ? 'كل الفرق ←' : 'All Teams →'}
               </a>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div className="riot-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse" style={{ borderColor: 'var(--border-subtle)' }}>
               {teamsList.map((tm) => {
                 const mainGame = tm.games[0];
-                const gColor = mainGame === 'valorant' ? '#ff4655' : mainGame === 'wild-rift' ? '#3b82f6' : '#a78bfa';
                 const gLabel = mainGame === 'valorant' ? 'VALORANT' : mainGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
                 return (
                   <a
                     key={tm.id}
                     href={`#/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
-                    className="riot-card px-3.5 py-3 min-h-[60px] flex items-center gap-3 text-start cursor-pointer"
+                    className="px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 text-start cursor-pointer hover:bg-white/[0.03] transition-colors border-b"
+                    style={{ borderColor: 'var(--border-subtle)' }}
                   >
-                    {tm.avatarUrl ? (
-                      <img src={tm.avatarUrl} alt={tm.name} className="w-10 h-10 rounded-lg object-cover shrink-0" />
-                    ) : (
-                      <span
-                        className="w-10 h-10 rounded-lg text-xs font-black flex items-center justify-center shrink-0"
-                        style={{ backgroundColor: `${gColor}22`, color: gColor }}
-                      >
-                        {tm.name.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1 font-extrabold text-sm truncate">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {tm.avatarUrl ? (
+                        <img src={tm.avatarUrl} alt={tm.name} className="w-8 h-8 rounded-lg object-cover shrink-0" />
+                      ) : (
+                        <span
+                          className="w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center shrink-0"
+                          style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+                        >
+                          {tm.name.slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                      <div className="flex items-center gap-1.5 font-semibold text-sm truncate">
                         <span className="truncate">{tm.name}</span>
-                        {tm.verified && <BadgeCheck className="w-3.5 h-3.5 text-[#3b82f6] shrink-0" />}
-                      </div>
-                      <div className="text-[11px] font-bold" style={{ color: gColor }}>
-                        {gLabel}
+                        {tm.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                       </div>
                     </div>
+                    <span className="text-[12px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                      {gLabel}
+                    </span>
                   </a>
                 );
               })}
@@ -644,13 +652,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         )}
                       </div>
 
-                      <div className="shrink-0 min-w-[70px] text-center font-display font-black text-base sm:text-lg tracking-wider">
+                      <div className="shrink-0 min-w-[70px] text-center font-display font-semibold text-base tracking-wider">
                         {m.score1 !== undefined && m.score2 !== undefined ? (
                           <span>
                             {m.score1} <span className="text-zinc-500">-</span> {m.score2}
                           </span>
                         ) : (
-                          <span className="text-xs font-extrabold text-[#3b82f6]">VS</span>
+                          <span className="text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                            {lang === 'ar' ? 'ضد' : 'VS'}
+                          </span>
                         )}
                       </div>
 
@@ -885,17 +895,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               ))}
             </div>
           )}
-        </section>
-
-        {/* 5. Red Support Us Button */}
-        <section className="flex justify-center pt-2">
-          <button
-            onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-            className="px-7 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold flex items-center gap-2 cursor-pointer shadow-lg shadow-red-600/25 transition-all"
-          >
-            <Heart className="w-4 h-4 fill-current" />
-            <span>{lang === 'ar' ? 'دعم وتطوير المنصة' : 'Support HORUS GG'}</span>
-          </button>
         </section>
       </div>
 

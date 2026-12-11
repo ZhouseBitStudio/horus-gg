@@ -39,7 +39,6 @@ import {
   type DDragonSummonerSpell,
   fetchChampionDetail,
   getDDragonChampSquare,
-  getDDragonLoadingPortrait,
   getDDragonPassiveIcon,
   getDDragonSpellIcon,
   getDDragonSplash,
@@ -65,6 +64,58 @@ interface ChampionsDirectoryViewProps {
   savedIds: string[];
   onToggleSave: (id: string) => void;
   navResetNonce: number;
+}
+
+const ARABIC_CHAMP_ALIASES: Record<string, string> = {
+  اهري: 'ahri',
+  ياسو: 'yasuo',
+  يون: 'yone',
+  زيد: 'zed',
+  جيكس: 'jax',
+  جينكس: 'jinx',
+  لوكس: 'lux',
+  ليسين: 'leesin',
+  'لي سين': 'leesin',
+  داريوس: 'darius',
+  جارين: 'garen',
+  غارين: 'garen',
+  تيمو: 'teemo',
+  براوم: 'braum',
+  ثريش: 'thresh',
+  مورجانا: 'morgana',
+  مورغانا: 'morgana',
+  كايسا: 'kaisa',
+  ازريال: 'ezreal',
+  فاروس: 'varus',
+  اكالي: 'akali',
+  ايريليا: 'irelia',
+  يومي: 'yuumi',
+  ميليو: 'milio',
+  اش: 'ashe',
+  فاين: 'vayne',
+  كاتارينا: 'katarina',
+  فيز: 'fizz',
+  ايكو: 'ekko',
+  سيلس: 'sylas',
+  سايلس: 'sylas',
+  جين: 'jhin',
+  درايفن: 'draven',
+  لوسيان: 'lucian',
+  سينا: 'senna',
+  سيرافين: 'seraphine',
+  سيت: 'sett',
+  مورديكايزر: 'mordekaiser',
+  فيجو: 'viego',
+  بايك: 'pyke',
+};
+
+function normalizeArQuery(s: string): string {
+  return s
+    .trim()
+    .toLowerCase()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي');
 }
 
 export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
@@ -141,6 +192,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [selectedBuildCard, setSelectedBuildCard] = useState<MobaBuild | null>(null);
   const [buildLaneFilter, setBuildLaneFilter] = useState<string>('all');
   const [selectedSkinNum, setSelectedSkinNum] = useState<number>(0);
+  const [brokenSkinNums, setBrokenSkinNums] = useState<number[]>([]);
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore' | 'skins'>('kit');
   const [champDetail, setChampDetail] = useState<DDragonChampionDetail | null>(null);
@@ -211,6 +263,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   useEffect(() => {
     setSelectedBuildIdx(0);
     setSelectedSkinNum(0);
+    setBrokenSkinNums([]);
     setSelectedAbilityIdx(0);
     setChampViewTab('kit');
     if (!activeChamp) {
@@ -257,13 +310,18 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       if (game === 'wild-rift' && !isChampionInWildRift(c.id)) {
         return false;
       }
-      if (
-        q &&
-        !c.name.toLowerCase().includes(q) &&
-        !c.id.toLowerCase().includes(q) &&
-        !c.title.toLowerCase().includes(q)
-      ) {
-        return false;
+      if (q) {
+        const normQ = normalizeArQuery(q);
+        const mappedId = ARABIC_CHAMP_ALIASES[normQ];
+        const matchesDirect =
+          c.name.toLowerCase().includes(q) ||
+          c.id.toLowerCase().includes(q) ||
+          c.title.toLowerCase().includes(q) ||
+          normalizeArQuery(c.name).includes(normQ);
+        const matchesAlias = mappedId ? c.id.toLowerCase().includes(mappedId) : false;
+        if (!matchesDirect && !matchesAlias) {
+          return false;
+        }
       }
       if (roleFilter === 'new') {
         const meta = CHAMPION_HISTORY_META[c.id];
@@ -1102,26 +1160,28 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </span>
                   </h2>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                    {champDetail.skins.map((skin) => {
+                    {champDetail.skins
+                      .filter((skin) => !brokenSkinNums.includes(skin.num))
+                      .map((skin) => {
                       const active = selectedSkinNum === skin.num;
                       return (
                         <button
                           key={skin.id}
+                          type="button"
                           onClick={() => setSelectedSkinNum(skin.num)}
-                          className="rounded-2xl text-start border overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5"
+                          className="rounded-lg text-start border overflow-hidden cursor-pointer transition-colors"
                           style={{ borderColor: active ? accent : 'var(--border-subtle)' }}
                         >
                           <img
                             src={getDDragonSplash(activeChamp.id, skin.num)}
                             alt={skin.name}
                             loading="lazy"
-                            onError={(e) => {
-                              const btn = e.currentTarget.closest('button');
-                              if (btn) btn.style.display = 'none';
+                            onError={() => {
+                              setBrokenSkinNums((prev) => (prev.includes(skin.num) ? prev : [...prev, skin.num]));
                             }}
                             className="w-full h-24 object-cover object-top"
                           />
-                          <div className="p-2.5 text-[11px] font-bold truncate" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                          <div className="p-2.5 text-[11px] font-semibold truncate" style={{ backgroundColor: 'var(--bg-surface)' }}>
                             {skin.name === 'default' ? activeChamp.name : skin.name}
                           </div>
                         </button>
@@ -1246,7 +1306,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
               >
                 <option value="newest">{lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release'}</option>
-                <option value="winrate">{lang === 'ar' ? 'الأعلى نسبة فوز (WR%)' : 'Highest Win Rate'}</option>
+                {game === 'wild-rift' && (
+                  <option value="winrate">{lang === 'ar' ? 'الأعلى نسبة فوز (WR%)' : 'Highest Win Rate'}</option>
+                )}
                 <option value="az">{lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)'}</option>
                 <option value="za">{lang === 'ar' ? 'الاسم (Z - A)' : 'Name (Z - A)'}</option>
                 <option value="difficulty">{lang === 'ar' ? 'الأعلى صعوبة' : 'Highest Difficulty'}</option>
@@ -1296,23 +1358,22 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 return (
                   <div
                     key={champ.id}
-                    onClick={() => openChampion(champ, 'all')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
+                    className="group relative border-b transition-colors hover:bg-white/[0.02]"
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                  >
+                    <a
+                      href={`#/${game}/all/${champ.id}`}
+                      onClick={(e) => {
                         e.preventDefault();
                         openChampion(champ, 'all');
-                      }
-                    }}
-                    className="riot-card group overflow-hidden text-start transition-all cursor-pointer flex flex-col hover:-translate-y-1"
-                  >
-                    <div className={`relative w-full overflow-hidden ${game === 'wild-rift' ? 'aspect-[285/323]' : 'aspect-[3/4]'}`}>
+                      }}
+                      className="flex items-center gap-3.5 p-2.5 pe-12 text-start cursor-pointer min-h-[64px]"
+                    >
                       <img
                         src={
                           game === 'wild-rift'
-                            ? getWildRiftOfficialImage(champ.id) || getDDragonLoadingPortrait(champ.id, 0)
-                            : getDDragonLoadingPortrait(champ.id, 0)
+                            ? getWildRiftOfficialImage(champ.id) || getDDragonChampSquare(liveVersion, champ.id)
+                            : getDDragonChampSquare(liveVersion, champ.id)
                         }
                         alt={champ.name}
                         loading="lazy"
@@ -1321,47 +1382,43 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           const sq = getDDragonChampSquare(liveVersion, champ.id);
                           if (e.currentTarget.src !== sq) e.currentTarget.src = sq;
                         }}
-                        className="w-full h-full object-cover object-top"
+                        className="w-12 h-12 rounded-lg object-cover shrink-0"
                       />
-
-                      <div className="absolute top-2 start-2 end-2 flex items-center justify-between gap-1">
-                        <span className="px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-sm text-[9px] font-bold text-[#f59e0b] uppercase">
-                          {lang === 'ar' ? roleLabelMap[champ.tags[0]] || champ.tags[0] : champ.tags[0]}
-                        </span>
-                        <div className="flex items-center gap-1">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-sm truncate" style={{ color: 'var(--text-primary)' }}>
+                          {champ.name}
+                        </div>
+                        <div className="text-[12px] flex items-center gap-2 truncate" style={{ color: 'var(--text-secondary)' }}>
+                          <span>{lang === 'ar' ? roleLabelMap[champ.tags[0]] || champ.tags[0] : champ.tags[0]}</span>
                           {game === 'wild-rift' && liveStatsMap[champ.id] && (
-                            <span
-                              className={`px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-sm text-[9px] font-extrabold ${
-                                liveStatsMap[champ.id].winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'
-                              }`}
-                            >
-                              {liveStatsMap[champ.id].winRate.toFixed(1)}% WR
-                            </span>
+                            <>
+                              <span>•</span>
+                              <bdi dir="ltr" className="font-display font-semibold">
+                                {liveStatsMap[champ.id].winRate.toFixed(1)}% WR
+                              </bdi>
+                            </>
                           )}
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onToggleSave(champFavKey);
-                            }}
-                            title={lang === 'ar' ? 'إضافة للمفضلة' : 'Favorite'}
-                            className="p-1.5 rounded-full bg-black/60 backdrop-blur-sm hover:scale-110 transition-transform cursor-pointer"
-                          >
-                            <Heart className={`w-3.5 h-3.5 ${isChampFav ? 'text-red-500 fill-red-500' : 'text-white/75'}`} />
-                          </button>
                         </div>
                       </div>
-                    </div>
+                    </a>
 
-                    <div className="p-3.5">
-                      <div className="flex items-center justify-between gap-1">
-                        <div className="font-extrabold text-sm sm:text-base truncate" style={{ color: 'var(--text-primary)' }}>{champ.name}</div>
-                        <span className="text-[10px] font-bold shrink-0" style={{ color: accent }}>
-                          {game === 'wild-rift' ? 'WR' : 'PC'}
-                        </span>
-                      </div>
-                      <div className="text-xs truncate mt-0.5" style={{ color: 'var(--text-secondary)' }}>{champ.title}</div>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onToggleSave(champFavKey)}
+                      aria-label={
+                        isChampFav
+                          ? lang === 'ar'
+                            ? `إزالة ${champ.name} من المفضلة`
+                            : `Remove ${champ.name} from favorites`
+                          : lang === 'ar'
+                            ? `إضافة ${champ.name} للمفضلة`
+                            : `Add ${champ.name} to favorites`
+                      }
+                      aria-pressed={isChampFav}
+                      className="absolute top-1/2 -translate-y-1/2 end-1 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                    >
+                      <Heart className={`w-4 h-4 ${isChampFav ? 'text-[#3b82f6] fill-[#3b82f6]' : 'text-slate-400'}`} />
+                    </button>
                   </div>
                 );
               })}
