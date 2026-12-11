@@ -210,10 +210,10 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
         // Only players with a role, capped at the starting five: the feed mixes
         // academy and substitute entries into one record, and a mixed roster
         // would be wrong to show.
-        out.roster = (team.players || [])
-          .filter((p) => p.summonerName && p.role)
-          .slice(0, 5)
-          .map((p) => ({ name: p.summonerName as string, role: p.role, image: p.image }));
+        // Riot's team record aggregates academy and substitute entries, so it is
+        // not a reliable starting five. Until the ids are mapped, no roster is
+        // shown rather than a wrong one.
+        out.roster = [];
       }
     }
   } catch {
@@ -276,11 +276,14 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
 async function gridTeamId(env: Env, name: string): Promise<string | null> {
   const data = await gridCentral<{ teams?: { edges?: Array<{ node?: { id?: string; name?: string } }> } }>(
     env,
-    `query{teams(first:5, filter:{name:{contains:"${name.replace(/["\\]/g, '')}"}}){edges{node{id name}}}}`
+    `query{teams(first:20, filter:{name:{contains:"${name.replace(/["\\]/g, '')}"}}){edges{node{id name title{name}}}}`
   );
   const rows = (data?.teams?.edges || []).map((e) => e.node).filter(Boolean) as Array<{ id?: string; name?: string }>;
-  const exact = rows.find((r) => (r.name || '').toLowerCase() === name.toLowerCase());
-  return (exact || rows[0])?.id ?? null;
+  // The same name exists in more than one title (T1 in Valorant and T1 in LoL),
+  // so the title decides first, then an exact name match.
+  const lol = rows.filter((r) => (r as { title?: { name?: string } })?.title?.name === 'League of Legends');
+  const exact = lol.find((r) => (r.name || '').toLowerCase() === name.toLowerCase());
+  return (exact || (lol.length === 1 ? lol[0] : undefined))?.id ?? null;
 }
 
 async function gridSeriesScore(env: Env, seriesId: string): Promise<{ teams: Array<{ name: string; score: number }> } | null> {
