@@ -626,6 +626,26 @@ export async function fetchTwitchLiveStreams(): Promise<{
   }
 }
 
+// Kick has no public API key requirement for channel reads: the channel JSON
+// reports a non-null livestream while the streamer is live. The worker proxies it
+// so the browser never talks to kick.com directly.
+export async function fetchKickLiveStreams(
+  slugs: string[]
+): Promise<Record<string, LiveTwitchStreamInfo>> {
+  const list = [...new Set(slugs.filter(Boolean).map((s) => s.toLowerCase()))];
+  if (list.length === 0) return {};
+  try {
+    const res = await fetch(`/api/kick-live?slugs=${encodeURIComponent(list.join(','))}`);
+    if (!res.ok) return {};
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) return {};
+    const data = await res.json();
+    return (data.liveMap || {}) as Record<string, LiveTwitchStreamInfo>;
+  } catch {
+    return {};
+  }
+}
+
 export async function fetchAllLolChampions(
   version: string,
   lang: 'ar' | 'en' = 'ar'
