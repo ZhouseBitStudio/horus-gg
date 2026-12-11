@@ -285,18 +285,32 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
       <div className="page-wrap page-stack">
         {/* 1.5. Today at a glance: three stat tiles */}
-        <section className="grid grid-cols-3 gap-2.5 sm:gap-4" aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}>
+        <section
+          className="grid grid-cols-3 border-y"
+          style={{ borderColor: 'var(--border-strong)' }}
+          aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
+        >
           {[
             { label: lang === 'ar' ? 'مباشر الآن' : 'Live now', value: matchCenter.live.length, accent: '#ef4444', dot: true },
-            { label: lang === 'ar' ? 'قادمة اليوم' : 'Upcoming today', value: matchCenter.upcoming.filter((m) => m.isToday).length, accent: 'var(--brand-gold)' },
+            { label: lang === 'ar' ? 'قادمة اليوم' : 'Upcoming today', value: matchCenter.upcoming.filter((m) => m.isToday).length, accent: 'var(--text-primary)' },
             { label: lang === 'ar' ? 'نتائج مسجلة' : 'Results', value: matchCenter.results.length, accent: 'var(--text-secondary)' },
-          ].map((t) => (
-            <div key={t.label} className="ui-card px-3 py-3 sm:px-4 sm:py-3.5 flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-[10.5px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+          ].map((t, i) => (
+            <div
+              key={t.label}
+              className={`px-3 py-3 sm:px-5 sm:py-4 flex flex-col gap-1.5 ${i > 0 ? 'border-s' : ''}`}
+              style={{ borderColor: 'var(--border-subtle)' }}
+            >
+              <span
+                className="flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.14em]"
+                style={{ color: 'var(--text-secondary)' }}
+              >
                 {t.dot && <span className="h-1.5 w-1.5 rounded-full bg-red-500" />}
                 {t.label}
               </span>
-              <span className="font-display font-bold leading-none" style={{ fontSize: 'clamp(20px, 6vw, 28px)', color: t.accent }}>
+              <span
+                className="font-display font-bold leading-none tabular-nums"
+                style={{ fontSize: 'clamp(24px, 7vw, 34px)', color: t.accent }}
+              >
                 {t.value}
               </span>
             </div>
@@ -311,8 +325,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate('matches');
               }}
-              className="inline-flex items-center gap-1.5 hover:underline"
-              style={{ color: 'var(--accent-blue)' }}
+              className="inline-flex items-center gap-1.5 uppercase tracking-[0.1em] hover:opacity-80"
+              style={{ color: 'var(--text-secondary)' }}
             >
               <span>{lang === 'ar' ? 'مباريات اليوم' : 'Matches'}</span>
               <ArrowIcon className="w-3.5 h-3.5" />
@@ -323,15 +337,12 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate('esports');
               }}
-              className="inline-flex items-center gap-1.5 hover:underline"
-              style={{ color: 'var(--accent-blue)' }}
+              className="inline-flex items-center gap-1.5 uppercase tracking-[0.1em] hover:opacity-80"
+              style={{ color: 'var(--text-secondary)' }}
             >
               <span>{lang === 'ar' ? 'البطولات' : 'Tournaments'}</span>
             </a>
           </div>
-          <span className="eyebrow-label" style={{ color: 'var(--brand-gold)' }}>
-            {lang === 'ar' ? 'حالة اليوم' : 'TODAY'}
-          </span>
         </section>
 
         {/* 2. Choose Your Game (3 Game Tiles) */}
@@ -341,9 +352,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <h2 className="section-head__title">
                 {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
               </h2>
-              <p className="section-head__sub">
-                {lang === 'ar' ? 'أبطال، أدوات، وبطولات الألعاب الثلاث' : 'Champions, items & tournaments across 3 titles'}
-              </p>
             </div>
           </div>
 
