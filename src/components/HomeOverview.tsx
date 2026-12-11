@@ -686,7 +686,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             </span>
                           )}
                         </div>
-                        <div dir="ltr" className="shrink-0 min-w-[44px] text-center font-display font-black text-base tracking-wider">
+                        <div className="shrink-0 min-w-[44px] text-center font-display font-black text-base tracking-wider">
                           {m.score1 !== undefined && m.score2 !== undefined ? (
                             <span>
                               {m.score1} <span className="text-zinc-500">-</span> {m.score2}
