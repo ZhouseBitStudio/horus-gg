@@ -157,7 +157,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             alt=""
             decoding="async"
             className={`w-full h-full object-cover object-top animate-backdrop-enter ${
-              theme === 'dark' ? 'opacity-[0.16]' : 'opacity-[0.07]'
+              theme === 'dark' ? 'opacity-[0.10]' : 'opacity-[0.05]'
             }`}
           />
           {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500" style={{ background: activeBackdrop.glow }} />}
@@ -166,8 +166,8 @@ export const AppShell: React.FC<AppShellProps> = ({
             style={{
               background:
                 theme === 'dark'
-                  ? 'linear-gradient(180deg, rgba(15,18,24,0.35) 0%, var(--bg-base) 82%)'
-                  : 'linear-gradient(180deg, transparent 0%, var(--bg-base) 82%)',
+                  ? 'linear-gradient(180deg, rgba(10,12,18,0.55) 0%, rgba(10,12,18,0.18) 38%, var(--bg-base) 82%)'
+                  : 'linear-gradient(180deg, rgba(246,247,250,0.2) 0%, transparent 40%, var(--bg-base) 82%)',
             }}
           />
         </div>
