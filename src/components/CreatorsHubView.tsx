@@ -30,6 +30,7 @@ import {
   fetchEsportsMatchCenter,
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
+import { teamProfileHash } from '../utils/teamLink';
 
 // A crest on its own is unreadable on this page: a dark logo sinks into the
 // backdrop and a light one glares. Every crest sits on the same light tile, so
@@ -497,7 +498,27 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     }
     if (!slug) return null;
     const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
-    if (!found) return null;
+    if (!found) {
+      // A team that is not in the curated list still gets a page: the name comes
+      // from the link, and the crest, roster and history come from the API. Only
+      // the curated text is missing, and the page already handles an empty bio.
+      const rawHash = window.location.hash;
+      const nameParam = rawHash.includes('?n=') ? decodeURIComponent(rawHash.split('?n=')[1] || '') : '';
+      const displayName = (nameParam || slug.replace(/-/g, ' ')).trim();
+      if (!displayName) return null;
+      const routeGame = parts[2] === 'lol-pc' || parts[2] === 'valorant' || parts[2] === 'wild-rift' ? parts[2] : 'valorant';
+      return {
+        id: slug,
+        kind: 'team',
+        name: displayName,
+        nameAr: displayName,
+        bioAr: '',
+        bioEn: '',
+        games: [routeGame],
+        platforms: [],
+        tournaments: [],
+      };
+    }
     const relatedTournaments = TOURNAMENTS_DATA.filter(
       (t) =>
         t.winner.toLowerCase().includes(found.name.toLowerCase()) ||
@@ -2161,7 +2182,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 pair hugs the score, so a short name and a long name start at the
                 same distance from the crest and the row stays symmetric. */}
             <div className="grid items-center gap-x-2 justify-center" style={{ gridTemplateColumns: '1fr auto 1fr' }}>
-              <div className="flex items-center justify-end gap-2 min-w-0">
+              <a
+                href={teamProfileHash(m.team1, m.game)}
+                className="flex items-center justify-end gap-2 min-w-0 transition-opacity hover:opacity-85"
+              >
                 <bdi
                   dir="auto"
                   className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-end ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}
@@ -2169,7 +2193,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   {m.team1}
                 </bdi>
                 <TeamMark logo={m.team1Logo} name={m.team1} />
-              </div>
+              </a>
               <div className="shrink-0 px-2 sm:px-3 text-center">
                 {m.score1 !== undefined && m.score2 !== undefined ? (
                   <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
@@ -2181,7 +2205,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </span>
                 )}
               </div>
-              <div className="flex items-center justify-start gap-2 min-w-0">
+              <a
+                href={teamProfileHash(m.team2, m.game)}
+                className="flex items-center justify-start gap-2 min-w-0 transition-opacity hover:opacity-85"
+              >
                 <TeamMark logo={m.team2Logo} name={m.team2} />
                 <bdi
                   dir="auto"
@@ -2189,7 +2216,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 >
                   {m.team2}
                 </bdi>
-              </div>
+              </a>
             </div>
             <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
               {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
