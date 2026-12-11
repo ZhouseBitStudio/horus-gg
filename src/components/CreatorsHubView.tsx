@@ -1679,7 +1679,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   : 'No matches match your filter.'}
               </div>
             ) : (
-              <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)', minHeight: activeList.length < 4 ? 'clamp(220px, 34vh, 320px)' : undefined }}>
                 {activeList.map((m) => (
                   <button
                     key={m.id}
@@ -1725,6 +1725,21 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   </button>
                 ))}
+                {activeList.length < 4 && (
+                  <div className="py-3 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {matchSubTab === 'live'
+                      ? lang === 'ar'
+                        ? `هذه كل المباريات المباشرة الآن — القادمة فيها ${upList.length} مباراة، والنتائج السابقة ${resList.length}.`
+                        : `That is every live match right now — ${upList.length} upcoming and ${resList.length} past results sit in their own tabs.`
+                      : matchSubTab === 'upcoming'
+                        ? lang === 'ar'
+                          ? `هذه كل المباريات القادمة المتاحة لهذه اللعبة حتى الآن — المباشر الآن ${liveList.length}، والنتائج ${resList.length}.`
+                          : `That is every upcoming match published for this game so far — ${liveList.length} live and ${resList.length} past results sit in their own tabs.`
+                        : lang === 'ar'
+                          ? `هذه كل النتائج المتاحة لهذه اللعبة حتى الآن — المباشر الآن ${liveList.length}، والقادمة ${upList.length}.`
+                          : `That is every result available for this game so far — ${liveList.length} live and ${upList.length} upcoming sit in their own tabs.`}
+                  </div>
+                )}
               </div>
             )}
 
