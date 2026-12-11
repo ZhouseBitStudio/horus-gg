@@ -1041,12 +1041,20 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                   <span>LIVE ({liveCount})</span>
                 </span>
+              ) : active ? (
+                <span
+                  className="h-8 px-3 rounded-full text-xs font-black shrink-0 inline-flex items-center gap-1.5"
+                  style={{ backgroundColor: g.color, color: '#010a13' }}
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  <span>{lang === 'ar' ? 'محددة' : 'Selected'}</span>
+                </span>
               ) : (
                 <span
-                  className="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"
-                  style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+                  className="h-8 px-3 rounded-full text-xs font-bold shrink-0 inline-flex items-center border"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                 >
-                  {active ? (lang === 'ar' ? 'محددة' : 'Selected') : (lang === 'ar' ? 'اختر' : 'Select')}
+                  {lang === 'ar' ? 'اختر' : 'Select'}
                 </span>
               )}
             </button>
