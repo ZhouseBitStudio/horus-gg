@@ -22,7 +22,7 @@ export const LEAKS_DATA: LeakItem[] = [
     titleAr: 'تحديث "League Next / New Dawn" — أكبر تغيير في تاريخ لول بي سي',
     titleEn: 'League Next / New Dawn — Massive 2027 Overhaul',
     summaryAr:
-      'تحديث جذري للعبة (وليس League 2) يشمل إعادة بناء الـ Client بالكامل، تحديث بصري لخريطة Summoner\'s Rift، نظام رتب Ranked Rush، وتجديد نظام الرونز والأيتمز.',
+      'تحديث جذري للعبة (وليس League 2) يشمل إعادة بناء الـ Client بالكامل، تحديث بصري لخريطة Summoner\'s Rift، نظام رتب Ranked Rush، وتجديد نظام الرونز والأدوات.',
     summaryEn:
       'Foundational overhaul featuring a rebuilt client, Summoner\'s Rift visual update, Ranked Rush reset, and reworked runes & items.',
     highlightsAr: [
