@@ -17,15 +17,17 @@ function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-
   const worst = live.counteredBy[0];
   if (game === 'wild-rift') {
     const counters = CHAMPION_DATA_META.wildRiftCounters;
-    const list = live.counteredBy.map((m) => m.id);
+    // Champion ids come as slugs ("LeeSin"); show them as names ("Lee Sin").
+    const disp = (id: string) => id.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+    const list = live.counteredBy.map((m) => disp(m.id));
     if (!list.length) {
       return {
-        ar: `أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)}) لا تسجل أبطالاً محددين يتغلبون على ${iso(champId)}، فلم تُعرض قائمة مخترعة.`,
+        ar: `أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)}) لا تسجل أبطالاً محددين يتغلبون على ${iso(disp(champId))}، فلم تُعرض قائمة مخترعة.`,
         en: `${counters.source} (patch ${counters.patch}) does not list specific champions that beat ${champId}, so none are shown rather than invented.`,
       };
     }
     return {
-      ar: `وفق أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)})، يخسر ${iso(champId)} أمام ${list.map(iso).join(' و ')}.`,
+      ar: `وفق أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)})، يخسر ${iso(disp(champId))} أمام ${list.map(iso).join(' و ')}.`,
       en: `Per ${counters.source} measured matchups (patch ${counters.patch}), ${champId} is countered by ${list.join(', ')}.`,
     };
   }
