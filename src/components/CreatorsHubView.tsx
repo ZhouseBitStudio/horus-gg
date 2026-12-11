@@ -31,24 +31,37 @@ import {
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 
-const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => (
-  <span
-    className="relative shrink-0 inline-flex items-center justify-center rounded-[2px]"
-    style={{ width: 20, height: 20, backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)' }}
-  >
-    <span className="absolute w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--text-secondary)' }} />
-    {logo && (
-      <img
-        src={logo}
-        alt={name}
-        className="relative w-[15px] h-[15px] object-contain"
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.display = 'none';
-        }}
-      />
-    )}
-  </span>
-);
+const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => {
+  const [failed, setFailed] = React.useState(false);
+  const initials = (name || '')
+    .replace(/[^\p{L}\p{N} ]+/gu, ' ')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0] || '')
+    .join('')
+    .toUpperCase();
+  const showLogo = Boolean(logo) && !failed;
+  return (
+    <span
+      className="relative shrink-0 inline-flex items-center justify-center rounded-[2px] overflow-hidden"
+      style={{ width: 20, height: 20, backgroundColor: 'rgba(127,127,127,0.12)', border: '1px solid var(--border-subtle)' }}
+    >
+      {showLogo ? (
+        <img
+          src={logo}
+          alt={name}
+          className="w-[16px] h-[16px] object-contain"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="text-[9px] font-bold leading-none" style={{ color: 'var(--text-secondary)' }}>
+          {initials || '?'}
+        </span>
+      )}
+    </span>
+  );
+};
 
 interface CreatorsHubViewProps {
   mode?: 'esports' | 'streamers';
