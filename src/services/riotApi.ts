@@ -626,6 +626,30 @@ export async function fetchTwitchLiveStreams(): Promise<{
   }
 }
 
+// Key-free Twitch live check: the channel page itself says whether it is live, so
+// the badge works even when the Twitch API credentials are not configured.
+export async function fetchTwitchOpenLiveStreams(
+  logins: string[]
+): Promise<Record<string, LiveTwitchStreamInfo>> {
+  const list = [...new Set(logins.filter(Boolean).map((l) => l.toLowerCase()))];
+  if (list.length === 0) return {};
+  const out: Record<string, LiveTwitchStreamInfo> = {};
+  for (let i = 0; i < list.length; i += 20) {
+    const chunk = list.slice(i, i + 20);
+    try {
+      const res = await fetch(`/api/twitch-live-open?slugs=${encodeURIComponent(chunk.join(','))}`);
+      if (!res.ok) continue;
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) continue;
+      const data = await res.json();
+      Object.assign(out, (data.liveMap || {}) as Record<string, LiveTwitchStreamInfo>);
+    } catch {
+      // keep the chunks that worked
+    }
+  }
+  return out;
+}
+
 // YouTube live status comes from the channel's own /live page, read server-side by
 // the worker. Handles are batched because each check pulls one page.
 export async function fetchYouTubeLiveStreams(
