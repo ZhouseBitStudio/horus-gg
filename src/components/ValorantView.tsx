@@ -231,7 +231,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         </div>
 
         <div
-          className="flex flex-wrap items-center gap-1 p-1.5 rounded-2xl border self-start max-w-full"
+          className="grid grid-cols-2 sm:grid-cols-3 gap-1 p-1.5 rounded-2xl border self-start w-full max-w-md"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
         >
           {[
@@ -247,7 +247,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setSubTab(tab.id as typeof subTab)}
-                className="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all"
+                className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-all"
                 style={{
                   backgroundColor: active ? '#ff4655' : 'transparent',
                   color: active ? '#ffffff' : 'var(--text-secondary)',
@@ -348,14 +348,14 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
                     <div className="absolute bottom-0 inset-x-0 p-3 z-10">
                       <div className="flex items-center justify-between gap-1">
-                        <div className="font-extrabold text-base text-white truncate">{agent.displayName}</div>
+                        <div className="font-extrabold text-base text-white break-words">{agent.displayName}</div>
                         <span className="text-[9px] px-1.5 py-0.5 rounded font-bold bg-[#ff4655]/25 text-[#ff6b77] shrink-0">
                           Valorant
                         </span>
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">
-                        {meta ? meta.releaseEpisode : agent.role?.displayName || 'Valorant Agent'}
-                      </div>
+                      {meta?.releaseEpisode && (
+                        <div className="text-[10px] text-slate-400 mt-0.5">{meta.releaseEpisode}</div>
+                      )}
                     </div>
                   </button>
                 );
