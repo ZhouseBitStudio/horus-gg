@@ -130,7 +130,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     prizePool: 'US$5,000,000',
     teamsCount: 17,
     winner: 'T1',
-    winnerLogo: '/avatars/t1.jpg',
+    winnerLogo: '/avatars/t1.webp',
     status: 'partial',
     lastVerified: '2026-12-11',
     notesAr: 'حافظ فريق T1 الكوري على لقبه العالمي في 2025، وحصل Gumayusi على جائزة Finals MVP.',
@@ -165,7 +165,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     prizePool: '$2,225,000',
     teamsCount: 20,
     winner: 'T1',
-    winnerLogo: '/avatars/t1.jpg',
+    winnerLogo: '/avatars/t1.webp',
     runnerUp: 'Bilibili Gaming (BLG)',
     score: '3 - 2',
     status: 'complete',
@@ -202,7 +202,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2026',
     location: 'MENA Region',
     winner: 'Anubis Gaming',
-    winnerLogo: '/avatars/anubis.jpg',
+    winnerLogo: '/avatars/anubis.webp',
     notesAr: 'سيطر فريق Anubis Gaming المصري على بطولتي Spring و Summer 2026، بينما فاز FN Esports ببطولة Winter 2026.',
     notesEn: 'Anubis Gaming won both Spring & Summer 2026 splits; FN Esports won Winter 2026.',
     coach: 'DivineOne (Jason Annel Quibin)',
@@ -230,7 +230,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2025',
     location: 'MENA Region',
     winner: 'Geekay Esports',
-    winnerLogo: '/avatars/geekay.jpg',
+    winnerLogo: '/avatars/geekay.webp',
     notesAr: 'هيمن فريق Geekay Esports على جميع بطولات الدوري العربي في 2025 (Winter, Spring, Summer) و2024 Summer.',
     notesEn: 'Geekay Esports swept all three 2025 Arabian League splits (Winter, Spring, Summer).',
     roster: [
@@ -257,7 +257,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2024',
     location: 'MENA Region',
     winner: 'Nigma Galaxy MENA',
-    winnerLogo: '/avatars/nigma.jpg',
+    winnerLogo: '/avatars/nigma.webp',
     notesAr: 'فاز فريق Nigma Galaxy ببطولة الربيع 2024 قبل انتقال السيطرة إلى Geekay في الصيف.',
     notesEn: 'Nigma Galaxy MENA captured the 2024 Spring title.',
     roster: [
@@ -289,7 +289,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     location: 'Shanghai, China',
     prizePool: 'US$2,250,000',
     winner: 'LOUD',
-    winnerLogo: '/avatars/loud.jpg',
+    winnerLogo: '/avatars/loud.webp',
     notesAr: 'توج فريق LOUD البرازيلي ببطولة العالم في شنغهاي 2026 بتشكيلة شابة جديدة.',
     notesEn: 'LOUD won VALORANT Champions 2026 in Shanghai with their refreshed Americas roster.',
     roster: [
@@ -316,7 +316,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2025',
     location: 'Paris, France',
     winner: 'NRG',
-    winnerLogo: '/avatars/nrg.jpg',
+    winnerLogo: '/avatars/nrg.webp',
     notesAr: 'فاز فريق NRG الأمريكي ببطولة العالم 2025 في باريس بقيادة FNS و Ethan.',
     notesEn: 'NRG lifted the VALORANT Champions 2025 trophy in Paris.',
     roster: [
@@ -374,7 +374,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2025',
     location: 'MENA LAN Finals',
     winner: 'Twisted Minds',
-    winnerLogo: '/avatars/twisted.jpg',
+    winnerLogo: '/avatars/twisted.webp',
     notesAr: 'فاز فريق Twisted Minds بلقب Stage 2 وبطولة Resilience LAN Finals في 2025، ونافس بقوة في Saudi eLeague.',
     notesEn: 'Twisted Minds won Stage 2 and the 2025 MENA Resilience LAN Finals.',
     roster: [
@@ -401,7 +401,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2024',
     location: 'MENA LAN Finals (July 2024)',
     winner: 'Team Falcons',
-    winnerLogo: '/avatars/falcons.jpg',
+    winnerLogo: '/avatars/falcons.webp',
     runnerUp: 'R8 Esports',
     score: '3 - 2',
     notesAr: 'حسم Team Falcons نهائي المينا 3-2 أمام R8 Esports في واحدة من أقوى النهائيات العربية.',
@@ -604,7 +604,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     prizePool: '€40,000+',
     teamsCount: 16,
     winner: 'Los Ratones',
-    winnerLogo: '/avatars/losratones.jpg',
+    winnerLogo: '/avatars/losratones.webp',
     runnerUp: 'Ici Japon Corp',
     score: '3 - 0',
     status: 'complete',
@@ -748,4 +748,4 @@ export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENT
     }
   }
   return errors;
-       }
+}
