@@ -48,8 +48,8 @@ const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => 
         <img src={logo} alt={name} className="w-[18px] h-[18px] object-contain" onError={() => setFailed(true)} />
       ) : (
         <span
-          className="inline-flex items-center justify-center rounded-[3px] text-[9px] font-bold leading-none"
-          style={{ width: 18, height: 18, backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+          className="inline-flex items-center justify-center rounded-full text-[8px] font-bold leading-none tracking-tight"
+          style={{ width: 18, height: 18, border: '1px solid var(--border-strong)', color: 'var(--text-primary)' }}
         >
           {initials || '?'}
         </span>
@@ -1649,7 +1649,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             onClick={() => setSelectedMatch(m)}
             className="w-full py-2.5 text-start cursor-pointer hover:opacity-80 transition-opacity"
           >
-            <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto_minmax(0,1fr)] items-center gap-x-2 sm:gap-x-2.5">
+            <div className="grid items-center gap-x-2 justify-center" style={{ gridTemplateColumns: 'minmax(0, clamp(90px, 20vw, 230px)) auto auto auto minmax(0, clamp(90px, 20vw, 230px))' }}>
               <bdi
                 dir="auto"
                 className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-end ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}
