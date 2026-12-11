@@ -1,3 +1,0 @@
-    counteredBy: [{ id: 'Jhin', wr: 43.5 }, { id: 'Twitch', wr: 45.0 }, { id: 'Nasus', wr: 45.2 }],
-  },
-};
