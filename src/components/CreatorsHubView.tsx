@@ -1227,10 +1227,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           activeGame === 'lol-pc' ? '#c8aa6e' : activeGame === 'valorant' ? '#ff4655' : '#38bdf8';
 
         const gameTournaments = filteredTournaments.filter((t) => t.game === activeGame);
-        const activeTournament =
-          gameTournaments.find((t) => t.id === selectedTournamentId) ||
-          gameTournaments[0] ||
-          null;
+        // The list stands on its own now: a tournament's detail only appears when
+        // its own route is open, never as a side panel that bloats the list.
+        const activeTournament = gameTournaments.find((t) => t.id === selectedTournamentId) || null;
 
         const editionMatches = activeTournament?.matches || [];
 
@@ -1239,7 +1238,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {/* Tournaments List + Edition Detail Panel */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left: Clean Game Tournaments List */}
-              <div className="lg:col-span-5 riot-panel overflow-hidden">
+              <div className={`${activeTournament ? 'lg:col-span-5' : 'lg:col-span-12'} riot-panel overflow-hidden`}>
                 <div
                   className="px-4 py-3 border-b text-xs font-extrabold flex items-center justify-between"
                   style={{ borderColor: 'var(--border-subtle)', color: gameColor }}
@@ -1252,7 +1251,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <span>{gameTournaments.length}</span>
                 </div>
 
-                <div className="max-h-[340px] lg:max-h-[640px] overflow-y-auto divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+                <div
+                  className={`${activeTournament ? 'max-h-[340px] lg:max-h-[640px] overflow-y-auto' : ''} divide-y`}
+                  style={{ borderColor: 'var(--border-subtle)' }}
+                >
                   {gameTournaments.map((t) => {
                     const isSelected = activeTournament?.id === t.id;
                     const isFav = savedIds.includes(t.id);
