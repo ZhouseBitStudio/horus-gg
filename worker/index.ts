@@ -1093,6 +1093,14 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       (loose ? VLR_TEAM_MAP.find((t) => looseKey(t.name) === loose) : undefined);
     return vlrHit?.logo;
   };
+  // A fixture only exists once both teams are real. Feeds carry bracket slots
+  // named TBD / TBA / "-" and those are not matches yet.
+  const PLACEHOLDER_TEAM = /^(tbd|tba|tbc|-+|\?+)$/i;
+  const isRealFixture = (m: MatchEntry): boolean =>
+    Boolean(m.team1 && m.team2) &&
+    !PLACEHOLDER_TEAM.test(m.team1.trim()) &&
+    !PLACEHOLDER_TEAM.test(m.team2.trim());
+
   const withCrest = (m: MatchEntry): MatchEntry => {
     const secure = (u?: string) => (u ? u.replace(/^http:\/\//i, 'https://') : undefined);
     return {
@@ -1324,9 +1332,9 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     return jsonResponse(
       {
         ok: true,
-        live: live.map(withCrest),
-        upcoming: upcoming.map(withCrest),
-        results: results.map(withCrest),
+        live: live.filter(isRealFixture).map(withCrest),
+        upcoming: upcoming.filter(isRealFixture).map(withCrest),
+        results: results.filter(isRealFixture).map(withCrest),
         updatedAt: new Date().toISOString(),
       },
       'public, s-maxage=60, stale-while-revalidate=180'
