@@ -1166,34 +1166,9 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     !PLACEHOLDER_TEAM.test(m.team1.trim()) &&
     !PLACEHOLDER_TEAM.test(m.team2.trim());
 
-  // Teams the committed map does not list are resolved from GRID once and then
-  // served from the edge cache, so a VALORANT org still shows its real crest.
-  const unresolved = new Set<string>();
-  for (const m of [...live, ...upcoming, ...results]) {
-    if (!m.team1Logo && !teamCrest(m.team1)) unresolved.add(m.team1);
-    if (!m.team2Logo && !teamCrest(m.team2)) unresolved.add(m.team2);
-  }
-  // TEMPORARY probe: reports what GRID answers for one missing crest so the
-  // lookup can be verified from the outside. Removed in the next commit.
-  let crestProbe: Record<string, unknown> | undefined;
-  if (unresolved.size) {
-    const probeName = [...unresolved][0];
-    const escapedProbe = probeName.replace(/["\\]/g, '');
-    const probeRes = await gridCentral<unknown>(env, `query{teams(first:20, filter:{name:{contains:"${escapedProbe}"}}){edges{node{name logoUrl}}}}`);
-    crestProbe = {
-      name: probeName,
-      hasKey: Boolean(env.GRID_API_KEY),
-      result: probeRes === null ? 'null' : JSON.stringify(probeRes).slice(0, 500),
-    };
-  }
-
+  // Filled below, once every row is known, and read by withCrest when the rows
+  // are mapped. Declared here so the mapping function can close over it.
   const gridCrests = new Map<string, string>();
-  await Promise.all(
-    [...unresolved].slice(0, 16).map(async (name) => {
-      const logo = await gridTeamCrest(env, name);
-      if (logo) gridCrests.set(name, logo);
-    })
-  );
 
   const withCrest = (m: MatchEntry): MatchEntry => {
     const secure = (u?: string) => (u ? u.replace(/^http:\/\//i, 'https://') : undefined);
@@ -1422,6 +1397,34 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
         source: 'grid',
       });
     }
+
+  // Teams the committed map does not list are resolved from GRID once and then
+  // served from the edge cache, so a VALORANT org still shows its real crest.
+  const unresolved = new Set<string>();
+  for (const m of [...live, ...upcoming, ...results]) {
+    if (!m.team1Logo && !teamCrest(m.team1)) unresolved.add(m.team1);
+    if (!m.team2Logo && !teamCrest(m.team2)) unresolved.add(m.team2);
+  }
+  // TEMPORARY probe: reports what GRID answers for one missing crest so the
+  // lookup can be verified from the outside. Removed in the next commit.
+  let crestProbe: Record<string, unknown> | undefined;
+  if (unresolved.size) {
+    const probeName = [...unresolved][0];
+    const escapedProbe = probeName.replace(/["\\]/g, '');
+    const probeRes = await gridCentral<unknown>(env, `query{teams(first:20, filter:{name:{contains:"${escapedProbe}"}}){edges{node{name logoUrl}}}}`);
+    crestProbe = {
+      name: probeName,
+      hasKey: Boolean(env.GRID_API_KEY),
+      result: probeRes === null ? 'null' : JSON.stringify(probeRes).slice(0, 500),
+    };
+  }
+
+  await Promise.all(
+    [...unresolved].slice(0, 16).map(async (name) => {
+      const logo = await gridTeamCrest(env, name);
+      if (logo) gridCrests.set(name, logo);
+    })
+  );
 
     return jsonResponse(
       {
