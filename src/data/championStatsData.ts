@@ -13,16 +13,17 @@ function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-
   const best = live.strongAgainst[0];
   const worst = live.counteredBy[0];
   if (game === 'wild-rift') {
+    const counters = CHAMPION_DATA_META.wildRiftCounters;
     const list = live.counteredBy.map((m) => m.id);
     if (!list.length) {
       return {
-        ar: `مصدر ${meta.source} (باتش ${meta.patch}) مابيسجلش أبطال محددة بتغلب ${champId}، فمفيش قايمة مخترعة هنا.`,
-        en: `${meta.source} (patch ${meta.patch}) does not list specific champions that beat ${champId}, so none are shown rather than invented.`,
+        ar: `مصدر ${counters.source} (باتش ${counters.patch}) مابيسجلش أبطال محددة بتغلب ${champId}، فمفيش قايمة مخترعة هنا.`,
+        en: `${counters.source} (patch ${counters.patch}) does not list specific champions that beat ${champId}, so none are shown rather than invented.`,
       };
     }
     return {
-      ar: `حسب دليل ${meta.source} (باتش ${meta.patch})، ${champId} بيتغلب من ${list.join(' و ')}.`,
-      en: `Per the ${meta.source} guide (patch ${meta.patch}), ${champId} is countered by ${list.join(', ')}.`,
+      ar: `حسب أرقام ${counters.source} (باتش ${counters.patch})، ${champId} بيتغلب من ${list.join(' و ')}.`,
+      en: `Per ${counters.source} measured matchups (patch ${counters.patch}), ${champId} is countered by ${list.join(', ')}.`,
     };
   }
   const partsEn: string[] = [];
