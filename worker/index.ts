@@ -23,7 +23,7 @@ const DEFAULT_TWITCH_LOGINS = [
   'gustavosacy', 'kyedae', 'loltyler1', 'lol_nemesis', 'rekkles', 'drututt',
   'alois_nl', 'azzapp', 'keshaeuw', 'snowar12', 'maged_lol', 'helldemon_lol',
   'faresgaming500', 'mrzar3a', 'daddyadly', 'jskillz_lol', 'datturaz',
-  'rin_ad', 'omaraminz', 'tunavalo', 'spyzera', 'abdelhadi2k', 'meroxii',
+  'rin_ad', 'omaraminz', 'tunavalo', 'spyzera', 'meroxii',
   'xweebmaster', 'shadowza', 'itzstu4rt',
 ];
 
@@ -377,18 +377,29 @@ export default {
 
     if (pathname.startsWith('/vlr-api/')) {
       const targetPath = pathname.replace(/^\/vlr-api/, '') + url.search;
-      const upstream = await fetch(`https://vlrggapi.vercel.app${targetPath}`, {
-        headers: { Accept: 'application/json' },
-      });
-      return withSecurityHeaders(
-        new Response(upstream.body, {
-          status: upstream.status,
-          headers: {
-            'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
-            'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
-          },
-        })
-      );
+      try {
+        const upstream = await fetch(`https://vlrggapi.vercel.app${targetPath}`, {
+          headers: { Accept: 'application/json' },
+        });
+        if (!upstream.ok) {
+          return withSecurityHeaders(
+            jsonResponse({ data: { segments: [] }, ok: false }, 'public, max-age=30', 200)
+          );
+        }
+        return withSecurityHeaders(
+          new Response(upstream.body, {
+            status: upstream.status,
+            headers: {
+              'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
+              'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
+            },
+          })
+        );
+      } catch {
+        return withSecurityHeaders(
+          jsonResponse({ data: { segments: [] }, ok: false }, 'public, max-age=30', 200)
+        );
+      }
     }
 
     if (pathname.startsWith('/assets/')) {
