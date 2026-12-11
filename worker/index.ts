@@ -997,6 +997,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
           node?: {
             id?: string;
             startTimeScheduled?: string;
+            title?: { name?: string };
             tournament?: { name?: string };
             teams?: Array<{ baseInfo?: { name?: string } }>;
           };
@@ -1004,12 +1005,17 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       };
     }>(
       env,
-      `query{allSeries(first:40, filter:{startTimeScheduled:{gte:"${new Date().toISOString()}", lte:"${new Date(Date.now() + 7 * 86400000).toISOString()}"}}){edges{node{id startTimeScheduled tournament{name} teams{baseInfo{name}}}}}}`
+      `query{allSeries(first:40, filter:{startTimeScheduled:{gte:"${new Date().toISOString()}", lte:"${new Date(Date.now() + 7 * 86400000).toISOString()}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{name}}}}}}`
     );
     const seenLolMatches = new Set(upcoming.filter((m) => m.game === 'lol-pc').map((m) => `${gridTitleKey(m.team1)}|${gridTitleKey(m.team2)}`));
     for (const edge of gridSeries?.allSeries?.edges || []) {
       const node = edge?.node;
-      const names = (node?.teams || []).map((t) => t?.baseInfo?.name).filter((n): n is string => Boolean(n));
+      // Central Data mixes both titles, so keep only League of Legends here and
+      // drop undecided bracket slots (TBD placeholders are not a fixture yet).
+      if (node?.title?.name !== 'League of Legends') continue;
+      const names = (node?.teams || [])
+        .map((t) => t?.baseInfo?.name?.trim())
+        .filter((n): n is string => Boolean(n) && !/^tbd/i.test(n as string));
       if (names.length < 2 || !node?.startTimeScheduled) continue;
       if (GRID_TEST_ROW.test(node?.tournament?.name || '')) continue;
       const key = `${gridTitleKey(names[0])}|${gridTitleKey(names[1])}`;
@@ -1023,7 +1029,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
         id: `grid-series-${node?.id || key}`,
         status: 'upcoming',
         game: 'lol-pc',
-        event: node?.tournament?.name || 'LoL Esports',
+        event: (node?.tournament?.name || 'LoL Esports').replace(/\s*\([^)]*\)\s*$/, ''),
         team1: names[0],
         team2: names[1],
         timeLabel: formattedTime,
