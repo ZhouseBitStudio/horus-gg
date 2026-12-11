@@ -3,19 +3,30 @@
 
 Sources
   LoL PC    : lolalytics.com  (/lol/<champion>/build/ and /lol/<champion>/counters/)
-              Emerald+ bracket. Core items, boots, keystone, starting items, summoner
-              spells, and measured win rate per matchup (top 4 / bottom 4).
+              Emerald+ bracket. The build page renders two panels; this script reads
+              the "Most Common Build" panel, not the default "Highest Win Build" one,
+              because the highest-win panel is a low-sample, off-meta selection that
+              disagrees with what people actually build. From that panel it takes the
+              core items, boots, starting items, keystone and summoner spells.
+              The champion win rate is LoLalytics' "Game Avg WR" figure rather than the
+              headline per-player-tier win rate, which runs ~1.7pp above what op.gg and
+              u.gg show for the same champion.
+              The counters page gives a measured win rate per matchup (top 4 / bottom 4).
+              A champion whose most-common build has no boots gets them from op.gg.
   Wild Rift : wildriftfire.com/guide/<champion>
-              Items, boots, runes, spells, and the guide's "Countered By" list.
-              WildRiftFire publishes one direction only, so "strong against" is the
-              inverse of the countered-by relation across every guide.
+              Items, boots, runes and spells.
+              wrstats.app/en/champions/<champion> gives measured matchup win rates
+              (strongest / weakest opponents). A champion WRstats publishes no matchup
+              data for gets no counter list at all: the guide's "countered by" list is
+              editorial, so it is never used as a stand-in and nothing is derived.
 
 Usage
   python3 scripts/scrape-champion-data.py            # scrape everything (a few minutes)
   python3 scripts/scrape-champion-data.py --emit     # rebuild the TS file from the cache
 
-The raw scrape is cached under .cache/champion-scrape/ so re-emitting is cheap.
-Nothing here invents a value: a field the source does not publish is left out.
+The raw scrape is cached under .cache/champion-scrape/ so re-emitting is cheap and an
+interrupted run resumes where it stopped. Nothing here invents a value: a field the
+source does not publish is left out.
 """
 
 import argparse
@@ -24,6 +35,8 @@ import html as html_lib
 import json
 import os
 import re
+import shutil
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -39,51 +52,130 @@ WR_ALIAS = {
     'lee-sin': 'LeeSin', 'master-yi': 'MasterYi', 'miss-fortune': 'MissFortune',
     'twisted-fate': 'TwistedFate', 'xin-zhao': 'XinZhao', 'aurelion-sol': 'AurelionSol',
 }
+# WildRiftFire guide slugs that differ from the site's own Wild Rift slugs.
+WR_GUIDE_ALIAS = {'nunu-and-willump': 'nunu-amp-willump'}
+# WRstats slugs that differ from the site's own Wild Rift slugs.
+WRSTATS_ALIAS = {'nunu-amp-willump': 'nunu-and-willump', 'renata-glasc': 'renata',
+                 'wukong': 'wukong', 'monkey-king': 'wukong'}
 ITEM_ALIAS = {'staffofflowingwater': 'staffofflowingwaters'}
+SPELL_BY_ID = {
+    1: 'SummonerBoost', 3: 'SummonerExhaust', 4: 'SummonerFlash', 6: 'SummonerHaste',
+    7: 'SummonerHeal', 11: 'SummonerSmite', 12: 'SummonerTeleport', 13: 'SummonerMana',
+    14: 'SummonerDot', 21: 'SummonerBarrier', 32: 'SummonerSnowball',
+}
 SPELL_MAP = {
     'Flash': 'SummonerFlash', 'Ignite': 'SummonerDot', 'Teleport': 'SummonerTeleport',
     'Heal': 'SummonerHeal', 'Barrier': 'SummonerBarrier', 'Exhaust': 'SummonerExhaust',
     'Ghost': 'SummonerHaste', 'Cleanse': 'SummonerBoost', 'Smite': 'SummonerSmite',
 }
 BOOT_RE = re.compile(r'(Shoes|Greaves|Boots|Treads|Steelcaps|Lucidity|Sneakers)', re.I)
-LOL_LABELS = ['Skill Priority', 'Summoner Spells', 'Skill Order', 'Primary Runes', 'Secondary',
-              'Stat Mods', 'Starting Items', 'Core Build', 'Item 4', 'Item 5', 'Item 6']
+QWIK_RE = re.compile(r'<script type="qwik/json">(.*?)</script>', re.S)
+GAME_AVG_RE = re.compile(r'([\d.]+)(?:<!--[^>]*-->)?%</div><div class="text-xs[^>]*">Game Avg WR')
 CNT_ROW = re.compile(r'\|([^|]+?)\|([\d.]+)\|%\|VS\|\u0394\|1\|[^|]*\|\s*\u2022\s*\|'
                      r'\u0394\|2\|[^|]*\|([\d.]+)\|%\|VS\|([\d,]+) Games\|')
 WR_JUNK = ('Item Build', 'Spells & Runes', 'Situational Items', 'is Countered By',
            'Synergizes With', 'Skill Order', 'Abilities', 'How to play', 'Statistics')
+WRSTATS_ROW = re.compile(r'aria-label="([^"]+?) wins ([\d.]+)% of matches against ([^"]+?)"')
 
 
 def norm(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
+class _Redirect308(urllib.request.HTTPRedirectHandler):
+    """Follow 308 redirects too (urllib only knows 301/302/303/307 before 3.11)."""
+
+    http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
+
+
+OPENER = urllib.request.build_opener(_Redirect308)
+
+
+CURL = shutil.which('curl')
+
+
 def fetch(url, tries=3):
+    """Fetch a page. curl when it is installed (some of these sites reject urllib's
+    TLS fingerprint), urllib otherwise."""
     for attempt in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA,
-                                                       'Accept-Language': 'en-US,en;q=0.9'})
-            with urllib.request.urlopen(req, timeout=40) as r:
-                return r.read().decode('utf-8', 'ignore')
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return None
-            time.sleep(2 + 2 * attempt)
-        except Exception:
-            time.sleep(2 + 2 * attempt)
+        if CURL:
+            p = subprocess.run([CURL, '-sL', '--compressed', '-A', UA,
+                                '-H', 'Accept-Language: en-US,en;q=0.9',
+                                '--max-time', '40', url], capture_output=True)
+            if p.returncode == 0 and len(p.stdout) > 1000:
+                return p.stdout.decode('utf-8', 'ignore')
+        else:
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': UA,
+                                                           'Accept-Language': 'en-US,en;q=0.9'})
+                with OPENER.open(req, timeout=40) as r:
+                    return r.read().decode('utf-8', 'ignore')
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    return None
+            except Exception:
+                pass
+        time.sleep(1 + attempt)
     return None
 
 
-def cached(kind, slug, url):
-    os.makedirs(os.path.join(CACHE, kind), exist_ok=True)
-    path = os.path.join(CACHE, kind, slug + '.html')
-    if os.path.exists(path):
+def cache_path(kind, slug):
+    return os.path.join(CACHE, kind, slug + '.html')
+
+
+def cached(kind, slug, url, allow_fetch=True):
+    path = cache_path(kind, slug)
+    if os.path.exists(path) and os.path.getsize(path) > 1000:
         return open(path, encoding='utf-8', errors='ignore').read()
+    if not allow_fetch:
+        return None
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     body = fetch(url)
-    if body:
-        open(path, 'w', encoding='utf-8').write(body)
-    time.sleep(0.5)
-    return body
+    if body and len(body) > 1000:
+        tmp = path + '.part'
+        with open(tmp, 'w', encoding='utf-8') as fh:
+            fh.write(body)
+        os.replace(tmp, path)
+        return body
+    return None
+
+
+def prefetch(jobs, workers=5):
+    """Fill the cache for (kind, slug, url) jobs, concurrently. Returns how many were fetched."""
+    seen, unique = set(), []
+    for job in jobs:
+        key = (job[0], job[1])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(job)
+    missing = [j for j in unique
+               if not (os.path.exists(cache_path(j[0], j[1]))
+                       and os.path.getsize(cache_path(j[0], j[1])) > 1000)]
+    for kind, slug, _url in missing:
+        os.makedirs(os.path.join(CACHE, kind), exist_ok=True)
+
+    def one(job):
+        kind, slug, url = job
+        try:
+            body = fetch(url)
+            if body and len(body) > 1000:
+                tmp = cache_path(kind, slug) + '.part'
+                with open(tmp, 'w', encoding='utf-8') as fh:
+                    fh.write(body)
+                os.replace(tmp, cache_path(kind, slug))
+                return True
+        except Exception as e:
+            print('fetch failed', kind, slug, e)
+        return False
+
+    if not missing:
+        return 0
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        done = sum(1 for ok in pool.map(one, missing) if ok)
+    time.sleep(0.2)
+    return done
 
 
 def text_of(h):
@@ -94,33 +186,64 @@ def text_of(h):
     return html_lib.unescape(t)
 
 
-def imgs(seg):
-    out = []
-    for m in re.finditer(r'<img[^>]*?src="([^"]+)"[^>]*?alt="([^"]*)"', seg):
-        iid = re.search(r'/(\d+)\.webp', m.group(1))
-        out.append((html_lib.unescape(m.group(2)), iid.group(1) if iid else ''))
-    return out
+class QwikState:
+    """Resolves the id references inside LoLalytics' Qwik serialized state."""
+
+    def __init__(self, objs):
+        self.objs = objs
+
+    def get(self, ref, depth=0):
+        if depth > 14:
+            return ref
+        if isinstance(ref, str) and re.fullmatch(r'[0-9a-z]{1,5}', ref):
+            i = int(ref, 36)
+            if i < len(self.objs):
+                return self.get(self.objs[i], depth + 1)
+            return ref
+        if isinstance(ref, list):
+            return [self.get(x, depth + 1) for x in ref]
+        if isinstance(ref, dict):
+            return {k: self.get(v, depth + 1) for k, v in ref.items()}
+        return ref
 
 
-def lol_sections(h):
-    first = []
-    for lab in LOL_LABELS:
-        m = re.search(re.escape(lab), h)
-        if m:
-            first.append((m.start(), lab))
-    first.sort()
-    secs = {}
-    for k, (p, lab) in enumerate(first):
-        q = first[k + 1][0] if k + 1 < len(first) else p + 6000
-        secs[lab] = imgs(h[p:min(q, p + 6000)])
-    return secs
+def lol_build_state(h):
+    """Return (item_id -> name catalog, most-common build panel)."""
+    m = QWIK_RE.search(h)
+    if not m:
+        return {}, None
+    try:
+        objs = json.loads(m.group(1))['objs']
+    except Exception:
+        return {}, None
+    st = QwikState(objs)
+    catalog, pick = {}, None
+    for v in objs:
+        if not isinstance(v, dict):
+            continue
+        keys = list(v)[:5]
+        if len(v) > 200 and keys and all(re.fullmatch(r'\d{3,5}', k) for k in keys):
+            catalog = {k: st.get(x) for k, x in v.items()}
+        elif set(v) == {'pick', 'win'}:
+            cand = st.get(v['pick'])
+            if isinstance(cand, dict) and 'items' in cand and 'runes' in cand:
+                pick = cand
+    return catalog, pick
 
 
-def ddragon_champions():
+def ddragon():
     versions = json.loads(fetch('https://ddragon.leagueoflegends.com/api/versions.json'))
-    data = json.loads(fetch('https://ddragon.leagueoflegends.com/cdn/%s/data/en_US/champion.json'
-                            % versions[0]))['data']
-    return versions[0], data
+    ver = versions[0]
+    champs = json.loads(fetch('https://ddragon.leagueoflegends.com/cdn/%s/data/en_US/champion.json'
+                              % ver))['data']
+    runes = json.loads(fetch('https://ddragon.leagueoflegends.com/cdn/%s/data/en_US/runesReforged.json'
+                             % ver))
+    rune_names = {}
+    for tree in runes:
+        for slot in tree['slots']:
+            for r in slot['runes']:
+                rune_names[str(r['id'])] = r['name']
+    return ver, champs, rune_names
 
 
 def wr_item_catalog():
@@ -132,28 +255,115 @@ def wr_item_catalog():
     return catalog
 
 
-def scrape_lol(ids):
+OPGG_BUILD = 'https://www.op.gg/champions/%s/build?region=global&tier=emerald_plus'
+
+
+def opgg_boots(slug):
+    """Most-bought boots for a champion, from op.gg's boots table (cached only)."""
+    h = cached('opgg-boots', slug, OPGG_BUILD % slug, allow_fetch=False)
+    if not h:
+        return None
+    i = h.find('Boots')
+    if i < 0:
+        return None
+    seg = h[max(0, i - 2500):i + 4000]
+    for name in (html_lib.unescape(a) for a in re.findall(r'alt="([^"]{2,40})"', seg)):
+        if BOOT_RE.search(name):
+            return name
+    return None
+
+
+def scrape_lol(ids, rune_names, workers=5):
+    slugs = {cid: ('wukong' if cid == 'MonkeyKing' else cid.lower()) for cid in ids}
+    jobs = []
+    for cid in ids:
+        slug = slugs[cid]
+        jobs.append(('lol', slug, 'https://lolalytics.com/lol/%s/build/' % slug))
+        jobs.append(('lol-counters', slug, 'https://lolalytics.com/lol/%s/counters/' % slug))
+    print('lol: fetching', len(jobs), 'pages')
+    prefetch(jobs, workers)
     out = {}
     for cid in ids:
-        slug = 'wukong' if cid == 'MonkeyKing' else cid.lower()
-        build = cached('lol', slug, 'https://lolalytics.com/lol/%s/build/' % slug)
+        slug = slugs[cid]
+        build = cached('lol', slug, '', allow_fetch=False)
         if not build or 'win rate in Emerald' not in build:
             print('lol: no build page for', slug)
             continue
-        counters = cached('lol-counters', slug, 'https://lolalytics.com/lol/%s/counters/' % slug)
-        secs = lol_sections(build)
-        t = text_of(build)
-        rec = {'slug': slug, 'sections': {k: v for k, v in secs.items()}}
-        m = re.search(r'has a ([\d.]+)% win rate in Emerald\+ on Patch ([\d.]+)', t)
+        catalog, pick = lol_build_state(build)
+        if not pick:
+            print('lol: no most-common panel for', slug)
+            continue
+        counters = cached('lol-counters', slug, '', allow_fetch=False)
+        rec = {'slug': slug}
+        m = GAME_AVG_RE.search(build)
+        rec['winRate'] = float(m.group(1)) if m else None
+        m = re.search(r'win rate in Emerald\+ on Patch ([\d.]+)', build)
+        rec['patch'] = m.group(1) if m else None
+        m = re.search(r'rank (\d+) of (\d+) and graded (\S+) Tier', build)
         if m:
-            rec['winRate'] = float(m.group(1)); rec['patch'] = m.group(2)
-        m = re.search(r'rank (\d+) of (\d+) and graded (\S+) Tier', t)
-        if m:
-            rec['rank'] = int(m.group(1)); rec['tier'] = m.group(3)
-        rec['counters'] = [{'vs': html_lib.unescape(a), 'wr': float(b), 'games': int(d.replace(',', ''))}
+            rec['rank'] = int(m.group(1))
+            rec['tier'] = m.group(3)
+
+        def iname(x):
+            return catalog.get(str(x), '')
+
+        def item_ref(name, iid=None):
+            if not name:
+                return None
+            return {'id': str(iid if iid is not None else by_name.get(norm(name), '')), 'name': name}
+
+        by_name = {norm(v): k for k, v in catalog.items() if isinstance(v, str)}
+        items = pick['items']
+        core = [item_ref(iname(x), x) for x in (items.get('core') or {}).get('set') or []]
+        core = [c for c in core if c]
+        boots = next((c for c in core if BOOT_RE.search(c['name'])), None)
+        if not boots:
+            for key in ('item4', 'item5', 'item6'):
+                for e in items.get(key) or []:
+                    nm = iname(e.get('id'))
+                    if nm and BOOT_RE.search(nm):
+                        boots = item_ref(nm, e.get('id'))
+                        break
+                if boots:
+                    break
+        rec['boots'] = boots
+        rec['core'] = core
+        rec['item4'] = [r for r in (item_ref(iname(e.get('id')), e.get('id'))
+                                    for e in items.get('item4') or []) if r]
+        rec['start'] = [r for r in (item_ref(iname(x), x)
+                                    for x in (items.get('start') or {}).get('setUnique') or []) if r]
+        runes = (pick.get('runes') or {}).get('set') or {}
+        pri = [rune_names.get(str(r)) for r in runes.get('pri') or []]
+        sec = [rune_names.get(str(r)) for r in runes.get('sec') or []]
+        rec['keystone'] = pri[0] if pri and pri[0] else None
+        rec['runes'] = [r for r in (pri[1:] + sec) if r]
+        rec['spells'] = [SPELL_BY_ID[i] for i in (pick.get('sums') or {}).get('ids') or []
+                         if i in SPELL_BY_ID]
+        rec['counters'] = [{'vs': html_lib.unescape(a), 'wr': float(b),
+                            'games': int(d.replace(',', ''))}
                            for a, b, c, d in CNT_ROW.findall(text_of(counters))] if counters else []
         out[cid] = rec
-        print('lol', cid, 'counters', len(rec['counters']))
+
+    need = [cid for cid, r in out.items() if not r.get('boots')]
+    if need:
+        print('lol: op.gg boots fallback for', len(need), 'champions')
+        prefetch([('opgg-boots', slugs[cid], OPGG_BUILD % slugs[cid]) for cid in need], workers=3)
+        for cid in need:
+            name = opgg_boots(slugs[cid])
+            if not name:
+                continue
+            build = cached('lol', slugs[cid], '', allow_fetch=False)
+            catalog, _pick = lol_build_state(build)
+            by_name = {}
+            for _k, _v in sorted(catalog.items(), key=lambda kv: len(kv[0])):
+                if isinstance(_v, str) and len(_k) < 6:
+                    by_name.setdefault(norm(_v), _k)
+            out[cid]['boots'] = {'id': str(by_name.get(norm(name), '')), 'name': name}
+            out[cid]['bootsFromOpgg'] = True
+    for cid, rec in out.items():
+        print('lol', cid, 'wr', rec['winRate'], 'ks', rec['keystone'],
+              'boots', rec['boots']['name'] if rec['boots'] else None,
+              'items', len(rec['core']), 'counters', len(rec['counters']))
     return out
 
 
@@ -185,11 +395,74 @@ def clean(vals, n=None):
     return names[:n] if n else names
 
 
-def scrape_wr(slugs):
+WRSTATS_ROLE = re.compile(r'href="/en/champions/([a-z0-9-]+)/(baron|jungle|mid|dragon|support)"')
+
+
+def _wrstats_rows(h):
+    i_s, i_w = h.find('is strong against'), h.find('is weak against')
+    strong, weak = [], []
+    if i_s >= 0:
+        end = i_w if i_w > i_s else i_s + 12000
+        for _who, pct, opp in WRSTATS_ROW.findall(h[i_s:end]):
+            strong.append((html_lib.unescape(opp), float(pct)))
+    if i_w >= 0:
+        for _who, pct, opp in WRSTATS_ROW.findall(h[i_w:i_w + 12000]):
+            weak.append((html_lib.unescape(opp), float(pct)))
+    return strong, weak
+
+
+def wrstats_roles(slug):
+    """Role pages WRstats lists for a champion, from its role-chooser page."""
+    h = cached('wrstats', slug, '', allow_fetch=False)
+    if not h:
+        return []
+    return sorted({role for cs, role in WRSTATS_ROLE.findall(h) if cs == slug})
+
+
+def wrstats_matchups(slug):
+    """Measured matchups from WRstats, or ([], []) when it publishes none."""
+    h = cached('wrstats', slug, '', allow_fetch=False)
+    strong, weak = _wrstats_rows(h or '')
+    patch = None
+    for page in [h] + [cached('wrstats-role', '%s-%s' % (slug, r), '', allow_fetch=False)
+                       for r in wrstats_roles(slug)]:
+        if not page:
+            continue
+        s2, w2 = _wrstats_rows(page)
+        if s2 or w2:
+            strong, weak = s2, w2
+            m = re.search(r'Patch ([\d.a-z]+)', page)
+            patch = m.group(1) if m else None
+            break
+    if not patch and h:
+        m = re.search(r'Patch ([\d.a-z]+)', h)
+        patch = m.group(1) if m else None
+    return strong, weak, patch
+
+
+def scrape_wr(slugs, name_to_id, workers=5):
+    jobs = []
+    for slug in slugs:
+        guide = WR_GUIDE_ALIAS.get(slug, slug)
+        jobs.append(('wr', guide, 'https://www.wildriftfire.com/guide/%s' % guide))
+        probe = WRSTATS_ALIAS.get(slug, slug)
+        jobs.append(('wrstats', probe, 'https://wrstats.app/en/champions/%s' % probe))
+    print('wr: fetching', len(jobs), 'pages')
+    prefetch(jobs, workers)
+    role_jobs = []
+    for slug in slugs:
+        if not _wrstats_rows(cached('wrstats', slug, '', allow_fetch=False) or '')[0]:
+            for role in wrstats_roles(slug):
+                role_jobs.append(('wrstats-role', '%s-%s' % (slug, role),
+                                  'https://wrstats.app/en/champions/%s/%s' % (slug, role)))
+    if role_jobs:
+        print('wr: fetching', len(role_jobs), 'WRstats role pages')
+        prefetch(role_jobs, workers)
     out = {}
     for slug in slugs:
-        h = cached('wr', slug, 'https://www.wildriftfire.com/guide/%s' % slug)
-        if not h:
+        guide = WR_GUIDE_ALIAS.get(slug, slug)
+        h = cached('wr', guide, '', allow_fetch=False)
+        if not h or 'Item Build' not in h:
             print('wr: no guide for', slug)
             continue
         sec = wr_sections(h)
@@ -212,6 +485,16 @@ def scrape_wr(slugs):
                 buf.append(tok)
         if cur:
             pairs.append([cur, buf])
+        strong_raw, weak_raw, wrpatch = wrstats_matchups(slug)
+
+        def mapped(rows):
+            out_rows = []
+            for name, pct in rows:
+                cid = name_to_id(name)
+                if cid:
+                    out_rows.append({'id': cid, 'wr': pct, 'games': None})
+            return out_rows
+
         out[slug] = {
             'startingItems': clean(get('Starting Item'), 3),
             'coreItems': clean(get('Core Items'), 5),
@@ -220,11 +503,14 @@ def scrape_wr(slugs):
             'spells': clean(get('Summoner Spells'), 2),
             'runes': clean(get('Runes'), 6),
             'situational': pairs,
-            'counteredBy': clean(get('is Countered By'), 5),
+            'strongAgainst': mapped(strong_raw),
+            'counteredBy': mapped(weak_raw),
+            'wrPatch': wrpatch,
         }
         m = re.search(r'Patch ([\d.a-z]+)', h)
         out[slug]['patch'] = m.group(1) if m else None
-        print('wr', slug, 'items', len(out[slug]['finalBuild']))
+        print('wr', slug, 'items', len(out[slug]['finalBuild']),
+              'counters', len(out[slug]['counteredBy']), len(out[slug]['strongAgainst']))
     return out
 
 
@@ -240,26 +526,26 @@ def build_records(champs, lol_raw, wr_raw, catalog):
 
     lol, wr = {}, {}
     for cid, d in lol_raw.items():
-        secs = d['sections']
-        core = [(a, i) for a, i in secs.get('Core Build', []) if i]
-        if not core:
-            continue
-        boots = next((c for c in core if BOOT_RE.search(c[0])), None)
-        items = [c for c in core if c != boots]
-        extra = [(a, i) for a, i in secs.get('Item 4', []) if i and (a, i) not in core]
-        if extra:
-            items.append(extra[0])
-        runes = [a for a, i in secs.get('Primary Runes', []) if i]
+        boots = d.get('boots')
+        items = [i for i in d.get('core') or [] if not (boots and i['name'] == boots['name'])]
+        for extra in d.get('item4') or []:
+            if len(items) >= 4:
+                break
+            if BOOT_RE.search(extra['name']):
+                continue
+            if all(extra['name'] != i['name'] for i in items):
+                items.append(extra)
         cnt = [c for c in d.get('counters', []) if c['vs'] != champs[cid]['name']]
         strong = sorted([c for c in cnt if c['wr'] > 50], key=lambda c: -c['wr'])[:4]
         weak = sorted([c for c in cnt if c['wr'] < 50], key=lambda c: c['wr'])[:4]
         lol[cid] = {
             'winRate': d.get('winRate'), 'tier': d.get('tier'), 'rank': d.get('rank'),
-            'keystone': runes[0] if runes else None,
-            'startingItems': [{'id': i, 'name': a} for a, i in secs.get('Starting Items', []) if i],
-            'items': [{'id': i, 'name': a} for a, i in items],
-            'boots': {'id': boots[1], 'name': boots[0]} if boots else None,
-            'spells': [SPELL_MAP[a] for a, i in secs.get('Summoner Spells', []) if a in SPELL_MAP],
+            'keystone': d.get('keystone'),
+            'runes': d.get('runes') or [],
+            'startingItems': d.get('start') or [],
+            'items': items,
+            'boots': boots,
+            'spells': d.get('spells') or [],
             'strongAgainst': [{'id': name_to_id(c['vs']) or c['vs'], 'wr': c['wr'], 'games': c['games']}
                               for c in strong],
             'counteredBy': [{'id': name_to_id(c['vs']) or c['vs'], 'wr': c['wr'], 'games': c['games']}
@@ -285,20 +571,11 @@ def build_records(champs, lol_raw, wr_raw, catalog):
             'items': (items or [item(x) for x in d.get('coreItems', [])])[:6],
             'boots': boots,
             'spells': [SPELL_MAP[s] for s in d.get('spells', []) if s in SPELL_MAP],
-            'strongAgainst': [],
-            'counteredBy': [{'id': name_to_id(x) or x, 'wr': None, 'games': None}
-                            for x in d.get('counteredBy', [])],
+            'strongAgainst': d.get('strongAgainst', []),
+            'counteredBy': d.get('counteredBy', []),
         }
-
-    inverse = {}
-    for cid, rec in wr.items():
-        for m in rec['counteredBy']:
-            if m['id'] in wr:
-                inverse.setdefault(m['id'], set()).add(cid)
-    for cid, rec in wr.items():
-        rec['strongAgainst'] = [{'id': x, 'wr': None, 'games': None}
-                                for x in sorted(inverse.get(cid, []))[:4]]
     return lol, wr
+
 
 
 HEADER = '''// AUTO-GENERATED DATA - do not hand-edit.
@@ -306,13 +583,19 @@ HEADER = '''// AUTO-GENERATED DATA - do not hand-edit.
 // Sources (captured {date}):
 //   LoL PC  : LoLalytics champion build + counters pages, Emerald+ bracket, patch {lolpatch}
 //             https://lolalytics.com/lol/<champion>/build/  and  /lol/<champion>/counters/
-//             Counters are measured win rates against each opponent; the lists below are the
-//             4 highest (strong against) and 4 lowest (countered by).
-//   Wild Rift: WildRiftFire champion guides, patch {wrpatch}
+//             Items, boots, keystone and spells come from the champion's MOST COMMON
+//             build panel (the highest-win panel is low-sample and off-meta). The win
+//             rate is LoLalytics' "Game Avg WR", which is what op.gg and u.gg report,
+//             not the headline per-player-tier win rate. Counters are measured win rates
+//             against each opponent; the lists below are the 4 highest (strong against)
+//             and 4 lowest (countered by).
+//   Wild Rift: WildRiftFire champion guides for items, boots, runes and spells, patch {wrpatch}
 //             https://www.wildriftfire.com/guide/<champion>
-//             Items, boots, runes, spells and the "Countered By" list come straight from the
-//             guide. WildRiftFire publishes one direction only, so "strong against" is the
-//             inverse of the countered-by relation across all {wrcount} guides.
+//             Counters are measured matchup win rates from WRstats (patch {wrstatsPatch})
+//             https://wrstats.app/en/champions/<champion>
+//             The guide's editorial "countered by" list is not used, and no counter list
+//             is derived from another champion's page. A champion WRstats has no matchup
+//             data for ships with empty strong/weak lists rather than an invented one.
 
 export interface LiveItemRef {{
   id: string;
@@ -354,6 +637,12 @@ export const CHAMPION_DATA_META = {{
     bracket: '-',
     capturedAt: '{date}',
   }},
+  wildRiftCounters: {{
+    source: 'WRstats',
+    url: 'https://wrstats.app/en/champions/{{champion}}',
+    patch: '{wrstatsPatch}',
+    capturedAt: '{date}',
+  }},
 }} as const;
 '''
 
@@ -362,7 +651,7 @@ def q(s):
     return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 
-def emit(lol, wr, lolpatch, wrpatch):
+def emit(lol, wr, lolpatch, wrpatch, wrstats_patch):
     def item(i):
         return '{ id: %s, name: %s }' % (q(i['id']), q(i['name']))
 
@@ -391,7 +680,8 @@ def emit(lol, wr, lolpatch, wrpatch):
         return '\n'.join(o)
 
     date = datetime.date.today().isoformat()
-    parts = [HEADER.format(date=date, lolpatch=lolpatch, wrpatch=wrpatch, wrcount=len(wr))]
+    parts = [HEADER.format(date=date, lolpatch=lolpatch, wrpatch=wrpatch,
+                           wrstatsPatch=wrstats_patch, wrcount=len(wr))]
     parts.append('\nexport const LOL_CHAMPION_DATA: Record<string, LiveChampionData> = {')
     parts += [champ(cid, lol[cid]) for cid in sorted(lol)]
     parts.append('};\n')
@@ -417,19 +707,26 @@ def main():
     cache_file = os.path.join(CACHE, 'records.json')
     if args.emit:
         rec = json.load(open(cache_file, encoding='utf-8'))
-        emit(rec['lol'], rec['wr'], rec['lolpatch'], rec['wrpatch'])
+        emit(rec['lol'], rec['wr'], rec['lolpatch'], rec['wrpatch'], rec['wrstatsPatch'])
         return
 
-    _, champs = ddragon_champions()
-    lol_raw = scrape_lol(sorted(champs))
-    wr_raw = scrape_wr(wr_roster())
+    _, champs, rune_names = ddragon()
+    lol_raw = scrape_lol(sorted(champs), rune_names)
+    slugs = wr_roster()
+    name_to_id = {}
+    for cid, d in champs.items():
+        name_to_id[norm(d['name'])] = cid
+        name_to_id[norm(cid)] = cid
+    wr_raw = scrape_wr(slugs, lambda n: name_to_id.get(norm(n)))
     lol, wr = build_records(champs, lol_raw, wr_raw, wr_item_catalog())
-    lolpatch = next(iter(lol_raw.values())).get('patch', '')
-    wrpatch = next(iter(wr_raw.values())).get('patch') or ''
+    lolpatch = next((v.get('patch') for v in lol_raw.values() if v.get('patch')), '')
+    wrpatch = next((v.get('patch') for v in wr_raw.values() if v.get('patch')), '')
+    wrstats_patch = next((v.get('wrPatch') for v in wr_raw.values() if v.get('wrPatch')), '')
     os.makedirs(CACHE, exist_ok=True)
-    json.dump({'lol': lol, 'wr': wr, 'lolpatch': lolpatch, 'wrpatch': wrpatch},
+    json.dump({'lol': lol, 'wr': wr, 'lolpatch': lolpatch, 'wrpatch': wrpatch,
+               'wrstatsPatch': wrstats_patch},
               open(cache_file, 'w', encoding='utf-8'), ensure_ascii=False)
-    emit(lol, wr, lolpatch, wrpatch)
+    emit(lol, wr, lolpatch, wrpatch, wrstats_patch)
 
 
 if __name__ == '__main__':
