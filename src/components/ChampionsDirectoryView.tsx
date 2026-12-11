@@ -7,7 +7,6 @@ import {
   BookOpen,
   Calendar,
   ExternalLink,
-  Flame,
   Heart,
   History,
   Loader2,
@@ -441,6 +440,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         ? { id: '3047', name: game === 'wild-rift' ? 'Plated Steelcaps (Gargoyle)' : 'Plated Steelcaps', nameAr: game === 'wild-rift' ? 'حذاء الدروع + Gargoyle' : 'حذاء الدروع' }
         : { id: '3111', name: game === 'wild-rift' ? "Mercury's Treads (Quicksilver)" : "Mercury's Treads", nameAr: game === 'wild-rift' ? 'حذاء مقاومة السحر + QSS' : 'حذاء مقاومة السحر' };
 
+    const itemGold = (itemId: string) =>
+      game === 'lol-pc' ? allItems[itemId]?.gold?.total || 0 : WILD_RIFT_ITEMS_DB[itemId]?.gold || 0;
+    const buildGold =
+      currentBuild.items.reduce((sum, it) => sum + itemGold(it.id), 0) + itemGold(currentBoots.id);
+
     const wrProfile = game === 'wild-rift' ? WILD_RIFT_PROFILES[activeChamp.id] : undefined;
     const wrSkillBySlot = new Map((wrProfile?.skills || []).map((s) => [s.slot === 'Passive' ? 'P' : s.slot, s]));
 
@@ -496,7 +500,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       <div className="pb-16">
         {/* Clean Editorial Champion Hero */}
         <section className="relative min-h-[380px] sm:min-h-[440px] flex flex-col justify-between border-b overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
-          <img loading="lazy" decoding="async"
+          <img
             src={getDDragonSplash(activeChamp.id, selectedSkinNum)}
             alt={activeChamp.name}
             className="absolute inset-0 w-full h-full object-cover object-[60%_20%] transition-all duration-500"
@@ -550,7 +554,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           {/* Champion Title + Clean Inline Metrics */}
           <div className="relative z-10 max-w-[1480px] w-full mx-auto px-4 sm:px-6 pb-8 pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="flex items-end gap-4 sm:gap-5">
-              <img loading="lazy" decoding="async"
+              <img
                 src={getDDragonChampSquare(liveVersion, activeChamp.id)}
                 alt={activeChamp.name}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl ring-2 shrink-0 object-cover object-top shadow-2xl"
@@ -708,7 +712,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   }`}
                                   style={active ? { '--tw-ring-color': accent } as React.CSSProperties : undefined}
                                 >
-                                  <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name} className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg" />
+                                  <img src={ab.icon} alt={ab.name} className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg" />
                                   <span
                                     className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[#010a13] text-[10px] font-display font-bold"
                                     style={{ color: accent }}
@@ -745,7 +749,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 className="p-3 rounded-xl text-start flex items-start gap-3 cursor-pointer hover:opacity-90 transition-opacity"
                                 style={{ backgroundColor: 'var(--bg-muted)' }}
                               >
-                                <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name} className="w-9 h-9 rounded-lg shrink-0" />
+                                <img src={ab.icon} alt={ab.name} className="w-9 h-9 rounded-lg shrink-0" />
                                 <div className="min-w-0">
                                   <div className="text-xs font-bold truncate">
                                     <span style={{ color: accent }}>{ab.key}:</span> {ab.name}
@@ -787,7 +791,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                             style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                           >
-                            <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
+                            <img src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
                             <span>{cid}</span>
                           </button>
                         ))}
@@ -807,7 +811,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                             style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                           >
-                            <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
+                            <img src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
                             <span>{cid}</span>
                           </button>
                         ))}
@@ -848,27 +852,29 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               </div>
 
-              {/* Clean Builds & Summoner Spells Section */}
-              <section className="riot-panel p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-base font-black flex items-center gap-2" style={{ color: accent }}>
-                    <Flame className="w-4 h-4" />
-                    <span>
+              {/* Build: purchase order + variants */}
+              <section className="p-5 sm:p-6 rounded-[7px] border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="flex flex-wrap items-end justify-between gap-4 pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.22em] mb-1" style={{ color: 'var(--text-secondary)' }}>
+                      {lang === 'ar' ? 'البيلد' : 'Build'}
+                    </div>
+                    <h2 className="text-lg sm:text-xl font-black">
                       {lang === 'ar'
-                        ? `بيلدات ${game === 'wild-rift' ? 'وايلد ريفت' : 'لول بي سي'} المقترحة`
-                        : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Recommended Builds`}
-                    </span>
-                  </h2>
-                  <div className="flex flex-wrap gap-2">
+                        ? `بيلدات ${game === 'wild-rift' ? 'وايلد ريفت' : 'لول بي سي'}`
+                        : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} builds`}
+                    </h2>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-5">
                     {allBuildOptions.map((opt, idx) => (
                       <button
                         key={opt.id}
                         onClick={() => setSelectedBuildIdx(idx)}
                         title={lang === 'ar' ? opt.summaryAr : opt.summaryEn}
-                        className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
+                        className="pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer border-b-2 transition-colors"
                         style={{
-                          backgroundColor: selectedBuildIdx === idx ? accent : 'var(--bg-muted)',
-                          color: selectedBuildIdx === idx ? '#06080d' : 'var(--text-secondary)',
+                          borderColor: selectedBuildIdx === idx ? 'var(--text-primary)' : 'transparent',
+                          color: selectedBuildIdx === idx ? 'var(--text-primary)' : 'var(--text-secondary)',
                         }}
                       >
                         {lang === 'ar' ? opt.labelAr : opt.labelEn}
@@ -877,72 +883,113 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl space-y-4" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                  <p className="text-xs sm:text-sm font-semibold text-emerald-400">
-                    {lang === 'ar' ? currentBuild.summaryAr : currentBuild.summaryEn}
-                  </p>
+                <p className="text-[13px] leading-relaxed mt-3 max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
+                  {lang === 'ar' ? currentBuild.summaryAr : currentBuild.summaryEn}
+                </p>
 
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {currentBuild.items.map((it, idx) => (
-                      <ItemTooltip
-                        key={idx}
-                        game={game}
-                        itemId={it.id}
-                        name={it.name}
-                        nameAr={it.nameAr}
-                        itemData={game === 'lol-pc' && it.id ? allItems[it.id] : undefined}
-                        wrItemData={game === 'wild-rift' && it.id ? WILD_RIFT_ITEMS_DB[it.id] : undefined}
-                        customNoteAr={it.noteAr}
-                        customNoteEn={it.noteEn}
-                        lang={lang}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => openItemInItemsPage(it.name, it.id)}
-                          className="relative flex items-center gap-2.5 px-3.5 py-2 rounded-xl border cursor-pointer hover:border-[#38bdf8] transition-colors"
-                          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                {/* Items in purchase order, with the gold each one costs */}
+                <div className="flex flex-wrap items-start gap-y-5 mt-5">
+                  {currentBuild.items.map((it, idx) => {
+                    const gold = itemGold(it.id);
+                    return (
+                      <div key={idx} className="flex items-start">
+                        {idx > 0 && (
+                          <span
+                            aria-hidden
+                            className="shrink-0 h-px w-4 sm:w-6 mt-6 mx-0.5"
+                            style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}
+                          />
+                        )}
+                        <ItemTooltip
+                          game={game}
+                          itemId={it.id}
+                          name={it.name}
+                          nameAr={it.nameAr}
+                          itemData={game === 'lol-pc' && it.id ? allItems[it.id] : undefined}
+                          wrItemData={game === 'wild-rift' && it.id ? WILD_RIFT_ITEMS_DB[it.id] : undefined}
+                          customNoteAr={it.noteAr}
+                          customNoteEn={it.noteEn}
+                          lang={lang}
                         >
-                          <span className="text-[10px] font-black text-[#38bdf8] opacity-80">{idx + 1}.</span>
-                          {getItemIcon(it.id, liveVersion) && (
-                            <img loading="lazy" decoding="async" src={getItemIcon(it.id, liveVersion)!} alt={it.name} className="w-8 h-8 rounded-lg" />
-                          )}
-                          <span className="text-xs font-bold">
-                            {lang === 'ar' ? it.nameAr : it.name}
-                          </span>
-                        </button>
-                      </ItemTooltip>
-                    ))}
+                          <button
+                            type="button"
+                            onClick={() => openItemInItemsPage(it.name, it.id)}
+                            className="w-[72px] sm:w-[88px] flex flex-col items-center gap-1.5 cursor-pointer"
+                          >
+                            <span className="relative">
+                              {getItemIcon(it.id, liveVersion) ? (
+                                <img
+                                  src={getItemIcon(it.id, liveVersion)!}
+                                  alt={it.name}
+                                  className="w-11 h-11 rounded-[2px] object-cover"
+                                  style={{ border: '1px solid var(--border-subtle)' }}
+                                />
+                              ) : (
+                                <span
+                                  className="w-11 h-11 rounded-[2px] flex items-center justify-center text-[9px] font-bold"
+                                  style={{ backgroundColor: 'var(--bg-muted)' }}
+                                >
+                                  {it.name.slice(0, 2)}
+                                </span>
+                              )}
+                              <span
+                                className="absolute -top-1.5 -start-1.5 w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center tabular-nums"
+                                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-secondary)', border: '1px solid var(--border-subtle)' }}
+                              >
+                                {idx + 1}
+                              </span>
+                            </span>
+                            <span className="text-[10px] leading-tight text-center break-words w-full">
+                              {lang === 'ar' ? it.nameAr : it.name}
+                            </span>
+                            {gold > 0 && (
+                              <span className="text-[9px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                                {gold.toLocaleString('en-US')}
+                              </span>
+                            )}
+                          </button>
+                        </ItemTooltip>
+                      </div>
+                    );
+                  })}
+                </div>
 
-                    {/* Recommended Boots / Enchant */}
+                {/* Boots, keystone, spells and skill order as their own block */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 mt-6 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="flex items-start gap-3">
+                    <span className="w-[88px] shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] pt-1" style={{ color: 'var(--text-secondary)' }}>
+                      {lang === 'ar' ? 'البووتس' : 'Boots'}
+                    </span>
                     <button
                       type="button"
                       onClick={() => openItemInItemsPage(currentBoots.name, currentBoots.id)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed cursor-pointer hover:border-[#0ac8b9] transition-colors"
-                      style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                      className="flex items-center gap-2 cursor-pointer text-start"
                     >
                       {getItemIcon(currentBoots.id, liveVersion) && (
-                        <img loading="lazy" decoding="async"
+                        <img
                           src={getItemIcon(currentBoots.id, liveVersion)!}
                           alt={currentBoots.name}
-                          className="w-7 h-7 rounded-lg"
+                          className="w-7 h-7 rounded-[2px] shrink-0"
                         />
                       )}
-                      <span className="text-[11px] font-extrabold text-[#0ac8b9]">
+                      <span className="text-[12px] font-medium break-words">
                         {lang === 'ar' ? currentBoots.nameAr : currentBoots.name}
                       </span>
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-bold text-[#38bdf8]">Keystone: {currentBuild.keystone}</span>
-                      {'skillPriority' in currentBuild && currentBuild.skillPriority && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold" style={{ backgroundColor: 'var(--bg-surface)' }}>
-                          {lang === 'ar' ? `المهارات: ${currentBuild.skillPriority}` : `Skills: ${currentBuild.skillPriority}`}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2">
+                  <div className="flex items-start gap-3">
+                    <span className="w-[88px] shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] pt-1" style={{ color: 'var(--text-secondary)' }}>
+                      {lang === 'ar' ? 'الكيستون' : 'Keystone'}
+                    </span>
+                    <span className="text-[12px] font-medium break-words">{currentBuild.keystone}</span>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <span className="w-[88px] shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] pt-1" style={{ color: 'var(--text-secondary)' }}>
+                      {lang === 'ar' ? 'السبيلز' : 'Spells'}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                       {currentBuild.spells.map((spKey) => {
                         const spInfo = SUMMONER_SPELLS_INFO[spKey];
                         return (
@@ -955,14 +1002,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             customNoteEn={spInfo?.descEn}
                             lang={lang}
                           >
-                            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border cursor-help" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                              <img loading="lazy" decoding="async"
+                            <div className="flex items-center gap-1.5 cursor-help">
+                              <img
                                 src={getSpellIcon(spKey, liveVersion, game)}
                                 alt={spInfo?.nameEn || spKey}
-                                className="w-5 h-5 rounded-full"
+                                className="w-5 h-5 rounded-full shrink-0"
                               />
-                              <span className="text-[11px] font-bold">
-                                {lang === 'ar' ? spInfo?.nameAr.split(' ')[0] : spInfo?.nameEn}
+                              <span className="text-[11px] font-medium">
+                                {lang === 'ar' ? spInfo?.nameAr : spInfo?.nameEn}
                               </span>
                             </div>
                           </ItemTooltip>
@@ -970,6 +1017,24 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       })}
                     </div>
                   </div>
+
+                  {'skillPriority' in currentBuild && currentBuild.skillPriority && (
+                    <div className="flex items-start gap-3">
+                      <span className="w-[88px] shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] pt-1" style={{ color: 'var(--text-secondary)' }}>
+                        {lang === 'ar' ? 'المهارات' : 'Skills'}
+                      </span>
+                      <span className="text-[12px] font-medium tabular-nums">{currentBuild.skillPriority}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-baseline gap-2 mt-4 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  <span className="uppercase tracking-[0.14em] font-semibold">
+                    {lang === 'ar' ? 'إجمالي الذهب' : 'Total gold'}
+                  </span>
+                  <span className="font-display font-bold tabular-nums text-[13px]" style={{ color: 'var(--text-primary)' }}>
+                    {buildGold.toLocaleString('en-US')}
+                  </span>
                 </div>
               </section>
             </>
@@ -1112,7 +1177,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {game === 'lol-pc' ? (
-                  <div className="riot-panel p-4 sm:p-5">
+                  <div className="riot-panel p-5">
                     <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                       {lang === 'ar' ? 'تاريخ النزول في LoL PC' : 'LoL PC Release'}
                     </div>
@@ -1121,7 +1186,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <div className="riot-panel p-4 sm:p-5">
+                  <div className="riot-panel p-5">
                     <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                       {lang === 'ar' ? 'المنصة والنسخة' : 'Platform'}
                     </div>
@@ -1131,7 +1196,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 )}
 
-                <div className="riot-panel p-4 sm:p-5">
+                <div className="riot-panel p-5">
                   <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {game === 'wild-rift'
                       ? lang === 'ar' ? 'تاريخ النزول في وايلد ريفت' : 'Wild Rift Release'
@@ -1150,7 +1215,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 </div>
 
-                <div className="riot-panel p-4 sm:p-5">
+                <div className="riot-panel p-5">
                   <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? 'حالة الباتش' : 'Patch Status'}
                   </div>
@@ -1209,12 +1274,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   }
 
   return (
-    <div className="page-wrap py-8 sm:py-10 page-stack">
+    <div className="max-w-[1480px] mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Header + Sub-Nav */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="font-black">
+            <h1 className="text-2xl sm:text-3xl font-black">
               {game === 'wild-rift'
                 ? lang === 'ar'
                   ? 'وايلد ريفت — الأبطال، البيلدات، والباتشات'
@@ -1488,7 +1553,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         }}
                         className="relative h-36 overflow-hidden cursor-pointer group"
                       >
-                        <img loading="lazy" decoding="async"
+                        <img
                           src={getDDragonSplash(b.championKey, 0)}
                           alt={b.champion}
                           className="w-full h-full object-cover object-[60%_20%] opacity-80"
@@ -1496,7 +1561,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <div className="absolute inset-0 bg-gradient-to-t from-[#091428] via-transparent to-transparent" />
                         <div className="absolute bottom-3 start-4 end-4 flex items-end justify-between">
                           <div className="flex items-center gap-3">
-                            <img loading="lazy" decoding="async"
+                            <img
                               src={getDDragonChampSquare(liveVersion, b.championKey)}
                               alt={b.champion}
                               className="w-11 h-11 rounded-xl border object-cover object-top"
@@ -1534,7 +1599,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 wrItemData={game === 'wild-rift' && item.itemId ? WILD_RIFT_ITEMS_DB[item.itemId] : undefined}
                                 lang={lang}
                               >
-                                <img loading="lazy" decoding="async"
+                                <img
                                   src={src}
                                   alt={item.name}
                                   className="w-8 h-8 rounded-lg border border-[#38bdf8]/30 hover:border-[#38bdf8] cursor-help"
@@ -1547,7 +1612,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           <span className="font-semibold" style={{ color: accent }}>{b.runes.keystone}</span>
                           <div className="flex gap-1">
                             {b.spells.map((sp) => (
-                              <img loading="lazy" decoding="async" key={sp.spellKey} src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-6 h-6 rounded border border-white/10" />
+                              <img key={sp.spellKey} src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-6 h-6 rounded border border-white/10" />
                             ))}
                           </div>
                         </div>
@@ -1588,7 +1653,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 >
                   <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="flex items-center gap-3">
-                      <img loading="lazy" decoding="async"
+                      <img
                         src={getDDragonChampSquare(liveVersion, selectedBuildCard.championKey)}
                         alt={selectedBuildCard.champion}
                         className="w-12 h-12 rounded-xl object-cover"
@@ -1631,7 +1696,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             className="flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer hover:border-[#38bdf8]"
                             style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                           >
-                            {getItemIcon(it.itemId) && <img loading="lazy" decoding="async" src={getItemIcon(it.itemId)!} alt={it.name} className="w-7 h-7 rounded-lg" />}
+                            {getItemIcon(it.itemId) && <img src={getItemIcon(it.itemId)!} alt={it.name} className="w-7 h-7 rounded-lg" />}
                             <span className="text-xs font-bold">{lang === 'ar' ? it.nameAr : it.name}</span>
                           </button>
                         </ItemTooltip>
@@ -1658,7 +1723,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       <div className="flex items-center gap-2 pt-1">
                         {selectedBuildCard.spells.map((sp) => (
                           <span key={sp.spellKey} className="inline-flex items-center gap-1 text-[11px] font-bold">
-                            <img loading="lazy" decoding="async" src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-5 h-5 rounded" />
+                            <img src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-5 h-5 rounded" />
                             <span>{sp.name}</span>
                           </span>
                         ))}
