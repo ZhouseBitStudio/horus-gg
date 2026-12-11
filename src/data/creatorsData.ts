@@ -75,7 +75,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Egyptian Arabic gaming channel — champion and role guides, patch breakdowns and beginner guides for LoL & Wild Rift, plus GTA and mobile gaming.',
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@Za3bolatYT', label: 'YouTube (@Za3bolatYT)' },
-      { platform: 'Twitch', url: 'https://www.twitch.tv/za3bolat', label: 'Twitch (za3bolat)' },
+      { platform: 'Kick', url: 'https://kick.com/za3bolat-100', label: 'Kick (za3bolat-100)' },
     ],
   },
   {
