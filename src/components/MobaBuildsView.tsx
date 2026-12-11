@@ -56,7 +56,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
   const gameTricks = tricks.filter((t) => t.game === game || (game === 'wild-rift' && t.subject === 'General / Macro'));
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 py-6 space-y-5">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
         <div>

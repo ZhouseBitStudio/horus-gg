@@ -566,7 +566,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   if (activeProfile) {
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
     return (
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -756,7 +756,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
           </section>
         ) : (
-          <section className="riot-panel p-5 sm:p-6 space-y-3">
+          <section className="riot-panel p-4 sm:p-5 space-y-3">
             <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
               <Tv className="w-4 h-4" />
               <span>{lang === 'ar' ? 'محتوى القناة والروابط السريعة' : 'Channel Highlights & Quick Links'}</span>
@@ -806,7 +806,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   }
 
   return (
-    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         <div className="space-y-1.5">
@@ -1813,7 +1813,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </div>
 
                   <div
-                    className="p-5 rounded-2xl flex items-center justify-between gap-4"
+                    className="p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-4"
                     style={{ backgroundColor: 'var(--bg-muted)' }}
                   >
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">

@@ -190,7 +190,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     : undefined;
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
@@ -413,7 +413,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                           className="w-full md:w-80 h-36 rounded-2xl flex items-center justify-center p-5 shrink-0"
                           style={{ backgroundColor: 'var(--bg-muted)' }}
                         >
-                          <img src={activeWeapon.displayIcon} alt={activeWeapon.displayName} className="max-h-24 object-contain" />
+                          <img loading="lazy" decoding="async" src={activeWeapon.displayIcon} alt={activeWeapon.displayName} className="max-h-24 object-contain" />
                         </div>
                       )}
                       <div className="flex-1 w-full space-y-4">
@@ -528,7 +528,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                           <div className="lg:col-span-7 space-y-4">
                             <div className="p-5 rounded-2xl flex flex-col items-center justify-center min-h-[200px] gap-3" style={{ backgroundColor: 'var(--bg-muted)' }}>
                               {(currentChroma?.fullRender || currentChroma?.displayIcon || currentSkin.displayIcon || activeWeapon.displayIcon) && (
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={currentChroma?.fullRender || currentChroma?.displayIcon || currentSkin.displayIcon || activeWeapon.displayIcon}
                                   alt={currentSkin.displayName}
                                   className="max-h-36 object-contain"
@@ -554,7 +554,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                         color: selectedChromaIdx === idx ? '#ffffff' : 'var(--text-primary)',
                                       }}
                                     >
-                                      {ch.swatch && <img src={ch.swatch} alt={ch.displayName} className="w-4 h-4 rounded-full" />}
+                                      {ch.swatch && <img loading="lazy" decoding="async" src={ch.swatch} alt={ch.displayName} className="w-4 h-4 rounded-full" />}
                                       <span>{ch.displayName.replace(currentSkin.displayName, '').trim() || `Variant ${idx + 1}`}</span>
                                     </button>
                                   ))}
@@ -887,7 +887,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative h-56 shrink-0 bg-gradient-to-r from-[#ff4655]/20 via-[#0e1420] to-[#0b101b] overflow-hidden flex items-end p-6">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activeAgent.fullPortrait || activeAgent.displayIcon}
                 alt={activeAgent.displayName}
                 className="absolute end-4 top-0 h-full object-contain opacity-90"
@@ -1028,7 +1028,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                               active ? 'border-[#ff4655] bg-[#ff4655]/15' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.08]'
                             }`}
                           >
-                            {ab.displayIcon && <img src={ab.displayIcon} alt={ab.displayName} className="w-7 h-7" />}
+                            {ab.displayIcon && <img loading="lazy" decoding="async" src={ab.displayIcon} alt={ab.displayName} className="w-7 h-7" />}
                             <span className="text-xs font-bold text-white">{ab.displayName}</span>
                           </button>
                         );

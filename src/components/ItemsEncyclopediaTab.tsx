@@ -536,7 +536,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
             {(selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)) && (
-              <img
+              <img loading="lazy" decoding="async"
                 src={selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)!}
                 alt={selectedItem.name}
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shrink-0 shadow-lg"
@@ -632,7 +632,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           className="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-transform hover:-translate-y-0.5"
                           style={{ backgroundColor: 'var(--bg-surface)' }}
                         >
-                          {up.iconUrl && <img src={up.iconUrl} alt={up.name} className="w-8 h-8 rounded-lg" />}
+                          {up.iconUrl && <img loading="lazy" decoding="async" src={up.iconUrl} alt={up.name} className="w-8 h-8 rounded-lg" />}
                           <div className="text-start">
                             <div className="text-xs font-bold leading-tight">{up.nameAr || up.name}</div>
                             <div className="text-[10px] font-bold text-amber-400">
@@ -649,19 +649,13 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               {selectedItem.from.length > 0 && (
                 <div className="space-y-2">
                   {(() => {
-                    const children = selectedItem.from
-                      .map((id) => allItemsLookup.get(id))
-                      .filter((x): x is UnifiedItem => Boolean(x));
-                    const childrenCost = children.reduce((sum, c) => sum + (c.gold || 0), 0);
-                    const combineCost = Math.max(0, selectedItem.gold - childrenCost);
-
                     const renderNode = (node: UnifiedItem, depth: number, keySuffix: string): React.ReactNode => {
                       const subChildren = depth < 3
                         ? node.from.map((id) => allItemsLookup.get(id)).filter((x): x is UnifiedItem => Boolean(x))
                         : [];
 
                       return (
-                        <div key={`${node.id}-${keySuffix}`} className="flex flex-col items-center">
+                        <div key={`${node.id}-${keySuffix}`} className="hidden sm:flex flex-col items-center">
                           <button
                             onClick={() => (node.id !== selectedItem.id ? setInspectedComponent(node) : undefined)}
                             title={
@@ -682,7 +676,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             }}
                           >
                             {node.iconUrl && (
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={node.iconUrl}
                                 alt={node.name}
                                 className={depth === 0 ? 'w-12 h-12 rounded-lg' : depth === 1 ? 'w-10 h-10 rounded-lg' : 'w-8 h-8 rounded-md'}
@@ -713,17 +707,93 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                       );
                     };
 
+                    // Mobile: indented vertical tree. Cannot overlap at any depth or width.
+                    const renderRow = (node: UnifiedItem, depth: number, keySuffix: string): React.ReactNode => {
+                      const subChildren = depth < 5
+                        ? node.from.map((id) => allItemsLookup.get(id)).filter((x): x is UnifiedItem => Boolean(x))
+                        : [];
+                      const isActive = node.id === selectedItem.id || inspectedComponent?.id === node.id;
+                      return (
+                        <div
+                          key={`${node.id}-${keySuffix}`}
+                          style={{
+                            marginInlineStart: depth === 0 ? 0 : 18,
+                            borderInlineStart: depth === 0 ? undefined : `1.5px solid ${accent}55`,
+                            paddingInlineStart: depth === 0 ? 0 : 10,
+                          }}
+                        >
+                          <button
+                            onClick={() => (node.id !== selectedItem.id ? setInspectedComponent(node) : undefined)}
+                            className={`relative w-full flex items-center gap-2.5 rounded-xl px-2 ${
+                              depth === 0 ? 'py-2.5' : 'py-1.5'
+                            } text-start transition-colors ${
+                              node.id !== selectedItem.id ? 'cursor-pointer' : 'cursor-default'
+                            }`}
+                            style={{ backgroundColor: isActive ? `${accent}22` : 'var(--bg-surface)' }}
+                          >
+                            {depth > 0 && (
+                              <span
+                                aria-hidden
+                                style={{
+                                  position: 'absolute',
+                                  insetInlineStart: -10,
+                                  top: '50%',
+                                  width: 10,
+                                  borderTop: `1.5px solid ${accent}55`,
+                                }}
+                              />
+                            )}
+                            {node.iconUrl && (
+                              <img
+                                loading="lazy"
+                                decoding="async"
+                                width={40}
+                                height={40}
+                                src={node.iconUrl}
+                                alt={node.name}
+                                className={`${
+                                  depth === 0 ? 'w-10 h-10' : depth === 1 ? 'w-8 h-8' : 'w-7 h-7'
+                                } rounded-lg shrink-0 object-cover`}
+                              />
+                            )}
+                            <span className="min-w-0 flex-1">
+                              <bdi
+                                dir="auto"
+                                className={`block font-bold leading-snug break-words ${
+                                  depth === 0 ? 'text-xs' : depth === 1 ? 'text-[11px]' : 'text-[10.5px]'
+                                }`}
+                              >
+                                {node.nameAr || node.name}
+                              </bdi>
+                              <span
+                                className={`block font-extrabold text-amber-400 ${
+                                  depth === 0 ? 'text-[11px]' : 'text-[10px]'
+                                }`}
+                              >
+                                {node.gold} {lang === 'ar' ? 'ذهب' : 'g'}
+                              </span>
+                            </span>
+                          </button>
+                          {subChildren.length > 0 && (
+                            <div className="mt-1 space-y-1">
+                              {subChildren.map((child, idx) => renderRow(child, depth + 1, `${depth}-${idx}`))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    };
+
                     return (
                       <>
-                        <div className="flex items-center justify-between text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-                          <span>{lang === 'ar' ? 'تتكون من:' : 'Builds From:'}</span>
-                          <span className="text-amber-400">
-                            {lang === 'ar' ? `تكلفة الدمج: ${combineCost} ذهب` : `Combine Cost: ${combineCost}g`}
-                          </span>
+                        <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                          {lang === 'ar' ? 'بتتكون من:' : 'Builds From:'}
                         </div>
                         <div className="w-full py-2">
-                          <div className="mx-auto w-full max-w-full px-1 flex justify-center">
+                          <div className="mx-auto w-full max-w-full px-1 hidden sm:flex justify-center overflow-x-auto">
                             {renderNode(selectedItem, 0, 'root')}
+                          </div>
+                          <div className="w-full sm:hidden">
+                            {renderRow(selectedItem, 0, 'root')}
                           </div>
                         </div>
 
@@ -735,7 +805,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             <div className="flex items-center justify-between gap-3">
                               <div className="flex items-center gap-3">
                                 {inspectedComponent.iconUrl && (
-                                  <img src={inspectedComponent.iconUrl} alt={inspectedComponent.name} className="w-10 h-10 rounded-lg" />
+                                  <img loading="lazy" decoding="async" src={inspectedComponent.iconUrl} alt={inspectedComponent.name} className="w-10 h-10 rounded-lg" />
                                 )}
                                 <div>
                                   <div className="text-xs sm:text-sm font-black">
@@ -831,7 +901,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 sm:space-y-8">
       {/* Search + Sort + Grid/List Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">

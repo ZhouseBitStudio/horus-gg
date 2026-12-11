@@ -496,7 +496,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       <div className="pb-16">
         {/* Clean Editorial Champion Hero */}
         <section className="relative min-h-[380px] sm:min-h-[440px] flex flex-col justify-between border-b overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
-          <img
+          <img loading="lazy" decoding="async"
             src={getDDragonSplash(activeChamp.id, selectedSkinNum)}
             alt={activeChamp.name}
             className="absolute inset-0 w-full h-full object-cover object-[60%_20%] transition-all duration-500"
@@ -550,7 +550,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           {/* Champion Title + Clean Inline Metrics */}
           <div className="relative z-10 max-w-[1480px] w-full mx-auto px-4 sm:px-6 pb-8 pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="flex items-end gap-4 sm:gap-5">
-              <img
+              <img loading="lazy" decoding="async"
                 src={getDDragonChampSquare(liveVersion, activeChamp.id)}
                 alt={activeChamp.name}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl ring-2 shrink-0 object-cover object-top shadow-2xl"
@@ -708,7 +708,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   }`}
                                   style={active ? { '--tw-ring-color': accent } as React.CSSProperties : undefined}
                                 >
-                                  <img src={ab.icon} alt={ab.name} className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg" />
+                                  <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name} className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg" />
                                   <span
                                     className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[#010a13] text-[10px] font-display font-bold"
                                     style={{ color: accent }}
@@ -745,7 +745,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 className="p-3 rounded-xl text-start flex items-start gap-3 cursor-pointer hover:opacity-90 transition-opacity"
                                 style={{ backgroundColor: 'var(--bg-muted)' }}
                               >
-                                <img src={ab.icon} alt={ab.name} className="w-9 h-9 rounded-lg shrink-0" />
+                                <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name} className="w-9 h-9 rounded-lg shrink-0" />
                                 <div className="min-w-0">
                                   <div className="text-xs font-bold truncate">
                                     <span style={{ color: accent }}>{ab.key}:</span> {ab.name}
@@ -787,7 +787,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                             style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                           >
-                            <img src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
+                            <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
                             <span>{cid}</span>
                           </button>
                         ))}
@@ -807,7 +807,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                             style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                           >
-                            <img src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
+                            <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
                             <span>{cid}</span>
                           </button>
                         ))}
@@ -877,7 +877,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl space-y-4" style={{ backgroundColor: 'var(--bg-muted)' }}>
+                <div className="p-4 sm:p-5 rounded-2xl space-y-4" style={{ backgroundColor: 'var(--bg-muted)' }}>
                   <p className="text-xs sm:text-sm font-semibold text-emerald-400">
                     {lang === 'ar' ? currentBuild.summaryAr : currentBuild.summaryEn}
                   </p>
@@ -904,7 +904,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         >
                           <span className="text-[10px] font-black text-[#38bdf8] opacity-80">{idx + 1}.</span>
                           {getItemIcon(it.id, liveVersion) && (
-                            <img src={getItemIcon(it.id, liveVersion)!} alt={it.name} className="w-8 h-8 rounded-lg" />
+                            <img loading="lazy" decoding="async" src={getItemIcon(it.id, liveVersion)!} alt={it.name} className="w-8 h-8 rounded-lg" />
                           )}
                           <span className="text-xs font-bold">
                             {lang === 'ar' ? it.nameAr : it.name}
@@ -921,7 +921,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                     >
                       {getItemIcon(currentBoots.id, liveVersion) && (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getItemIcon(currentBoots.id, liveVersion)!}
                           alt={currentBoots.name}
                           className="w-7 h-7 rounded-lg"
@@ -956,7 +956,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             lang={lang}
                           >
                             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border cursor-help" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={getSpellIcon(spKey, liveVersion, game)}
                                 alt={spInfo?.nameEn || spKey}
                                 className="w-5 h-5 rounded-full"
@@ -1112,7 +1112,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {game === 'lol-pc' ? (
-                  <div className="riot-panel p-5">
+                  <div className="riot-panel p-4 sm:p-5">
                     <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                       {lang === 'ar' ? 'تاريخ النزول في LoL PC' : 'LoL PC Release'}
                     </div>
@@ -1121,7 +1121,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <div className="riot-panel p-5">
+                  <div className="riot-panel p-4 sm:p-5">
                     <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                       {lang === 'ar' ? 'المنصة والنسخة' : 'Platform'}
                     </div>
@@ -1131,7 +1131,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 )}
 
-                <div className="riot-panel p-5">
+                <div className="riot-panel p-4 sm:p-5">
                   <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {game === 'wild-rift'
                       ? lang === 'ar' ? 'تاريخ النزول في وايلد ريفت' : 'Wild Rift Release'
@@ -1150,7 +1150,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 </div>
 
-                <div className="riot-panel p-5">
+                <div className="riot-panel p-4 sm:p-5">
                   <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? 'حالة الباتش' : 'Patch Status'}
                   </div>
@@ -1209,7 +1209,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   }
 
   return (
-    <div className="max-w-[1480px] mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="max-w-[1480px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header + Sub-Nav */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <div>
@@ -1488,7 +1488,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         }}
                         className="relative h-36 overflow-hidden cursor-pointer group"
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getDDragonSplash(b.championKey, 0)}
                           alt={b.champion}
                           className="w-full h-full object-cover object-[60%_20%] opacity-80"
@@ -1496,7 +1496,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <div className="absolute inset-0 bg-gradient-to-t from-[#091428] via-transparent to-transparent" />
                         <div className="absolute bottom-3 start-4 end-4 flex items-end justify-between">
                           <div className="flex items-center gap-3">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={getDDragonChampSquare(liveVersion, b.championKey)}
                               alt={b.champion}
                               className="w-11 h-11 rounded-xl border object-cover object-top"
@@ -1534,7 +1534,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 wrItemData={game === 'wild-rift' && item.itemId ? WILD_RIFT_ITEMS_DB[item.itemId] : undefined}
                                 lang={lang}
                               >
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={src}
                                   alt={item.name}
                                   className="w-8 h-8 rounded-lg border border-[#38bdf8]/30 hover:border-[#38bdf8] cursor-help"
@@ -1547,7 +1547,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           <span className="font-semibold" style={{ color: accent }}>{b.runes.keystone}</span>
                           <div className="flex gap-1">
                             {b.spells.map((sp) => (
-                              <img key={sp.spellKey} src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-6 h-6 rounded border border-white/10" />
+                              <img loading="lazy" decoding="async" key={sp.spellKey} src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-6 h-6 rounded border border-white/10" />
                             ))}
                           </div>
                         </div>
@@ -1588,7 +1588,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 >
                   <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="flex items-center gap-3">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={getDDragonChampSquare(liveVersion, selectedBuildCard.championKey)}
                         alt={selectedBuildCard.champion}
                         className="w-12 h-12 rounded-xl object-cover"
@@ -1631,7 +1631,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             className="flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer hover:border-[#38bdf8]"
                             style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                           >
-                            {getItemIcon(it.itemId) && <img src={getItemIcon(it.itemId)!} alt={it.name} className="w-7 h-7 rounded-lg" />}
+                            {getItemIcon(it.itemId) && <img loading="lazy" decoding="async" src={getItemIcon(it.itemId)!} alt={it.name} className="w-7 h-7 rounded-lg" />}
                             <span className="text-xs font-bold">{lang === 'ar' ? it.nameAr : it.name}</span>
                           </button>
                         </ItemTooltip>
@@ -1658,7 +1658,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       <div className="flex items-center gap-2 pt-1">
                         {selectedBuildCard.spells.map((sp) => (
                           <span key={sp.spellKey} className="inline-flex items-center gap-1 text-[11px] font-bold">
-                            <img src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-5 h-5 rounded" />
+                            <img loading="lazy" decoding="async" src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-5 h-5 rounded" />
                             <span>{sp.name}</span>
                           </span>
                         ))}
