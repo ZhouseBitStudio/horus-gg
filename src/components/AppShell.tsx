@@ -323,22 +323,6 @@ export const AppShell: React.FC<AppShellProps> = ({
           {/* Utility Cluster (Solid buttons, no glowing outer borders) */}
           <div className="flex items-center gap-2 justify-end shrink-0">
             <button
-              ref={supportBtnRef}
-              type="button"
-              onClick={() => setShowSupportModal(true)}
-              aria-label={lang === 'ar' ? 'دعم المنصة' : 'Support Platform'}
-              className="hidden sm:flex min-h-[44px] min-w-[44px] px-3 rounded-lg text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--text-primary)',
-              }}
-              title={lang === 'ar' ? 'دعم المنصة' : 'Support'}
-            >
-              <Coffee className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
-              <span className="hidden xl:inline">{lang === 'ar' ? 'دعم المنصة' : 'Support'}</span>
-            </button>
-
-            <button
               type="button"
               onClick={onToggleTheme}
               aria-label={
