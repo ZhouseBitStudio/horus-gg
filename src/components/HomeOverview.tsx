@@ -178,7 +178,14 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-5">
           <div className="space-y-2 max-w-2xl">
-            <h1 className="font-bold text-white leading-[1.2] tracking-tight">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider"
+              style={{ backgroundColor: 'rgba(245,158,11,0.12)', color: '#fbbf24', border: '1px solid rgba(245,158,11,0.35)' }}
+            >
+              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: '#fbbf24' }} />
+              {lang === 'ar' ? 'منصة الإيسبورتس' : 'Esports Hub'}
+            </span>
+            <h1 className="font-bold text-white leading-[1.2] tracking-tight max-w-[30ch]">
               {lang === 'ar' ? (
                 <>
                   منصة الإيسبورتس لأبطال وأدوات <span className="whitespace-nowrap">وبطولات Riot</span>
@@ -277,39 +284,34 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       </section>
 
       <div className="page-wrap page-stack">
-        {/* 1.5. Selected Game & Live Status Strip (Single Flat Row) */}
-        <section
-          className="riot-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3"
-          aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
-        >
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
-            <span className="eyebrow-label uppercase" style={{ color: 'var(--brand-gold)' }}>
-              {lang === 'ar' ? 'حالة اليوم' : 'TODAY'}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-500" />
-              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباشر الآن:' : 'Live:'}</span>
-              <span className="font-display font-semibold">{matchCenter.live.length}</span>
-            </span>
-            <span style={{ color: 'var(--border-subtle)' }}>|</span>
-            <span className="inline-flex items-center gap-2">
-              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباريات اليوم القادمة:' : 'Upcoming today:'}</span>
-              <span className="font-display font-semibold">{matchCenter.upcoming.filter((m) => m.isToday).length}</span>
-            </span>
-            <span style={{ color: 'var(--border-subtle)' }}>|</span>
-            <span className="inline-flex items-center gap-2">
-              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'النتائج المسجلة:' : 'Results:'}</span>
-              <span className="font-display font-semibold">{matchCenter.results.length}</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-3 text-xs font-semibold">
+        {/* 1.5. Today at a glance: three stat tiles */}
+        <section className="grid grid-cols-3 gap-2.5 sm:gap-4" aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}>
+          {[
+            { label: lang === 'ar' ? 'مباشر الآن' : 'Live now', value: matchCenter.live.length, accent: '#ef4444', dot: true },
+            { label: lang === 'ar' ? 'قادمة اليوم' : 'Upcoming today', value: matchCenter.upcoming.filter((m) => m.isToday).length, accent: 'var(--brand-gold)' },
+            { label: lang === 'ar' ? 'نتائج مسجلة' : 'Results', value: matchCenter.results.length, accent: 'var(--text-secondary)' },
+          ].map((t) => (
+            <div key={t.label} className="ui-card px-3 py-3 sm:px-4 sm:py-3.5 flex flex-col gap-1">
+              <span className="flex items-center gap-1.5 text-[10.5px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                {t.dot && <span className="h-1.5 w-1.5 rounded-full bg-red-500" />}
+                {t.label}
+              </span>
+              <span className="font-display font-bold leading-none" style={{ fontSize: 'clamp(20px, 6vw, 28px)', color: t.accent }}>
+                {t.value}
+              </span>
+            </div>
+          ))}
+        </section>
+
+        <section className="flex flex-wrap items-center justify-between gap-2 -mt-2">
+          <div className="flex items-center gap-4 text-xs font-semibold">
             <a
               href="#/esports/matches/lol-pc"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('matches');
               }}
-              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              className="inline-flex items-center gap-1.5 hover:underline"
               style={{ color: 'var(--accent-blue)' }}
             >
               <span>{lang === 'ar' ? 'مباريات اليوم' : 'Matches'}</span>
@@ -321,28 +323,31 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate('esports');
               }}
-              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              className="inline-flex items-center gap-1.5 hover:underline"
               style={{ color: 'var(--accent-blue)' }}
             >
               <span>{lang === 'ar' ? 'البطولات' : 'Tournaments'}</span>
             </a>
           </div>
+          <span className="eyebrow-label" style={{ color: 'var(--brand-gold)' }}>
+            {lang === 'ar' ? 'حالة اليوم' : 'TODAY'}
+          </span>
         </section>
 
         {/* 2. Choose Your Game (3 Game Tiles) */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
+        <section>
+          <div className="section-head">
+            <div className="section-head__text">
               <h2 className="section-head__title">
                 {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
               </h2>
-              <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
+              <p className="section-head__sub">
                 {lang === 'ar' ? 'أبطال، أدوات، وبطولات الألعاب الثلاث' : 'Champions, items & tournaments across 3 titles'}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {[
               {
                 id: 'wild-rift' as NavSection,
@@ -386,8 +391,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     onNavigate(g.id);
                   }
                 }}
-                className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer"
-                style={{ backgroundColor: '#0f131a' }}
+                className="group relative min-h-[230px] sm:min-h-[260px] rounded-2xl overflow-hidden text-start cursor-pointer border"
+                style={{ backgroundColor: '#0f131a', borderColor: 'var(--border-subtle)' }}
               >
                 <img
                   src={g.img}
