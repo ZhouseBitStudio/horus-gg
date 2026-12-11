@@ -2048,9 +2048,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
 
             {matchSubTab === 'live' && liveList.length > 0 && (
-              <div className="flex items-center gap-2 pb-2 text-[11px] font-bold" style={{ color: '#22c55e' }}>
+              <div className="flex items-center gap-2 pb-2">
                 <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: '#22c55e' }} />
-                {lang === 'ar' ? 'بيانات حية' : 'Live data'}
               </div>
             )}
 
