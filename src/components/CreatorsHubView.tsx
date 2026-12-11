@@ -30,7 +30,6 @@ import {
   fetchEsportsMatchCenter,
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
-import { teamProfileHash } from '../utils/teamLink';
 
 // A crest on its own is unreadable on this page: a dark logo sinks into the
 // backdrop and a light one glares. Every crest sits on the same light tile, so
@@ -274,6 +273,15 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
 };
 
 // Role names as the site says them; GRID sends the LoL role keys.
+// A team's page lives at #/esports/teams/<game>/profile/<slug>. The display name
+// rides along in the query so a team outside the curated list still opens with its
+// real name instead of a de-slugged approximation.
+const teamProfileHash = (name: string, game: 'valorant' | 'lol-pc' | 'wild-rift'): string => {
+  const clean = (name || '').trim();
+  if (!clean) return '#/esports/teams';
+  return `#/esports/teams/${game}/profile/${encodeURIComponent(clean.toLowerCase().replace(/\s+/g, '-'))}?n=${encodeURIComponent(clean)}`;
+};
+
 const ROLE_LABEL: Record<string, { ar: string; en: string }> = {
   top: { ar: 'توب', en: 'Top' },
   jungle: { ar: 'جانجل', en: 'Jungle' },
