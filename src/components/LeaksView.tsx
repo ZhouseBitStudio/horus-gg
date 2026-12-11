@@ -60,9 +60,9 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
         <div className="flex items-center gap-5 shrink-0">
           {[
             { id: 'all', ar: 'الكل', en: 'All' },
-            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC' },
-            { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift' },
-            { id: 'valorant', ar: 'Valorant', en: 'Valorant' },
+            { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC' },
+            { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
+            { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
           ].map((g) => (
             <button
               key={g.id}
