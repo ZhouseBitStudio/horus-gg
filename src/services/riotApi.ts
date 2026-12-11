@@ -653,7 +653,8 @@ export async function fetchTwitchOpenLiveStreams(
 // YouTube live status comes from the channel's own /live page, read server-side by
 // the worker. Handles are batched because each check pulls one page.
 export async function fetchYouTubeLiveStreams(
-  handles: string[]
+  handles: string[],
+  useOfficialApi = false
 ): Promise<Record<string, LiveTwitchStreamInfo>> {
   const list = [...new Set(handles.filter(Boolean).map((h) => h.replace(/^@/, '').toLowerCase()))];
   if (list.length === 0) return {};
@@ -661,7 +662,9 @@ export async function fetchYouTubeLiveStreams(
   for (let i = 0; i < list.length; i += 14) {
     const chunk = list.slice(i, i + 14);
     try {
-      const res = await fetch(`/api/youtube-live?handles=${encodeURIComponent(chunk.join(','))}`);
+      const res = await fetch(
+        `/api/youtube-live?handles=${encodeURIComponent(chunk.join(','))}${useOfficialApi ? '' : '&source=page'}`
+      );
       if (!res.ok) continue;
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) continue;
