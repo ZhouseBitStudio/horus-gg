@@ -1048,7 +1048,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </button>
             ))}
           </div>
-        ) : (
+        ) : mainTab === 'creators' ? (
           <div className="flex flex-wrap items-center gap-2">
             {(['YouTube', 'Twitch', 'Kick', 'Facebook', 'all'] as const).map((p) => {
               const active = platformFilter === p;
@@ -1058,7 +1058,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <button
                   key={p}
                   onClick={() => setPlatformFilter(p)}
-                  className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-1.5 min-h-[36px] rounded-full text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors"
                   style={{
                     backgroundColor: active ? activeBg : 'var(--bg-muted)',
                     color: active ? activeText : 'var(--text-secondary)',
@@ -1070,7 +1070,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               );
             })}
           </div>
-        )}
+        ) : null}
       </div>
 
       {/* TOURNAMENTS: CLEAN 3-GAME SEPARATED GOOGLE-SPORTS DASHBOARD */}
