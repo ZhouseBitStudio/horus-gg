@@ -327,7 +327,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     className="group relative rounded-2xl overflow-hidden bg-[#0e1420] text-start transition-all cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl hover:-translate-y-1"
                   >
                     <img
-                      src={agent.displayIcon || agent.fullPortrait}
+                      src={`/agents/${agent.uuid}.webp`}
                       alt={agent.displayName}
                       loading="lazy"
                       decoding="async"
