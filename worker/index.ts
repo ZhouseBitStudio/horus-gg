@@ -517,6 +517,47 @@ async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
   }
 }
 
+// YouTube has no key-free status endpoint, but a channel's /live page is served
+// straight from the player: a live channel's page carries "isLive":true next to
+// the "watching now" viewer label, and an offline channel's page carries neither.
+// Anything ambiguous counts as not live, so a badge never lies about being live.
+async function handleYouTubeLive(url: URL): Promise<Response> {
+  const handles = (url.searchParams.get('handles') || '')
+    .split(',')
+    .map((h) => h.trim().replace(/^@/, ''))
+    .filter((h) => /^[A-Za-z0-9._-]{2,40}$/.test(h))
+    .slice(0, 20);
+  const liveMap: Record<string, { viewerCount: number; title?: string; platform: 'YouTube' }> = {};
+  await Promise.all(
+    handles.map(async (handle) => {
+      try {
+        const res = await fetch(`https://www.youtube.com/@${encodeURIComponent(handle)}/live`, {
+          headers: {
+            'User-Agent':
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+            'Accept-Language': 'en-US,en;q=0.9',
+          },
+          cf: { cacheEverything: true, cacheTtl: 300 },
+          signal: AbortSignal.timeout(7000),
+        });
+        if (!res.ok) return;
+        const html = await res.text();
+        if (!html.includes('"isLive":true') || !html.includes('watching now')) return;
+        const viewers = /"text":"([\d,]+)"\},\{"text":" watching now"/.exec(html);
+        const title = /"title":\{"simpleText":"((?:[^"\\]|\\.){1,120})"\}/.exec(html);
+        liveMap[handle.toLowerCase()] = {
+          viewerCount: viewers ? Number(viewers[1].replace(/,/g, '')) || 0 : 0,
+          title: title ? title[1] : undefined,
+          platform: 'YouTube',
+        };
+      } catch {
+        // One unreachable channel must not blank the whole map.
+      }
+    })
+  );
+  return jsonResponse({ configured: true, liveMap }, 'public, max-age=300');
+}
+
 // Kick channel JSON carries a livestream object while the streamer is live and
 // null while offline, so no API key or app registration is needed.
 async function handleKickLive(url: URL): Promise<Response> {
@@ -956,6 +997,7 @@ export default {
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
     if (pathname === '/api/kick-live') return withSecurityHeaders(await handleKickLive(url));
+    if (pathname === '/api/youtube-live') return withSecurityHeaders(await handleYouTubeLive(url));
     if (pathname === '/api/wr-items') return withSecurityHeaders(await handleWrItems());
 
     if (pathname.startsWith('/vlr-api/')) {
