@@ -428,21 +428,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 sm:hidden">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setShowSupportModal(true);
-                  }}
-                  className="flex-1 min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-                >
-                  <Coffee className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
-                  <span>{lang === 'ar' ? 'دعم المنصة' : 'Support'}</span>
-                </button>
-              </div>
-
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
