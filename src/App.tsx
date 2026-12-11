@@ -19,6 +19,7 @@ import {
   fetchLatestDDragonVersion,
   fetchTwitchLiveStreams,
   fetchKickLiveStreams,
+  fetchYouTubeLiveStreams,
 } from './services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from './types';
 
@@ -147,6 +148,7 @@ export function App() {
   const [loadingAgents, setLoadingAgents] = useState(true);
   const [liveTwitchMap, setLiveTwitchMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
   const [liveKickMap, setLiveKickMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
+  const [liveYoutubeMap, setLiveYoutubeMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
   const [syncNonce, setSyncNonce] = useState(0);
   const [lastSyncedAt, setLastSyncedAt] = useState<string>(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
 
@@ -205,6 +207,21 @@ export function App() {
     fetchKickLiveStreams(kickSlugs).then((map) => {
       if (!active) return;
       setLiveKickMap(map);
+    });
+
+    // YouTube is checked for creators whose only live-capable channel is YouTube;
+    // creators with Twitch or Kick are already covered by those two.
+    const ytHandles = allCreators
+      .filter((c) => !c.platforms.some((p) => p.platform === 'Twitch' || p.platform === 'Kick'))
+      .flatMap((c) =>
+        c.platforms
+          .filter((p) => p.platform === 'YouTube' && p.url.includes('@'))
+          .map((p) => p.url.split('@')[1]?.split(/[/?#]/)[0] || '')
+      )
+      .filter(Boolean);
+    fetchYouTubeLiveStreams(ytHandles).then((map) => {
+      if (!active) return;
+      setLiveYoutubeMap(map);
     });
 
     setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
@@ -721,6 +738,7 @@ export function App() {
             searchQuery={searchQuery}
             liveTwitchMap={liveTwitchMap}
             liveKickMap={liveKickMap}
+            liveYoutubeMap={liveYoutubeMap}
             lastSyncedAt={lastSyncedAt}
             onManualSync={() => setSyncNonce((n) => n + 1)}
             onAddCreator={handleAddCreator}
@@ -739,6 +757,7 @@ export function App() {
             searchQuery={searchQuery}
             liveTwitchMap={liveTwitchMap}
             liveKickMap={liveKickMap}
+            liveYoutubeMap={liveYoutubeMap}
             lastSyncedAt={lastSyncedAt}
             onManualSync={() => setSyncNonce((n) => n + 1)}
             onAddCreator={handleAddCreator}
