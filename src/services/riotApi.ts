@@ -434,7 +434,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
         const dt = new Date(ev.startTime);
         const formattedTime = Number.isNaN(dt.getTime())
           ? ev.startTime
-          : dt.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} (Cairo)`;
 
         if (ev.state === 'inProgress') {
           live.push({

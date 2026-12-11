@@ -153,13 +153,15 @@ async function handleEsportsTournaments(): Promise<Response> {
             : start > today
             ? 'upcoming'
             : 'completed';
+        const cleanSlug = String(t.slug || '').replace(/_/g, ' ').toUpperCase();
+        const title = cleanSlug.includes(lr.league.toUpperCase()) ? cleanSlug : `${lr.league} ${cleanSlug}`;
         events.push({
           id: `lol-ev-${t.id}`,
           game: 'lol-pc',
           status,
-          title: `${lr.league} — ${String(t.slug || '').replace(/_/g, ' ').toUpperCase()}`,
-          dates: start && end ? `${start} → ${end}` : start,
-          url: 'https://lolesports.com/schedule',
+          title,
+          dates: start && end ? `${start} – ${end}` : start,
+          url: '#/esports/tournaments/lol-pc',
         });
       }
     }
@@ -327,7 +329,8 @@ const CSP_POLICY = [
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: https://ddragon.leagueoflegends.com https://media.valorant-api.com https://valorant-api.com https://owcdn.net https://cmsassets.rgpub.io https://game.gtimg.cn https://static-cdn.jtvnw.net",
+  "img-src 'self' data: https://ddragon.leagueoflegends.com https://media.valorant-api.com https://valorant-api.com https://owcdn.net https://cmsassets.rgpub.io https://game.gtimg.cn https://static-cdn.jtvnw.net https://static.lolesports.com https://am-a.akamaihd.net https://i.ytimg.com https://wildrift.leagueoflegends.com",
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
   "connect-src 'self' https://esports-api.lolesports.com https://ddragon.leagueoflegends.com https://valorant-api.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
