@@ -1291,7 +1291,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             className="px-4 py-2.5 min-h-[44px] flex items-center justify-between gap-3"
                           >
                             <div className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end">
-                              <span className={`font-semibold text-xs truncate ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>{m.team1}</span>
+                              <span className={`font-semibold text-xs break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>{m.team1}</span>
                             </div>
                             <div className="shrink-0 min-w-[100px] text-center">
                               <bdi dir="ltr" className="font-display font-semibold text-sm">
@@ -1302,7 +1302,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                               </div>
                             </div>
                             <div className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start">
-                              <span className={`font-semibold text-xs truncate ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>{m.team2}</span>
+                              <span className={`font-semibold text-xs break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>{m.team2}</span>
                             </div>
                           </div>
                         ))}
@@ -1312,7 +1312,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         className="px-4 py-3 rounded-xl border flex items-center justify-between gap-3"
                         style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                       >
-                        <div className="flex-1 text-end font-semibold text-xs sm:text-sm truncate" style={{ color: 'var(--brand-gold)' }}>
+                        <div className="flex-1 text-end font-semibold text-xs sm:text-sm break-words leading-tight" style={{ color: 'var(--brand-gold)' }}>
                           {activeTournament.winner}
                         </div>
                         <div className="shrink-0 px-3 text-center">
@@ -1323,7 +1323,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {lang === 'ar' ? 'النهائي' : 'Finals'}
                           </div>
                         </div>
-                        <div className="flex-1 text-start font-semibold text-xs sm:text-sm truncate" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="flex-1 text-start font-semibold text-xs sm:text-sm break-words leading-tight" style={{ color: 'var(--text-secondary)' }}>
                           {activeTournament.runnerUp}
                         </div>
                       </div>
@@ -1566,7 +1566,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       )}
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-semibold text-sm group-hover:underline truncate">
+                          <span className="font-semibold text-sm group-hover:underline break-words leading-tight">
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -1667,7 +1667,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   >
                     {/* Team 1 */}
                     <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2.5 min-w-0 text-end">
-                      <bdi dir="auto" className={`font-bold text-[11px] sm:text-sm leading-tight line-clamp-2 sm:truncate ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>
+                      <bdi dir="auto" className={`font-bold text-[11px] sm:text-sm leading-tight break-words min-w-0 ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>
                         {m.team1}
                       </bdi>
                       {m.team1Logo ? (
@@ -1720,7 +1720,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {m.team2.slice(0, 2).toUpperCase()}
                         </span>
                       )}
-                      <bdi dir="auto" className={`font-bold text-[11px] sm:text-sm leading-tight line-clamp-2 sm:truncate ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>
+                      <bdi dir="auto" className={`font-bold text-[11px] sm:text-sm leading-tight break-words min-w-0 ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>
                         {m.team2}
                       </bdi>
                     </div>
@@ -1806,7 +1806,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {selectedMatch.team1.slice(0, 2).toUpperCase()}
                         </div>
                       )}
-                      <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team1}</span>
+                      <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
                     </div>
 
                     <div className="text-center shrink-0 px-2">
@@ -1827,7 +1827,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {selectedMatch.team2.slice(0, 2).toUpperCase()}
                         </div>
                       )}
-                      <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team2}</span>
+                      <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
                     </div>
                   </div>
 
@@ -1913,9 +1913,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </a>
 
               <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0" style={{ borderColor: 'var(--border-subtle)' }}>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center justify-center gap-1.5 w-[84px] shrink-0">
                   {creator.platforms.map((p, idx) => (
-                    <span key={idx} className="inline-flex items-center" title={p.platform}>
+                    <span key={idx} className="inline-flex items-center justify-center w-4 h-4 shrink-0" title={p.platform}>
                       {getPlatformIcon(p.platform)}
                     </span>
                   ))}
@@ -1926,7 +1926,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     e.preventDefault();
                     openTeamOrCreator(creator.name, creator.avatarUrl);
                   }}
-                  className="px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-white/5 transition-colors"
+                  className="w-[136px] px-3 py-2 min-h-[40px] rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 hover:bg-white/5 transition-colors"
                   style={{ borderColor: 'var(--border-subtle)', color: 'var(--accent-blue)' }}
                 >
                   <span>{lang === 'ar' ? 'فتح القناة ←' : 'Open Profile →'}</span>
@@ -1941,7 +1941,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         : lang === 'ar' ? `إضافة ${creator.name} للمفضلة` : `Add ${creator.name} to favorites`
                     }
                     aria-pressed={isFavCreator}
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                    className="w-11 min-w-[44px] min-h-[44px] shrink-0 flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
                   >
                     <Heart className={`w-4 h-4 ${isFavCreator ? 'text-[#f59e0b] fill-[#f59e0b]' : 'text-slate-400'}`} />
                   </button>
