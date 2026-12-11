@@ -746,7 +746,7 @@ export function App() {
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2" dir="ltr">
                 <img src={BRAND_MARK} alt="HORUS GG" width={24} height={24} draggable={false} className="w-6 h-6 shrink-0 object-contain select-none" />
                 <div className="font-display font-black text-base tracking-wider leading-none" style={{ color: 'var(--text-primary)' }}>
                   HORUS <span className="text-[#f59e0b]">GG</span>
