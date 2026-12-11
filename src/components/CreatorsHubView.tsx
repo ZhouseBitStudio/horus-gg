@@ -376,6 +376,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     };
   });
   const [copiedProfileLink, setCopiedProfileLink] = useState(false);
+  // The team page is split into four tabs; the sections stay mounted and one is
+  // shown at a time, so switching tabs never re-fetches or re-lays-out the page.
+  const [teamTab, setTeamTab] = useState<'overview' | 'matches' | 'tournaments' | 'players'>('overview');
   const tournamentDetailRef = React.useRef<HTMLDivElement | null>(null);
   const scrollBeforeProfileRef = React.useRef<number>(0);
 
@@ -777,7 +780,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
     return (
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
-        <TeamResultsPanel name={activeProfile.name} lang={lang === 'ar' ? 'ar' : 'en'} />
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -894,8 +896,45 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           </div>
         </section>
 
+        {/* Tabs. One rule hides every panel that is not the active tab, so each
+            section keeps its own layout when it is the one showing. */}
+        <style>{`[data-team-tab]:not([data-team-tab="${teamTab}"]){display:none}`}</style>
+        <nav
+          className="flex items-center gap-1 sm:gap-2 overflow-x-auto border-b"
+          style={{ borderColor: 'var(--border-subtle)' }}
+          aria-label={lang === 'ar' ? 'اقسام صفحة الفريق' : 'Team sections'}
+        >
+          {([
+            ['overview', lang === 'ar' ? 'نظرة عامة' : 'Overview'],
+            ['matches', lang === 'ar' ? 'الماتشات' : 'Matches'],
+            ['tournaments', lang === 'ar' ? 'البطولات' : 'Tournaments'],
+            ['players', lang === 'ar' ? 'اللاعيبة' : 'Players'],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setTeamTab(key)}
+              aria-selected={teamTab === key}
+              className="relative shrink-0 px-3 sm:px-4 py-3 text-[13px] sm:text-sm font-extrabold cursor-pointer transition-colors"
+              style={{ color: teamTab === key ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
+            >
+              {label}
+              {teamTab === key && (
+                <span
+                  className="absolute inset-x-2 -bottom-px h-[2px] rounded-full"
+                  style={{ backgroundColor: 'var(--brand-gold)' }}
+                />
+              )}
+            </button>
+          ))}
+        </nav>
+
+        <div data-team-tab="matches">
+          <TeamResultsPanel name={activeProfile.name} lang={lang === 'ar' ? 'ar' : 'en'} />
+        </div>
+
         {/* About */}
-        <section className="space-y-2">
+        <section data-team-tab="overview" className="space-y-2">
           <h2 className="text-base font-extrabold text-[#f59e0b]">
             {lang === 'ar'
               ? activeProfile.kind === 'creator'
@@ -910,7 +949,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
         {/* Roster */}
         {primaryRoster.length > 0 && (
-          <section className="space-y-4">
+          <section data-team-tab="players" className="space-y-4">
             <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
               <Users className="w-4 h-4" />
               <span>
@@ -945,7 +984,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         )}
 
         {/* Profile Quick Stats & Highlights (Prevents empty space on creator profiles) */}
-        <section className={`grid grid-cols-2 gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
+        <section data-team-tab="overview" className={`grid grid-cols-2 gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
           <div className="riot-panel p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الألعاب' : 'Games'}
@@ -976,7 +1015,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
         {/* Tournaments History */}
         {activeProfile.tournaments.length > 0 ? (
-          <section className="space-y-4">
+          <section data-team-tab="tournaments" className="space-y-4">
             <h2 className="text-base font-extrabold text-amber-400 flex items-center gap-2">
               <Trophy className="w-4 h-4" />
               <span>{lang === 'ar' ? 'البطولات والإنجازات' : 'Tournaments & Achievements'}</span>
@@ -998,7 +1037,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
           </section>
         ) : (
-          <section className="riot-panel p-5 sm:p-6 space-y-3">
+          <section data-team-tab="tournaments" className="riot-panel p-5 sm:p-6 space-y-3">
             <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
               <Tv className="w-4 h-4" />
               <span>{lang === 'ar' ? 'محتوى القناة والروابط السريعة' : 'Channel Highlights & Quick Links'}</span>
