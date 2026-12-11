@@ -671,14 +671,23 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         : 'Abilities (Passive + Q / W / E / R)'}
                   </h2>
 
-                  {wrProfile && (
+                  {wrProfile ? (
                     <div
                       className="p-3.5 rounded-xl text-xs sm:text-sm font-semibold"
                       style={{ backgroundColor: `${accent}18`, color: accent }}
                     >
                       {lang === 'ar' ? wrProfile.wrDiffAr : wrProfile.wrDiffEn}
                     </div>
-                  )}
+                  ) : game === 'wild-rift' ? (
+                    <div
+                      className="px-3.5 py-2 rounded-lg text-xs font-medium"
+                      style={{ backgroundColor: `${accent}12`, color: accent }}
+                    >
+                      {lang === 'ar'
+                        ? 'نسخة وايلد ريفت (الحد الأقصى Lvl 15 • تحكم الموبايل 1 / 2 / 3 / Ult)'
+                        : 'Wild Rift Mobile Kit (Max Lvl 15 • Controls 1 / 2 / 3 / Ult)'}
+                    </div>
+                  ) : null}
 
                   {loadingDetail ? (
                         <div className="py-8 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
