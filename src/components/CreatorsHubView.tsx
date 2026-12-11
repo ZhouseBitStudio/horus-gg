@@ -2019,7 +2019,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         );
 
         return (
-          <div className="space-y-4">
+          // The page background image is fixed to the viewport and fades out part
+          // way down it, so a row sitting in that fade zone rendered lighter than
+          // the row below it. Give the match centre its own flat surface: every
+          // row then reads at the same contrast whatever is behind the page.
+          <div className="space-y-4" style={{ backgroundColor: 'var(--bg-base)' }}>
             <div className="flex flex-wrap items-center gap-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               {[
                 { id: 'live' as const, ar: 'مباشر', en: 'Live', dot: liveList.length > 0 },
