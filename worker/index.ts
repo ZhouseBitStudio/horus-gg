@@ -1,4 +1,5 @@
 import { TEAM_ID_MAP } from './teamIdMap';
+import { VLR_TEAM_MAP } from './vlrTeamIdMap';
 interface Env {
   ASSETS: {
     fetch: (request: Request | string, init?: RequestInit) => Promise<Response>;
@@ -1080,12 +1081,17 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
   const looseKey = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '');
   const teamCrest = (name: string): string | undefined => {
     const exact = name.trim().toLowerCase();
-    const exactHit = TEAM_ID_MAP.find((t) => t.name.trim().toLowerCase() === exact);
-    if (exactHit?.logo) return exactHit.logo;
     const loose = looseKey(name);
-    if (!loose) return undefined;
-    const looseHit = TEAM_ID_MAP.find((t) => looseKey(t.name) === loose || (t.code ? looseKey(t.code) === loose : false));
-    return looseHit?.logo;
+    // GRID first: it holds the LoL orgs and their short codes. VLR second, for
+    // the VALORANT-only orgs GRID never listed.
+    const gridHit =
+      TEAM_ID_MAP.find((t) => t.name.trim().toLowerCase() === exact) ||
+      (loose ? TEAM_ID_MAP.find((t) => looseKey(t.name) === loose || (t.code ? looseKey(t.code) === loose : false)) : undefined);
+    if (gridHit?.logo) return gridHit.logo;
+    const vlrHit =
+      VLR_TEAM_MAP.find((t) => t.name.trim().toLowerCase() === exact) ||
+      (loose ? VLR_TEAM_MAP.find((t) => looseKey(t.name) === loose) : undefined);
+    return vlrHit?.logo;
   };
   const withCrest = (m: MatchEntry): MatchEntry => {
     const secure = (u?: string) => (u ? u.replace(/^http:\/\//i, 'https://') : undefined);
