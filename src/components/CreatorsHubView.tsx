@@ -1983,15 +1983,20 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             onClick={() => setSelectedMatch(m)}
             className="w-full py-2.5 text-start cursor-pointer hover:opacity-80 transition-opacity"
           >
-            <div className="grid items-center gap-x-2 justify-center" style={{ gridTemplateColumns: 'minmax(0, clamp(90px, 20vw, 230px)) auto auto auto minmax(0, clamp(90px, 20vw, 230px))' }}>
-              <bdi
-                dir="auto"
-                className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-end ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}
-              >
-                {m.team1}
-              </bdi>
-              <TeamMark logo={m.team1Logo} name={m.team1} />
-              <div className="shrink-0 px-1 sm:px-1.5 text-center">
+            {/* Each side is one unit: crest and name sit a fixed 8px apart and the
+                pair hugs the score, so a short name and a long name start at the
+                same distance from the crest and the row stays symmetric. */}
+            <div className="grid items-center gap-x-2 justify-center" style={{ gridTemplateColumns: '1fr auto 1fr' }}>
+              <div className="flex items-center justify-end gap-2 min-w-0">
+                <bdi
+                  dir="auto"
+                  className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-end ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}
+                >
+                  {m.team1}
+                </bdi>
+                <TeamMark logo={m.team1Logo} name={m.team1} />
+              </div>
+              <div className="shrink-0 px-2 sm:px-3 text-center">
                 {m.score1 !== undefined && m.score2 !== undefined ? (
                   <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
                     {m.score1} <span style={{ color: 'var(--text-secondary)' }}>–</span> {m.score2}
@@ -2002,13 +2007,15 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </span>
                 )}
               </div>
-              <TeamMark logo={m.team2Logo} name={m.team2} />
-              <bdi
-                dir="auto"
-                className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}
-              >
-                {m.team2}
-              </bdi>
+              <div className="flex items-center justify-start gap-2 min-w-0">
+                <TeamMark logo={m.team2Logo} name={m.team2} />
+                <bdi
+                  dir="auto"
+                  className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-start ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}
+                >
+                  {m.team2}
+                </bdi>
+              </div>
             </div>
             <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
               {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
