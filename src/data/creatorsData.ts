@@ -1379,7 +1379,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Singaporean VALORANT powerhouse known for aggressive play in VCT Pacific.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@pprxteam', label: 'YouTube (@pprxteam)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@PaperRex', label: 'YouTube (@PaperRex)' },
       { platform: 'Website', url: 'https://pprx.team', label: 'pprx.team' },
     ],
   },
@@ -1415,7 +1415,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'North American organization and 2025 VALORANT World Champions.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@NRG', label: 'YouTube (@NRG)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@nrgesports', label: 'YouTube (@nrgesports)' },
       { platform: 'Website', url: 'https://nrg.gg', label: 'nrg.gg' },
     ],
   },
