@@ -913,7 +913,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 className={depth === 0 ? 'w-12 h-12 rounded-lg' : depth === 1 ? 'w-10 h-10 rounded-lg' : 'w-8 h-8 rounded-md'}
                               />
                             )}
-                            <bdi dir="auto" className="text-[10px] sm:text-[11px] font-bold max-w-[68px] sm:max-w-[100px] leading-tight line-clamp-2 text-center">
+                            <bdi dir="auto" className="text-[10px] sm:text-[11px] font-bold max-w-[68px] sm:max-w-[100px] leading-tight text-center">
                               {node.nameAr || node.name}
                             </bdi>
                             <span className="text-[10px] font-extrabold text-amber-400">
