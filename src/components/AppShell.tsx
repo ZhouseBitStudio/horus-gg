@@ -176,7 +176,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               background:
                 theme === 'dark'
                   ? 'linear-gradient(180deg, rgba(11,14,20,0.82) 0%, rgba(11,14,20,0.62) 40%, var(--bg-base) 82%)'
-                  : 'linear-gradient(180deg, rgba(244,245,247,0.45) 0%, rgba(244,245,247,0.2) 40%, var(--bg-base) 82%)',
+                  : 'linear-gradient(180deg, rgba(244,245,247,0.94) 0%, rgba(244,245,247,0.88) 45%, var(--bg-base) 88%)',
             }}
           />
         </div>
