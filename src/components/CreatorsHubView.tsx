@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { TOURNAMENTS_DATA, type TournamentRecord } from '../data/tournamentsData';
+import { NameText } from './MixedText';
 import {
   type EsportsMatchCenterData,
   type EsportsMatchEntry,
@@ -746,7 +747,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               {activeProfile.tournaments.map((t) => (
                 <div key={t.id} className="py-4 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-extrabold text-base">{lang === 'ar' ? t.nameAr : t.nameEn}</div>
+                    <div className="font-extrabold text-base"><NameText text={lang === 'ar' ? t.nameAr : t.nameEn} secondaryClassName="block text-[11px] font-medium opacity-80" /></div>
                     <span className="text-xs font-bold text-amber-400">
                       {lang === 'ar' ? `البطل: ${t.winner}` : `Winner: ${t.winner}`} • {t.year}
                     </span>
@@ -1171,7 +1172,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           )}
                           <div className="min-w-0">
                             <div className="font-extrabold text-sm break-words">
-                              {lang === 'ar' ? t.nameAr : t.nameEn}
+                              <NameText text={lang === 'ar' ? t.nameAr : t.nameEn} secondaryClassName="block text-[11px] font-medium opacity-80" />
                             </div>
                             <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>
                               {t.winner} • {t.year}
@@ -1247,7 +1248,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           </span>
                         </div>
                         <h2 className="text-xl sm:text-2xl font-black leading-snug">
-                          {lang === 'ar' ? activeTournament.nameAr : activeTournament.nameEn}
+                          <NameText text={lang === 'ar' ? activeTournament.nameAr : activeTournament.nameEn} secondaryClassName="block text-sm font-medium opacity-80" />
                         </h2>
                         <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#38bdf8]">
                           <Trophy className="w-4 h-4" />
