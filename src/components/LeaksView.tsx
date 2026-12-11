@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Calendar, Eye, Flame, History, Radio, Sparkles } from 'lucide-react';
 import { LEAKS_DATA } from '../data/leaksData';
 import { fetchRecentDDragonVersions } from '../services/riotApi';
 import type { Lang } from '../types';
@@ -34,32 +33,31 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   };
 
   const statusLabel = {
-    CONFIRMED: { ar: 'مؤكد رسمياً', en: 'CONFIRMED', cls: 'text-emerald-400 bg-emerald-500/15' },
-    DATAMINED: { ar: 'تسريب ملفات (Datamine)', en: 'DATAMINED', cls: 'text-amber-400 bg-amber-500/15' },
-    RUMOR: { ar: 'إشاعة قوية', en: 'RUMOR', cls: 'text-purple-400 bg-purple-500/15' },
+    CONFIRMED: { ar: 'مؤكد رسمياً', en: 'Confirmed', color: '#34d399' },
+    DATAMINED: { ar: 'تسريب ملفات', en: 'Datamined', color: '#f59e0b' },
+    RUMOR: { ar: 'إشاعة قوية', en: 'Rumor', color: '#a78bfa' },
   };
 
   return (
-    <div className="page-wrap py-8 sm:py-10 page-stack">
+    <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-10">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-xs font-extrabold">
-            <Radio className="w-3.5 h-3.5 animate-pulse" />
-            <span>{lang === 'ar' ? 'تسريبات وتحديثات قادمة' : 'LEAKS & 2027 UPDATES'}</span>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div>
+          <div className="text-[10px] font-semibold uppercase tracking-[0.22em] mb-2" style={{ color: 'var(--text-secondary)' }}>
+            {lang === 'ar' ? 'تسريبات وتحديثات قادمة' : 'Leaks & upcoming'}
           </div>
-          <h1 className="font-black">
-            {lang === 'ar' ? 'التسريبات والتحديثات القادمة' : 'Upcoming Leaks & Roadmaps'}
+          <h1 className="text-2xl sm:text-3xl font-black leading-tight">
+            {lang === 'ar' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
           </h1>
-          <p className="text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {lang === 'ar'
               ? 'الأبطال والعملاء الجدد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
-              : 'Confirmed roadmaps, datamines, and upcoming champions, agents & map changes.'}
+              : 'Confirmed roadmaps, datamines, and upcoming champions, agents and map changes.'}
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Filter: text tabs, same language as the tournament strips */}
+        <div className="flex items-center gap-5 shrink-0">
           {[
             { id: 'all', ar: 'الكل', en: 'All' },
             { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC' },
@@ -69,10 +67,10 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
             <button
               key={g.id}
               onClick={() => setGameFilter(g.id as typeof gameFilter)}
-              className="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors"
+              className="pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer border-b-2 transition-colors"
               style={{
-                backgroundColor: gameFilter === g.id ? '#a855f7' : 'var(--bg-muted)',
-                color: gameFilter === g.id ? '#ffffff' : 'var(--text-secondary)',
+                borderColor: gameFilter === g.id ? 'var(--text-primary)' : 'transparent',
+                color: gameFilter === g.id ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
               {lang === 'ar' ? g.ar : g.en}
@@ -81,91 +79,72 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
         </div>
       </div>
 
-      {/* Live Riot Official Patch Versions Feed */}
+      {/* Live patch versions: one dense strip, no pills */}
       {liveVersions.length > 0 && (
-        <div className="riot-panel p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-extrabold text-[#38bdf8]">
-            <History className="w-4 h-4" />
-            <span>{lang === 'ar' ? 'أحدث إصدارات وتحديثات Riot الرسمية' : 'Latest Official Riot Patch Releases'}</span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {liveVersions.map((ver, idx) => (
-              <span
-                key={ver}
-                className="px-3 py-1 rounded-full text-xs font-bold"
-                style={{
-                  backgroundColor: idx === 0 ? 'rgba(200, 170, 110, 0.2)' : 'var(--bg-muted)',
-                  color: idx === 0 ? '#38bdf8' : 'var(--text-primary)',
-                }}
-              >
-                {idx === 0 ? `${ver} (${lang === 'ar' ? 'الحالي' : 'Live'})` : ver}
-              </span>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 border-b text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+          <span className="font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
+            {lang === 'ar' ? 'إصدارات Riot الرسمية' : 'Riot patch versions'}
+          </span>
+          {liveVersions.map((ver, idx) => (
+            <span
+              key={ver}
+              className="font-display tabular-nums"
+              style={{ color: idx === 0 ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: idx === 0 ? 700 : 400 }}
+            >
+              {ver}
+              {idx === 0 ? (lang === 'ar' ? ' (الحالي)' : ' (live)') : ''}
+            </span>
+          ))}
         </div>
       )}
 
-      {/* Editorial Timeline Flow (No Boxy Rectangles!) */}
-      <div className="relative ps-6 sm:ps-10 space-y-10 before:content-[''] before:absolute before:top-2 before:bottom-2 before:start-2 sm:before:start-3 before:w-[2px] before:bg-gradient-to-b before:from-purple-500 before:via-[#0ac8b9] before:to-[#38bdf8]/30">
+      {/* Rows: hairline separated, no timeline, no cards */}
+      <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
         {filtered.map((item) => {
           const gm = gameMeta[item.game];
           const st = statusLabel[item.status];
+          const highlights = lang === 'ar' ? item.highlightsAr : item.highlightsEn;
           return (
-            <article key={item.id} className="relative space-y-3 pb-8 border-b last:border-b-0" style={{ borderColor: 'var(--border-subtle)' }}>
-              {/* Timeline Dot */}
-              <span
-                className="absolute -start-[22px] sm:-start-[34px] top-1.5 w-3.5 h-3.5 rounded-full ring-4 ring-[#060911]"
-                style={{ backgroundColor: gm.color }}
-              />
-
-              {/* Meta Strip */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span
-                  className="px-3 py-0.5 rounded-full text-[11px] font-extrabold"
-                  style={{ backgroundColor: `${gm.color}20`, color: gm.color }}
-                >
+            <article key={item.id} className="py-5 first:pt-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: gm.color }} />
                   {gm.label}
                 </span>
-                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 ${st.cls}`}>
-                  <Eye className="w-3 h-3" />
-                  {lang === 'ar' ? st.ar : st.en}
-                </span>
-                <span className="text-xs flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
-                  <Calendar className="w-3.5 h-3.5" />
+                <span style={{ color: st.color }}>{lang === 'ar' ? st.ar : st.en}</span>
+                <span className="font-normal normal-case tracking-normal tabular-nums" style={{ color: 'var(--text-secondary)' }}>
                   {lang === 'ar' ? item.etaAr : item.etaEn}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-black leading-snug">
+              <h2 className="text-lg sm:text-xl font-bold leading-snug mt-2 break-words">
                 {lang === 'ar' ? item.titleAr : item.titleEn}
               </h2>
 
-              <p className="text-sm leading-relaxed max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
+              <p className="text-[13px] sm:text-sm leading-relaxed mt-1.5 max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar' ? item.summaryAr : item.summaryEn}
               </p>
 
-              <ul className="space-y-1.5 pt-1">
-                {(lang === 'ar' ? item.highlightsAr : item.highlightsEn).map((hl, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs sm:text-sm">
-                    <Sparkles className="w-4 h-4 shrink-0 mt-0.5" style={{ color: gm.color }} />
-                    <span>{hl}</span>
-                  </li>
-                ))}
-              </ul>
+              {highlights.length > 0 && (
+                <ul className="mt-3 space-y-1.5 max-w-3xl">
+                  {highlights.map((hl, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed">
+                      <span className="mt-[7px] w-2.5 h-px shrink-0" style={{ backgroundColor: 'var(--text-secondary)' }} />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </article>
           );
         })}
       </div>
 
-      {/* Bottom Note */}
-      <div className="flex items-center gap-2.5 text-xs pt-2" style={{ color: 'var(--text-secondary)' }}>
-        <Flame className="w-4 h-4 text-amber-400 shrink-0" />
-        <span>
-          {lang === 'ar'
-            ? 'يتم تحديث قسم التسريبات فور صدور إعلانات Riot الرسمية أو تسريبات ملفات التحديثات.'
-            : 'Updated as official Riot announcements and verified datamines surface.'}
-        </span>
-      </div>
+      <p className="text-[11px] pt-4 border-t leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+        {lang === 'ar'
+          ? 'يتم تحديث القسم فور صدور إعلانات Riot الرسمية أو تسريبات ملفات التحديثات.'
+          : 'Updated as official Riot announcements and verified datamines surface.'}
+      </p>
     </div>
   );
 };
