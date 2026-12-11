@@ -958,6 +958,7 @@ export default {
       pathname === '/icons.svg' ||
       pathname === '/logo.png' ||
       pathname.startsWith('/avatars/') ||
+      pathname.startsWith('/agents/') ||
       pathname.startsWith('/wr-items/') ||
       pathname.startsWith('/wr-spells/');
 
