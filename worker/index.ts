@@ -400,6 +400,43 @@ async function gridSeriesScore(env: Env, seriesId: string): Promise<{ teams: Arr
   }
 }
 
+async function gridSeriesState(
+  env: Env,
+  seriesId: string
+): Promise<{ started: boolean; finished: boolean; teams: Array<{ name: string; score: number }> } | null> {
+  const key = env.GRID_API_KEY;
+  if (!key) return null;
+  try {
+    const res = await fetch('https://api-op.grid.gg/live-data-feed/series-state/graphql', {
+      method: 'POST',
+      headers: { 'x-api-key': key, 'content-type': 'application/json' },
+      body: JSON.stringify({ query: `query{seriesState(id:"${seriesId}"){started finished teams{name score}}}` }),
+      cf: { cacheEverything: true, cacheTtl: 600 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as {
+      data?: { seriesState?: { started?: boolean; finished?: boolean; teams?: Array<{ name?: string; score?: number }> } };
+    };
+    const state = json?.data?.seriesState;
+    if (!state?.teams?.length) return null;
+    return {
+      started: Boolean(state.started),
+      finished: Boolean(state.finished),
+      teams: state.teams.filter((t) => t.name).map((t) => ({ name: t.name as string, score: Number(t.score || 0) })),
+    };
+  } catch {
+    return null;
+  }
+}
+
+// GRID names a tournament "Event (Stage: Stage)" or "Event (Round 1: Round 1)".
+// Keep the event and drop the stage tail, which is all a match row needs.
+function cleanGridTournament(name: string): string {
+  const trimmed = (name || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+  return trimmed || 'VALORANT';
+}
+
 async function handleEsportsTournaments(env: Env): Promise<Response> {
   const today = new Date().toISOString().slice(0, 10);
   const events: Array<{
@@ -417,48 +454,16 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
   }> = [];
 
   try {
-    const [vlrUp, vlrDone, ...lolResults] = await Promise.all([
-      fetch('https://vlrggapi.vercel.app/events?q=upcoming').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('https://vlrggapi.vercel.app/events?q=completed').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      ...LOL_LEAGUES.map((lg) =>
+    const lolResults = await Promise.all(
+      LOL_LEAGUES.map((lg) =>
         fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
           headers: { 'x-api-key': LOL_API_KEY },
         })
           .then((r) => (r.ok ? r.json() : null))
           .then((j) => ({ league: lg.name, data: j }))
           .catch(() => ({ league: lg.name, data: null }))
-      ),
-    ]);
-
-    for (const seg of (vlrUp as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []) {
-      events.push({
-        id: `vlr-up-${seg.event_id || seg.title}`,
-        game: 'valorant',
-        status: seg.status === 'ongoing' ? 'ongoing' : 'upcoming',
-        title: seg.title,
-        dates: seg.dates || '',
-        prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
-        thumb: seg.thumb,
-        url: seg.url_path || 'https://www.vlr.gg/events',
-        eventId: seg.event_id,
-        region: seg.region,
-      });
-    }
-
-    for (const seg of ((vlrDone as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []).slice(0, 12)) {
-      events.push({
-        id: `vlr-done-${seg.event_id || seg.title}`,
-        game: 'valorant',
-        status: 'completed',
-        title: seg.title,
-        dates: seg.dates || '',
-        prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
-        thumb: seg.thumb,
-        url: seg.url_path || 'https://www.vlr.gg/events',
-        eventId: seg.event_id,
-        region: seg.region,
-      });
-    }
+      )
+    );
 
     for (const lr of lolResults) {
       const list = (lr.data as { data?: { leagues?: Array<{ tournaments?: Array<Record<string, string>> }> } })?.data?.leagues?.[0]?.tournaments || [];
@@ -492,26 +497,32 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
       env,
       `query{tournaments(first:50, filter:{startDate:{lte:"${gridDay(150)}"}, endDate:{gte:"${gridDay(-150)}"}}){edges{node{id name startDate endDate titles{name}}}}}`
     );
-    const seenLolTitles = new Set(events.filter((e) => e.game === 'lol-pc').map((e) => gridTitleKey(e.title)));
+    const seenTitles = new Set(events.map((e) => `${e.game}|${gridTitleKey(e.title)}`));
     for (const edge of gridTournaments?.tournaments?.edges || []) {
       const node = edge?.node;
       const name = node?.name || '';
       if (!name || GRID_TEST_ROW.test(name)) continue;
-      if (!(node?.titles || []).some((t) => t?.name === 'League of Legends')) continue;
-      const key = gridTitleKey(name);
-      if (seenLolTitles.has(key)) continue;
-      seenLolTitles.add(key);
+      const titles = (node?.titles || []).map((t) => t?.name || '');
+      const game: 'lol-pc' | 'valorant' | null = titles.includes('League of Legends')
+        ? 'lol-pc'
+        : titles.some((t) => /^valorant$/i.test(t))
+        ? 'valorant'
+        : null;
+      if (!game) continue;
+      const key = `${game}|${gridTitleKey(name)}`;
+      if (seenTitles.has(key)) continue;
+      seenTitles.add(key);
       const start = node?.startDate || '';
       const end = node?.endDate || '';
       const status: 'ongoing' | 'upcoming' | 'completed' =
         start && end && today >= start && today <= end ? 'ongoing' : start > today ? 'upcoming' : 'completed';
       events.push({
         id: `grid-${node?.id || key}`,
-        game: 'lol-pc',
+        game,
         status,
         title: name,
         dates: start && end ? `${start} – ${end}` : start,
-        url: '#/esports/tournaments/lol-pc',
+        url: `#/esports/tournaments/${game}`,
         source: 'grid',
       });
     }
@@ -529,7 +540,7 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
 }
 
 // ---------------------------------------------------------------------------
-// Live tournament detail (Riot Esports for LoL PC, VLR.gg for VALORANT)
+// Live tournament detail (Riot Esports, League of Legends only)
 // ---------------------------------------------------------------------------
 
 interface TournamentDetailMatch {
@@ -732,112 +743,12 @@ async function fetchLolTournamentDetail(leagueId: string, slug: string): Promise
   };
 }
 
-const VLR_MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-
-// VLR.gg dates arrive as "Thu, September 24, 2026".
-function parseVlrDate(value?: string): string | undefined {
-  if (!value) return undefined;
-  const match = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/.exec(value);
-  if (!match) return undefined;
-  const monthIndex = VLR_MONTHS.indexOf(match[1].toLowerCase());
-  if (monthIndex < 0) return undefined;
-  return `${match[3]}-${String(monthIndex + 1).padStart(2, '0')}-${match[2].padStart(2, '0')}`;
-}
-
-// "2h 55m from now" means today; "1d 3h", "1w 2d" and "2mo" do not. Matching bare
-// letters wrongly fired on the "w" inside "now", which marked every upcoming match
-// as not-today and left the home page's today strip empty.
-function isTodayRelativeLabel(label?: string): boolean {
-  const s = String(label || '').toLowerCase();
-  if (!s) return false;
-  return !/\d+\s*(d|w|mo|day|days|week|weeks|month|months)\b/.test(s);
-}
-
-function isCairoToday(date: Date): boolean {
-  if (Number.isNaN(date.getTime())) return false;
-  const fmt = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
-  return fmt(date) === fmt(new Date());
-}
-
-async function fetchVlrTournamentDetail(eventId: string): Promise<TournamentDetail | null> {
-  if (!eventId) return null;
-  const res = await fetch(`https://vlrggapi.vercel.app/events/matches?event_id=${encodeURIComponent(eventId)}`, {
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!res.ok) return null;
-  const json = (await res.json()) as {
-    data?: {
-      segments?: Array<{
-        match_id?: string;
-        url?: string;
-        date?: string;
-        status?: string;
-        event_series?: string;
-        team1?: { name?: string; score?: string; is_winner?: boolean };
-        team2?: { name?: string; score?: string; is_winner?: boolean };
-      }>;
-    };
-  };
-  const segments = json.data?.segments || [];
-  if (segments.length === 0) return null;
-
-  const sections = new Map<string, TournamentDetailMatch[]>();
-  const teamSet = new Set<string>();
-  for (const segment of segments) {
-    const series = segment.event_series || 'Bracket';
-    const score1 = Number(segment.team1?.score);
-    const score2 = Number(segment.team2?.score);
-    const entry: TournamentDetailMatch = {
-      id: String(segment.match_id || ''),
-      state: segment.status,
-      team1: segment.team1?.name || '',
-      team2: segment.team2?.name || '',
-      score1: Number.isFinite(score1) ? score1 : null,
-      score2: Number.isFinite(score2) ? score2 : null,
-      winnerIndex: segment.team1?.is_winner ? 1 : segment.team2?.is_winner ? 2 : undefined,
-      date: parseVlrDate(segment.date),
-      url: segment.url,
-    };
-    if (!sections.has(series)) sections.set(series, []);
-    sections.get(series)?.push(entry);
-    if (entry.team1) teamSet.add(entry.team1);
-    if (entry.team2) teamSet.add(entry.team2);
-  }
-
-  const allMatches = [...sections.values()].flat();
-  const dates = allMatches
-    .map((match) => match.date)
-    .filter((date): date is string => Boolean(date))
-    .sort();
-
-  return {
-    game: 'valorant',
-    source: 'vlrgg',
-    sourceLabel: 'VLR.gg',
-    sourceUrl: eventId ? `https://www.vlr.gg/event/${eventId}` : 'https://www.vlr.gg/events',
-    title: '',
-    startDate: dates[0],
-    endDate: dates[dates.length - 1],
-    teamCount: teamSet.size,
-    teams: [...teamSet].map((name) => ({ name })),
-    stages: [
-      {
-        name: 'Bracket',
-        sections: [...sections.entries()].map(([name, matches]) => ({ name, standings: [], matches })),
-      },
-    ],
-    fetchedAt: new Date().toISOString(),
-  };
-}
-
 async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
   const game = url.searchParams.get('game') || '';
   try {
     let detail: TournamentDetail | null = null;
     if (game === 'lol-pc') {
       detail = await fetchLolTournamentDetail(url.searchParams.get('leagueId') || '', url.searchParams.get('slug') || '');
-    } else if (game === 'valorant') {
-      detail = await fetchVlrTournamentDetail(url.searchParams.get('eventId') || '');
     } else {
       return jsonResponse(
         { ok: false, error: 'Unsupported game for live tournament detail', detail: null },
@@ -1193,70 +1104,9 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
   };
 
   try {
-    const [vlrLive, vlrUp, vlrRes, lolJson] = await Promise.all([
-      safeFetchJson('https://vlrggapi.vercel.app/match?q=live_score'),
-      safeFetchJson('https://vlrggapi.vercel.app/match?q=upcoming'),
-      safeFetchJson('https://vlrggapi.vercel.app/match?q=results'),
-      safeFetchJson('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
-        headers: { 'x-api-key': LOL_API_KEY },
-      }),
-    ]);
-
-    for (const m of (vlrLive as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []) {
-      live.push({
-        id: `vlr-live-${m.match_id || m.team1}-${m.team2}`,
-        status: 'live',
-        game: 'valorant',
-        event: m.match_event || 'VALORANT',
-        roundInfo: m.match_series,
-        team1: m.team1,
-        team2: m.team2,
-        team1Logo: m.team1_logo,
-        team2Logo: m.team2_logo,
-        score1: m.score1,
-        score2: m.score2,
-        timeLabel: 'LIVE',
-        mapInfo: m.current_map ? `Map ${m.map_number || ''}: ${m.current_map}` : undefined,
-        url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
-        isToday: true,
-      });
-    }
-
-    for (const m of ((vlrUp as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []).slice(0, 14)) {
-      const until = String(m.time_until_match || '').toLowerCase();
-      const isTodayMatch = isTodayRelativeLabel(until);
-      upcoming.push({
-        id: `vlr-up-${m.team1}-${m.team2}-${m.unix_timestamp || m.match_event}`,
-        status: 'upcoming',
-        game: 'valorant',
-        event: m.match_event || 'VALORANT',
-        roundInfo: m.match_series,
-        team1: m.team1,
-        team2: m.team2,
-        timeLabel: m.time_until_match || m.unix_timestamp || '',
-        url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
-        isToday: isTodayMatch,
-      });
-    }
-
-    for (const m of ((vlrRes as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []).slice(0, 16)) {
-      const s1 = Number(m.score1);
-      const s2 = Number(m.score2);
-      results.push({
-        id: `vlr-res-${m.team1}-${m.team2}-${m.time_completed}`,
-        status: 'completed',
-        game: 'valorant',
-        event: m.tournament_name || 'VALORANT',
-        roundInfo: m.round_info,
-        team1: m.team1,
-        team2: m.team2,
-        score1: m.score1,
-        score2: m.score2,
-        winnerIndex: !Number.isNaN(s1) && !Number.isNaN(s2) && s1 !== s2 ? (s1 > s2 ? 1 : 2) : undefined,
-        timeLabel: m.time_completed || '',
-        url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
-      });
-    }
+    const lolJson = await safeFetchJson('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
+      headers: { 'x-api-key': LOL_API_KEY },
+    });
 
     const lolEvents =
       (
@@ -1397,6 +1247,107 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
         source: 'grid',
       });
     }
+
+  // VALORANT comes from GRID Central Data and nowhere else. GRID carries only the
+  // events it provides data for, so an event it does not cover does not appear
+  // rather than being taken from another site.
+  const valWindowStart = new Date(Date.now() - 3 * 86400000).toISOString();
+  const valWindowEnd = new Date(Date.now() + 7 * 86400000).toISOString();
+  const valSeries = await gridCentral<{
+    allSeries?: {
+      edges?: Array<{
+        node?: {
+          id?: string;
+          startTimeScheduled?: string;
+          title?: { name?: string };
+          tournament?: { name?: string };
+          teams?: Array<{ baseInfo?: { name?: string } }>;
+        };
+      }>;
+    };
+  }>(
+    env,
+    `query{allSeries(first:50, filter:{startTimeScheduled:{gte:"${valWindowStart}", lte:"${valWindowEnd}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{name}}}}}}`
+  );
+  const valRows = (valSeries?.allSeries?.edges || [])
+    .map((edge) => edge?.node)
+    .filter((node): node is NonNullable<typeof node> => Boolean(node))
+    .filter((node) => /^valorant$/i.test(node.title?.name || ''))
+    .filter((node) => !GRID_TEST_ROW.test(node.tournament?.name || ''))
+    .map((node) => ({
+      node,
+      names: (node.teams || [])
+        .map((t) => t?.baseInfo?.name?.trim())
+        .filter((n): n is string => Boolean(n) && !/^tbd/i.test(n as string)),
+    }))
+    .filter((row) => row.names.length >= 2 && Boolean(row.node.startTimeScheduled));
+
+  // A series that has begun has a state, and the state is the only place GRID
+  // reports a score, so only those are asked, and only the first few of them.
+  const valStarted = valRows
+    .filter((row) => new Date(row.node.startTimeScheduled as string).getTime() <= Date.now())
+    .slice(0, 12);
+  const valStates = new Map<string, { started: boolean; finished: boolean; teams: Array<{ name: string; score: number }> }>();
+  await Promise.all(
+    valStarted.map(async (row) => {
+      const state = await gridSeriesState(env, row.node.id as string);
+      if (state) valStates.set(row.node.id as string, state);
+    })
+  );
+
+  for (const row of valRows) {
+    const id = row.node.id as string;
+    const start = new Date(row.node.startTimeScheduled as string);
+    const state = valStates.get(id);
+    const scoreOf = (name: string) => {
+      const hit = state?.teams.find((t) => gridTitleKey(t.name) === gridTitleKey(name));
+      return hit ? String(hit.score) : undefined;
+    };
+    const cairoTime = start.toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Africa/Cairo',
+    });
+    const common = {
+      id: `grid-val-${id}`,
+      game: 'valorant' as const,
+      event: cleanGridTournament(row.node.tournament?.name || 'VALORANT'),
+      team1: row.names[0],
+      team2: row.names[1],
+      url: '#/esports/matches/valorant',
+      source: 'grid' as const,
+    };
+    if (state?.finished) {
+      const s1 = scoreOf(row.names[0]);
+      const s2 = scoreOf(row.names[1]);
+      results.push({
+        ...common,
+        status: 'completed',
+        score1: s1,
+        score2: s2,
+        winnerIndex: s1 !== undefined && s2 !== undefined && s1 !== s2 ? (Number(s1) > Number(s2) ? 1 : 2) : undefined,
+        timeLabel: cairoTime,
+      });
+    } else if (state?.started) {
+      live.push({
+        ...common,
+        status: 'live',
+        score1: scoreOf(row.names[0]),
+        score2: scoreOf(row.names[1]),
+        timeLabel: 'LIVE',
+        isToday: true,
+      });
+    } else {
+      upcoming.push({
+        ...common,
+        status: 'upcoming',
+        timeLabel: `${cairoTime} Cairo`,
+        isToday: isCairoToday(start),
+      });
+    }
+  }
 
   // Teams the committed map does not list are resolved from GRID once and then
   // served from the edge cache, so a VALORANT org still shows its real crest.
@@ -1634,33 +1585,6 @@ export default {
     if (pathname === '/api/twitch-live-open') return withSecurityHeaders(await handleTwitchLiveOpen(url, env));
     if (pathname === '/api/youtube-live') return withSecurityHeaders(await handleYouTubeLive(url, env));
     if (pathname === '/api/wr-items') return withSecurityHeaders(await handleWrItems());
-
-    if (pathname.startsWith('/vlr-api/')) {
-      const targetPath = pathname.replace(/^\/vlr-api/, '') + url.search;
-      try {
-        const upstream = await fetch(`https://vlrggapi.vercel.app${targetPath}`, {
-          headers: { Accept: 'application/json' },
-        });
-        if (!upstream.ok) {
-          return withSecurityHeaders(
-            jsonResponse({ data: { segments: [] }, ok: false }, 'public, max-age=30', 200)
-          );
-        }
-        return withSecurityHeaders(
-          new Response(upstream.body, {
-            status: upstream.status,
-            headers: {
-              'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
-              'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
-            },
-          })
-        );
-      } catch {
-        return withSecurityHeaders(
-          jsonResponse({ data: { segments: [] }, ok: false }, 'public, max-age=30', 200)
-        );
-      }
-    }
 
     if (pathname.startsWith('/assets/')) {
       const assetRes = await env.ASSETS.fetch(request);
