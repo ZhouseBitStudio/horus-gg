@@ -7,7 +7,7 @@
   --bg-elevated: #181d2a;
   --bg-muted: #151a26;
   --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --text-secondary: #a7b4c8;
   --border-subtle: rgba(255, 255, 255, 0.06);
   --border-strong: rgba(255, 255, 255, 0.12);
   --tooltip-bg: #141925;
@@ -15,6 +15,7 @@
   --brand-gold: #f59e0b;
   --accent-blue: #f59e0b;
   --gold: #f59e0b;
+  --price-gold: #fbbf24;
   --panel-shadow: none;
 }
 
@@ -32,6 +33,7 @@
   --brand-gold: #d97706;
   --accent-blue: #d97706;
   --gold: #d97706;
+  --price-gold: #b45309;
   --panel-shadow: none;
 }
 
@@ -176,4 +178,24 @@ h3, h4 {
 .animate-backdrop-enter {
   animation: horusBackdropEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: opacity, transform;
+}
+
+/* Gold used for prices and numeric labels: amber-400 reads at about 1.6:1 on a
+   white card, so the light theme swaps it for a darker gold (4.6:1+) while the
+   dark theme keeps the original colour. */
+.text-amber-400 {
+  color: var(--price-gold);
+}
+
+/* One title scale for every page. Detail views inherit it too so a champion or
+   item name is the same size as a section title. */
+#root h1 {
+  font-size: 1.875rem;
+  line-height: 1.15;
+}
+
+@media (min-width: 640px) {
+  #root h1 {
+    font-size: 2.25rem;
+  }
 }
