@@ -433,12 +433,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         ? currentBuild.boots
         : activeChamp.tags.includes('Mage') ||
           ['Lulu', 'Nami', 'Janna', 'Soraka', 'Sona', 'Yuumi', 'Milio', 'Karma', 'Seraphine', 'Renata', 'Zilean', 'Bard', 'Ivern'].includes(activeChamp.id)
-        ? { id: '3158', name: game === 'wild-rift' ? 'Ionian Boots of Lucidity (Redemption)' : 'Ionian Boots of Lucidity', nameAr: game === 'wild-rift' ? 'حذاء الكولداون + Redemption' : 'حذاء الكولداون (Ionian)' }
+        ? { id: '3158', name: game === 'wild-rift' ? 'Ionian Boots of Lucidity (Redemption)' : 'Ionian Boots of Lucidity', nameAr: game === 'wild-rift' ? 'أحذية إيونيا + الفداء' : 'أحذية إيونيا للصفاء' }
         : activeChamp.tags.includes('Marksman')
-        ? { id: '3006', name: game === 'wild-rift' ? 'Gluttonous Greaves (Stasis)' : "Berserker's Greaves", nameAr: game === 'wild-rift' ? 'حذاء لايف ستيل + Stasis' : 'حذاء سرعة الهجوم' }
+        ? { id: '3006', name: game === 'wild-rift' ? 'Gluttonous Greaves (Stasis)' : "Berserker's Greaves", nameAr: game === 'wild-rift' ? 'أحذية الشره + التجمد' : 'أحذية الغضب' }
         : activeChamp.tags.includes('Tank')
-        ? { id: '3047', name: game === 'wild-rift' ? 'Plated Steelcaps (Gargoyle)' : 'Plated Steelcaps', nameAr: game === 'wild-rift' ? 'حذاء الدروع + Gargoyle' : 'حذاء الدروع' }
-        : { id: '3111', name: game === 'wild-rift' ? "Mercury's Treads (Quicksilver)" : "Mercury's Treads", nameAr: game === 'wild-rift' ? 'حذاء مقاومة السحر + QSS' : 'حذاء مقاومة السحر' };
+        ? { id: '3047', name: game === 'wild-rift' ? 'Plated Steelcaps (Gargoyle)' : 'Plated Steelcaps', nameAr: game === 'wild-rift' ? 'أحذية الدروع + تمثال الغرغول' : 'أحذية الدروع' }
+        : { id: '3111', name: game === 'wild-rift' ? "Mercury's Treads (Quicksilver)" : "Mercury's Treads", nameAr: game === 'wild-rift' ? 'أحذية مقاومة السحر + وشاح الزئبق' : 'أحذية مقاومة السحر' };
 
     const itemGold = (itemId: string) =>
       game === 'lol-pc' ? allItems[itemId]?.gold?.total || 0 : WILD_RIFT_ITEMS_DB[itemId]?.gold || 0;
