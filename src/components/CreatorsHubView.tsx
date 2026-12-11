@@ -174,14 +174,24 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
 
   useEffect(() => {
     let alive = true;
-    fetch(`/api/team-profile?name=${encodeURIComponent(name)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (alive && j && j.ok) setData(j);
-      })
-      .catch(() => {
-        /* the page simply shows no board */
-      });
+    // Profile names can carry a qualifier ("T1 (SK Telecom T1)"), so try the name
+    // as given, then the leading token, and keep whichever returns verified rows.
+    const candidates = [name, name.split(/[(|]/)[0].trim()].filter((v, i, a) => v && a.indexOf(v) === i);
+    (async () => {
+      for (const candidate of candidates) {
+        try {
+          const res = await fetch(`/api/team-profile?name=${encodeURIComponent(candidate)}`);
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (alive && json?.ok && ((json.results || []).length > 0 || json.next)) {
+            setData(json);
+            return;
+          }
+        } catch {
+          /* try the next candidate */
+        }
+      }
+    })();
     return () => {
       alive = false;
     };
