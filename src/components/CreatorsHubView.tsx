@@ -389,19 +389,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   }, []);
 
   React.useEffect(() => {
-    if (mainTab !== 'matches') return;
-    const liveCount = matchCenter.live.filter((m) => m.game === gameFilter).length;
-    const upCount = matchCenter.upcoming.filter((m) => m.game === gameFilter).length;
-    const resCount = matchCenter.results.filter((m) => m.game === gameFilter).length;
-    if (matchSubTab === 'live' && liveCount === 0) {
-      if (upCount > 0) setMatchSubTab('upcoming');
-      else if (resCount > 0) setMatchSubTab('results');
-    } else if (matchSubTab === 'upcoming' && upCount === 0 && resCount > 0) {
-      setMatchSubTab('results');
-    }
-  }, [mainTab, gameFilter, matchCenter, matchSubTab]);
-
-  React.useEffect(() => {
     onGameChange?.(gameFilter);
     try {
       localStorage.setItem(`horus_game_${mode}`, gameFilter);
@@ -2059,7 +2046,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-secondary)' }}>
                   {matchSubTab === 'live'
                     ? lang === 'ar'
-                      ? 'لا توجد مباريات مباشرة الآن.'
+                      ? 'مفيش ماتشات شغالة دلوقتي'
                       : 'No matches are live right now.'
                     : lang === 'ar'
                     ? 'لا توجد مباريات هنا.'
