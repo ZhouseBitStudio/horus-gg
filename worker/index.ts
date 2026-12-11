@@ -6,9 +6,38 @@ interface Env {
   TWITCH_CLIENT_ID?: string;
   TWITCH_CLIENT_SECRET?: string;
   YOUTUBE_API_KEY?: string;
+  GRID_API_KEY?: string;
 }
 
 const LOL_API_KEY = '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z';
+
+// Riot Open Access (GRID) is the official, free, delayed source for LoL esports
+// schedules. The Open Access licence (clause 5.2) forbids exposing the data as a
+// raw or bulk feed, so every call here asks for the narrow fields our own pages
+// render and nothing else. No query string from the browser reaches GRID.
+const GRID_URL = 'https://api-op.grid.gg/central-data/graphql';
+const GRID_TEST_ROW = /grid-test|egmt_test|bulkstart/i;
+
+async function gridCentral<T>(env: Env, query: string): Promise<T | null> {
+  if (!env.GRID_API_KEY) return null;
+  try {
+    const res = await fetch(GRID_URL, {
+      method: 'POST',
+      headers: { 'x-api-key': env.GRID_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ query }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { data?: T; errors?: unknown };
+    if (json.errors) return null;
+    return json.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const gridDay = (offsetDays: number) => new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10);
+const gridTitleKey = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const LOL_LEAGUES = [
   { id: '98767975604431411', name: 'Worlds' },
   { id: '98767991325878492', name: 'MSI' },
@@ -90,7 +119,7 @@ async function handleChampionStats(): Promise<Response> {
   }
 }
 
-async function handleEsportsTournaments(): Promise<Response> {
+async function handleEsportsTournaments(env: Env): Promise<Response> {
   const today = new Date().toISOString().slice(0, 10);
   const events: Array<{
     id: string;
@@ -103,6 +132,7 @@ async function handleEsportsTournaments(): Promise<Response> {
     url: string;
     eventId?: string;
     region?: string;
+    source?: 'grid';
   }> = [];
 
   try {
@@ -171,6 +201,38 @@ async function handleEsportsTournaments(): Promise<Response> {
           url: '#/esports/tournaments/lol-pc',
         });
       }
+    }
+
+    // Riot Open Access (GRID) carries the smaller LoL leagues the lolesports feed
+    // leaves out. Anything already listed above wins, so nothing is duplicated.
+    const gridTournaments = await gridCentral<{
+      tournaments?: { edges?: Array<{ node?: { id?: string; name?: string; startDate?: string; endDate?: string; titles?: Array<{ name?: string }> } }> };
+    }>(
+      env,
+      `query{tournaments(first:50, filter:{startDate:{lte:"${gridDay(150)}"}, endDate:{gte:"${gridDay(-150)}"}}){edges{node{id name startDate endDate titles{name}}}}}`
+    );
+    const seenLolTitles = new Set(events.filter((e) => e.game === 'lol-pc').map((e) => gridTitleKey(e.title)));
+    for (const edge of gridTournaments?.tournaments?.edges || []) {
+      const node = edge?.node;
+      const name = node?.name || '';
+      if (!name || GRID_TEST_ROW.test(name)) continue;
+      if (!(node?.titles || []).some((t) => t?.name === 'League of Legends')) continue;
+      const key = gridTitleKey(name);
+      if (seenLolTitles.has(key)) continue;
+      seenLolTitles.add(key);
+      const start = node?.startDate || '';
+      const end = node?.endDate || '';
+      const status: 'ongoing' | 'upcoming' | 'completed' =
+        start && end && today >= start && today <= end ? 'ongoing' : start > today ? 'upcoming' : 'completed';
+      events.push({
+        id: `grid-${node?.id || key}`,
+        game: 'lol-pc',
+        status,
+        title: name,
+        dates: start && end ? `${start} – ${end}` : start,
+        url: '#/esports/tournaments/lol-pc',
+        source: 'grid',
+      });
     }
 
     return jsonResponse(
@@ -733,7 +795,7 @@ async function handleKickLive(url: URL): Promise<Response> {
   return jsonResponse({ configured: true, liveMap }, 'public, max-age=60');
 }
 
-async function handleEsportsMatches(): Promise<Response> {
+async function handleEsportsMatches(env: Env): Promise<Response> {
   interface MatchEntry {
     id: string;
     status: 'live' | 'upcoming' | 'completed';
@@ -751,6 +813,7 @@ async function handleEsportsMatches(): Promise<Response> {
     mapInfo?: string;
     url: string;
     isToday?: boolean;
+    source?: 'grid';
   }
 
   const live: MatchEntry[] = [];
@@ -923,6 +986,51 @@ async function handleEsportsMatches(): Promise<Response> {
           url: 'https://lolesports.com/schedule',
         });
       }
+    }
+
+    // Riot Open Access (GRID) scheduled LoL series. GRID runs a five-minute delay
+    // and Open Access exposes no live state, so these are only ever listed as
+    // upcoming: nothing here is presented as live.
+    const gridSeries = await gridCentral<{
+      allSeries?: {
+        edges?: Array<{
+          node?: {
+            id?: string;
+            startTimeScheduled?: string;
+            tournament?: { name?: string };
+            teams?: Array<{ baseInfo?: { name?: string } }>;
+          };
+        }>;
+      };
+    }>(
+      env,
+      `query{allSeries(first:40, filter:{startTimeScheduled:{gte:"${new Date().toISOString()}", lte:"${new Date(Date.now() + 7 * 86400000).toISOString()}"}}){edges{node{id startTimeScheduled tournament{name} teams{baseInfo{name}}}}}}`
+    );
+    const seenLolMatches = new Set(upcoming.filter((m) => m.game === 'lol-pc').map((m) => `${gridTitleKey(m.team1)}|${gridTitleKey(m.team2)}`));
+    for (const edge of gridSeries?.allSeries?.edges || []) {
+      const node = edge?.node;
+      const names = (node?.teams || []).map((t) => t?.baseInfo?.name).filter((n): n is string => Boolean(n));
+      if (names.length < 2 || !node?.startTimeScheduled) continue;
+      if (GRID_TEST_ROW.test(node?.tournament?.name || '')) continue;
+      const key = `${gridTitleKey(names[0])}|${gridTitleKey(names[1])}`;
+      if (seenLolMatches.has(key)) continue;
+      seenLolMatches.add(key);
+      const dt = new Date(node.startTimeScheduled);
+      const formattedTime = Number.isNaN(dt.getTime())
+        ? node.startTimeScheduled
+        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} Cairo`;
+      upcoming.push({
+        id: `grid-series-${node?.id || key}`,
+        status: 'upcoming',
+        game: 'lol-pc',
+        event: node?.tournament?.name || 'LoL Esports',
+        team1: names[0],
+        team2: names[1],
+        timeLabel: formattedTime,
+        url: '#/esports/matches/lol-pc',
+        isToday: isCairoToday(dt),
+        source: 'grid',
+      });
     }
 
     return jsonResponse(
@@ -1129,8 +1237,8 @@ export default {
     }
 
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
-    if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches());
-    if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments());
+    if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches(env));
+    if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments(env));
     if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url));
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
