@@ -1,4 +1,5 @@
 import type { MultiBuildPreset } from './patchHistoryData';
+import { CHAMPION_DATA_META, WR_CHAMPION_DATA } from './championLiveData';
 
 export interface WildRiftItemMeta {
   id: string; // DDragon icon ID where shared, or fallback icon
@@ -316,6 +317,30 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
 
 export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildPreset[] {
   const id = champId.trim();
+  const live = WR_CHAMPION_DATA[id];
+  if (live && live.items.length) {
+    const meta = CHAMPION_DATA_META.wildRift;
+    const weak = live.counteredBy[0];
+    return [
+      {
+        id: `wr-${id.toLowerCase()}-live`,
+        labelAr: `${id} — البيلد الحالي (${meta.source})`,
+        labelEn: `${id} — current build (${meta.source})`,
+        summaryAr: `${live.keystone ? live.keystone + ' · ' : ''}دليل ${meta.source} لباتش ${meta.patch}` + (weak ? `، وأصعب مواجهة ${weak.id}.` : '.'),
+        summaryEn: `${live.keystone ? live.keystone + ' · ' : ''}${meta.source} build guide for patch ${meta.patch}` + (weak ? `, counting ${weak.id} as the matchup to respect.` : '.'),
+        keystone: live.keystone || '—',
+        items: live.items.map((it, idx) => ({
+          id: it.id,
+          name: it.name,
+          nameAr: it.name,
+          noteAr: idx < live.items.length - 1 ? `أيتم أساسي (${idx + 1})` : 'خيار أساسي إضافي (أعلى فوز)',
+          noteEn: idx < live.items.length - 1 ? `Core slot ${idx + 1}` : 'Extra core slot (highest win rate)',
+        })),
+        spells: live.spells,
+        boots: live.boots ? { id: live.boots.id, name: live.boots.name, nameAr: live.boots.name } : undefined,
+      },
+    ];
+  }
   const primary = tags[0] || 'Fighter';
 
   // Wild Rift: AP On-Hit Hybrids (Teemo, Kayle) — MUST NOT get AD Crit!
