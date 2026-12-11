@@ -484,16 +484,31 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      {tm.avatarUrl ? (
-                        <img loading="lazy" decoding="async" src={tm.avatarUrl} alt={tm.name} className="w-8 h-8 rounded-lg object-cover shrink-0" />
-                      ) : (
-                        <span
-                          className="w-8 h-8 rounded-lg text-xs font-semibold flex items-center justify-center shrink-0"
-                          style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                        >
-                          {tm.name.slice(0, 2).toUpperCase()}
-                        </span>
+                      {tm.avatarUrl && (
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={tm.avatarUrl}
+                          alt={tm.name}
+                          className="w-8 h-8 rounded-lg object-cover shrink-0"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            img.style.display = 'none';
+                            const mono = img.nextElementSibling as HTMLElement | null;
+                            if (mono) mono.style.display = 'flex';
+                          }}
+                        />
                       )}
+                      <span
+                        className="w-8 h-8 rounded-lg text-xs font-semibold items-center justify-center shrink-0"
+                        style={{
+                          display: tm.avatarUrl ? 'none' : 'flex',
+                          backgroundColor: 'var(--bg-muted)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        {tm.name.slice(0, 2).toUpperCase()}
+                      </span>
                       <div className="flex items-center gap-1.5 font-semibold text-sm truncate">
                         <span className="truncate">{tm.name}</span>
                         {tm.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
