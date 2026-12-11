@@ -53,8 +53,8 @@ const TeamMark: React.FC<{ logo?: string; name: string; size?: number }> = ({ lo
         height: size,
         borderRadius: Math.round(size / 4),
         padding: Math.max(3, Math.round(size * 0.1)),
-        backgroundColor: '#f4f4f5',
-        boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.35), 0 1px 3px rgba(0,0,0,0.4)',
+        backgroundColor: '#e7e7ea',
+        boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.45)',
       }}
     >
       {showLogo ? (
@@ -64,6 +64,9 @@ const TeamMark: React.FC<{ logo?: string; name: string; size?: number }> = ({ lo
           src={logo}
           alt={name}
           className="w-full h-full object-contain"
+          // A pure white crest would vanish on a light tile, so every logo keeps
+          // a thin dark contour; a black crest keeps the light tile behind it.
+          style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.55)) drop-shadow(0 1px 1px rgba(0,0,0,0.35))' }}
           onError={() => setFailed(true)}
         />
       ) : (
