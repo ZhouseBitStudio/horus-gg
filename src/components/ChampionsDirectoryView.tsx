@@ -1214,7 +1214,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-black">
+            <h1 className="font-black">
               {game === 'wild-rift'
                 ? lang === 'ar'
                   ? 'وايلد ريفت — الأبطال، البيلدات، والباتشات'
