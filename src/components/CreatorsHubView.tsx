@@ -180,6 +180,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     }
   }, [mode, mainTab]);
   const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>(initialMatchSubTab ?? 'live');
+  const [liveOnly, setLiveOnly] = useState(false);
   const [streamersShowAll, setStreamersShowAll] = useState<boolean>(() => {
     if (mode !== 'streamers') return false;
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -457,6 +458,34 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       return tournamentSort === 'oldest' ? yA - yB : yB - yA;
     });
   }, [gameFilter, scopeFilter, q, tournamentSort, savedIds]);
+
+  // A creator counts as live when any platform we list for them reports a live
+  // stream, using the same maps the cards already use.
+  const isCreatorLive = React.useCallback(
+    (c: CreatorProfile) => {
+      const tw = c.platforms.find((p) => p.platform === 'Twitch');
+      const kick = c.platforms.find((p) => p.platform === 'Kick');
+      const yt = c.platforms.find((p) => p.platform === 'YouTube');
+      const twSlug = twitchSlugOf(tw?.url);
+      const kickSlug = kickSlugOf(kick?.url);
+      const ytHandle = youtubeHandleOf(yt?.url);
+      return Boolean(
+        (twSlug && liveTwitchMap[twSlug]) ||
+          (kickSlug && liveKickMap[kickSlug]) ||
+          (ytHandle && liveYoutubeMap[ytHandle])
+      );
+    },
+    [liveTwitchMap, liveKickMap, liveYoutubeMap]
+  );
+
+  // The live count follows the selected game tab, so the toggle reads the same
+  // scope the grid shows.
+  const liveInScope = useMemo(() => {
+    const scope = creators.filter(
+      (c) => c.kind !== 'team' && ((mode === 'streamers' && streamersShowAll) || c.games.includes(gameFilter))
+    );
+    return scope.filter(isCreatorLive).length;
+  }, [creators, mode, streamersShowAll, gameFilter, isCreatorLive]);
 
   const filteredCreators = useMemo(() => {
     const list = creators.filter((c) => {
@@ -1099,6 +1128,21 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
             {lang === 'ar' ? 'أو اختر لعبة محددة:' : 'or pick a game:'}
           </span>
+          <button
+            type="button"
+            onClick={() => setLiveOnly((v) => !v)}
+            aria-pressed={liveOnly}
+            className="ms-auto px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            style={{
+              backgroundColor: liveOnly ? '#dc2626' : 'var(--bg-surface)',
+              color: liveOnly ? '#ffffff' : 'var(--text-primary)',
+              border: liveOnly ? '1px solid #dc2626' : '1px solid var(--border-subtle)',
+            }}
+          >
+            <span className={`w-2 h-2 rounded-full ${liveOnly ? 'bg-white' : 'bg-red-500'}`} />
+            <span>{lang === 'ar' ? 'لايف الآن' : 'Live now'}</span>
+            <bdi dir="ltr" className="font-display">{liveInScope}</bdi>
+          </button>
         </div>
       )}
 
@@ -2059,21 +2103,21 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               titleAr: 'صناع محتوى Wild Rift',
               titleEn: 'Wild Rift Content Creators',
               color: '#38bdf8',
-              items: filteredCreators.filter((c) => c.games.includes('wild-rift')),
+              items: filteredCreators.filter((c) => c.games.includes('wild-rift') && (!liveOnly || isCreatorLive(c))),
             },
             {
               key: 'lol-pc' as const,
               titleAr: 'صناع محتوى LoL PC',
               titleEn: 'League of Legends PC Creators',
               color: '#c8aa6e',
-              items: filteredCreators.filter((c) => c.games.includes('lol-pc')),
+              items: filteredCreators.filter((c) => c.games.includes('lol-pc') && (!liveOnly || isCreatorLive(c))),
             },
             {
               key: 'valorant' as const,
               titleAr: 'صناع محتوى Valorant',
               titleEn: 'VALORANT Creators',
               color: '#ff4655',
-              items: filteredCreators.filter((c) => c.games.includes('valorant')),
+              items: filteredCreators.filter((c) => c.games.includes('valorant') && (!liveOnly || isCreatorLive(c))),
             },
           ]
         ).filter((sec) => (mode === 'streamers' && streamersShowAll ? sec.items.length > 0 : sec.key === gameFilter && sec.items.length > 0));
@@ -2102,8 +2146,29 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             ))}
 
             {creatorSections.length === 0 && (
-              <div className="riot-card p-8 text-center text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'لا يوجد صناع محتوى مطابقون للبحث الحالي.' : 'No creators match your current filter.'}
+              <div className="riot-card p-8 text-center space-y-2">
+                <div className="text-sm font-extrabold flex items-center justify-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-red-500" />
+                  <span>
+                    {liveOnly
+                      ? lang === 'ar'
+                        ? 'مفيش حد لايف دلوقتي في اللعبة دي.'
+                        : 'Nobody is live in this game right now.'
+                      : lang === 'ar'
+                        ? 'لا يوجد صناع محتوى مطابقون للبحث الحالي.'
+                        : 'No creators match your current filter.'}
+                  </span>
+                </div>
+                {liveOnly && (
+                  <button
+                    type="button"
+                    onClick={() => setLiveOnly(false)}
+                    className="text-xs font-bold underline cursor-pointer"
+                    style={{ color: 'var(--brand-gold)' }}
+                  >
+                    {lang === 'ar' ? 'عرض كل صناع المحتوى' : 'Show all creators'}
+                  </button>
+                )}
               </div>
             )}
           </div>
