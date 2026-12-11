@@ -161,7 +161,14 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     return [...list].sort((a, b) => {
       if (agentSort === 'az') return a.displayName.localeCompare(b.displayName);
       if (agentSort === 'role') return (a.role?.displayName || '').localeCompare(b.role?.displayName || '');
-      return new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime();
+      const metaA = VALORANT_HISTORY_META[a.displayName]?.releaseDate;
+      const metaB = VALORANT_HISTORY_META[b.displayName]?.releaseDate;
+      const apiA = a.releaseDate && !a.releaseDate.startsWith('1970') ? Date.parse(a.releaseDate) : 0;
+      const apiB = b.releaseDate && !b.releaseDate.startsWith('1970') ? Date.parse(b.releaseDate) : 0;
+      const tsA = (metaA ? Date.parse(metaA) : 0) || (Number.isNaN(apiA) ? 0 : apiA);
+      const tsB = (metaB ? Date.parse(metaB) : 0) || (Number.isNaN(apiB) ? 0 : apiB);
+      if (tsA !== tsB) return tsB - tsA;
+      return a.displayName.localeCompare(b.displayName);
     });
   }, [allAgents, q, roleFilter, agentSort]);
 

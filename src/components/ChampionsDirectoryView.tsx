@@ -119,6 +119,12 @@ function normalizeArQuery(s: string): string {
     .replace(/ى/g, 'ي');
 }
 
+function parseReleaseTs(dateStr?: string): number {
+  if (!dateStr) return 0;
+  const parsed = Date.parse(dateStr);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
 export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   game,
   lang,
@@ -368,6 +374,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       if (champSort === 'za') return b.name.localeCompare(a.name);
       if (champSort === 'difficulty') return b.info.difficulty - a.info.difficulty;
       if (champSort === 'attack') return b.info.attack - a.info.attack;
+      // Sort by actual release date for the selected game (Wild Rift vs LoL PC), fallback to key
+      const metaA = CHAMPION_HISTORY_META[a.id];
+      const metaB = CHAMPION_HISTORY_META[b.id];
+      const tsA = parseReleaseTs(game === 'wild-rift' ? metaA?.wrReleaseDate : metaA?.lolReleaseDate);
+      const tsB = parseReleaseTs(game === 'wild-rift' ? metaB?.wrReleaseDate : metaB?.lolReleaseDate);
+      if (tsA !== tsB) return tsB - tsA;
       return Number(b.key) - Number(a.key);
     });
   }, [allChampions, game, q, roleFilter, champSort, liveStatsMap, savedIds]);
