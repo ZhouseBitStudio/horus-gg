@@ -1330,7 +1330,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 border p-1.5 rounded-2xl self-start max-w-full" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 border p-1.5 rounded-2xl self-start w-full max-w-md" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
           {[
             { id: 'all', ar: `الأبطال (${filteredChampions.length})`, en: `Champions (${filteredChampions.length})`, icon: <BookOpen className="w-3.5 h-3.5" /> },
             { id: 'builds', ar: `التجهيزات (${curatedBuilds.length})`, en: `Meta (${curatedBuilds.length})`, icon: <Swords className="w-3.5 h-3.5" /> },
@@ -1344,7 +1344,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setSubTab(tab.id as typeof subTab)}
-                className="px-3.5 py-1.5 rounded-xl text-xs font-extrabold tracking-wide flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-xl text-xs font-extrabold tracking-wide flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                 style={{
                   backgroundColor: active ? accent : 'transparent',
                   color: active ? '#010a13' : 'var(--text-secondary)',
