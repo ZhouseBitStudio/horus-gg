@@ -468,7 +468,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                           {activeWeapon.weaponStats.damageRanges.map((dr, idx) => (
                             <div key={idx} className="p-3.5 rounded-xl space-y-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                              <div className="text-xs font-black text-[#3b82f6]">
+                              <div className="text-xs font-black text-[#c8aa6e]">
                                 {dr.rangeStartMeters}m – {dr.rangeEndMeters}m
                               </div>
                               <div className="grid grid-cols-3 gap-2 text-center text-xs">
@@ -497,7 +497,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="riot-card p-6 space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <Layers className="w-5 h-5 text-[#3b82f6]" />
+                          <Layers className="w-5 h-5 text-[#c8aa6e]" />
                           <h3 className="text-base sm:text-lg font-black">
                             {lang === 'ar' ? `السكينات ومستويات الترقية (${skins.length})` : `Skins & Upgrades (${skins.length})`}
                           </h3>
@@ -546,7 +546,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                       onClick={() => setSelectedChromaIdx(idx)}
                                       className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors"
                                       style={{
-                                        backgroundColor: selectedChromaIdx === idx ? '#3b82f6' : 'var(--bg-muted)',
+                                        backgroundColor: selectedChromaIdx === idx ? '#c8aa6e' : 'var(--bg-muted)',
                                         color: selectedChromaIdx === idx ? '#ffffff' : 'var(--text-primary)',
                                       }}
                                     >
@@ -574,7 +574,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                         style={{ backgroundColor: 'var(--bg-muted)' }}
                                       >
                                         <div className="flex items-center gap-2.5">
-                                          <span className="w-6 h-6 rounded-full bg-[#2563eb]/20 text-[#3b82f6] font-black flex items-center justify-center text-[11px]">
+                                          <span className="w-6 h-6 rounded-full bg-[#c8aa6e]/20 text-[#c8aa6e] font-black flex items-center justify-center text-[11px]">
                                             {idx + 1}
                                           </span>
                                           <div>
@@ -698,7 +698,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         </div>
                       )}
 
-                      <div className="text-[11px] font-extrabold text-[#3b82f6]">
+                      <div className="text-[11px] font-extrabold text-[#c8aa6e]">
                         {lang === 'ar'
                           ? `عرض السكينات والترقيات (${w.skins?.length || 0}) ←`
                           : `View Skins & Upgrades (${w.skins?.length || 0}) →`}

@@ -13,8 +13,8 @@
   --tooltip-bg: #131822;
   --header-bg: #07090d;
   --brand-gold: #c8aa6e;
-  --accent-blue: #2563eb;
-  --gold: #2563eb;
+  --accent-blue: #c8aa6e;
+  --gold: #c8aa6e;
   --panel-shadow: none;
 }
 
@@ -26,12 +26,12 @@
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --border-subtle: #e2e8f0;
-  --border-strong: #2563eb;
+  --border-strong: #b48a3a;
   --tooltip-bg: #ffffff;
   --header-bg: rgba(244, 245, 247, 0.94);
-  --brand-gold: #a67c2e;
-  --accent-blue: #2563eb;
-  --gold: #2563eb;
+  --brand-gold: #b48a3a;
+  --accent-blue: #b48a3a;
+  --gold: #b48a3a;
   --panel-shadow: none;
 }
 

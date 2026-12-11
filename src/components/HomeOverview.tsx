@@ -240,7 +240,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     <a
                       key={s.id}
                       href={s.href}
-                      className="px-3 py-1.5 min-h-[36px] rounded-full text-xs font-bold inline-flex items-center gap-1.5 bg-[#2563eb]/15 text-[#3b82f6] hover:bg-[#2563eb]/25 transition-colors"
+                      className="px-3 py-1.5 min-h-[36px] rounded-full text-xs font-bold inline-flex items-center gap-1.5 bg-[#c8aa6e]/15 text-[#c8aa6e] hover:bg-[#c8aa6e]/25 transition-colors"
                     >
                       <span>{s.title}</span>
                     </a>
@@ -248,7 +248,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   {onSubmitSearch && (
                     <button
                       type="submit"
-                      className="px-3 py-1.5 min-h-[36px] rounded-full text-xs font-extrabold bg-[#2563eb] text-white cursor-pointer"
+                      className="px-3 py-1.5 min-h-[36px] rounded-full text-xs font-extrabold bg-[#c8aa6e] text-[#07090d] cursor-pointer"
                     >
                       {lang === 'ar' ? 'عرض كل النتائج ←' : 'All Results →'}
                     </button>
@@ -337,7 +337,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subAr: 'الأبطال، البيلدات، والأدوات',
                 subEn: 'Champions, Builds & Items',
                 img: getWildRiftOfficialImage('LeeSin') || getDDragonSplash('LeeSin', 0),
-                accent: '#3b82f6',
+                accent: '#c8aa6e',
                 tag: 'MOBILE MOBA',
               },
               {
@@ -406,7 +406,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                               e.stopPropagation();
                               window.location.hash = `#/items/${g.id}`;
                             }}
-                            className="hover:text-[#3b82f6] hover:underline cursor-pointer transition-colors"
+                            className="hover:text-[#c8aa6e] hover:underline cursor-pointer transition-colors"
                           >
                             {lang === 'ar' ? 'الأدوات' : 'Items'}
                           </button>
@@ -419,7 +419,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           e.stopPropagation();
                           window.location.hash = `#/esports/tournaments/${g.id}`;
                         }}
-                        className="hover:text-[#3b82f6] hover:underline cursor-pointer transition-colors"
+                        className="hover:text-[#c8aa6e] hover:underline cursor-pointer transition-colors"
                       >
                         {lang === 'ar' ? 'البطولات والفرق' : 'Esports'}
                       </button>
@@ -430,7 +430,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           e.stopPropagation();
                           window.location.hash = `#/streamers/${g.id}`;
                         }}
-                        className="hover:text-[#3b82f6] hover:underline cursor-pointer transition-colors"
+                        className="hover:text-[#c8aa6e] hover:underline cursor-pointer transition-colors"
                       >
                         {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
                       </button>
@@ -580,7 +580,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className={`w-2.5 h-2.5 rounded-full ${matchCenter.live.length > 0 ? 'bg-red-500 animate-pulse' : 'bg-[#2563eb]'}`} />
+                <span className={`w-2.5 h-2.5 rounded-full ${matchCenter.live.length > 0 ? 'bg-red-500 animate-pulse' : 'bg-[#c8aa6e]'}`} />
                 <h2 className="text-lg sm:text-xl font-black">
                   {lang === 'ar'
                     ? matchCenter.live.length > 0
@@ -593,7 +593,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </div>
               <button
                 onClick={() => onNavigate('matches')}
-                className="text-xs sm:text-sm font-extrabold text-[#3b82f6] hover:underline cursor-pointer"
+                className="text-xs sm:text-sm font-extrabold text-[#c8aa6e] hover:underline cursor-pointer"
               >
                 {lang === 'ar' ? 'كل المباريات والنتائج ←' : 'All Matches →'}
               </button>
@@ -637,7 +637,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {/* Scoreboard Row */}
                     <div className="flex items-center justify-between gap-3 w-full">
                       <div className="flex-1 flex items-center justify-end gap-2.5 min-w-0 text-end">
-                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 1 ? 'text-[#3b82f6]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 1 ? 'text-[#c8aa6e]' : ''}`}>
                           {m.team1}
                         </span>
                         {m.team1Logo ? (
@@ -669,7 +669,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             {m.team2.slice(0, 2).toUpperCase()}
                           </span>
                         )}
-                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 2 ? 'text-[#3b82f6]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 2 ? 'text-[#c8aa6e]' : ''}`}>
                           {m.team2}
                         </span>
                       </div>
@@ -689,7 +689,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 </span>
                 <button
                   onClick={() => onNavigate('esports')}
-                  className="text-[#3b82f6] font-bold hover:underline cursor-pointer"
+                  className="text-[#c8aa6e] font-bold hover:underline cursor-pointer"
                 >
                   {lang === 'ar' ? 'عرض جدول البطولات والنتائج ←' : 'View Schedule & Results →'}
                 </button>
@@ -702,7 +702,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base sm:text-lg font-black flex items-center gap-2">
-                  <Globe2 className="w-5 h-5 text-[#3b82f6]" />
+                  <Globe2 className="w-5 h-5 text-[#c8aa6e]" />
                   <span>{lang === 'ar' ? 'البطولات العالمية (القادمة والسابقة)' : 'Global Tournaments (Upcoming & Past)'}</span>
                 </h2>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
@@ -717,7 +717,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     type="button"
                     onClick={() => setHomeTourneyTab('upcoming')}
                     className={`px-3 py-1 rounded-full text-[11px] font-extrabold cursor-pointer transition-colors ${
-                      homeTourneyTab === 'upcoming' ? 'bg-[#2563eb] text-white' : ''
+                      homeTourneyTab === 'upcoming' ? 'bg-[#c8aa6e] text-[#07090d]' : ''
                     }`}
                     style={homeTourneyTab !== 'upcoming' ? { color: 'var(--text-secondary)' } : undefined}
                   >
@@ -727,7 +727,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     type="button"
                     onClick={() => setHomeTourneyTab('past')}
                     className={`px-3 py-1 rounded-full text-[11px] font-extrabold cursor-pointer transition-colors ${
-                      homeTourneyTab === 'past' ? 'bg-[#2563eb] text-white' : ''
+                      homeTourneyTab === 'past' ? 'bg-[#c8aa6e] text-[#07090d]' : ''
                     }`}
                     style={homeTourneyTab !== 'past' ? { color: 'var(--text-secondary)' } : undefined}
                   >
@@ -740,7 +740,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     e.preventDefault();
                     onNavigate('esports');
                   }}
-                  className="min-h-[44px] inline-flex items-center text-xs font-extrabold text-[#3b82f6] hover:underline cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center text-xs font-extrabold text-[#c8aa6e] hover:underline cursor-pointer"
                 >
                   {lang === 'ar' ? 'كل البطولات ←' : 'All →'}
                 </a>
@@ -753,7 +753,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   const gameBadge =
                     t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT';
                   const gameColor =
-                    t.game === 'lol-pc' ? '#a78bfa' : t.game === 'wild-rift' ? '#3b82f6' : '#ff4655';
+                    t.game === 'lol-pc' ? '#a78bfa' : t.game === 'wild-rift' ? '#c8aa6e' : '#ff4655';
                   const statusLabel =
                     t.status === 'ongoing'
                       ? lang === 'ar'
@@ -795,7 +795,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             {statusLabel}
                           </span>
                         </div>
-                        <div className="text-sm sm:text-base font-black line-clamp-2 group-hover:text-[#3b82f6] transition-colors">
+                        <div className="text-sm sm:text-base font-black line-clamp-2 group-hover:text-[#c8aa6e] transition-colors">
                           {t.title}
                         </div>
                       </div>
@@ -803,7 +803,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       <div className="flex items-center justify-between gap-2 text-xs pt-2" style={{ color: 'var(--text-secondary)' }}>
                         <span className="truncate">{(t.dates || 'TBA').replace(/—|→/g, '–')}</span>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          {t.prize && <span className="text-[#3b82f6] font-extrabold">{t.prize}</span>}
+                          {t.prize && <span className="text-[#c8aa6e] font-extrabold">{t.prize}</span>}
                           {!isInternal && <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100" />}
                         </div>
                       </div>
@@ -838,7 +838,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 type="button"
                 onClick={() => setHomeNewsTab('leaks')}
                 className={`px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors flex items-center gap-1.5 ${
-                  homeNewsTab === 'leaks' ? 'bg-[#2563eb] text-white' : ''
+                  homeNewsTab === 'leaks' ? 'bg-[#c8aa6e] text-[#07090d]' : ''
                 }`}
                 style={homeNewsTab !== 'leaks' ? { color: 'var(--text-secondary)' } : undefined}
               >
@@ -853,7 +853,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate(homeNewsTab === 'patches' ? 'wild-rift' : 'leaks');
               }}
-              className="min-h-[44px] inline-flex items-center text-xs font-extrabold text-[#3b82f6] hover:underline cursor-pointer"
+              className="min-h-[44px] inline-flex items-center text-xs font-extrabold text-[#c8aa6e] hover:underline cursor-pointer"
             >
               {lang === 'ar' ? 'عرض الكل ←' : 'View All →'}
             </a>
@@ -884,7 +884,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="w-full px-5 py-3.5 text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-extrabold text-[#3b82f6] uppercase shrink-0">{lk.game}</span>
+                    <span className="text-xs font-extrabold text-[#c8aa6e] uppercase shrink-0">{lk.game}</span>
                     <span className="text-sm font-bold truncate">{lang === 'ar' ? lk.titleAr : lk.titleEn}</span>
                   </div>
                   <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
@@ -942,7 +942,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 </div>
               )}
               {selectedMatch.mapInfo && (
-                <div className="text-xs font-bold text-[#3b82f6]">{selectedMatch.mapInfo}</div>
+                <div className="text-xs font-bold text-[#c8aa6e]">{selectedMatch.mapInfo}</div>
               )}
             </div>
 
@@ -989,7 +989,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-2.5 px-4 rounded-full text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors hover:opacity-90"
-                style={{ backgroundColor: '#3b82f6', color: '#ffffff' }}
+                style={{ backgroundColor: '#c8aa6e', color: '#ffffff' }}
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>{lang === 'ar' ? 'صفحة المباراة الرسمية' : 'Official Match Page'}</span>

@@ -1453,7 +1453,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       aria-pressed={isChampFav}
                       className="absolute bottom-2 end-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
                     >
-                      <Heart className={`w-4 h-4 ${isChampFav ? 'text-[#3b82f6] fill-[#3b82f6]' : 'text-slate-400'}`} />
+                      <Heart className={`w-4 h-4 ${isChampFav ? 'text-[#c8aa6e] fill-[#c8aa6e]' : 'text-slate-400'}`} />
                     </button>
                   </div>
                 );

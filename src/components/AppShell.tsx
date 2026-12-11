@@ -218,8 +218,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                   }}
                   className="px-3 py-2 min-h-[44px] rounded-md flex items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0"
                   style={{
-                    backgroundColor: active ? '#2563eb' : 'transparent',
-                    color: active ? '#ffffff' : 'var(--text-secondary)',
+                    backgroundColor: active ? '#c8aa6e' : 'transparent',
+                    color: active ? '#07090d' : 'var(--text-secondary)',
                   }}
                 >
                   {item.icon}
@@ -240,8 +240,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                   }}
                   className="hidden 2xl:flex px-3 py-2 min-h-[44px] rounded-md items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0"
                   style={{
-                    backgroundColor: active ? '#2563eb' : 'transparent',
-                    color: active ? '#ffffff' : 'var(--text-secondary)',
+                    backgroundColor: active ? '#c8aa6e' : 'transparent',
+                    color: active ? '#07090d' : 'var(--text-secondary)',
                   }}
                 >
                   {item.icon}
@@ -372,8 +372,8 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-expanded={mobileMenuOpen}
               className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg cursor-pointer transition-colors shrink-0"
               style={{
-                backgroundColor: mobileMenuOpen ? '#2563eb' : 'var(--bg-surface)',
-                color: mobileMenuOpen ? '#ffffff' : 'var(--text-primary)',
+                backgroundColor: mobileMenuOpen ? '#c8aa6e' : 'var(--bg-surface)',
+                color: mobileMenuOpen ? '#07090d' : 'var(--text-primary)',
               }}
             >
               <Menu className="w-4 h-4" />
@@ -562,7 +562,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[#c8aa6e] hover:bg-[#d8bc82] text-[#07090d] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedPhone ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedPhone ? (lang === 'ar' ? 'اتنسخ!' : 'Copied!') : lang === 'ar' ? 'نسخ الرقم' : 'Copy'}</span>
@@ -575,7 +575,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               href={`https://wa.me/2${supportPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 min-h-[44px] rounded-lg bg-[#2563eb] hover:bg-[#3b82f6] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 min-h-[44px] rounded-lg bg-[#c8aa6e] hover:bg-[#d8bc82] text-[#07090d] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>
