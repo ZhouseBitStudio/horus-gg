@@ -1350,7 +1350,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
               {/* Right: Selected Tournament Explanation + Matches Inside It (Football Style) */}
               {activeTournament && (
-                <div ref={tournamentDetailRef} className="lg:col-span-12 riot-panel p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div ref={tournamentDetailRef} className="lg:col-span-12 riot-panel p-6 sm:p-8 space-y-6 scroll-mt-24 flex flex-col">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <button
                       onClick={() => {
@@ -1524,8 +1524,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   </div>
 
-                  {/* What is this tournament? */}
-                  <div className="space-y-1.5">
+                  {/* What is this tournament? Kept last on the page: the competition,
+                      its state and its results come first. */}
+                  <div className="space-y-1.5 order-last">
                     <div className="text-xs font-extrabold" style={{ color: gameColor }}>
                       {lang === 'ar' ? 'ما هي هذه البطولة؟' : 'About this Tournament'}
                     </div>
