@@ -182,7 +182,6 @@ export const VLR_TEAM_MAP: VlrTeamEntry[] = [
   { "name": "GOC Esports", "vlrId": "22259", "logo": "https://owcdn.net/img/6b0558757feb7.png" },
   { "name": "God Chosen", "vlrId": "16927", "logo": "https://owcdn.net/img/68de7f75e6302.png" },
   { "name": "GodLike Esports", "vlrId": "1146", "logo": "https://owcdn.net/img/63ebaa91f0e07.png" },
-  { "name": "GODX", "vlrId": "24631", "logo": "https://www.vlr.gg/img/vlr/tmp/vlr.png" },
   { "name": "GREENING CLAN", "vlrId": "22327", "logo": "https://owcdn.net/img/6a0a203a672ee.png" },
   { "name": "Hanami", "vlrId": "23848", "logo": "https://owcdn.net/img/6af7abdc1f2bb.png" },
   { "name": "Harrisburg University", "vlrId": "13636", "logo": "https://owcdn.net/img/6504e8d17f695.png" },
