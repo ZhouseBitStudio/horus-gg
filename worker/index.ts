@@ -1610,6 +1610,68 @@ function withSecurityHeaders(res: Response, options?: { isHtml?: boolean; cacheC
   });
 }
 
+
+// TEMPORARY: reports what GRID Central Data holds for VALORANT so the fixtures
+// move can be judged against real coverage. Removed before the real change.
+async function handleGridProbe(env: Env): Promise<Response> {
+  const key = env.GRID_API_KEY;
+  if (!key) return jsonResponse({ ok: false, reason: 'no GRID_API_KEY' }, 'no-store');
+  const gte = new Date(Date.now() - 3 * 86400000).toISOString();
+  const lte = new Date(Date.now() + 7 * 86400000).toISOString();
+  const call = async (query: string, endpoint = 'https://api-op.grid.gg/central-data/graphql') => {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'x-api-key': key, 'content-type': 'application/json' },
+        body: JSON.stringify({ query }),
+        signal: AbortSignal.timeout(9000),
+      });
+      return { status: res.status, text: await res.text() };
+    } catch (err) {
+      return { status: 0, text: String(err) };
+    }
+  };
+  const out: Record<string, unknown> = { ok: true, gte, lte };
+  const q = `query{allSeries(first:50, filter:{startTimeScheduled:{gte:"${gte}", lte:"${lte}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{name}}}}}}`;
+  const r = await call(q);
+  out.centralStatus = r.status;
+  try {
+    const j = JSON.parse(r.text) as {
+      data?: { allSeries?: { edges?: Array<{ node?: { id?: string; startTimeScheduled?: string; title?: { name?: string }; tournament?: { name?: string }; teams?: Array<{ baseInfo?: { name?: string } }> } }> } };
+      errors?: unknown;
+    };
+    out.errors = j.errors ?? null;
+    const edges = j.data?.allSeries?.edges || [];
+    const titles: Record<string, number> = {};
+    for (const e of edges) {
+      const t = e?.node?.title?.name || 'unknown';
+      titles[t] = (titles[t] || 0) + 1;
+    }
+    out.totalSeries = edges.length;
+    out.titles = titles;
+    const val = edges.filter((e) => e?.node?.title?.name === 'VALORANT');
+    out.valorantCount = val.length;
+    out.valorant = val.slice(0, 20).map((e) => ({
+      id: e.node?.id,
+      start: e.node?.startTimeScheduled,
+      tournament: e.node?.tournament?.name,
+      teams: (e.node?.teams || []).map((t) => t?.baseInfo?.name),
+    }));
+    const past = val.find((e) => new Date(e.node?.startTimeScheduled || 0).getTime() < Date.now());
+    if (past?.node?.id) {
+      const ss = await call(
+        `query{seriesState(id:"${past.node.id}"){finished started teams{name score}}}`,
+        'https://api-op.grid.gg/live-data-feed/series-state/graphql'
+      );
+      out.seriesState = { id: past.node.id, status: ss.status, body: ss.text.slice(0, 700) };
+    }
+  } catch (err) {
+    out.raw = r.text.slice(0, 900);
+    out.parseError = String(err);
+  }
+  return jsonResponse(out, 'no-store');
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -1622,6 +1684,7 @@ export default {
     }
 
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
+    if (pathname === '/api/grid-probe') return withSecurityHeaders(await handleGridProbe(env));
     if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches(env));
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments(env));
     if (pathname === '/api/match-vods') return withSecurityHeaders(await handleMatchVods(url));
