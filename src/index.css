@@ -2,16 +2,16 @@
 
 :root,
 [data-theme='dark'] {
-  --bg-base: #07090d;
-  --bg-surface: #0f131a;
-  --bg-elevated: #171c26;
-  --bg-muted: #131822;
+  --bg-base: #030406;
+  --bg-surface: #090b10;
+  --bg-elevated: #10131b;
+  --bg-muted: #0d1017;
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-subtle: rgba(255, 255, 255, 0.04);
   --border-strong: rgba(255, 255, 255, 0.08);
-  --tooltip-bg: #131822;
-  --header-bg: #07090d;
+  --tooltip-bg: #0d1017;
+  --header-bg: #030406;
   --brand-gold: #c8aa6e;
   --accent-blue: #c8aa6e;
   --gold: #c8aa6e;

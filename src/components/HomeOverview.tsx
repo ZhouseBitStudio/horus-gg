@@ -148,7 +148,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         <img
           src={getDDragonSplash('Varus', 0)}
           alt="Varus — HORUS GG"
-          className="absolute inset-0 w-full h-full object-cover object-[70%_20%] sm:object-[65%_20%]"
+          className={`absolute inset-0 w-full h-full object-cover object-[70%_20%] sm:object-[65%_20%] ${
+            theme === 'dark' ? 'opacity-45' : 'opacity-85'
+          }`}
         />
         <div
           className="absolute inset-0"
@@ -156,7 +158,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             background:
               theme === 'light'
                 ? 'linear-gradient(180deg, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0.58) 72%, rgba(15,23,42,0.72) 100%)'
-                : 'linear-gradient(180deg, rgba(9,10,15,0.2) 0%, rgba(9,10,15,0.68) 65%, var(--bg-base) 100%)',
+                : 'linear-gradient(180deg, rgba(3,4,6,0.68) 0%, rgba(3,4,6,0.82) 55%, #030406 100%)',
           }}
         />
         <div
@@ -166,10 +168,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               lang === 'ar'
                 ? theme === 'light'
                   ? 'linear-gradient(270deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(270deg, rgba(9,10,15,0.94) 0%, rgba(9,10,15,0.58) 48%, transparent 100%)'
+                  : 'linear-gradient(270deg, rgba(3,4,6,0.97) 0%, rgba(3,4,6,0.78) 55%, rgba(3,4,6,0.35) 100%)'
                 : theme === 'light'
                   ? 'linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(90deg, rgba(9,10,15,0.94) 0%, rgba(9,10,15,0.58) 48%, transparent 100%)',
+                  : 'linear-gradient(90deg, rgba(3,4,6,0.97) 0%, rgba(3,4,6,0.78) 55%, rgba(3,4,6,0.35) 100%)',
           }}
         />
 
