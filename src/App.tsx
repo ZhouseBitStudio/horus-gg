@@ -72,6 +72,19 @@ export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>(() => {
     return resolveSectionFromParts(getHashParts());
   });
+  const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results' | undefined>(undefined);
+  // The home stat band opens the matches section straight on one filter.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const detail = (e as CustomEvent<'live' | 'upcoming' | 'results'>).detail;
+      if (detail === 'live' || detail === 'upcoming' || detail === 'results') {
+        setMatchSubTab(detail);
+        setActiveSection('matches');
+      }
+    };
+    window.addEventListener('horus:open-matches', onOpen as EventListener);
+    return () => window.removeEventListener('horus:open-matches', onOpen as EventListener);
+  }, []);
   // Whenever the visitor moves to another section, start that section from its
   // top. Without this, a click from deep down a long page (the Items card on the
   // home page, a footer link) kept the old scroll offset and dropped the visitor
@@ -331,10 +344,17 @@ export function App() {
         return;
       }
       if (first === 'matches') {
-        window.history.replaceState(null, '', '#/esports/matches');
+        const sub = parts[1];
+        const valid = sub === 'live' || sub === 'upcoming' || sub === 'results' ? sub : undefined;
+        window.history.replaceState(null, '', valid ? `#/esports/matches/${valid}` : '#/esports/matches');
+        setMatchSubTab(valid);
         setActiveSection('matches');
         setItemSlug(undefined);
         return;
+      }
+      if (first === 'esports' && parts[1] === 'matches') {
+        const sub = parts[2];
+        setMatchSubTab(sub === 'live' || sub === 'upcoming' || sub === 'results' ? sub : undefined);
       }
       setActiveSection(resolveSectionFromParts(parts));
       if (first === 'search') {
@@ -680,9 +700,10 @@ export function App() {
 
         {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
           <CreatorsHubView
-            key={`esports-${activeSection}`}
+            key={`esports-${activeSection}-${matchSubTab ?? ''}`}
             mode="esports"
             initialTab={activeSection === 'matches' ? 'matches' : activeSection === 'teams' ? 'teams' : 'tournaments'}
+            initialMatchSubTab={activeSection === 'matches' ? matchSubTab : undefined}
             lang={lang}
             creators={filteredCreators}
             searchQuery={searchQuery}
