@@ -895,45 +895,35 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </div>
 
         {mainTab !== 'matches' && mainTab !== 'teams' && (
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <span className="text-xs font-semibold shrink-0" style={{ color: 'var(--text-secondary)' }}>
+          <div className="flex items-center gap-2 shrink-0">
+            <label htmlFor="hub-sort-select" className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'ترتيب:' : 'Sort:'}
-            </span>
+            </label>
             {mainTab === 'tournaments' ? (
               <select
+                id="hub-sort-select"
                 value={tournamentSort}
                 onChange={(e) => setTournamentSort(e.target.value as typeof tournamentSort)}
-                className="flex-1 sm:flex-initial px-3.5 py-2 min-h-[44px] rounded-lg border text-xs font-semibold outline-none cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg border text-xs outline-none cursor-pointer"
                 style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               >
-                <option value="newest">{lang === 'ar' ? 'الأحدث (2026 ← 2021)' : 'Newest First'}</option>
-                <option value="oldest">{lang === 'ar' ? 'الأقدم' : 'Oldest First'}</option>
+                <option value="newest">{lang === 'ar' ? 'الأحدث' : 'Newest'}</option>
+                <option value="oldest">{lang === 'ar' ? 'الأقدم' : 'Oldest'}</option>
                 <option value="teams">{lang === 'ar' ? 'الأكثر فرقاً' : 'Most Teams'}</option>
-                <option value="az">{lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)'}</option>
+                <option value="az">{lang === 'ar' ? 'أ - ي' : 'A - Z'}</option>
               </select>
             ) : (
-              <div className="flex items-center gap-1 p-1 rounded-lg border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                {(
-                  [
-                    { id: 'az', ar: 'أ - ي', en: 'A - Z' },
-                    { id: 'featured', ar: 'الأشهر', en: 'Popular' },
-                    { id: 'live', ar: 'مباشر', en: 'LIVE' },
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setStreamerSort(opt.id)}
-                    className="px-3 py-1.5 min-h-[36px] rounded-md text-xs font-semibold cursor-pointer transition-colors"
-                    style={{
-                      backgroundColor: streamerSort === opt.id ? 'var(--bg-elevated)' : 'transparent',
-                      color: streamerSort === opt.id ? 'var(--brand-gold)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {lang === 'ar' ? opt.ar : opt.en}
-                  </button>
-                ))}
-              </div>
+              <select
+                id="hub-sort-select"
+                value={streamerSort}
+                onChange={(e) => setStreamerSort(e.target.value as typeof streamerSort)}
+                className="px-2.5 py-1.5 rounded-lg border text-xs outline-none cursor-pointer"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+              >
+                <option value="az">{lang === 'ar' ? 'أ - ي' : 'A - Z'}</option>
+                <option value="featured">{lang === 'ar' ? 'الأشهر' : 'Popular'}</option>
+                <option value="live">{lang === 'ar' ? 'مباشر' : 'LIVE'}</option>
+              </select>
             )}
           </div>
         )}
