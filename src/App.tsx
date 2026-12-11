@@ -777,25 +777,6 @@ export function App() {
             onGameChange={setEsportsGame}
           />
         )}
-        {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
-          <div className="page-wrap -mt-4 mb-6">
-            <p
-              className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] leading-snug text-center"
-              style={{ color: 'var(--text-secondary)' }}
-              dir={lang === 'ar' ? 'rtl' : 'ltr'}
-            >
-              <img src={GRID_MARK} alt="GRID" className="h-4 w-auto opacity-80 shrink-0" draggable={false} />
-              <span>
-                {lang === 'ar' ? (
-                  <>بيانات Riot الرسمية للرياضات الإلكترونية مقدَّمة من <bdi>GRID</bdi></>
-                ) : (
-                  'Official Riot Esports Data powered by GRID'
-                )}
-              </span>
-            </p>
-          </div>
-        )}
-
         {activeSection === 'streamers' && (
           <CreatorsHubView
             key="streamers"
