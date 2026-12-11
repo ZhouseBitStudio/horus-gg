@@ -1904,7 +1904,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <div className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
                     {creator.handle} • {creator.country}
                   </div>
-                  <p className="text-xs line-clamp-1" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? creator.specialtyAr : creator.specialtyEn}
                   </p>
                 </div>
