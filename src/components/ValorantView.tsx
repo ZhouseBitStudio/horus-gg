@@ -720,7 +720,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             .map((m) => (
               <div key={m.uuid} className="riot-card overflow-hidden flex flex-col justify-between">
                 <div className="relative h-44 overflow-hidden">
-                  <img src={m.splash} alt={m.displayName} loading="lazy" className="w-full h-full object-cover" />
+                  <img src={m.listViewIcon || m.splash} alt={m.displayName} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090b0f] via-transparent to-transparent" />
                   <div className="absolute bottom-3 start-4 end-4 flex items-end justify-between">
                     <div>
