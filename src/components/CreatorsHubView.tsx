@@ -1683,9 +1683,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] sm:text-[11px] truncate max-w-[100px] sm:max-w-[140px]" style={{ color: 'var(--text-secondary)' }}>
+                      <bdi dir="auto" className="text-[10px] sm:text-[11px] leading-tight truncate max-w-[115px] sm:max-w-[155px]" style={{ color: 'var(--text-secondary)' }}>
                         {m.event}
-                      </span>
+                      </bdi>
                     </div>
 
                     {/* Team 2 */}
