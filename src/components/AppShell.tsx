@@ -515,10 +515,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setMobileMenuOpen(false);
                     setShowSupportModal(true);
                   }}
-                  className="sm:hidden w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start"
-                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                  className="sm:hidden w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
+                  style={{
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'rgba(245, 158, 11, 0.45)',
+                    color: 'var(--brand-gold)',
+                  }}
                 >
-                  <Coffee className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-blue)' }} />
+                  <Coffee className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
                   <span>{lang === 'ar' ? 'ادعمنا' : 'Support Us'}</span>
                 </button>
               </nav>
