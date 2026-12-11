@@ -1,3 +1,4 @@
+import { TEAM_ID_MAP } from './teamIdMap';
 interface Env {
   ASSETS: {
     fetch: (request: Request | string, init?: RequestInit) => Promise<Response>;
@@ -205,7 +206,7 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
       const wanted = name.toLowerCase();
       const team = (json?.data?.teams || []).find((t) => (t.name || '').toLowerCase() === wanted);
       if (team) {
-        out.logo = team.image;
+        out.logo = team.image || mapped?.logo;
         out.code = team.code;
         // Only players with a role, capped at the starting five: the feed mixes
         // academy and substitute entries into one record, and a mixed roster
@@ -221,7 +222,8 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
   }
 
   try {
-    const teamId = await gridTeamId(env, name);
+    const mapped = TEAM_ID_MAP.find((t) => t.name.toLowerCase() === name.toLowerCase());
+    const teamId = mapped?.gridId ?? null;
     if (teamId) {
       const since = new Date(Date.now() - 120 * 86400000).toISOString();
       const until = new Date(Date.now() + 14 * 86400000).toISOString();
