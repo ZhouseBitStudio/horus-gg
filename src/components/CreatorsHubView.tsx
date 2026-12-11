@@ -1947,8 +1947,15 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
       {/* LIVE, UPCOMING & PAST RESULTS MATCH CENTER (FREE API) */}
       {mainTab === 'matches' && (() => {
+        // Bracket slots without two real teams are not fixtures yet.
+        const PLACEHOLDER_TEAM = /^(tbd|tba|tbc|-+|\?+)$/i;
+        const isRealFixture = (m: EsportsMatchEntry) =>
+          Boolean(m.team1 && m.team2) &&
+          !PLACEHOLDER_TEAM.test(m.team1.trim()) &&
+          !PLACEHOLDER_TEAM.test(m.team2.trim());
         const filterList = (list: EsportsMatchEntry[]) =>
           list.filter((m) => {
+            if (!isRealFixture(m)) return false;
             if (m.game !== gameFilter) return false;
             if (!q) return true;
             return (
