@@ -220,19 +220,38 @@ export function App() {
       setLiveKickMap(map);
     });
 
-    // Every creator with a YouTube channel is checked, not just the YouTube-only
-    // ones: a creator can be live on YouTube while their Twitch channel is dark.
-    const ytHandles = allCreators
-      .flatMap((c) =>
-        c.platforms
-          .filter((p) => p.platform === 'YouTube' && p.url.includes('@'))
-          .map((p) => p.url.split('@')[1]?.split(/[/?#]/)[0] || '')
-      )
-      .filter(Boolean);
+    // YouTube is checked for creators whose only live-capable channel is YouTube, and
+    // at most once every two hours: the official Data API allows about 100 channel
+    // checks a day, so a 15-minute sweep would burn the quota before the evening.
+    const YT_SWEEP_MS = 8 * 60 * 60 * 1000;
+    const lastYtSweep = Number(localStorage.getItem('horus_yt_sweep_at') || 0);
+    const ytDue = Date.now() - lastYtSweep > YT_SWEEP_MS;
+    const ytHandleList = (c: { platforms: { platform: string; url: string }[] }) =>
+      c.platforms
+        .filter((p) => p.platform === 'YouTube' && p.url.includes('@'))
+        .map((p) => p.url.split('@')[1]?.split(/[/?#]/)[0] || '')
+        .filter(Boolean);
+    // Page read covers every creator with a YouTube channel and costs nothing.
+    const ytHandles = allCreators.flatMap(ytHandleList);
+    // The quota-limited official sweep only covers creators who have no other channel.
+    const ytOfficialHandles = allCreators
+      .filter((c) => !c.platforms.some((p) => p.platform === 'Twitch' || p.platform === 'Kick'))
+      .flatMap(ytHandleList);
+
+    // The free Data API key allows about 100 channel checks a day, so the official
+    // sweep runs every eight hours; the channel-page read keeps the fifteen-minute
+    // freshness in between without spending any quota.
     fetchYouTubeLiveStreams(ytHandles).then((map) => {
       if (!active) return;
-      setLiveYoutubeMap(map);
+      setLiveYoutubeMap((prev) => ({ ...prev, ...map }));
     });
+    if (ytDue) {
+      fetchYouTubeLiveStreams(ytOfficialHandles, true).then((map) => {
+        if (!active) return;
+        localStorage.setItem('horus_yt_sweep_at', String(Date.now()));
+        setLiveYoutubeMap((prev) => ({ ...prev, ...map }));
+      });
+    }
 
     setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
 
