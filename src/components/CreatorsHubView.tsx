@@ -31,6 +31,25 @@ import {
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 
+const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => (
+  <span
+    className="relative shrink-0 inline-flex items-center justify-center rounded-[2px]"
+    style={{ width: 20, height: 20, backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid var(--border-subtle)' }}
+  >
+    <span className="absolute w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'var(--text-secondary)' }} />
+    {logo && (
+      <img
+        src={logo}
+        alt={name}
+        className="relative w-[15px] h-[15px] object-contain"
+        onError={(e) => {
+          (e.currentTarget as HTMLImageElement).style.display = 'none';
+        }}
+      />
+    )}
+  </span>
+);
+
 interface CreatorsHubViewProps {
   mode?: 'esports' | 'streamers';
   initialTab?: 'tournaments' | 'teams' | 'matches';
@@ -981,35 +1000,39 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </div>
       )}
 
-      {/* Prominent 3 Separated Game Portals (LoL PC | Wild Rift | VALORANT) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {/* Game selector: compact text tabs, same language as the tournament strips */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-1 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         {(
           [
             {
               id: 'lol-pc' as const,
               title: 'LoL PC',
-              color: '#c8aa6e',
               liveMatches: matchCenter.live.filter((m) => m.game === 'lol-pc').length,
               totalTourneys: TOURNAMENTS_DATA.filter((t) => t.game === 'lol-pc').length,
             },
             {
               id: 'wild-rift' as const,
               title: 'Wild Rift',
-              color: '#38bdf8',
               liveMatches: 0,
               totalTourneys: TOURNAMENTS_DATA.filter((t) => t.game === 'wild-rift').length,
             },
             {
               id: 'valorant' as const,
               title: 'VALORANT',
-              color: '#ff4655',
               liveMatches: matchCenter.live.filter((m) => m.game === 'valorant').length,
               totalTourneys: TOURNAMENTS_DATA.filter((t) => t.game === 'valorant').length,
             },
           ] as const
         ).map((g) => {
           const active = !(mode === 'streamers' && streamersShowAll) && gameFilter === g.id;
-          const liveCount = g.liveMatches;
+          const countLabel =
+            mode === 'streamers'
+              ? lang === 'ar'
+                ? `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} صانع بث`
+                : `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} creators`
+              : lang === 'ar'
+                ? `${g.totalTourneys} بطولة`
+                : `${g.totalTourneys} leagues`;
           return (
             <button
               key={g.id}
@@ -1019,38 +1042,18 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 setStreamersShowAll(false);
                 setGameFilter(g.id);
               }}
-              className="riot-panel p-4 text-start cursor-pointer transition-all flex items-center justify-between gap-3"
+              className="pb-1.5 flex items-baseline gap-2 cursor-pointer border-b-2 transition-colors"
               style={{
-                borderColor: active ? g.color : 'var(--border-subtle)',
-                backgroundColor: active ? `${g.color}14` : 'var(--bg-surface)',
+                borderColor: active ? 'var(--text-primary)' : 'transparent',
+                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
-              <div className="space-y-0.5">
-                <div className="text-base sm:text-lg font-black uppercase tracking-wide" style={{ color: g.color }}>
-                  {g.title}
-                </div>
-                <div className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                  {mode === 'streamers'
-                    ? lang === 'ar'
-                      ? `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} صانع بث`
-                      : `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} Creators`
-                    : lang === 'ar'
-                    ? `${g.totalTourneys} بطولة ودوري`
-                    : `${g.totalTourneys} Leagues`}
-                </div>
-              </div>
-
-              {mode === 'esports' && liveCount > 0 ? (
-                <span className="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-black flex items-center gap-1.5 shrink-0">
-                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span>LIVE ({liveCount})</span>
-                </span>
-              ) : (
-                <span
-                  className="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"
-                  style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
-                >
-                  {active ? (lang === 'ar' ? 'محددة' : 'Selected') : (lang === 'ar' ? 'اختر' : 'Select')}
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em]">{g.title}</span>
+              <span className="text-[10px] tabular-nums">{countLabel}</span>
+              {mode === 'esports' && g.liveMatches > 0 && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-red-500">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                  {g.liveMatches}
                 </span>
               )}
             </button>
@@ -1682,60 +1685,43 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     key={m.id}
                     type="button"
                     onClick={() => setSelectedMatch(m)}
-                    className="w-full py-3 flex items-center justify-between gap-2 sm:gap-4 text-start cursor-pointer hover:opacity-80 transition-opacity"
+                    className="w-full py-2.5 text-start cursor-pointer hover:opacity-80 transition-opacity"
                   >
-                    {/* Team 1 */}
-                    <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2.5 min-w-0 text-end">
-                      <bdi dir="auto" className={`font-semibold text-[12px] sm:text-sm leading-tight break-words ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>
-                        {m.team1}
-                      </bdi>
-                      {m.team1Logo ? (
-                        <img src={m.team1Logo} alt={m.team1} className="w-5 h-5 sm:w-6 sm:h-6 rounded-sm object-contain shrink-0" />
-                      ) : (
-                        <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-sm bg-white/10 text-[9px] font-black flex items-center justify-center shrink-0">
-                          {m.team1.slice(0, 2).toUpperCase()}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Center scoreboard */}
-                    <div className="shrink-0 min-w-[92px] sm:min-w-[136px] flex flex-col items-center gap-0.5 px-1">
-                      <span
-                        className="text-[9px] font-semibold uppercase tracking-[0.16em] tabular-nums"
-                        style={{ color: m.status === 'live' ? '#ef4444' : 'var(--text-secondary)' }}
-                      >
-                        {m.timeLabel}
-                      </span>
-                      <div className="font-display font-bold text-sm sm:text-base tracking-wider tabular-nums">
+                    <div className="grid grid-cols-[auto_auto_1fr_auto_auto] items-center gap-x-2 sm:gap-x-3">
+                      <TeamMark logo={m.team1Logo} name={m.team1} />
+                      <div className="flex items-center gap-2 min-w-0">
+                        <bdi dir="auto" className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>
+                          {m.team1}
+                        </bdi>
+                        {m.score1 !== undefined && (
+                          <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score1}</span>
+                        )}
+                      </div>
+                      <div className="shrink-0 px-1 text-center min-w-[42px]">
                         {m.score1 !== undefined && m.score2 !== undefined ? (
-                          <bdi dir="ltr">
-                            <span className={m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}>{m.score1}</span>
-                            <span className="mx-1" style={{ color: 'var(--text-secondary)' }}>–</span>
-                            <span className={m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}>{m.score2}</span>
-                          </bdi>
+                          <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>–</span>
                         ) : (
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
+                          <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
                             {lang === 'ar' ? 'ضد' : 'vs'}
                           </span>
                         )}
                       </div>
-                      <bdi dir="auto" className="text-[10px] leading-tight text-center break-words" style={{ color: 'var(--text-secondary)' }}>
-                        {m.event}
-                      </bdi>
+                      <div className="flex items-center gap-2 min-w-0">
+                        {m.score2 !== undefined && (
+                          <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score2}</span>
+                        )}
+                        <bdi dir="auto" className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>
+                          {m.team2}
+                        </bdi>
+                      </div>
+                      <TeamMark logo={m.team2Logo} name={m.team2} />
                     </div>
-
-                    {/* Team 2 */}
-                    <div className="flex-1 flex items-center justify-start gap-1.5 sm:gap-2.5 min-w-0 text-start">
-                      {m.team2Logo ? (
-                        <img src={m.team2Logo} alt={m.team2} className="w-5 h-5 sm:w-6 sm:h-6 rounded-sm object-contain shrink-0" />
-                      ) : (
-                        <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-sm bg-white/10 text-[9px] font-black flex items-center justify-center shrink-0">
-                          {m.team2.slice(0, 2).toUpperCase()}
-                        </span>
-                      )}
-                      <bdi dir="auto" className={`font-semibold text-[12px] sm:text-sm leading-tight break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>
-                        {m.team2}
-                      </bdi>
+                    <div className="flex items-baseline justify-between gap-3 mt-1 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+                      <bdi dir="auto" className="break-words">{m.event}</bdi>
+                      <span className="shrink-0 tabular-nums inline-flex items-center gap-1.5">
+                        {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
+                        {m.timeLabel}
+                      </span>
                     </div>
                   </button>
                 ))}
