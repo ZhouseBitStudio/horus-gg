@@ -316,7 +316,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                                   className="w-10 h-10 border border-white/20 bg-[#080b12]"
                                 />
                               )}
-                              <span className="text-[10px] text-slate-300 mt-1 leading-tight line-clamp-2">
+                              <span className="text-[10px] text-slate-300 mt-1 leading-tight">
                                 {lang === 'ar' ? item.nameAr : item.name}
                               </span>
                             </div>
