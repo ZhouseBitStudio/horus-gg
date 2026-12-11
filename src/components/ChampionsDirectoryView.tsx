@@ -755,7 +755,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   <div className="text-xs font-bold truncate">
                                     <span style={{ color: accent }}>{ab.key}:</span> {ab.name}
                                   </div>
-                                  <p className="text-[11px] line-clamp-2 mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                                  <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                                     {ab.desc}
                                   </p>
                                 </div>
