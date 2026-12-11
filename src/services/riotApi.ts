@@ -155,7 +155,7 @@ export interface LiveTournamentFeedItem {
   prize?: string;
   thumb?: string;
   url: string;
-  // VLR.gg event id and region, so a curated tournament can pull its live prize,
+  // Tournament id and region, so a curated tournament can pull its live prize,
   // region and status from the feed by event id.
   eventId?: string;
   region?: string;
@@ -213,7 +213,8 @@ export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem
     // fallback to direct public APIs in local dev
   }
 
-  // 2. Direct free public APIs fallback (uses Vite /vlr-api proxy in local dev + LoL Esports CORS API)
+  // 2. Direct public fallback for League of Legends only: the worker is the sole
+  // source of VALORANT fixtures now.
   if (events.length === 0) {
     const today = new Date().toISOString().slice(0, 10);
     const lolLeagues = [
@@ -227,9 +228,7 @@ export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem
     ];
 
     try {
-      const [vlrUp, vlrDone, ...lolResults] = await Promise.all([
-        fetch('/vlr-api/events?q=upcoming').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-        fetch('/vlr-api/events?q=completed').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      const lolResults = await Promise.all([
         ...lolLeagues.map((lg) =>
           fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
             headers: { 'x-api-key': '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z' },
@@ -239,32 +238,6 @@ export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem
             .catch(() => ({ league: lg.name, data: null }))
         ),
       ]);
-
-      for (const seg of vlrUp?.data?.segments || []) {
-        events.push({
-          id: `vlr-up-${seg.event_id || seg.title}`,
-          game: 'valorant',
-          status: seg.status === 'ongoing' ? 'ongoing' : 'upcoming',
-          title: seg.title,
-          dates: seg.dates || '',
-          prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
-          thumb: seg.thumb,
-          url: seg.url_path || 'https://www.vlr.gg/events',
-        });
-      }
-
-      for (const seg of (vlrDone?.data?.segments || []).slice(0, 10)) {
-        events.push({
-          id: `vlr-done-${seg.event_id || seg.title}`,
-          game: 'valorant',
-          status: 'completed',
-          title: seg.title,
-          dates: seg.dates || '',
-          prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
-          thumb: seg.thumb,
-          url: seg.url_path || 'https://www.vlr.gg/events',
-        });
-      }
 
       for (const lr of lolResults) {
         const list = lr.data?.data?.leagues?.[0]?.tournaments || [];
@@ -333,15 +306,6 @@ export interface EsportsMatchCenterData {
   results: EsportsMatchEntry[];
 }
 
-// "2h 55m from now" means today; "1d 3h", "1w 2d" and "2mo" do not. Matching bare
-// letters wrongly fired on the "w" inside "now", which marked every upcoming match
-// as not-today and left the home page's today strip empty.
-function isTodayRelativeLabel(label?: string): boolean {
-  const s = String(label || '').toLowerCase();
-  if (!s) return false;
-  return !/\d+\s*(d|w|mo|day|days|week|weeks|month|months)\b/.test(s);
-}
-
 export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData> {
   const live: EsportsMatchEntry[] = [];
   const upcoming: EsportsMatchEntry[] = [];
@@ -379,79 +343,11 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
           signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(4500) : undefined,
         }).catch(() => null);
 
-      const [vlrLiveRes, vlrUpRes, vlrResRes, lolRes] = await Promise.all([
-        withTimeout('/vlr-api/match?q=live_score'),
-        withTimeout('/vlr-api/match?q=upcoming'),
-        withTimeout('/vlr-api/match?q=results'),
+      const [lolRes] = await Promise.all([
         withTimeout('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
           headers: { 'x-api-key': '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z' },
         }),
       ]);
-
-    if (vlrLiveRes?.ok) {
-      const j = (await vlrLiveRes.json()) as { data?: { segments?: Array<Record<string, string>> } };
-      for (const m of j.data?.segments || []) {
-        live.push({
-          id: `vlr-live-${m.match_id || m.team1}-${m.team2}`,
-          status: 'live',
-          game: 'valorant',
-          event: m.match_event || 'VALORANT',
-          roundInfo: m.match_series,
-          team1: m.team1,
-          team2: m.team2,
-          team1Logo: secureLogo(m.team1_logo),
-          team2Logo: secureLogo(m.team2_logo),
-          score1: m.score1,
-          score2: m.score2,
-          timeLabel: 'LIVE',
-          mapInfo: m.current_map ? `Map ${m.map_number || ''}: ${m.current_map}` : undefined,
-          url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
-          isToday: true,
-        });
-      }
-    }
-
-    if (vlrUpRes?.ok) {
-      const j = (await vlrUpRes.json()) as { data?: { segments?: Array<Record<string, string>> } };
-      for (const m of (j.data?.segments || []).slice(0, 14)) {
-        const until = String(m.time_until_match || '').toLowerCase();
-        const isTodayMatch = isTodayRelativeLabel(until);
-        upcoming.push({
-          id: `vlr-up-${m.team1}-${m.team2}-${m.unix_timestamp || m.match_event}`,
-          status: 'upcoming',
-          game: 'valorant',
-          event: m.match_event || 'VALORANT',
-          roundInfo: m.match_series,
-          team1: m.team1,
-          team2: m.team2,
-          timeLabel: m.time_until_match || m.unix_timestamp || '',
-          url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
-          isToday: isTodayMatch,
-        });
-      }
-    }
-
-    if (vlrResRes?.ok) {
-      const j = (await vlrResRes.json()) as { data?: { segments?: Array<Record<string, string>> } };
-      for (const m of (j.data?.segments || []).slice(0, 16)) {
-        const s1 = Number(m.score1);
-        const s2 = Number(m.score2);
-        results.push({
-          id: `vlr-res-${m.team1}-${m.team2}-${m.time_completed}`,
-          status: 'completed',
-          game: 'valorant',
-          event: m.tournament_name || 'VALORANT',
-          roundInfo: m.round_info,
-          team1: m.team1,
-          team2: m.team2,
-          score1: m.score1,
-          score2: m.score2,
-          winnerIndex: !Number.isNaN(s1) && !Number.isNaN(s2) && s1 !== s2 ? (s1 > s2 ? 1 : 2) : undefined,
-          timeLabel: m.time_completed || '',
-          url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
-        });
-      }
-    }
 
     if (lolRes?.ok) {
       const lj = (await lolRes.json()) as {
@@ -546,7 +442,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
     }
   }
 
-  // Fallback to verified TOURNAMENTS_DATA results when VLR upstream is down (502/503) and for Wild Rift
+  // Fallback to verified TOURNAMENTS_DATA results when the worker is down and for Wild Rift
   const hasValResults = results.some((r) => r.game === 'valorant');
   const hasWrResults = results.some((r) => r.game === 'wild-rift');
   for (const t of TOURNAMENTS_DATA) {
