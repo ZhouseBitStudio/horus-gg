@@ -990,8 +990,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </div>
       )}
 
-      {/* Prominent 3 Separated Game Portals (LoL PC | Wild Rift | VALORANT) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {/* Game switch: one hairline strip, no cards */}
+      <div className="grid grid-cols-3 border-y" style={{ borderColor: 'var(--border-strong)' }}>
         {(
           [
             {
@@ -1016,7 +1016,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               totalTourneys: TOURNAMENTS_DATA.filter((t) => t.game === 'valorant').length,
             },
           ] as const
-        ).map((g) => {
+        ).map((g, i) => {
           const active = !(mode === 'streamers' && streamersShowAll) && gameFilter === g.id;
           const liveCount = g.liveMatches;
           return (
@@ -1028,17 +1028,21 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 setStreamersShowAll(false);
                 setGameFilter(g.id);
               }}
-              className="riot-panel p-4 text-start cursor-pointer transition-all flex items-center justify-between gap-3"
+              className="px-3 py-3 text-start cursor-pointer transition-colors flex items-center justify-between gap-2"
               style={{
-                borderColor: active ? g.color : 'var(--border-subtle)',
-                backgroundColor: active ? `${g.color}14` : 'var(--bg-surface)',
+                borderInlineStart: i > 0 ? '1px solid var(--border-subtle)' : undefined,
+                borderBottom: active ? `2px solid ${g.color}` : '2px solid transparent',
+                backgroundColor: active ? 'var(--bg-surface)' : 'transparent',
               }}
             >
-              <div className="space-y-0.5">
-                <div className="text-base sm:text-lg font-black uppercase tracking-wide" style={{ color: g.color }}>
+              <div className="space-y-0.5 min-w-0">
+                <div
+                  className="text-[13px] font-bold uppercase tracking-[0.14em] truncate"
+                  style={{ color: active ? g.color : 'var(--text-primary)' }}
+                >
                   {g.title}
                 </div>
-                <div className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] truncate" style={{ color: 'var(--text-secondary)' }}>
                   {mode === 'streamers'
                     ? lang === 'ar'
                       ? `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} صانع بث`
@@ -1054,15 +1058,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                   <span>LIVE ({liveCount})</span>
                 </span>
-              ) : active ? (
-                <span
-                  className="h-8 px-3 rounded-full text-xs font-black shrink-0 inline-flex items-center gap-1.5"
-                  style={{ backgroundColor: g.color, color: '#010a13' }}
-                >
-                  <Check className="w-3.5 h-3.5" />
-                  <span>{lang === 'ar' ? 'محددة' : 'Selected'}</span>
-                </span>
-              ) : (
+              ) : active ? null : (
                 <span
                   className="h-8 px-3 rounded-full text-xs font-bold shrink-0 inline-flex items-center border"
                   style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
