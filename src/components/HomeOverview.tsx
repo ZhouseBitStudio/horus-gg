@@ -408,7 +408,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
-                <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
+                <div className="relative z-10 h-full p-4 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4">
                   <div className="flex items-center justify-between">
                     <span
                       className="text-[10px] font-bold uppercase tracking-[0.18em]"
@@ -421,10 +421,12 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <div className="space-y-3">
                     <div>
                       <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white leading-none">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
-                      <p className="text-xs sm:text-sm text-slate-200 mt-1">{lang === 'ar' ? g.subAr : g.subEn}</p>
+                      {gi === 0 && (
+                        <p className="text-xs sm:text-sm text-slate-200 mt-1 max-w-[46ch]">{lang === 'ar' ? g.subAr : g.subEn}</p>
+                      )}
                     </div>
-                    {/* Game-Specific Clean Inline Links (Not Pill Buttons) */}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 border-t border-white/10 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-300">
+                    {/* Inline links: only the featured tile carries them; the two compact tiles stay to tag + title */}
+                    <div className={`${gi === 0 ? 'flex' : 'hidden'} flex-wrap items-center gap-x-3 gap-y-1 pt-2 border-t border-white/10 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-300`}>
                       {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
                         <>
                           <button
