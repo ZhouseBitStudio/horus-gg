@@ -17,6 +17,32 @@
   --gold: #f59e0b;
   --price-gold: #fbbf24;
   --panel-shadow: none;
+
+  /* ---- design system ---- */
+  --page-max: 1360px;
+  --page-x: 16px;
+  --section-gap: 28px;
+  --card-pad: 16px;
+  --row-gap: 12px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --fs-h1: clamp(1.5rem, 1.12rem + 1.6vw, 2.25rem);
+  --fs-h2: clamp(1.125rem, 1.02rem + 0.62vw, 1.5rem);
+  --fs-h3: clamp(1rem, 0.96rem + 0.3vw, 1.1875rem);
+  --fs-body: 0.9375rem;
+  --fs-sm: 0.8125rem;
+  --fs-xs: 0.6875rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-x: 24px;
+    --section-gap: 36px;
+    --card-pad: 20px;
+    --row-gap: 16px;
+  }
 }
 
 [data-theme='light'] {
@@ -76,9 +102,18 @@ h3, h4 {
 }
 
 .eyebrow-label {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Arabic is a joined script: letter-spacing breaks the joins, so the tracking
+   and uppercase treatment only applies to the Latin labels. */
+:lang(ar) .eyebrow-label,
+[dir='rtl'] .eyebrow-label {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .font-mono-code {
@@ -87,17 +122,17 @@ h3, h4 {
 
 .riot-panel {
   background-color: var(--bg-surface);
-  border: none;
-  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
   box-shadow: none;
 }
 
 .riot-card {
   background-color: var(--bg-surface);
-  border: none;
-  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
   box-shadow: none;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .riot-card:hover {
@@ -187,15 +222,84 @@ h3, h4 {
   color: var(--price-gold);
 }
 
-/* One title scale for every page. Detail views inherit it too so a champion or
+/* One type scale for every page. Detail views inherit it too, so a champion or
    item name is the same size as a section title. */
 #root h1 {
-  font-size: 1.875rem;
-  line-height: 1.15;
+  font-size: var(--fs-h1);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 800;
 }
 
-@media (min-width: 640px) {
-  #root h1 {
-    font-size: 2.25rem;
-  }
+#root h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+#root h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+#root h4 {
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Shared layout primitives. Every page uses these so the page frame, section
+   rhythm and card surfaces are identical across the site. */
+.page-wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-x);
+}
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--row-gap);
+  margin-bottom: var(--row-gap);
+}
+
+.section-head__text {
+  min-width: 0;
+}
+
+.section-head__title {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-head__sub {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.ui-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+
+.ui-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: var(--card-pad);
 }
