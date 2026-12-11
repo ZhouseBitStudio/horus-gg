@@ -966,16 +966,16 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             value={localItemSearch}
             onChange={(e) => setLocalItemSearch(e.target.value)}
             placeholder={lang === 'ar' ? 'ابحث عن أداة بالاسم...' : 'Search item by name...'}
-            className="w-full py-2.5 ps-10 pe-4 rounded-full text-xs sm:text-sm outline-none"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none transition-colors"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           />
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <SortDropdown
             value={itemSort}
             onChange={setItemSort}
-            label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+            label={lang === 'ar' ? 'ترتيب حسب:' : 'Sort by:'}
             accent={accent}
             options={[
               { value: 'gold-desc', label: lang === 'ar' ? 'الأغلى سعراً' : 'Highest Gold' },
@@ -985,15 +985,18 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             ]}
           />
 
-          <div className="flex items-center gap-1 p-1 rounded-full" style={{ backgroundColor: 'var(--bg-surface)' }}>
+          <div
+            className="flex items-center gap-0.5 p-0.5 rounded-md border h-9"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+          >
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               title={lang === 'ar' ? 'عرض شبكة' : 'Grid View'}
-              className="p-1.5 rounded-full cursor-pointer transition-colors"
+              className="h-7 px-2 rounded flex items-center justify-center cursor-pointer transition-colors"
               style={{
-                backgroundColor: viewMode === 'grid' ? accent : 'transparent',
-                color: viewMode === 'grid' ? '#010a13' : 'var(--text-secondary)',
+                backgroundColor: viewMode === 'grid' ? 'var(--bg-elevated)' : 'transparent',
+                color: viewMode === 'grid' ? accent : 'var(--text-secondary)',
               }}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -1002,10 +1005,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               type="button"
               onClick={() => setViewMode('list')}
               title={lang === 'ar' ? 'عرض قائمة' : 'List View'}
-              className="p-1.5 rounded-full cursor-pointer transition-colors"
+              className="h-7 px-2 rounded flex items-center justify-center cursor-pointer transition-colors"
               style={{
-                backgroundColor: viewMode === 'list' ? accent : 'transparent',
-                color: viewMode === 'list' ? '#010a13' : 'var(--text-secondary)',
+                backgroundColor: viewMode === 'list' ? 'var(--bg-elevated)' : 'transparent',
+                color: viewMode === 'list' ? accent : 'var(--text-secondary)',
               }}
             >
               <List className="w-4 h-4" />

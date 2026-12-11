@@ -272,14 +272,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 value={localValSearch}
                 onChange={(e) => setLocalValSearch(e.target.value)}
                 placeholder={lang === 'ar' ? 'ابحث عن عميل بالاسم...' : 'Search agent by name...'}
-                className="w-full py-2.5 ps-10 pe-4 rounded-full text-xs sm:text-sm outline-none bg-white/[0.05] text-white"
+                className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none bg-white/[0.04] text-white"
+                style={{ borderColor: 'var(--border-subtle)' }}
               />
             </div>
 
             <SortDropdown
               value={agentSort}
               onChange={setAgentSort}
-              label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+              label={lang === 'ar' ? 'ترتيب حسب:' : 'Sort by:'}
               accent="#ff4655"
               options={[
                 { value: 'newest', label: lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release' },

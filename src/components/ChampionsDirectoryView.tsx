@@ -1329,15 +1329,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 value={localChampSearch}
                 onChange={(e) => setLocalChampSearch(e.target.value)}
                 placeholder={lang === 'ar' ? 'ابحث عن بطل بالاسم أو اللقب...' : 'Search champion by name or title...'}
-                className="w-full py-2.5 ps-10 pe-4 rounded-full text-xs sm:text-sm outline-none"
-                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none transition-colors"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               />
             </div>
 
             <SortDropdown
               value={champSort}
               onChange={setChampSort}
-              label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+              label={lang === 'ar' ? 'ترتيب حسب:' : 'Sort by:'}
               accent={accent}
               options={[
                 { value: 'newest', label: lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release' },

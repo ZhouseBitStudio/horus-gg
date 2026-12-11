@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 
 export interface SortOption<T extends string = string> {
   value: T;
@@ -53,23 +53,22 @@ export function SortDropdown<T extends string = string>({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={ariaLabel || label || 'Sort'}
-        className="min-h-[40px] px-3.5 py-2 rounded-xl border flex items-center gap-2 text-xs font-bold cursor-pointer transition-colors"
+        aria-label={ariaLabel || label || 'Sort by'}
+        className="h-9 px-3 rounded-md border flex items-center gap-2 text-[13px] cursor-pointer transition-colors hover:bg-white/[0.03]"
         style={{
           backgroundColor: 'var(--bg-surface)',
-          borderColor: open ? accent : 'var(--border-strong)',
+          borderColor: open ? 'var(--border-strong)' : 'var(--border-subtle)',
           color: 'var(--text-primary)',
         }}
       >
-        <ArrowUpDown className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />
         {label && (
-          <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
+          <span className="font-normal" style={{ color: 'var(--text-secondary)' }}>
             {label}
           </span>
         )}
-        <span className="font-extrabold whitespace-nowrap">{activeOption?.label}</span>
+        <span className="font-semibold whitespace-nowrap">{activeOption?.label}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
           style={{ color: 'var(--text-secondary)' }}
         />
       </button>
@@ -77,10 +76,10 @@ export function SortDropdown<T extends string = string>({
       {open && (
         <div
           role="listbox"
-          className="absolute end-0 mt-2 min-w-[190px] rounded-xl border p-1.5 shadow-2xl z-50 animate-menu-enter"
+          className="absolute end-0 mt-1.5 min-w-[180px] rounded-md border p-1 shadow-xl z-50"
           style={{
             backgroundColor: 'var(--bg-elevated)',
-            borderColor: 'var(--border-strong)',
+            borderColor: 'var(--border-subtle)',
           }}
         >
           {options.map((opt) => {
@@ -95,10 +94,11 @@ export function SortDropdown<T extends string = string>({
                   onChange(opt.value);
                   setOpen(false);
                 }}
-                className="w-full px-3 py-2 rounded-lg text-start text-xs font-bold flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-white/[0.06]"
+                className="w-full px-2.5 py-1.5 rounded text-start text-[13px] flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-white/[0.05]"
                 style={{
                   backgroundColor: isSelected ? 'var(--bg-muted)' : 'transparent',
                   color: isSelected ? accent : 'var(--text-primary)',
+                  fontWeight: isSelected ? 600 : 400,
                 }}
               >
                 <span className="whitespace-nowrap">{opt.label}</span>

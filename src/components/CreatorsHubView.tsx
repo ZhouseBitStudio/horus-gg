@@ -901,7 +901,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <SortDropdown
                 value={tournamentSort}
                 onChange={setTournamentSort}
-                label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+                label={lang === 'ar' ? 'ترتيب حسب:' : 'Sort by:'}
                 accent={gameFilter === 'lol-pc' ? '#c8aa6e' : gameFilter === 'valorant' ? '#ff4655' : '#38bdf8'}
                 options={[
                   { value: 'newest', label: lang === 'ar' ? 'الأحدث' : 'Newest' },
@@ -914,7 +914,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <SortDropdown
                 value={streamerSort}
                 onChange={setStreamerSort}
-                label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+                label={lang === 'ar' ? 'ترتيب حسب:' : 'Sort by:'}
                 accent={gameFilter === 'lol-pc' ? '#c8aa6e' : gameFilter === 'valorant' ? '#ff4655' : '#38bdf8'}
                 options={[
                   { value: 'az', label: lang === 'ar' ? 'أ - ي' : 'A - Z' },
