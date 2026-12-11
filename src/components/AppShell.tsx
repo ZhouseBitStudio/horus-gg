@@ -158,7 +158,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-clip" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
       {/* Dynamic Reactive Per-Game / Per-Character Atmospheric Backdrop */}
-      {activeBackdrop && (
+      {activeBackdrop && theme === 'dark' && (
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
           <img
             key={activeBackdrop.img}
