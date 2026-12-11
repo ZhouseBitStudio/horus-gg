@@ -1836,11 +1836,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     alt={creator.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-12 h-12 rounded-xl object-cover shrink-0"
+                    className="w-16 h-16 rounded-xl object-cover shrink-0"
                   />
                 ) : (
                   <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center font-display font-semibold text-sm shrink-0 border"
+                    className="w-16 h-16 rounded-xl flex items-center justify-center font-display font-semibold text-base shrink-0 border"
                     style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--brand-gold)' }}
                   >
                     {creator.name.slice(0, 2).toUpperCase()}

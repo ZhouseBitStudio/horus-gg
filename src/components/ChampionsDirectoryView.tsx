@@ -39,6 +39,7 @@ import {
   type DDragonSummonerSpell,
   fetchChampionDetail,
   getDDragonChampSquare,
+  getDDragonLoadingPortrait,
   getDDragonPassiveIcon,
   getDDragonSpellIcon,
   getDDragonSplash,
@@ -1358,7 +1359,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 return (
                   <div
                     key={champ.id}
-                    className="group relative border-b transition-colors hover:bg-white/[0.02]"
+                    className="group relative pb-3 border-b transition-colors"
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <a
@@ -1367,25 +1368,27 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         e.preventDefault();
                         openChampion(champ, 'all');
                       }}
-                      className="flex items-center gap-3.5 p-2.5 pe-12 text-start cursor-pointer min-h-[64px]"
+                      className="block text-start cursor-pointer space-y-2.5"
                     >
-                      <img
-                        src={
-                          game === 'wild-rift'
-                            ? getWildRiftOfficialImage(champ.id) || getDDragonChampSquare(liveVersion, champ.id)
-                            : getDDragonChampSquare(liveVersion, champ.id)
-                        }
-                        alt={champ.name}
-                        loading="lazy"
-                        decoding="async"
-                        onError={(e) => {
-                          const sq = getDDragonChampSquare(liveVersion, champ.id);
-                          if (e.currentTarget.src !== sq) e.currentTarget.src = sq;
-                        }}
-                        className="w-12 h-12 rounded-lg object-cover shrink-0"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="font-semibold text-sm truncate" style={{ color: 'var(--text-primary)' }}>
+                      <div className={`relative w-full overflow-hidden rounded-lg ${game === 'wild-rift' ? 'aspect-[285/323]' : 'aspect-[3/4]'}`}>
+                        <img
+                          src={
+                            game === 'wild-rift'
+                              ? getWildRiftOfficialImage(champ.id) || getDDragonLoadingPortrait(champ.id, 0)
+                              : getDDragonLoadingPortrait(champ.id, 0)
+                          }
+                          alt={champ.name}
+                          loading="lazy"
+                          decoding="async"
+                          onError={(e) => {
+                            const sq = getDDragonChampSquare(liveVersion, champ.id);
+                            if (e.currentTarget.src !== sq) e.currentTarget.src = sq;
+                          }}
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                      </div>
+                      <div className="pe-10">
+                        <div className="font-semibold text-sm sm:text-base truncate" style={{ color: 'var(--text-primary)' }}>
                           {champ.name}
                         </div>
                         <div className="text-[12px] flex items-center gap-2 truncate" style={{ color: 'var(--text-secondary)' }}>
@@ -1415,7 +1418,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             : `Add ${champ.name} to favorites`
                       }
                       aria-pressed={isChampFav}
-                      className="absolute top-1/2 -translate-y-1/2 end-1 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                      className="absolute bottom-2 end-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
                     >
                       <Heart className={`w-4 h-4 ${isChampFav ? 'text-[#3b82f6] fill-[#3b82f6]' : 'text-slate-400'}`} />
                     </button>
