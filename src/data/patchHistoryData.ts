@@ -136,9 +136,9 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     date: 'نوفمبر 2024',
     seasonAr: 'الموسم 14 (Split 3)',
     seasonEn: 'Season 14 (Split 3)',
-    headlineAr: 'تعديلات شاملة على Ambessa وتوازن الأيتمز القتالية',
+    headlineAr: 'تعديلات شاملة على Ambessa وتوازن الأدوات القتالية',
     headlineEn: 'Ambessa balance follow-up & Yun Tal Wildarrows tuning',
-    addedAr: ['تحسينات توازن لـ Ambessa (البطلة الأحدث)', 'تعديل أيتم Yun Tal Wildarrows للـ Crit ADCs'],
+    addedAr: ['تحسينات توازن لـ Ambessa (البطلة الأحدث)', 'تعديل أداة Yun Tal Wildarrows للـ Crit ADCs'],
     addedEn: ['Ambessa post-launch tuning', 'Yun Tal Wildarrows Crit adjustments'],
     removedOrChangedAr: ['نيرف خفيف لـ Smolder في الليت جيم', 'تقليل دمج الـ Bounty Gold المبكر'],
     removedOrChangedEn: ['Smolder late-game scaling nerf', 'Early bounty gold adjustment'],
@@ -182,7 +182,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     headlineEn: 'Map Overhaul, Voidgrubs & Removal of Mythic Items',
     addedAr: ['إضافة وحوش Voidgrubs في البارون بيت', 'تغيير شكل خريطة Summoner\'s Rift بالكامل', 'إضافة بطل Smolder (في 14.3)'],
     addedEn: ['Added Voidgrubs & Voidmites', 'Summoner\'s Rift terrain overhaul', 'Smolder released in 14.3'],
-    removedOrChangedAr: ['إزالة نظام الـ Mythic Items بالكامل', 'إزالة أيتمز زي Galeforce و Goredrinker و Duskblade', 'إزالة Stopwatch'],
+    removedOrChangedAr: ['إزالة نظام الـ Mythic Items بالكامل', 'إزالة أدوات زي Galeforce و Goredrinker و Duskblade', 'إزالة Stopwatch'],
     removedOrChangedEn: ['Removed Mythic Item tier completely', 'Removed Galeforce, Goredrinker, Duskblade, Stopwatch'],
   },
   {
@@ -238,7 +238,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     headlineEn: 'Ambessa & Heimerdinger arrive + Viktor Rework',
     addedAr: ['إضافة Heimerdinger (5.3a)', 'إضافة Ambessa في وايلد ريفت (5.3b)', 'ريورك كامل لـ Viktor (5.3c)'],
     addedEn: ['Added Heimerdinger', 'Added Ambessa to Wild Rift', 'Viktor VGU Rework'],
-    removedOrChangedAr: ['إزالة بعض التعديلات المؤقتة لـ Hexgates بعد حدث Arcane', 'تعديل أيتمز الـ Lethality'],
+    removedOrChangedAr: ['إزالة بعض التعديلات المؤقتة لـ Hexgates بعد حدث Arcane', 'تعديل أدوات الـ Lethality'],
     removedOrChangedEn: ['Arcane event temporary Hexgates adjusted', 'Lethality item balance pass'],
   },
   {
@@ -252,7 +252,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     headlineEn: 'Mordekaiser, Lissandra & Milio + HexTech Rift',
     addedAr: ['إضافة Lissandra (Mid Mage)', 'إضافة Mordekaiser (Baron Juggernaut)', 'إضافة Milio (Enchanter Support)'],
     addedEn: ['Added Lissandra, Mordekaiser & Milio', 'T-Hex & HexTech Rift mechanics'],
-    removedOrChangedAr: ['تعديل مدة الـ Elder Dragon و Baron Nashor', 'إزالة بعض أيتمز السبورت القديمة'],
+    removedOrChangedAr: ['تعديل مدة الـ Elder Dragon و Baron Nashor', 'إزالة بعض أدوات الدعم القديمة'],
     removedOrChangedEn: ['Baron & Elder pacing updates', 'Old support quest item adjustments'],
   },
   {
@@ -438,7 +438,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '1.0',
     inWildRift: true,
     recentPatchStatus: 'ADJUST',
-    recentPatchNoteAr: 'دايماً في الميتا مع تعديلات أيتمز الـ Crit (Yun Tal / IE).',
+    recentPatchNoteAr: 'دايماً في الميتا مع تعديلات أدوات الكريت (Yun Tal / IE).',
     recentPatchNoteEn: 'Benefits heavily from Crit itemization updates.',
   },
   Jinx: {
@@ -615,7 +615,7 @@ function liveToPreset(live: LiveChampionData, id: string, game: 'lol-pc' | 'wild
     id: it.id,
     name: it.name,
     nameAr: it.name,
-    noteAr: idx < live.items.length - 1 ? `أيتم أساسي (${idx + 1})` : 'خيار أساسي إضافي (أعلى فوز)',
+    noteAr: idx < live.items.length - 1 ? `أداة أساسية (${idx + 1})` : 'خيار أساسي إضافي (أعلى فوز)',
     noteEn: idx < live.items.length - 1 ? `Core slot ${idx + 1}` : 'Extra core slot (highest win rate)',
   }));
   const strong = live.strongAgainst[0];
@@ -770,7 +770,7 @@ export function getChampionBuildsList(tags: string[], champId = ''): MultiBuildP
         summaryEn: '100% Crit scaling with attack speed and sustain for skirmishes.',
         keystone: 'Lethal Tempo / Conqueror',
         items: [
-          { id: '3153', name: 'Blade of the Ruined King', nameAr: 'بورك (نصل الملك المهزوم)', noteAr: 'أول أيتم ممتاز للتريدات واللايف ستيل.', noteEn: 'Early sustain + %HP on-hit.' },
+          { id: '3153', name: 'Blade of the Ruined King', nameAr: 'بورك (نصل الملك المهزوم)', noteAr: 'أول أداة ممتازة للمرحلة المبكرة والامتصاص.', noteEn: 'Early sustain + %HP on-hit.' },
           { id: '3046', name: 'Phantom Dancer', nameAr: 'فانتوم دانسر (راقص الشبح)', noteAr: 'سرعة هجوم وكريت وحركة.', noteEn: 'Attack speed + Crit + ghosting.' },
           { id: '3031', name: 'Infinity Edge', nameAr: 'إنفينيتي إيدج (حد اللانهاية)', noteAr: 'مضاعفة دمج الكريت.', noteEn: 'Massive Crit damage spike.' },
           { id: '6673', name: 'Immortal Shieldbow', nameAr: 'شيلد بو (قوس الحماية)', noteAr: 'شيلد يحميك من الانفجار.', noteEn: 'Lifeline shield vs burst.' },
@@ -1246,4 +1246,4 @@ export function getRecommendedBuildByTags(tags: string[]): {
     ],
     spells: ['SummonerFlash', 'SummonerTeleport'],
   };
-        }
+}
