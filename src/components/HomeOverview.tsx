@@ -27,6 +27,51 @@ import {
 import type { CreatorProfile, Lang, NavSection } from '../types';
 import type { SearchSuggestion } from './GlobalSearchView';
 
+// A crest on its own is unreadable on this page: a dark logo sinks into the
+// backdrop and a light one glares. Every crest sits on the same light tile, so
+// both read, and every team gets one size and one radius.
+const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ logo, name, size = 32 }) => {
+  const [failed, setFailed] = React.useState(false);
+  const initials =
+    (name || '')
+      .replace(/[^\p{L}\p{N} ]+/gu, ' ')
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0] || '')
+      .join('')
+      .toUpperCase() || '?';
+  const showLogo = Boolean(logo) && !failed;
+  return (
+    <span
+      className="shrink-0 inline-flex items-center justify-center overflow-hidden"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: Math.round(size / 4),
+        padding: Math.max(3, Math.round(size * 0.1)),
+        backgroundColor: '#f4f4f5',
+        boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.35), 0 1px 3px rgba(0,0,0,0.4)',
+      }}
+    >
+      {showLogo ? (
+        <img
+          loading="lazy"
+          decoding="async"
+          src={logo}
+          alt={name}
+          className="w-full h-full object-contain"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="font-black leading-none" style={{ color: '#3f3f46', fontSize: Math.round(size * 0.32) }}>
+          {initials}
+        </span>
+      )}
+    </span>
+  );
+};
+
 interface HomeOverviewProps {
   lang: Lang;
   liveVersion: string;
@@ -672,13 +717,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           <span className={`font-black text-sm sm:text-lg break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team1}
                           </span>
-                          {m.team1Logo ? (
-                            <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-                          ) : (
-                            <span className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 text-[10px] font-black flex items-center justify-center opacity-60">
-                              {m.team1.slice(0, 2).toUpperCase()}
-                            </span>
-                          )}
+                          <CrestTile logo={m.team1Logo} name={m.team1} />
                         </div>
                         <div className="shrink-0 min-w-[64px] text-center font-display font-black text-xl sm:text-2xl tracking-wide">
                           {m.score1 !== undefined && m.score2 !== undefined ? (
@@ -692,13 +731,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           )}
                         </div>
                         <div className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start">
-                          {m.team2Logo ? (
-                            <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-                          ) : (
-                            <span className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 text-[10px] font-black flex items-center justify-center opacity-60">
-                              {m.team2.slice(0, 2).toUpperCase()}
-                            </span>
-                          )}
+                          <CrestTile logo={m.team2Logo} name={m.team2} />
                           <span className={`font-black text-sm sm:text-lg break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team2}
                           </span>
@@ -995,13 +1028,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               style={{ backgroundColor: 'var(--bg-muted)' }}
             >
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                {selectedMatch.team1Logo ? (
-                  <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                ) : (
-                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
-                    {selectedMatch.team1.slice(0, 2).toUpperCase()}
-                  </div>
-                )}
+                <CrestTile logo={selectedMatch.team1Logo} name={selectedMatch.team1} size={48} />
                 <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
               </div>
 
@@ -1016,13 +1043,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </div>
 
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                {selectedMatch.team2Logo ? (
-                  <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                ) : (
-                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
-                    {selectedMatch.team2.slice(0, 2).toUpperCase()}
-                  </div>
-                )}
+                <CrestTile logo={selectedMatch.team2Logo} name={selectedMatch.team2} size={48} />
                 <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
               </div>
             </div>
