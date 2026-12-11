@@ -141,11 +141,11 @@ export const AppShell: React.FC<AppShellProps> = ({
 
   const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
     'wild-rift': {
-      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg',
+      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gwen_0.jpg',
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%)',
     },
     'lol-pc': {
-      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg',
+      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zaahen_0.jpg',
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200, 170, 110, 0.22), transparent 65%)',
     },
     valorant: {
