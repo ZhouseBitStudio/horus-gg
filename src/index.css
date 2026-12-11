@@ -2,19 +2,19 @@
 
 :root,
 [data-theme='dark'] {
-  --bg-base: #0b0e14;
-  --bg-surface: #131720;
-  --bg-elevated: #1a202c;
-  --bg-muted: rgba(255, 255, 255, 0.035);
+  --bg-base: #07090d;
+  --bg-surface: #0f131a;
+  --bg-elevated: #171c26;
+  --bg-muted: #131822;
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --border-subtle: #232a38;
-  --border-strong: #3b82f6;
-  --tooltip-bg: #131720;
-  --header-bg: rgba(11, 14, 20, 0.94);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.08);
+  --tooltip-bg: #131822;
+  --header-bg: #07090d;
   --brand-gold: #c8aa6e;
-  --accent-blue: #3b82f6;
-  --gold: #3b82f6;
+  --accent-blue: #2563eb;
+  --gold: #2563eb;
   --panel-shadow: none;
 }
 
@@ -85,22 +85,21 @@ h3, h4 {
 
 .riot-panel {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: 6px;
   box-shadow: none;
 }
 
 .riot-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: 6px;
   box-shadow: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .riot-card:hover {
   background-color: var(--bg-elevated);
-  border-color: var(--border-strong);
 }
 
 ::-webkit-scrollbar {

@@ -213,17 +213,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       ? 'ابحث عن بطل، أداة، صانع محتوى، أو بطولة...'
                       : 'Search champion, item, creator, or tournament...'
                   }
-                  className="w-full min-h-[46px] py-3 ps-11 pe-4 rounded-md backdrop-blur-md border text-sm sm:text-base outline-none focus:border-[#3b82f6] transition-colors"
+                  className="w-full min-h-[46px] py-3 ps-11 pe-4 rounded-md text-sm sm:text-base outline-none transition-colors"
                   style={
                     theme === 'light'
                       ? {
-                          backgroundColor: 'var(--bg-surface)',
-                          borderColor: 'var(--border-subtle)',
-                          color: 'var(--text-primary)',
+                          backgroundColor: '#ffffff',
+                          color: '#0f172a',
                         }
                       : {
-                          backgroundColor: 'rgba(0,0,0,0.65)',
-                          borderColor: 'rgba(255,255,255,0.12)',
+                          backgroundColor: '#0f131a',
                           color: '#ffffff',
                         }
                   }
@@ -374,8 +372,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     onNavigate(g.id);
                   }
                 }}
-                className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer border"
-                style={{ backgroundColor: '#0b0e14', borderColor: 'var(--border-subtle)' }}
+                className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer"
+                style={{ backgroundColor: '#0f131a' }}
               >
                 <img
                   src={g.img}

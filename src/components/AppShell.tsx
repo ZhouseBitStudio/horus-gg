@@ -203,8 +203,8 @@ export const AppShell: React.FC<AppShellProps> = ({
           {/* Desktop Navigation — Clean Hairline Bar (3 color roles: neutral + brand gold indicator + single blue action) */}
           <nav
             aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Main Navigation'}
-            className="hidden lg:flex items-center gap-1 p-1 rounded-xl border shrink-0"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+            className="hidden lg:flex items-center gap-1 p-1 rounded-lg shrink-0"
+            style={{ backgroundColor: 'var(--bg-surface)' }}
           >
             {primaryNavItems.map((item) => {
               const active = activeSection === item.id;
@@ -216,11 +216,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                     e.preventDefault();
                     onSelectSection(item.id);
                   }}
-                  className="px-3 py-2 min-h-[44px] rounded-lg flex items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0"
+                  className="px-3 py-2 min-h-[44px] rounded-md flex items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0"
                   style={{
-                    backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
-                    color: active ? 'var(--brand-gold)' : 'var(--text-secondary)',
-                    borderBottom: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
+                    backgroundColor: active ? '#2563eb' : 'transparent',
+                    color: active ? '#ffffff' : 'var(--text-secondary)',
                   }}
                 >
                   {item.icon}
@@ -239,11 +238,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                     e.preventDefault();
                     onSelectSection(item.id);
                   }}
-                  className="hidden 2xl:flex px-3 py-2 min-h-[44px] rounded-lg items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0"
+                  className="hidden 2xl:flex px-3 py-2 min-h-[44px] rounded-md items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0"
                   style={{
-                    backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
-                    color: active ? 'var(--brand-gold)' : 'var(--text-secondary)',
-                    borderBottom: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
+                    backgroundColor: active ? '#2563eb' : 'transparent',
+                    color: active ? '#ffffff' : 'var(--text-secondary)',
                   }}
                 >
                   {item.icon}
@@ -308,17 +306,16 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
           </nav>
 
-          {/* Utility Cluster (No Search Input, No Favorites Heart/Counter) */}
+          {/* Utility Cluster (Solid buttons, no glowing outer borders) */}
           <div className="flex items-center gap-2 justify-end shrink-0">
             <button
               ref={supportBtnRef}
               type="button"
               onClick={() => setShowSupportModal(true)}
               aria-label={lang === 'ar' ? 'دعم المنصة' : 'Support Platform'}
-              className="min-h-[44px] min-w-[44px] px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors hover:bg-white/5 shrink-0"
+              className="min-h-[44px] min-w-[44px] px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
               title={lang === 'ar' ? 'دعم المنصة' : 'Support'}
@@ -340,10 +337,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                     : 'Theme: Light — Switch to Dark'
               }
               title={lang === 'ar' ? 'تبديل الوضع الليلي / النهاري' : 'Dark / Light Mode'}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border cursor-pointer transition-colors hover:bg-white/5 shrink-0"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
             >
@@ -358,10 +354,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                   ? 'اللغة الحالية: العربية — التبديل إلى الإنجليزية'
                   : 'Current language: English — Switch to Arabic'
               }
-              className="min-h-[44px] px-3 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors hover:bg-white/5 shrink-0"
+              className="min-h-[44px] px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
             >
@@ -375,10 +370,9 @@ export const AppShell: React.FC<AppShellProps> = ({
               onClick={() => setMobileMenuOpen(true)}
               aria-label={lang === 'ar' ? 'فتح القائمة والبحث' : 'Open menu and search'}
               aria-expanded={mobileMenuOpen}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border cursor-pointer transition-colors hover:bg-white/5 shrink-0"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg cursor-pointer transition-colors shrink-0"
               style={{
-                backgroundColor: mobileMenuOpen ? 'var(--accent-blue)' : 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
+                backgroundColor: mobileMenuOpen ? '#2563eb' : 'var(--bg-surface)',
                 color: mobileMenuOpen ? '#ffffff' : 'var(--text-primary)',
               }}
             >
