@@ -1988,6 +1988,7 @@ export const WILD_RIFT_ALL_ITEMS: WildRiftCatalogItem[] = [
     "iconUrl": "/wr-items/divine-sunderer.png",
     "stats": [
       "+425 Health",
+      
       "+25 Attack Damage",
       "+25 Ability Haste"
     ],
