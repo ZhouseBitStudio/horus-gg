@@ -425,8 +425,10 @@ export default {
       pathname === '/sitemap.xml' ||
       pathname === '/favicon.png' ||
       pathname === '/favicon.svg' ||
+      pathname === '/icons.svg' ||
       pathname === '/logo.png' ||
       pathname.startsWith('/avatars/') ||
+      pathname.startsWith('/wr-items/') ||
       pathname.startsWith('/wr-spells/');
 
     if (!isRoot && !isStaticPublicFile) {
