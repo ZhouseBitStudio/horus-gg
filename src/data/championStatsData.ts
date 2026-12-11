@@ -1,4 +1,45 @@
 import { isChampionInWildRift } from './patchHistoryData';
+import { CHAMPION_DATA_META, LOL_CHAMPION_DATA, WR_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
+
+export function getLiveChampionData(
+  champId: string,
+  game: 'wild-rift' | 'lol-pc'
+): LiveChampionData | undefined {
+  return game === 'wild-rift' ? WR_CHAMPION_DATA[champId] : LOL_CHAMPION_DATA[champId];
+}
+
+function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-rift' | 'lol-pc'): { ar: string; en: string } {
+  const meta = game === 'wild-rift' ? CHAMPION_DATA_META.wildRift : CHAMPION_DATA_META.lol;
+  const best = live.strongAgainst[0];
+  const worst = live.counteredBy[0];
+  if (game === 'wild-rift') {
+    const list = live.counteredBy.map((m) => m.id);
+    if (!list.length) {
+      return {
+        ar: `مصدر ${meta.source} (باتش ${meta.patch}) مابيسجلش أبطال محددة بتغلب ${champId}، فمفيش قايمة مخترعة هنا.`,
+        en: `${meta.source} (patch ${meta.patch}) does not list specific champions that beat ${champId}, so none are shown rather than invented.`,
+      };
+    }
+    return {
+      ar: `حسب دليل ${meta.source} (باتش ${meta.patch})، ${champId} بيتغلب من ${list.join(' و ')}.`,
+      en: `Per the ${meta.source} guide (patch ${meta.patch}), ${champId} is countered by ${list.join(', ')}.`,
+    };
+  }
+  const partsEn: string[] = [];
+  const partsAr: string[] = [];
+  if (best && best.wr != null) {
+    partsEn.push(`best matchup ${best.id} at ${best.wr.toFixed(1)}% (${best.games?.toLocaleString()} games)`);
+    partsAr.push(`أفضل مواجهة ${best.id} بنسبة فوز ${best.wr.toFixed(1)}% (${best.games?.toLocaleString()} ماتش)`);
+  }
+  if (worst && worst.wr != null) {
+    partsEn.push(`hardest ${worst.id} at ${worst.wr.toFixed(1)}%`);
+    partsAr.push(`أصعب مواجهة ${worst.id} بنسبة ${worst.wr.toFixed(1)}%`);
+  }
+  return {
+    ar: `أرقام ${meta.source} في ${meta.bracket} على باتش ${meta.patch}: ${partsAr.join('، ')}.`,
+    en: `${meta.source} ${meta.bracket} numbers on patch ${meta.patch}: ${partsEn.join(', ')}.`,
+  };
+}
 
 // Live Wild Rift Win Rate, Pick Rate, Ban Rate & Counter Matchups
 export interface ChampionLiveStat {
@@ -1358,6 +1399,16 @@ export function getChampionMatchups(
   game: 'wild-rift' | 'lol-pc' = 'lol-pc',
   statsMap: Record<string, ChampionLiveStat> = WR_CHAMPION_STATS
 ): ChampionCounterData {
+  const live = getLiveChampionData(champId, game);
+  if (live && (live.strongAgainst.length > 0 || live.counteredBy.length > 0)) {
+    const reason = liveMatchupReason(live, champId, game);
+    return {
+      strongAgainst: live.strongAgainst.map((m) => m.id),
+      counteredBy: live.counteredBy.map((m) => m.id),
+      reasonAr: reason.ar,
+      reasonEn: reason.en,
+    };
+  }
   const filterPool = (list: string[], fallbackPool: string[]): string[] => {
     const valid = list.filter((cid) => cid !== champId && (game !== 'wild-rift' || isChampionInWildRift(cid)));
     for (const fb of fallbackPool) {
