@@ -35,6 +35,8 @@ export function getChampSplash(championKey: string): string {
 
 export function getItemIcon(itemId?: string, version = DDRAGON_VERSION): string | null {
   if (!itemId) return null;
+  // Wild Rift item ids are slugs (e.g. "infinity-orb"); their art ships with the site.
+  if (!/^\d+$/.test(itemId)) return `/wr-items/${itemId}.png`;
   return `https://ddragon.leagueoflegends.com/cdn/${version}/img/item/${itemId}.png`;
 }
 
