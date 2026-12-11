@@ -119,6 +119,62 @@ async function handleChampionStats(): Promise<Response> {
   }
 }
 
+
+// Verified per-match video links. Riot's own event feed carries the official
+// YouTube ids per game, so nothing here is searched or guessed; each id is then
+// checked with YouTube's oEmbed endpoint and dropped if it does not resolve.
+async function handleMatchVods(url: URL): Promise<Response> {
+  const id = (url.searchParams.get('id') || '').trim();
+  if (!/^[0-9]{6,25}$/.test(id)) {
+    return jsonResponse({ ok: false, error: 'bad id', videos: [] }, 'public, max-age=60');
+  }
+  try {
+    const res = await fetch(`https://esports-api.lolesports.com/persisted/gw/getEventDetails?hl=en-US&id=${id}`, {
+      headers: { 'x-api-key': LOL_API_KEY },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return jsonResponse({ ok: false, error: 'upstream', videos: [] }, 'public, max-age=120');
+    const json = (await res.json()) as {
+      data?: { event?: { match?: { games?: Array<{ number?: number; vods?: Array<{ provider?: string; parameter?: string }> }> } } };
+    };
+    const games = json?.data?.event?.match?.games || [];
+    const seen = new Set<string>();
+    const candidates: Array<{ game: number; videoId: string }> = [];
+    for (const game of games) {
+      for (const vod of game.vods || []) {
+        if (vod.provider !== 'youtube') continue;
+        const videoId = String(vod.parameter || '').trim();
+        if (!/^[A-Za-z0-9_-]{8,20}$/.test(videoId) || seen.has(videoId)) continue;
+        seen.add(videoId);
+        candidates.push({ game: game.number || 0, videoId });
+        if (candidates.length >= 6) break;
+      }
+      if (candidates.length >= 6) break;
+    }
+    const verified = await Promise.all(
+      candidates.map(async (c) => {
+        try {
+          const probe = await fetch(
+            `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${c.videoId}`)}&format=json`,
+            { cf: { cacheEverything: true, cacheTtl: 86400 }, signal: AbortSignal.timeout(4000) }
+          );
+          return probe.ok ? c : null;
+        } catch {
+          return null;
+        }
+      })
+    );
+    const videos = verified.filter((v): v is { game: number; videoId: string } => v !== null).map((v) => ({
+      game: v.game,
+      videoId: v.videoId,
+      url: `https://www.youtube.com/watch?v=${v.videoId}`,
+    }));
+    return jsonResponse({ ok: true, matchId: id, videos }, 'public, s-maxage=86400, stale-while-revalidate=3600');
+  } catch {
+    return jsonResponse({ ok: false, error: 'failed', videos: [] }, 'public, max-age=120');
+  }
+}
+
 async function handleEsportsTournaments(env: Env): Promise<Response> {
   const today = new Date().toISOString().slice(0, 10);
   const events: Array<{
@@ -1289,6 +1345,7 @@ export default {
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
     if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches(env));
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments(env));
+    if (pathname === '/api/match-vods') return withSecurityHeaders(await handleMatchVods(url));
     if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url));
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
