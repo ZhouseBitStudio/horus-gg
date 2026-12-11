@@ -199,7 +199,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
   ];
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6 sm:space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a
           href="#/home"
@@ -218,7 +218,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
         </div>
       </div>
 
-      <div className="riot-panel p-5 sm:p-6 space-y-4">
+      <div className="riot-panel p-4 sm:p-5 space-y-4">
         <h1 className="text-xl sm:text-2xl font-black flex items-center gap-2.5">
           <Search className="w-5 h-5 text-[#f59e0b]" />
           <span>{lang === 'ar' ? 'نتائج البحث الشامل' : 'Global Search Results'}</span>
