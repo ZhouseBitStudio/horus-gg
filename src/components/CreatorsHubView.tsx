@@ -118,7 +118,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   });
   const userPickedGameRef = React.useRef(false);
   const [scopeFilter, setScopeFilter] = useState<'all' | 'global' | 'mena' | 'regional'>('all');
-  const [platformFilter, setPlatformFilter] = useState<'all' | StreamPlatform>('all');
   const [localEsportsSearch, setLocalEsportsSearch] = useState('');
   const [tournamentSort, setTournamentSort] = useState<'newest' | 'oldest' | 'teams' | 'az'>('newest');
   const [streamerSort, setStreamerSort] = useState<'az' | 'featured' | 'live'>('az');
@@ -347,9 +346,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const list = creators.filter((c) => {
       if (c.kind === 'team') return false;
       const matchGame = (mode === 'streamers' && streamersShowAll) || c.games.includes(gameFilter);
-      const matchPlat =
-        platformFilter === 'all' || c.platforms.some((p) => p.platform === platformFilter);
-      if (!matchGame || !matchPlat) return false;
+      if (!matchGame) return false;
       if (!q) return true;
       return (
         c.name.toLowerCase().includes(q) ||
@@ -377,7 +374,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       }
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
-  }, [creators, gameFilter, streamersShowAll, mode, platformFilter, q, streamerSort, liveTwitchMap, savedIds]);
+  }, [creators, gameFilter, streamersShowAll, mode, q, streamerSort, liveTwitchMap, savedIds]);
 
   const filteredTeams = useMemo(() => {
     const list = creators.filter((c) => {
@@ -897,35 +894,49 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           />
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto">
-          <span className="text-xs sm:text-sm font-bold shrink-0" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar' ? 'ترتيب:' : 'Sort:'}
-          </span>
-          {mainTab === 'tournaments' ? (
-            <select
-              value={tournamentSort}
-              onChange={(e) => setTournamentSort(e.target.value as typeof tournamentSort)}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold outline-none cursor-pointer"
-              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-            >
-              <option value="newest">{lang === 'ar' ? 'الأحدث (2026 ← 2021)' : 'Newest First'}</option>
-              <option value="oldest">{lang === 'ar' ? 'الأقدم' : 'Oldest First'}</option>
-              <option value="teams">{lang === 'ar' ? 'الأكثر فرقاً' : 'Most Teams'}</option>
-              <option value="az">{lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)'}</option>
-            </select>
-          ) : (
-            <select
-              value={streamerSort}
-              onChange={(e) => setStreamerSort(e.target.value as typeof streamerSort)}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold outline-none cursor-pointer"
-              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-            >
-              <option value="az">{lang === 'ar' ? 'الاسم (أ - ي / A - Z)' : 'Name (A - Z)'}</option>
-              <option value="featured">{lang === 'ar' ? 'الأشهر أولاً' : 'Featured First'}</option>
-              <option value="live">{lang === 'ar' ? 'البث المباشر (LIVE) أولاً' : 'LIVE First'}</option>
-            </select>
-          )}
-        </div>
+        {mainTab !== 'matches' && mainTab !== 'teams' && (
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <span className="text-xs font-semibold shrink-0" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+            </span>
+            {mainTab === 'tournaments' ? (
+              <select
+                value={tournamentSort}
+                onChange={(e) => setTournamentSort(e.target.value as typeof tournamentSort)}
+                className="flex-1 sm:flex-initial px-3.5 py-2 min-h-[44px] rounded-lg border text-xs font-semibold outline-none cursor-pointer"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+              >
+                <option value="newest">{lang === 'ar' ? 'الأحدث (2026 ← 2021)' : 'Newest First'}</option>
+                <option value="oldest">{lang === 'ar' ? 'الأقدم' : 'Oldest First'}</option>
+                <option value="teams">{lang === 'ar' ? 'الأكثر فرقاً' : 'Most Teams'}</option>
+                <option value="az">{lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)'}</option>
+              </select>
+            ) : (
+              <div className="flex items-center gap-1 p-1 rounded-lg border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                {(
+                  [
+                    { id: 'az', ar: 'أ - ي', en: 'A - Z' },
+                    { id: 'featured', ar: 'الأشهر', en: 'Popular' },
+                    { id: 'live', ar: 'مباشر', en: 'LIVE' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setStreamerSort(opt.id)}
+                    className="px-3 py-1.5 min-h-[36px] rounded-md text-xs font-semibold cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: streamerSort === opt.id ? 'var(--bg-elevated)' : 'transparent',
+                      color: streamerSort === opt.id ? 'var(--brand-gold)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {lang === 'ar' ? opt.ar : opt.en}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {mode === 'streamers' && (
@@ -1027,7 +1038,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       {/* Scope / Platform Sub-Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
 
-        {mainTab === 'tournaments' ? (
+        {mainTab === 'tournaments' && (
           <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'all', ar: 'كل البطولات', en: 'All Scopes' },
@@ -1048,29 +1059,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </button>
             ))}
           </div>
-        ) : mainTab === 'creators' ? (
-          <div className="flex flex-wrap items-center gap-2">
-            {(['YouTube', 'Twitch', 'Kick', 'Facebook', 'all'] as const).map((p) => {
-              const active = platformFilter === p;
-              const activeBg = p === 'YouTube' ? '#ef4444' : p === 'Twitch' ? '#9146ff' : 'var(--gold)';
-              const activeText = p === 'YouTube' || p === 'Twitch' ? '#ffffff' : '#010a13';
-              return (
-                <button
-                  key={p}
-                  onClick={() => setPlatformFilter(p)}
-                  className="px-4 py-1.5 min-h-[36px] rounded-full text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors"
-                  style={{
-                    backgroundColor: active ? activeBg : 'var(--bg-muted)',
-                    color: active ? activeText : 'var(--text-secondary)',
-                  }}
-                >
-                  {p !== 'all' && getPlatformIcon(p)}
-                  <span>{p === 'all' ? (lang === 'ar' ? 'كل المنصات' : 'All Platforms') : p}</span>
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
+        )}
       </div>
 
       {/* TOURNAMENTS: CLEAN 3-GAME SEPARATED GOOGLE-SPORTS DASHBOARD */}
@@ -1836,105 +1825,95 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           const liveStream = twitchLogin ? liveTwitchMap[twitchLogin] : undefined;
 
           const isFavCreator = savedIds.includes(creator.id);
+          const creatorGame = creator.games[0] || gameFilter;
+          const profileHref = `#/streamers/${creatorGame}/${encodeURIComponent(creator.id)}`;
           return (
             <div
               key={creator.id}
-              className="cv-auto riot-card p-5 flex flex-col justify-between gap-4 relative"
+              className="cv-auto riot-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative"
             >
-              {onToggleSave && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleSave(creator.id);
-                  }}
-                  title={lang === 'ar' ? 'تثبيت في المفضلة' : 'Favorite'}
-                  className="absolute top-3.5 end-3.5 p-1.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
-                >
-                  <Heart className={`w-4 h-4 ${isFavCreator ? 'text-red-500 fill-red-500' : 'text-slate-400'}`} />
-                </button>
-              )}
-              <button
-                onClick={() => openTeamOrCreator(creator.name, creator.avatarUrl)}
-                className="flex flex-col gap-3 text-start cursor-pointer group pe-7"
+              <a
+                href={profileHref}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openTeamOrCreator(creator.name, creator.avatarUrl);
+                }}
+                className="flex items-center gap-3.5 text-start cursor-pointer group min-w-0 flex-1"
               >
-                <div className="flex items-center gap-3.5">
-                  {creator.avatarUrl ? (
-                    <img
-                      src={creator.avatarUrl}
-                      alt={creator.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-13 h-13 rounded-full object-cover shrink-0 ring-1 ring-white/15 group-hover:ring-[#c8aa6e] transition-all"
-                    />
-                  ) : (
-                    <div
-                      className="w-13 h-13 rounded-full flex items-center justify-center font-display font-bold text-sm shrink-0 border"
-                      style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--gold)' }}
-                    >
-                      {creator.name.slice(0, 2).toUpperCase()}
-                    </div>
-                  )}
-
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-bold text-[15px] truncate group-hover:text-[#c8aa6e] transition-colors">
-                        {creator.name}
-                      </span>
-                      {creator.verified && <BadgeCheck className="w-4 h-4 text-[#c8aa6e] shrink-0" />}
-                      {liveStream && (
-                        <span className="px-2 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold inline-flex items-center gap-1">
-                          <span>LIVE</span>
-                          <span>• {liveStream.viewerCount.toLocaleString()}</span>
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
-                      {creator.handle} • {creator.country}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {creator.games.map((g) => (
-                        <span
-                          key={g}
-                          className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border"
-                          style={{
-                            backgroundColor: 'var(--bg-muted)',
-                            borderColor: 'var(--border-subtle)',
-                            color: 'var(--text-secondary)',
-                          }}
-                        >
-                          {g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'Valorant'}
-                        </span>
-                      ))}
-                    </div>
+                {creator.avatarUrl ? (
+                  <img
+                    src={creator.avatarUrl}
+                    alt={creator.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-12 h-12 rounded-xl object-cover shrink-0"
+                  />
+                ) : (
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center font-display font-semibold text-sm shrink-0 border"
+                    style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--brand-gold)' }}
+                  >
+                    {creator.name.slice(0, 2).toUpperCase()}
                   </div>
+                )}
+
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="font-semibold text-[15px] truncate group-hover:underline">
+                      {creator.name}
+                    </span>
+                    {creator.verified && <BadgeCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
+                    {liveStream && (
+                      <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-semibold inline-flex items-center gap-1">
+                        <span>LIVE</span>
+                        <bdi dir="ltr" className="font-display">• {liveStream.viewerCount.toLocaleString()}</bdi>
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
+                    {creator.handle} • {creator.country}
+                  </div>
+                  <p className="text-xs line-clamp-1" style={{ color: 'var(--text-secondary)' }}>
+                    {lang === 'ar' ? creator.specialtyAr : creator.specialtyEn}
+                  </p>
                 </div>
+              </a>
 
-                <p className="text-xs leading-relaxed line-clamp-2" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? creator.specialtyAr : creator.specialtyEn}
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => openTeamOrCreator(creator.name, creator.avatarUrl)}
-                className="flex items-center justify-between gap-2 pt-3 border-t text-xs font-extrabold cursor-pointer transition-colors hover:text-[#3b82f6]"
-                style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
-              >
+              <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0" style={{ borderColor: 'var(--border-subtle)' }}>
                 <div className="flex items-center gap-1.5">
                   {creator.platforms.map((p, idx) => (
-                    <span key={idx} className="inline-flex items-center">
+                    <span key={idx} className="inline-flex items-center" title={p.platform}>
                       {getPlatformIcon(p.platform)}
                     </span>
                   ))}
-                  <span className="ms-1">
-                    {creator.platforms.map((p) => p.platform).join(' • ')}
-                  </span>
                 </div>
-                <span className="text-[#3b82f6]">
-                  {lang === 'ar' ? 'فتح القناة ←' : 'Open Profile →'}
-                </span>
-              </button>
+                <a
+                  href={profileHref}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openTeamOrCreator(creator.name, creator.avatarUrl);
+                  }}
+                  className="px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-white/5 transition-colors"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--accent-blue)' }}
+                >
+                  <span>{lang === 'ar' ? 'فتح القناة ←' : 'Open Profile →'}</span>
+                </a>
+                {onToggleSave && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleSave(creator.id)}
+                    aria-label={
+                      isFavCreator
+                        ? lang === 'ar' ? `إزالة ${creator.name} من المفضلة` : `Remove ${creator.name} from favorites`
+                        : lang === 'ar' ? `إضافة ${creator.name} للمفضلة` : `Add ${creator.name} to favorites`
+                    }
+                    aria-pressed={isFavCreator}
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                  >
+                    <Heart className={`w-4 h-4 ${isFavCreator ? 'text-[#3b82f6] fill-[#3b82f6]' : 'text-slate-400'}`} />
+                  </button>
+                )}
+              </div>
             </div>
           );
         };
@@ -1982,7 +1961,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <div className="flex flex-col gap-3">
                   {sec.items.map(renderCreatorCard)}
                 </div>
               </section>
