@@ -17,6 +17,7 @@ import { getItemIcon } from '../data/cdn';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
+import { getGameColors } from '../utils/gameColors';
 import {
   type EsportsMatchCenterData,
   type EsportsMatchEntry,
@@ -339,7 +340,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subAr: 'الأبطال، البيلدات، والأدوات',
                 subEn: 'Champions, Builds & Items',
                 img: getWildRiftOfficialImage('LeeSin') || getDDragonSplash('LeeSin', 0),
-                accent: '#38bdf8',
+                accent: getGameColors('wild-rift', theme).accent,
                 tag: 'MOBILE MOBA',
               },
               {
@@ -349,7 +350,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subAr: `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
                 subEn: `${totalChampionsCount || '169+'} Champions, Lore & Builds`,
                 img: getDDragonSplash('Ahri', 0),
-                accent: '#a78bfa',
+                accent: getGameColors('lol-pc', theme).accent,
                 tag: 'PC MOBA',
               },
               {
@@ -359,7 +360,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subAr: `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
                 subEn: `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`,
                 img: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
-                accent: '#ff4655',
+                accent: getGameColors('valorant', theme).accent,
                 tag: 'TACTICAL FPS',
               },
             ].map((g) => (
@@ -387,7 +388,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between">
                     <span
-                      className="eyebrow-label uppercase text-slate-300"
+                      className="eyebrow-label uppercase"
+                      style={{ color: g.accent }}
                     >
                       {g.tag}
                     </span>
@@ -613,7 +615,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {/* Tournament, Game & Round Details */}
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                       <div className="flex items-center gap-1.5 min-w-0 font-bold">
-                        <span style={{ color: m.game === 'valorant' ? '#ff4655' : '#a78bfa' }}>
+                        <span style={{ color: m.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent }}>
                           {m.game === 'valorant' ? 'VALORANT' : 'LoL Esports'}
                         </span>
                         <span style={{ color: 'var(--text-secondary)' }}>•</span>
@@ -754,8 +756,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {homeDisplayedTournaments.map((t) => {
                   const gameBadge =
                     t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT';
-                  const gameColor =
-                    t.game === 'lol-pc' ? '#a78bfa' : t.game === 'wild-rift' ? '#38bdf8' : '#ff4655';
+                  const gameColor = getGameColors(t.game, theme).accent;
                   const statusLabel =
                     t.status === 'ongoing'
                       ? lang === 'ar'
@@ -829,7 +830,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 type="button"
                 onClick={() => setHomeNewsTab('patches')}
                 className={`px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors flex items-center gap-1.5 ${
-                  homeNewsTab === 'patches' ? 'bg-[#a78bfa] text-white' : ''
+                  homeNewsTab === 'patches' ? 'bg-[#38bdf8] text-[#07090d]' : ''
                 }`}
                 style={homeNewsTab !== 'patches' ? { color: 'var(--text-secondary)' } : undefined}
               >
@@ -870,7 +871,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="w-full px-5 py-3.5 text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-extrabold text-[#a78bfa] shrink-0">{p.patch}</span>
+                    <span className="text-xs font-extrabold text-[#38bdf8] shrink-0">{p.patch}</span>
                     <span className="text-sm font-bold truncate">{lang === 'ar' ? p.headlineAr : p.headlineEn}</span>
                   </div>
                   <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
@@ -886,7 +887,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="w-full px-5 py-3.5 text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-extrabold text-[#38bdf8] uppercase shrink-0">{lk.game}</span>
+                    <span
+                      className="text-xs font-extrabold uppercase shrink-0"
+                      style={{
+                        color:
+                          lk.game.toLowerCase().includes('lol') || lk.game.toLowerCase().includes('league')
+                            ? getGameColors('lol-pc', theme).accent
+                            : lk.game.toLowerCase().includes('val')
+                              ? getGameColors('valorant', theme).accent
+                              : getGameColors('wild-rift', theme).accent,
+                      }}
+                    >
+                      {lk.game}
+                    </span>
                     <span className="text-sm font-bold truncate">{lang === 'ar' ? lk.titleAr : lk.titleEn}</span>
                   </div>
                   <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
@@ -914,7 +927,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
                   style={{
                     backgroundColor: selectedMatch.game === 'valorant' ? 'rgba(255,70,85,0.15)' : 'rgba(200,170,110,0.15)',
-                    color: selectedMatch.game === 'valorant' ? '#ff4655' : '#38bdf8',
+                    color: selectedMatch.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent,
                   }}
                 >
                   {selectedMatch.game === 'valorant' ? 'VALORANT' : 'LoL Esports'}

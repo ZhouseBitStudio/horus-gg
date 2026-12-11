@@ -28,8 +28,8 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   );
 
   const gameMeta = {
-    'lol-pc': { label: 'LoL PC', color: '#38bdf8' },
-    'wild-rift': { label: 'Wild Rift', color: '#0ac8b9' },
+    'lol-pc': { label: 'LoL PC', color: '#c8aa6e' },
+    'wild-rift': { label: 'Wild Rift', color: '#38bdf8' },
     valorant: { label: 'Valorant', color: '#ff4655' },
   };
 

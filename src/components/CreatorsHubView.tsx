@@ -955,7 +955,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {
               id: 'lol-pc' as const,
               title: 'LoL PC',
-              color: '#38bdf8',
+              color: '#c8aa6e',
               liveMatches: matchCenter.live.filter((m) => m.game === 'lol-pc').length,
               totalTourneys: TOURNAMENTS_DATA.filter((t) => t.game === 'lol-pc').length,
             },
@@ -1056,7 +1056,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       {mainTab === 'tournaments' && (() => {
         const activeGame: 'lol-pc' | 'valorant' | 'wild-rift' = gameFilter;
         const gameColor =
-          activeGame === 'lol-pc' ? '#a78bfa' : activeGame === 'valorant' ? '#ff4655' : '#38bdf8';
+          activeGame === 'lol-pc' ? '#c8aa6e' : activeGame === 'valorant' ? '#ff4655' : '#38bdf8';
 
         const gameTournaments = filteredTournaments.filter((t) => t.game === activeGame);
         const activeTournament =
@@ -1717,7 +1717,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
                         style={{
                           backgroundColor: selectedMatch.game === 'valorant' ? 'rgba(255,70,85,0.15)' : 'rgba(200,170,110,0.15)',
-                          color: selectedMatch.game === 'valorant' ? '#ff4655' : '#38bdf8',
+                          color: selectedMatch.game === 'valorant' ? '#ff4655' : '#c8aa6e',
                         }}
                       >
                         {selectedMatch.game === 'valorant' ? 'VALORANT' : 'LoL Esports'}
@@ -1921,7 +1921,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               key: 'lol-pc' as const,
               titleAr: 'صناع محتوى LoL PC',
               titleEn: 'League of Legends PC Creators',
-              color: '#38bdf8',
+              color: '#c8aa6e',
               items: filteredCreators.filter((c) => c.games.includes('lol-pc')),
             },
             {

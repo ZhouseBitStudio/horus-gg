@@ -586,7 +586,7 @@ export function App() {
                     className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: itemsGame === 'wild-rift' ? '#38bdf8' : 'transparent',
-                      color: itemsGame === 'wild-rift' ? '#ffffff' : 'var(--text-secondary)',
+                      color: itemsGame === 'wild-rift' ? '#030406' : 'var(--text-secondary)',
                     }}
                   >
                     Wild Rift
@@ -599,8 +599,8 @@ export function App() {
                     }}
                     className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
-                      backgroundColor: itemsGame === 'lol-pc' ? '#a78bfa' : 'transparent',
-                      color: itemsGame === 'lol-pc' ? '#ffffff' : 'var(--text-secondary)',
+                      backgroundColor: itemsGame === 'lol-pc' ? '#c8aa6e' : 'transparent',
+                      color: itemsGame === 'lol-pc' ? '#030406' : 'var(--text-secondary)',
                     }}
                   >
                     LoL PC
@@ -616,7 +616,7 @@ export function App() {
               liveVersion={liveVersion}
               allItems={allItems}
               searchQuery={searchQuery}
-              accent={itemsGame === 'wild-rift' ? '#38bdf8' : '#a78bfa'}
+              accent={itemsGame === 'wild-rift' ? '#38bdf8' : '#c8aa6e'}
               resetNonce={navResetNonce}
               initialItemKey={itemSlug}
               onNavigateItem={(slug) => {

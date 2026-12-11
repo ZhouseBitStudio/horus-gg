@@ -226,7 +226,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [champDetail, setChampDetail] = useState<DDragonChampionDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
-  const accent = game === 'wild-rift' ? '#0ac8b9' : '#38bdf8';
+  const accent = game === 'lol-pc' ? '#c8aa6e' : '#38bdf8';
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
   // Restore active champion from hash once allChampions loads
@@ -729,11 +729,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   key={ab.key}
                                   onClick={() => setSelectedAbilityIdx(idx)}
                                   className={`relative p-1 rounded-xl transition-all cursor-pointer ${
-                                    active ? 'scale-105 ring-2 ring-[#38bdf8]' : 'opacity-65 hover:opacity-100'
+                                    active ? 'scale-105 ring-2' : 'opacity-65 hover:opacity-100'
                                   }`}
+                                  style={active ? { '--tw-ring-color': accent } as React.CSSProperties : undefined}
                                 >
                                   <img src={ab.icon} alt={ab.name} className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg" />
-                                  <span className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[#010a13] text-[10px] font-display font-bold text-[#38bdf8]">
+                                  <span
+                                    className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[#010a13] text-[10px] font-display font-bold"
+                                    style={{ color: accent }}
+                                  >
                                     {ab.key}
                                   </span>
                                 </button>
@@ -1002,7 +1006,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           {champViewTab === 'lore' && (
             <div className="space-y-6">
               <section className="riot-panel p-6 space-y-4">
-                <h2 className="text-base font-black flex items-center gap-2 text-[#38bdf8]">
+                <h2 className="text-base font-black flex items-center gap-2" style={{ color: accent }}>
                   <BookOpen className="w-4 h-4" />
                   <span>{lang === 'ar' ? `قصة ${activeChamp.name}` : `${activeChamp.name} Lore`}</span>
                 </h2>
@@ -1185,7 +1189,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
               {game === 'lol-pc' && champDetail && champDetail.skins.length > 0 && (
                 <section className="riot-panel p-6 space-y-4">
-                  <h2 className="text-base font-black flex items-center gap-2 text-[#38bdf8]">
+                  <h2 className="text-base font-black flex items-center gap-2" style={{ color: accent }}>
                     <Palette className="w-4 h-4" />
                     <span>
                       {lang === 'ar'
@@ -1526,16 +1530,20 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             <img
                               src={getDDragonChampSquare(liveVersion, b.championKey)}
                               alt={b.champion}
-                              className="w-11 h-11 rounded-xl border border-[#38bdf8] object-cover object-top"
+                              className="w-11 h-11 rounded-xl border object-cover object-top"
+                              style={{ borderColor: accent }}
                             />
                             <div>
                               <div className="font-extrabold text-base text-[#f0e6d2]">{b.champion}</div>
-                              <div className="text-[11px] text-[#38bdf8] uppercase">
+                              <div className="text-[11px] uppercase" style={{ color: accent }}>
                                 {b.lane} • {b.winRate} WR
                               </div>
                             </div>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-display font-bold border border-[#38bdf8]/50 text-[#38bdf8] bg-[#010a13]/85">
+                          <span
+                            className="px-2.5 py-0.5 rounded-full text-xs font-display font-bold border bg-[#010a13]/85"
+                            style={{ borderColor: `${accent}80`, color: accent }}
+                          >
                             {b.tier}
                           </span>
                         </div>
@@ -1567,7 +1575,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           })}
                         </div>
                         <div className="flex items-center justify-between text-xs pt-1">
-                          <span className="text-[#38bdf8] font-semibold">{b.runes.keystone}</span>
+                          <span className="font-semibold" style={{ color: accent }}>{b.runes.keystone}</span>
                           <div className="flex gap-1">
                             {b.spells.map((sp) => (
                               <img key={sp.spellKey} src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-6 h-6 rounded border border-white/10" />
@@ -1811,7 +1819,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <div key={t.id} className="riot-card p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 border border-[#38bdf8]/40 text-xs font-bold text-[#38bdf8]">
+                  <span
+                    className="px-2.5 py-0.5 border text-xs font-bold"
+                    style={{ borderColor: `${accent}66`, color: accent }}
+                  >
                     {t.subject}
                   </span>
                   <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1822,7 +1833,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <ol className="space-y-2 text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
                   {(lang === 'ar' ? t.stepsAr : t.stepsEn).map((st, idx) => (
                     <li key={idx} className="flex gap-2.5">
-                      <span className="font-display font-bold text-[#38bdf8]">0{idx + 1}</span>
+                      <span className="font-display font-bold" style={{ color: accent }}>0{idx + 1}</span>
                       <span>{st}</span>
                     </li>
                   ))}

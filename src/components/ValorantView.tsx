@@ -468,7 +468,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                           {activeWeapon.weaponStats.damageRanges.map((dr, idx) => (
                             <div key={idx} className="p-3.5 rounded-xl space-y-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                              <div className="text-xs font-black text-[#38bdf8]">
+                              <div className="text-xs font-black text-[#ff4655]">
                                 {dr.rangeStartMeters}m – {dr.rangeEndMeters}m
                               </div>
                               <div className="grid grid-cols-3 gap-2 text-center text-xs">
@@ -497,7 +497,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="riot-card p-6 space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <Layers className="w-5 h-5 text-[#38bdf8]" />
+                          <Layers className="w-5 h-5 text-[#ff4655]" />
                           <h3 className="text-base sm:text-lg font-black">
                             {lang === 'ar' ? `السكينات ومستويات الترقية (${skins.length})` : `Skins & Upgrades (${skins.length})`}
                           </h3>
@@ -698,7 +698,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         </div>
                       )}
 
-                      <div className="text-[11px] font-extrabold text-[#38bdf8]">
+                      <div className="text-[11px] font-extrabold text-[#ff4655]">
                         {lang === 'ar'
                           ? `عرض السكينات والترقيات (${w.skins?.length || 0}) ←`
                           : `View Skins & Upgrades (${w.skins?.length || 0}) →`}

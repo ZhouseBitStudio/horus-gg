@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, ChevronDown, Coffee, Copy, Crosshair, Flame, Gamepad2, Globe, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X } from 'lucide-react';
 import type { Lang, NavSection } from '../types';
 import type { SearchSuggestion } from './GlobalSearchView';
+import { getGameColors } from '../utils/gameColors';
 
 interface AppShellProps {
   activeSection: NavSection;
@@ -130,14 +131,22 @@ export const AppShell: React.FC<AppShellProps> = ({
   const moreNavItems = navItems.filter((i) => i.inMore);
   const isMoreActive = moreNavItems.some((i) => i.id === activeSection);
 
+  const getNavActiveColors = (id: NavSection) => {
+    if (id === 'wild-rift' || id === 'lol-pc' || id === 'valorant') {
+      const c = getGameColors(id, theme);
+      return { bg: c.accent, text: c.activeText };
+    }
+    return theme === 'light' ? { bg: '#0284c7', text: '#ffffff' } : { bg: '#38bdf8', text: '#07090d' };
+  };
+
   const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
     'wild-rift': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 130, 246, 0.22), transparent 65%)',
+      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%)',
     },
     'lol-pc': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 65%)',
+      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200, 170, 110, 0.22), transparent 65%)',
     },
     valorant: {
       img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png',
@@ -208,6 +217,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           >
             {primaryNavItems.map((item) => {
               const active = activeSection === item.id;
+              const activeColors = getNavActiveColors(item.id);
               return (
                 <a
                   key={item.id}
@@ -218,8 +228,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                   }}
                   className="px-3 py-2 min-h-[44px] rounded-md flex items-center gap-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0"
                   style={{
-                    backgroundColor: active ? '#38bdf8' : 'transparent',
-                    color: active ? '#07090d' : 'var(--text-secondary)',
+                    backgroundColor: active ? activeColors.bg : 'transparent',
+                    color: active ? activeColors.text : 'var(--text-secondary)',
                   }}
                 >
                   {item.icon}
@@ -485,7 +495,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start"
                       style={{
                         backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
-                        color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
+                        color: active ? getNavActiveColors(item.id).bg : 'var(--text-primary)',
                       }}
                     >
                       {item.icon}
