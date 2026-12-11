@@ -5,6 +5,7 @@ interface Env {
   RIOT_API_KEY?: string;
   TWITCH_CLIENT_ID?: string;
   TWITCH_CLIENT_SECRET?: string;
+  YOUTUBE_API_KEY?: string;
 }
 
 const LOL_API_KEY = '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z';
@@ -520,12 +521,56 @@ async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
 // Twitch's own channel page carries "isLiveBroadcast":true while the streamer is
 // live and nothing when offline, so live status works without the Twitch API keys
 // the /api/twitch-live route needs. Absent means offline, never the reverse.
-async function handleTwitchLiveOpen(url: URL): Promise<Response> {
+// Official Twitch path: Helix with an app access token, used as soon as the client
+// id and secret exist. The channel-page read stays as the fallback so the badge
+// keeps working before the credentials are added.
+async function twitchHelixLiveMap(
+  slugs: string[],
+  clientId: string,
+  clientSecret: string
+): Promise<Record<string, { viewerCount: number; platform: 'Twitch' }> | null> {
+  try {
+    const tokenRes = await fetch('https://id.twitch.tv/oauth2/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, grant_type: 'client_credentials' }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!tokenRes.ok) return null;
+    const { access_token: token } = (await tokenRes.json()) as { access_token?: string };
+    if (!token) return null;
+    const params = new URLSearchParams();
+    slugs.slice(0, 100).forEach((l) => params.append('user_login', l));
+    const res = await fetch(`https://api.twitch.tv/helix/streams?${params.toString()}`, {
+      headers: { 'Client-ID': clientId, Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { data?: Array<{ user_login: string; viewer_count: number }> };
+    const out: Record<string, { viewerCount: number; platform: 'Twitch' }> = {};
+    for (const st of json.data || []) {
+      out[st.user_login.toLowerCase()] = { viewerCount: st.viewer_count || 0, platform: 'Twitch' };
+    }
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+async function handleTwitchLiveOpen(url: URL, env: Env): Promise<Response> {
   const slugs = (url.searchParams.get('slugs') || '')
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter((s) => /^[a-z0-9_]{2,30}$/.test(s))
     .slice(0, 40);
+
+  const clientId = env.TWITCH_CLIENT_ID;
+  const clientSecret = env.TWITCH_CLIENT_SECRET;
+  if (clientId && clientSecret) {
+    const helix = await twitchHelixLiveMap(slugs, clientId, clientSecret);
+    if (helix) return jsonResponse({ configured: true, source: 'helix', liveMap: helix }, 'public, max-age=60');
+  }
+
   const liveMap: Record<string, { viewerCount: number; platform: 'Twitch' }> = {};
   await Promise.all(
     slugs.map(async (slug) => {
@@ -549,19 +594,76 @@ async function handleTwitchLiveOpen(url: URL): Promise<Response> {
       }
     })
   );
-  return jsonResponse({ configured: true, liveMap }, 'public, max-age=180');
+  return jsonResponse({ configured: true, source: 'page', liveMap }, 'public, max-age=180');
 }
 
 // YouTube has no key-free status endpoint, but a channel's /live page is served
 // straight from the player: a live channel's page carries "isLive":true next to
 // the "watching now" viewer label, and an offline channel's page carries neither.
 // Anything ambiguous counts as not live, so a badge never lies about being live.
-async function handleYouTubeLive(url: URL): Promise<Response> {
+// Official YouTube path: Data API v3 when a key exists. A channel handle resolves to
+// a channel id, then a live search answers; the page read stays as the fallback.
+async function youtubeApiLiveMap(
+  handles: string[],
+  apiKey: string
+): Promise<Record<string, { viewerCount: number; title?: string; platform: 'YouTube' }> | null> {
+  const out: Record<string, { viewerCount: number; title?: string; platform: 'YouTube' }> = {};
+  let answered = false;
+  for (const handle of handles) {
+    try {
+      const chRes = await fetch(
+        `https://www.googleapis.com/youtube/v3/channels?part=id&forHandle=${encodeURIComponent('@' + handle)}&key=${apiKey}`,
+        { signal: AbortSignal.timeout(7000) }
+      );
+      if (!chRes.ok) continue;
+      const chJson = (await chRes.json()) as { items?: Array<{ id?: string }> };
+      const channelId = chJson.items?.[0]?.id;
+      if (!channelId) {
+        answered = true;
+        continue;
+      }
+      const liveRes = await fetch(
+        `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&eventType=live&type=video&maxResults=1&key=${apiKey}`,
+        { signal: AbortSignal.timeout(7000) }
+      );
+      if (!liveRes.ok) continue;
+      answered = true;
+      const liveJson = (await liveRes.json()) as { items?: Array<{ id?: { videoId?: string }; snippet?: { title?: string } }> };
+      const item = liveJson.items?.[0];
+      if (!item?.id?.videoId) continue;
+      let viewers = 0;
+      try {
+        const vidRes = await fetch(
+          `https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id=${item.id.videoId}&key=${apiKey}`,
+          { signal: AbortSignal.timeout(7000) }
+        );
+        if (vidRes.ok) {
+          const vidJson = (await vidRes.json()) as { items?: Array<{ liveStreamingDetails?: { concurrentViewers?: string } }> };
+          viewers = Number(vidJson.items?.[0]?.liveStreamingDetails?.concurrentViewers || 0) || 0;
+        }
+      } catch {
+        // viewer count is optional
+      }
+      out[handle] = { viewerCount: viewers, title: item.snippet?.title, platform: 'YouTube' };
+    } catch {
+      // try the next handle
+    }
+  }
+  return answered ? out : null;
+}
+
+async function handleYouTubeLive(url: URL, env: Env): Promise<Response> {
   const handles = (url.searchParams.get('handles') || '')
     .split(',')
     .map((h) => h.trim().replace(/^@/, ''))
     .filter((h) => /^[A-Za-z0-9._-]{2,40}$/.test(h))
     .slice(0, 20);
+
+  if (env.YOUTUBE_API_KEY) {
+    const api = await youtubeApiLiveMap(handles, env.YOUTUBE_API_KEY);
+    if (api) return jsonResponse({ configured: true, source: 'data-api', liveMap: api }, 'public, max-age=120');
+  }
+
   const liveMap: Record<string, { viewerCount: number; title?: string; platform: 'YouTube' }> = {};
   await Promise.all(
     handles.map(async (handle) => {
@@ -1032,8 +1134,8 @@ export default {
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
     if (pathname === '/api/kick-live') return withSecurityHeaders(await handleKickLive(url));
-    if (pathname === '/api/twitch-live-open') return withSecurityHeaders(await handleTwitchLiveOpen(url));
-    if (pathname === '/api/youtube-live') return withSecurityHeaders(await handleYouTubeLive(url));
+    if (pathname === '/api/twitch-live-open') return withSecurityHeaders(await handleTwitchLiveOpen(url, env));
+    if (pathname === '/api/youtube-live') return withSecurityHeaders(await handleYouTubeLive(url, env));
     if (pathname === '/api/wr-items') return withSecurityHeaders(await handleWrItems());
 
     if (pathname.startsWith('/vlr-api/')) {
