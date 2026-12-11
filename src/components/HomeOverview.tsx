@@ -183,7 +183,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </h1>
             <p className="text-slate-200 text-[15px] sm:text-[16px] leading-[1.65]">
               {lang === 'ar'
-                ? 'أبطال، أدوات، بطولات، وصناع محتوى وايلد ريفت وLoL PC وفالورانت.'
+                ? 'أبطال، أدوات، بطولات، وصناع محتوى وايلد ريفت ولول بي سي وفالورانت.'
                 : 'Champions, items, tournaments, and creators for Wild Rift, LoL PC & VALORANT.'}
             </p>
           </div>
@@ -523,7 +523,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
-                  ? 'كل أدوات Wild Rift و LoL PC بصفحات مخصصة، الخصائص، ومكونات كل أداة.'
+                  ? 'كل أدوات وايلد ريفت ولول بي سي بصفحات مخصصة، الخصائص، ومكونات كل أداة.'
                   : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
               </p>
             </div>
@@ -558,7 +558,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar'
-                  ? 'اكتشف صناع محتوى LoL PC و Wild Rift و Valorant مع المفضلة والترتيب الأبجدي.'
+                  ? 'اكتشف صناع محتوى لول بي سي ووايلد ريفت وفالورانت مع المفضلة والترتيب الأبجدي.'
                   : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
               </p>
             </div>
@@ -617,7 +617,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                       <div className="flex items-center gap-1.5 min-w-0 font-bold">
                         <span style={{ color: m.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent }}>
-                          {m.game === 'valorant' ? 'VALORANT' : 'LoL Esports'}
+                          {m.game === 'valorant' ? (lang === 'ar' ? 'فالورانت' : 'VALORANT') : (lang === 'ar' ? 'رياضات لول' : 'LoL Esports')}
                         </span>
                         <span style={{ color: 'var(--text-secondary)' }}>•</span>
                         <span className="truncate">{m.event}</span>
@@ -712,7 +712,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 </h2>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                   {lang === 'ar'
-                    ? 'جدول البطولات الكبرى في LoL PC و Valorant و Wild Rift'
+                    ? 'جدول البطولات الكبرى في لول بي سي وفالورانت ووايلد ريفت'
                     : 'Major championships schedule across LoL PC, Valorant, and Wild Rift'}
                 </p>
               </div>
@@ -761,7 +761,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <div className="riot-panel divide-y overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
                 {homeDisplayedTournaments.map((t) => {
                   const gameBadge =
-                    t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT';
+                    lang === 'ar' ? (t.game === 'lol-pc' ? 'لول بي سي' : t.game === 'wild-rift' ? 'وايلد ريفت' : 'فالورانت') : (t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT');
                   const gameColor = getGameColors(t.game, theme).accent;
                   const statusLabel =
                     t.status === 'ongoing'
@@ -938,7 +938,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     color: selectedMatch.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent,
                   }}
                 >
-                  {selectedMatch.game === 'valorant' ? 'VALORANT' : 'LoL Esports'}
+                  {selectedMatch.game === 'valorant' ? (lang === 'ar' ? 'فالورانت' : 'VALORANT') : (lang === 'ar' ? 'رياضات لول' : 'LoL Esports')}
                 </span>
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
