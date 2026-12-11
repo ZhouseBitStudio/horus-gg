@@ -191,6 +191,7 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
     results: Array<{ date: string; tournament: string; opponent: string; score: string; win: boolean }>;
     next?: { date: string; tournament: string; opponent: string };
   } | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
@@ -211,13 +212,26 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
           /* try the next candidate */
         }
       }
+      if (alive) setLoading(false);
     })();
     return () => {
       alive = false;
     };
   }, [name]);
 
-  if (!data || (data.results.length === 0 && !data.next)) return null;
+  if (loading) return null;
+  if (!data || (data.results.length === 0 && !data.next)) {
+    return (
+      <div className="riot-panel p-5 sm:p-6 space-y-1">
+        <div className="text-sm font-extrabold">{lang === 'ar' ? 'سجل الماتشات' : 'Match history'}</div>
+        <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+          {lang === 'ar'
+            ? 'مفيش ماتشات مسجلة للفريق ده على GRID لحد دلوقتي.'
+            : 'No recorded matches for this team on GRID yet.'}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="riot-panel p-5 sm:p-6 space-y-4">
