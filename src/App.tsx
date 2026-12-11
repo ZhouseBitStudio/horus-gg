@@ -784,7 +784,7 @@ export function App() {
               style={{ color: 'var(--text-secondary)' }}
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
             >
-              <img src={GRID_MARK} alt="GRID" className="h-3 w-auto opacity-80 shrink-0" draggable={false} />
+              <img src={GRID_MARK} alt="GRID" className="h-4 w-auto opacity-80 shrink-0" draggable={false} />
               <span>
                 {lang === 'ar' ? (
                   <>بيانات Riot الرسمية للرياضات الإلكترونية مقدَّمة من <bdi>GRID</bdi></>
@@ -898,7 +898,7 @@ export function App() {
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
             >
               <span className="inline-flex items-center gap-1.5">
-                <img src={GRID_MARK} alt="GRID" className="h-3 w-auto opacity-70 shrink-0" draggable={false} />
+                <img src={GRID_MARK} alt="GRID" className="h-4 w-auto opacity-70 shrink-0" draggable={false} />
                 {lang === 'ar' ? (
                   <>بيانات Riot الرسمية للرياضات الإلكترونية مقدَّمة من <bdi>GRID</bdi></>
                 ) : (
