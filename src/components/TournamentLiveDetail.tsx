@@ -122,6 +122,34 @@ function StandingsRows({ rows, gameColor }: { rows: LiveStandingRow[]; gameColor
   );
 }
 
+const REGION_AR: Record<string, string> = {
+  INTERNATIONAL: 'دولي',
+  GLOBAL: 'عالمي',
+  WORLD: 'عالمي',
+  KOREA: 'كوريا',
+  CHINA: 'الصين',
+  EMEA: 'أوروبا والشرق الأوسط',
+  EUROPE: 'أوروبا',
+  AMERICAS: 'الأمريكتان',
+  NORTH_AMERICA: 'أمريكا الشمالية',
+  PACIFIC: 'المحيط الهادئ',
+  APAC: 'آسيا والمحيط الهادئ',
+  MENA: 'مينا',
+  BRAZIL: 'البرازيل',
+  LATAM: 'أمريكا اللاتينية',
+  JAPAN: 'اليابان',
+  SEA: 'جنوب شرق آسيا',
+  OCEANIA: 'أوقيانوسيا',
+  VIETNAM: 'فيتنام',
+  TURKEY: 'تركيا',
+  EGYPT: 'مصر',
+};
+
+function regionAr(region: string): string {
+  const key = region.trim().toUpperCase().replace(/[\s-]+/g, '_');
+  return REGION_AR[key] || region;
+}
+
 export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
   descriptor,
   lang,
@@ -286,7 +314,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
               <span>{lang === 'ar' ? 'المنطقة' : 'Region'}</span>
             </div>
             <div className="text-xs font-black mt-0.5 uppercase">
-              <bdi dir="ltr">{region}</bdi>
+              {lang === 'ar' ? <span>{regionAr(region)}</span> : <bdi dir="ltr">{region}</bdi>}
             </div>
           </div>
         )}
