@@ -376,15 +376,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   }
                 }}
                 className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer"
-                style={{ backgroundColor: '#0f131a' }}
+                style={{ backgroundColor: '#030406' }}
               >
                 <img
                   src={g.img}
                   alt={g.titleEn}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-45 group-hover:opacity-60 group-hover:scale-[1.03] transition-all duration-300"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-25 group-hover:opacity-40 group-hover:scale-[1.03] transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030406] via-[#030406]/75 to-[#030406]/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030406] via-[#030406]/90 to-[#030406]/55" />
                 <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between">
                     <span
