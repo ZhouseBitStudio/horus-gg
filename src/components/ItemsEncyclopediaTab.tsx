@@ -268,7 +268,7 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
     n.includes("brawler's gloves")
   ) {
     return {
-      rolesAr: 'ماركسمان / رامي (ADC) + أبطال الضربات الحرجة',
+      rolesAr: 'الرماة وأبطال الضربات الحرجة',
       rolesEn: 'Marksmen (ADC) & Crit Melee Carries',
       champs: ['Jinx', "Kai'Sa", 'Caitlyn', 'Yasuo', 'Yone', 'Tristana'],
     };
