@@ -48,7 +48,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
             <Radio className="w-3.5 h-3.5 animate-pulse" />
             <span>{lang === 'ar' ? 'تسريبات وتحديثات قادمة' : 'LEAKS & 2027 UPDATES'}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black">
+          <h1 className="font-black">
             {lang === 'ar' ? 'التسريبات والتحديثات القادمة' : 'Upcoming Leaks & Roadmaps'}
           </h1>
           <p className="text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
