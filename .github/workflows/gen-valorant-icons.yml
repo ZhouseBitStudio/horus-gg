@@ -1,4 +1,4 @@
-name: Generate resized VALORANT agent icons
+name: Generate resized game images
 
 on:
   push:
@@ -16,24 +16,32 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install imagemagick
         run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
-      - name: Fetch and resize agent icons
+      - name: Agent icons and wide portraits
         run: |
           set -e
           CONV=$(command -v magick || command -v convert)
-          echo "using $CONV"
           mkdir -p public/agents
           curl -s "https://valorant-api.com/v1/agents?isPlayableCharacter=true" -o /tmp/agents.json
-          jq -r '.data[] | "\(.uuid) \(.displayIcon)"' /tmp/agents.json | while read -r uuid icon; do
-            [ -z "$icon" ] && continue
-            curl -s "$icon" -o /tmp/agent.png
-            "$CONV" /tmp/agent.png -resize 240x -quality 82 "public/agents/$uuid.webp"
+          jq -r '.data[] | "\(.uuid) \(.displayIcon) \(.fullPortrait)"' /tmp/agents.json | while read -r uuid icon wide; do
+            [ -n "$icon" ] && curl -s "$icon" -o /tmp/a.png && "$CONV" /tmp/a.png -resize 240x -quality 82 "public/agents/$uuid.webp"
+            [ -n "$wide" ] && [ "$wide" != "null" ] && curl -s "$wide" -o /tmp/w.png && "$CONV" /tmp/w.png -resize 640x -quality 80 "public/agents/$uuid-wide.webp" || true
           done
-          ls public/agents | wc -l
-          du -sh public/agents
-      - name: Commit icons
+          echo "agents:"; ls public/agents | wc -l; du -sh public/agents
+      - name: Champion card images
+        run: |
+          set -e
+          CONV=$(command -v magick || command -v convert)
+          mkdir -p public/champs
+          curl -s "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json" -o /tmp/champs.json
+          jq -r '.data | keys[]' /tmp/champs.json | while read -r name; do
+            curl -s "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${name}_0.jpg" -o /tmp/c.jpg
+            "$CONV" /tmp/c.jpg -resize 280x -quality 78 "public/champs/$name.webp"
+          done
+          echo "champs:"; ls public/champs | wc -l; du -sh public/champs
+      - name: Commit images
         run: |
           git config user.name "horus-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add public/agents
-          git diff --cached --quiet || git commit -m "assets: resized valorant agent icons"
+          git add public/agents public/champs
+          git diff --cached --quiet || git commit -m "assets: resized agent portraits and champion cards"
           git push
