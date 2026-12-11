@@ -631,7 +631,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                   />
                                 )}
                                 <div className="min-w-0 flex-1">
-                                  <div className="text-xs font-extrabold truncate">{sk.displayName}</div>
+                                  <div className="text-xs font-extrabold break-words leading-tight">{sk.displayName}</div>
                                   <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
                                     {(sk.levels?.length || 1)} {lang === 'ar' ? 'مستويات' : 'Levels'} • {(sk.chromas?.length || 1)}{' '}
                                     {lang === 'ar' ? 'ألوان' : 'Chromas'}
