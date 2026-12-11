@@ -37,6 +37,42 @@ function parseDDragonStats(html: string): { stats: string[]; body: string } {
   return { stats, body };
 }
 
+
+const DAMAGE_PATTERN = new RegExp(
+  '(\\b(?:magic|true|physical) damage\\b|\\bcritical strike\\b|' +
+    'الضرر (?:السحري|الحقيقي|الفيزيائي|النقدي)|ضرر (?:سحري|حقيقي|فيزيائي|نقدي)|' +
+    'ضربة (?:حاسمة|ناقدة))',
+  'gi'
+);
+
+function damageClass(token: string): string | null {
+  const t = token.toLowerCase();
+  if (t.includes('magic') || t.includes('سحري')) return 'dmg-magic';
+  if (t.includes('true') || t.includes('حقيقي')) return 'dmg-true';
+  if (t.includes('physical') || t.includes('فيزيائي') || t.includes('نقدي')) return 'dmg-phys';
+  if (t.includes('critical') || t.includes('حاسمة') || t.includes('ناقدة')) return 'dmg-crit';
+  return null;
+}
+
+const DamageText: React.FC<{ text: string }> = ({ text }) => {
+  if (!text) return null;
+  const parts = text.split(DAMAGE_PATTERN);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const cls = damageClass(part);
+        return cls ? (
+          <span key={i} className={`dmg-chip ${cls}`}>
+            {part}
+          </span>
+        ) : (
+          <React.Fragment key={i}>{part}</React.Fragment>
+        );
+      })}
+    </>
+  );
+};
+
 export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   game = 'lol-pc',
   itemId,
@@ -191,10 +227,10 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
           {/* Passive / Effect */}
           {passiveText && (
             <p
-              className="text-[11px] leading-relaxed line-clamp-5 pt-1 border-t"
+              className="text-[11px] leading-relaxed pt-1 border-t"
               style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)' }}
             >
-              {passiveText}
+              <DamageText text={passiveText} />
             </p>
           )}
         </div>
