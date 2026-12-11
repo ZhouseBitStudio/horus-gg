@@ -43,13 +43,13 @@ const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => 
     .toUpperCase();
   const showLogo = Boolean(logo) && !failed;
   return (
-    <span className="shrink-0 inline-flex items-center justify-center" style={{ width: 18, height: 18 }}>
+    <span className="shrink-0 inline-flex items-center justify-center" style={{ width: 32, height: 32 }}>
       {showLogo ? (
-        <img loading="lazy" decoding="async" src={logo} alt={name} className="w-[18px] h-[18px] object-contain" onError={() => setFailed(true)} />
+        <img loading="lazy" decoding="async" src={logo} alt={name} width={32} height={32} className="w-8 h-8 object-contain" onError={() => setFailed(true)} />
       ) : (
         <span
-          className="inline-flex items-center justify-center rounded-full text-[8px] font-bold leading-none tracking-tight"
-          style={{ width: 18, height: 18, border: '1px solid var(--border-strong)', color: 'var(--text-primary)' }}
+          className="inline-flex items-center justify-center rounded-full text-[10px] font-bold leading-none tracking-tight"
+          style={{ width: 32, height: 32, border: '1px solid var(--border-strong)', color: 'var(--text-primary)' }}
         >
           {initials || '?'}
         </span>

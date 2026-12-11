@@ -1073,6 +1073,29 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
   const upcoming: MatchEntry[] = [];
   const results: MatchEntry[] = [];
 
+  // Rows only carry team names, and the feeds either send logos over plain http
+  // (which the https site blocks, so the tile fell back to a letter monogram) or
+  // send none at all. Normalise the url and fill any missing crest from the
+  // committed GRID team map so a row can render the team's real logo.
+  const looseKey = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const teamCrest = (name: string): string | undefined => {
+    const exact = name.trim().toLowerCase();
+    const exactHit = TEAM_ID_MAP.find((t) => t.name.trim().toLowerCase() === exact);
+    if (exactHit?.logo) return exactHit.logo;
+    const loose = looseKey(name);
+    if (!loose) return undefined;
+    const looseHit = TEAM_ID_MAP.find((t) => looseKey(t.name) === loose || (t.code ? looseKey(t.code) === loose : false));
+    return looseHit?.logo;
+  };
+  const withCrest = (m: MatchEntry): MatchEntry => {
+    const secure = (u?: string) => (u ? u.replace(/^http:\/\//i, 'https://') : undefined);
+    return {
+      ...m,
+      team1Logo: secure(m.team1Logo) || secure(teamCrest(m.team1)),
+      team2Logo: secure(m.team2Logo) || secure(teamCrest(m.team2)),
+    };
+  };
+
   const safeFetchJson = async (url: string, init?: RequestInit) => {
     try {
       const r = await fetch(url, {
@@ -1293,7 +1316,13 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     }
 
     return jsonResponse(
-      { ok: true, live, upcoming, results, updatedAt: new Date().toISOString() },
+      {
+        ok: true,
+        live: live.map(withCrest),
+        upcoming: upcoming.map(withCrest),
+        results: results.map(withCrest),
+        updatedAt: new Date().toISOString(),
+      },
       'public, s-maxage=60, stale-while-revalidate=180'
     );
   } catch (err) {
