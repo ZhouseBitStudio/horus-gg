@@ -56,21 +56,31 @@ function damageClass(token: string): string | null {
 
 const DamageText: React.FC<{ text: string }> = ({ text }) => {
   if (!text) return null;
-  const parts = text.split(DAMAGE_PATTERN);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const cls = damageClass(part);
-        return cls ? (
-          <span key={i} className={`dmg-chip ${cls}`}>
-            {part}
-          </span>
-        ) : (
-          <React.Fragment key={i}>{part}</React.Fragment>
-        );
-      })}
-    </>
-  );
+  const re = new RegExp(DAMAGE_PATTERN.source, 'gi');
+  const nodes: React.ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) {
+      nodes.push(<React.Fragment key={`t${key++}`}>{text.slice(last, match.index)}</React.Fragment>);
+    }
+    const cls = damageClass(match[0]);
+    nodes.push(
+      cls ? (
+        <span key={`d${key++}`} className={`dmg-chip ${cls}`}>
+          {match[0]}
+        </span>
+      ) : (
+        <React.Fragment key={`m${key++}`}>{match[0]}</React.Fragment>
+      )
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) {
+    nodes.push(<React.Fragment key={`t${key++}`}>{text.slice(last)}</React.Fragment>);
+  }
+  return <>{nodes}</>;
 };
 
 export const ItemTooltip: React.FC<ItemTooltipProps> = ({
