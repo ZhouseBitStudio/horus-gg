@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BRAND_MARK } from './brandMark';
-import { Check, ChevronDown, Coffee, Copy, Crosshair, Flame, Gamepad2, Globe, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X } from 'lucide-react';
+import { Check, ChevronDown, Coffee, Copy, Crosshair, Flame, Gamepad2, Globe, Menu, MessageCircle, Moon, MoreHorizontal, Package, Radio, Search, Sun, Swords, Trophy, Tv, X } from 'lucide-react';
 import type { Lang, NavSection } from '../types';
 import type { SearchSuggestion } from './GlobalSearchView';
 import { getGameColors } from '../utils/gameColors';
@@ -44,6 +44,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 }) => {
   const [showSupportModal, setShowSupportModal] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [drawerMoreOpen, setDrawerMoreOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [customBackdrop, setCustomBackdrop] = useState<{ img: string; glow?: string } | null>(null);
@@ -428,21 +429,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 sm:hidden">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setShowSupportModal(true);
-                  }}
-                  className="flex-1 min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-                >
-                  <Coffee className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
-                  <span>{lang === 'ar' ? 'دعم المنصة' : 'Support'}</span>
-                </button>
-              </div>
-
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -500,7 +486,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               </form>
 
               <nav className="flex flex-col gap-1">
-                {navItems.map((item) => {
+                {primaryNavItems.map((item) => {
                   const active = activeSection === item.id;
                   return (
                     <a
@@ -522,6 +508,75 @@ export const AppShell: React.FC<AppShellProps> = ({
                     </a>
                   );
                 })}
+
+                {/* Mobile: the secondary sections live behind one toggle, the way desktop keeps them under "المزيد" */}
+                <div className="sm:hidden flex flex-col gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setDrawerMoreOpen((v) => !v)}
+                    aria-expanded={drawerMoreOpen}
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    <span className="flex items-center gap-3">
+                      <MoreHorizontal className="w-3.5 h-3.5" />
+                      <span>{lang === 'ar' ? 'المزيد' : 'More'}</span>
+                    </span>
+                    <ChevronDown
+                      className="w-4 h-4 transition-transform"
+                      style={{ transform: drawerMoreOpen ? 'rotate(180deg)' : 'none', color: 'var(--text-secondary)' }}
+                    />
+                  </button>
+                  {drawerMoreOpen &&
+                    moreNavItems.map((item) => {
+                      const active = activeSection === item.id;
+                      return (
+                        <a
+                          key={item.id}
+                          href={getSectionHref(item.id)}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onSelectSection(item.id);
+                            setMobileMenuOpen(false);
+                          }}
+                          className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start"
+                          style={{
+                            backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
+                            color: active ? getNavActiveColors(item.id).bg : 'var(--text-primary)',
+                          }}
+                        >
+                          {item.icon}
+                          <span>{lang === 'ar' ? item.labelAr : item.labelEn}</span>
+                        </a>
+                      );
+                    })}
+                </div>
+
+                {/* Desktop keeps the flat list exactly as it was */}
+                <div className="hidden sm:flex sm:flex-col sm:gap-1">
+                  {moreNavItems.map((item) => {
+                    const active = activeSection === item.id;
+                    return (
+                      <a
+                        key={item.id}
+                        href={getSectionHref(item.id)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onSelectSection(item.id);
+                          setMobileMenuOpen(false);
+                        }}
+                        className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start"
+                        style={{
+                          backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
+                          color: active ? getNavActiveColors(item.id).bg : 'var(--text-primary)',
+                        }}
+                      >
+                        {item.icon}
+                        <span>{lang === 'ar' ? item.labelAr : item.labelEn}</span>
+                      </a>
+                    );
+                  })}
+                </div>
               </nav>
             </div>
           </aside>
