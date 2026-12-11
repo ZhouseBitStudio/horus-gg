@@ -886,12 +886,20 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 ? lang === 'ar'
                   ? 'ابحث عن بطولة، فريق، أو لاعب (مثل Anubis أو Faker أو T1)...'
                   : 'Search tournament, team, or player (e.g. Anubis, Faker, T1)...'
-                : lang === 'ar'
-                ? 'ابحث عن صانع بث بالاسم أو اليوزر أو الدولة...'
-                : 'Search streamer by name, handle, or country...'
+                : mainTab === 'matches'
+                  ? lang === 'ar'
+                    ? 'ابحث عن مباراة، فريق، أو بطولة...'
+                    : 'Search match, team, or tournament...'
+                  : mainTab === 'teams'
+                    ? lang === 'ar'
+                      ? 'ابحث عن فريق أو منظمة...'
+                      : 'Search team or organization...'
+                    : lang === 'ar'
+                      ? 'ابحث عن صانع بث بالاسم أو اليوزر أو الدولة...'
+                      : 'Search streamer by name, handle, or country...'
             }
-            className="w-full py-2.5 ps-10 pe-4 rounded-full text-xs sm:text-sm outline-none"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none transition-colors"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           />
         </div>
 
@@ -1632,24 +1640,24 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     key={m.id}
                     type="button"
                     onClick={() => setSelectedMatch(m)}
-                    className="riot-card w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:border-[#38bdf8]/60 transition-all"
+                    className="riot-card w-full px-3 sm:px-5 py-3.5 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer hover:border-[#f59e0b]/60 transition-all"
                   >
                     {/* Team 1 */}
-                    <div className="flex-1 flex items-center justify-end gap-2.5 min-w-0 text-end">
-                      <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
+                    <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2.5 min-w-0 text-end">
+                      <bdi dir="auto" className={`font-bold text-[11px] sm:text-sm leading-tight line-clamp-2 sm:truncate ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>
                         {m.team1}
-                      </span>
+                      </bdi>
                       {m.team1Logo ? (
-                        <img src={m.team1Logo} alt={m.team1} className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
+                        <img src={m.team1Logo} alt={m.team1} className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
                       ) : (
-                        <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                           {m.team1.slice(0, 2).toUpperCase()}
                         </span>
                       )}
                     </div>
 
                     {/* Center Scoreboard Box */}
-                    <div className="shrink-0 min-w-[104px] sm:min-w-[150px] flex flex-col items-center gap-0.5 px-2">
+                    <div className="shrink-0 min-w-[84px] sm:min-w-[140px] flex flex-col items-center gap-0.5 px-1 sm:px-2">
                       <bdi
                         dir="ltr"
                         className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
@@ -1675,23 +1683,23 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] truncate max-w-[140px]" style={{ color: 'var(--text-secondary)' }}>
+                      <span className="text-[10px] sm:text-[11px] truncate max-w-[100px] sm:max-w-[140px]" style={{ color: 'var(--text-secondary)' }}>
                         {m.event}
                       </span>
                     </div>
 
                     {/* Team 2 */}
-                    <div className="flex-1 flex items-center justify-start gap-2.5 min-w-0 text-start">
+                    <div className="flex-1 flex items-center justify-start gap-1.5 sm:gap-2.5 min-w-0 text-start">
                       {m.team2Logo ? (
-                        <img src={m.team2Logo} alt={m.team2} className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
+                        <img src={m.team2Logo} alt={m.team2} className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
                       ) : (
-                        <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                           {m.team2.slice(0, 2).toUpperCase()}
                         </span>
                       )}
-                      <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
+                      <bdi dir="auto" className={`font-bold text-[11px] sm:text-sm leading-tight line-clamp-2 sm:truncate ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>
                         {m.team2}
-                      </span>
+                      </bdi>
                     </div>
                   </button>
                 ))}

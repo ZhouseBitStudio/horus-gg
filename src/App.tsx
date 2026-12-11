@@ -741,11 +741,26 @@ export function App() {
                 <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#f59e0b] py-1">
                   WhatsApp
                 </a>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
+                  className="hover:text-[#f59e0b] py-1 cursor-pointer font-bold"
+                  style={{ color: 'var(--brand-gold)' }}
+                >
+                  {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
+                </button>
               </div>
             </div>
           </div>
-          <div className="pt-4 border-t flex items-center justify-center text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
             <div>HORUS GG © 2026</div>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
+              className="px-4 py-2 min-h-[40px] rounded-md bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-bold cursor-pointer transition-colors"
+            >
+              {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
+            </button>
           </div>
         </div>
       </footer>
