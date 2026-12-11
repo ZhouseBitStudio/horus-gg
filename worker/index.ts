@@ -400,6 +400,21 @@ function parseVlrDate(value?: string): string | undefined {
   return `${match[3]}-${String(monthIndex + 1).padStart(2, '0')}-${match[2].padStart(2, '0')}`;
 }
 
+// "2h 55m from now" means today; "1d 3h", "1w 2d" and "2mo" do not. Matching bare
+// letters wrongly fired on the "w" inside "now", which marked every upcoming match
+// as not-today and left the home page's today strip empty.
+function isTodayRelativeLabel(label?: string): boolean {
+  const s = String(label || '').toLowerCase();
+  if (!s) return false;
+  return !/\d+\s*(d|w|mo|day|days|week|weeks|month|months)\b/.test(s);
+}
+
+function isCairoToday(date: Date): boolean {
+  if (Number.isNaN(date.getTime())) return false;
+  const fmt = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  return fmt(date) === fmt(new Date());
+}
+
 async function fetchVlrTournamentDetail(eventId: string): Promise<TournamentDetail | null> {
   if (!eventId) return null;
   const res = await fetch(`https://vlrggapi.vercel.app/events/matches?event_id=${encodeURIComponent(eventId)}`, {
@@ -571,7 +586,7 @@ async function handleEsportsMatches(): Promise<Response> {
 
     for (const m of ((vlrUp as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []).slice(0, 14)) {
       const until = String(m.time_until_match || '').toLowerCase();
-      const isTodayMatch = Boolean(until) && !until.includes('d') && !until.includes('w') && !until.includes('mo');
+      const isTodayMatch = isTodayRelativeLabel(until);
       upcoming.push({
         id: `vlr-up-${m.team1}-${m.team2}-${m.unix_timestamp || m.match_event}`,
         status: 'upcoming',
@@ -657,7 +672,7 @@ async function handleEsportsMatches(): Promise<Response> {
           isToday: true,
         });
       } else if (ev.state === 'unstarted' && upcoming.length < 32) {
-        const isTodayMatch = !Number.isNaN(dt.getTime()) && dt.toDateString() === new Date().toDateString();
+        const isTodayMatch = isCairoToday(dt);
         upcoming.push({
           id: `lol-up-${ev.id || ev.startTime}`,
           status: 'upcoming',
