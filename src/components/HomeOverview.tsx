@@ -178,7 +178,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <div className="space-y-2 max-w-2xl">
             <h1 className="text-[28px] sm:text-[40px] font-bold text-white leading-[1.25] tracking-tight">
               {lang === 'ar'
-                ? 'منصة الإيسبورتس لأبطال وأدوات وبطولات Riot'
+                ? 'منصة الرياضات الإلكترونية لأبطال وأدوات وبطولات Riot'
                 : 'Esports Hub for Champions, Items & Leagues'}
             </h1>
             <p className="text-slate-200 text-[15px] sm:text-[16px] leading-[1.65]">
