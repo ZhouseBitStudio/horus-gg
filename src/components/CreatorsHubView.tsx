@@ -1028,7 +1028,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 setStreamersShowAll(false);
                 setGameFilter(g.id);
               }}
-              className="px-3 py-3 text-start cursor-pointer transition-colors flex items-center justify-between gap-2"
+              className="px-2 py-2.5 sm:px-3 sm:py-3 text-start cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2"
               style={{
                 borderInlineStart: i > 0 ? '1px solid var(--border-subtle)' : undefined,
                 borderBottom: active ? `2px solid ${g.color}` : '2px solid transparent',
@@ -1037,12 +1037,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             >
               <div className="space-y-0.5 min-w-0">
                 <div
-                  className="text-[13px] font-bold uppercase tracking-[0.14em] truncate"
+                  className="text-[10px] sm:text-[13px] font-bold uppercase tracking-normal sm:tracking-[0.14em] leading-tight"
                   style={{ color: active ? g.color : 'var(--text-primary)' }}
                 >
                   {g.title}
                 </div>
-                <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] truncate" style={{ color: 'var(--text-secondary)' }}>
+                <div className="text-[10px] font-semibold uppercase tracking-[0.06em] leading-tight" style={{ color: 'var(--text-secondary)' }}>
                   {mode === 'streamers'
                     ? lang === 'ar'
                       ? `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} صانع بث`
@@ -1054,7 +1054,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </div>
 
               {mode === 'esports' && liveCount > 0 ? (
-                <span className="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-black flex items-center gap-1.5 shrink-0">
+                <span className="px-1.5 sm:px-3 py-1 rounded-lg bg-red-600 text-white text-[9px] sm:text-xs font-black flex items-center gap-1.5 shrink-0">
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                   <span>LIVE ({liveCount})</span>
                 </span>
@@ -1170,10 +1170,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             </div>
                           )}
                           <div className="min-w-0">
-                            <div className="font-extrabold text-sm truncate">
+                            <div className="font-extrabold text-sm break-words">
                               {lang === 'ar' ? t.nameAr : t.nameEn}
                             </div>
-                            <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>
+                            <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>
                               {t.winner} • {t.year}
                             </div>
                           </div>
@@ -1403,7 +1403,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         <div className="flex items-center gap-2.5 min-w-0">
                           {player.country && <span className="text-base">{player.country}</span>}
                           <div className="min-w-0">
-                            <div className="font-extrabold text-sm flex items-center gap-1.5 truncate">
+                            <div className="font-extrabold text-sm flex items-center gap-1.5 break-words">
                               <span>{player.ign}</span>
                               {player.mvp && (
                                 <span title="Finals MVP" className="text-[#38bdf8] inline-flex items-center">
@@ -1411,7 +1411,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>
+                            <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>
                               {player.realName || player.role}
                             </div>
                           </div>
@@ -1488,7 +1488,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                               <div className="flex items-center gap-3 min-w-0">
                                 <bdi dir="ltr" className="font-display font-semibold text-sm" style={{ color: 'var(--accent-blue)' }}>{ed.year}</bdi>
                                 <div className="min-w-0">
-                                  <div className="text-xs sm:text-sm font-semibold truncate">
+                                  <div className="text-xs sm:text-sm font-semibold break-words">
                                     {ed.winner}
                                     {ed.runnerUp ? <span style={{ color: 'var(--text-secondary)' }}>{` ${lang === 'ar' ? 'ضد' : 'vs'} ${ed.runnerUp}`}</span> : ''}
                                   </div>
@@ -1588,7 +1588,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                         </div>
-                        <div className="text-[12px] truncate" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="text-[12px] break-words" style={{ color: 'var(--text-secondary)' }}>
                           {team.country} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
                         </div>
                       </div>
@@ -1723,7 +1723,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           </span>
                         )}
                       </div>
-                      <bdi dir="auto" className="text-[10px] sm:text-[11px] leading-tight truncate max-w-[115px] sm:max-w-[155px]" style={{ color: 'var(--text-secondary)' }}>
+                      <bdi dir="auto" className="text-[10px] sm:text-[11px] leading-tight break-words" style={{ color: 'var(--text-secondary)' }}>
                         {m.event}
                       </bdi>
                     </div>
@@ -1909,7 +1909,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-semibold text-[15px] truncate group-hover:underline">
+                    <span className="font-semibold text-[15px] break-words group-hover:underline">
                       {creator.name}
                     </span>
                     {creator.verified && <BadgeCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -1920,7 +1920,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
+                  <div className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
                     {creator.handle} • {creator.country}
                   </div>
                   <p className="text-xs line-clamp-1" style={{ color: 'var(--text-secondary)' }}>
