@@ -11,6 +11,7 @@ import {
 } from '../services/riotApi';
 import type { CrosshairPreset, Lang, TrickEntry, ValorantSetup } from '../types';
 import { LazyYouTubePlayer } from './LazyYouTubePlayer';
+import { SortDropdown } from './SortDropdown';
 
 interface ValorantViewProps {
   lang: Lang;
@@ -275,15 +276,17 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               />
             </div>
 
-            <select
+            <SortDropdown
               value={agentSort}
-              onChange={(e) => setAgentSort(e.target.value as typeof agentSort)}
-              className="px-4 py-2 rounded-full text-xs font-bold outline-none cursor-pointer bg-white/[0.05] text-white self-start"
-            >
-              <option value="newest" className="bg-[#0e1420]">{lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release'}</option>
-              <option value="az" className="bg-[#0e1420]">{lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)'}</option>
-              <option value="role" className="bg-[#0e1420]">{lang === 'ar' ? 'حسب الدور' : 'By Role'}</option>
-            </select>
+              onChange={setAgentSort}
+              label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+              accent="#ff4655"
+              options={[
+                { value: 'newest', label: lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release' },
+                { value: 'az', label: lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)' },
+                { value: 'role', label: lang === 'ar' ? 'حسب الدور' : 'By Role' },
+              ]}
+            />
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">

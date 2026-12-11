@@ -165,18 +165,18 @@ export const AppShell: React.FC<AppShellProps> = ({
             src={activeBackdrop.img}
             alt=""
             decoding="async"
-            className={`w-full h-full object-cover object-top animate-backdrop-enter ${
-              theme === 'dark' ? 'opacity-[0.10]' : 'opacity-[0.05]'
+            className={`w-full h-full object-cover object-top animate-backdrop-enter brightness-50 saturate-75 ${
+              theme === 'dark' ? 'opacity-[0.04]' : 'opacity-[0.025]'
             }`}
           />
-          {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500" style={{ background: activeBackdrop.glow }} />}
+          {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500 opacity-30" style={{ background: activeBackdrop.glow }} />}
           <div
             className="absolute inset-0"
             style={{
               background:
                 theme === 'dark'
-                  ? 'linear-gradient(180deg, rgba(10,12,18,0.55) 0%, rgba(10,12,18,0.18) 38%, var(--bg-base) 82%)'
-                  : 'linear-gradient(180deg, rgba(246,247,250,0.2) 0%, transparent 40%, var(--bg-base) 82%)',
+                  ? 'linear-gradient(180deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.72) 40%, #030406 82%)'
+                  : 'linear-gradient(180deg, rgba(244,245,247,0.45) 0%, rgba(244,245,247,0.2) 40%, var(--bg-base) 82%)',
             }}
           />
         </div>

@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { SortDropdown } from './SortDropdown';
 import {
   ArrowLeft,
   ArrowRight,
@@ -1333,26 +1334,22 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               />
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'ترتيب:' : 'Sort:'}
-              </span>
-              <select
-                value={champSort}
-                onChange={(e) => setChampSort(e.target.value as typeof champSort)}
-                className="px-4 py-2 rounded-full text-xs font-bold outline-none cursor-pointer"
-                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-              >
-                <option value="newest">{lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release'}</option>
-                {game === 'wild-rift' && (
-                  <option value="winrate">{lang === 'ar' ? 'الأعلى نسبة فوز (WR%)' : 'Highest Win Rate'}</option>
-                )}
-                <option value="az">{lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)'}</option>
-                <option value="za">{lang === 'ar' ? 'الاسم (Z - A)' : 'Name (Z - A)'}</option>
-                <option value="difficulty">{lang === 'ar' ? 'الأعلى صعوبة' : 'Highest Difficulty'}</option>
-                <option value="attack">{lang === 'ar' ? 'الأقوى هجومياً' : 'Highest Attack'}</option>
-              </select>
-            </div>
+            <SortDropdown
+              value={champSort}
+              onChange={setChampSort}
+              label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+              accent={accent}
+              options={[
+                { value: 'newest', label: lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release' },
+                ...(game === 'wild-rift'
+                  ? [{ value: 'winrate' as const, label: lang === 'ar' ? 'الأعلى نسبة فوز (WR%)' : 'Highest Win Rate' }]
+                  : []),
+                { value: 'az', label: lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)' },
+                { value: 'za', label: lang === 'ar' ? 'الاسم (Z - A)' : 'Name (Z - A)' },
+                { value: 'difficulty', label: lang === 'ar' ? 'الأعلى صعوبة' : 'Highest Difficulty' },
+                { value: 'attack', label: lang === 'ar' ? 'الأقوى هجومياً' : 'Highest Attack' },
+              ]}
+            />
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">

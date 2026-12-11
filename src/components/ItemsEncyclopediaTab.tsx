@@ -5,6 +5,7 @@ import { WILD_RIFT_ITEMS_DB, type WildRiftItemMeta } from '../data/wildRiftItems
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
+import { SortDropdown } from './SortDropdown';
 
 interface ItemsEncyclopediaTabProps {
   game: 'wild-rift' | 'lol-pc';
@@ -971,17 +972,18 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5">
-          <select
+          <SortDropdown
             value={itemSort}
-            onChange={(e) => setItemSort(e.target.value as typeof itemSort)}
-            className="px-4 py-2 rounded-full text-xs font-bold outline-none cursor-pointer"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-          >
-            <option value="gold-desc">{lang === 'ar' ? 'الأغلى سعراً' : 'Highest Gold'}</option>
-            <option value="gold-asc">{lang === 'ar' ? 'الأرخص سعراً' : 'Lowest Gold'}</option>
-            <option value="az">{lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)'}</option>
-            <option value="za">{lang === 'ar' ? 'الاسم (Z - A)' : 'Name (Z - A)'}</option>
-          </select>
+            onChange={setItemSort}
+            label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+            accent={accent}
+            options={[
+              { value: 'gold-desc', label: lang === 'ar' ? 'الأغلى سعراً' : 'Highest Gold' },
+              { value: 'gold-asc', label: lang === 'ar' ? 'الأرخص سعراً' : 'Lowest Gold' },
+              { value: 'az', label: lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)' },
+              { value: 'za', label: lang === 'ar' ? 'الاسم (Z - A)' : 'Name (Z - A)' },
+            ]}
+          />
 
           <div className="flex items-center gap-1 p-1 rounded-full" style={{ backgroundColor: 'var(--bg-surface)' }}>
             <button

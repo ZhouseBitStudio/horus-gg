@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { SortDropdown } from './SortDropdown';
 import {
   ArrowLeft,
   ArrowRight,
@@ -896,34 +897,31 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
         {mainTab !== 'matches' && mainTab !== 'teams' && (
           <div className="flex items-center gap-2 shrink-0">
-            <label htmlFor="hub-sort-select" className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? 'ترتيب:' : 'Sort:'}
-            </label>
             {mainTab === 'tournaments' ? (
-              <select
-                id="hub-sort-select"
+              <SortDropdown
                 value={tournamentSort}
-                onChange={(e) => setTournamentSort(e.target.value as typeof tournamentSort)}
-                className="px-2.5 py-1.5 rounded-lg border text-xs outline-none cursor-pointer"
-                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-              >
-                <option value="newest">{lang === 'ar' ? 'الأحدث' : 'Newest'}</option>
-                <option value="oldest">{lang === 'ar' ? 'الأقدم' : 'Oldest'}</option>
-                <option value="teams">{lang === 'ar' ? 'الأكثر فرقاً' : 'Most Teams'}</option>
-                <option value="az">{lang === 'ar' ? 'أ - ي' : 'A - Z'}</option>
-              </select>
+                onChange={setTournamentSort}
+                label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+                accent={gameFilter === 'lol-pc' ? '#c8aa6e' : gameFilter === 'valorant' ? '#ff4655' : '#38bdf8'}
+                options={[
+                  { value: 'newest', label: lang === 'ar' ? 'الأحدث' : 'Newest' },
+                  { value: 'oldest', label: lang === 'ar' ? 'الأقدم' : 'Oldest' },
+                  { value: 'teams', label: lang === 'ar' ? 'الأكثر فرقاً' : 'Most Teams' },
+                  { value: 'az', label: lang === 'ar' ? 'أ - ي' : 'A - Z' },
+                ]}
+              />
             ) : (
-              <select
-                id="hub-sort-select"
+              <SortDropdown
                 value={streamerSort}
-                onChange={(e) => setStreamerSort(e.target.value as typeof streamerSort)}
-                className="px-2.5 py-1.5 rounded-lg border text-xs outline-none cursor-pointer"
-                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-              >
-                <option value="az">{lang === 'ar' ? 'أ - ي' : 'A - Z'}</option>
-                <option value="featured">{lang === 'ar' ? 'الأشهر' : 'Popular'}</option>
-                <option value="live">{lang === 'ar' ? 'مباشر' : 'LIVE'}</option>
-              </select>
+                onChange={setStreamerSort}
+                label={lang === 'ar' ? 'ترتيب:' : 'Sort:'}
+                accent={gameFilter === 'lol-pc' ? '#c8aa6e' : gameFilter === 'valorant' ? '#ff4655' : '#38bdf8'}
+                options={[
+                  { value: 'az', label: lang === 'ar' ? 'أ - ي' : 'A - Z' },
+                  { value: 'featured', label: lang === 'ar' ? 'الأشهر' : 'Popular' },
+                  { value: 'live', label: lang === 'ar' ? 'مباشر' : 'LIVE' },
+                ]}
+              />
             )}
           </div>
         )}
