@@ -57,6 +57,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
   const [liveTournaments, setLiveTournaments] = React.useState<LiveTournamentFeedItem[]>([]);
   const [matchCenter, setMatchCenter] = React.useState<EsportsMatchCenterData>({ live: [], upcoming: [], results: [] });
+  const [matchesLoaded, setMatchesLoaded] = React.useState(false);
   const [selectedMatch, setSelectedMatch] = React.useState<EsportsMatchEntry | null>(null);
   const [homeTourneyTab, setHomeTourneyTab] = React.useState<'upcoming' | 'past'>('upcoming');
   const [homeNewsTab, setHomeNewsTab] = React.useState<'patches' | 'leaks'>('patches');
@@ -67,7 +68,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       if (mounted) setLiveTournaments(items);
     });
     fetchEsportsMatchCenter().then((data) => {
-      if (mounted) setMatchCenter(data);
+      if (mounted) {
+        setMatchCenter(data);
+        setMatchesLoaded(true);
+      }
     });
     return () => {
       mounted = false;
@@ -652,7 +656,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </span>
             </div>
 
-            {homeSpotlight.length > 0 ? (
+            {!matchesLoaded ? (
+              <div className="py-3" aria-hidden="true" />
+            ) : homeSpotlight.length > 0 ? (
               <div>
                 {homeSpotlight.map((m, idx) => (
                   <div
@@ -680,7 +686,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="shrink-0 min-w-[44px] text-center font-display font-semibold text-sm tracking-wider">
+                        <div dir="ltr" className="shrink-0 min-w-[44px] text-center font-display font-black text-base tracking-wider">
                           {m.score1 !== undefined && m.score2 !== undefined ? (
                             <span>
                               {m.score1} <span className="text-zinc-500">-</span> {m.score2}
@@ -705,7 +711,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1.5 flex-wrap text-[10px] font-bold mt-1 ps-[60px]" style={{ color: 'var(--text-secondary)' }}>
+                    <div className="flex items-center justify-center gap-1.5 flex-wrap text-[10px] font-bold mt-1" style={{ color: 'var(--text-secondary)' }}>
                       <span style={{ color: m.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent }}>
                         {m.game === 'valorant' ? (lang === 'ar' ? 'فالورانت' : 'VALORANT') : (lang === 'ar' ? 'رياضات لول' : 'LoL Esports')}
                       </span>
