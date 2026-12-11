@@ -60,7 +60,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     nameEn: 'League of Legends World Championship 2026',
     year: '2026',
     windowStart: '2026-10-15',
-    windowEnd: '2026-11-14',
+    windowEnd: '2026-11-15',
     location: 'Global Finals',
     prizePool: 'US$5,000,000',
     teamsCount: 19,
@@ -284,7 +284,10 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     nameAr: 'بطولة العالم فالورانت (VALORANT Champions 2026)',
     nameEn: 'VALORANT Champions 2026 (Shanghai)',
     year: '2026',
+    windowStart: '2026-09-24',
+    windowEnd: '2026-10-18',
     location: 'Shanghai, China',
+    prizePool: 'US$2,250,000',
     winner: 'LOUD',
     winnerLogo: '/avatars/loud.jpg',
     notesAr: 'توج فريق LOUD البرازيلي ببطولة العالم في شنغهاي 2026 بتشكيلة شابة جديدة.',
@@ -745,4 +748,4 @@ export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENT
     }
   }
   return errors;
-}
+       }
