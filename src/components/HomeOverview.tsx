@@ -149,7 +149,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           src={getDDragonSplash('Varus', 0)}
           alt="Varus — HORUS GG"
           className={`absolute inset-0 w-full h-full object-cover object-[70%_20%] sm:object-[65%_20%] ${
-            theme === 'dark' ? 'opacity-45' : 'opacity-85'
+            theme === 'dark' ? 'opacity-80' : 'opacity-90'
           }`}
         />
         <div
@@ -158,7 +158,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             background:
               theme === 'light'
                 ? 'linear-gradient(180deg, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0.58) 72%, rgba(15,23,42,0.72) 100%)'
-                : 'linear-gradient(180deg, rgba(3,4,6,0.68) 0%, rgba(3,4,6,0.82) 55%, #030406 100%)',
+                : 'linear-gradient(180deg, rgba(3,4,6,0.22) 0%, rgba(3,4,6,0.58) 65%, #030406 100%)',
           }}
         />
         <div
@@ -168,10 +168,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               lang === 'ar'
                 ? theme === 'light'
                   ? 'linear-gradient(270deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(270deg, rgba(3,4,6,0.97) 0%, rgba(3,4,6,0.78) 55%, rgba(3,4,6,0.35) 100%)'
+                  : 'linear-gradient(270deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.45) 50%, transparent 100%)'
                 : theme === 'light'
                   ? 'linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(90deg, rgba(3,4,6,0.97) 0%, rgba(3,4,6,0.78) 55%, rgba(3,4,6,0.35) 100%)',
+                  : 'linear-gradient(90deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.45) 50%, transparent 100%)',
           }}
         />
 
@@ -381,9 +381,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   src={g.img}
                   alt={g.titleEn}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-45 group-hover:opacity-60 group-hover:scale-[1.03] transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030406] via-[#030406]/75 to-[#030406]/30" />
                 <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between">
                     <span
