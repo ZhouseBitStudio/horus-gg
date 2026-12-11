@@ -507,6 +507,16 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     });
   };
 
+  // One fixed order for the platform badges so every card reads the same way:
+  // Twitch, then YouTube, then Kick, then anything else.
+  const PLATFORM_ORDER = ['twitch', 'youtube', 'kick'];
+  const sortPlatforms = <T extends { platform: string }>(list: T[]): T[] =>
+    [...list].sort((a, b) => {
+      const ia = PLATFORM_ORDER.findIndex((k) => a.platform.toLowerCase().includes(k));
+      const ib = PLATFORM_ORDER.findIndex((k) => b.platform.toLowerCase().includes(k));
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+
   const getPlatformIcon = (platformOrLabel: string) => {
     const p = platformOrLabel.toLowerCase();
     if (p.includes('youtube')) {
@@ -600,7 +610,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         <section className="riot-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             {activeProfile.avatarUrl ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={activeProfile.avatarUrl}
                 alt={activeProfile.name}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 shadow-lg"
@@ -1211,7 +1221,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         className="shrink-0 cursor-pointer hover:scale-105 transition-transform"
                       >
                         {activeTournament.winnerLogo ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={activeTournament.winnerLogo}
                             alt={activeTournament.winner}
                             className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#38bdf8]/50"
@@ -1679,7 +1689,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         {m.team1}
                       </bdi>
                       {m.team1Logo ? (
-                        <img src={m.team1Logo} alt={m.team1} className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
+                        <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
                       ) : (
                         <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                           {m.team1.slice(0, 2).toUpperCase()}
@@ -1722,7 +1732,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {/* Team 2 */}
                     <div className="flex-1 flex items-center justify-start gap-1.5 sm:gap-2.5 min-w-0 text-start">
                       {m.team2Logo ? (
-                        <img src={m.team2Logo} alt={m.team2} className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
+                        <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain shrink-0" />
                       ) : (
                         <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                           {m.team2.slice(0, 2).toUpperCase()}
@@ -1808,7 +1818,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   >
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                       {selectedMatch.team1Logo ? (
-                        <img src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
+                        <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
                       ) : (
                         <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                           {selectedMatch.team1.slice(0, 2).toUpperCase()}
@@ -1829,7 +1839,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                       {selectedMatch.team2Logo ? (
-                        <img src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
+                        <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
                       ) : (
                         <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                           {selectedMatch.team2.slice(0, 2).toUpperCase()}
@@ -1871,7 +1881,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           return (
             <div
               key={creator.id}
-              className="cv-auto riot-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative"
+              className="cv-auto riot-card p-4 ps-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative"
             >
               <a
                 href={profileHref}
@@ -1887,11 +1897,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     alt={creator.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-16 h-16 rounded-xl object-cover shrink-0"
+                    className="w-16 h-16 rounded-xl object-cover shrink-0 ms-0.5"
                   />
                 ) : (
                   <div
-                    className="w-16 h-16 rounded-xl flex items-center justify-center font-display font-semibold text-base shrink-0 border"
+                    className="w-16 h-16 rounded-xl flex items-center justify-center font-display font-semibold text-base shrink-0 border ms-0.5"
                     style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--brand-gold)' }}
                   >
                     {creator.name.slice(0, 2).toUpperCase()}
@@ -1921,8 +1931,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </a>
 
               <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0" style={{ borderColor: 'var(--border-subtle)' }}>
-                <div className="flex items-center justify-center gap-1.5 w-[84px] shrink-0">
-                  {creator.platforms.map((p, idx) => (
+                <div className="flex items-center justify-start gap-1.5 w-[84px] shrink-0">
+                  {sortPlatforms(creator.platforms).map((p, idx) => (
                     <span key={idx} className="inline-flex items-center justify-center w-4 h-4 shrink-0" title={p.platform}>
                       {getPlatformIcon(p.platform)}
                     </span>
