@@ -231,7 +231,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       const found = TOURNAMENTS_DATA.find((t) => t.id === parts[3]);
       if (found) return found.id;
     }
-    return TOURNAMENTS_DATA[0]?.id || '';
+    // No tournament in the route: the list stands alone, nothing is preselected.
+    return '';
   });
   const [activeProfile, setActiveProfile] = useState<ActiveTeamProfile | null>(() => {
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
