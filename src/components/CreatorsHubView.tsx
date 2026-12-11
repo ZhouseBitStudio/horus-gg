@@ -45,7 +45,7 @@ const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => 
   return (
     <span className="shrink-0 inline-flex items-center justify-center" style={{ width: 18, height: 18 }}>
       {showLogo ? (
-        <img src={logo} alt={name} className="w-[18px] h-[18px] object-contain" onError={() => setFailed(true)} />
+        <img loading="lazy" decoding="async" src={logo} alt={name} className="w-[18px] h-[18px] object-contain" onError={() => setFailed(true)} />
       ) : (
         <span
           className="inline-flex items-center justify-center rounded-full text-[8px] font-bold leading-none tracking-tight"
@@ -631,7 +631,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         <section className="riot-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             {activeProfile.avatarUrl ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={activeProfile.avatarUrl}
                 alt={activeProfile.name}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 shadow-lg"
@@ -1204,7 +1204,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         className="shrink-0 cursor-pointer hover:scale-105 transition-transform"
                       >
                         {activeTournament.winnerLogo ? (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={activeTournament.winnerLogo}
                             alt={activeTournament.winner}
                             className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#38bdf8]/50"
@@ -1798,7 +1798,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   >
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                       {selectedMatch.team1Logo ? (
-                        <img src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
+                        <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
                       ) : (
                         <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                           {selectedMatch.team1.slice(0, 2).toUpperCase()}
@@ -1819,7 +1819,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                       {selectedMatch.team2Logo ? (
-                        <img src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
+                        <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
                       ) : (
                         <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                           {selectedMatch.team2.slice(0, 2).toUpperCase()}
