@@ -18,6 +18,7 @@ import {
   fetchAllValorantAgents,
   fetchLatestDDragonVersion,
   fetchTwitchLiveStreams,
+  fetchKickLiveStreams,
 } from './services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from './types';
 
@@ -145,6 +146,7 @@ export function App() {
   const [allAgents, setAllAgents] = useState<ValorantApiAgent[]>([]);
   const [loadingAgents, setLoadingAgents] = useState(true);
   const [liveTwitchMap, setLiveTwitchMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
+  const [liveKickMap, setLiveKickMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
   const [syncNonce, setSyncNonce] = useState(0);
   const [lastSyncedAt, setLastSyncedAt] = useState<string>(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
 
@@ -194,6 +196,15 @@ export function App() {
     fetchTwitchLiveStreams().then((tw) => {
       if (!active) return;
       setLiveTwitchMap(tw.liveMap);
+    });
+
+    // Kick channels are checked the same way, so a creator live on either platform lights up.
+    const kickSlugs = allCreators
+      .flatMap((c) => c.platforms.filter((p) => p.platform === 'Kick').map((p) => p.url.split('kick.com/')[1]?.split(/[/?#]/)[0] || ''))
+      .filter(Boolean);
+    fetchKickLiveStreams(kickSlugs).then((map) => {
+      if (!active) return;
+      setLiveKickMap(map);
     });
 
     setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
@@ -709,6 +720,7 @@ export function App() {
             creators={filteredCreators}
             searchQuery={searchQuery}
             liveTwitchMap={liveTwitchMap}
+            liveKickMap={liveKickMap}
             lastSyncedAt={lastSyncedAt}
             onManualSync={() => setSyncNonce((n) => n + 1)}
             onAddCreator={handleAddCreator}
@@ -726,6 +738,7 @@ export function App() {
             creators={filteredCreators}
             searchQuery={searchQuery}
             liveTwitchMap={liveTwitchMap}
+            liveKickMap={liveKickMap}
             lastSyncedAt={lastSyncedAt}
             onManualSync={() => setSyncNonce((n) => n + 1)}
             onAddCreator={handleAddCreator}
