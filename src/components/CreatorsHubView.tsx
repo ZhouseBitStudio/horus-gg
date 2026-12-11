@@ -938,7 +938,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             placeholder={
               mainTab === 'tournaments'
                 ? lang === 'ar'
-                  ? 'ابحث عن بطولة، فريق، أو لاعب (مثل Anubis أو Faker أو T1)...'
+                  ? 'ابحث عن بطولة، أو فريق، أو لاعب...'
                   : 'Search tournament, team, or player (e.g. Anubis, Faker, T1)...'
                 : mainTab === 'matches'
                   ? lang === 'ar'
