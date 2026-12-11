@@ -659,7 +659,8 @@ async function handleYouTubeLive(url: URL, env: Env): Promise<Response> {
     .filter((h) => /^[A-Za-z0-9._-]{2,40}$/.test(h))
     .slice(0, 20);
 
-  if (env.YOUTUBE_API_KEY) {
+  const forcePage = url.searchParams.get('source') === 'page';
+  if (env.YOUTUBE_API_KEY && !forcePage) {
     const api = await youtubeApiLiveMap(handles, env.YOUTUBE_API_KEY);
     if (api) return jsonResponse({ configured: true, source: 'data-api', liveMap: api }, 'public, max-age=120');
   }
