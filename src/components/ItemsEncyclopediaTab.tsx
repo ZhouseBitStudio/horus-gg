@@ -764,13 +764,13 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar' ? 'الخصائص' : 'Stats'}
               </div>
-              <div className="ui-card overflow-hidden grid grid-cols-1 sm:grid-cols-2">
+              <div className="ui-card overflow-hidden max-w-md">
                 {selectedItem.stats.map((st, idx) => {
                   const { value, label } = splitStatChip(st);
                   return (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-3 px-3 py-2 border-b sm:odd:border-e"
+                      className="flex items-center justify-between gap-4 px-3 py-2 border-b last:border-b-0"
                       style={{ borderColor: 'var(--border-subtle)' }}
                     >
                       <span
@@ -1280,8 +1280,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <span style={{ color: 'var(--text-primary)' }}>{itemsList.length}</span>{' '}
             {lang === 'ar' ? 'أداة' : 'items'}
           </span>
-          <span style={{ color: 'var(--border-subtle)' }}>|</span>
-          <span>{lang === 'ar' ? `باتش ${liveVersion}` : `Patch ${liveVersion}`}</span>
           <span style={{ color: 'var(--border-subtle)' }}>|</span>
           <span>
             {lang === 'ar' ? 'مرتبة حسب: ' : 'Sorted by: '}
