@@ -213,7 +213,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       ? 'ابحث عن بطل، أداة، صانع محتوى، أو بطولة...'
                       : 'Search champion, item, creator, or tournament...'
                   }
-                  className="w-full min-h-[48px] py-3.5 ps-11 pe-4 rounded-xl backdrop-blur-md border text-sm sm:text-base outline-none focus:border-[#3b82f6] transition-colors"
+                  className="w-full min-h-[46px] py-3 ps-11 pe-4 rounded-md backdrop-blur-md border text-sm sm:text-base outline-none focus:border-[#3b82f6] transition-colors"
                   style={
                     theme === 'light'
                       ? {
@@ -374,25 +374,24 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     onNavigate(g.id);
                   }
                 }}
-                className="group relative min-h-[260px] rounded-xl overflow-hidden text-start cursor-pointer border border-white/10"
-                style={{ backgroundColor: '#121620' }}
+                className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer border"
+                style={{ backgroundColor: '#0b0e14', borderColor: 'var(--border-subtle)' }}
               >
                 <img
                   src={g.img}
                   alt={g.titleEn}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-75 group-hover:scale-105 transition-transform duration-500"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06080d] via-[#06080d]/55 to-transparent" />
-                <div className="relative z-10 h-full p-6 flex flex-col justify-between gap-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
+                <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
                   <div className="flex items-center justify-between">
                     <span
-                      className="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-black/60 backdrop-blur-md"
-                      style={{ color: g.accent }}
+                      className="eyebrow-label uppercase text-slate-300"
                     >
                       {g.tag}
                     </span>
-                    <ArrowIcon className="w-5 h-5 text-white/75 group-hover:text-white transition-colors" />
+                    <ArrowIcon className="w-4 h-4 text-slate-300 group-hover:text-white transition-colors" />
                   </div>
                   <div className="space-y-3">
                     <div>
@@ -510,13 +509,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#3b82f6]">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
                   <GitBranch className="w-4 h-4" />
                   <span>{lang === 'ar' ? 'الأدوات' : 'Items'}</span>
                 </span>
-                <ArrowIcon className="w-5 h-5 text-[#3b82f6]" />
+                <ArrowIcon className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
               </div>
-              <h3 className="text-lg font-black">
+              <h3 className="text-base font-semibold">
                 {lang === 'ar' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -545,13 +544,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-extrabold text-[#a78bfa]">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--brand-gold)' }}>
                   <Tv className="w-4 h-4" />
                   <span>{lang === 'ar' ? 'صناع المحتوى' : 'Creators'}</span>
                 </span>
-                <ArrowIcon className="w-5 h-5 text-[#a78bfa]" />
+                <ArrowIcon className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
               </div>
-              <h3 className="text-lg font-black">
+              <h3 className="text-base font-semibold">
                 {lang === 'ar' ? 'أشهر صناع المحتوى وقنواتهم الرسمية' : 'Top Creators & Official Channels'}
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
