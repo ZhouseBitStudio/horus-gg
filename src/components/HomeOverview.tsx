@@ -340,6 +340,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 img: getWildRiftOfficialImage('Gwen') || getDDragonSplash('Gwen', 0),
                 accent: getGameColors('wild-rift', theme).accent,
                 tag: 'MOBILE MOBA',
+                tagAr: 'لعبة موبايل',
               },
               {
                 id: 'lol-pc' as NavSection,
@@ -350,6 +351,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 img: getDDragonSplash('Zaahen', 0),
                 accent: getGameColors('lol-pc', theme).accent,
                 tag: 'PC MOBA',
+                tagAr: 'لعبة حاسوب',
               },
               {
                 id: 'valorant' as NavSection,
@@ -360,6 +362,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 img: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
                 accent: getGameColors('valorant', theme).accent,
                 tag: 'TACTICAL FPS',
+                tagAr: 'تصويب تكتيكي',
               },
             ].map((g) => (
               <div
@@ -389,7 +392,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       className="eyebrow-label uppercase"
                       style={{ color: g.accent }}
                     >
-                      {g.tag}
+                      {lang === 'ar' ? g.tagAr : g.tag}
                     </span>
                     <ArrowIcon className="w-4 h-4 text-slate-300 group-hover:text-white transition-colors" />
                   </div>
@@ -467,7 +470,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <div className="riot-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse" style={{ borderColor: 'var(--border-subtle)' }}>
               {teamsList.map((tm) => {
                 const mainGame = tm.games[0];
-                const gLabel = mainGame === 'valorant' ? 'VALORANT' : mainGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
+                const gLabel = mainGame === 'valorant' ? (lang === 'ar' ? 'فالورانت' : 'VALORANT') : mainGame === 'wild-rift' ? (lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift') : (lang === 'ar' ? 'لول بي سي' : 'LoL PC');
                 return (
                   <a
                     key={tm.id}
