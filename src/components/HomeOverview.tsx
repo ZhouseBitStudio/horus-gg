@@ -290,13 +290,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
         >
           {[
-            { label: lang === 'ar' ? 'مباشر الآن' : 'Live now', value: matchCenter.live.length, accent: '#ef4444', dot: true },
-            { label: lang === 'ar' ? 'قادمة اليوم' : 'Upcoming today', value: matchCenter.upcoming.filter((m) => m.isToday).length, accent: 'var(--text-primary)' },
-            { label: lang === 'ar' ? 'نتائج مسجلة' : 'Results', value: matchCenter.results.length, accent: 'var(--text-secondary)' },
+            { label: lang === 'ar' ? 'مباشر الآن' : 'Live now', value: matchCenter.live.length, accent: '#ef4444', dot: true, filter: 'live' as const },
+            { label: lang === 'ar' ? 'قادمة اليوم' : 'Upcoming today', value: matchCenter.upcoming.filter((m) => m.isToday).length, accent: 'var(--text-primary)', filter: 'upcoming' as const },
+            { label: lang === 'ar' ? 'نتائج مسجلة' : 'Results', value: matchCenter.results.length, accent: 'var(--text-secondary)', filter: 'results' as const },
           ].map((t, i) => (
-            <div
+            <a
               key={t.label}
-              className={`px-3 py-3 sm:px-5 sm:py-4 flex flex-col gap-1.5 ${i > 0 ? 'border-s' : ''}`}
+              href="#/esports/matches"
+              onClick={(e) => {
+                e.preventDefault();
+                window.dispatchEvent(new CustomEvent('horus:open-matches', { detail: t.filter }));
+              }}
+              aria-label={`${t.label} — ${t.value}`}
+              className={`px-3 py-3 sm:px-5 sm:py-4 flex flex-col gap-1.5 cursor-pointer transition-colors hover:bg-white/[0.04] ${i > 0 ? 'border-s' : ''}`}
               style={{ borderColor: 'var(--border-subtle)' }}
             >
               <span
@@ -312,7 +318,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               >
                 {t.value}
               </span>
-            </div>
+            </a>
           ))}
         </section>
 
