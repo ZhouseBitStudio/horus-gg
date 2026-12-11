@@ -20,7 +20,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2900,
     statsAr: ['+55 هجوم (AD)', '+15 اختراق دروع (Armor Pen)', '+15 تسريع مهارات'],
     statsEn: ['+55 Attack Damage', '+15 Armor Penetration', '+15 Ability Haste'],
-    passiveAr: 'Momentum: يجمع سرعة حركة مع المشي، وعند أقصى شحنة يديك +25% سرعة هجوم لأول ضربة.',
+    passiveAr: 'الزخم: يجمع سرعة حركة مع المشي، وعند أقصى شحنة يديك +25% سرعة هجوم لأول ضربة.',
     passiveEn: 'Momentum: Builds Move Speed while moving; max stacks grant +25% Attack Speed on hit.',
   },
   '6692': {
@@ -30,7 +30,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2900,
     statsAr: ['+55 هجوم (AD)', '+20 تسريع مهارات'],
     statsEn: ['+55 Attack Damage', '+20 Ability Haste'],
-    passiveAr: 'Ever Rising Moon: ضربتين متتاليتين في 1.8 ثانية يدوك درع وضرر % من صحة الخصم.',
+    passiveAr: 'القمر الصاعد أبداً: ضربتين متتاليتين في 1.8 ثانية يدوك درع وضرر % من صحة الخصم.',
     passiveEn: 'Ever Rising Moon: 2 hits within 1.8s grant a Shield and deal % max HP bonus damage.',
   },
   '3071': {
@@ -40,7 +40,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3000,
     statsAr: ['+400 صحة (HP)', '+40 هجوم (AD)', '+20 تسريع مهارات'],
     statsEn: ['+400 Max Health', '+40 Attack Damage', '+20 Ability Haste'],
-    passiveAr: 'Sunder: كل ضربة فيزيائية بتقلل دروع الخصم حتى 24% وتديك سرعة حركة.',
+    passiveAr: 'التمزيق: كل ضربة فيزيائية بتقلل دروع الخصم حتى 24% وتديك سرعة حركة.',
     passiveEn: 'Sunder: Physical damage shreds up to 24% Armor and grants Move Speed.',
   },
   '6333': {
@@ -50,7 +50,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3000,
     statsAr: ['+35 هجوم (AD)', '+40 دروع (Armor)', '+15 تسريع مهارات'],
     statsEn: ['+35 Attack Damage', '+40 Armor', '+15 Ability Haste'],
-    passiveAr: 'Cauterize: يحول 30% من الضرر الفيزيائي لضرر تدريجي، والقتل يشفيك 10% من صحتك.',
+    passiveAr: 'الكي: يحول 30% من الضرر الفيزيائي لضرر تدريجي، والقتل يشفيك 10% من صحتك.',
     passiveEn: 'Cauterize: Stores 30% physical damage as bleed; takedowns cleanse it and heal 10% max HP.',
   },
   '3026': {
@@ -60,7 +60,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3400,
     statsAr: ['+40 هجوم (AD)', '+40 دروع (Armor)'],
     statsEn: ['+40 Attack Damage', '+40 Armor'],
-    passiveAr: 'Resurrect: عند الموت، ترجع للحياة بنسبة 50% من الصحة و 30% المانا بعد 4 ثواني.',
+    passiveAr: 'البعث: عند الموت، ترجع للحياة بنسبة 50% من الصحة و 30% المانا بعد 4 ثواني.',
     passiveEn: 'Resurrect: Revives with 50% base HP and 30% Mana on lethal damage.',
   },
   '3078': {
@@ -70,7 +70,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3333,
     statsAr: ['+250 صحة (HP)', '+30 هجوم (AD)', '+30% سرعة هجوم', '+25 تسريع مهارات'],
     statsEn: ['+250 Health', '+30 AD', '+30% Attack Speed', '+25 Ability Haste'],
-    passiveAr: 'Spellblade: بعد أي مهارة، ضربتك العادية الجاية بتعمل 200% ضرر إضافي.',
+    passiveAr: 'نصل السحر: بعد أي مهارة، ضربتك العادية الجاية بتعمل 200% ضرر إضافي.',
     passiveEn: 'Spellblade: Next attack after an ability deals 200% base AD bonus physical damage.',
   },
   '3053': {
@@ -80,7 +80,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3000,
     statsAr: ['+400 صحة (HP)', '+50% Base AD'],
     statsEn: ['+400 Health', '+50% Base AD'],
-    passiveAr: 'Lifeline: لما دمك ينزل تحت 35%، تاخد درع ضخم وحجم أكبر ومقاومة التقييد.',
+    passiveAr: 'خط النجاة: لما دمك ينزل تحت 35%، تاخد درع ضخم وحجم أكبر ومقاومة التقييد.',
     passiveEn: 'Lifeline: Grants a massive decaying shield and Tenacity below 35% HP.',
   },
   '3153': {
@@ -90,7 +90,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3200,
     statsAr: ['+20 هجوم (AD)', '+35% سرعة هجوم', '+10% Physical Vamp'],
     statsEn: ['+20 AD', '+35% Attack Speed', '+10% Physical Vamp'],
-    passiveAr: 'Ruined Strikes: ضرباتك تلحق ضرر نسبة % من صحة الخصم الحالي وتسرق سرعة حركته.',
+    passiveAr: 'ضربات الخراب: ضرباتك تلحق ضرر نسبة % من صحة الخصم الحالي وتسرق سرعة حركته.',
     passiveEn: 'Ruined Strikes: Attacks deal % current HP bonus damage and steal Move Speed.',
   },
   '3031': {
@@ -100,7 +100,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3400,
     statsAr: ['+55 هجوم (AD)', '+25% نسبة كريت'],
     statsEn: ['+55 Attack Damage', '+25% Critical Rate'],
-    passiveAr: 'Infinity: يزود ضرر ضربات الضربة الحاسمة بنسبة كبيرة.',
+    passiveAr: 'اللانهاية: يزود ضرر ضربات الضربة الحاسمة بنسبة كبيرة.',
     passiveEn: 'Infinity: Amplifies Critical Strike bonus damage.',
   },
   '3095': {
@@ -110,7 +110,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2900,
     statsAr: ['+40 هجوم (AD)', '+20% سرعة هجوم', '+25% كريت'],
     statsEn: ['+40 AD', '+20% Attack Speed', '+25% Crit Rate'],
-    passiveAr: 'Paralyze: الضربة المشحونة بتعمل ضرر سحري وتبطأ الخصم وتزود سرعتك.',
+    passiveAr: 'الشلل: الضربة المشحونة بتعمل ضرر سحري وتبطأ الخصم وتزود سرعتك.',
     passiveEn: 'Paralyze: Energized attacks deal bonus magic damage and slow enemies.',
   },
   '3085': {
@@ -130,7 +130,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3000,
     statsAr: ['+50 هجوم (AD)', '+25% كريت', '+10% Physical Vamp'],
     statsEn: ['+50 AD', '+25% Crit Rate', '+10% Physical Vamp'],
-    passiveAr: 'Bloodsworn: يديك سرعة هجوم وقوة الهجوم إضافيين طول ما دمك فوق 50%.',
+    passiveAr: 'قسم الدم: يديك سرعة هجوم وقوة الهجوم إضافيين طول ما دمك فوق 50%.',
     passiveEn: 'Bloodsworn: Grants bonus AD and Attack Speed while above 50% HP.',
   },
   '6655': {
@@ -140,7 +140,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3000,
     statsAr: ['+85 قوة سحر (AP)', '+300 مانا', '+20 تسريع مهارات'],
     statsEn: ['+85 Ability Power', '+300 Mana', '+20 Ability Haste'],
-    passiveAr: 'Discordic Echo: لما تشحن 100 نقطة، أول مهارة بتفجر ضرر سحري جماعي.',
+    passiveAr: 'صدى الفوضى: لما تشحن 100 نقطة، أول مهارة بتفجر ضرر سحري جماعي.',
     passiveEn: 'Discordic Echo: At 100 charges, next ability explodes for AoE magic damage.',
   },
   '4645': {
@@ -150,7 +150,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2900,
     statsAr: ['+85 قوة سحر (AP)', '+15 اختراق سحر', '+5% سرعة حركة'],
     statsEn: ['+85 AP', '+15 Magic Pen', '+5% Move Speed'],
-    passiveAr: 'Inevitable Demise: مهاراتك بتعمل ضربة حاسمة ضد الأعداء اللي دمهم أقل من 35%!',
+    passiveAr: 'النهاية المحتومة: مهاراتك بتعمل ضربة حاسمة ضد الأعداء اللي دمهم أقل من 35%!',
     passiveEn: 'Inevitable Demise: Abilities critically strike enemies below 35% HP.',
   },
   '3089': {
@@ -160,7 +160,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3400,
     statsAr: ['+100 قوة سحر (AP)', '+7% اختراق سحر'],
     statsEn: ['+100 Ability Power', '+7% Magic Pen'],
-    passiveAr: 'Overkill: يزود إجمالي قوة المهارات بتاعك بنسبة 20% إلى 45% حسب المستوى.',
+    passiveAr: 'القتل المفرط: يزود إجمالي قوة المهارات بتاعك بنسبة 20% إلى 45% حسب المستوى.',
     passiveEn: 'Overkill: Increases total Ability Power by 20%–45%.',
   },
   '4644': {
@@ -170,7 +170,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 3000,
     statsAr: ['+60 قوة سحر (AP)', '+200 مانا', '+20 تسريع مهارات'],
     statsEn: ['+60 AP', '+200 Mana', '+20 Ability Haste'],
-    passiveAr: 'Safeguard: يديك درع مهارات يصد أول ضربة أو مهارة من الخصم.',
+    passiveAr: 'الحماية: يديك درع مهارات يصد أول ضربة أو مهارة من الخصم.',
     passiveEn: 'Safeguard: Grants a Spell Shield blocking the next enemy ability.',
   },
   '3165': {
@@ -180,7 +180,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2600,
     statsAr: ['+70 قوة سحر (AP)', '+200 صحة (HP)', '+20 تسريع مهارات'],
     statsEn: ['+70 AP', '+200 Health', '+20 Ability Haste'],
-    passiveAr: 'Affliction: يقلل شفاء الخصم بنسبة 40%–60% (جروح بالغة).',
+    passiveAr: 'البلاء: يقلل شفاء الخصم بنسبة 40%–60% (جروح بالغة).',
     passiveEn: 'Affliction: Applies Grievous Wounds reducing enemy healing.',
   },
   '3068': {
@@ -190,7 +190,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2900,
     statsAr: ['+500 صحة (HP)', '+15 تسريع مهارات'],
     statsEn: ['+500 Health', '+15 Ability Haste'],
-    passiveAr: 'Immolate: يحرق الأعداء اللي حواليك باستمرار بضرر سحري.',
+    passiveAr: 'الإحراق: يحرق الأعداء اللي حواليك باستمرار بضرر سحري.',
     passiveEn: 'Immolate: Constantly burns nearby enemies for magic damage.',
   },
   '3084': {
@@ -200,7 +200,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2800,
     statsAr: ['+700 صحة (HP)', '+20 تسريع مهارات'],
     statsEn: ['+700 Health', '+20 Ability Haste'],
-    passiveAr: 'Colossal Consumption: ضربة مشحونة بتزودلك أقصى صحة للأبد طول المباراة.',
+    passiveAr: 'الالتهام الجبار: ضربة مشحونة بتزودلك أقصى صحة للأبد طول المباراة.',
     passiveEn: 'Colossal Consumption: Charged attacks permanently grant bonus Max Health.',
   },
   '3075': {
@@ -210,7 +210,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2700,
     statsAr: ['+200 صحة (HP)', '+75 دروع (Armor)'],
     statsEn: ['+200 Health', '+75 Armor'],
-    passiveAr: 'Thorns: يعكس ضرر على اللي يضربك ويطبق مضاد الشفاء.',
+    passiveAr: 'الأشواك: يعكس ضرر على اللي يضربك ويطبق مضاد الشفاء.',
     passiveEn: 'Thorns: Reflects damage and applies Grievous Wounds.',
   },
   '3065': {
@@ -220,7 +220,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2800,
     statsAr: ['+350 صحة (HP)', '+50 مقاومة سحر (MR)', '+20 تسريع مهارات'],
     statsEn: ['+350 Health', '+50 Magic Resist', '+20 Ability Haste'],
-    passiveAr: 'Blessed: يزود كل الشفاء والدرع اللي بيجيلك بنسبة 30%.',
+    passiveAr: 'البركة: يزود كل الشفاء والدرع اللي بيجيلك بنسبة 30%.',
     passiveEn: 'Blessed: Increases all healing and shielding received by 30%.',
   },
   '3742': {
@@ -230,7 +230,7 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
     gold: 2800,
     statsAr: ['+250 صحة (HP)', '+50 دروع (Armor)', '+5% سرعة حركة'],
     statsEn: ['+250 Health', '+50 Armor', '+5% Move Speed'],
-    passiveAr: 'Momentum: يجمع سرعة حركة وأول ضربة تبطأ الخصم.',
+    passiveAr: 'الزخم: يجمع سرعة حركة وأول ضربة تبطأ الخصم.',
     passiveEn: 'Momentum: Builds Move Speed and slows on your next attack.',
   },
   '1036': {
