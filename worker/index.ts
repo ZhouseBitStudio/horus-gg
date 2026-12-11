@@ -517,6 +517,41 @@ async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
   }
 }
 
+// Twitch's own channel page carries "isLiveBroadcast":true while the streamer is
+// live and nothing when offline, so live status works without the Twitch API keys
+// the /api/twitch-live route needs. Absent means offline, never the reverse.
+async function handleTwitchLiveOpen(url: URL): Promise<Response> {
+  const slugs = (url.searchParams.get('slugs') || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => /^[a-z0-9_]{2,30}$/.test(s))
+    .slice(0, 40);
+  const liveMap: Record<string, { viewerCount: number; platform: 'Twitch' }> = {};
+  await Promise.all(
+    slugs.map(async (slug) => {
+      try {
+        const res = await fetch(`https://www.twitch.tv/${slug}`, {
+          headers: {
+            'User-Agent':
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+            'Accept-Language': 'en-US,en;q=0.9',
+          },
+          cf: { cacheEverything: true, cacheTtl: 180 },
+          signal: AbortSignal.timeout(7000),
+        });
+        if (!res.ok) return;
+        const html = await res.text();
+        if (!html.includes('"isLiveBroadcast":true')) return;
+        const viewers = /"viewersCount":(\d+)/.exec(html);
+        liveMap[slug] = { viewerCount: viewers ? Number(viewers[1]) : 0, platform: 'Twitch' };
+      } catch {
+        // one dead channel must not blank the map
+      }
+    })
+  );
+  return jsonResponse({ configured: true, liveMap }, 'public, max-age=180');
+}
+
 // YouTube has no key-free status endpoint, but a channel's /live page is served
 // straight from the player: a live channel's page carries "isLive":true next to
 // the "watching now" viewer label, and an offline channel's page carries neither.
@@ -997,6 +1032,7 @@ export default {
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
     if (pathname === '/api/kick-live') return withSecurityHeaders(await handleKickLive(url));
+    if (pathname === '/api/twitch-live-open') return withSecurityHeaders(await handleTwitchLiveOpen(url));
     if (pathname === '/api/youtube-live') return withSecurityHeaders(await handleYouTubeLive(url));
     if (pathname === '/api/wr-items') return withSecurityHeaders(await handleWrItems());
 
