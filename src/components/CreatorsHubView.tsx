@@ -43,19 +43,14 @@ const TeamMark: React.FC<{ logo?: string; name: string }> = ({ logo, name }) => 
     .toUpperCase();
   const showLogo = Boolean(logo) && !failed;
   return (
-    <span
-      className="relative shrink-0 inline-flex items-center justify-center rounded-[2px] overflow-hidden"
-      style={{ width: 20, height: 20, backgroundColor: 'rgba(127,127,127,0.12)', border: '1px solid var(--border-subtle)' }}
-    >
+    <span className="shrink-0 inline-flex items-center justify-center" style={{ width: 18, height: 18 }}>
       {showLogo ? (
-        <img
-          src={logo}
-          alt={name}
-          className="w-[16px] h-[16px] object-contain"
-          onError={() => setFailed(true)}
-        />
+        <img src={logo} alt={name} className="w-[18px] h-[18px] object-contain" onError={() => setFailed(true)} />
       ) : (
-        <span className="text-[9px] font-bold leading-none" style={{ color: 'var(--text-secondary)' }}>
+        <span
+          className="inline-flex items-center justify-center rounded-[3px] text-[9px] font-bold leading-none"
+          style={{ width: 18, height: 18, backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+        >
           {initials || '?'}
         </span>
       )}
@@ -1038,14 +1033,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           ] as const
         ).map((g) => {
           const active = !(mode === 'streamers' && streamersShowAll) && gameFilter === g.id;
-          const countLabel =
-            mode === 'streamers'
-              ? lang === 'ar'
-                ? `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} صانع بث`
-                : `${creators.filter((c) => c.kind !== 'team' && c.games.includes(g.id)).length} creators`
-              : lang === 'ar'
-                ? `${g.totalTourneys} بطولة`
-                : `${g.totalTourneys} leagues`;
           return (
             <button
               key={g.id}
@@ -1062,13 +1049,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               }}
             >
               <span className="text-[11px] font-semibold uppercase tracking-[0.14em]">{g.title}</span>
-              <span className="text-[10px] tabular-nums">{countLabel}</span>
-              {mode === 'esports' && g.liveMatches > 0 && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-red-500">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                  {g.liveMatches}
-                </span>
-              )}
+              {mode === 'esports' && g.liveMatches > 0 && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
             </button>
           );
         })}
@@ -1658,13 +1639,58 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         const resList = filterList(matchCenter.results);
         const activeList = matchSubTab === 'live' ? liveList : matchSubTab === 'upcoming' ? upList : resList;
 
+        const showUpcoming = matchSubTab === 'live' && liveList.length < 4 && upList.length > 0;
+        const upcomingPreview = showUpcoming ? upList.slice(0, 8) : [];
+
+        const renderRow = (m: EsportsMatchEntry) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => setSelectedMatch(m)}
+            className="w-full py-2.5 text-start cursor-pointer hover:opacity-80 transition-opacity"
+          >
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto_minmax(0,1fr)] items-center gap-x-2 sm:gap-x-2.5">
+              <bdi
+                dir="auto"
+                className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-end ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}
+              >
+                {m.team1}
+              </bdi>
+              <TeamMark logo={m.team1Logo} name={m.team1} />
+              <div className="shrink-0 px-1 sm:px-1.5 text-center">
+                {m.score1 !== undefined && m.score2 !== undefined ? (
+                  <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
+                    {m.score1} <span style={{ color: 'var(--text-secondary)' }}>–</span> {m.score2}
+                  </span>
+                ) : (
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
+                    {lang === 'ar' ? 'ضد' : 'vs'}
+                  </span>
+                )}
+              </div>
+              <TeamMark logo={m.team2Logo} name={m.team2} />
+              <bdi
+                dir="auto"
+                className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}
+              >
+                {m.team2}
+              </bdi>
+            </div>
+            <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
+              {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
+              <bdi dir="auto" className="break-words">{m.event}</bdi>
+              <span className="shrink-0 tabular-nums">{m.timeLabel}</span>
+            </div>
+          </button>
+        );
+
         return (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center gap-5 pb-1 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               {[
-                { id: 'live' as const, ar: `مباشر الآن (${liveList.length})`, en: `Live now (${liveList.length})`, dot: liveList.length > 0 },
-                { id: 'upcoming' as const, ar: `القادمة (${upList.length})`, en: `Upcoming (${upList.length})`, dot: false },
-                { id: 'results' as const, ar: `النتائج السابقة (${resList.length})`, en: `Past results (${resList.length})`, dot: false },
+                { id: 'live' as const, ar: 'مباشر', en: 'Live', dot: liveList.length > 0 },
+                { id: 'upcoming' as const, ar: 'القادمة', en: 'Upcoming', dot: false },
+                { id: 'results' as const, ar: 'النتائج', en: 'Results', dot: false },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -1681,80 +1707,23 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               ))}
             </div>
 
-            {activeList.length === 0 ? (
-              <div className="riot-panel p-10 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-                {matchSubTab === 'live'
-                  ? lang === 'ar'
-                    ? 'لا توجد مباريات مباشرة حالياً — تفقد المباريات القادمة أو النتائج السابقة.'
-                    : 'No live matches right now — check Upcoming or Past Results.'
-                  : lang === 'ar'
-                  ? 'لا توجد مباريات مطابقة للبحث.'
-                  : 'No matches match your filter.'}
-              </div>
-            ) : (
-              <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)', minHeight: activeList.length < 4 ? 'clamp(220px, 34vh, 320px)' : undefined }}>
-                {activeList.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setSelectedMatch(m)}
-                    className="w-full py-2.5 text-start cursor-pointer hover:opacity-80 transition-opacity"
-                  >
-                    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 sm:gap-x-3">
-                      <div className="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0">
-                        <TeamMark logo={m.team1Logo} name={m.team1} />
-                        <bdi
-                          dir="auto"
-                          className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-end ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}
-                        >
-                          {m.team1}
-                        </bdi>
-                      </div>
-                      <div className="shrink-0 px-1.5 sm:px-2.5 text-center">
-                        {m.score1 !== undefined && m.score2 !== undefined ? (
-                          <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
-                            {m.score1} <span style={{ color: 'var(--text-secondary)' }}>–</span> {m.score2}
-                          </span>
-                        ) : (
-                          <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
-                            {lang === 'ar' ? 'ضد' : 'vs'}
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-center justify-start gap-1.5 sm:gap-2 min-w-0">
-                        <bdi
-                          dir="auto"
-                          className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}
-                        >
-                          {m.team2}
-                        </bdi>
-                        <TeamMark logo={m.team2Logo} name={m.team2} />
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
-                      <bdi dir="auto" className="break-words">{m.event}</bdi>
-                      <span className="shrink-0 tabular-nums inline-flex items-center gap-1.5">
-                        {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
-                        {m.timeLabel}
-                      </span>
-                    </div>
-                  </button>
-                ))}
-                {activeList.length < 4 && (
-                  <div className="py-3 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    {matchSubTab === 'live'
-                      ? lang === 'ar'
-                        ? `هذه كل المباريات المباشرة الآن — القادمة فيها ${upList.length} مباراة، والنتائج السابقة ${resList.length}.`
-                        : `That is every live match right now — ${upList.length} upcoming and ${resList.length} past results sit in their own tabs.`
-                      : matchSubTab === 'upcoming'
-                        ? lang === 'ar'
-                          ? `هذه كل المباريات القادمة المتاحة لهذه اللعبة حتى الآن — المباشر الآن ${liveList.length}، والنتائج ${resList.length}.`
-                          : `That is every upcoming match published for this game so far — ${liveList.length} live and ${resList.length} past results sit in their own tabs.`
-                        : lang === 'ar'
-                          ? `هذه كل النتائج المتاحة لهذه اللعبة حتى الآن — المباشر الآن ${liveList.length}، والقادمة ${upList.length}.`
-                          : `That is every result available for this game so far — ${liveList.length} live and ${upList.length} upcoming sit in their own tabs.`}
-                  </div>
-                )}
+            <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+              {activeList.map(renderRow)}
+              {activeList.length === 0 && (
+                <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                  {lang === 'ar' ? 'لا توجد مباريات هنا.' : 'No matches here.'}
+                </div>
+              )}
+            </div>
+
+            {showUpcoming && (
+              <div className="pt-1">
+                <div className="eyebrow-label pb-1.5" style={{ color: 'var(--text-secondary)' }}>
+                  {lang === 'ar' ? 'القادمة' : 'Upcoming'}
+                </div>
+                <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+                  {upcomingPreview.map(renderRow)}
+                </div>
               </div>
             )}
 
