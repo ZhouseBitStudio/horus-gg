@@ -304,3 +304,21 @@ h3, h4 {
   border-radius: var(--r-lg);
   padding: var(--card-pad);
 }
+
+/* Damage-type tokens inside item and ability descriptions */
+.dmg-chip {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.dmg-magic { color: #7c3aed; background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); }
+.dmg-true { color: #0f172a; background: #f1f5f9; border-color: #cbd5e1; }
+.dmg-phys { color: #c2410c; background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.35); }
+.dmg-crit { color: #b91c1c; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); }
+[data-theme='dark'] .dmg-magic { color: #c4b5fd; background: rgba(196, 181, 253, 0.14); border-color: rgba(196, 181, 253, 0.32); }
+[data-theme='dark'] .dmg-true { color: #ffffff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+[data-theme='dark'] .dmg-phys { color: #fb923c; background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.32); }
+[data-theme='dark'] .dmg-crit { color: #f87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.32); }
