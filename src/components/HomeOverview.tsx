@@ -354,7 +354,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
             {[
               {
                 id: 'wild-rift' as NavSection,
@@ -386,7 +386,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 accent: getGameColors('valorant', theme).accent,
                 tag: 'TACTICAL FPS',
               },
-            ].map((g, gi) => (
+            ].map((g) => (
               <div
                 key={g.id}
                 onClick={() => onNavigate(g.id)}
@@ -398,7 +398,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     onNavigate(g.id);
                   }
                 }}
-                className={`group relative min-h-[230px] sm:min-h-[260px] md:min-h-0 rounded-[2px] overflow-hidden text-start cursor-pointer ${gi === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+                className="group relative min-h-[200px] sm:min-h-[240px] rounded-[2px] overflow-hidden text-start cursor-pointer"
                 style={{ backgroundColor: '#0f131a', borderColor: 'var(--border-subtle)' }}
               >
                 <img
@@ -421,48 +421,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <div className="space-y-3">
                     <div>
                       <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white leading-none">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
-                      {gi === 0 && (
-                        <p className="text-xs sm:text-sm text-slate-200 mt-1 max-w-[46ch]">{lang === 'ar' ? g.subAr : g.subEn}</p>
-                      )}
-                    </div>
-                    {/* Inline links: only the featured tile carries them; the two compact tiles stay to tag + title */}
-                    <div className={`${gi === 0 ? 'flex' : 'hidden'} flex-wrap items-center gap-x-3 gap-y-1 pt-2 border-t border-white/10 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-300`}>
-                      {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              window.location.hash = `#/items/${g.id}`;
-                            }}
-                            className="hover:text-white hover:underline cursor-pointer transition-colors"
-                          >
-                            {lang === 'ar' ? 'الأدوات' : 'Items'}
-                          </button>
-                          <span className="text-white/30">•</span>
-                        </>
-                      )}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.location.hash = `#/esports/tournaments/${g.id}`;
-                        }}
-                        className="hover:text-white hover:underline cursor-pointer transition-colors"
-                      >
-                        {lang === 'ar' ? 'البطولات والفرق' : 'Esports'}
-                      </button>
-                      <span className="text-white/30">•</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.location.hash = `#/streamers/${g.id}`;
-                        }}
-                        className="hover:text-white hover:underline cursor-pointer transition-colors"
-                      >
-                        {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
-                      </button>
+                      <p className="text-xs sm:text-sm text-slate-200 mt-1 max-w-[46ch]">{lang === 'ar' ? g.subAr : g.subEn}</p>
                     </div>
                   </div>
                 </div>
