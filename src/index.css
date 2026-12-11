@@ -24,12 +24,13 @@
   --section-gap: 28px;
   --card-pad: 16px;
   --row-gap: 12px;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
+  --r-sm: 5px;
+  --r-md: 7px;
+  --r-lg: 10px;
+  --r-data: 2px;
   --r-pill: 999px;
-  --fs-h1: clamp(1.5rem, 1.12rem + 1.6vw, 2.25rem);
-  --fs-h2: clamp(1.125rem, 1.02rem + 0.62vw, 1.5rem);
+  --fs-h1: clamp(1.65rem, 1.12rem + 2.1vw, 2.75rem);
+  --fs-h2: clamp(1.25rem, 1.04rem + 0.85vw, 1.75rem);
   --fs-h3: clamp(1rem, 0.96rem + 0.3vw, 1.1875rem);
   --fs-body: 0.9375rem;
   --fs-sm: 0.8125rem;
@@ -279,9 +280,9 @@ h3, h4 {
 
 .section-head__title {
   font-size: var(--fs-h2);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 800;
   margin: 0;
 }
 
@@ -294,7 +295,7 @@ h3, h4 {
 .ui-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--r-md);
+  border-radius: var(--r-data);
 }
 
 .ui-panel {
