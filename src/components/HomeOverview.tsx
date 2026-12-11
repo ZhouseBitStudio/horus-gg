@@ -120,6 +120,23 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     return picked.slice(0, 3);
   }, [liveTournaments, homeTourneyTab, lang]);
 
+  // The three stat tiles must agree with the page they open: the matches section
+  // remembers one game (horus_game_esports), so the counts are taken for that game.
+  const statTiles = useMemo(() => {
+    let g: 'wild-rift' | 'lol-pc' | 'valorant' = 'lol-pc';
+    try {
+      const saved = localStorage.getItem('horus_game_esports');
+      if (saved === 'wild-rift' || saved === 'lol-pc' || saved === 'valorant') g = saved;
+    } catch {
+      // ignore
+    }
+    return [
+      { label: lang === 'ar' ? 'مباشر الآن' : 'Live now', value: matchCenter.live.filter((m) => m.game === g).length, accent: '#ef4444', dot: true, filter: 'live' as const },
+      { label: lang === 'ar' ? 'قادمة' : 'Upcoming', value: matchCenter.upcoming.filter((m) => m.game === g).length, accent: 'var(--text-primary)', filter: 'upcoming' as const },
+      { label: lang === 'ar' ? 'نتائج مسجلة' : 'Results', value: matchCenter.results.filter((m) => m.game === g).length, accent: 'var(--text-secondary)', filter: 'results' as const },
+    ];
+  }, [matchCenter, lang]);
+
   const homeMatches = useMemo(() => {
     const todayUpcoming = matchCenter.upcoming.filter((m) => m.isToday);
     return [...matchCenter.live, ...todayUpcoming];
@@ -289,11 +306,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           style={{ borderColor: 'var(--border-strong)' }}
           aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
         >
-          {[
-            { label: lang === 'ar' ? 'مباشر الآن' : 'Live now', value: matchCenter.live.length, accent: '#ef4444', dot: true, filter: 'live' as const },
-            { label: lang === 'ar' ? 'قادمة اليوم' : 'Upcoming today', value: matchCenter.upcoming.filter((m) => m.isToday).length, accent: 'var(--text-primary)', filter: 'upcoming' as const },
-            { label: lang === 'ar' ? 'نتائج مسجلة' : 'Results', value: matchCenter.results.length, accent: 'var(--text-secondary)', filter: 'results' as const },
-          ].map((t, i) => (
+          {statTiles.map((t, i) => (
             <a
               key={t.label}
               href="#/esports/matches"
