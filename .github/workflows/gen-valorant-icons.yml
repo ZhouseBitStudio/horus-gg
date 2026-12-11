@@ -14,17 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install imagemagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
       - name: Fetch and resize agent icons
         run: |
           set -e
+          CONV=$(command -v magick || command -v convert)
+          echo "using $CONV"
           mkdir -p public/agents
           curl -s "https://valorant-api.com/v1/agents?isPlayableCharacter=true" -o /tmp/agents.json
           jq -r '.data[] | "\(.uuid) \(.displayIcon)"' /tmp/agents.json | while read -r uuid icon; do
             [ -z "$icon" ] && continue
             curl -s "$icon" -o /tmp/agent.png
-            convert /tmp/agent.png -resize 240x -quality 82 "public/agents/$uuid.webp"
+            "$CONV" /tmp/agent.png -resize 240x -quality 82 "public/agents/$uuid.webp"
           done
-          ls -la public/agents | head -5
+          ls public/agents | wc -l
           du -sh public/agents
       - name: Commit icons
         run: |
