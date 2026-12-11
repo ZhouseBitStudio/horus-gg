@@ -663,7 +663,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {homeSpotlight.map((m, idx) => (
                   <div
                     key={m.id}
-                    className="py-2.5"
+                    className="py-3"
                     style={{ borderTop: idx === 0 ? 'none' : '1px solid var(--border-subtle)' }}
                   >
                     <div className="flex items-center gap-3">
@@ -675,37 +675,37 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       </span>
                       <div className="flex-1 flex items-center justify-between gap-2 min-w-0">
                         <div className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end">
-                          <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
+                          <span className={`font-black text-base sm:text-lg break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team1}
                           </span>
                           {m.team1Logo ? (
-                            <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-6 h-6 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+                            <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
                           ) : (
-                            <span className="w-6 h-6 shrink-0 text-[9px] font-black flex items-center justify-center opacity-60">
+                            <span className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 text-[10px] font-black flex items-center justify-center opacity-60">
                               {m.team1.slice(0, 2).toUpperCase()}
                             </span>
                           )}
                         </div>
-                        <div className="shrink-0 min-w-[44px] text-center font-display font-black text-base tracking-wider">
+                        <div className="shrink-0 min-w-[64px] text-center font-display font-black text-xl sm:text-2xl tracking-wide">
                           {m.score1 !== undefined && m.score2 !== undefined ? (
                             <span>
                               {m.score1} <span className="text-zinc-500">-</span> {m.score2}
                             </span>
                           ) : (
-                            <span className="text-[10px] font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                            <span className="text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
                               {lang === 'ar' ? 'ضد' : 'VS'}
                             </span>
                           )}
                         </div>
                         <div className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start">
                           {m.team2Logo ? (
-                            <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-6 h-6 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+                            <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
                           ) : (
-                            <span className="w-6 h-6 shrink-0 text-[9px] font-black flex items-center justify-center opacity-60">
+                            <span className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 text-[10px] font-black flex items-center justify-center opacity-60">
                               {m.team2.slice(0, 2).toUpperCase()}
                             </span>
                           )}
-                          <span className={`font-black text-xs sm:text-sm break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
+                          <span className={`font-black text-base sm:text-lg break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team2}
                           </span>
                         </div>
