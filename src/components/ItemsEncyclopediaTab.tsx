@@ -701,7 +701,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
         {/* Dedicated Item Hero Card */}
         <div
-          className="riot-card p-5 sm:p-7 space-y-6"
+          className="riot-card p-5 sm:p-7 space-y-8"
           style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -745,8 +745,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl"
-                      style={{ backgroundColor: 'var(--bg-muted)' }}
+                      className="flex items-center justify-between gap-2 px-1 py-1.5"
                     >
                       <span
                         className="text-[11px] sm:text-xs font-bold leading-tight"
@@ -775,8 +774,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'بتعمل إيه الأداة دي؟' : 'Item Effect & Passive'}
             </div>
-            <div className="rounded-2xl p-4 sm:p-5" style={{ backgroundColor: 'var(--bg-muted)' }}>
-              <div className="space-y-4 max-w-[66ch]">
+            <div>
+              <div className="space-y-4 max-w-[68ch]">
                 {(selectedItem.passive
                   ? splitPassiveSections(selectedItem.passive)
                   : [
@@ -817,14 +816,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               className="p-4 sm:p-5 rounded-2xl space-y-4"
               style={{ backgroundColor: 'var(--bg-muted)' }}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-extrabold uppercase flex items-center gap-1.5" style={{ color: accent }}>
-                  <GitBranch className="w-4 h-4" />
-                  <span>{lang === 'ar' ? 'مكونات وتطويرات الأداة' : 'Item Components & Upgrades'}</span>
-                </div>
-                <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'اضغط على أي قطعة صغيرة لعرض تفاصيلها هنا' : 'Click any component to preview its details inline'}
-                </span>
+              <div className="text-xs font-extrabold uppercase flex items-center gap-1.5" style={{ color: accent }}>
+                <GitBranch className="w-4 h-4" />
+                <span>{lang === 'ar' ? 'المكونات والتطويرات' : 'Components & Upgrades'}</span>
               </div>
 
               {selectedItem.into.length > 0 && (
