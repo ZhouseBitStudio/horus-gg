@@ -811,15 +811,17 @@ export function App() {
               </div>
             </div>
           </div>
-          <div className="pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="pt-4 border-t space-y-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
             <div>HORUS GG © 2026</div>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-              className="px-4 py-2 min-h-[40px] rounded-md bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-bold cursor-pointer transition-colors"
-            >
-              {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
-            </button>
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
+                className="px-5 py-2 min-h-[40px] rounded-md bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-bold cursor-pointer transition-colors"
+              >
+                {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
+              </button>
+            </div>
           </div>
         </div>
       </footer>
