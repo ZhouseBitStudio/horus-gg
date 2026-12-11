@@ -415,7 +415,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               id: it.itemId || '',
               name: it.name,
               nameAr: it.nameAr,
-              noteAr: `أيتم أساسي (${it.tag || 'Core'})`,
+              noteAr: `أداة أساسية (${it.tag || 'Core'})`,
               noteEn: `Core slot (${it.tag || 'Core'})`,
             })),
             boots: matchedCuratedBuild.boots
