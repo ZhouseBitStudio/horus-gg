@@ -100,6 +100,8 @@ async function handleEsportsTournaments(): Promise<Response> {
     prize?: string;
     thumb?: string;
     url: string;
+    eventId?: string;
+    region?: string;
   }> = [];
 
   try {
@@ -126,6 +128,8 @@ async function handleEsportsTournaments(): Promise<Response> {
         prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
         thumb: seg.thumb,
         url: seg.url_path || 'https://www.vlr.gg/events',
+        eventId: seg.event_id,
+        region: seg.region,
       });
     }
 
@@ -139,6 +143,8 @@ async function handleEsportsTournaments(): Promise<Response> {
         prize: seg.prize && seg.prize !== '$0' ? seg.prize : undefined,
         thumb: seg.thumb,
         url: seg.url_path || 'https://www.vlr.gg/events',
+        eventId: seg.event_id,
+        region: seg.region,
       });
     }
 
@@ -173,6 +179,324 @@ async function handleEsportsTournaments(): Promise<Response> {
   } catch (err) {
     return jsonResponse(
       { ok: false, error: err instanceof Error ? err.message : 'Failed', events: [] },
+      'public, max-age=60'
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Live tournament detail (Riot Esports for LoL PC, VLR.gg for VALORANT)
+// ---------------------------------------------------------------------------
+
+interface TournamentDetailMatch {
+  id: string;
+  state?: string;
+  team1: string;
+  team2: string;
+  code1?: string;
+  code2?: string;
+  logo1?: string;
+  logo2?: string;
+  score1?: number | null;
+  score2?: number | null;
+  winnerIndex?: 1 | 2;
+  date?: string;
+  url?: string;
+}
+
+interface TournamentDetailStanding {
+  rank: number;
+  name: string;
+  code?: string;
+  logo?: string;
+  wins: number | null;
+  losses: number | null;
+}
+
+interface TournamentDetailSection {
+  name: string;
+  standings: TournamentDetailStanding[];
+  matches: TournamentDetailMatch[];
+}
+
+interface TournamentDetailStage {
+  name: string;
+  sections: TournamentDetailSection[];
+}
+
+interface TournamentDetail {
+  game: 'lol-pc' | 'valorant';
+  source: 'lolesports' | 'vlrgg';
+  sourceLabel: string;
+  sourceUrl?: string;
+  title: string;
+  league?: string;
+  region?: string;
+  startDate?: string;
+  endDate?: string;
+  teamCount: number;
+  teams: Array<{ name: string; code?: string; logo?: string }>;
+  stages: TournamentDetailStage[];
+  fetchedAt: string;
+}
+
+// League ids and regions as published by getLeagues on the Riot Esports API.
+const LOL_LEAGUE_META: Record<string, { name: string; region: string }> = {
+  '98767975604431411': { name: 'Worlds', region: 'INTERNATIONAL' },
+  '98767991325878492': { name: 'MSI', region: 'INTERNATIONAL' },
+  '113464388705111224': { name: 'First Stand', region: 'INTERNATIONAL' },
+  '98767991310872058': { name: 'LCK', region: 'KOREA' },
+  '98767991314006698': { name: 'LPL', region: 'CHINA' },
+  '98767991302996019': { name: 'LEC', region: 'EMEA' },
+  '100695891328981122': { name: 'EMEA Masters', region: 'EMEA' },
+  '109545772895506419': { name: 'Arabian League', region: 'EMEA' },
+};
+
+function secureImage(url?: string): string | undefined {
+  if (!url) return undefined;
+  return url.startsWith('http://') ? `https://${url.slice('http://'.length)}` : url;
+}
+
+function prettySlug(slug: string): string {
+  return slug
+    .split('_')
+    .map((part) => (/^\d+$/.test(part) ? part : part.charAt(0).toUpperCase() + part.slice(1)))
+    .join(' ');
+}
+
+function slimLolMatch(match: {
+  id?: string;
+  state?: string;
+  teams?: Array<{
+    name?: string;
+    code?: string;
+    image?: string;
+    result?: { outcome?: string; gameWins?: number };
+  }>;
+}): TournamentDetailMatch {
+  const t1 = match.teams?.[0];
+  const t2 = match.teams?.[1];
+  const w1 = t1?.result?.outcome === 'win';
+  const w2 = t2?.result?.outcome === 'win';
+  return {
+    id: String(match.id || ''),
+    state: match.state,
+    team1: t1?.name || '',
+    team2: t2?.name || '',
+    code1: t1?.code,
+    code2: t2?.code,
+    logo1: secureImage(t1?.image),
+    logo2: secureImage(t2?.image),
+    score1: typeof t1?.result?.gameWins === 'number' ? t1.result.gameWins : null,
+    score2: typeof t2?.result?.gameWins === 'number' ? t2.result.gameWins : null,
+    winnerIndex: w1 ? 1 : w2 ? 2 : undefined,
+  };
+}
+
+async function fetchLolTournamentDetail(leagueId: string, slug: string): Promise<TournamentDetail | null> {
+  if (!leagueId || !slug) return null;
+  const headers = { 'x-api-key': LOL_API_KEY };
+  const listRes = await fetch(
+    `https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${encodeURIComponent(leagueId)}`,
+    { headers, signal: AbortSignal.timeout(6000) }
+  );
+  if (!listRes.ok) return null;
+  const listJson = (await listRes.json()) as {
+    data?: { leagues?: Array<{ tournaments?: Array<{ id?: string; slug?: string; startDate?: string; endDate?: string }> }> };
+  };
+  const tournaments = listJson.data?.leagues?.[0]?.tournaments || [];
+  const tournament = tournaments.find((t) => t.slug === slug);
+  if (!tournament?.id) return null;
+
+  const standingsRes = await fetch(
+    `https://esports-api.lolesports.com/persisted/gw/getStandings?hl=en-US&tournamentId=${encodeURIComponent(tournament.id)}`,
+    { headers, signal: AbortSignal.timeout(6000) }
+  );
+  if (!standingsRes.ok) return null;
+  const standingsJson = (await standingsRes.json()) as {
+    data?: {
+      standings?: Array<{
+        stages?: Array<{
+          name?: string;
+          sections?: Array<{
+            name?: string;
+            rankings?: Array<{
+              ordinal?: number;
+              teams?: Array<{
+                name?: string;
+                code?: string;
+                image?: string;
+                record?: { wins?: number; losses?: number };
+              }>;
+            }>;
+            matches?: Array<Parameters<typeof slimLolMatch>[0]>;
+          }>;
+        }>;
+      }>;
+    };
+  };
+
+  const stages: TournamentDetailStage[] = [];
+  for (const block of standingsJson.data?.standings || []) {
+    for (const stage of block.stages || []) {
+      const sections: TournamentDetailSection[] = (stage.sections || []).map((section) => ({
+        name: section.name || '',
+        standings: (section.rankings || []).flatMap((ranking) =>
+          (ranking.teams || []).map((team) => ({
+            rank: ranking.ordinal ?? 0,
+            name: team.name || '',
+            code: team.code,
+            logo: secureImage(team.image),
+            wins: typeof team.record?.wins === 'number' ? team.record.wins : null,
+            losses: typeof team.record?.losses === 'number' ? team.record.losses : null,
+          }))
+        ),
+        matches: (section.matches || []).map(slimLolMatch),
+      }));
+      stages.push({ name: stage.name || '', sections });
+    }
+  }
+
+  const teamMap = new Map<string, { name: string; code?: string; logo?: string }>();
+  for (const stage of stages) {
+    for (const section of stage.sections) {
+      for (const row of section.standings) {
+        if (row.name) teamMap.set(row.name, { name: row.name, code: row.code, logo: row.logo });
+      }
+      for (const match of section.matches) {
+        if (match.team1) teamMap.set(match.team1, { name: match.team1, code: match.code1, logo: match.logo1 });
+        if (match.team2) teamMap.set(match.team2, { name: match.team2, code: match.code2, logo: match.logo2 });
+      }
+    }
+  }
+
+  const meta = LOL_LEAGUE_META[leagueId];
+  return {
+    game: 'lol-pc',
+    source: 'lolesports',
+    sourceLabel: 'Riot Esports',
+    sourceUrl: 'https://lolesports.com/schedule',
+    title: prettySlug(slug),
+    league: meta?.name,
+    region: meta?.region,
+    startDate: tournament.startDate,
+    endDate: tournament.endDate,
+    teamCount: teamMap.size,
+    teams: [...teamMap.values()],
+    stages,
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
+const VLR_MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+// VLR.gg dates arrive as "Thu, September 24, 2026".
+function parseVlrDate(value?: string): string | undefined {
+  if (!value) return undefined;
+  const match = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/.exec(value);
+  if (!match) return undefined;
+  const monthIndex = VLR_MONTHS.indexOf(match[1].toLowerCase());
+  if (monthIndex < 0) return undefined;
+  return `${match[3]}-${String(monthIndex + 1).padStart(2, '0')}-${match[2].padStart(2, '0')}`;
+}
+
+async function fetchVlrTournamentDetail(eventId: string): Promise<TournamentDetail | null> {
+  if (!eventId) return null;
+  const res = await fetch(`https://vlrggapi.vercel.app/events/matches?event_id=${encodeURIComponent(eventId)}`, {
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) return null;
+  const json = (await res.json()) as {
+    data?: {
+      segments?: Array<{
+        match_id?: string;
+        url?: string;
+        date?: string;
+        status?: string;
+        event_series?: string;
+        team1?: { name?: string; score?: string; is_winner?: boolean };
+        team2?: { name?: string; score?: string; is_winner?: boolean };
+      }>;
+    };
+  };
+  const segments = json.data?.segments || [];
+  if (segments.length === 0) return null;
+
+  const sections = new Map<string, TournamentDetailMatch[]>();
+  const teamSet = new Set<string>();
+  for (const segment of segments) {
+    const series = segment.event_series || 'Bracket';
+    const score1 = Number(segment.team1?.score);
+    const score2 = Number(segment.team2?.score);
+    const entry: TournamentDetailMatch = {
+      id: String(segment.match_id || ''),
+      state: segment.status,
+      team1: segment.team1?.name || '',
+      team2: segment.team2?.name || '',
+      score1: Number.isFinite(score1) ? score1 : null,
+      score2: Number.isFinite(score2) ? score2 : null,
+      winnerIndex: segment.team1?.is_winner ? 1 : segment.team2?.is_winner ? 2 : undefined,
+      date: parseVlrDate(segment.date),
+      url: segment.url,
+    };
+    if (!sections.has(series)) sections.set(series, []);
+    sections.get(series)?.push(entry);
+    if (entry.team1) teamSet.add(entry.team1);
+    if (entry.team2) teamSet.add(entry.team2);
+  }
+
+  const allMatches = [...sections.values()].flat();
+  const dates = allMatches
+    .map((match) => match.date)
+    .filter((date): date is string => Boolean(date))
+    .sort();
+
+  return {
+    game: 'valorant',
+    source: 'vlrgg',
+    sourceLabel: 'VLR.gg',
+    sourceUrl: eventId ? `https://www.vlr.gg/event/${eventId}` : 'https://www.vlr.gg/events',
+    title: '',
+    startDate: dates[0],
+    endDate: dates[dates.length - 1],
+    teamCount: teamSet.size,
+    teams: [...teamSet].map((name) => ({ name })),
+    stages: [
+      {
+        name: 'Bracket',
+        sections: [...sections.entries()].map(([name, matches]) => ({ name, standings: [], matches })),
+      },
+    ],
+    fetchedAt: new Date().toISOString(),
+  };
+}
+
+async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
+  const game = url.searchParams.get('game') || '';
+  try {
+    let detail: TournamentDetail | null = null;
+    if (game === 'lol-pc') {
+      detail = await fetchLolTournamentDetail(url.searchParams.get('leagueId') || '', url.searchParams.get('slug') || '');
+    } else if (game === 'valorant') {
+      detail = await fetchVlrTournamentDetail(url.searchParams.get('eventId') || '');
+    } else {
+      return jsonResponse(
+        { ok: false, error: 'Unsupported game for live tournament detail', detail: null },
+        'public, max-age=300'
+      );
+    }
+
+    if (!detail) {
+      return jsonResponse({ ok: false, error: 'No live data for this tournament', detail: null }, 'public, max-age=120');
+    }
+
+    return jsonResponse(
+      { ok: true, detail },
+      'public, s-maxage=1800, stale-while-revalidate=3600'
+    );
+  } catch (err) {
+    return jsonResponse(
+      { ok: false, error: err instanceof Error ? err.message : 'Failed', detail: null },
       'public, max-age=60'
     );
   }
@@ -576,6 +900,7 @@ export default {
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
     if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches());
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments());
+    if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url));
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
     if (pathname === '/api/wr-items') return withSecurityHeaders(await handleWrItems());
