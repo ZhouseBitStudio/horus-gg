@@ -207,8 +207,12 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
       if (team) {
         out.logo = team.image;
         out.code = team.code;
+        // Only players with a role, capped at the starting five: the feed mixes
+        // academy and substitute entries into one record, and a mixed roster
+        // would be wrong to show.
         out.roster = (team.players || [])
-          .filter((p) => p.summonerName)
+          .filter((p) => p.summonerName && p.role)
+          .slice(0, 5)
           .map((p) => ({ name: p.summonerName as string, role: p.role, image: p.image }));
       }
     }
@@ -225,7 +229,7 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
         allSeries?: { edges?: Array<{ node?: { id?: string; startTimeScheduled?: string; title?: { name?: string }; tournament?: { name?: string }; teams?: Array<{ baseInfo?: { id?: string; name?: string } }> } }> };
       }>(
         env,
-        `query{allSeries(first:20, filter:{teamIds:{in:["${teamId}"]}, startTimeScheduled:{gte:"${since}", lte:"${until}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{id name}}}}}}`
+        `query{allSeries(first:20, filter:{teamIds:{in:["${teamId}"]}, titleIds:{in:["3"]}, startTimeScheduled:{gte:"${since}", lte:"${until}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{id name}}}}}}`
       );
       const now = Date.now();
       const nodes = (data?.allSeries?.edges || []).map((e) => e.node).filter(Boolean) as Array<{
