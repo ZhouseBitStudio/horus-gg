@@ -151,6 +151,10 @@ export interface LiveTournamentFeedItem {
   prize?: string;
   thumb?: string;
   url: string;
+  // VLR.gg event id and region, so a curated tournament can pull its live prize,
+  // region and status from the feed by event id.
+  eventId?: string;
+  region?: string;
 }
 
 const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
