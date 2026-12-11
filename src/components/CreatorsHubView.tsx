@@ -1976,7 +1976,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         const resList = filterList(matchCenter.results);
         const activeList = matchSubTab === 'live' ? liveList : matchSubTab === 'upcoming' ? upList : resList;
 
-        const showUpcoming = matchSubTab === 'live' && liveList.length < 4 && upList.length > 0;
+        // Only top up the live tab when something is actually live. With nothing
+        // live, a block of upcoming matches under a Live tab reads as a broken
+        // live state, so the tab shows an honest empty state instead.
+        const showUpcoming = matchSubTab === 'live' && liveList.length > 0 && liveList.length < 4 && upList.length > 0;
         const upcomingPreview = showUpcoming ? upList.slice(0, 8) : [];
 
         const renderRow = (m: EsportsMatchEntry) => (
@@ -2048,7 +2051,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               {activeList.map(renderRow)}
               {activeList.length === 0 && (
                 <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'لا توجد مباريات هنا.' : 'No matches here.'}
+                  {matchSubTab === 'live'
+                    ? lang === 'ar'
+                      ? 'لا توجد مباريات مباشرة الآن.'
+                      : 'No matches are live right now.'
+                    : lang === 'ar'
+                    ? 'لا توجد مباريات هنا.'
+                    : 'No matches here.'}
                 </div>
               )}
             </div>
