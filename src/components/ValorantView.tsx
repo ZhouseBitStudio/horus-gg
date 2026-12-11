@@ -143,11 +143,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     };
   }, [lang]);
 
-  const valRoleLabelMap: Record<string, string> = {
-    Duelist: 'دويليست (هجومي)',
-    Initiator: 'إنيشيتور (فاتح فايت)',
-    Controller: 'كونترولر (سموكر)',
-    Sentinel: 'سنتينيل (مدافع)',
+  // Role names as the ar-AE client spells them (they come back from valorant-api in Arabic).
+  const VAL_ROLE_AR: Record<string, string> = {
+    Duelist: 'مبارز',
+    Initiator: 'مبادر',
+    Controller: 'متحكم',
+    Sentinel: 'حارس',
   };
 
   const roles = ['all', 'Duelist', 'Initiator', 'Controller', 'Sentinel'];
@@ -156,7 +157,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const filteredAgents = useMemo(() => {
     const list = allAgents.filter((a) => {
       if (q && !a.displayName.toLowerCase().includes(q)) return false;
-      if (roleFilter !== 'all' && a.role?.displayName !== roleFilter) return false;
+      const roleTarget = lang === 'ar' ? VAL_ROLE_AR[roleFilter] || roleFilter : roleFilter;
+      if (roleFilter !== 'all' && a.role?.displayName !== roleTarget) return false;
       return true;
     });
     return [...list].sort((a, b) => {
@@ -301,7 +303,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     : 'bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
                 }`}
               >
-                {r === 'all' ? (lang === 'ar' ? 'الكل' : 'All') : lang === 'ar' ? valRoleLabelMap[r] || r : r}
+                {r === 'all' ? (lang === 'ar' ? 'الكل' : 'All') : lang === 'ar' ? VAL_ROLE_AR[r] || r : r}
               </button>
             ))}
           </div>
