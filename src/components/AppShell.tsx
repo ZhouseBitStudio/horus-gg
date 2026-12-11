@@ -44,7 +44,25 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [customBackdrop, setCustomBackdrop] = useState<{ img: string; glow?: string } | null>(null);
   const supportBtnRef = React.useRef<HTMLButtonElement | null>(null);
+
+  React.useEffect(() => {
+    const handleBackdropChange = (e: Event) => {
+      const detail = (e as CustomEvent<{ img?: string | null; glow?: string }>).detail;
+      if (detail?.img) {
+        setCustomBackdrop({ img: detail.img, glow: detail.glow });
+      } else {
+        setCustomBackdrop(null);
+      }
+    };
+    window.addEventListener('horus-backdrop-change', handleBackdropChange);
+    return () => window.removeEventListener('horus-backdrop-change', handleBackdropChange);
+  }, []);
+
+  React.useEffect(() => {
+    setCustomBackdrop(null);
+  }, [activeSection]);
 
   React.useEffect(() => {
     const handleOpenSupport = () => setShowSupportModal(true);
@@ -126,21 +144,23 @@ export const AppShell: React.FC<AppShellProps> = ({
       glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.22), transparent 65%)',
     },
   };
-  const activeBackdrop = backdropGame ? GAME_BACKDROPS[backdropGame] : null;
+  const activeBackdrop = customBackdrop || (backdropGame ? GAME_BACKDROPS[backdropGame] : null);
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-clip" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
-      {/* Dynamic Per-Game Atmospheric Backdrop */}
+      {/* Dynamic Reactive Per-Game / Per-Character Atmospheric Backdrop */}
       {activeBackdrop && (
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
           <img
+            key={activeBackdrop.img}
             src={activeBackdrop.img}
             alt=""
-            className={`w-full h-full object-cover object-top transition-opacity duration-500 ${
-              theme === 'dark' ? 'opacity-[0.22]' : 'opacity-[0.09]'
+            decoding="async"
+            className={`w-full h-full object-cover object-top animate-backdrop-enter ${
+              theme === 'dark' ? (customBackdrop ? 'opacity-[0.30]' : 'opacity-[0.22]') : 'opacity-[0.10]'
             }`}
           />
-          <div className="absolute inset-0" style={{ background: activeBackdrop.glow }} />
+          {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500" style={{ background: activeBackdrop.glow }} />}
           <div
             className="absolute inset-0"
             style={{
@@ -243,13 +263,13 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
               >
                 <span>{lang === 'ar' ? 'المزيد' : 'More'}</span>
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${moreMenuOpen ? 'rotate-180' : ''}`} />
               </button>
               {moreMenuOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setMoreMenuOpen(false)} />
                   <div
-                    className="absolute top-full mt-2 end-0 z-50 w-52 rounded-xl p-1.5 border space-y-1"
+                    className="animate-dropdown-in absolute top-full mt-2 end-0 z-50 w-56 rounded-xl p-1.5 border shadow-2xl space-y-1 backdrop-blur-xl"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     {moreNavItems.map((item) => {
@@ -263,13 +283,19 @@ export const AppShell: React.FC<AppShellProps> = ({
                             onSelectSection(item.id);
                             setMoreMenuOpen(false);
                           }}
-                          className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2 text-xs font-semibold transition-colors"
+                          className="w-full px-3 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-white/5"
                           style={{
                             backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
                             color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
+                            borderInlineStart: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
                           }}
                         >
-                          {item.icon}
+                          <span
+                            className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                            style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--accent-blue)' }}
+                          >
+                            {item.icon}
+                          </span>
                           <span>{lang === 'ar' ? item.labelAr : item.labelEn}</span>
                         </a>
                       );
@@ -370,7 +396,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={lang === 'ar' ? 'القائمة والبحث' : 'Menu and Search'}
-            className="w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-s overflow-y-auto"
+            className="animate-drawer-in w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-s overflow-y-auto shadow-2xl"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >

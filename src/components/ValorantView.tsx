@@ -43,6 +43,25 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const [localValSearch, setLocalValSearch] = useState<string>('');
   const [agentSort, setAgentSort] = useState<'newest' | 'az' | 'role'>('newest');
   const [activeAgent, setActiveAgent] = useState<ValorantApiAgent | null>(null);
+
+  React.useEffect(() => {
+    if (activeAgent) {
+      const img = activeAgent.fullPortrait || activeAgent.displayIcon;
+      window.dispatchEvent(
+        new CustomEvent('horus-backdrop-change', {
+          detail: {
+            img,
+            glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.28), transparent 68%)',
+          },
+        })
+      );
+    } else {
+      window.dispatchEvent(new CustomEvent('horus-backdrop-change', { detail: { img: null } }));
+    }
+    return () => {
+      window.dispatchEvent(new CustomEvent('horus-backdrop-change', { detail: { img: null } }));
+    };
+  }, [activeAgent]);
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
   const [weapons, setWeapons] = useState<ValorantApiWeapon[]>([]);
   const [activeWeapon, setActiveWeapon] = useState<ValorantApiWeapon | null>(null);

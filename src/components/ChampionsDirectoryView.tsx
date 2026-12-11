@@ -193,6 +193,27 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [selectedBuildCard, setSelectedBuildCard] = useState<MobaBuild | null>(null);
   const [buildLaneFilter, setBuildLaneFilter] = useState<string>('all');
   const [selectedSkinNum, setSelectedSkinNum] = useState<number>(0);
+
+  useEffect(() => {
+    if (activeChamp) {
+      window.dispatchEvent(
+        new CustomEvent('horus-backdrop-change', {
+          detail: {
+            img: getDDragonSplash(activeChamp.id, selectedSkinNum),
+            glow:
+              game === 'wild-rift'
+                ? 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 130, 246, 0.24), transparent 68%)'
+                : 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.24), transparent 68%)',
+          },
+        })
+      );
+    } else {
+      window.dispatchEvent(new CustomEvent('horus-backdrop-change', { detail: { img: null } }));
+    }
+    return () => {
+      window.dispatchEvent(new CustomEvent('horus-backdrop-change', { detail: { img: null } }));
+    };
+  }, [activeChamp, selectedSkinNum, game]);
   const [brokenSkinNums, setBrokenSkinNums] = useState<number[]>([]);
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore' | 'skins'>('kit');
