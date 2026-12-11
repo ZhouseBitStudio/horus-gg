@@ -166,14 +166,6 @@ export function App() {
         setAllChampions(sorted);
         setLoadingChampions(false);
       });
-      fetchAllItems(ver, lang).then((items) => {
-        if (!active) return;
-        setAllItems(items);
-      });
-      fetchAllSummonerSpells(ver, lang).then((spells) => {
-        if (!active) return;
-        setAllSpells(spells);
-      });
     });
 
     fetchAllValorantAgents(lang).then((agents) => {
@@ -196,6 +188,36 @@ export function App() {
       active = false;
     };
   }, [lang, syncNonce]);
+
+  // Item and summoner data is the heaviest payload the app pulls (item.json alone
+  // is ~750KB). Only the sections that actually list items or spells need it, and
+  // global search needs it only once there is a query, so it is fetched on demand
+  // instead of on every first paint.
+  const needsItemData =
+    activeSection === 'items' ||
+    activeSection === 'wild-rift' ||
+    activeSection === 'lol-pc' ||
+    activeSection === 'search' ||
+    searchQuery.trim().length > 0;
+
+  useEffect(() => {
+    if (!needsItemData) return;
+    let active = true;
+    fetchLatestDDragonVersion().then((ver) => {
+      if (!active) return;
+      fetchAllItems(ver, lang).then((items) => {
+        if (!active) return;
+        setAllItems(items);
+      });
+      fetchAllSummonerSpells(ver, lang).then((spells) => {
+        if (!active) return;
+        setAllSpells(spells);
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [lang, syncNonce, needsItemData]);
 
   // Auto-Refresh Riot Data Dragon, Valorant-API & Twitch Live every 15 minutes
   useEffect(() => {
