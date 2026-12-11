@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
 import {
   ArrowLeft,
@@ -160,6 +160,72 @@ const stripYearFromTitle = (value: string) =>
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*[–-]\s*$/, '')
     .trim();
+
+
+// Team page results board: the last documented League of Legends series for this
+// team, straight from the stored id map behind /api/team-profile. Renders nothing
+// when the team has no verified data, so no empty or guessed rows reach the page.
+const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name, lang }) => {
+  const [data, setData] = useState<{
+    logo?: string;
+    results: Array<{ date: string; tournament: string; opponent: string; score: string; win: boolean }>;
+    next?: { date: string; tournament: string; opponent: string };
+  } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`/api/team-profile?name=${encodeURIComponent(name)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (alive && j && j.ok) setData(j);
+      })
+      .catch(() => {
+        /* the page simply shows no board */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [name]);
+
+  if (!data || (data.results.length === 0 && !data.next)) return null;
+
+  return (
+    <div className="riot-panel p-5 sm:p-6 space-y-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+          {lang === 'ar' ? 'آخر النتائج' : 'Recent results'}
+        </div>
+        {data.next && (
+          <div className="text-[11px] font-bold" style={{ color: 'var(--brand-gold)' }}>
+            {lang === 'ar' ? 'القادم: ' : 'Next: '}
+            <bdi dir="ltr">{data.next.date}</bdi> · {data.next.opponent}
+          </div>
+        )}
+      </div>
+      <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+        {data.results.map((r, i) => (
+          <div key={`${r.date}-${r.opponent}-${i}`} className="py-2 flex items-center gap-3">
+            <span className="text-[11px] tabular-nums shrink-0 w-[76px]" style={{ color: 'var(--text-secondary)' }}>
+              <bdi dir="ltr">{r.date}</bdi>
+            </span>
+            <span className="text-xs flex-1 min-w-0 truncate" style={{ color: 'var(--text-secondary)' }}>
+              {r.tournament}
+            </span>
+            <span className="text-xs font-bold shrink-0 min-w-[110px] text-end">
+              <bdi dir="ltr">{r.opponent}</bdi>
+            </span>
+            <span
+              className="text-xs font-black tabular-nums shrink-0 min-w-[44px] text-center"
+              style={{ color: r.win ? '#22c55e' : '#ef4444' }}
+            >
+              <bdi dir="ltr">{r.score}</bdi>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
@@ -694,6 +760,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
     return (
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <TeamResultsPanel name={activeProfile.name} lang={lang === 'ar' ? 'ar' : 'en'} />
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
