@@ -29,7 +29,7 @@ import {
   getWildRiftOfficialImage,
   isChampionInWildRift,
 } from '../data/patchHistoryData';
-import { WILD_RIFT_PROFILES, getWildRiftOfficialUrl } from '../data/wildRiftAbilities';
+import { WILD_RIFT_PROFILES } from '../data/wildRiftAbilities';
 import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList } from '../data/wildRiftItems';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
@@ -441,24 +441,43 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         ? { id: '3047', name: game === 'wild-rift' ? 'Plated Steelcaps (Gargoyle)' : 'Plated Steelcaps', nameAr: game === 'wild-rift' ? 'حذاء الدروع + Gargoyle' : 'حذاء الدروع' }
         : { id: '3111', name: game === 'wild-rift' ? "Mercury's Treads (Quicksilver)" : "Mercury's Treads", nameAr: game === 'wild-rift' ? 'حذاء مقاومة السحر + QSS' : 'حذاء مقاومة السحر' };
 
+    const wrProfile = game === 'wild-rift' ? WILD_RIFT_PROFILES[activeChamp.id] : undefined;
+    const wrSkillBySlot = new Map((wrProfile?.skills || []).map((s) => [s.slot === 'Passive' ? 'P' : s.slot, s]));
+
     const abilitiesList = champDetail
       ? [
           {
             key: 'P',
-            name: champDetail.passive.name,
-            desc: stripHtml(champDetail.passive.description),
+            name: wrSkillBySlot.get('P')
+              ? lang === 'ar'
+                ? `${wrSkillBySlot.get('P')!.nameAr} (${wrSkillBySlot.get('P')!.nameEn})`
+                : wrSkillBySlot.get('P')!.nameEn
+              : champDetail.passive.name,
+            desc: wrSkillBySlot.get('P')
+              ? lang === 'ar'
+                ? wrSkillBySlot.get('P')!.descAr
+                : wrSkillBySlot.get('P')!.descEn
+              : stripHtml(champDetail.passive.description),
             icon: getDDragonPassiveIcon(liveVersion, champDetail.passive.image.full),
             cd: 'Passive',
             cost: '',
           },
-          ...champDetail.spells.map((sp, i) => ({
-            key: ['Q', 'W', 'E', 'R'][i],
-            name: sp.name,
-            desc: stripHtml(sp.description),
-            icon: getDDragonSpellIcon(liveVersion, sp.image.full),
-            cd: `${sp.cooldownBurn}s`,
-            cost: sp.costBurn !== '0' ? sp.costBurn : '',
-          })),
+          ...champDetail.spells.map((sp, i) => {
+            const slotKey = game === 'wild-rift' ? ['1', '2', '3', 'Ult'][i] : ['Q', 'W', 'E', 'R'][i];
+            const wrSk = wrSkillBySlot.get(slotKey);
+            return {
+              key: slotKey,
+              name: wrSk
+                ? lang === 'ar'
+                  ? `${wrSk.nameAr} (${wrSk.nameEn})`
+                  : wrSk.nameEn
+                : sp.name,
+              desc: wrSk ? (lang === 'ar' ? wrSk.descAr : wrSk.descEn) : stripHtml(sp.description),
+              icon: getDDragonSpellIcon(liveVersion, sp.image.full),
+              cd: `${sp.cooldownBurn}s`,
+              cost: sp.costBurn !== '0' ? sp.costBurn : '',
+            };
+          }),
         ]
       : [];
 
@@ -642,80 +661,26 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left 7 Cols: Interactive Abilities */}
                 <div className="lg:col-span-7 riot-panel p-6 space-y-5">
-                  {game === 'wild-rift' ? (
-                    (() => {
-                      const wrProfile = WILD_RIFT_PROFILES[activeChamp.id];
-                      const wrUrl = getWildRiftOfficialUrl(activeChamp.id);
-                      return (
-                        <>
-                          <div className="flex flex-wrap items-center justify-between gap-3">
-                            <h2 className="text-base font-black text-[#0ac8b9]">
-                              {lang === 'ar'
-                                ? 'مهارات وايلد ريفت (Passive + 1 / 2 / 3 / Ult)'
-                                : 'Wild Rift Abilities (Passive + 1 / 2 / 3 / Ult)'}
-                            </h2>
-                            <a
-                              href={wrUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="px-3.5 py-1.5 rounded-full bg-[#0ac8b9]/15 text-[#0ac8b9] text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#0ac8b9]/25"
-                            >
-                              <span>{lang === 'ar' ? 'الموقع الرسمي' : 'Official Page'}</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                          </div>
+                  <h2 className="text-base font-black" style={{ color: accent }}>
+                    {game === 'wild-rift'
+                      ? lang === 'ar'
+                        ? 'مهارات وايلد ريفت (Passive + 1 / 2 / 3 / Ult)'
+                        : 'Wild Rift Abilities (Passive + 1 / 2 / 3 / Ult)'
+                      : lang === 'ar'
+                        ? 'المهارات (Passive + Q / W / E / R)'
+                        : 'Abilities (Passive + Q / W / E / R)'}
+                  </h2>
 
-                          {wrProfile ? (
-                            <div className="space-y-3">
-                              <div className="p-3.5 rounded-xl bg-[#0ac8b9]/10 text-xs sm:text-sm font-semibold text-[#0ac8b9]">
-                                {lang === 'ar' ? wrProfile.wrDiffAr : wrProfile.wrDiffEn}
-                              </div>
-                              <div className="grid grid-cols-1 gap-2.5">
-                                {wrProfile.skills.map((sk) => (
-                                  <div key={sk.slot} className="p-3.5 rounded-xl flex items-start gap-3" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                                    <span className="px-2.5 py-1 rounded-lg bg-[#0ac8b9]/20 text-[#0ac8b9] font-display font-bold text-xs shrink-0">
-                                      {sk.slot}
-                                    </span>
-                                    <div>
-                                      <div className="text-xs sm:text-sm font-extrabold">
-                                        {lang === 'ar' ? `${sk.nameAr} (${sk.nameEn})` : sk.nameEn}
-                                      </div>
-                                      <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                        {lang === 'ar' ? sk.descAr : sk.descEn}
-                                      </p>
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="p-5 rounded-xl space-y-3" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                              <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                {lang === 'ar'
-                                  ? 'مهارات وأرقام وايلد ريفت تختلف عن LoL PC (الحد الأقصى ليفل 15 وتوازن خاص بالموبايل). تقدر تشوف الأرقام الرسمية مباشرة من موقع Riot Wild Rift:'
-                                  : 'Wild Rift abilities and stats differ from LoL PC (Level 15 cap & mobile balance). Open the official Riot Wild Rift page for exact kit numbers:'}
-                              </p>
-                              <a
-                                href={wrUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0ac8b9] text-[#010a13] text-xs font-extrabold"
-                              >
-                                <span>{lang === 'ar' ? `عرض ${activeChamp.name} على WildRift.LeagueOfLegends.com` : `View ${activeChamp.name} on WildRift.LeagueOfLegends.com`}</span>
-                                <ExternalLink className="w-3.5 h-3.5" />
-                              </a>
-                            </div>
-                          )}
-                        </>
-                      );
-                    })()
-                  ) : (
-                    <>
-                      <h2 className="text-base font-black" style={{ color: accent }}>
-                        {lang === 'ar' ? 'المهارات (Passive + Q / W / E / R)' : 'Abilities (Passive + Q / W / E / R)'}
-                      </h2>
+                  {wrProfile && (
+                    <div
+                      className="p-3.5 rounded-xl text-xs sm:text-sm font-semibold"
+                      style={{ backgroundColor: `${accent}18`, color: accent }}
+                    >
+                      {lang === 'ar' ? wrProfile.wrDiffAr : wrProfile.wrDiffEn}
+                    </div>
+                  )}
 
-                      {loadingDetail ? (
+                  {loadingDetail ? (
                         <div className="py-8 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
                           <Loader2 className="w-4 h-4 animate-spin" />
                           <span>{lang === 'ar' ? 'جاري تحميل المهارات...' : 'Loading abilities...'}</span>
@@ -785,8 +750,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           </div>
                         </>
                       )}
-                    </>
-                  )}
                 </div>
 
                 {/* Right 5 Cols: Matchups & Quick Tips */}
