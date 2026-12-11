@@ -1,4 +1,5 @@
 import { WILD_RIFT_IMAGES } from './wildRiftImages';
+import { CHAMPION_DATA_META, LOL_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
 
 // Exact official Wild Rift champion slugs pulled from wildrift.leagueoflegends.com/en-us/champions/
 export const WILD_RIFT_OFFICIAL_SLUGS = new Set<string>([
@@ -605,10 +606,47 @@ export interface MultiBuildPreset {
   keystone: string;
   items: { id: string; name: string; nameAr: string; noteAr: string; noteEn: string }[];
   spells: string[];
+  boots?: { id: string; name: string; nameAr: string };
+}
+
+function liveToPreset(live: LiveChampionData, id: string, game: 'lol-pc' | 'wild-rift'): MultiBuildPreset {
+  const meta = game === 'wild-rift' ? CHAMPION_DATA_META.wildRift : CHAMPION_DATA_META.lol;
+  const items = live.items.map((it, idx) => ({
+    id: it.id,
+    name: it.name,
+    nameAr: it.name,
+    noteAr: idx < live.items.length - 1 ? `أيتم أساسي (${idx + 1})` : 'خيار أساسي إضافي (أعلى فوز)',
+    noteEn: idx < live.items.length - 1 ? `Core slot ${idx + 1}` : 'Extra core slot (highest win rate)',
+  }));
+  const strong = live.strongAgainst[0];
+  const weak = live.counteredBy[0];
+  const summaryEn = game === 'wild-rift'
+    ? `${live.keystone ? live.keystone + ' · ' : ''}${meta.source} build guide for patch ${meta.patch}` +
+      (weak ? `, counting ${weak.id} as the matchup to respect.` : '.')
+    : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? live.winRate.toFixed(1) + '% win rate in ' + meta.bracket + ' on patch ' + meta.patch : meta.source + ' patch ' + meta.patch}` +
+      (strong ? ` · best matchup ${strong.id}${strong.wr ? ' at ' + strong.wr.toFixed(1) + '%' : ''}` : '') + '.';
+  const summaryAr = game === 'wild-rift'
+    ? `${live.keystone ? live.keystone + ' · ' : ''}دليل ${meta.source} لباتش ${meta.patch}` +
+      (weak ? `، وأصعب مواجهة ${weak.id}.` : '.')
+    : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? 'نسبة فوز ' + live.winRate.toFixed(1) + '% في ' + meta.bracket + ' على باتش ' + meta.patch : meta.source + ' باتش ' + meta.patch}` +
+      (strong ? ` · أفضل مواجهة ${strong.id}${strong.wr ? ' بنسبة ' + strong.wr.toFixed(1) + '%' : ''}` : '') + '.';
+  return {
+    id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-live`,
+    labelAr: `${id} — البيلد الحالي (${meta.source})`,
+    labelEn: `${id} — current build (${meta.source})`,
+    summaryAr,
+    summaryEn,
+    keystone: live.keystone || '—',
+    items,
+    spells: live.spells,
+    boots: live.boots ? { id: live.boots.id, name: live.boots.name, nameAr: live.boots.name } : undefined,
+  };
 }
 
 export function getChampionBuildsList(tags: string[], champId = ''): MultiBuildPreset[] {
   const id = champId.trim();
+  const live = LOL_CHAMPION_DATA[id];
+  if (live && live.items.length) return [liveToPreset(live, id, 'lol-pc')];
   const primary = tags[0] || 'Fighter';
 
   // 0. AP On-Hit Marksmen / Hybrids (Teemo, Kayle, Azir)
@@ -1208,4 +1246,4 @@ export function getRecommendedBuildByTags(tags: string[]): {
     ],
     spells: ['SummonerFlash', 'SummonerTeleport'],
   };
-}
+        }
