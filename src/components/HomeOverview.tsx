@@ -359,7 +359,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 titleEn: 'VALORANT',
                 subAr: `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
                 subEn: `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`,
-                img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95-wide.webp',
+                img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95.webp',
                 imgFallback: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
                 accent: getGameColors('valorant', theme).accent,
                 tag: 'TACTICAL FPS',
