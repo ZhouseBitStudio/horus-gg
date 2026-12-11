@@ -294,6 +294,45 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
   return jsonResponse(out, 'public, s-maxage=600, stale-while-revalidate=1800');
 }
 
+/**
+ * Real crest for a team the committed map does not know, straight from GRID
+ * Central Data. Cached at the edge for a day per team name so the matches
+ * endpoint does not ask GRID again on every request.
+ */
+async function gridTeamCrest(env: Env, name: string): Promise<string | undefined> {
+  const trimmed = name.trim();
+  if (!trimmed) return undefined;
+  const cacheKey = new Request(`https://grid-crest.horus-gg.internal/${encodeURIComponent(trimmed.toLowerCase())}`);
+  // caches.default is the edge cache; it is absent in some runtimes, so treat it
+  // as optional rather than assuming it is there.
+  const edgeCache = (caches as unknown as { default?: Cache }).default;
+  try {
+    const cached = await edgeCache?.match(cacheKey);
+    if (cached) {
+      const value = (await cached.text()).trim();
+      return value || undefined;
+    }
+  } catch {
+    // cache is best effort
+  }
+
+  const data = await gridCentral<{
+    teams?: { edges?: Array<{ node?: { name?: string; logoUrl?: string } }> };
+  }>(env, `query{teams(first:20, filter:{name:{contains:"${trimmed.replace(/["\\]/g, '')}"}}){edges{node{name logoUrl}}}}`);
+  const rows = (data?.teams?.edges || []).map((e) => e.node).filter(Boolean) as Array<{ name?: string; logoUrl?: string }>;
+  const exact = rows.filter((r) => (r.name || '').toLowerCase() === trimmed.toLowerCase() && r.logoUrl);
+  const logo = exact[0]?.logoUrl || rows.find((r) => r.logoUrl)?.logoUrl;
+  try {
+    await edgeCache?.put(
+      cacheKey,
+      new Response(logo || '', { headers: { 'Cache-Control': `max-age=${logo ? 86400 : 600}` } })
+    );
+  } catch {
+    // cache is best effort
+  }
+  return logo;
+}
+
 async function gridTeamId(env: Env, name: string): Promise<string | null> {
   const data = await gridCentral<{ teams?: { edges?: Array<{ node?: { id?: string; name?: string } }> } }>(
     env,
@@ -1094,12 +1133,27 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     !PLACEHOLDER_TEAM.test(m.team1.trim()) &&
     !PLACEHOLDER_TEAM.test(m.team2.trim());
 
+  // Teams the committed map does not list are resolved from GRID once and then
+  // served from the edge cache, so a VALORANT org still shows its real crest.
+  const unresolved = new Set<string>();
+  for (const m of [...live, ...upcoming, ...results]) {
+    if (!m.team1Logo && !teamCrest(m.team1)) unresolved.add(m.team1);
+    if (!m.team2Logo && !teamCrest(m.team2)) unresolved.add(m.team2);
+  }
+  const gridCrests = new Map<string, string>();
+  await Promise.all(
+    [...unresolved].slice(0, 16).map(async (name) => {
+      const logo = await gridTeamCrest(env, name);
+      if (logo) gridCrests.set(name, logo);
+    })
+  );
+
   const withCrest = (m: MatchEntry): MatchEntry => {
     const secure = (u?: string) => (u ? u.replace(/^http:\/\//i, 'https://') : undefined);
     return {
       ...m,
-      team1Logo: secure(m.team1Logo) || secure(teamCrest(m.team1)),
-      team2Logo: secure(m.team2Logo) || secure(teamCrest(m.team2)),
+      team1Logo: secure(m.team1Logo) || secure(teamCrest(m.team1)) || secure(gridCrests.get(m.team1)),
+      team2Logo: secure(m.team2Logo) || secure(teamCrest(m.team2)) || secure(gridCrests.get(m.team2)),
     };
   };
 
