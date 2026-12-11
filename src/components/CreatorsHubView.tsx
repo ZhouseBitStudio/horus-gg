@@ -1394,7 +1394,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </div>
                   {(() => {
                     const compSlug = (t: TournamentRecord) => (t.editionKey || '').split('/').pop() || '';
-                    // Only recent editions (2025 onward) whose result is documented:
+                    // Every previous edition whose result is documented, from the first one on:
                     // an edition with no recorded champion is left out, not shown blank.
                     const documented = (t: TournamentRecord) => {
                       const winner = (t.winner || '').trim();
@@ -1407,7 +1407,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           compSlug(t) !== '' &&
                           compSlug(t) === compSlug(activeTournament) &&
                           t.id !== activeTournament.id &&
-                          Number(t.year) >= 2025 &&
                           documented(t)
                       )
                       .sort((a, b) => Number(b.year) - Number(a.year));
