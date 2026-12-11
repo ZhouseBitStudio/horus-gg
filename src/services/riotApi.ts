@@ -1,3 +1,5 @@
+import { TOURNAMENTS_DATA } from '../data/tournamentsData';
+
 export interface DDragonChampionSummary {
   id: string;
   key: string;
@@ -132,7 +134,7 @@ export interface LiveTwitchStreamInfo {
 
 export interface UpcomingMatchItem {
   id: string;
-  game: 'valorant' | 'lol-pc';
+  game: 'valorant' | 'lol-pc' | 'wild-rift';
   event: string;
   team1: string;
   team2: string;
@@ -301,7 +303,7 @@ export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem
 export interface EsportsMatchEntry {
   id: string;
   status: 'live' | 'upcoming' | 'completed';
-  game: 'valorant' | 'lol-pc';
+  game: 'valorant' | 'lol-pc' | 'wild-rift';
   event: string;
   roundInfo?: string;
   team1: string;
@@ -329,13 +331,19 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
   const results: EsportsMatchEntry[] = [];
 
   try {
+    const withTimeout = (url: string, init?: RequestInit) =>
+      fetch(url, {
+        ...init,
+        signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(4500) : undefined,
+      }).catch(() => null);
+
     const [vlrLiveRes, vlrUpRes, vlrResRes, lolRes] = await Promise.all([
-      fetch('/vlr-api/match?q=live_score').catch(() => null),
-      fetch('/vlr-api/match?q=upcoming').catch(() => null),
-      fetch('/vlr-api/match?q=results').catch(() => null),
-      fetch('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
+      withTimeout('/vlr-api/match?q=live_score'),
+      withTimeout('/vlr-api/match?q=upcoming'),
+      withTimeout('/vlr-api/match?q=results'),
+      withTimeout('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
         headers: { 'x-api-key': '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z' },
-      }).catch(() => null),
+      }),
     ]);
 
     if (vlrLiveRes?.ok) {
@@ -494,6 +502,51 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
     }
   } catch {
     // graceful fallback
+  }
+
+  // Fallback to verified TOURNAMENTS_DATA results when VLR upstream is down (502/503) and for Wild Rift
+  const hasValResults = results.some((r) => r.game === 'valorant');
+  const hasWrResults = results.some((r) => r.game === 'wild-rift');
+  for (const t of TOURNAMENTS_DATA) {
+    if (t.game === 'valorant' && hasValResults) continue;
+    if (t.game === 'wild-rift' && hasWrResults) continue;
+    if (t.game === 'lol-pc') continue;
+
+    if (t.matches && t.matches.length > 0) {
+      for (const m of t.matches) {
+        results.push({
+          id: `tourn-res-${t.id}-${m.id}`,
+          status: 'completed',
+          game: t.game,
+          event: t.nameEn,
+          roundInfo: m.stageEn,
+          team1: m.team1,
+          team2: m.team2,
+          score1: String(m.score1),
+          score2: String(m.score2),
+          winnerIndex: m.winnerIndex,
+          timeLabel: m.timeCairo ? `${m.date} ${m.timeCairo} (Cairo)` : m.date,
+          url: `#/esports/tournaments/${t.game}/${t.id}`,
+        });
+      }
+    } else if (t.runnerUp) {
+      const firstScore = t.score;
+      results.push({
+        id: `tourn-final-${t.id}`,
+        status: 'completed',
+        game: t.game,
+        event: t.nameEn,
+        roundInfo: 'Grand Final',
+        team1: t.winner,
+        team2: t.runnerUp,
+        team1Logo: t.winnerLogo,
+        score1: firstScore ? firstScore.split('-')[0]?.trim() : undefined,
+        score2: firstScore ? firstScore.split('-')[1]?.trim() : undefined,
+        winnerIndex: 1,
+        timeLabel: t.year,
+        url: `#/esports/tournaments/${t.game}/${t.id}`,
+      });
+    }
   }
 
   return { live, upcoming, results };
