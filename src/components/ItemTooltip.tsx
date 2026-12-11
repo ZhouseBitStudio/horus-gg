@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Coins, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import type { WildRiftItemMeta } from '../data/wildRiftItems';
+import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 
@@ -70,17 +71,28 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const gold = isWR ? wrItemData!.gold : itemData?.gold?.total;
 
   const parsedDDragon = itemData?.description ? parseDDragonStats(itemData.description) : { stats: [], body: '' };
-  const statsList = isWR
-    ? lang === 'ar'
-      ? wrItemData!.statsAr
-      : wrItemData!.statsEn
-    : parsedDDragon.stats;
+  const arOverride =
+    lang === 'ar' && itemId
+      ? game === 'wild-rift'
+        ? WR_ITEMS_AR[itemId]
+        : LOL_ITEMS_AR[itemId]
+      : undefined;
 
-  const passiveText = isWR
-    ? lang === 'ar'
-      ? wrItemData!.passiveAr
-      : wrItemData!.passiveEn
-    : parsedDDragon.body || itemData?.plaintext || '';
+  const statsList = arOverride
+    ? arOverride.statsAr
+    : isWR
+      ? lang === 'ar'
+        ? wrItemData!.statsAr
+        : wrItemData!.statsEn
+      : parsedDDragon.stats;
+
+  const passiveText = arOverride
+    ? arOverride.descAr
+    : isWR
+      ? lang === 'ar'
+        ? wrItemData!.passiveAr
+        : wrItemData!.passiveEn
+      : parsedDDragon.body || itemData?.plaintext || '';
 
   const note = lang === 'ar' ? customNoteAr : customNoteEn;
   const iconSrc = getItemIcon(itemId);
