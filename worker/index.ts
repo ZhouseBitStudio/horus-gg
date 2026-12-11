@@ -517,6 +517,43 @@ async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
   }
 }
 
+// Kick channel JSON carries a livestream object while the streamer is live and
+// null while offline, so no API key or app registration is needed.
+async function handleKickLive(url: URL): Promise<Response> {
+  const slugs = (url.searchParams.get('slugs') || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean)
+    .slice(0, 60);
+  const liveMap: Record<string, { viewerCount: number; title?: string; platform: 'Kick' }> = {};
+  await Promise.all(
+    slugs.map(async (slug) => {
+      try {
+        const res = await fetch(`https://kick.com/api/v2/channels/${encodeURIComponent(slug)}`, {
+          headers: {
+            'User-Agent':
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!res.ok) return;
+        const j = (await res.json()) as { livestream?: { viewer_count?: number; session_title?: string } | null };
+        if (j?.livestream) {
+          liveMap[slug] = {
+            viewerCount: j.livestream.viewer_count || 0,
+            title: j.livestream.session_title,
+            platform: 'Kick',
+          };
+        }
+      } catch {
+        // A single unreachable channel must not blank the whole map.
+      }
+    })
+  );
+  return jsonResponse({ configured: true, liveMap }, 'public, max-age=60');
+}
+
 async function handleEsportsMatches(): Promise<Response> {
   interface MatchEntry {
     id: string;
@@ -918,6 +955,7 @@ export default {
     if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url));
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
+    if (pathname === '/api/kick-live') return withSecurityHeaders(await handleKickLive(url));
     if (pathname === '/api/wr-items') return withSecurityHeaders(await handleWrItems());
 
     if (pathname.startsWith('/vlr-api/')) {
