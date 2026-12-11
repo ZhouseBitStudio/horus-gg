@@ -313,7 +313,7 @@ export function App() {
 
   useEffect(() => {
     const titles: Record<NavSection, { ar: string; en: string }> = {
-      home: { ar: 'HORUS GG | حورس GG — منصة الإيسبورتس والألعاب', en: 'HORUS GG — Esports & Gaming Hub' },
+      home: { ar: 'HORUS GG | حورس GG — منصة الرياضات الإلكترونية', en: 'HORUS GG — Esports & Gaming Hub' },
       'wild-rift': { ar: 'أبطال وايلد ريفت وبيلداتهم | HORUS GG', en: 'Wild Rift Champions & Builds | HORUS GG' },
       'lol-pc': { ar: 'أبطال LoL PC وبيلداتهم | HORUS GG', en: 'League of Legends Champions & Builds | HORUS GG' },
       items: { ar: 'موسوعة الأدوات | HORUS GG', en: 'Items Encyclopedia | HORUS GG' },
@@ -754,7 +754,7 @@ export function App() {
               </div>
               <p className="leading-relaxed">
                 {lang === 'ar'
-                  ? 'منصة الإيسبورتس والألعاب: الأبطال، البيلدات، الأدوات، البطولات، وصناع المحتوى.'
+                  ? 'منصة الرياضات الإلكترونية: الأبطال، البيلدات، الأدوات، البطولات، وصناع المحتوى.'
                   : 'Esports & Gaming Platform: Champions, Builds, Items, Tournaments & Content Creators.'}
               </p>
             </div>
