@@ -1173,6 +1173,20 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     if (!m.team1Logo && !teamCrest(m.team1)) unresolved.add(m.team1);
     if (!m.team2Logo && !teamCrest(m.team2)) unresolved.add(m.team2);
   }
+  // TEMPORARY probe: reports what GRID answers for one missing crest so the
+  // lookup can be verified from the outside. Removed in the next commit.
+  let crestProbe: Record<string, unknown> | undefined;
+  if (unresolved.size) {
+    const probeName = [...unresolved][0];
+    const escapedProbe = probeName.replace(/["\\]/g, '');
+    const probeRes = await gridCentral<unknown>(env, `query{teams(first:20, filter:{name:{contains:"${escapedProbe}"}}){edges{node{name logoUrl}}}}`);
+    crestProbe = {
+      name: probeName,
+      hasKey: Boolean(env.GRID_API_KEY),
+      result: probeRes === null ? 'null' : JSON.stringify(probeRes).slice(0, 500),
+    };
+  }
+
   const gridCrests = new Map<string, string>();
   await Promise.all(
     [...unresolved].slice(0, 16).map(async (name) => {
@@ -1415,6 +1429,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
         live: live.filter(isRealFixture).map(withCrest),
         upcoming: upcoming.filter(isRealFixture).map(withCrest),
         results: results.filter(isRealFixture).map(withCrest),
+        crestProbe,
         updatedAt: new Date().toISOString(),
       },
       'public, s-maxage=60, stale-while-revalidate=180'
