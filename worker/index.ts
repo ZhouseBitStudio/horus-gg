@@ -1649,7 +1649,7 @@ async function handleGridProbe(env: Env): Promise<Response> {
     }
     out.totalSeries = edges.length;
     out.titles = titles;
-    const val = edges.filter((e) => e?.node?.title?.name === 'VALORANT');
+    const val = edges.filter((e) => /^valorant$/i.test(e?.node?.title?.name || ''));
     out.valorantCount = val.length;
     out.valorant = val.slice(0, 20).map((e) => ({
       id: e.node?.id,
@@ -1657,6 +1657,7 @@ async function handleGridProbe(env: Env): Promise<Response> {
       tournament: e.node?.tournament?.name,
       teams: (e.node?.teams || []).map((t) => t?.baseInfo?.name),
     }));
+    out.valorantTournaments = [...new Set(val.map((e) => e.node?.tournament?.name || 'unknown'))];
     const past = val.find((e) => new Date(e.node?.startTimeScheduled || 0).getTime() < Date.now());
     if (past?.node?.id) {
       const ss = await call(
