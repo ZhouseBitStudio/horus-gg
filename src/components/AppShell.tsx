@@ -508,17 +508,17 @@ export const AppShell: React.FC<AppShellProps> = ({
                   );
                 })}
 
-                {/* Mobile only: support button as the last item in the dropdown */}
+                {/* Mobile only: support item as the last row of the dropdown */}
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     setShowSupportModal(true);
                   }}
-                  className="sm:hidden mt-2 w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center justify-center gap-2 text-sm font-bold cursor-pointer transition-colors"
-                  style={{ backgroundColor: '#f59e0b', color: '#0b0e14' }}
+                  className="sm:hidden w-full px-3.5 py-2.5 min-h-[44px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start"
+                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
                 >
-                  <Coffee className="w-4 h-4" />
+                  <Coffee className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-blue)' }} />
                   <span>{lang === 'ar' ? 'ادعمنا' : 'Support Us'}</span>
                 </button>
               </nav>
