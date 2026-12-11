@@ -1700,36 +1700,38 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     onClick={() => setSelectedMatch(m)}
                     className="w-full py-2.5 text-start cursor-pointer hover:opacity-80 transition-opacity"
                   >
-                    <div className="grid grid-cols-[auto_auto_1fr_auto_auto] items-center gap-x-2 sm:gap-x-3">
-                      <TeamMark logo={m.team1Logo} name={m.team1} />
-                      <div className="flex items-center gap-2 min-w-0">
-                        <bdi dir="auto" className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 sm:gap-x-3">
+                      <div className="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0">
+                        <TeamMark logo={m.team1Logo} name={m.team1} />
+                        <bdi
+                          dir="auto"
+                          className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words text-end ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}
+                        >
                           {m.team1}
                         </bdi>
-                        {m.score1 !== undefined && (
-                          <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score1}</span>
-                        )}
                       </div>
-                      <div className="shrink-0 px-1 text-center min-w-[42px]">
+                      <div className="shrink-0 px-1.5 sm:px-2.5 text-center">
                         {m.score1 !== undefined && m.score2 !== undefined ? (
-                          <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>–</span>
+                          <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
+                            {m.score1} <span style={{ color: 'var(--text-secondary)' }}>–</span> {m.score2}
+                          </span>
                         ) : (
                           <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
                             {lang === 'ar' ? 'ضد' : 'vs'}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 min-w-0">
-                        {m.score2 !== undefined && (
-                          <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score2}</span>
-                        )}
-                        <bdi dir="auto" className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>
+                      <div className="flex items-center justify-start gap-1.5 sm:gap-2 min-w-0">
+                        <bdi
+                          dir="auto"
+                          className={`text-[12px] sm:text-[13px] font-semibold leading-tight break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}
+                        >
                           {m.team2}
                         </bdi>
+                        <TeamMark logo={m.team2Logo} name={m.team2} />
                       </div>
-                      <TeamMark logo={m.team2Logo} name={m.team2} />
                     </div>
-                    <div className="flex items-baseline justify-between gap-3 mt-1 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+                    <div className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
                       <bdi dir="auto" className="break-words">{m.event}</bdi>
                       <span className="shrink-0 tabular-nums inline-flex items-center gap-1.5">
                         {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
