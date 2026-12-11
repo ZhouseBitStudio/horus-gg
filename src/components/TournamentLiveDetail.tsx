@@ -220,7 +220,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
     return (
       <div className="text-[11px] flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
         <Radio className="w-3.5 h-3.5" />
-        <span>{lang === 'ar' ? 'بيانات حية من المصدر...' : 'Loading live data...'}</span>
+        <span>{lang === 'ar' ? 'جارٍ التحميل من المصدر...' : 'Loading from the source...'}</span>
       </div>
     );
   }
@@ -241,8 +241,6 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: gameColor }}>
           <Radio className="w-3.5 h-3.5" />
-          <span>{lang === 'ar' ? 'بيانات حية' : 'Live data'}</span>
-          <span style={{ color: 'var(--text-secondary)' }}>·</span>
           <span style={{ color: 'var(--text-secondary)' }}>{sourceLabel}</span>
           {feedItem?.status && (
             <span
