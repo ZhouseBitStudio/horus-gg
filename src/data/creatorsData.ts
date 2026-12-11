@@ -111,7 +111,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Egyptian Valorant Twitch & YouTube streamer known for Brimstone & controller plays.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@Shadowza', label: 'YouTube (@Shadowza)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@ShaDowZa_', label: 'YouTube (@ShaDowZa_)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/shadowza', label: 'Twitch (shadowza)' },
     ],
   },
@@ -1219,7 +1219,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'French esports powerhouse competing in LEC and VCT EMEA.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@KarmineCorp', label: 'YouTube (@KarmineCorp)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@Karmine_Corp', label: 'YouTube (@Karmine_Corp)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/kamet0', label: 'Twitch (Kamet0)' },
       { platform: 'Website', url: 'https://karminecorp.fr', label: 'karminecorp.fr' },
     ],
@@ -1238,7 +1238,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Top Korean League of Legends organization competing in LCK.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@HLEofficial', label: 'YouTube (@HLEofficial)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@HanwhaLifeEsports', label: 'YouTube (@HanwhaLifeEsports)' },
       { platform: 'Website', url: 'https://hle.kr', label: 'hle.kr' },
     ],
   },
@@ -1256,7 +1256,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Global esports organization competing in LCS and VCT EMEA.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@teamliquid', label: 'YouTube (@teamliquid)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@teamliquidYT', label: 'YouTube (@teamliquidYT)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/teamliquid', label: 'Twitch (teamliquid)' },
       { platform: 'Website', url: 'https://teamliquid.com', label: 'teamliquid.com' },
     ],
@@ -1331,7 +1331,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Korean organization famous for Worlds 2022 miracle run and VCT Pacific.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@DRX_GLOBAL', label: 'YouTube (@DRX_GLOBAL)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@DRXGlobal', label: 'YouTube (@DRXGlobal)' },
       { platform: 'Website', url: 'https://drx.gg', label: 'drx.gg' },
     ],
   },
