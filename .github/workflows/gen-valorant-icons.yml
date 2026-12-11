@@ -1,0 +1,35 @@
+name: Generate resized VALORANT agent icons
+
+on:
+  push:
+    paths:
+      - '.github/workflows/gen-valorant-icons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and resize agent icons
+        run: |
+          set -e
+          mkdir -p public/agents
+          curl -s "https://valorant-api.com/v1/agents?isPlayableCharacter=true" -o /tmp/agents.json
+          jq -r '.data[] | "\(.uuid) \(.displayIcon)"' /tmp/agents.json | while read -r uuid icon; do
+            [ -z "$icon" ] && continue
+            curl -s "$icon" -o /tmp/agent.png
+            convert /tmp/agent.png -resize 240x -quality 82 "public/agents/$uuid.webp"
+          done
+          ls -la public/agents | head -5
+          du -sh public/agents
+      - name: Commit icons
+        run: |
+          git config user.name "horus-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/agents
+          git diff --cached --quiet || git commit -m "assets: resized valorant agent icons"
+          git push
