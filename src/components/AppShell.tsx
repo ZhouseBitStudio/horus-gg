@@ -159,8 +159,12 @@ export const AppShell: React.FC<AppShellProps> = ({
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-clip" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
       {/* Dynamic Reactive Per-Game / Per-Character Atmospheric Backdrop */}
+      {/* Anchored to the top of the page, not the viewport: a fixed layer carried
+          its fade edge down the screen with the scroll, so whatever content crossed
+          that edge looked lighter than the content below it. Static and hero-height
+          means the fade finishes once, above the page content. */}
       {activeBackdrop && theme === 'dark' && (
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
           <img
             key={activeBackdrop.img}
             src={activeBackdrop.img}
