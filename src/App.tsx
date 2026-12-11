@@ -1,3 +1,4 @@
+import { BRAND_MARK } from './components/brandMark';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { HomeOverview } from './components/HomeOverview';
@@ -745,8 +746,11 @@ export function App() {
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <div className="font-display font-black text-base tracking-wider" style={{ color: 'var(--text-primary)' }}>
-                HORUS <span className="text-[#f59e0b]">GG</span>
+              <div className="flex items-center gap-2">
+                <img src={BRAND_MARK} alt="HORUS GG" width={24} height={24} draggable={false} className="w-6 h-6 shrink-0 object-contain select-none" />
+                <div className="font-display font-black text-base tracking-wider leading-none" style={{ color: 'var(--text-primary)' }}>
+                  HORUS <span className="text-[#f59e0b]">GG</span>
+                </div>
               </div>
               <p className="leading-relaxed">
                 {lang === 'ar'
