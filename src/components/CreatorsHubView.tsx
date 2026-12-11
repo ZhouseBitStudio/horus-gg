@@ -67,6 +67,7 @@ interface CreatorsHubViewProps {
   searchQuery?: string;
   liveTwitchMap?: Record<string, LiveTwitchStreamInfo>;
   liveKickMap?: Record<string, LiveTwitchStreamInfo>;
+  liveYoutubeMap?: Record<string, LiveTwitchStreamInfo>;
   lastSyncedAt?: string;
   onManualSync?: () => void;
   onAddCreator?: (creator: CreatorProfile) => void;
@@ -146,6 +147,7 @@ const countryLabel = (value: string | undefined, lang: Lang) => {
 // Kick channel slugs live in the platform URL: https://kick.com/<slug>.
 const kickSlugOf = (url?: string) => url?.split('kick.com/')[1]?.split(/[/?#]/)[0]?.toLowerCase();
 const twitchSlugOf = (url?: string) => url?.split('twitch.tv/')[1]?.split(/[/?#]/)[0]?.toLowerCase();
+const youtubeHandleOf = (url?: string) => (url?.includes('@') ? url.split('@')[1]?.split(/[/?#]/)[0]?.toLowerCase() : undefined);
 
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
@@ -156,6 +158,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   searchQuery = '',
   liveTwitchMap = {},
   liveKickMap = {},
+  liveYoutubeMap = {},
   savedIds = [],
   onToggleSave,
   onGameChange,
@@ -745,9 +748,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {(() => {
               const kick = activeProfile.platforms.find((p) => p.platform === 'Kick');
               const tw = activeProfile.platforms.find((p) => p.platform === 'Twitch');
+              const yt = activeProfile.platforms.find((p) => p.platform === 'YouTube');
               const kickLive = liveKickMap[kickSlugOf(kick?.url) || ''];
               const twLive = liveTwitchMap[twitchSlugOf(tw?.url) || ''];
-              const live = twLive ?? kickLive;
+              const ytLive = liveYoutubeMap[youtubeHandleOf(yt?.url) || ''];
+              const live = twLive ?? kickLive ?? ytLive;
               if (!live) return null;
               return (
                 <span className="px-4 py-3 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2">
@@ -1940,11 +1945,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         const renderCreatorCard = (creator: CreatorProfile) => {
           const twitchPlatform = creator.platforms.find((p) => p.platform === 'Twitch');
           const kickPlatform = creator.platforms.find((p) => p.platform === 'Kick');
+          const youtubePlatform = creator.platforms.find((p) => p.platform === 'YouTube');
           const twitchLogin = twitchSlugOf(twitchPlatform?.url);
           const kickLogin = kickSlugOf(kickPlatform?.url);
+          const youtubeHandle = youtubeHandleOf(youtubePlatform?.url);
           const liveStream =
             (twitchLogin ? liveTwitchMap[twitchLogin] : undefined) ??
-            (kickLogin ? liveKickMap[kickLogin] : undefined);
+            (kickLogin ? liveKickMap[kickLogin] : undefined) ??
+            (youtubeHandle ? liveYoutubeMap[youtubeHandle] : undefined);
 
           const isFavCreator = savedIds.includes(creator.id);
           const creatorGame = creator.games[0] || gameFilter;
