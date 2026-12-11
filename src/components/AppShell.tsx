@@ -364,7 +364,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   ? 'اللغة الحالية: العربية — التبديل إلى الإنجليزية'
                   : 'Current language: English — Switch to Arabic'
               }
-              className="hidden sm:flex min-h-[44px] px-3 rounded-lg text-xs font-semibold items-center gap-1.5 cursor-pointer transition-colors shrink-0"
+              className="flex min-h-[40px] sm:min-h-[44px] px-2 sm:px-3 rounded-lg text-xs font-semibold items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text-primary)',
@@ -425,15 +425,6 @@ export const AppShell: React.FC<AppShellProps> = ({
               </div>
 
               <div className="flex items-center gap-2 sm:hidden">
-                <button
-                  type="button"
-                  onClick={onToggleLang}
-                  className="flex-1 min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-                >
-                  <Globe className="w-3.5 h-3.5" style={{ color: 'var(--accent-blue)' }} />
-                  <span>{lang === 'ar' ? 'English' : 'عربي'}</span>
-                </button>
                 <button
                   type="button"
                   onClick={() => {
