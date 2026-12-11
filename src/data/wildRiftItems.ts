@@ -333,7 +333,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
           id: it.id,
           name: it.name,
           nameAr: it.name,
-          noteAr: idx < live.items.length - 1 ? `أيتم أساسي (${idx + 1})` : 'خيار أساسي إضافي (أعلى فوز)',
+          noteAr: idx < live.items.length - 1 ? `أداة أساسية (${idx + 1})` : 'خيار أساسي إضافي (أعلى فوز)',
           noteEn: idx < live.items.length - 1 ? `Core slot ${idx + 1}` : 'Extra core slot (highest win rate)',
         })),
         spells: live.spells,
@@ -637,7 +637,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
         summaryEn: 'Standard Wild Rift Dragon Lane Crit carry build.',
         keystone: 'Lethal Tempo',
         items: [
-          { id: '3095', name: 'Stormrazor', nameAr: 'ستورم ريزور (نصل العاصفة)', noteAr: 'أول أيتم في وايلد ريفت للتريدات.', noteEn: 'Strong early lane poke.' },
+          { id: '3095', name: 'Stormrazor', nameAr: 'ستورم ريزور (نصل العاصفة)', noteAr: 'أول أداة في وايلد ريفت للمرحلة المبكرة.', noteEn: 'Strong early lane poke.' },
           { id: '3085', name: "Runaan's Hurricane", nameAr: 'رونانز (إعصار رونان)', noteAr: 'ضرب أهداف متعددة.', noteEn: 'Multi-target teamfight bolts.' },
           { id: '3031', name: 'Infinity Edge', nameAr: 'إنفينيتي إيدج (حد اللانهاية)', noteAr: 'مضاعفة دمج الكريت.', noteEn: 'Crit damage spike.' },
           { id: '3072', name: 'Bloodthirster', nameAr: 'بلادثيرستر (متعطش الدماء)', noteAr: 'لايف ستيل وAD.', noteEn: 'Lifesteal + AD.' },
@@ -700,7 +700,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
       summaryEn: 'Balanced Wild Rift fighter build with Spellblade/Cleaver & survivability.',
       keystone: 'Conqueror',
       items: [
-        { id: '3078', name: 'Trinity Force', nameAr: 'ترينيتي فورس (قوة الثالوث)', noteAr: 'أقوى أيتم فايتر في وايلد ريفت.', noteEn: 'All-in-one Fighter core.' },
+        { id: '3078', name: 'Trinity Force', nameAr: 'ترينيتي فورس (قوة الثالوث)', noteAr: 'أقوى أداة للمقاتلين في وايلد ريفت.', noteEn: 'All-in-one Fighter core.' },
         { id: '3071', name: 'Black Cleaver', nameAr: 'بلاك كليفر (الساطور الأسود)', noteAr: 'تكسير دروع + HP.', noteEn: 'Armor shred + health.' },
         { id: '3053', name: "Sterak's Gage", nameAr: 'ستيراكس (مقياس ستيراك)', noteAr: 'شيلد ضخم في التيم فايت.', noteEn: 'Lifeline shield.' },
         { id: '6333', name: "Death's Dance", nameAr: 'ديثس دانس (رقصة الموت)', noteAr: 'صمود وهيل مع الكيلات.', noteEn: 'Damage stagger + heal.' },
