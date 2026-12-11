@@ -200,15 +200,25 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     fetchEsportsMatchCenter().then((data) => {
       if (mounted) {
         setMatchCenter(data);
-        if (data.live.length === 0 && data.upcoming.length > 0) {
-          setMatchSubTab('upcoming');
-        }
       }
     });
     return () => {
       mounted = false;
     };
   }, []);
+
+  React.useEffect(() => {
+    if (mainTab !== 'matches') return;
+    const liveCount = matchCenter.live.filter((m) => m.game === gameFilter).length;
+    const upCount = matchCenter.upcoming.filter((m) => m.game === gameFilter).length;
+    const resCount = matchCenter.results.filter((m) => m.game === gameFilter).length;
+    if (matchSubTab === 'live' && liveCount === 0) {
+      if (upCount > 0) setMatchSubTab('upcoming');
+      else if (resCount > 0) setMatchSubTab('results');
+    } else if (matchSubTab === 'upcoming' && upCount === 0 && resCount > 0) {
+      setMatchSubTab('results');
+    }
+  }, [mainTab, gameFilter, matchCenter, matchSubTab]);
 
   React.useEffect(() => {
     onGameChange?.(gameFilter);

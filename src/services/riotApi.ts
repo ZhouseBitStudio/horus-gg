@@ -330,21 +330,46 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
   const upcoming: EsportsMatchEntry[] = [];
   const results: EsportsMatchEntry[] = [];
 
+  // 1. Try Cloudflare Worker edge-cached endpoint first (production)
+  let loadedFromWorker = false;
   try {
-    const withTimeout = (url: string, init?: RequestInit) =>
-      fetch(url, {
-        ...init,
-        signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(4500) : undefined,
-      }).catch(() => null);
+    const apiRes = await fetch('/api/esports-matches', {
+      signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(5000) : undefined,
+    });
+    if (apiRes.ok && (apiRes.headers.get('content-type') || '').includes('application/json')) {
+      const json = (await apiRes.json()) as {
+        live?: EsportsMatchEntry[];
+        upcoming?: EsportsMatchEntry[];
+        results?: EsportsMatchEntry[];
+      };
+      if (Array.isArray(json.live)) live.push(...json.live);
+      if (Array.isArray(json.upcoming)) upcoming.push(...json.upcoming);
+      if (Array.isArray(json.results)) results.push(...json.results);
+      if (live.length > 0 || upcoming.length > 0 || results.length > 0) {
+        loadedFromWorker = true;
+      }
+    }
+  } catch {
+    // fallback to direct endpoints in local dev
+  }
 
-    const [vlrLiveRes, vlrUpRes, vlrResRes, lolRes] = await Promise.all([
-      withTimeout('/vlr-api/match?q=live_score'),
-      withTimeout('/vlr-api/match?q=upcoming'),
-      withTimeout('/vlr-api/match?q=results'),
-      withTimeout('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
-        headers: { 'x-api-key': '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z' },
-      }),
-    ]);
+  // 2. Local dev / fallback direct endpoints
+  if (!loadedFromWorker) {
+    try {
+      const withTimeout = (url: string, init?: RequestInit) =>
+        fetch(url, {
+          ...init,
+          signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(4500) : undefined,
+        }).catch(() => null);
+
+      const [vlrLiveRes, vlrUpRes, vlrResRes, lolRes] = await Promise.all([
+        withTimeout('/vlr-api/match?q=live_score'),
+        withTimeout('/vlr-api/match?q=upcoming'),
+        withTimeout('/vlr-api/match?q=results'),
+        withTimeout('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
+          headers: { 'x-api-key': '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z' },
+        }),
+      ]);
 
     if (vlrLiveRes?.ok) {
       const j = (await vlrLiveRes.json()) as { data?: { segments?: Array<Record<string, string>> } };
@@ -500,8 +525,9 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
         }
       }
     }
-  } catch {
-    // graceful fallback
+    } catch {
+      // graceful fallback
+    }
   }
 
   // Fallback to verified TOURNAMENTS_DATA results when VLR upstream is down (502/503) and for Wild Rift

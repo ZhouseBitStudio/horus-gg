@@ -178,6 +178,210 @@ async function handleEsportsTournaments(): Promise<Response> {
   }
 }
 
+async function handleEsportsMatches(): Promise<Response> {
+  interface MatchEntry {
+    id: string;
+    status: 'live' | 'upcoming' | 'completed';
+    game: 'valorant' | 'lol-pc';
+    event: string;
+    roundInfo?: string;
+    team1: string;
+    team2: string;
+    team1Logo?: string;
+    team2Logo?: string;
+    score1?: string;
+    score2?: string;
+    winnerIndex?: 1 | 2;
+    timeLabel: string;
+    mapInfo?: string;
+    url: string;
+    isToday?: boolean;
+  }
+
+  const live: MatchEntry[] = [];
+  const upcoming: MatchEntry[] = [];
+  const results: MatchEntry[] = [];
+
+  const safeFetchJson = async (url: string, init?: RequestInit) => {
+    try {
+      const r = await fetch(url, {
+        ...init,
+        signal: AbortSignal.timeout(4500),
+      });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch {
+      return null;
+    }
+  };
+
+  try {
+    const [vlrLive, vlrUp, vlrRes, lolJson] = await Promise.all([
+      safeFetchJson('https://vlrggapi.vercel.app/match?q=live_score'),
+      safeFetchJson('https://vlrggapi.vercel.app/match?q=upcoming'),
+      safeFetchJson('https://vlrggapi.vercel.app/match?q=results'),
+      safeFetchJson('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
+        headers: { 'x-api-key': LOL_API_KEY },
+      }),
+    ]);
+
+    for (const m of (vlrLive as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []) {
+      live.push({
+        id: `vlr-live-${m.match_id || m.team1}-${m.team2}`,
+        status: 'live',
+        game: 'valorant',
+        event: m.match_event || 'VALORANT',
+        roundInfo: m.match_series,
+        team1: m.team1,
+        team2: m.team2,
+        team1Logo: m.team1_logo,
+        team2Logo: m.team2_logo,
+        score1: m.score1,
+        score2: m.score2,
+        timeLabel: 'LIVE',
+        mapInfo: m.current_map ? `Map ${m.map_number || ''}: ${m.current_map}` : undefined,
+        url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
+        isToday: true,
+      });
+    }
+
+    for (const m of ((vlrUp as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []).slice(0, 14)) {
+      const until = String(m.time_until_match || '').toLowerCase();
+      const isTodayMatch = Boolean(until) && !until.includes('d') && !until.includes('w') && !until.includes('mo');
+      upcoming.push({
+        id: `vlr-up-${m.team1}-${m.team2}-${m.unix_timestamp || m.match_event}`,
+        status: 'upcoming',
+        game: 'valorant',
+        event: m.match_event || 'VALORANT',
+        roundInfo: m.match_series,
+        team1: m.team1,
+        team2: m.team2,
+        timeLabel: m.time_until_match || m.unix_timestamp || '',
+        url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
+        isToday: isTodayMatch,
+      });
+    }
+
+    for (const m of ((vlrRes as { data?: { segments?: Array<Record<string, string>> } })?.data?.segments || []).slice(0, 16)) {
+      const s1 = Number(m.score1);
+      const s2 = Number(m.score2);
+      results.push({
+        id: `vlr-res-${m.team1}-${m.team2}-${m.time_completed}`,
+        status: 'completed',
+        game: 'valorant',
+        event: m.tournament_name || 'VALORANT',
+        roundInfo: m.round_info,
+        team1: m.team1,
+        team2: m.team2,
+        score1: m.score1,
+        score2: m.score2,
+        winnerIndex: !Number.isNaN(s1) && !Number.isNaN(s2) && s1 !== s2 ? (s1 > s2 ? 1 : 2) : undefined,
+        timeLabel: m.time_completed || '',
+        url: m.match_page?.startsWith('http') ? m.match_page : `https://www.vlr.gg${m.match_page || ''}`,
+      });
+    }
+
+    const lolEvents =
+      (
+        lolJson as {
+          data?: {
+            schedule?: {
+              events?: Array<{
+                id?: string;
+                startTime: string;
+                state: string;
+                blockName?: string;
+                league?: { name: string };
+                match?: {
+                  teams?: Array<{
+                    name: string;
+                    image?: string;
+                    result?: { outcome?: string; gameWins?: number };
+                  }>;
+                };
+              }>;
+            };
+          };
+        }
+      )?.data?.schedule?.events || [];
+
+    for (const ev of lolEvents) {
+      const teams = ev.match?.teams || [];
+      if (teams.length < 2) continue;
+      const t1 = teams[0];
+      const t2 = teams[1];
+      const dt = new Date(ev.startTime);
+      const formattedTime = Number.isNaN(dt.getTime())
+        ? ev.startTime
+        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} (Cairo)`;
+
+      if (ev.state === 'inProgress') {
+        live.push({
+          id: `lol-live-${ev.id || ev.startTime}`,
+          status: 'live',
+          game: 'lol-pc',
+          event: ev.league?.name || 'LoL Esports',
+          roundInfo: ev.blockName,
+          team1: t1.name,
+          team2: t2.name,
+          team1Logo: t1.image,
+          team2Logo: t2.image,
+          score1: String(t1.result?.gameWins ?? 0),
+          score2: String(t2.result?.gameWins ?? 0),
+          timeLabel: 'LIVE',
+          url: 'https://lolesports.com/live',
+          isToday: true,
+        });
+      } else if (ev.state === 'unstarted' && upcoming.length < 32) {
+        const isTodayMatch = !Number.isNaN(dt.getTime()) && dt.toDateString() === new Date().toDateString();
+        upcoming.push({
+          id: `lol-up-${ev.id || ev.startTime}`,
+          status: 'upcoming',
+          game: 'lol-pc',
+          event: ev.league?.name || 'LoL Esports',
+          roundInfo: ev.blockName,
+          team1: t1.name,
+          team2: t2.name,
+          team1Logo: t1.image,
+          team2Logo: t2.image,
+          timeLabel: formattedTime,
+          url: 'https://lolesports.com/schedule',
+          isToday: isTodayMatch,
+        });
+      } else if (ev.state === 'completed' && results.length < 36) {
+        const w1 = t1.result?.gameWins ?? 0;
+        const w2 = t2.result?.gameWins ?? 0;
+        results.push({
+          id: `lol-res-${ev.id || ev.startTime}`,
+          status: 'completed',
+          game: 'lol-pc',
+          event: ev.league?.name || 'LoL Esports',
+          roundInfo: ev.blockName,
+          team1: t1.name,
+          team2: t2.name,
+          team1Logo: t1.image,
+          team2Logo: t2.image,
+          score1: String(w1),
+          score2: String(w2),
+          winnerIndex: t1.result?.outcome === 'win' ? 1 : t2.result?.outcome === 'win' ? 2 : w1 !== w2 ? (w1 > w2 ? 1 : 2) : undefined,
+          timeLabel: formattedTime,
+          url: 'https://lolesports.com/schedule',
+        });
+      }
+    }
+
+    return jsonResponse(
+      { ok: true, live, upcoming, results, updatedAt: new Date().toISOString() },
+      'public, s-maxage=60, stale-while-revalidate=180'
+    );
+  } catch (err) {
+    return jsonResponse(
+      { ok: false, error: err instanceof Error ? err.message : 'Failed', live, upcoming, results },
+      'public, max-age=30'
+    );
+  }
+}
+
 async function handleRiotSync(url: URL, env: Env): Promise<Response> {
   try {
     const [versionsRes, valAgentsRes] = await Promise.all([
@@ -370,6 +574,7 @@ export default {
     }
 
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
+    if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches());
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments());
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
