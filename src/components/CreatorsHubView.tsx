@@ -32,6 +32,7 @@ import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 interface CreatorsHubViewProps {
   mode?: 'esports' | 'streamers';
   initialTab?: 'tournaments' | 'teams' | 'matches';
+  initialMatchSubTab?: 'live' | 'upcoming' | 'results';
   lang: Lang;
   creators: CreatorProfile[];
   searchQuery?: string;
@@ -66,6 +67,7 @@ function getTournamentSeriesPrefix(id: string): string {
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
   initialTab,
+  initialMatchSubTab,
   lang,
   creators,
   searchQuery = '',
@@ -90,7 +92,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       setMainTab('tournaments');
     }
   }, [mode, mainTab]);
-  const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>('live');
+  const [matchSubTab, setMatchSubTab] = useState<'live' | 'upcoming' | 'results'>(initialMatchSubTab ?? 'live');
   const [streamersShowAll, setStreamersShowAll] = useState<boolean>(() => {
     if (mode !== 'streamers') return false;
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
