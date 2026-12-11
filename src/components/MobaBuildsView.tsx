@@ -66,7 +66,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
           </div>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
             {lang === 'ar'
-              ? 'جدول الميتا + ترتيب المهارات + مسار الأيتمز + نصايح بالمصري'
+              ? 'جدول الميتا + ترتيب المهارات + مسار الأدوات + نصائح'
               : 'Meta tier list, skill order matrix, item paths, and matchup tips'}
           </p>
         </div>
@@ -124,7 +124,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
               <div className="grid grid-cols-12 px-3 py-2.5 bg-[#111827] border-b border-white/10 text-[11px] font-bold text-slate-400 uppercase">
                 <div className="col-span-5">{lang === 'ar' ? 'البطل' : 'Champion'}</div>
                 <div className="col-span-2 text-center">Tier</div>
-                <div className="col-span-3 text-center">{lang === 'ar' ? 'الأيتمز' : 'Core'}</div>
+                <div className="col-span-3 text-center">{lang === 'ar' ? 'الأدوات' : 'Core'}</div>
                 <div className="col-span-2 text-end">WR%</div>
               </div>
 
@@ -301,7 +301,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                   {/* Items Path */}
                   <div className="space-y-3">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      {lang === 'ar' ? 'مسار الأيتمز (Core Build & Boots)' : 'Item Build Path'}
+                      {lang === 'ar' ? 'مسار الأدوات والأحذية' : 'Item Build Path'}
                     </h3>
                     <div className="flex flex-wrap items-center gap-2.5 p-3 bg-[#0a0f1a] border border-white/10">
                       {activeBuild.coreItems.map((item, i) => {
@@ -343,7 +343,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
 
                     {/* Situational */}
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="text-slate-400">{lang === 'ar' ? 'أيتمز حسب الجيم:' : 'Situational:'}</span>
+                      <span className="text-slate-400">{lang === 'ar' ? 'أدوات حسب الموقف:' : 'Situational:'}</span>
                       {activeBuild.situationalItems.map((sit, i) => (
                         <span
                           key={i}
