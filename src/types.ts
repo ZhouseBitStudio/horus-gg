@@ -132,7 +132,7 @@ export interface CrosshairPreset {
   notesEn: string;
 }
 
-export type StreamPlatform = 'Facebook' | 'Twitch' | 'YouTube' | 'Kick' | 'TikTok';
+export type StreamPlatform = 'Facebook' | 'Twitch' | 'YouTube' | 'Kick' | 'TikTok' | 'Website';
 
 export interface CreatorProfile {
   id: string;
