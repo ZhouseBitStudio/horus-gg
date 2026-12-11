@@ -849,5 +849,10 @@ export function getDDragonSplash(champId: string, num = 0): string {
 }
 
 export function getDDragonLoadingPortrait(champId: string, num = 0): string {
+  if (num === 0) return `/champs/${champId}.webp`;
+  return `https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${champId}_${num}.jpg`;
+}
+
+export function getDDragonLoadingPortraitRemote(champId: string, num = 0): string {
   return `https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${champId}_${num}.jpg`;
 }
