@@ -237,6 +237,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   const [localEsportsSearch, setLocalEsportsSearch] = useState('');
   const [tournamentSort, setTournamentSort] = useState<'newest' | 'oldest' | 'teams' | 'az'>('newest');
   const [streamerSort, setStreamerSort] = useState<'az' | 'featured' | 'live'>('az');
+  const [showPastEditions, setShowPastEditions] = useState(false);
   const [selectedTournamentId, setSelectedTournamentId] = useState<string>(() => {
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[0] === 'esports' && parts[1] === 'tournaments' && parts[3] && parts[3] !== 'profile') {
@@ -1401,29 +1402,50 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           compSlug(t) === compSlug(activeTournament) &&
                           t.id !== activeTournament.id
                       )
-                      .sort((a, b) => Number(b.year) - Number(a.year))
-                      .slice(0, 8);
+                      .sort((a, b) => Number(b.year) - Number(a.year));
                     if (family.length === 0) return null;
                     return (
-                      <div className="pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-                        <div className="text-xs font-extrabold mb-2" style={{ color: 'var(--text-primary)' }}>
-                          {lang === 'ar' ? 'أبطال النسخ السابقة' : 'Past champions'}
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {family.map((ed) => (
-                            <div
-                              key={ed.id}
-                              className="px-3 py-2 rounded-lg text-[11px] flex items-center gap-2"
-                              style={{ backgroundColor: 'var(--bg-muted)' }}
-                            >
-                              <span className="font-black" style={{ color: gameColor }}>
-                                {ed.year}
-                              </span>
-                              <span>{ed.winner}</span>
-                              {ed.score ? <span style={{ color: 'var(--text-secondary)' }}>{ed.score}</span> : null}
-                            </div>
-                          ))}
-                        </div>
+                      <div className="pt-4 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <button
+                          onClick={() => setShowPastEditions((v) => !v)}
+                          aria-expanded={showPastEditions}
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition-colors"
+                          style={{
+                            backgroundColor: showPastEditions ? 'var(--gold)' : 'var(--bg-muted)',
+                            color: showPastEditions ? '#090b0f' : 'var(--text-primary)',
+                          }}
+                        >
+                          {lang === 'ar' ? 'البطولات السابقة' : 'Previous editions'}
+                          <span className="opacity-70">{family.length}</span>
+                        </button>
+                        {showPastEditions && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            {family.map((ed) => (
+                              <button
+                                key={ed.id}
+                                onClick={() => {
+                                  setShowPastEditions(false);
+                                  selectTournament(ed.id);
+                                }}
+                                className="w-full text-start px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 cursor-pointer transition-colors hover:brightness-110"
+                                style={{ backgroundColor: 'var(--bg-muted)' }}
+                              >
+                                <span className="flex items-center gap-2 min-w-0">
+                                  <span className="font-black text-xs shrink-0" style={{ color: gameColor }}>
+                                    {ed.year}
+                                  </span>
+                                  <span className="text-xs font-bold truncate">
+                                    {stripYearFromTitle(lang === 'ar' ? ed.nameAr : ed.nameEn)}
+                                  </span>
+                                </span>
+                                <span className="text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                                  {ed.winner}
+                                  {ed.score ? ` · ${ed.score}` : ''}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     );
                   })()}
