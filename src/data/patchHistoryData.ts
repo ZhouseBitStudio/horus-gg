@@ -285,6 +285,31 @@ export const PATCH_TIMELINE: PatchEvent[] = [
 ];
 
 export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
+  Locke: {
+    lolReleaseDate: 'Jun 24, 2026',
+    lolReleasePatch: '26.13',
+    inWildRift: false,
+    recentPatchStatus: 'NEW',
+    recentPatchNoteAr: 'أحدث بطل في LoL PC (نزل في يونيو 2026 — باتش 26.13).',
+    recentPatchNoteEn: 'Newest LoL PC champion (released Jun 24, 2026 in Patch 26.13).',
+  },
+  Yunara: {
+    lolReleaseDate: 'Jul 16, 2025',
+    lolReleasePatch: '25.14',
+    wrReleaseDate: 'Jul 9, 2026',
+    wrReleasePatch: '7.2',
+    inWildRift: true,
+    recentPatchStatus: 'NEW',
+    recentPatchNoteAr: 'نزلت LoL PC في يوليو 2025 ووايلد ريفت في باتش 7.2 (يوليو 2026).',
+    recentPatchNoteEn: 'Released in LoL PC (Jul 2025) and Wild Rift Patch 7.2 (Jul 9, 2026).',
+  },
+  Milio: {
+    lolReleaseDate: 'Mar 23, 2023',
+    lolReleasePatch: '13.6',
+    wrReleaseDate: 'Jul 2024',
+    wrReleasePatch: '5.2',
+    inWildRift: true,
+  },
   Ambessa: {
     lolReleaseDate: 'Nov 6, 2024',
     lolReleasePatch: '14.22',
@@ -324,7 +349,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
   Smolder: {
     lolReleaseDate: 'Jan 31, 2024',
     lolReleasePatch: '14.3',
-    wrReleaseDate: '2026',
+    wrReleaseDate: 'Jan 2026',
     wrReleasePatch: '7.0',
     inWildRift: true,
     recentPatchStatus: 'NERF',
