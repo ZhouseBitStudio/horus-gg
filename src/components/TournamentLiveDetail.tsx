@@ -53,7 +53,7 @@ function MatchRow({ match, gameColor }: { match: LiveMatchRow; gameColor: string
       <div className="flex-1 min-w-0 text-end">
         <bdi
           dir="ltr"
-          className="text-xs font-semibold truncate inline-block max-w-full"
+          className="text-xs font-semibold break-words inline-block max-w-full leading-tight"
           style={{ color: team1Won ? gameColor : 'var(--text-primary)' }}
         >
           {match.team1}
@@ -84,7 +84,7 @@ function MatchRow({ match, gameColor }: { match: LiveMatchRow; gameColor: string
       <div className="flex-1 min-w-0 text-start">
         <bdi
           dir="ltr"
-          className="text-xs font-semibold truncate inline-block max-w-full"
+          className="text-xs font-semibold break-words inline-block max-w-full leading-tight"
           style={{ color: team2Won ? gameColor : 'var(--text-primary)' }}
         >
           {match.team2}
