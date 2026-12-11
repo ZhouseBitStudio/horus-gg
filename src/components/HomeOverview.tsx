@@ -620,11 +620,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           {m.game === 'valorant' ? 'VALORANT' : 'LoL Esports'}
                         </span>
                         <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                        <span className="truncate">{m.event}</span>
+                        <span className="break-words">{m.event}</span>
                         {m.roundInfo && (
                           <>
                             <span style={{ color: 'var(--text-secondary)' }}>•</span>
-                            <span className="truncate" style={{ color: 'var(--text-secondary)' }}>{m.roundInfo}</span>
+                            <span className="break-words" style={{ color: 'var(--text-secondary)' }}>{m.roundInfo}</span>
                           </>
                         )}
                       </div>
@@ -796,7 +796,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             <span>{statusLabel}</span>
                           </span>
                         </div>
-                        <div className="text-sm font-semibold truncate group-hover:text-white transition-colors">
+                        <div className="text-sm font-semibold break-words group-hover:text-white transition-colors">
                           {t.title}
                         </div>
                       </div>
@@ -876,7 +876,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="text-xs font-extrabold text-[#38bdf8] shrink-0">{p.patch}</span>
-                    <span className="text-sm font-bold truncate">{lang === 'ar' ? p.headlineAr : p.headlineEn}</span>
+                    <span className="text-sm font-bold break-words">{lang === 'ar' ? p.headlineAr : p.headlineEn}</span>
                   </div>
                   <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
                 </button>
@@ -904,7 +904,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     >
                       {lk.game}
                     </span>
-                    <span className="text-sm font-bold truncate">{lang === 'ar' ? lk.titleAr : lk.titleEn}</span>
+                    <span className="text-sm font-bold break-words">{lang === 'ar' ? lk.titleAr : lk.titleEn}</span>
                   </div>
                   <span className="text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? lk.etaAr : lk.etaEn}</span>
                 </button>
@@ -977,7 +977,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {selectedMatch.team1.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team1}</span>
+                <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team1}</span>
               </div>
 
               <div className="text-center shrink-0 px-2">
@@ -998,7 +998,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {selectedMatch.team2.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <span className="font-black text-sm sm:text-base truncate w-full">{selectedMatch.team2}</span>
+                <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team2}</span>
               </div>
             </div>
 
