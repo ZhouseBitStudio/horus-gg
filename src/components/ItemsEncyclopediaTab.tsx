@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Coins, ExternalLink, GitBranch, LayoutGrid, List, Play, Search, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Coins, ExternalLink, GitBranch, LayoutGrid, List, Play, Search, Users, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import { WILD_RIFT_ITEMS_DB, type WildRiftItemMeta } from '../data/wildRiftItems';
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
@@ -380,6 +380,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [visibleCount, setVisibleCount] = useState<number>(48);
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
+  const [fullTree, setFullTree] = useState<boolean>(false);
 
   React.useEffect(() => {
     if (resetNonce > 0 && !initialItemKey) {
@@ -683,8 +684,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={goBackPage}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer transition-colors hover:opacity-90"
+            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
           >
             <BackIcon className="w-4 h-4" />
             <span>{lang === 'ar' ? 'رجوع' : 'Back'}</span>
@@ -692,7 +693,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
           <button
             onClick={goAllItems}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer transition-colors hover:opacity-90"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors hover:opacity-90"
             style={{ backgroundColor: 'var(--bg-muted)', color: accent }}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -709,32 +710,51 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           className="riot-card p-5 sm:p-7 space-y-8"
           style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
         >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="flex items-start gap-4 sm:gap-5 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
             {(selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)) && (
-              <img loading="lazy" decoding="async"
-                src={selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)!}
-                alt={selectedItem.name}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shrink-0 shadow-lg"
-              />
-            )}
-            <div className="space-y-1.5 flex-1">
-              <span
-                className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider"
-                style={{ backgroundColor: `${accent}20`, color: accent }}
+              <div
+                className="shrink-0 rounded-2xl p-1 border"
+                style={{
+                  borderColor: 'var(--brand-gold)',
+                  backgroundColor: 'color-mix(in srgb, var(--brand-gold) 12%, transparent)',
+                }}
               >
-                {lang === 'ar'
-                  ? game === 'wild-rift' ? 'أداة وايلد ريفت' : 'أداة لول بي سي'
-                  : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
-              </span>
-              <h1 className="text-xl sm:text-2xl font-black leading-snug">
-                {lang === 'ar' && selectedItem.nameAr
-                  ? `${selectedItem.nameAr} • ${selectedItem.name}`
-                  : selectedItem.name}
-              </h1>
-              <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-amber-400">
-                <Coins className="w-4 h-4" />
-                <span>{selectedItem.gold} {lang === 'ar' ? 'ذهب' : 'Gold'}</span>
+                <img loading="lazy" decoding="async"
+                  src={selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)!}
+                  alt={selectedItem.name}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl"
+                />
               </div>
+            )}
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider"
+                  style={{ backgroundColor: `${accent}1f`, color: accent }}
+                >
+                  {lang === 'ar'
+                    ? game === 'wild-rift' ? 'أداة وايلد ريفت' : 'أداة لول بي سي'
+                    : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
+                </span>
+                <span
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold"
+                  style={{
+                    backgroundColor: 'color-mix(in srgb, var(--brand-gold) 14%, transparent)',
+                    color: 'var(--brand-gold)',
+                  }}
+                >
+                  <Coins className="w-3 h-3" />
+                  <span>{selectedItem.gold}</span>
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-black leading-snug">
+                {lang === 'ar' && selectedItem.nameAr ? selectedItem.nameAr : selectedItem.name}
+              </h1>
+              {lang === 'ar' && selectedItem.nameAr && (
+                <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                  {selectedItem.name}
+                </div>
+              )}
             </div>
           </div>
 
@@ -744,13 +764,14 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
                 {lang === 'ar' ? 'الخصائص' : 'Stats'}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="ui-card overflow-hidden grid grid-cols-1 sm:grid-cols-2">
                 {selectedItem.stats.map((st, idx) => {
                   const { value, label } = splitStatChip(st);
                   return (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-2 px-1 py-1.5"
+                      className="flex items-center justify-between gap-3 px-3 py-2 border-b sm:odd:border-e"
+                      style={{ borderColor: 'var(--border-subtle)' }}
                     >
                       <span
                         className="text-[11px] sm:text-xs font-bold leading-tight"
@@ -860,7 +881,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 <div className="space-y-2">
                   {(() => {
                     const renderNode = (node: UnifiedItem, depth: number, keySuffix: string): React.ReactNode => {
-                      const subChildren = depth < 3
+                      const subChildren = depth < (fullTree ? 5 : 1)
                         ? node.from.map((id) => allItemsLookup.get(id)).filter((x): x is UnifiedItem => Boolean(x))
                         : [];
 
@@ -919,7 +940,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
                     // Mobile: indented vertical tree. Cannot overlap at any depth or width.
                     const renderRow = (node: UnifiedItem, depth: number, keySuffix: string): React.ReactNode => {
-                      const subChildren = depth < 5
+                      const subChildren = depth < (fullTree ? 5 : 1)
                         ? node.from.map((id) => allItemsLookup.get(id)).filter((x): x is UnifiedItem => Boolean(x))
                         : [];
                       const isActive = node.id === selectedItem.id || inspectedComponent?.id === node.id;
@@ -995,8 +1016,25 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
                     return (
                       <>
-                        <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-                          {lang === 'ar' ? 'بتتكون من:' : 'Builds From:'}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                            {lang === 'ar' ? 'بتتكون من:' : 'Builds From:'}
+                          </div>
+                          {selectedItem.from.some((id) => (allItemsLookup.get(id)?.from.length ?? 0) > 0) && (
+                            <button
+                              type="button"
+                              onClick={() => setFullTree((v) => !v)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer border"
+                              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                            >
+                              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${fullTree ? 'rotate-180' : ''}`} />
+                              <span>
+                                {fullTree
+                                  ? lang === 'ar' ? 'عرض أقل' : 'Show less'
+                                  : lang === 'ar' ? 'عرض كل المستويات' : 'Show all levels'}
+                              </span>
+                            </button>
+                          )}
                         </div>
                         <div className="w-full py-2">
                           <div className="mx-auto w-full max-w-full px-1 hidden sm:flex justify-center overflow-x-auto">
@@ -1061,8 +1099,15 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           )}
 
           {/* Best With (Who uses it) */}
-          <div className="p-4 rounded-2xl bg-amber-500/10 space-y-2.5">
-            <div className="text-xs font-extrabold text-amber-400 flex items-center gap-1.5">
+          <div
+            className="p-4 rounded-xl space-y-2.5 border"
+            style={{
+              borderColor: 'var(--border-subtle)',
+              backgroundColor: 'color-mix(in srgb, var(--brand-gold) 8%, transparent)',
+              borderInlineStart: '3px solid var(--brand-gold)',
+            }}
+          >
+            <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: 'var(--brand-gold)' }}>
               <Users className="w-4 h-4" />
               <span>{lang === 'ar' ? 'تنفع مع مين؟' : 'Best Used By'}</span>
             </div>
@@ -1071,7 +1116,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </div>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {rec.champs.map((ch) => (
-                <span key={ch} className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold">
+                <span
+                  key={ch}
+                  className="px-2.5 py-1 rounded-md text-[11px] font-bold"
+                  style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+                >
                   {ch}
                 </span>
               ))}
