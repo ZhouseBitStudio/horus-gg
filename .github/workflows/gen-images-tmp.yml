@@ -1,0 +1,31 @@
+name: Generate resized game images
+
+on:
+  push:
+    paths:
+      - '.github/workflows/gen-images-tmp.yml'
+      - 'scripts/gen_images.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Pillow
+        run: pip install --quiet pillow
+      - name: Generate resized webp images
+        run: python scripts/gen_images.py agents champions avatars
+      - name: Commit images
+        run: |
+          git config user.name "horus-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/agents public/champs public/avatars
+          git diff --cached --quiet || git commit -m "assets: regenerate agent art with transparency preserved"
+          git push
