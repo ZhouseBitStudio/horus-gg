@@ -488,8 +488,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           {tm.name.slice(0, 2).toUpperCase()}
                         </span>
                       )}
-                      <div className="flex items-center gap-1.5 font-semibold text-sm truncate">
-                        <span className="truncate">{tm.name}</span>
+                      <div className="flex items-center gap-1.5 font-semibold text-sm min-w-0">
+                        <span className="break-words leading-tight">{tm.name}</span>
                         {tm.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                       </div>
                     </div>
@@ -641,7 +641,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {/* Scoreboard Row */}
                     <div className="flex items-center justify-between gap-3 w-full">
                       <div className="flex-1 flex items-center justify-end gap-2.5 min-w-0 text-end">
-                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm break-words leading-tight min-w-0 ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
                           {m.team1}
                         </span>
                         {m.team1Logo ? (
@@ -673,7 +673,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             {m.team2.slice(0, 2).toUpperCase()}
                           </span>
                         )}
-                        <span className={`font-black text-xs sm:text-sm truncate ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
+                        <span className={`font-black text-xs sm:text-sm break-words leading-tight min-w-0 ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
                           {m.team2}
                         </span>
                       </div>
