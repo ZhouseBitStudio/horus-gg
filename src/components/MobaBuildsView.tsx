@@ -147,7 +147,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                         style={isSelected ? { borderInlineStartColor: accent } : undefined}
                       >
                         <div className="col-span-5 flex items-center gap-2.5 min-w-0">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getChampIcon(b.championKey)}
                             alt={b.champion}
                             className="w-9 h-9 object-cover border border-white/15 shrink-0 bg-[#080b12]"
@@ -175,7 +175,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           {b.coreItems.slice(0, 3).map((item, idx) => {
                             const src = getItemIcon(item.itemId);
                             return src ? (
-                              <img
+                              <img loading="lazy" decoding="async"
                                 key={idx}
                                 src={src}
                                 alt={item.name}
@@ -216,7 +216,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
               <div className="xl:col-span-7 esports-panel overflow-hidden">
                 {/* Splash Header */}
                 <div className="relative h-44 sm:h-52 bg-[#080b12] border-b border-white/10 overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={getChampSplash(activeBuild.championKey)}
                     alt={activeBuild.champion}
                     className="w-full h-full object-cover object-top opacity-45"
@@ -224,7 +224,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0e1420] via-[#0e1420]/60 to-transparent" />
                   <div className="absolute bottom-4 start-4 end-4 flex flex-wrap items-end justify-between gap-4">
                     <div className="flex items-center gap-3.5">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={getChampIcon(activeBuild.championKey)}
                         alt={activeBuild.champion}
                         className="w-16 h-16 border-2 object-cover bg-[#080b12]"
@@ -249,7 +249,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                     <div className="flex items-center gap-3">
                       {activeBuild.spells.map((sp) => (
                         <div key={sp.spellKey} className="text-center">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getSpellIcon(sp.spellKey)}
                             alt={sp.name}
                             title={sp.name}
@@ -310,7 +310,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           <div key={i} className="flex items-center gap-2">
                             <div className="flex flex-col items-center w-16 text-center">
                               {icon && (
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={icon}
                                   alt={item.name}
                                   className="w-10 h-10 border border-white/20 bg-[#080b12]"
@@ -329,7 +329,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                       <div className="h-10 w-[1px] bg-white/10 mx-1 hidden sm:block" />
                       <div className="flex flex-col items-center w-20 text-center">
                         {getItemIcon(activeBuild.boots.itemId) && (
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getItemIcon(activeBuild.boots.itemId)!}
                             alt={activeBuild.boots.name}
                             className="w-10 h-10 border border-[#00c8ff]/40 bg-[#080b12]"
@@ -350,7 +350,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           className="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0a0f1a] border border-white/10 text-slate-200"
                         >
                           {getItemIcon(sit.itemId) && (
-                            <img src={getItemIcon(sit.itemId)!} alt={sit.name} className="w-4 h-4" />
+                            <img loading="lazy" decoding="async" src={getItemIcon(sit.itemId)!} alt={sit.name} className="w-4 h-4" />
                           )}
                           <span>{lang === 'ar' ? sit.nameAr : sit.name}</span>
                         </span>
