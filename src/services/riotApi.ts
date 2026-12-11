@@ -626,6 +626,30 @@ export async function fetchTwitchLiveStreams(): Promise<{
   }
 }
 
+// YouTube live status comes from the channel's own /live page, read server-side by
+// the worker. Handles are batched because each check pulls one page.
+export async function fetchYouTubeLiveStreams(
+  handles: string[]
+): Promise<Record<string, LiveTwitchStreamInfo>> {
+  const list = [...new Set(handles.filter(Boolean).map((h) => h.replace(/^@/, '').toLowerCase()))];
+  if (list.length === 0) return {};
+  const out: Record<string, LiveTwitchStreamInfo> = {};
+  for (let i = 0; i < list.length; i += 14) {
+    const chunk = list.slice(i, i + 14);
+    try {
+      const res = await fetch(`/api/youtube-live?handles=${encodeURIComponent(chunk.join(','))}`);
+      if (!res.ok) continue;
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) continue;
+      const data = await res.json();
+      Object.assign(out, (data.liveMap || {}) as Record<string, LiveTwitchStreamInfo>);
+    } catch {
+      // keep whatever the other chunks returned
+    }
+  }
+  return out;
+}
+
 // Kick has no public API key requirement for channel reads: the channel JSON
 // reports a non-null livestream while the streamer is live. The worker proxies it
 // so the browser never talks to kick.com directly.
