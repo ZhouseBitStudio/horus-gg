@@ -16,6 +16,7 @@ import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { getGameColors } from '../utils/gameColors';
+import { teamProfileHash } from '../utils/teamLink';
 import {
   type EsportsMatchCenterData,
   type EsportsMatchEntry,
@@ -716,12 +717,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         {m.status === 'live' ? 'LIVE' : m.timeLabel}
                       </span>
                       <div className="flex-1 flex items-center justify-between gap-2 min-w-0">
-                        <div className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end">
+                        <a
+                          href={teamProfileHash(m.team1, m.game)}
+                          className="flex-1 flex items-center justify-end gap-2 min-w-0 text-end transition-opacity hover:opacity-85"
+                        >
                           <span className={`font-black text-sm sm:text-lg break-words leading-tight ${m.winnerIndex === 1 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team1}
                           </span>
                           <CrestTile logo={m.team1Logo} name={m.team1} />
-                        </div>
+                        </a>
                         <div className="shrink-0 min-w-[64px] text-center font-display font-black text-xl sm:text-2xl tracking-wide">
                           {m.score1 !== undefined && m.score2 !== undefined ? (
                             <span>
@@ -733,12 +737,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start">
+                        <a
+                          href={teamProfileHash(m.team2, m.game)}
+                          className="flex-1 flex items-center justify-start gap-2 min-w-0 text-start transition-opacity hover:opacity-85"
+                        >
                           <CrestTile logo={m.team2Logo} name={m.team2} />
                           <span className={`font-black text-sm sm:text-lg break-words leading-tight ${m.winnerIndex === 2 ? 'text-[#38bdf8]' : ''}`}>
                             {m.team2}
                           </span>
-                        </div>
+                        </a>
                       </div>
                     </div>
                     <div className="flex items-center justify-center gap-1.5 flex-wrap text-[10px] font-bold mt-1" style={{ color: 'var(--text-secondary)' }}>
