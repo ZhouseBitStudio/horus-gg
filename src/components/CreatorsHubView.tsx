@@ -202,7 +202,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     );
     return {
       id: found.id,
-      kind: 'creator',
+      kind: found.kind === 'team' ? 'team' : 'creator',
       name: found.name,
       nameAr: found.nameAr,
       handle: found.handle,
@@ -311,7 +311,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           );
           setActiveProfile({
             id: found.id,
-            kind: 'creator',
+            kind: found.kind === 'team' ? 'team' : 'creator',
             name: found.name,
             nameAr: found.nameAr,
             handle: found.handle,
@@ -345,7 +345,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             );
             setActiveProfile({
               id: found.id,
-              kind: 'creator',
+              kind: found.kind === 'team' ? 'team' : 'creator',
               name: found.name,
               nameAr: found.nameAr,
               handle: found.handle,
@@ -504,7 +504,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setActiveProfile({
         id: matchedCreator.id,
-        kind: 'creator',
+        kind: matchedCreator.kind === 'team' ? 'team' : 'creator',
         name: matchedCreator.name,
         nameAr: matchedCreator.nameAr,
         handle: matchedCreator.handle,
