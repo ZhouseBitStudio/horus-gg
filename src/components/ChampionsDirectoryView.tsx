@@ -312,23 +312,23 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   }, [activeChamp, liveVersion, lang]);
 
   const roleLabelMap: Record<string, string> = {
-    Fighter: 'فايتر (مقاتل)',
-    Mage: 'ميج (ساحر)',
-    Assassin: 'أساسين (قاتل)',
-    Marksman: 'ماركسمان / ADC (رامي)',
-    Tank: 'تانك (مدافع)',
-    Support: 'سبورت (داعم)',
+    Fighter: 'مقاتل',
+    Mage: 'ساحر',
+    Assassin: 'قاتل',
+    Marksman: 'رامي',
+    Tank: 'مدافع',
+    Support: 'داعم',
   };
 
   const roles = [
     { id: 'all', labelAr: 'الكل', labelEn: 'ALL' },
     { id: 'new', labelAr: 'أحدث الأبطال', labelEn: 'NEW & REWORKED' },
-    { id: 'Fighter', labelAr: 'فايتر (مقاتل)', labelEn: 'FIGHTER' },
-    { id: 'Mage', labelAr: 'ميج (ساحر)', labelEn: 'MAGE' },
-    { id: 'Assassin', labelAr: 'أساسين (قاتل)', labelEn: 'ASSASSIN' },
-    { id: 'Marksman', labelAr: 'ماركسمان (رامي)', labelEn: 'MARKSMAN' },
-    { id: 'Tank', labelAr: 'تانك (مدافع)', labelEn: 'TANK' },
-    { id: 'Support', labelAr: 'سبورت (داعم)', labelEn: 'SUPPORT' },
+    { id: 'Fighter', labelAr: 'مقاتل', labelEn: 'FIGHTER' },
+    { id: 'Mage', labelAr: 'ساحر', labelEn: 'MAGE' },
+    { id: 'Assassin', labelAr: 'قاتل', labelEn: 'ASSASSIN' },
+    { id: 'Marksman', labelAr: 'رامي', labelEn: 'MARKSMAN' },
+    { id: 'Tank', labelAr: 'مدافع', labelEn: 'TANK' },
+    { id: 'Support', labelAr: 'داعم', labelEn: 'SUPPORT' },
   ];
 
   const q = (localChampSearch || searchQuery).trim().toLowerCase();
