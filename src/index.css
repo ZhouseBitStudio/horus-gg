@@ -12,9 +12,9 @@
   --border-strong: rgba(255, 255, 255, 0.12);
   --tooltip-bg: #141925;
   --header-bg: rgba(11, 14, 20, 0.92);
-  --brand-gold: #38bdf8;
-  --accent-blue: #38bdf8;
-  --gold: #38bdf8;
+  --brand-gold: #f59e0b;
+  --accent-blue: #f59e0b;
+  --gold: #f59e0b;
   --panel-shadow: none;
 }
 
@@ -26,12 +26,12 @@
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --border-subtle: #e2e8f0;
-  --border-strong: #0284c7;
+  --border-strong: #d97706;
   --tooltip-bg: #ffffff;
   --header-bg: rgba(244, 245, 247, 0.94);
-  --brand-gold: #0284c7;
-  --accent-blue: #0284c7;
-  --gold: #0284c7;
+  --brand-gold: #d97706;
+  --accent-blue: #d97706;
+  --gold: #d97706;
   --panel-shadow: none;
 }
 

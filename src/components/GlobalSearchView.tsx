@@ -190,7 +190,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     labelEn: string;
     icon: React.ReactNode;
   }[] = [
-    { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[#38bdf8]" /> },
+    { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[#f59e0b]" /> },
     { key: 'agents', labelAr: 'عملاء فالورانت', labelEn: 'VALORANT Agents', icon: <Crosshair className="w-4 h-4 text-[#ff4655]" /> },
     { key: 'items', labelAr: 'الأدوات', labelEn: 'Items', icon: <Package className="w-4 h-4 text-amber-400" /> },
     { key: 'creators', labelAr: 'صناع المحتوى', labelEn: 'Content Creators', icon: <Tv className="w-4 h-4 text-emerald-400" /> },
@@ -220,7 +220,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
 
       <div className="riot-panel p-5 sm:p-6 space-y-4">
         <h1 className="text-xl sm:text-2xl font-black flex items-center gap-2.5">
-          <Search className="w-5 h-5 text-[#38bdf8]" />
+          <Search className="w-5 h-5 text-[#f59e0b]" />
           <span>{lang === 'ar' ? 'نتائج البحث الشامل' : 'Global Search Results'}</span>
         </h1>
         <div className="relative">
@@ -276,7 +276,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                     <a
                       key={item.id}
                       href={item.href}
-                      className="riot-card p-3.5 min-h-[56px] flex items-center gap-3 text-start hover:border-[#38bdf8]/50 transition-colors"
+                      className="riot-card p-3.5 min-h-[56px] flex items-center gap-3 text-start hover:border-[#f59e0b]/50 transition-colors"
                     >
                       {item.image ? (
                         <img src={item.image} alt={item.title} className="w-10 h-10 rounded-lg object-cover shrink-0" />

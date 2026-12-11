@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Coins, ExternalLink, GitBranch, LayoutGrid, List, Play, Search, Sparkles, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Coins, ExternalLink, GitBranch, LayoutGrid, List, Play, Search, Users, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import { WILD_RIFT_ITEMS_DB, type WildRiftItemMeta } from '../data/wildRiftItems';
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
@@ -330,25 +330,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
-  const [liveWrPrices, setLiveWrPrices] = useState<Record<string, { price: number; iconPath: string }>>({});
-
-  React.useEffect(() => {
-    if (game !== 'wild-rift') return;
-    let mounted = true;
-    fetch('/api/wr-items')
-      .then((r) => (r.ok && (r.headers.get('content-type') || '').includes('application/json') ? r.json() : null))
-      .then((d) => {
-        if (mounted && d?.ok && d?.itemsById) {
-          setLiveWrPrices(d.itemsById);
-        }
-      })
-      .catch(() => {
-        // fallback to bundled WILD_RIFT_ALL_ITEMS
-      });
-    return () => {
-      mounted = false;
-    };
-  }, [game]);
 
   React.useEffect(() => {
     if (resetNonce > 0 && !initialItemKey) {
@@ -549,43 +530,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       })
       .map(([id]) => allItemsLookup.get(id)!);
   }, [game, allItems, itemCatFilter, q, itemSort, allItemsLookup]);
-
-  const popularItems: UnifiedItem[] = useMemo(() => {
-    const popularNames =
-      game === 'wild-rift'
-        ? [
-            'infinity edge',
-            "rabadon's deathcap",
-            'blade of the ruined king',
-            'trinity force',
-            'guardian angel',
-            'heartsteel',
-            'riftmaker',
-            'thornmail',
-          ]
-        : [
-            'infinity edge',
-            "rabadon's deathcap",
-            "zhonya's hourglass",
-            'blade of the ruined king',
-            'trinity force',
-            'black cleaver',
-            'guardian angel',
-            'kraken slayer',
-          ];
-
-    const matched: UnifiedItem[] = [];
-    for (const target of popularNames) {
-      for (const item of allItemsLookup.values()) {
-        if (item.name.trim().toLowerCase() === target) {
-          const liveWr = game === 'wild-rift' ? liveWrPrices[item.id] : undefined;
-          matched.push(liveWr ? { ...item, gold: liveWr.price || item.gold } : item);
-          break;
-        }
-      }
-    }
-    return matched;
-  }, [game, allItemsLookup, liveWrPrices]);
 
   const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
 
@@ -1062,48 +1006,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           ))}
         </div>
       </div>
-
-      {/* Popular & Meta Items from Live Riot Data */}
-      {!q && itemCatFilter === 'all' && popularItems.length > 0 && (
-        <section className="riot-panel p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xs sm:text-sm font-black flex items-center gap-2" style={{ color: accent }}>
-              <Sparkles className="w-4 h-4" />
-              <span>
-                {lang === 'ar'
-                  ? `الأدوات الأشهر في ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'}`
-                  : `Popular ${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Items`}
-              </span>
-            </h3>
-            <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? `تحديث ${liveVersion}` : `Patch ${liveVersion}`}
-            </span>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
-            {popularItems.map((it) => (
-              <button
-                key={`pop-${it.id}`}
-                onClick={() => openItem(it, false)}
-                className="p-2.5 rounded-xl border flex flex-col items-center text-center gap-1.5 cursor-pointer hover:border-[#38bdf8] transition-all"
-                style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
-              >
-                {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
-                  <img
-                    src={it.iconUrl || getItemIcon(it.id, liveVersion)!}
-                    alt={it.name}
-                    loading="lazy"
-                    className="w-11 h-11 rounded-lg"
-                  />
-                )}
-                <div className="text-[11px] font-extrabold line-clamp-1 w-full">
-                  {lang === 'ar' && it.nameAr ? it.nameAr : it.name}
-                </div>
-                <div className="text-[10px] font-bold text-amber-400">{it.gold}g</div>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Items Display: Grid or List View */}
       {viewMode === 'grid' ? (

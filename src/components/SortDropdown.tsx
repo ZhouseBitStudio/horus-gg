@@ -20,7 +20,7 @@ export function SortDropdown<T extends string = string>({
   options,
   onChange,
   label,
-  accent = '#38bdf8',
+  accent = '#f59e0b',
   ariaLabel,
 }: SortDropdownProps<T>) {
   const [open, setOpen] = useState(false);

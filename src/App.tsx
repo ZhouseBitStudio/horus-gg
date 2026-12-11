@@ -440,7 +440,7 @@ export function App() {
 
         {activeSection === 'not-found' && (
           <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-5">
-            <div className="text-6xl font-display font-black text-[#38bdf8]">404</div>
+            <div className="text-6xl font-display font-black text-[#f59e0b]">404</div>
             <h1 className="text-2xl sm:text-3xl font-black">
               {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page Not Found'}
             </h1>
@@ -456,7 +456,7 @@ export function App() {
                   e.preventDefault();
                   handleSelectSection('home');
                 }}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#07090d] font-extrabold text-sm inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
               >
                 {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
               </a>
@@ -520,7 +520,7 @@ export function App() {
                     href="https://wa.me/201005130715"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#38bdf8] text-[#07090d] font-extrabold text-sm"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#f59e0b] text-[#0b0e14] font-extrabold text-sm"
                   >
                     {lang === 'ar' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
                   </a>
@@ -691,7 +691,7 @@ export function App() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="space-y-2">
               <div className="font-display font-black text-base tracking-wider" style={{ color: 'var(--text-primary)' }}>
-                HORUS <span className="text-[#38bdf8]">GG</span>
+                HORUS <span className="text-[#f59e0b]">GG</span>
               </div>
               <p className="leading-relaxed">
                 {lang === 'ar'
@@ -707,19 +707,19 @@ export function App() {
                 <a href="#/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#38bdf8] py-1">
                   {lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
-                <a href="#/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#c8aa6e] py-1">
                   {lang === 'ar' ? 'لول بي سي' : 'LoL PC'}
                 </a>
-                <a href="#/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[#f59e0b] py-1">
                   {lang === 'ar' ? 'الأدوات' : 'Items'}
                 </a>
-                <a href="#/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] py-1">
                   {lang === 'ar' ? 'فالورانت' : 'VALORANT'}
                 </a>
-                <a href="#/esports/tournaments/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/esports/tournaments/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[#f59e0b] py-1">
                   {lang === 'ar' ? 'البطولات' : 'Tournaments'}
                 </a>
-                <a href="#/streamers/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/streamers/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[#f59e0b] py-1">
                   {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
                 </a>
               </div>
@@ -729,16 +729,16 @@ export function App() {
                 {lang === 'ar' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
-                <a href="#/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[#f59e0b] py-1">
                   {lang === 'ar' ? 'عن الموقع' : 'About'}
                 </a>
-                <a href="#/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[#f59e0b] py-1">
                   {lang === 'ar' ? 'تواصل معنا' : 'Contact'}
                 </a>
-                <a href="#/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[#f59e0b] py-1">
                   {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </a>
-                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#38bdf8] py-1">
+                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#f59e0b] py-1">
                   WhatsApp
                 </a>
               </div>
