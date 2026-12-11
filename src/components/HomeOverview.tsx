@@ -359,7 +359,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 titleEn: 'VALORANT',
                 subAr: `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
                 subEn: `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`,
-                img: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
+                img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95-wide.webp',
+                imgFallback: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
                 accent: getGameColors('valorant', theme).accent,
                 tag: 'TACTICAL FPS',
                 tagAr: 'تصويب تكتيكي',
@@ -381,6 +382,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               >
                 <img
                   src={g.img}
+                  onError={(e) => {
+                    const fb = (g as { imgFallback?: string }).imgFallback;
+                    if (fb && e.currentTarget.src !== fb) e.currentTarget.src = fb;
+                  }}
                   alt={g.titleEn}
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
