@@ -666,7 +666,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           {m.team1}
                         </span>
                         {m.team1Logo ? (
-                          <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-7 h-7 rounded-lg object-contain shrink-0" />
+                          <img loading="lazy" decoding="async" src={m.team1Logo} alt={m.team1} className="w-7 h-7 rounded-lg object-contain shrink-0" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                         ) : (
                           <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                             {m.team1.slice(0, 2).toUpperCase()}
@@ -688,7 +688,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
                       <div className="flex-1 flex items-center justify-start gap-2.5 min-w-0 text-start">
                         {m.team2Logo ? (
-                          <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-7 h-7 rounded-lg object-contain shrink-0" />
+                          <img loading="lazy" decoding="async" src={m.team2Logo} alt={m.team2} className="w-7 h-7 rounded-lg object-contain shrink-0" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                         ) : (
                           <span className="w-7 h-7 rounded-lg bg-white/10 text-[10px] font-black flex items-center justify-center shrink-0">
                             {m.team2.slice(0, 2).toUpperCase()}
@@ -995,7 +995,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             >
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                 {selectedMatch.team1Logo ? (
-                  <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" />
+                  <img loading="lazy" decoding="async" src={selectedMatch.team1Logo} alt={selectedMatch.team1} className="w-12 h-12 rounded-xl object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 ) : (
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                     {selectedMatch.team1.slice(0, 2).toUpperCase()}
@@ -1016,7 +1016,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                 {selectedMatch.team2Logo ? (
-                  <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" />
+                  <img loading="lazy" decoding="async" src={selectedMatch.team2Logo} alt={selectedMatch.team2} className="w-12 h-12 rounded-xl object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 ) : (
                   <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center font-black text-sm">
                     {selectedMatch.team2.slice(0, 2).toUpperCase()}
