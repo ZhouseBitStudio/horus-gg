@@ -289,8 +289,8 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className="font-extrabold text-sm truncate">{item.title}</div>
-                        <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="font-extrabold text-sm break-words">{item.title}</div>
+                        <div className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
                           {item.subtitle}
                         </div>
                       </div>
