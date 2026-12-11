@@ -118,6 +118,19 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     return 'lol-pc';
   });
   const userPickedGameRef = React.useRef(false);
+
+  React.useEffect(() => {
+    const syncGameFromHash = () => {
+      const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      const hashGame = mode === 'streamers' ? parts[1] : parts[2];
+      if (hashGame === 'wild-rift' || hashGame === 'lol-pc' || hashGame === 'valorant') {
+        setGameFilter(hashGame);
+        setStreamersShowAll(false);
+      }
+    };
+    window.addEventListener('hashchange', syncGameFromHash);
+    return () => window.removeEventListener('hashchange', syncGameFromHash);
+  }, [mode]);
   const [scopeFilter, setScopeFilter] = useState<'all' | 'global' | 'mena' | 'regional'>('all');
   const [localEsportsSearch, setLocalEsportsSearch] = useState('');
   const [tournamentSort, setTournamentSort] = useState<'newest' | 'oldest' | 'teams' | 'az'>('newest');

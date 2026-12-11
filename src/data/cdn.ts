@@ -1,12 +1,36 @@
 // 100% Free Public CDNs (Zero API Key, Zero Cost)
 const DDRAGON_VERSION = '16.24.1';
 
+const DDRAGON_KEY_ALIASES: Record<string, string> = {
+  reksai: 'RekSai',
+  ksante: 'KSante',
+  kogmaw: 'KogMaw',
+  leesin: 'LeeSin',
+  masteryi: 'MasterYi',
+  missfortune: 'MissFortune',
+  twistedfate: 'TwistedFate',
+  xinzhao: 'XinZhao',
+  tahmkench: 'TahmKench',
+  aurelionsol: 'AurelionSol',
+  drmundo: 'DrMundo',
+  jarvaniv: 'JarvanIV',
+  monkeyking: 'MonkeyKing',
+  wukong: 'MonkeyKing',
+};
+
+function normalizeDDragonChampKey(championKey: string): string {
+  const cleaned = championKey.replace(/[^a-zA-Z0-9]/g, '');
+  return DDRAGON_KEY_ALIASES[cleaned.toLowerCase()] || championKey;
+}
+
 export function getChampIcon(championKey: string): string {
-  return `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${championKey}.png`;
+  const key = normalizeDDragonChampKey(championKey);
+  return `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${key}.png`;
 }
 
 export function getChampSplash(championKey: string): string {
-  return `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${championKey}_0.jpg`;
+  const key = normalizeDDragonChampKey(championKey);
+  return `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${key}_0.jpg`;
 }
 
 export function getItemIcon(itemId?: string, version = DDRAGON_VERSION): string | null {

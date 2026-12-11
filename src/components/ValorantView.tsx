@@ -1039,7 +1039,9 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="text-xs sm:text-sm font-extrabold text-[#ff6b77]">
                           {currentAb.slot} — {currentAb.displayName}
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{currentAb.description}</p>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                          {currentAb.description.replace(/<[^>]+>/g, '')}
+                        </p>
                       </div>
                     )}
                   </div>

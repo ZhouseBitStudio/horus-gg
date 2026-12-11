@@ -318,7 +318,7 @@ export const WR_CHAMPION_STATS: Record<string, ChampionLiveStat> = {
     "lane": "Support",
     "date": "20261209"
   },
-  "Ksante": {
+  "KSante": {
     "winRate": 51.67,
     "pickRate": 7.76,
     "banRate": 21.34,
@@ -528,7 +528,7 @@ export const WR_CHAMPION_STATS: Record<string, ChampionLiveStat> = {
     "lane": "Jungle",
     "date": "20261209"
   },
-  "Kogmaw": {
+  "KogMaw": {
     "winRate": 52.07,
     "pickRate": 2.06,
     "banRate": 0.15,
@@ -969,7 +969,7 @@ export const WR_CHAMPION_STATS: Record<string, ChampionLiveStat> = {
     "lane": "Jungle",
     "date": "20261209"
   },
-  "Reksai": {
+  "RekSai": {
     "winRate": 39.36,
     "pickRate": 3.9,
     "banRate": 7.12,
