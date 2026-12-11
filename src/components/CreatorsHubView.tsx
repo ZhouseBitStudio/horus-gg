@@ -206,6 +206,7 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
           const json = await res.json();
           if (alive && json?.ok && ((json.results || []).length > 0 || json.next)) {
             setData(json);
+            setLoading(false);
             return;
           }
         } catch {
