@@ -44,7 +44,7 @@ export function buildGlobalSearchMatches(
       title: c.name,
       subtitle: lang === 'ar' ? `بطل LoL PC / وايلد ريفت • ${c.title}` : `Champion • ${c.title}`,
       href: `#/lol-pc/all/${c.id}`,
-      image: getDDragonChampSquare(c.id, '16.24.1'),
+      image: getDDragonChampSquare('16.24.1', c.id),
     });
   }
 
