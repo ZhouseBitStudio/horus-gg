@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Coins, ExternalLink, GitBranch, LayoutGrid, List
 import { getItemIcon } from '../data/cdn';
 import { WILD_RIFT_ITEMS_DB, type WildRiftItemMeta } from '../data/wildRiftItems';
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
+import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
@@ -31,76 +32,6 @@ interface UnifiedItem {
   bestFor?: string;
   from: string[];
   into: string[];
-}
-
-const WR_STAT_AR_MAP: Array<[RegExp, string]> = [
-  [/Base Mana Regeneration/gi, 'استعادة المانا الأساسية'],
-  [/Mana Regeneration/gi, 'استعادة المانا'],
-  [/Critical Strike Chance/gi, 'نسبة الضربة الحرجة'],
-  [/Heal and Shield Power/gi, 'قوة العلاج والدرع'],
-  [/Magic Penetration/gi, 'اختراق السحر'],
-  [/Magic Resistance/gi, 'مقاومة السحر'],
-  [/Armor Penetration/gi, 'اختراق الدروع'],
-  [/Movement Speed/gi, 'سرعة الحركة'],
-  [/Attack Damage/gi, 'قوة الهجوم'],
-  [/Attack Speed/gi, 'سرعة الهجوم'],
-  [/Ability Power/gi, 'قوة السحر'],
-  [/Ability Haste/gi, 'تسريع المهارات'],
-  [/Omnivamp/gi, 'امتصاص الصحة الشامل'],
-  [/Lifesteal/gi, 'سرقة الحياة'],
-  [/Tenacity/gi, 'الصمود'],
-  [/Health/gi, 'الصحة'],
-  [/Armor/gi, 'الدروع'],
-  [/Mana/gi, 'المانا'],
-];
-
-function translateWrStatToAr(stat: string): string {
-  let out = stat;
-  for (const [re, ar] of WR_STAT_AR_MAP) {
-    out = out.replace(re, ar);
-  }
-  return out;
-}
-
-const WR_PASSIVE_TERMS_AR: Array<[RegExp, string]> = [
-  [/\bUNIQUE\s*-\s*/gi, 'ميزة فريدة — '],
-  [/\bPassive:/gi, 'سلبي:'],
-  [/\bActive:/gi, 'نشط:'],
-  [/\bCooldown\b/gi, 'وقت التهدئة'],
-  [/\bseconds\b/gi, 'ثوانٍ'],
-  [/\bsecond\b/gi, 'ثانية'],
-  [/\bmaximum Health\b/gi, 'أقصى صحة'],
-  [/\bmax Health\b/gi, 'أقصى صحة'],
-  [/\bcurrent Health\b/gi, 'الصحة الحالية'],
-  [/\bbonus Health\b/gi, 'الصحة الإضافية'],
-  [/\bAttack Damage\b/gi, 'قوة الهجوم'],
-  [/\bAbility Power\b/gi, 'قوة السحر'],
-  [/\bMagic Damage\b/gi, 'ضرر سحري'],
-  [/\bPhysical Damage\b/gi, 'ضرر جسدي'],
-  [/\bTrue Damage\b/gi, 'ضرر حقيقي'],
-  [/\bMovement Speed\b/gi, 'سرعة الحركة'],
-  [/\bAttack Speed\b/gi, 'سرعة الهجوم'],
-  [/\bCritical strikes\b/gi, 'الضربات الحرجة'],
-  [/\bCritical Strike\b/gi, 'ضربة حرجة'],
-  [/\bMagic Resistance\b/gi, 'مقاومة السحر'],
-  [/\bArmor\b/gi, 'الدروع'],
-  [/\bHealth\b/gi, 'الصحة'],
-  [/\bMana\b/gi, 'المانا'],
-  [/\bShield\b/gi, 'درع'],
-  [/\bon-hit\b/gi, 'عند الضرب'],
-  [/\bon hit\b/gi, 'عند الضرب'],
-  [/\bmelee champions\b/gi, 'أبطال القتال القريب'],
-  [/\branged champions\b/gi, 'أبطال المدى البعيد'],
-  [/\benemy champions\b/gi, 'أبطال الخصم'],
-  [/\bnearby allies\b/gi, 'الحلفاء القريبين'],
-];
-
-function translateWrPassiveToAr(text: string): string {
-  let out = text;
-  for (const [re, ar] of WR_PASSIVE_TERMS_AR) {
-    out = out.replace(re, ar);
-  }
-  return out;
 }
 
 function parseDDragonStats(html: string): { stats: string[]; body: string } {
@@ -380,14 +311,15 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       });
       WILD_RIFT_ALL_ITEMS.forEach((it) => {
         const matched = dbByName.get(it.name.trim().toLowerCase());
+        const ar = WR_ITEMS_AR[it.id];
         map.set(it.id, {
           id: it.id,
           name: it.name,
           nameAr: matched?.nameAr,
           gold: it.gold,
           tags: it.stats,
-          stats: lang === 'ar' ? (matched ? matched.statsAr : it.stats.map(translateWrStatToAr)) : it.stats,
-          passive: lang === 'ar' ? (matched ? matched.passiveAr : translateWrPassiveToAr(it.passive)) : it.passive,
+          stats: lang === 'ar' && ar ? ar.statsAr : it.stats,
+          passive: lang === 'ar' && ar ? ar.descAr : it.passive,
           iconUrl: it.iconUrl,
           bestFor: it.bestFor,
           from: it.from || [],
@@ -398,14 +330,15 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       const existingNames = new Set(Array.from(map.values()).map((v) => v.name.trim().toLowerCase()));
       Object.values(WILD_RIFT_ITEMS_DB).forEach((m) => {
         if (!existingNames.has(m.name.trim().toLowerCase()) && !map.has(m.id)) {
+          const arDb = WR_ITEMS_AR[m.id];
           map.set(m.id, {
             id: m.id,
             name: m.name,
             nameAr: m.nameAr,
             gold: m.gold,
             tags: m.statsEn,
-            stats: lang === 'ar' ? m.statsAr : m.statsEn,
-            passive: lang === 'ar' ? m.passiveAr : m.passiveEn,
+            stats: lang === 'ar' ? (arDb ? arDb.statsAr : m.statsAr) : m.statsEn,
+            passive: lang === 'ar' ? (arDb ? arDb.descAr : m.passiveAr) : m.passiveEn,
             iconUrl: getItemIcon(m.id, liveVersion) || undefined,
             from: [],
             into: [],
@@ -415,13 +348,14 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     } else {
       Object.entries(allItems).forEach(([id, it]) => {
         const parsed = parseDDragonStats(it.description || '');
+        const ar = lang === 'ar' ? LOL_ITEMS_AR[id] : undefined;
         map.set(id, {
           id,
           name: it.name,
           gold: it.gold?.total || 0,
           tags: it.tags || [],
-          stats: parsed.stats,
-          passive: parsed.body || it.plaintext || '',
+          stats: ar ? ar.statsAr : parsed.stats,
+          passive: ar ? ar.descAr : parsed.body || it.plaintext || '',
           iconUrl: getItemIcon(id, liveVersion) || undefined,
           from: it.from || [],
           into: it.into || [],
