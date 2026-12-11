@@ -323,7 +323,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               type="button"
               onClick={() => setShowSupportModal(true)}
               aria-label={lang === 'ar' ? 'دعم المنصة' : 'Support Platform'}
-              className="min-h-[44px] min-w-[44px] px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0"
+              className="hidden sm:flex min-h-[44px] min-w-[44px] px-3 rounded-lg text-xs font-semibold items-center justify-center gap-1.5 cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text-primary)',
@@ -364,7 +364,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   ? 'اللغة الحالية: العربية — التبديل إلى الإنجليزية'
                   : 'Current language: English — Switch to Arabic'
               }
-              className="min-h-[44px] px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shrink-0"
+              className="hidden sm:flex min-h-[44px] px-3 rounded-lg text-xs font-semibold items-center gap-1.5 cursor-pointer transition-colors shrink-0"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text-primary)',
@@ -421,6 +421,30 @@ export const AppShell: React.FC<AppShellProps> = ({
                   aria-label={lang === 'ar' ? 'إغلاق القائمة' : 'Close menu'}
                 >
                   <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 sm:hidden">
+                <button
+                  type="button"
+                  onClick={onToggleLang}
+                  className="flex-1 min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                >
+                  <Globe className="w-3.5 h-3.5" style={{ color: 'var(--accent-blue)' }} />
+                  <span>{lang === 'ar' ? 'English' : 'عربي'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setShowSupportModal(true);
+                  }}
+                  className="flex-1 min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+                >
+                  <Coffee className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
+                  <span>{lang === 'ar' ? 'دعم المنصة' : 'Support'}</span>
                 </button>
               </div>
 

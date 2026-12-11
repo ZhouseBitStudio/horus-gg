@@ -178,15 +178,26 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-5">
           <div className="space-y-2 max-w-2xl">
-            <h1 className="text-[28px] sm:text-[40px] font-bold text-white leading-[1.25] tracking-tight">
-              {lang === 'ar'
-                ? 'منصة الإيسبورتس لأبطال وأدوات وبطولات Riot'
-                : 'Esports Hub for Champions, Items & Leagues'}
+            <h1 className="font-bold text-white leading-[1.2] tracking-tight">
+              {lang === 'ar' ? (
+                <>
+                  منصة الإيسبورتس لأبطال وأدوات <span className="whitespace-nowrap">وبطولات Riot</span>
+                </>
+              ) : (
+                'Esports Hub for Champions, Items & Leagues'
+              )}
             </h1>
-            <p className="text-slate-200 text-[15px] sm:text-[16px] leading-[1.65]">
-              {lang === 'ar'
-                ? 'أبطال، أدوات، بطولات، وصناع محتوى وايلد ريفت وLoL PC وفالورانت.'
-                : 'Champions, items, tournaments, and creators for Wild Rift, LoL PC & VALORANT.'}
+            <p className="text-slate-200 leading-[1.65]" style={{ fontSize: 'var(--fs-body)' }}>
+              {lang === 'ar' ? (
+                <>
+                  أبطال، أدوات، بطولات، وصناع محتوى{' '}
+                  <span className="whitespace-nowrap">وايلد ريفت</span> و
+                  <span className="whitespace-nowrap">LoL PC</span> و
+                  <span className="whitespace-nowrap">فالورانت</span>.
+                </>
+              ) : (
+                'Champions, items, tournaments, and creators for Wild Rift, LoL PC & VALORANT.'
+              )}
             </p>
           </div>
 
@@ -322,7 +333,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-[20px] font-bold">
+              <h2 className="section-head__title">
                 {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
               </h2>
               <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
@@ -585,7 +596,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className={`w-2.5 h-2.5 rounded-full ${matchCenter.live.length > 0 ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
-                <h2 className="text-lg sm:text-xl font-black">
+                <h2 className="section-head__title">
                   {lang === 'ar'
                     ? matchCenter.live.length > 0
                       ? `مباريات اليوم المباشرة (${matchCenter.live.length} لايف)`
@@ -705,7 +716,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <div className="space-y-5 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-base sm:text-lg font-black flex items-center gap-2">
+                <h2 className="section-head__title flex items-center gap-2">
                   <Globe2 className="w-5 h-5 text-[#f59e0b]" />
                   <span>{lang === 'ar' ? 'البطولات العالمية (القادمة والسابقة)' : 'Global Tournaments (Upcoming & Past)'}</span>
                 </h2>

@@ -195,7 +195,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-black">
+            <h1 className="font-black">
               {lang === 'ar'
                 ? 'فالورانت — العملاء، الأسلحة، الخرائط، ومؤشرات التصويب'
                 : 'Valorant — Agents, Weapons, Maps & Crosshairs'}

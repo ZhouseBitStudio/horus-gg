@@ -475,7 +475,7 @@ export function App() {
         {activeSection === 'not-found' && (
           <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-5">
             <div className="text-6xl font-display font-black text-[#f59e0b]">404</div>
-            <h1 className="text-2xl sm:text-3xl font-black">
+            <h1 className="font-black">
               {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page Not Found'}
             </h1>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -523,7 +523,7 @@ export function App() {
               {lang === 'ar' ? '← العودة للرئيسية' : '← Back to Home'}
             </a>
             <div className="riot-panel p-6 sm:p-8 space-y-4">
-              <h1 className="text-2xl font-black">
+              <h1 className="font-black">
                 {activeSection === 'about'
                   ? lang === 'ar'
                     ? 'عن منصة HORUS GG'
