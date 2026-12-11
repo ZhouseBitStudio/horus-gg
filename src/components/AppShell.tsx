@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BRAND_MARK } from './brandMark';
 import { Check, ChevronDown, Coffee, Copy, Crosshair, Flame, Gamepad2, Globe, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X } from 'lucide-react';
 import type { Lang, NavSection } from '../types';
 import type { SearchSuggestion } from './GlobalSearchView';
@@ -198,12 +199,15 @@ export const AppShell: React.FC<AppShellProps> = ({
             className="flex items-center gap-2.5 text-start shrink-0 cursor-pointer group min-h-[44px]"
           >
             <img
-              src="/logo.png"
+              src={BRAND_MARK}
               alt="HORUS GG"
-              className="w-9 h-9 rounded-xl object-cover"
+              width={32}
+              height={32}
+              draggable={false}
+              className="w-8 h-8 shrink-0 object-contain select-none"
             />
-            <div className="leading-tight">
-              <div className="font-display font-semibold text-base tracking-widest uppercase">
+            <div className="leading-none">
+              <div className="font-display font-semibold text-base tracking-widest uppercase leading-none">
                 HORUS <span style={{ color: 'var(--brand-gold)' }}>GG</span>
               </div>
             </div>
@@ -409,7 +413,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <div className="space-y-5">
               <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                 <div className="flex items-center gap-2.5">
-                  <img src="/logo.png" alt="HORUS GG" className="w-8 h-8 rounded-lg object-cover" />
+                  <img src={BRAND_MARK} alt="HORUS GG" width={28} height={28} draggable={false} className="w-7 h-7 shrink-0 object-contain select-none" />
                   <span className="font-display font-semibold text-base tracking-wider uppercase">
                     HORUS <span style={{ color: 'var(--brand-gold)' }}>GG</span>
                   </span>
