@@ -744,11 +744,8 @@ export function App() {
               </div>
             </div>
           </div>
-          <div className="pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="pt-4 border-t flex items-center justify-center text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
             <div>HORUS GG © 2026</div>
-            <div>
-              {lang === 'ar' ? `التحديث ${liveVersion}` : `Patch ${liveVersion}`}
-            </div>
           </div>
         </div>
       </footer>
