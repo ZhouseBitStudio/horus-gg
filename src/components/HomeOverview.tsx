@@ -1046,8 +1046,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               style={{ backgroundColor: 'var(--bg-muted)' }}
             >
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                <CrestTile logo={selectedMatch.team1Logo} name={selectedMatch.team1} size={48} />
-                <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
+                <a
+                  href={teamProfileHash(selectedMatch.team1, selectedMatch.game)}
+                  className="flex flex-col items-center gap-2 min-w-0 transition-opacity hover:opacity-85"
+                >
+                  <CrestTile logo={selectedMatch.team1Logo} name={selectedMatch.team1} size={48} />
+                  <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
+                </a>
               </div>
 
               <div className="text-center shrink-0 px-2">
@@ -1061,8 +1066,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </div>
 
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                <CrestTile logo={selectedMatch.team2Logo} name={selectedMatch.team2} size={48} />
-                <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
+                <a
+                  href={teamProfileHash(selectedMatch.team2, selectedMatch.game)}
+                  className="flex flex-col items-center gap-2 min-w-0 transition-opacity hover:opacity-85"
+                >
+                  <CrestTile logo={selectedMatch.team2Logo} name={selectedMatch.team2} size={48} />
+                  <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
+                </a>
               </div>
             </div>
 
