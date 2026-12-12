@@ -48,6 +48,8 @@ const LOL_LEAGUES = [
   { id: '98767991314006698', name: 'LPL' },
   { id: '98767991302996019', name: 'LEC' },
   { id: '109545772895506419', name: 'Arabian League' },
+  { id: '107407335299756365', name: 'Road of Legends' },
+  { id: '98767991349978712', name: 'LJL' },
 ];
 
 const DEFAULT_TWITCH_LOGINS = [
