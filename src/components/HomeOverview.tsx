@@ -187,7 +187,17 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     if (live.length > 0) {
       return { homeSpotlight: live, spotlightMode: 'live' as const };
     }
-    const nearness = (label?: string) => {
+  // A match label reads "Jan 15, 2027, 06:00 PM EET" or "Dec 12, 10:00 AM EET".
+// Left to wrap on its own in a narrow column it breaks at every space and ends
+// up four short lines, so the date and the time are split deliberately and
+// each half is kept on one line.
+function splitTimeLabel(label: string): { date: string; time: string } {
+  const parts = String(label || '').split(', ');
+  if (parts.length < 2) return { date: String(label || ''), time: '' };
+  return { date: parts.slice(0, -1).join(', '), time: parts[parts.length - 1] };
+}
+
+  const nearness = (label?: string) => {
       const t = String(label || '').toLowerCase();
       if (!t) return 2;
       if (/\bnow\b|\d+\s*m\b/.test(t)) return 0;
@@ -720,10 +730,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className={`w-12 shrink-0 text-[10px] font-extrabold text-center leading-tight ${m.status === 'live' ? 'text-red-400' : ''}`}
+                        className={`w-20 shrink-0 flex flex-col items-center text-[10px] font-extrabold text-center leading-tight ${m.status === 'live' ? 'text-red-400' : ''}`}
                         style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}
                       >
-                        {m.status === 'live' ? 'LIVE' : m.timeLabel}
+                        {m.status === 'live' ? 'LIVE' : (
+                          <>
+                            <span className="whitespace-nowrap">{splitTimeLabel(m.timeLabel).date}</span>
+                            <span className="whitespace-nowrap">{splitTimeLabel(m.timeLabel).time}</span>
+                          </>
+                        )}
                       </span>
                       <div className="flex-1 flex items-center justify-between gap-2 min-w-0">
                         <a
