@@ -9,6 +9,7 @@
 - Added a content baseline and CI guard for all 24 `src/data/*.ts` files, all 548 public files, exported data collection counts, and the 19 existing route smoke checks.
 - Worker errors now return generic upstream errors instead of exposing exception text to visitors.
 - Added a GitHub Actions verification workflow for content guard, types, lint, production build, and route smoke checks.
+- Created the isolated Cloudflare preview Worker `horus-gg-stitch-preview` at `https://horus-gg-stitch-preview.horusgg.workers.dev`. It uses only the existing Assets binding and does not replace or deploy to `horus-gg`.
 
 ## Content counts
 
@@ -55,6 +56,7 @@ Additional collections such as player roster entries and article copy remain pro
 
 ## Not included in this UI branch
 
-- No database, KV namespace, R2 bucket, cron, paid service, or Cloudflare account setting was created or changed.
-- No production deploy was made. Live-data behavior, comprehensive source verification, historical team/player honors, image attribution, full link crawling, Lighthouse, and external security scanners need their own phases and preview results.
+- No database, KV namespace, R2 bucket, cron, paid service, or account-level setting was created or changed. The only Cloudflare resource created is the preview Worker named above.
+- The preview Worker does not have the production `GRID_API_KEY` secret. The live match endpoint therefore returns its safe empty fallback there; production secrets were not read, copied, or printed.
+- No production deploy was made. Comprehensive source verification, historical team/player honors, image attribution, full link crawling, Lighthouse, and external security scanners need their own phases and preview results.
 - No new tournament facts or images were added. The UI uses existing site data and shows only what is already recorded.

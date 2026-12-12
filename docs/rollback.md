@@ -16,11 +16,11 @@ After the feature changes are committed, use `git revert <feature-commit>` on th
 
 ## Roll back a Worker deployment
 
-No Worker version has been deployed by this redesign branch. If a future preview deploy needs to be rolled back, first list its deployed versions and then roll back the preview Worker by its saved version ID:
+The redesign preview is deployed as `horus-gg-stitch-preview` (version `65df2782-5789-475f-ba2e-9682e552019d`). To roll it back, first list its deployed versions and then roll back this preview Worker by the saved previous version ID:
 
 ```sh
 npx wrangler versions list --name horus-gg-stitch-preview
 npx wrangler rollback <previous-version-id> --name horus-gg-stitch-preview
 ```
 
-Do not run these commands against the production Worker as part of this branch.
+Do not run these commands against the production Worker as part of this branch. The source rollback is `git revert 0c8a217` on the feature branch; the UI preview remains on its isolated Worker until its version is explicitly rolled back.

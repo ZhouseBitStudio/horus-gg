@@ -10,6 +10,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const DIST = path.resolve('dist');
+const baseUrlArg = process.argv.find((arg) => arg.startsWith('--base-url='));
+const baseUrl = baseUrlArg ? baseUrlArg.slice('--base-url='.length).replace(/\/$/, '') : '';
 function findChrome() {
   if (process.env.CHROME_BIN) return process.env.CHROME_BIN;
 
@@ -103,12 +105,12 @@ const load = (url) =>
     );
   });
 
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const port = server.address().port;
+if (!baseUrl) await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const port = baseUrl ? 0 : server.address().port;
 let failed = 0;
 
 for (const [name, hash, marker] of routesToRun) {
-  const url = `http://127.0.0.1:${port}/${hash}`;
+  const url = baseUrl ? `${baseUrl}/${hash}` : `http://127.0.0.1:${port}/${hash}`;
   let html = '';
   try {
     html = await load(url);
@@ -130,7 +132,7 @@ for (const [name, hash, marker] of routesToRun) {
   }
 }
 
-server.close();
+if (!baseUrl) server.close();
 if (failed) {
   console.error(`smoke: ${failed} route(s) failed`);
   process.exit(1);

@@ -5,12 +5,17 @@ import { isDeepStrictEqual } from 'node:util';
 import { createServer } from 'vite';
 
 const root = process.cwd();
+const textExtensions = new Set(['.ts', '.svg', '.json', '.txt', '.xml', '.webmanifest', '.css', '.js', '.html']);
 const baseline = JSON.parse(await readFile(path.join(root, 'docs/content-baseline.json'), 'utf8'));
 const walk = async (dir) => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(async (entry) => {
   const full = path.join(dir, entry.name);
   return entry.isDirectory() ? walk(full) : [full];
 }))).flat();
 const digest = (content) => createHash('sha256').update(content).digest('hex');
+const digestFile = (file, content) => {
+  if (!textExtensions.has(path.extname(file).toLowerCase())) return digest(content);
+  return digest(content.toString('utf8').replace(/\r\n?/g, '\n'));
+};
 const failures = [];
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
@@ -50,7 +55,7 @@ for (const [manifestName, directory, filter] of [
   }
   for (const name of actualNames) {
     if (!(name in expected)) failures.push(`Unbaselined content file: ${name}`);
-    else if (digest(await readFile(path.join(root, name))) !== expected[name]) {
+    else if (digestFile(name, await readFile(path.join(root, name))) !== expected[name]) {
       failures.push(`Protected content changed: ${name}`);
     }
   }

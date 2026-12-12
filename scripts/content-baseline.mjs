@@ -5,18 +5,23 @@ import { execFileSync } from 'node:child_process';
 import { createServer } from 'vite';
 
 const root = process.cwd();
+const textExtensions = new Set(['.ts', '.svg', '.json', '.txt', '.xml', '.webmanifest', '.css', '.js', '.html']);
 const walk = async (dir) => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(async (entry) => {
   const full = path.join(dir, entry.name);
   return entry.isDirectory() ? walk(full) : [full];
 }))).flat();
 const digest = (content) => createHash('sha256').update(content).digest('hex');
+const digestFile = (file, content) => {
+  if (!textExtensions.has(path.extname(file).toLowerCase())) return digest(content);
+  return digest(content.toString('utf8').replace(/\r\n?/g, '\n'));
+};
 
 const dataFiles = (await walk(path.join(root, 'src/data')))
   .filter((file) => file.endsWith('.ts'))
   .sort();
 const hashes = {};
 for (const file of dataFiles) {
-  hashes[path.relative(root, file).replaceAll('\\', '/')] = digest(await readFile(file));
+  hashes[path.relative(root, file).replaceAll('\\', '/')] = digestFile(file, await readFile(file));
 }
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
@@ -47,7 +52,7 @@ const smokeRoutes = [...routeBlock.matchAll(/^\s*\['([^']+)'/gm)].map((match) =>
 const publicFiles = await walk(path.join(root, 'public'));
 const publicHashes = {};
 for (const file of publicFiles.sort()) {
-  publicHashes[path.relative(root, file).replaceAll('\\', '/')] = digest(await readFile(file));
+  publicHashes[path.relative(root, file).replaceAll('\\', '/')] = digestFile(file, await readFile(file));
 }
 const imageExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.avif']);
 const imageFiles = publicFiles.filter((file) => imageExtensions.has(path.extname(file).toLowerCase()));
