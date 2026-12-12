@@ -1215,6 +1215,9 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
           team1Logo: t1.image,
           team2Logo: t2.image,
           timeLabel: formattedTime,
+          // Machine-readable start, so the client can count down to it instead of
+          // parsing the label it was given.
+          startsAt: Number.isNaN(dt.getTime()) ? undefined : dt.toISOString(),
           url: 'https://lolesports.com/schedule',
           isToday: isTodayMatch,
         });
@@ -1235,6 +1238,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
           score2: String(w2),
           winnerIndex: t1.result?.outcome === 'win' ? 1 : t2.result?.outcome === 'win' ? 2 : w1 !== w2 ? (w1 > w2 ? 1 : 2) : undefined,
           timeLabel: formattedTime,
+          startsAt: Number.isNaN(dt.getTime()) ? undefined : dt.toISOString(),
           url: 'https://lolesports.com/schedule',
         });
       }
