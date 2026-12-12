@@ -425,7 +425,7 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
 };
 
 
-const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; accent?: string; crest?: string }> = ({ player, accent, crest }) => {
+const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; accent?: string; crest?: string; href?: string }> = ({ player, accent, crest, href }) => {
   const tone = accent || '#101826';
   // The card carries the portrait and the name, nothing else: no platform badge,
   // no handle, no source line. Attribution lives on the privacy page instead.
@@ -439,7 +439,7 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; ac
       .join('')
       .toUpperCase() || '?';
   return (
-    <div className="group relative rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+    <a href={href || undefined} className="group relative rounded-2xl overflow-hidden block" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
       <div
         className="relative aspect-[4/5] overflow-hidden flex items-center justify-center"
         style={{ backgroundColor: tone, backgroundImage: accentGradient(tone) }}
@@ -453,7 +453,7 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; ac
           <div className="font-black text-sm truncate w-full" style={{ color: 'var(--text-primary)' }}>{player.player}</div>
         </div>
       </div>
-    </div>
+    </a>
   );
 };
 
@@ -495,7 +495,7 @@ const TeamRosterPanel: React.FC<{
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {pulled.players.map((player, idx) => (
-            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} accent={accent} crest={crestUrlForTeam(name)} />
+            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} accent={accent} crest={crestUrlForTeam(name)} href={playerHash(player.player, name, 'valorant')} />
           ))}
         </div>
         {pulled.incomplete && (
