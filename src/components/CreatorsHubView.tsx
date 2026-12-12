@@ -316,14 +316,6 @@ const teamProfileHash = (name: string, game: 'valorant' | 'lol-pc' | 'wild-rift'
   return `#/esports/teams/${game}/profile/${encodeURIComponent(clean.toLowerCase().replace(/\s+/g, '-'))}?n=${encodeURIComponent(clean)}`;
 };
 
-const ROLE_LABEL: Record<string, { ar: string; en: string }> = {
-  top: { ar: 'توب', en: 'Top' },
-  jungle: { ar: 'جانجل', en: 'Jungle' },
-  mid: { ar: 'ميد', en: 'Mid' },
-  bottom: { ar: 'بوت', en: 'Bot' },
-  support: { ar: 'سبورت', en: 'Support' },
-};
-
 // A player with no usable photo still gets a designed card: the initials large and
 // confident in white on the team's own colour, with the team crest held quietly
 // behind them. Not a grey placeholder: the tone belongs to the card.
@@ -349,7 +341,7 @@ const InitialsFace: React.FC<{ initials: string; crest?: string }> = ({ initials
 
 // One player card: portrait first, initials on the same footprint when the feed
 // has no photo of that player, so the row never collapses or shows a stranger.
-const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en'; accent?: string; crest?: string }> = ({ name, role, image, lang, accent, crest }) => {
+const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en'; accent?: string; crest?: string }> = ({ name, image, accent, crest }) => {
   const tone = accent || teamAccent(name);
   const [failed, setFailed] = useState(false);
   const show = Boolean(image) && !failed;
@@ -359,7 +351,6 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
       .trim()
       .slice(0, 2)
       .toUpperCase() || '?';
-  const roleLabel = role ? ROLE_LABEL[role]?.[lang] || role : '';
   return (
     <div
       className="group relative rounded-2xl overflow-hidden"
@@ -382,14 +373,6 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
           />
         ) : (
           <InitialsFace initials={initials} crest={crest} />
-        )}
-        {roleLabel && (
-          <span
-            className="absolute top-2 end-2 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider"
-            style={{ backgroundColor: 'rgba(0,0,0,0.7)', color: 'var(--brand-gold)' }}
-          >
-            {roleLabel}
-          </span>
         )}
       </div>
       {/* The name sits on its own solid band, so it never needs a gradient to read. */}
