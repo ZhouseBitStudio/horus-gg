@@ -253,7 +253,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           }}
         />
 
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-5">
+        <div className="relative z-10 page-wrap py-10 sm:py-14 space-y-5">
           <div className="space-y-2 max-w-2xl">
             <h1 className="text-[28px] sm:text-[40px] font-bold text-white leading-[1.25] tracking-tight">
               {lang === 'ar'
@@ -342,7 +342,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </div>
       </section>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-10">
+      <div className="page-wrap space-y-10">
         {/* 1.5. Selected Game & Live Status Strip (Single Flat Row) */}
         <section
           className="riot-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3"
