@@ -615,6 +615,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     };
   }, []);
 
+  // A query typed on one list should not silently filter the next one. A leftover
+  // search made a list that had matches look empty until the box was cleared.
+  React.useEffect(() => {
+    setLocalEsportsSearch('');
+  }, [mode, mainTab, gameFilter]);
+
   React.useEffect(() => {
     onGameChange?.(gameFilter);
     try {
