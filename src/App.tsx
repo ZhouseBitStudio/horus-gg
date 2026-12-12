@@ -15,7 +15,6 @@ import {
   fetchAllSummonerSpells,
   fetchAllValorantAgents,
   fetchLatestDDragonVersion,
-  fetchTwitchLiveStreams,
   fetchKickLiveStreams,
   fetchYouTubeLiveStreams,
   fetchTwitchOpenLiveStreams,
@@ -252,11 +251,6 @@ export function App() {
       setLoadingAgents(false);
     });
 
-    fetchTwitchLiveStreams().then((tw) => {
-      if (!active) return;
-      setLiveTwitchMap(tw.liveMap);
-    });
-
     // Kick channels are checked the same way, so a creator live on either platform lights up.
     const kickSlugs = allCreators
       .flatMap((c) => c.platforms.filter((p) => p.platform === 'Kick').map((p) => p.url.split('kick.com/')[1]?.split(/[/?#]/)[0] || ''))
@@ -268,7 +262,7 @@ export function App() {
       .filter(Boolean);
     fetchTwitchOpenLiveStreams(twitchLogins).then((map) => {
       if (!active) return;
-      setLiveTwitchMap((prev) => ({ ...map, ...prev }));
+      setLiveTwitchMap(map);
     });
 
     fetchKickLiveStreams(kickSlugs).then((map) => {

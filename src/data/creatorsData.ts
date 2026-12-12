@@ -92,7 +92,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyAr: 'صفحة يديرها حسين شاهين — أخبار وقصص وتقارير إيسبورتس بالعربي بتركيز على League of Legends، من مشهد اللعبة في مصر والمنطقة.',
     specialtyEn: 'Esports page by Hussein Shaheen — Arabic LoL news, stories and reporting from the Egyptian and regional scene.',
     platforms: [
-      { platform: 'Facebook', url: 'https://www.facebook.com/LeagueofShaheen/', label: 'Facebook (League of Shaheen)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/LeagueofShaheen', label: 'Facebook (League of Shaheen)' },
     ],
   },
   {

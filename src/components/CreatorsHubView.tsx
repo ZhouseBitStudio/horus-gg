@@ -2999,7 +2999,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           return (
             <div
               key={creator.id}
-              className="cv-auto riot-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative"
+              className="cv-auto riot-card p-4 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 relative min-h-[132px] sm:min-h-[120px]"
             >
               <a
                 href={profileHref}
@@ -3007,7 +3007,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   e.preventDefault();
                   openTeamOrCreator(creator.name, creator.avatarUrl);
                 }}
-                className="flex items-center gap-3.5 text-start cursor-pointer group min-w-0 flex-1"
+                className="col-span-2 sm:col-span-1 flex items-center gap-3.5 text-start cursor-pointer group min-w-0"
               >
                 {creator.avatarUrl ? (
                   <img
@@ -3027,8 +3027,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 )}
 
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-semibold text-[15px] break-words group-hover:underline">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="font-semibold text-[15px] truncate group-hover:underline">
                       {creator.name}
                     </span>
                     {creator.verified && <BadgeCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -3041,34 +3041,32 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
+                  <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
                     {creator.handle} • {countryLabel(creator.country, lang)}
                   </div>
-                  <p className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="text-xs leading-4 line-clamp-2 min-h-8 overflow-hidden" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? creator.specialtyAr : creator.specialtyEn}
                   </p>
                 </div>
               </a>
 
-              <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0" style={{ borderColor: 'var(--border-subtle)' }}>
-                <div className="flex items-center gap-1.5">
+              <div className="col-span-2 sm:col-span-1 flex items-center justify-between sm:justify-end gap-2 min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
                   {creator.platforms.map((p, idx) => (
-                    <span key={idx} className="inline-flex items-center" title={p.platform}>
+                    <a
+                      key={`${creator.id}-${p.platform}-${idx}`}
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={p.label || `${creator.name} on ${p.platform}`}
+                      title={p.label || p.platform}
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border hover:bg-white/5 transition-colors"
+                      style={{ borderColor: 'var(--border-subtle)', ...getPlatformButtonStyle(p.platform) }}
+                    >
                       {getPlatformIcon(p.platform)}
-                    </span>
+                    </a>
                   ))}
                 </div>
-                <a
-                  href={profileHref}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openTeamOrCreator(creator.name, creator.avatarUrl);
-                  }}
-                  className="px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-white/5 transition-colors"
-                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--accent-blue)' }}
-                >
-                  <span>{lang === 'ar' ? 'فتح القناة ←' : 'Open Profile →'}</span>
-                </a>
                 {onToggleSave && (
                   <button
                     type="button"
