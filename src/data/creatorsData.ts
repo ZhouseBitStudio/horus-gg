@@ -1,4 +1,5 @@
 import type { CreatorProfile } from '../types';
+import { MENA_CRESTS } from '../../menaCrests';
 
 export const INITIAL_CREATORS: CreatorProfile[] = [
   {
@@ -291,7 +292,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     nameAr: 'أنوبيس جيمنج (Anubis Gaming)',
     handle: '@AnubisGamingEG',
     country: 'مصر 🇪🇬',
-    avatarUrl: '/avatars/anubis.webp',
+    avatarUrl: MENA_CRESTS['anubis-gaming'],
     games: ['lol-pc', 'valorant'],
     roleBadgeAr: 'أقوى منظمة Esports مصرية',
     roleBadgeEn: 'Premier Egyptian Esports Org',
@@ -531,7 +532,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     nameAr: 'تيم رعد (Team RA\'AD)',
     handle: '@TeamRAAD',
     country: 'مصر 🇪🇬',
-    avatarUrl: '/avatars/raad.webp',
+    avatarUrl: MENA_CRESTS['team-ra-ad'],
     games: ['lol-pc', 'valorant'],
     roleBadgeAr: 'فريق Esports مصري',
     roleBadgeEn: 'Egyptian Esports Org',
@@ -549,7 +550,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     nameAr: 'جيكاي إيسبورتس (Geekay)',
     handle: '@GeekayEsports',
     country: 'الإمارات / MENA 🇦🇪',
-    avatarUrl: '/avatars/geekay.webp',
+    avatarUrl: MENA_CRESTS['geekay-esports'],
     games: ['lol-pc', 'valorant'],
     roleBadgeAr: 'أبطال الدوري العربي 2025',
     roleBadgeEn: 'Arabian League Champions',
@@ -567,7 +568,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     nameAr: 'تيم فالكونز (Team Falcons)',
     handle: '@TeamFalconsGG',
     country: 'السعودية / MENA 🇸🇦',
-    avatarUrl: '/avatars/falcons.webp',
+    avatarUrl: MENA_CRESTS['team-falcons'],
     games: ['valorant'],
     roleBadgeAr: 'أبطال المينا فالورانت',
     roleBadgeEn: 'MENA Esports Giant',
@@ -585,7 +586,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     nameAr: 'تويستد مايندز (Twisted Minds)',
     handle: '@TwistedMindsGG',
     country: 'السعودية / MENA 🇸🇦',
-    avatarUrl: '/avatars/twisted.webp',
+    avatarUrl: MENA_CRESTS['twisted-minds'],
     games: ['valorant', 'lol-pc'],
     roleBadgeAr: 'أبطال VCL MENA 2025',
     roleBadgeEn: 'VCL MENA 2025 Champions',
@@ -603,7 +604,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     nameAr: 'نيجما جالاكسي (Nigma Galaxy)',
     handle: '@NigmaGalaxy',
     country: 'MENA 🌍',
-    avatarUrl: '/avatars/nigma.webp',
+    avatarUrl: MENA_CRESTS['nigma-galaxy'],
     games: ['lol-pc'],
     roleBadgeAr: 'أبطال AL Spring 2024',
     roleBadgeEn: 'Arabian League Org',
