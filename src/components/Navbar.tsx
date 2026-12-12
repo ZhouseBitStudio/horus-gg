@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, Crosshair, Flame, Gamepad2, Globe, Search, Swords, Tv } from 'lucide-react';
+import { BookOpen, Bookmark, Crosshair, Flame, Gamepad2, Globe, Search, Swords, Tv } from 'lucide-react';
 import type { Lang, NavSection } from '../types';
 
 interface NavbarProps {
@@ -34,6 +34,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     activeClass: string;
     icon: React.ReactNode;
   }[] = [
+    {
+      id: 'glossary',
+      labelAr: 'المصطلحات',
+      labelEn: 'Glossary',
+      activeClass: 'bg-white/12 text-white shadow-sm',
+      icon: <BookOpen className="w-4 h-4" />,
+    },
     {
       id: 'home',
       labelAr: 'الرئيسية',
