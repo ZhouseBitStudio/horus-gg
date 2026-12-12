@@ -201,37 +201,40 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
     next?: { date: string; tournament: string; opponent: string };
   } = { ok: true, name, roster: [], results: [] };
   const playerImages = new Map<string, string>();
+  const mapped = TEAM_ID_MAP.find((t) => t.name.toLowerCase() === name.toLowerCase());
+  const lolHeaders = lolEsportsHeaders(env);
 
-  try {
-    const teamsRes = await fetch('https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US', {
-      headers: lolEsportsHeaders(env) || {},
-      cf: { cacheEverything: true, cacheTtl: 3600 },
-      signal: AbortSignal.timeout(6000),
-    });
-    if (teamsRes.ok) {
-      const json = (await teamsRes.json()) as {
-        data?: { teams?: Array<{ name?: string; code?: string; image?: string; players?: Array<{ summonerName?: string; role?: string; image?: string }> }> };
-      };
-      const wanted = name.toLowerCase();
-      const team = (json?.data?.teams || []).find((t) => (t.name || '').toLowerCase() === wanted);
-      if (team) {
-        out.logo = team.image || mapped?.logo;
-        for (const p of team.players || []) {
-          if (p.summonerName && p.image) playerImages.set(p.summonerName.toLowerCase(), p.image);
+  if (lolHeaders) {
+    try {
+      const teamsRes = await fetch('https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US', {
+        headers: lolHeaders,
+        cf: { cacheEverything: true, cacheTtl: 3600 },
+        signal: AbortSignal.timeout(6000),
+      });
+      if (teamsRes.ok) {
+        const json = (await teamsRes.json()) as {
+          data?: { teams?: Array<{ name?: string; code?: string; image?: string; players?: Array<{ summonerName?: string; role?: string; image?: string }> }> };
+        };
+        const wanted = name.toLowerCase();
+        const team = (json?.data?.teams || []).find((t) => (t.name || '').toLowerCase() === wanted);
+        if (team) {
+          out.logo = team.image || mapped?.logo;
+          for (const p of team.players || []) {
+            if (p.summonerName && p.image) playerImages.set(p.summonerName.toLowerCase(), p.image);
+          }
+          out.code = team.code;
+          // Only players with a role, capped at the starting five: the feed mixes
+          // academy and substitute entries into one record, and a mixed roster
+          // would be wrong to show.
+          out.roster = [];
         }
-        out.code = team.code;
-        // Only players with a role, capped at the starting five: the feed mixes
-        // academy and substitute entries into one record, and a mixed roster
-        // would be wrong to show.
-        out.roster = [];
       }
+    } catch {
+      // identity is optional; results may still be available
     }
-  } catch {
-    // identity is optional; results may still be available
   }
 
   try {
-    const mapped = TEAM_ID_MAP.find((t) => t.name.toLowerCase() === name.toLowerCase());
     const teamId = mapped?.gridId ?? null;
     if (teamId) {
       // Roster from the official feed for this exact GRID team id: players with a
@@ -496,16 +499,19 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
   }> = [];
 
   try {
-    const lolResults = await Promise.all(
-      LOL_LEAGUES.map((lg) =>
-        fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
-          headers: lolEsportsHeaders(env) || {},
-        })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((j) => ({ league: lg.name, data: j }))
-          .catch(() => ({ league: lg.name, data: null }))
-      )
-    );
+    const lolHeaders = lolEsportsHeaders(env);
+    const lolResults = lolHeaders
+      ? await Promise.all(
+          LOL_LEAGUES.map((lg) =>
+            fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
+              headers: lolHeaders,
+            })
+              .then((r) => (r.ok ? r.json() : null))
+              .then((j) => ({ league: lg.name, data: j }))
+              .catch(() => ({ league: lg.name, data: null }))
+          )
+        )
+      : [];
 
     for (const lr of lolResults) {
       const list = (lr.data as { data?: { leagues?: Array<{ tournaments?: Array<Record<string, string>> }> } })?.data?.leagues?.[0]?.tournaments || [];
@@ -1155,9 +1161,10 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
   };
 
   try {
-    const lolJson = await safeFetchJson('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
-      headers: lolEsportsHeaders(env) || {},
-    });
+    const lolHeaders = lolEsportsHeaders(env);
+    const lolJson = lolHeaders
+      ? await safeFetchJson('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', { headers: lolHeaders })
+      : null;
 
     const lolEvents =
       (

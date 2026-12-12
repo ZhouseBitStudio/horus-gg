@@ -53,7 +53,64 @@ export interface TournamentRecord {
   broadcastChannels?: { label: string; url: string }[];
 }
 
+const historicalWorlds = (year: string, winner: string, winnerLogo?: string): TournamentRecord => ({
+  id: `lol-worlds-${year}`,
+  editionKey: `lol-pc/${year}/worlds`,
+  game: 'lol-pc',
+  scope: 'global',
+  nameAr: `بطولة العالم ليج أوف ليجيندز (Worlds ${year})`,
+  nameEn: `League of Legends World Championship ${year}`,
+  year,
+  location: 'Global Finals',
+  winner,
+  winnerLogo,
+  status: 'complete',
+  notesAr: `سجل بطل نسخة بطولة العالم لعام ${year}.`,
+  notesEn: `Recorded champion of the ${year} World Championship.`,
+  roster: [],
+  participatingTeams: [winner],
+  officialSourceUrl: `https://liquipedia.net/leagueoflegends/World_Championship/${year}`,
+  sourceLabel: 'Liquipedia',
+});
+
+const historicalValorantEvent = (year: string, event: string, winner: string): TournamentRecord => ({
+  id: `val-${year}-${event.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  game: 'valorant',
+  scope: 'global',
+  nameAr: `بطولة فالورانت ${year} (${event})`,
+  nameEn: `VCT ${event} ${year}`,
+  year,
+  location: 'Global event',
+  winner,
+  notesAr: `بطل البطولة الدولية الرسمية VCT ${event} لعام ${year}.`,
+  notesEn: `Official VCT international champion: ${event} ${year}.`,
+  roster: [],
+  participatingTeams: [winner],
+  officialSourceUrl: 'https://en.wikipedia.org/wiki/Valorant_Champions_Tour',
+  sourceLabel: 'VCT results history',
+});
+
+const HISTORICAL_VALORANT_EVENTS: TournamentRecord[] = [
+  historicalValorantEvent('2021', 'Masters Reykjavík', 'Sentinels'),
+  historicalValorantEvent('2021', 'Masters Berlin', 'Gambit Esports'),
+  historicalValorantEvent('2021', 'Champions', 'Acend'),
+  historicalValorantEvent('2022', 'Masters Reykjavík', 'OpTic Gaming'),
+  historicalValorantEvent('2022', 'Masters Copenhagen', 'FunPlus Phoenix'),
+  historicalValorantEvent('2022', 'Champions', 'LOUD'),
+  historicalValorantEvent('2023', 'LOCK//IN', 'Fnatic'),
+  historicalValorantEvent('2023', 'Masters Tokyo', 'Fnatic'),
+  historicalValorantEvent('2023', 'Champions', 'Evil Geniuses'),
+  historicalValorantEvent('2024', 'Masters Madrid', 'Sentinels'),
+  historicalValorantEvent('2024', 'Masters Shanghai', 'Gen.G Esports'),
+  historicalValorantEvent('2025', 'Masters Bangkok', 'T1'),
+  historicalValorantEvent('2025', 'Masters Toronto', 'Paper Rex'),
+  historicalValorantEvent('2025', 'Champions', 'NRG'),
+  historicalValorantEvent('2026', 'Masters Santiago', 'Nongshim RedForce'),
+  historicalValorantEvent('2026', 'Masters London', 'Leviatán'),
+];
+
 export const TOURNAMENTS_DATA: TournamentRecord[] = [
+  ...HISTORICAL_VALORANT_EVENTS,
   // ================= LOL PC: WORLDS =================
   {
     id: 'lol-worlds-2026',
@@ -195,6 +252,20 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { label: 'Twitch (riotgames)', url: 'https://www.twitch.tv/riotgames' },
     ],
   },
+  // Full League of Legends World Championship winner history.
+  historicalWorlds('2023', 'T1', '/avatars/t1.webp'),
+  historicalWorlds('2022', 'DRX'),
+  historicalWorlds('2021', 'EDward Gaming'),
+  historicalWorlds('2020', 'DAMWON Gaming'),
+  historicalWorlds('2019', 'FunPlus Phoenix'),
+  historicalWorlds('2018', 'Invictus Gaming'),
+  historicalWorlds('2017', 'Samsung Galaxy', '/avatars/kr-geng.webp'),
+  historicalWorlds('2016', 'SK Telecom T1', '/avatars/t1.webp'),
+  historicalWorlds('2015', 'SK Telecom T1', '/avatars/t1.webp'),
+  historicalWorlds('2014', 'Samsung White', '/avatars/kr-geng.webp'),
+  historicalWorlds('2013', 'SK Telecom T1', '/avatars/t1.webp'),
+  historicalWorlds('2012', 'Taipei Assassins'),
+  historicalWorlds('2011', 'Fnatic'),
 
   // ================= LOL PC: MENA ARABIAN LEAGUE =================
   {
