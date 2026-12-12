@@ -1183,7 +1183,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       const dt = new Date(ev.startTime);
       const formattedTime = Number.isNaN(dt.getTime())
         ? ev.startTime
-        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} (Cairo)`;
+        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} EET`;
 
       if (ev.state === 'inProgress') {
         live.push({
