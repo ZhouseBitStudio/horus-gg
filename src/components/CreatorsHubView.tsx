@@ -321,7 +321,7 @@ const teamProfileHash = (name: string, game: 'valorant' | 'lol-pc' | 'wild-rift'
 // confident in white on the team's own colour, with the team crest held quietly
 // behind them. Not a grey placeholder: the tone belongs to the card.
 const InitialsFace: React.FC<{ initials: string; crest?: string }> = ({ initials, crest }) => (
-  <div className="absolute inset-0 flex items-center justify-center overflow-hidden" style={{ paddingBottom: '2.75rem' }}>
+  <div className="absolute inset-x-0 top-0 bottom-[17%] flex items-center justify-center overflow-hidden">
     {crest && (
       <img
         src={crest}
@@ -378,8 +378,8 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
         {/* The name band is drawn over the bottom of the card, so the portrait runs
             down behind it: the neck continues past the frame and the jersey is under
             the band, never a cut line in mid-air. Still solid, still readable. */}
-        <div className="absolute inset-x-0 bottom-0 px-3 py-2.5" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
-          <div className="font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>
+        <div className="absolute inset-x-0 bottom-0 h-[17%] flex items-center px-3" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
+          <div className="font-black text-sm truncate w-full" style={{ color: 'var(--text-primary)' }}>
             {name}
           </div>
         </div>
@@ -413,8 +413,8 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; ac
         ) : (
           <InitialsFace initials={initials} crest={crest} />
         )}
-        <div className="absolute inset-x-0 bottom-0 px-3 py-2.5" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
-          <div className="font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>{player.player}</div>
+        <div className="absolute inset-x-0 bottom-0 h-[17%] flex items-center px-3" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
+          <div className="font-black text-sm truncate w-full" style={{ color: 'var(--text-primary)' }}>{player.player}</div>
         </div>
       </div>
     </div>
