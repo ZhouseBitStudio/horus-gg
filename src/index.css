@@ -337,3 +337,28 @@ h3, h4 {
   letter-spacing: normal;
   text-transform: none;
 }
+
+/* Arabic sits taller than Latin. The ascenders, the descenders and the
+   diacritics above and below the baseline need more leading than the Latin
+   rhythm gives them, so the right-to-left page gets its own line heights.
+   Nothing here touches the English pages. */
+[dir='rtl'] body {
+  line-height: 1.85;
+}
+
+[dir='rtl'] #root h1 {
+  line-height: 1.35;
+}
+
+[dir='rtl'] #root h2,
+[dir='rtl'] .section-head__title {
+  line-height: 1.4;
+}
+
+[dir='rtl'] #root h3 {
+  line-height: 1.45;
+}
+
+[dir='rtl'] #root h4 {
+  line-height: 1.5;
+}
