@@ -2286,8 +2286,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         // Only top up the live tab when something is actually live. With nothing
         // live, a block of upcoming matches under a Live tab reads as a broken
         // live state, so the tab shows an honest empty state instead.
-        const showUpcoming = matchSubTab === 'live' && liveList.length > 0 && liveList.length < 4 && upList.length > 0;
-        const upcomingPreview = showUpcoming ? upList.slice(0, 8) : [];
+        // The live tab never reads as a dead tab. With nothing live it carries a
+        // short note and the next fixtures, so the tab still has something in it.
+        const livePreview = matchSubTab === 'live' && upList.length > 0 && (liveList.length === 0 || liveList.length < 4);
+        const upcomingPreview = livePreview ? upList.slice(0, liveList.length === 0 ? 6 : 8) : [];
 
         const renderRow = (m: EsportsMatchEntry) => (
           <button
@@ -2375,7 +2377,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {activeList.map(renderRow)}
-              {activeList.length === 0 && (
+              {activeList.length === 0 && !livePreview && (
                 <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-secondary)' }}>
                   {matchSubTab === 'live'
                     ? lang === 'ar'
@@ -2388,10 +2390,16 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               )}
             </div>
 
-            {showUpcoming && (
+            {livePreview && (
               <div className="pt-1">
                 <div className="eyebrow-label pb-1.5" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'القادمة' : 'Upcoming'}
+                  {liveList.length === 0
+                    ? lang === 'ar'
+                      ? 'مفيش ماتشات شغالة دلوقتي — أقرب المباريات'
+                      : 'Nothing is live right now. Next up:'
+                    : lang === 'ar'
+                    ? 'القادمة'
+                    : 'Upcoming'}
                 </div>
                 <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                   {upcomingPreview.map(renderRow)}
