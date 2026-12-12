@@ -105,12 +105,20 @@ function jsonResponse(body: unknown, cacheControl: string, status = 200): Respon
 async function handleChampionStats(): Promise<Response> {
   try {
     const [heroRaw, rankRes] = await Promise.all([
-      fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js').then((r) => r.text()),
-      fetch('https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2').then((r) => r.json()),
+      fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js', { signal: AbortSignal.timeout(8000) }),
+      fetch('https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2', { signal: AbortSignal.timeout(8000) }),
     ]);
+    if (!heroRaw.ok || !rankRes.ok) {
+      return jsonResponse({ ok: false, error: 'Champion stats source unavailable', stats: {} }, 'no-store', 502);
+    }
 
-    const heroList = JSON.parse(heroRaw).heroList || {};
-    const tier1 = (rankRes as { data?: Record<string, Record<string, Array<Record<string, unknown>>>> }).data?.['1'] || {};
+    const heroPayload = (await heroRaw.json()) as { heroList?: Record<string, { poster?: string }> };
+    const rankPayload = (await rankRes.json()) as { data?: Record<string, Record<string, Array<Record<string, unknown>>>> };
+    const heroList = heroPayload.heroList || {};
+    const tier1 = rankPayload.data?.['1'] || {};
+    if (Object.keys(heroList).length === 0 || Object.keys(tier1).length === 0) {
+      return jsonResponse({ ok: false, error: 'Champion stats source returned invalid data', stats: {} }, 'no-store', 502);
+    }
     const posLabel: Record<string, string> = {
       '1': 'Mid',
       '2': 'Baron (Top)',
@@ -142,6 +150,9 @@ async function handleChampionStats(): Promise<Response> {
       }
     }
 
+    if (Object.keys(stats).length === 0) {
+      return jsonResponse({ ok: false, error: 'Champion stats source returned no usable rows', stats: {} }, 'no-store', 502);
+    }
     return jsonResponse(
       { ok: true, count: Object.keys(stats).length, stats, updatedAt: new Date().toISOString() },
       'public, s-maxage=1800, stale-while-revalidate=3600'
@@ -149,7 +160,8 @@ async function handleChampionStats(): Promise<Response> {
   } catch (err) {
     return jsonResponse(
       { ok: false, error: err instanceof Error ? err.message : 'Failed', stats: {} },
-      'public, max-age=60'
+      'no-store',
+      502
     );
   }
 }
@@ -161,16 +173,16 @@ async function handleChampionStats(): Promise<Response> {
 async function handleMatchVods(url: URL, env: Env): Promise<Response> {
   const id = (url.searchParams.get('id') || '').trim();
   if (!/^[0-9]{6,25}$/.test(id)) {
-    return jsonResponse({ ok: false, error: 'bad id', videos: [] }, 'public, max-age=60');
+    return jsonResponse({ ok: false, error: 'bad id', videos: [] }, 'no-store', 400);
   }
   const headers = lolEsportsHeaders(env);
-  if (!headers) return jsonResponse({ ok: false, error: 'not configured', videos: [] }, 'public, max-age=60');
+  if (!headers) return jsonResponse({ ok: false, error: 'not configured', videos: [] }, 'no-store', 503);
   try {
     const res = await fetch(`https://esports-api.lolesports.com/persisted/gw/getEventDetails?hl=en-US&id=${id}`, {
       headers,
       signal: AbortSignal.timeout(6000),
     });
-    if (!res.ok) return jsonResponse({ ok: false, error: 'upstream', videos: [] }, 'public, max-age=120');
+    if (!res.ok) return jsonResponse({ ok: false, error: 'upstream', videos: [] }, 'no-store', 502);
     const json = (await res.json()) as {
       data?: { event?: { match?: { games?: Array<{ number?: number; vods?: Array<{ provider?: string; parameter?: string }> }> } } };
     };
@@ -208,7 +220,7 @@ async function handleMatchVods(url: URL, env: Env): Promise<Response> {
     }));
     return jsonResponse({ ok: true, matchId: id, videos }, 'public, s-maxage=86400, stale-while-revalidate=3600');
   } catch {
-    return jsonResponse({ ok: false, error: 'failed', videos: [] }, 'public, max-age=120');
+    return jsonResponse({ ok: false, error: 'failed', videos: [] }, 'no-store', 502);
   }
 }
 
@@ -819,19 +831,24 @@ function isCairoToday(date: Date): boolean {
 
 async function handleEsportsTournamentDetail(url: URL, env: Env): Promise<Response> {
   const game = url.searchParams.get('game') || '';
+  if (game !== 'lol-pc' && game !== 'valorant') {
+    return jsonResponse({ ok: false, error: 'Unsupported game', detail: null }, 'no-store', 400);
+  }
+  if (game === 'valorant') {
+    return jsonResponse(
+      { ok: false, error: 'Live VALORANT tournament details are temporarily unavailable', detail: null },
+      'no-store',
+      503
+    );
+  }
   try {
     let detail: TournamentDetail | null = null;
     if (game === 'lol-pc') {
       detail = await fetchLolTournamentDetail(url.searchParams.get('leagueId') || '', url.searchParams.get('slug') || '', env);
-    } else {
-      return jsonResponse(
-        { ok: false, error: 'Unsupported game for live tournament detail', detail: null },
-        'public, max-age=300'
-      );
     }
 
     if (!detail) {
-      return jsonResponse({ ok: false, error: 'No live data for this tournament', detail: null }, 'public, max-age=120');
+      return jsonResponse({ ok: false, error: 'No live data for this tournament', detail: null }, 'no-store', 502);
     }
 
     return jsonResponse(
@@ -841,7 +858,8 @@ async function handleEsportsTournamentDetail(url: URL, env: Env): Promise<Respon
   } catch (err) {
     return jsonResponse(
       { ok: false, error: err instanceof Error ? err.message : 'Failed', detail: null },
-      'public, max-age=60'
+      'no-store',
+      502
     );
   }
 }

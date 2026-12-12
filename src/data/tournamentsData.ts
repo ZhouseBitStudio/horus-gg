@@ -131,7 +131,6 @@ const HISTORICAL_VALORANT_EVENTS: TournamentRecord[] = [
   historicalValorantEvent('2024', 'Masters Shanghai', 'Gen.G Esports'),
   historicalValorantEvent('2025', 'Masters Bangkok', 'T1'),
   historicalValorantEvent('2025', 'Masters Toronto', 'Paper Rex'),
-  historicalValorantEvent('2025', 'Champions', 'NRG'),
   historicalValorantEvent('2026', 'Masters Santiago', 'Nongshim RedForce'),
   historicalValorantEvent('2026', 'Masters London', 'Leviatán'),
 ];
@@ -307,8 +306,8 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     nameEn: 'Arabian League 2026 (MENA)',
     year: '2026',
     location: 'MENA Region',
-    winner: 'Anubis Gaming',
-    titleCount: 2,
+    winner: 'Anubis Gaming & FN Esports',
+    titleCount: 3,
     championTitleCounts: [
       { team: 'Anubis Gaming', count: 2 },
       { team: 'FN Esports', count: 1, labelAr: 'الدوري العربي الشتوي', labelEn: 'Arabian League Winter' },
@@ -505,7 +504,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     nameEn: 'VALORANT Champions 2024 (Seoul)',
     year: '2024',
     location: 'Seoul, South Korea',
-    winner: 'EDward Gaming (EDG)',
+    winner: 'EDward Gaming',
     runnerUp: 'Team Heretics',
     score: '3 - 2',
     notesAr: 'أول فريق صيني يحقق لقب Champions في التاريخ بقيادة ZmjjKK.',
@@ -594,7 +593,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     nameEn: 'Wild Rift Super League (WRL) 2025–2026',
     year: '2025–2026',
     location: 'China (Tier-1 Pro League)',
-    winner: 'ThunderTalk Gaming (TT) & J Team',
+    winner: 'ThunderTalk Gaming & J Team',
     championTitleCounts: [
       { team: 'ThunderTalk Gaming', count: 3 },
       { team: 'J Team', count: 2 },
@@ -602,7 +601,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     notesAr: 'أقوى دوري احترافي عالمي حالياً لوايلد ريفت؛ فاز TT ببطولتي Stage 2 & 3 و2026 Summer، بينما فاز J Team بنهائيات 2025 Season Finals.',
     notesEn: 'TT won 2025 Stage 2 & 3 + 2026 Summer; J Team won 2025 Stage 1 & Season Finals (Feb 2026).',
     roster: [
-      { ign: 'ThunderTalk Gaming (TT)', role: '2026 Summer Champion', country: '🇨🇳' },
+      { ign: 'ThunderTalk Gaming', role: '2026 Summer Champion', country: '🇨🇳' },
       { ign: 'J Team', role: '2025 Season Finals Champion', country: '🇨🇳' },
       { ign: 'Nova Esports', role: 'Top Contender', country: '🇨🇳' },
     ],
@@ -647,7 +646,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
 
   // ================= LOL PC: MAJOR REGIONAL LEAGUES =================
   {
-    id: 'lol-lck-2025',
+    id: 'lol-lck-2026',
     editionKey: 'lol-pc/2026/lck',
     game: 'lol-pc',
     scope: 'regional',
@@ -676,7 +675,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     ],
     participatingTeams: ['Gen.G Esports', 'Hanwha Life Esports', 'T1', 'Dplus KIA', 'KT Rolster', 'DRX'],
     matches: [
-      { id: 'lck26-final', stageAr: 'نهائي الموسم', stageEn: 'Season Final', date: '2026-09-15', team1: 'Gen.G Esports', team2: 'Hanwha Life Esports', score1: 3, score2: 1, winnerIndex: 1 },
+      { id: 'lck26-final', stageAr: 'نهائي الموسم', stageEn: 'Season Final', date: '2026-09-13', team1: 'Gen.G Esports', team2: 'Hanwha Life Esports', score1: 3, score2: 1, winnerIndex: 1 },
     ],
     officialSourceUrl: 'https://en.wikipedia.org/wiki/2026_LCK_season',
     sourceLabel: 'Wikipedia / LCK',
@@ -686,7 +685,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     ],
   },
   {
-    id: 'lol-lpl-2025',
+    id: 'lol-lpl-2026',
     editionKey: 'lol-pc/2026/lpl-split-3',
     game: 'lol-pc',
     scope: 'regional',
@@ -698,7 +697,12 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     location: 'China (Offline Venues)',
     prizePool: '$600,000+',
     teamsCount: 12,
-    winner: "Anyone's Legend",
+    winner: "Anyone's Legend & Bilibili Gaming (BLG)",
+    titleCount: 3,
+    championTitleCounts: [
+      { team: 'Bilibili Gaming (BLG)', count: 2, labelAr: 'لقبا LPL Split 1 و2', labelEn: 'LPL Split 1 & 2' },
+      { team: "Anyone's Legend", count: 1, labelAr: 'لقب LPL Split 3', labelEn: 'LPL Split 3' },
+    ],
     runnerUp: 'Bilibili Gaming (BLG)',
     score: '3 - 1',
     status: 'complete',
@@ -714,7 +718,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     ],
     participatingTeams: ["Anyone's Legend", 'Bilibili Gaming (BLG)', 'Top Esports', 'JD Gaming', 'LNG Esports', 'Weibo Gaming', 'IG'],
     matches: [
-      { id: 'lpl26-s3-final', stageAr: 'نهائي Split 3', stageEn: 'Split 3 Final', date: '2026-09-15', team1: "Anyone's Legend", team2: 'Bilibili Gaming (BLG)', score1: 3, score2: 1, winnerIndex: 1 },
+      { id: 'lpl26-s3-final', stageAr: 'نهائي Split 3', stageEn: 'Split 3 Final', date: '2026-09-13', team1: "Anyone's Legend", team2: 'Bilibili Gaming (BLG)', score1: 3, score2: 1, winnerIndex: 1 },
     ],
     officialSourceUrl: 'https://en.wikipedia.org/wiki/2026_LPL_season',
     sourceLabel: 'Wikipedia',
@@ -737,6 +741,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     prizePool: '€80,000 / Split',
     teamsCount: 10,
     winner: 'G2 Esports',
+    titleCount: 3,
     status: 'partial',
     lastVerified: '2026-12-11',
     notesAr: 'فاز G2 Esports بجميع بطولات 2026 الثلاث (Winter, Spring, Summer) وأُقيم نهائي الصيف في نيس (18–20 سبتمبر). في 2025 فاز Karmine Corp بـ Winter (3-0 أمام G2) و Movistar KOI بـ Spring.',
@@ -888,23 +893,51 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
 
 export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENTS_DATA): string[] {
   const errors: string[] = [];
+  const ids = new Set<string>();
   for (const t of records) {
+    if (ids.has(t.id)) errors.push(`${t.id}: duplicate tournament id`);
+    ids.add(t.id);
+    if (t.windowStart && t.windowEnd && t.windowStart > t.windowEnd) {
+      errors.push(`${t.id}: windowStart is after windowEnd`);
+    }
     if (t.runnerUp && t.runnerUp.includes('/')) {
       errors.push(`${t.id}: runnerUp contains "/" placeholder (${t.runnerUp})`);
     }
+    const normalizeTeam = (name: string) => name.toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const participants = new Set(t.participatingTeams.map(normalizeTeam));
+    const winners = t.winner.split(/\s*(?:\/|&|\+|;|\band\b)\s*/i).map(normalizeTeam).filter(Boolean);
+    for (const winner of winners) {
+      if (!participants.has(winner)) errors.push(`${t.id}: winner "${winner}" is not in participatingTeams`);
+    }
+    if (t.championTitleCounts) {
+      const championTeams = new Set<string>();
+      for (const entry of t.championTitleCounts) {
+        const team = normalizeTeam(entry.team);
+        if (!participants.has(team)) errors.push(`${t.id}: championTitleCounts team "${entry.team}" is not in participatingTeams`);
+        if (championTeams.has(team)) errors.push(`${t.id}: duplicate championTitleCounts team "${entry.team}"`);
+        championTeams.add(team);
+        if (!Number.isInteger(entry.count) || entry.count < 1) errors.push(`${t.id}: invalid title count for "${entry.team}"`);
+        if (!winners.includes(team)) errors.push(`${t.id}: title count team "${entry.team}" is not listed as a winner`);
+      }
+      if (winners.some((winner) => !championTeams.has(winner))) errors.push(`${t.id}: championTitleCounts does not cover every winner`);
+    }
     if (t.matches && t.matches.length > 0) {
-      const allowed = new Set([
-        ...t.participatingTeams.map((s) => s.toLowerCase()),
-        t.winner.toLowerCase(),
-        ...(t.runnerUp ? [t.runnerUp.toLowerCase()] : []),
-      ]);
       for (const m of t.matches) {
-        if (!allowed.has(m.team1.toLowerCase())) {
+        if (!participants.has(normalizeTeam(m.team1))) {
           errors.push(`${t.id}/${m.id}: team1 "${m.team1}" is not in participatingTeams`);
         }
-        if (!allowed.has(m.team2.toLowerCase())) {
+        if (!participants.has(normalizeTeam(m.team2))) {
           errors.push(`${t.id}/${m.id}: team2 "${m.team2}" is not in participatingTeams`);
         }
+        if (m.team1 === m.team2) errors.push(`${t.id}/${m.id}: a team cannot play itself`);
+        if (m.score1 !== undefined && m.score1 < 0 || m.score2 !== undefined && m.score2 < 0) {
+          errors.push(`${t.id}/${m.id}: score cannot be negative`);
+        }
+        if (m.winnerIndex && m.score1 !== undefined && m.score2 !== undefined &&
+            (m.score1 === m.score2 || m.winnerIndex !== (m.score1 > m.score2 ? 1 : 2))) {
+          errors.push(`${t.id}/${m.id}: winnerIndex does not match the score`);
+        }
+        if (m.date && !/^\d{4}-\d{2}-\d{2}$/.test(m.date)) errors.push(`${t.id}/${m.id}: invalid date format`);
         if (t.windowStart && m.date < t.windowStart) {
           errors.push(`${t.id}/${m.id}: date ${m.date} is before windowStart ${t.windowStart}`);
         }

@@ -38,8 +38,8 @@ export const TOURNAMENT_API_MAP: Record<string, TournamentApiDescriptor> = {
     leagueId: '109545772895506419',
     slug: 'arabian_league_spring_2024',
   },
-  'lol-lck-2025': { game: 'lol-pc', source: 'lolesports', leagueId: '98767991310872058', slug: 'lck_split_3_2026' },
-  'lol-lpl-2025': { game: 'lol-pc', source: 'lolesports', leagueId: '98767991314006698', slug: 'lpl_split_3_2026' },
+  'lol-lck-2026': { game: 'lol-pc', source: 'lolesports', leagueId: '98767991310872058', slug: 'lck_split_3_2026' },
+  'lol-lpl-2026': { game: 'lol-pc', source: 'lolesports', leagueId: '98767991314006698', slug: 'lpl_split_3_2026' },
   'lol-lec-2026': { game: 'lol-pc', source: 'lolesports', leagueId: '98767991302996019', slug: 'lec_split_3_2026' },
   'lol-emea-masters-2025': {
     game: 'lol-pc',
