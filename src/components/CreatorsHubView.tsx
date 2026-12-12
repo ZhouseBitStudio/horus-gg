@@ -184,6 +184,8 @@ const stripYearFromTitle = (value: string) =>
     // "(Arabian League" with nothing closing them.
     .replace(/\s*\b(?:19|20)\d{2}\b\s*/g, ' ')
     .replace(/\(\s*Season\s*\)/gi, '')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
     .replace(/\(\s*\)/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*[–-]\s*$/, '')
