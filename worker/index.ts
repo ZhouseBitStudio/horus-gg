@@ -261,7 +261,11 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
           ? TEAM_ID_MAP.find((t) => looseKey(t.name) === loose || (t.code ? looseKey(t.code) === loose : false))
           : undefined)
       )?.logo;
-      out.logo = mappedCrest || (out.logo ? out.logo.replace(/^http:\/\//i, 'https://') : undefined);
+      // Whatever source wins, the url leaves this handler as https: the site is
+      // https and the browser blocks a plain http image, which is why a LoL team
+      // hero showed initials instead of its crest.
+      out.logo = mappedCrest || out.logo;
+      if (out.logo) out.logo = out.logo.replace(/^http:\/\//i, 'https://');
       if (!out.logo) out.logo = await gridTeamCrest(env, name);
 
       const since = new Date(Date.now() - 120 * 86400000).toISOString();
