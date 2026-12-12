@@ -1,4 +1,5 @@
 import { TEAM_ID_MAP } from './teamIdMap';
+import { CURATED_LOL_ROSTERS } from './lolRosters';
 interface Env {
   ASSETS: {
     fetch: (request: Request | string, init?: RequestInit) => Promise<Response>;
@@ -314,6 +315,12 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
   } catch {
     // results are optional
   }
+
+  // Curated roster wins. A team whose current league side the public feeds do not
+  // carry (Anubis Gaming's Arabian League five) is listed in lolRosters, so the page
+  // shows the real starting five instead of an empty roster. Staff stay off the grid.
+  const curatedRoster = CURATED_LOL_ROSTERS[name.trim().toLowerCase()];
+  if (curatedRoster) out.roster = curatedRoster.map((p) => ({ name: p.name, image: p.image }));
 
   // Last line of defence: the LoL feed and the stored map both hand out http, and
   // a team without a GRID id never reached the normalisation above.
