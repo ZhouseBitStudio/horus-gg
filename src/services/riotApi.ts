@@ -1,8 +1,16 @@
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
+import { MENA_CRESTS } from '../../menaCrests';
 
 /** Team logos arrive from lolesports over plain http, which https pages block. */
-const secureLogo = (u?: string | null): string | undefined =>
-  u ? u.replace(/^http:\/\//i, 'https://') : undefined;
+// A supplied MENA crest wins over the feed's logo, so a team looks the same in a
+// match row as it does on its own page.
+const crestFor = (teamName?: string | null): string | undefined => {
+  const slug = (teamName || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+  return slug ? MENA_CRESTS[slug] : undefined;
+};
+
+const secureLogo = (u?: string | null, teamName?: string | null): string | undefined =>
+  crestFor(teamName) || (u ? u.replace(/^http:\/\//i, 'https://') : undefined);
 
 export interface DDragonChampionSummary {
   id: string;
@@ -390,8 +398,8 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
             roundInfo: ev.blockName,
             team1: t1.name,
             team2: t2.name,
-            team1Logo: secureLogo(t1.image),
-            team2Logo: secureLogo(t2.image),
+            team1Logo: secureLogo(t1.image, t1.name),
+            team2Logo: secureLogo(t2.image, t2.name),
             score1: String(t1.result?.gameWins ?? 0),
             score2: String(t2.result?.gameWins ?? 0),
             timeLabel: 'LIVE',
@@ -409,8 +417,8 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
             roundInfo: ev.blockName,
             team1: t1.name,
             team2: t2.name,
-            team1Logo: secureLogo(t1.image),
-            team2Logo: secureLogo(t2.image),
+            team1Logo: secureLogo(t1.image, t1.name),
+            team2Logo: secureLogo(t2.image, t2.name),
             timeLabel: formattedTime,
             url: 'https://lolesports.com/schedule',
             isToday: isTodayMatch,
@@ -426,8 +434,8 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
             roundInfo: ev.blockName,
             team1: t1.name,
             team2: t2.name,
-            team1Logo: secureLogo(t1.image),
-            team2Logo: secureLogo(t2.image),
+            team1Logo: secureLogo(t1.image, t1.name),
+            team2Logo: secureLogo(t2.image, t2.name),
             score1: String(w1),
             score2: String(w2),
             winnerIndex: t1.result?.outcome === 'win' ? 1 : t2.result?.outcome === 'win' ? 2 : w1 !== w2 ? (w1 > w2 ? 1 : 2) : undefined,
@@ -477,7 +485,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
         roundInfo: 'Grand Final',
         team1: t.winner,
         team2: t.runnerUp,
-        team1Logo: secureLogo(t.winnerLogo),
+        team1Logo: secureLogo(t.winnerLogo, t.winner),
         score1: firstScore ? firstScore.split('-')[0]?.trim() : undefined,
         score2: firstScore ? firstScore.split('-')[1]?.trim() : undefined,
         winnerIndex: 1,
