@@ -158,7 +158,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   const activeBackdrop = customBackdrop || (backdropGame ? GAME_BACKDROPS[backdropGame] : null);
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-x-clip" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+    <div className="flex flex-col relative overflow-x-clip" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
       {/* Dynamic Reactive Per-Game / Per-Character Atmospheric Backdrop */}
       {/* Anchored to the top of the page, not the viewport: a fixed layer carried
           its fade edge down the screen with the scroll, so whatever content crossed
@@ -520,7 +520,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      <main className="flex-1 relative z-10 pt-16">{children}</main>
+      <main className="relative z-10 pt-16 pb-12">{children}</main>
 
       {/* Support & Contact Modal (Vodafone Cash + WhatsApp) */}
       {showSupportModal && (
