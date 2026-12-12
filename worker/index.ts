@@ -252,7 +252,16 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
       // logo (upgraded to https, since the feed hands out http and the site is
       // https), then GRID. Without this a team page showed initials for a team
       // whose crest the match rows already display.
-      out.logo = teamCrest(name) || (out.logo ? out.logo.replace(/^http:\/\//i, 'https://') : undefined);
+      const looseKey = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '');
+      const exactName = name.trim().toLowerCase();
+      const loose = looseKey(name);
+      const mappedCrest = (
+        TEAM_ID_MAP.find((t) => t.name.trim().toLowerCase() === exactName) ||
+        (loose
+          ? TEAM_ID_MAP.find((t) => looseKey(t.name) === loose || (t.code ? looseKey(t.code) === loose : false))
+          : undefined)
+      )?.logo;
+      out.logo = mappedCrest || (out.logo ? out.logo.replace(/^http:\/\//i, 'https://') : undefined);
       if (!out.logo) out.logo = await gridTeamCrest(env, name);
 
       const since = new Date(Date.now() - 120 * 86400000).toISOString();
