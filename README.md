@@ -1,49 +1,38 @@
-# React + TypeScript + Vite
+# HORUS GG
 
-## Secrets and deployment
+Arabic esports reference and tournament site for League of Legends, Wild Rift, and VALORANT. The production site is served by a Cloudflare Worker with static assets in `dist/`.
 
-League of Legends Esports data is fetched by the server endpoints. Keep its API key out of the browser bundle, source files, and Git history.
+## Local development
 
-### Cloudflare Workers
-
-1. Create or rotate the League of Legends Esports API key with its provider.
-2. Sign in to the Cloudflare account that owns this Worker: `npx wrangler login`.
-3. Store the key as a Worker secret: `npx wrangler secret put LOL_ESPORTS_API_KEY`.
-4. Enter the key only in Wrangler's hidden prompt, then deploy with `npx wrangler deploy`.
-
-### Vercel
-
-Add `LOL_ESPORTS_API_KEY` as an encrypted environment variable in the Vercel project settings, then redeploy. Do not use a `VITE_` prefix: that would expose the value to client code.
-
-The general Riot API key (`RIOT_API_KEY`) is a separate secret and must not be reused for the League of Legends Esports endpoint. If a key was ever committed to a public repository, revoke it and create a replacement before deployment.
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## API keys and deployment
+
+Never put credentials in source code, Vite variables, browser storage, GitHub, or a backup archive. Production credentials belong in Cloudflare Worker secrets.
+
+| Secret | Used for | Status / guidance |
+| --- | --- | --- |
+| `GRID_API_KEY` | Riot Open Access esports data through GRID | Required for live esports data; configured on the production Worker. |
+| `RIOT_API_KEY` | Riot platform endpoints for server status and Challenger data | Optional. A public site needs a Riot approved production key. A Development key expires daily and must not be used for a public product. |
+| `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET` | Twitch live status | Optional. Store both as Worker secrets. |
+| `YOUTUBE_API_KEY` | YouTube live status | Optional. Store as a Worker secret. |
+| `LOL_ESPORTS_API_KEY` | Legacy LoL Esports endpoints | Optional fallback only; do not copy a Riot platform key into this variable. GRID is the configured source for public esports data. |
+
+Set or rotate a secret without exposing its value:
+
+```sh
+npx wrangler secret put GRID_API_KEY
+npx wrangler secret put RIOT_API_KEY
+```
+
+Wrangler prompts for the value privately. Only set a key when the upstream provider has approved it for this product. Build and deploy with `npm run deploy` after setting secrets.
+
+## Backups
+
+For a source backup to Google Drive, include the project files and `package-lock.json`, but exclude `.git/`, `.wrangler/`, `.env*`, `.dev.vars*`, `node_modules/`, and `dist/`. This also avoids copying historical Git objects that may contain credentials. Never put a secret in a README, `.env.example`, or the backup archive.
+
+See [SECURITY.md](SECURITY.md) for the credential and policy checklist.

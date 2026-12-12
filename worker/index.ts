@@ -21,9 +21,28 @@ const lolEsportsHeaders = (env: Env): HeadersInit | null =>
 // render and nothing else. No query string from the browser reaches GRID.
 const GRID_URL = 'https://api-op.grid.gg/central-data/graphql';
 const GRID_TEST_ROW = /grid-test|egmt_test|bulkstart/i;
+const RIOT_PLATFORM_REGIONS = new Set([
+  'br1', 'eun1', 'euw1', 'jp1', 'kr', 'la1', 'la2', 'na1', 'oc1', 'ru', 'tr1',
+  'ph2', 'sg2', 'th2', 'tw2', 'vn2',
+]);
+
+function riotPlatformRegion(value: string | null | undefined): string {
+  const region = (value || '').trim().toLowerCase();
+  return RIOT_PLATFORM_REGIONS.has(region) ? region : 'euw1';
+}
+
+const graphQLString = (value: string): string => JSON.stringify(value);
 
 async function gridCentral<T>(env: Env, query: string): Promise<T | null> {
   if (!env.GRID_API_KEY) return null;
+  const edgeCache = (caches as unknown as { default?: Cache }).default;
+  const cacheKey = new Request(`https://grid-api.horus-gg.internal/${encodeURIComponent(query)}`);
+  try {
+    const cached = await edgeCache?.match(cacheKey);
+    if (cached) return (await cached.json()) as T;
+  } catch {
+    // Cache is best effort; upstream remains authoritative.
+  }
   try {
     const res = await fetch(GRID_URL, {
       method: 'POST',
@@ -34,7 +53,16 @@ async function gridCentral<T>(env: Env, query: string): Promise<T | null> {
     if (!res.ok) return null;
     const json = (await res.json()) as { data?: T; errors?: unknown };
     if (json.errors) return null;
-    return json.data ?? null;
+    if (!json.data) return null;
+    try {
+      await edgeCache?.put(
+        cacheKey,
+        new Response(JSON.stringify(json.data), { headers: { 'Cache-Control': 'max-age=90' } }),
+      );
+    } catch {
+      // Cache is best effort; do not fail data delivery if it is unavailable.
+    }
+    return json.data;
   } catch {
     return null;
   }
@@ -370,21 +398,21 @@ async function gridTeamCrest(env: Env, name: string): Promise<string | undefined
     return rows.length === 1 ? rows[0].logo : undefined;
   };
 
-  const escaped = trimmed.replace(/["\\]/g, '');
+  const nameLiteral = graphQLString(trimmed);
   let logo: string | undefined;
 
   // logoUrl first; if the field is not available to this key the query errors
   // out, so fall back to the team's asset list and take the main logo.
   const direct = await gridCentral<{
     teams?: { edges?: Array<{ node?: { name?: string; logoUrl?: string } }> };
-  }>(env, `query{teams(first:20, filter:{name:{contains:"${escaped}"}}){edges{node{name logoUrl}}}}`);
+  }>(env, `query{teams(first:20, filter:{name:{contains:${nameLiteral}}}){edges{node{name logoUrl}}}}`);
   if (direct) {
     logo = pick((direct.teams?.edges || []).map((e) => ({ name: e.node?.name, logo: e.node?.logoUrl })));
   }
   if (!logo) {
     const assets = await gridCentral<{
       teams?: { edges?: Array<{ node?: { name?: string; assets?: Array<{ assetType?: string; url?: string }> } }> };
-    }>(env, `query{teams(first:20, filter:{name:{contains:"${escaped}"}}){edges{node{name assets{assetType url}}}}}`);
+    }>(env, `query{teams(first:20, filter:{name:{contains:${nameLiteral}}}){edges{node{name assets{assetType url}}}}}`);
     if (assets) {
       logo = pick(
         (assets.teams?.edges || []).map((e) => {
@@ -412,9 +440,10 @@ async function gridTeamCrest(env: Env, name: string): Promise<string | undefined
 }
 
 async function gridTeamId(env: Env, name: string): Promise<string | null> {
+  const nameLiteral = graphQLString(name.trim().slice(0, 60));
   const data = await gridCentral<{ teams?: { edges?: Array<{ node?: { id?: string; name?: string } }> } }>(
     env,
-    `query{teams(first:20, filter:{name:{contains:"${name.replace(/["\\]/g, '')}"}}){edges{node{id name title{name}}}}`
+    `query{teams(first:20, filter:{name:{contains:${nameLiteral}}}){edges{node{id name title{name}}}}}`
   );
   const rows = (data?.teams?.edges || []).map((e) => e.node).filter(Boolean) as Array<{ id?: string; name?: string }>;
   // The same name exists in more than one title (T1 in Valorant and T1 in LoL),
@@ -425,13 +454,14 @@ async function gridTeamId(env: Env, name: string): Promise<string | null> {
 }
 
 async function gridSeriesScore(env: Env, seriesId: string): Promise<{ teams: Array<{ name: string; score: number }> } | null> {
+  if (!/^[A-Za-z0-9_-]{1,80}$/.test(seriesId)) return null;
   const key = env.GRID_API_KEY;
   if (!key) return null;
   try {
     const res = await fetch('https://api-op.grid.gg/live-data-feed/series-state/graphql', {
       method: 'POST',
       headers: { 'x-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ query: `query{seriesState(id:"${seriesId}"){finished teams{name score}}}` }),
+      body: JSON.stringify({ query: `query{seriesState(id:${graphQLString(seriesId)}){finished teams{name score}}}` }),
       cf: { cacheEverything: true, cacheTtl: 3600 },
       signal: AbortSignal.timeout(5000),
     });
@@ -449,13 +479,14 @@ async function gridSeriesState(
   env: Env,
   seriesId: string
 ): Promise<{ started: boolean; finished: boolean; teams: Array<{ name: string; score: number }> } | null> {
+  if (!/^[A-Za-z0-9_-]{1,80}$/.test(seriesId)) return null;
   const key = env.GRID_API_KEY;
   if (!key) return null;
   try {
     const res = await fetch('https://api-op.grid.gg/live-data-feed/series-state/graphql', {
       method: 'POST',
       headers: { 'x-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ query: `query{seriesState(id:"${seriesId}"){started finished teams{name score}}}` }),
+      body: JSON.stringify({ query: `query{seriesState(id:${graphQLString(seriesId)}){started finished teams{name score}}}` }),
       cf: { cacheEverything: true, cacheTtl: 600 },
       signal: AbortSignal.timeout(5000),
     });
@@ -1454,7 +1485,8 @@ async function handleRiotSync(url: URL, env: Env): Promise<Response> {
     const valData = (valAgentsRes.ok ? await valAgentsRes.json() : { data: [] }) as { data?: unknown[] };
 
     const riotApiKey = env.RIOT_API_KEY;
-    const region = url.searchParams.get('region') || 'euw1';
+    // Never use arbitrary user input in the upstream hostname.
+    const region = riotPlatformRegion(url.searchParams.get('region'));
     let serverStatus: unknown = null;
     let challengerTop: unknown[] = [];
 
@@ -1596,7 +1628,7 @@ const CSP_POLICY = [
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: https://ddragon.leagueoflegends.com https://media.valorant-api.com https://valorant-api.com https://owcdn.net https://cmsassets.rgpub.io https://game.gtimg.cn https://static-cdn.jtvnw.net https://static.lolesports.com https://am-a.akamaihd.net https://i.ytimg.com https://wildrift.leagueoflegends.com",
   "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
-  "connect-src 'self' https://esports-api.lolesports.com https://ddragon.leagueoflegends.com https://valorant-api.com",
+  "connect-src 'self' https://ddragon.leagueoflegends.com https://valorant-api.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",

@@ -11,6 +11,11 @@ interface VercelResponseLike {
   status: (code: number) => { json: (body: unknown) => void };
 }
 
+const RIOT_PLATFORM_REGIONS = new Set([
+  'br1', 'eun1', 'euw1', 'jp1', 'kr', 'la1', 'la2', 'na1', 'oc1', 'ru', 'tr1',
+  'ph2', 'sg2', 'th2', 'tw2', 'vn2',
+]);
+
 export default async function handler(req: VercelRequestLike, res: VercelResponseLike) {
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
 
@@ -24,7 +29,9 @@ export default async function handler(req: VercelRequestLike, res: VercelRespons
     const valData = valAgentsRes.ok ? await valAgentsRes.json() : { data: [] };
 
     const riotApiKey = process.env.RIOT_API_KEY;
-    const region = typeof req.query?.region === 'string' ? req.query.region : 'euw1';
+    const requestedRegion = typeof req.query?.region === 'string' ? req.query.region.trim().toLowerCase() : '';
+    // Restrict the hostname suffix to known Riot platform routes (SSRF guard).
+    const region = RIOT_PLATFORM_REGIONS.has(requestedRegion) ? requestedRegion : 'euw1';
     let serverStatus: unknown = null;
     let challengerTop: unknown[] = [];
 
