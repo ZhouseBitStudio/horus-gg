@@ -468,6 +468,55 @@ const REGION_NAME: Record<string, { ar: string; en: string }> = {
   china: { ar: 'الصين', en: 'China' },
 };
 
+const TEAM_TITLE_ALIASES: Record<string, string> = {
+  'sk telecom t1': 't1',
+  'skt t1': 't1',
+  'gen g': 'gen g esports',
+  'geng': 'gen g esports',
+  'edg': 'edward gaming',
+  'edward gaming (edg)': 'edward gaming',
+  'blg': 'bilibili gaming',
+  'bilibili gaming (blg)': 'bilibili gaming',
+  'geekay': 'geekay esports',
+  'nigma galaxy': 'nigma galaxy mena',
+  'kiwoom drx': 'drx',
+};
+
+function normalizeTeamTitleName(value: string): string {
+  const normalized = value
+    .toLocaleLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+  return TEAM_TITLE_ALIASES[normalized] || normalized;
+}
+
+function tournamentHasTeamChampion(winner: string, teamName: string): boolean {
+  const target = normalizeTeamTitleName(teamName);
+  return winner
+    .split(/\s*(?:\/|&|\+|;|\band\b)\s*/i)
+    .some((champion) => normalizeTeamTitleName(champion) === target);
+}
+
+function tournamentTitleCountForTeam(tournament: TournamentRecord, teamName: string): number {
+  if (tournament.championTitleCounts) {
+    return tournament.championTitleCounts.find((entry) =>
+      normalizeTeamTitleName(entry.team) === normalizeTeamTitleName(teamName),
+    )?.count || 0;
+  }
+  return tournamentHasTeamChampion(tournament.winner || '', teamName) ? tournament.titleCount || 1 : 0;
+}
+
+function tournamentChampionLabel(tournament: TournamentRecord, teamName: string, lang: 'ar' | 'en'): string {
+  const record = tournament.championTitleCounts?.find((entry) =>
+    normalizeTeamTitleName(entry.team) === normalizeTeamTitleName(teamName),
+  );
+  return stripYearFromTitle(
+    lang === 'ar' ? record?.labelAr || tournament.nameAr : record?.labelEn || tournament.nameEn,
+  );
+}
+
 // The roster as the player feed knows it, which is the only place a portrait can
 // come from. Falls back to the curated roster names when the feed has none.
 const TeamRosterPanel: React.FC<{
@@ -479,6 +528,38 @@ const TeamRosterPanel: React.FC<{
   // The card colour is read from the team's own crest and lifted to a bold version
   // of it, so no team depends on a hand-kept colour list.
   const accent = useTeamAccent(name, crestUrlForTeam(name));
+  const [roster, setRoster] = useState<Array<{ name: string; role?: string; image?: string }>>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (game === 'valorant') {
+      setLoading(false);
+      return;
+    }
+    let alive = true;
+    const candidates = [name, name.split(/[(|]/)[0].trim()].filter((v, i, a) => v && a.indexOf(v) === i);
+    (async () => {
+      for (const candidate of candidates) {
+        try {
+          const res = await fetch(`/api/team-profile?name=${encodeURIComponent(candidate)}`);
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (alive && json?.ok && (json.roster || []).length > 0) {
+            setRoster(json.roster);
+            setLoading(false);
+            return;
+          }
+        } catch {
+          /* try the next candidate */
+        }
+      }
+      if (alive) setLoading(false);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [game, name]);
+
   // VALORANT rosters come from the pulled file: the only source that also carries
   // each player's region, stream platform and the page the name came from. A team
   // the source could not cover shows no roster section rather than an empty one.
@@ -512,35 +593,6 @@ const TeamRosterPanel: React.FC<{
       </section>
     );
   }
-  const [roster, setRoster] = useState<Array<{ name: string; role?: string; image?: string }>>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let alive = true;
-    setLoading(true);
-    const candidates = [name, name.split(/[(|]/)[0].trim()].filter((v, i, a) => v && a.indexOf(v) === i);
-    (async () => {
-      for (const candidate of candidates) {
-        try {
-          const res = await fetch(`/api/team-profile?name=${encodeURIComponent(candidate)}`);
-          if (!res.ok) continue;
-          const json = await res.json();
-          if (alive && json?.ok && (json.roster || []).length > 0) {
-            setRoster(json.roster);
-            setLoading(false);
-            return;
-          }
-        } catch {
-          /* try the next candidate */
-        }
-      }
-      if (alive) setLoading(false);
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [name]);
-
   if (loading) return null;
 
   // A team with no current side shows nothing where a roster would be, even when a
@@ -1152,14 +1204,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
     // Only the trophies this team actually lifted. A team does not care who else
     // won what, so a participation never reaches this page.
-    const teamKey = activeProfile.name.toLowerCase().split(' (')[0].trim();
     // The cabinet comes from the tournament records themselves, not from this
     // team's participation rows: a side that won an event has a trophy even when
     // no participation row was ever recorded for it, and the row list is exactly
     // what he did not want to see here.
-    const teamWins = teamKey
-      ? TOURNAMENTS_DATA.filter((t) => (t.winner || '').toLowerCase().includes(teamKey))
+    const teamWins = activeProfile.name
+      ? TOURNAMENTS_DATA.filter((t) => tournamentTitleCountForTeam(t, activeProfile.name) > 0)
       : [];
+    const teamTitleCount = teamWins.reduce((total, tournament) => total + tournamentTitleCountForTeam(tournament, activeProfile.name), 0);
     return (
       <div className="page-wrap py-12 sm:py-16 space-y-10 sm:space-y-12">
         {/* Back + Share Bar */}
@@ -1405,10 +1457,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           <div className="rounded-2xl p-4 space-y-1.5"
             style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? 'الألقاب' : 'Titles'}
+              {lang === 'ar' ? 'ألقاب مسجلة' : 'Recorded titles'}
             </div>
             <div className="font-display font-black text-lg tabular-nums">
-              {teamWins.length}
+              {teamTitleCount}
             </div>
           </div>
           )}
@@ -1491,6 +1543,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <Trophy className="w-4 h-4" />
               <span>{lang === 'ar' ? 'خزانة الألقاب' : 'Trophy Cabinet'}</span>
             </h2>
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar'
+                ? 'العدد مبني على البطولات المسجلة والمتحقق منها في الموقع، ومش معناه إن سجل الفريق التاريخي كامل.'
+                : 'Count reflects verified tournaments currently recorded on the site; it is not a complete career total.'}
+            </p>
             <div className="flex flex-wrap gap-3">
               {teamWins.map((t) => (
                 <div
@@ -1510,11 +1567,28 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     <span className="h-px flex-1" style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0.55), transparent)' }} />
                   </div>
                   <div className="font-extrabold text-[15px] leading-tight mt-2 relative">
-                    {stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}
+                    {tournamentChampionLabel(t, activeProfile.name, lang)}
                   </div>
+                  {tournamentTitleCountForTeam(t, activeProfile.name) > 1 && (
+                    <div className="text-xs font-bold mt-2 text-amber-300">
+                      {lang === 'ar'
+                        ? `${tournamentTitleCountForTeam(t, activeProfile.name)} ألقاب في الموسم`
+                        : `${tournamentTitleCountForTeam(t, activeProfile.name)} split titles this season`}
+                    </div>
+                  )}
                   <div className="text-[11px] font-bold mt-1" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? 'اللقب' : 'Title'}
                   </div>
+                  {t.officialSourceUrl && (
+                    <a
+                      href={t.officialSourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex mt-3 text-[11px] font-bold text-sky-400 hover:text-sky-300"
+                    >
+                      {lang === 'ar' ? 'مصدر البطولة ↗' : 'Tournament source ↗'}
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
@@ -1923,6 +1997,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             </button>
                           )}
                         </div>
+                      </div>
                       </div>
                     );
                   })}

@@ -129,6 +129,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   const [selectedMatch, setSelectedMatch] = React.useState<EsportsMatchEntry | null>(null);
   const [homeTourneyTab, setHomeTourneyTab] = React.useState<'upcoming' | 'past'>('upcoming');
   const [homeNewsTab, setHomeNewsTab] = React.useState<'patches' | 'leaks'>('patches');
+  const [todayCairo] = React.useState(() => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }));
 
   React.useEffect(() => {
     let mounted = true;
@@ -161,10 +162,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     const pool =
       homeTourneyTab === 'past'
         ? liveTournaments.filter((t) => t.status === 'completed')
-        : (() => {
-            const ongoingOrUpcoming = liveTournaments.filter((t) => t.status === 'ongoing' || t.status === 'upcoming');
-            return ongoingOrUpcoming.length > 0 ? ongoingOrUpcoming : liveTournaments;
-          })();
+        : liveTournaments.filter((t) => t.status === 'ongoing' || t.status === 'upcoming');
 
     // Ensure LoL PC, Wild Rift, and VALORANT are all represented instead of showing 3 VALORANT-only events
     const picked: LiveTournamentFeedItem[] = [];
@@ -173,8 +171,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       const match = pool.find((t) => t.game === g && !picked.some((p) => p.id === t.id));
       if (match) {
         picked.push(match);
-      } else {
-        const fallback = TOURNAMENTS_DATA.find((t) => t.game === g);
+      } else if (homeTourneyTab === 'past') {
+        const fallback = TOURNAMENTS_DATA.find((t) =>
+          t.game === g && t.winner && (!t.windowEnd || t.windowEnd <= todayCairo),
+        );
         if (fallback) {
           picked.push({
             id: fallback.id,
@@ -189,7 +189,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       }
     }
     return picked.slice(0, 3);
-  }, [liveTournaments, homeTourneyTab, lang]);
+  }, [liveTournaments, homeTourneyTab, lang, todayCairo]);
 
   // Home spotlight: live matches when any are live, otherwise the nearest upcoming ones,
   // never more than four. Two explicit states so the block is never empty or wrong.

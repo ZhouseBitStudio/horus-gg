@@ -33,6 +33,10 @@ export interface TournamentRecord {
   prizePool?: string;
   teamsCount?: number;
   winner: string;
+  /** Number of distinct official split titles represented by this season row. */
+  titleCount?: number;
+  /** Per-team counts for season rows that combine multiple editions or winners. */
+  championTitleCounts?: { team: string; count: number; labelAr?: string; labelEn?: string }[];
   winnerLogo?: string;
   runnerUp?: string;
   score?: string;
@@ -202,6 +206,11 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2026',
     location: 'MENA Region',
     winner: 'Anubis Gaming',
+    titleCount: 2,
+    championTitleCounts: [
+      { team: 'Anubis Gaming', count: 2 },
+      { team: 'FN Esports', count: 1, labelAr: 'الدوري العربي الشتوي', labelEn: 'Arabian League Winter' },
+    ],
     winnerLogo: '/avatars/anubis.webp',
     notesAr: 'سيطر فريق Anubis Gaming المصري على بطولتي Spring و Summer 2026، بينما فاز FN Esports ببطولة Winter 2026.',
     notesEn: 'Anubis Gaming won both Spring & Summer 2026 splits; FN Esports won Winter 2026.',
@@ -230,6 +239,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2025',
     location: 'MENA Region',
     winner: 'Geekay Esports',
+    titleCount: 3,
     winnerLogo: '/avatars/geekay.webp',
     notesAr: 'هيمن فريق Geekay Esports على جميع بطولات الدوري العربي في 2025 (Winter, Spring, Summer) و2024 Summer.',
     notesEn: 'Geekay Esports swept all three 2025 Arabian League splits (Winter, Spring, Summer).',
@@ -247,6 +257,57 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { label: 'YouTube (LoL Arabia)', url: 'https://www.youtube.com/@leagueoflegendsarabia' },
       { label: 'Twitch (lolesports_ar)', url: 'https://www.twitch.tv/lolesports_ar' },
     ],
+  },
+  {
+    id: 'lol-al-2024-summer',
+    game: 'lol-pc',
+    scope: 'mena',
+    nameAr: 'الدوري العربي (Arabian League 2024 Summer)',
+    nameEn: 'Arabian League 2024 Summer (MENA)',
+    year: '2024',
+    location: 'MENA Region',
+    winner: 'Geekay Esports',
+    winnerLogo: '/avatars/geekay.webp',
+    notesAr: 'تُسجل البطولة كنسخة مستقلة من الدوري العربي.',
+    notesEn: 'Recorded as a separate Arabian League split title.',
+    roster: [],
+    participatingTeams: ['Geekay Esports', 'Nigma Galaxy MENA', 'Anubis Gaming'],
+    officialSourceUrl: 'https://liquipedia.net/leagueoflegends/Arabian_League/2024/Summer',
+    sourceLabel: 'Liquipedia',
+  },
+  {
+    id: 'lol-al-2023-summer',
+    game: 'lol-pc',
+    scope: 'mena',
+    nameAr: 'الدوري العربي (Arabian League 2023 Summer)',
+    nameEn: 'Arabian League 2023 Summer (MENA)',
+    year: '2023',
+    location: 'MENA Region',
+    winner: 'Anubis Gaming',
+    winnerLogo: '/avatars/anubis.webp',
+    notesAr: 'أول لقب صيفي مسجل لأنوبيس في الدوري العربي.',
+    notesEn: 'Anubis Gaming won the 2023 Summer Arabian League.',
+    roster: [],
+    participatingTeams: ['Anubis Gaming', 'Geekay Esports', 'Nigma Galaxy'],
+    officialSourceUrl: 'https://liquipedia.net/leagueoflegends/Arabian_League/2023/Summer',
+    sourceLabel: 'Liquipedia',
+  },
+  {
+    id: 'lol-al-2023-spring',
+    game: 'lol-pc',
+    scope: 'mena',
+    nameAr: 'الدوري العربي (Arabian League 2023 Spring)',
+    nameEn: 'Arabian League 2023 Spring (MENA)',
+    year: '2023',
+    location: 'MENA Region',
+    winner: 'Geekay Esports',
+    winnerLogo: '/avatars/geekay.webp',
+    notesAr: 'سُجل Geekay Esports بطلًا لأول نسخة ربيعية من الدوري العربي.',
+    notesEn: 'Geekay Esports won the inaugural Spring split of the Arabian League.',
+    roster: [],
+    participatingTeams: ['Geekay Esports', 'Anubis Gaming', 'Nigma Galaxy'],
+    officialSourceUrl: 'https://liquipedia.net/leagueoflegends/Arabian_League/2023/Spring',
+    sourceLabel: 'Liquipedia',
   },
   {
     id: 'lol-al-2024-spring',
@@ -432,6 +493,10 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     year: '2025–2026',
     location: 'China (Tier-1 Pro League)',
     winner: 'ThunderTalk Gaming (TT) & J Team',
+    championTitleCounts: [
+      { team: 'ThunderTalk Gaming', count: 3 },
+      { team: 'J Team', count: 2 },
+    ],
     notesAr: 'أقوى دوري احترافي عالمي حالياً لوايلد ريفت؛ فاز TT ببطولتي Stage 2 & 3 و2026 Summer، بينما فاز J Team بنهائيات 2025 Season Finals.',
     notesEn: 'TT won 2025 Stage 2 & 3 + 2026 Summer; J Team won 2025 Stage 1 & Season Finals (Feb 2026).',
     roster: [

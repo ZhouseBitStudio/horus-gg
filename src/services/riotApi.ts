@@ -192,7 +192,7 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
     game: 'valorant',
     status: 'completed',
     title: 'VALORANT Champions 2026 (Shanghai)',
-    dates: '2026-08-01 → 2026-08-25',
+    dates: '2026-09-24 → 2026-10-18',
     url: '#/esports/tournaments/valorant/val-champions-2026',
   },
   {
