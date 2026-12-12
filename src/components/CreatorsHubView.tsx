@@ -178,6 +178,24 @@ const youtubeHandleOf = (url?: string) => (url?.includes('@') ? url.split('@')[1
 
 // Tournament titles carry the edition year for routing and data, but the visible
 // heading reads as the competition alone: the World Championship, MSI, LCK.
+// A fixture within the next day counts down instead of only stating a clock, and
+// a completed match with no recorded score says so rather than reading as a draw
+// of nothing. Both are derived from the feed, never invented.
+const countdownLabel = (startsAt: string | undefined, lang: 'ar' | 'en') => {
+  if (!startsAt) return '';
+  const ms = new Date(startsAt).getTime() - Date.now();
+  if (!Number.isFinite(ms) || ms <= 0 || ms > 24 * 3600 * 1000) return '';
+  const totalMin = Math.round(ms / 60000);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (lang === 'ar') {
+    if (h > 0) return `بعد ${h} س ${m ? `${m} د` : ''}`.trim();
+    return `بعد ${m} د`;
+  }
+  if (h > 0) return `in ${h}h${m ? ` ${m}m` : ''}`;
+  return `in ${m}m`;
+};
+
 // A past meeting is a date, not a kickoff: the feed's completed rows carry a
 // midnight clock that was never a real start time, so the clock is not shown.
 const dateOnlyLabel = (value: string) => {
@@ -2530,6 +2548,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
                     {seriesScore(m)!.a} <span style={{ color: 'var(--text-secondary)' }}>–</span> {seriesScore(m)!.b}
                   </span>
+                ) : m.status === 'completed' ? (
+                  <span className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                    {lang === 'ar' ? 'النتيجة مش مسجلة' : 'No score recorded'}
+                  </span>
                 ) : (
                   <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? 'ضد' : 'vs'}
@@ -2553,6 +2575,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
               <bdi dir="auto" className="break-words">{m.event}</bdi>
               <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
+              {m.status === 'upcoming' && countdownLabel(m.startsAt, lang) && (
+                <span className="shrink-0 font-bold" style={{ color: 'var(--brand-gold)' }}>
+                  {countdownLabel(m.startsAt, lang)}
+                </span>
+              )}
             </div>
           </button>
         );
