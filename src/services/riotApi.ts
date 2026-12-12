@@ -303,6 +303,8 @@ export interface EsportsMatchEntry {
   score2?: string;
   winnerIndex?: 1 | 2;
   timeLabel: string;
+  /** ISO start time from the feed, when the source gave one. */
+  startsAt?: string;
   mapInfo?: string;
   url: string;
   isToday?: boolean;
