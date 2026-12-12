@@ -2499,18 +2499,22 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={selectedMatch.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full py-2.5 px-4 rounded-full border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[#38bdf8] transition-colors"
-                      style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      <span>{lang === 'ar' ? 'صفحة المباراة الرسمية' : 'Official Match Page'}</span>
-                    </a>
-                  </div>
+                  {/* GRID series carry no external match page. A button that only
+                      reloads this same list is worse than no button at all. */}
+                  {/^https?:\/\//i.test(selectedMatch.url || '') && (
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={selectedMatch.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="w-full py-2.5 px-4 rounded-full border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[#38bdf8] transition-colors"
+                        style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        <span>{lang === 'ar' ? 'صفحة المباراة الرسمية' : 'Official Match Page'}</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
