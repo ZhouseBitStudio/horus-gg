@@ -695,7 +695,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             }}
             className="group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]/50 rounded-sm"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-2">
+            <div className="flex flex-wrap items-baseline justify-start gap-x-3 gap-y-1 pb-2">
               <div className="flex items-center gap-2 min-w-0">
                 <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
                 <h2 className="text-lg sm:text-xl font-black">
