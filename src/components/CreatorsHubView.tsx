@@ -2335,8 +2335,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
                 {gameTeams.map((team) => {
                   // Curated crest first, then the same feed crest the team page uses,
-                  // and initials only when neither source has one.
-                  const crest = team.avatarUrl || crestUrlForTeam(team.name);
+                  // and initials only when neither source has one. The order matters:
+                  // the feed still serves stale or wrong squares for some teams.
+                  const crest = crestUrlForTeam(team.name) || team.avatarUrl;
                   return (
                   <div
                     key={team.id}
