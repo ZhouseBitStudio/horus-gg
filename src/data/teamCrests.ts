@@ -3,6 +3,7 @@
 // mark in the teams grid instead of two initials. Curated crests still win: the
 // resolver checks MENA_CRESTS first and only then this map.
 export const TEAM_CREST_URLS: Record<string, string> = {
+  'kiwoom drx': 'https://static.lolesports.com/teams/1774247803537_horizontal_EN_Wh.png',
   'gen g': 'https://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png',
   'bilibili gaming blg': 'https://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png',
   'anubis gaming': 'https://static.lolesports.com/teams/1738571697908_logo.png',
