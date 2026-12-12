@@ -640,11 +640,23 @@ export function App() {
                 </div>
               )}
               {activeSection === 'privacy' && (
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar'
-                    ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك فقط (مثل اللغة المختارة، الوضع الليلي أو النهاري، وقائمة المفضلة) ولا يجمع أو يبيع أي بيانات شخصية.'
-                    : 'HORUS GG stores your preferences locally in your browser only (language, theme, and favorites) and does not collect or sell personal data.'}
-                </p>
+                <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  <p>
+                    {lang === 'ar'
+                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك فقط (مثل اللغة المختارة، الوضع الليلي أو النهاري، وقائمة المفضلة) ولا يجمع أو يبيع أي بيانات شخصية.'
+                      : 'HORUS GG stores your preferences locally in your browser only (language, theme, and favorites) and does not collect or sell personal data.'}
+                  </p>
+                  <p>
+                    {lang === 'ar'
+                      ? 'بيانات الرياضات الإلكترونية في الموقع تأتي من جهات خارجية: بيانات Riot Games الرسمية للرياضات الإلكترونية، ومنصة GRID.'
+                      : "The esports data on this site comes from third parties: Riot Games' official esports data and GRID."}
+                  </p>
+                  <p>
+                    {lang === 'ar'
+                      ? 'HORUS GG غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما. الإشعارات الكاملة الخاصة بهذه الجهات موجودة في تذييل كل صفحة.'
+                      : 'HORUS GG is not affiliated with, endorsed, or sponsored by Riot Games or GRID. The full notices for those third parties are in the footer of every page.'}
+                  </p>
+                </div>
               )}
             </div>
           </div>
