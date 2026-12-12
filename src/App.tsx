@@ -75,14 +75,17 @@ const VALID_SECTIONS: NavSection[] = [
 
 function resolveSectionFromParts(parts: string[]): NavSection {
   if (parts.length === 0) return 'home';
-  if (parts[0] === 'tools') return 'items';
-  if (parts[0] === 'matches') return 'matches';
-  if (parts[0] === 'glossary' || parts[0] === 'terms') return 'glossary';
-  if (parts[0] === 'player') return 'player';
+  // A route can carry its parameters in the hash query, as the player page does,
+  // so the first segment is compared without them.
+  const head0 = (parts[0] || '').split('?')[0];
+  if (head0 === 'tools') return 'items';
+  if (head0 === 'matches') return 'matches';
+  if (head0 === 'glossary' || head0 === 'terms') return 'glossary';
+  if (head0 === 'player') return 'player';
   // Old links called this page creators; it has always been the streamers page.
-  if (parts[0] === 'creators') return 'streamers';
-  if (parts[0] === 'esports' && parts[1] === 'matches') return 'matches';
-  if (parts[0] === 'esports' && parts[1] === 'teams') return 'teams';
+  if (head0 === 'creators') return 'streamers';
+  if (head0 === 'esports' && parts[1] === 'matches') return 'matches';
+  if (head0 === 'esports' && parts[1] === 'teams') return 'teams';
   const first = parts[0] as NavSection;
   return VALID_SECTIONS.includes(first) ? first : 'not-found';
 }
