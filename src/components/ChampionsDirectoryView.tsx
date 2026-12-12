@@ -515,7 +515,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           />
 
           {/* Top Bar */}
-          <div className="relative z-10 max-w-[1480px] w-full mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-3">
+          <div className="relative z-10 page-wrap pt-5 flex items-center justify-between gap-3">
             <button
               onClick={closeChampion}
               className="px-4 py-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
@@ -553,7 +553,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           </div>
 
           {/* Champion Title + Clean Inline Metrics */}
-          <div className="relative z-10 max-w-[1480px] w-full mx-auto px-4 sm:px-6 pb-8 pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="relative z-10 page-wrap pb-8 pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="flex items-end gap-4 sm:gap-5">
               <img loading="lazy" decoding="async"
                 src={getDDragonChampSquare(liveVersion, activeChamp.id)}
@@ -634,7 +634,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
         {/* Clean LoL-Esports-style Sub-Navigation Bar */}
         <div className="border-b" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 flex flex-wrap items-center gap-2 py-3">
+          <div className="page-wrap flex flex-wrap items-center gap-2 py-3">
             {(
               [
                 { id: 'kit', ar: 'المهارات والبيلد والمواجهات', en: 'Abilities, Builds & Matchups' },
@@ -660,7 +660,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           </div>
         </div>
 
-        <div className="max-w-[1480px] mx-auto px-4 sm:px-6 pt-8 space-y-8">
+        <div className="page-wrap pt-8 space-y-8">
           {/* TAB 1: ABILITIES, BUILDS & MATCHUPS */}
           {champViewTab === 'kit' && (
             <>
@@ -1282,7 +1282,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   }
 
   return (
-    <div className="max-w-[1480px] mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="page-wrap py-8 space-y-6">
       {/* Header + Sub-Nav */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>
         <div>
