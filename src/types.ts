@@ -8,6 +8,7 @@ export type NavSection =
   | 'valorant'
   | 'leaks'
   | 'glossary'
+  | 'player'
   | 'esports'
   | 'teams'
   | 'matches'
