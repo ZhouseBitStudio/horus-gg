@@ -492,25 +492,21 @@ const TeamRosterPanel: React.FC<{
       ? roster
       : fallback.map((p) => ({ name: p.ign, role: p.role, image: undefined as string | undefined }));
 
+  // A team with no current side shows nothing where a roster would be: no empty
+  // state, no zero, no explanation.
+  if (list.length === 0) return null;
+
   return (
     <section data-team-tab="players" className="space-y-4">
       <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
         <Users className="w-4 h-4" />
         <span>{lang === 'ar' ? 'تشكيلة اللاعبين' : 'Team Roster'}</span>
       </h2>
-      {list.length === 0 ? (
-        <div className="riot-panel p-5">
-          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar' ? 'مفيش تشكيلة مسجلة للفريق ده لحد دلوقتي.' : 'No roster recorded for this team yet.'}
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {list.map((player, idx) => (
-            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} />
-          ))}
-        </div>
-      )}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {list.map((player, idx) => (
+          <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} />
+        ))}
+      </div>
     </section>
   );
 };
@@ -1167,7 +1163,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 </h1>
                 {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#f59e0b]" />}
                 {(() => {
-                  const historic = valorantTeamHistoric(activeProfile.name);
+                  const historic = valorantTeamHistoric(activeProfile.name, gameFilter);
                   if (!historic) return null;
                   return (
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
@@ -2337,7 +2333,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
-                          {valorantTeamHistoric(team.name) && (
+                          {valorantTeamHistoric(team.name, gameFilter) && (
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
                               {lang === 'ar' ? 'تاريخي' : 'Historic'}
                             </span>
