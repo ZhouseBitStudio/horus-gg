@@ -1252,7 +1252,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               : teamWins.length > 0
               ? [['tournaments', lang === 'ar' ? 'البطولات' : 'Tournaments']]
               : []),
-            ...(teamMeta.hasRoster || primaryRoster.length > 0
+            ...(teamMeta.hasRoster || primaryRoster.length > 0 || Boolean(valorantRosterFor(activeProfile.name))
               ? [['players', lang === 'ar' ? 'اللاعيبة' : 'Players']]
               : []),
           ] as Array<[typeof teamTab, string]>).map(([key, label]) => (
