@@ -180,7 +180,9 @@ const youtubeHandleOf = (url?: string) => (url?.includes('@') ? url.split('@')[1
 // heading reads as the competition alone: the World Championship, MSI, LCK.
 const stripYearFromTitle = (value: string) =>
   value
-    .replace(/\(?\b(?:19|20)\d{2}\b\)?/g, '')
+    // The year only. Taking the brackets with it left titles reading
+    // "(Arabian League" with nothing closing them.
+    .replace(/\s*\b(?:19|20)\d{2}\b\s*/g, ' ')
     .replace(/\(\s*Season\s*\)/gi, '')
     .replace(/\(\s*\)/g, '')
     .replace(/\s{2,}/g, ' ')
@@ -1267,7 +1269,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         <style>{`[data-team-tab]:not([data-team-tab="${teamTab}"]){display:none}`}</style>
         <nav
           className="flex items-center gap-1 sm:gap-2 overflow-x-auto border-b"
-          style={{ borderColor: 'var(--border-subtle)' }}
+          style={{ borderColor: 'var(--border-subtle)', scrollbarWidth: 'none' }}
           aria-label={lang === 'ar' ? 'اقسام صفحة الفريق' : 'Team sections'}
         >
           {([
@@ -1452,11 +1454,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <Trophy className="w-4 h-4" />
               <span>{lang === 'ar' ? 'خزانة الألقاب' : 'Trophy Cabinet'}</span>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="flex flex-wrap gap-3">
               {teamWins.map((t) => (
                 <div
                   key={t.id}
-                  className="relative overflow-hidden rounded-2xl p-4"
+                  className="relative overflow-hidden rounded-2xl p-4 w-full sm:w-[300px] sm:max-w-[340px]"
                   style={{
                     background:
                       'linear-gradient(135deg, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.03) 58%, rgba(0,0,0,0) 100%), var(--bg-surface)',
