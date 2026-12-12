@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+// Route smoke test. Serves the built dist and loads every route in headless
+// Chrome, then fails if a route renders no content or the app reports an error.
+// A blank or half-rendered page is the failure this exists to catch, because
+// that class of break typechecks fine.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
+const DIST = path.resolve('dist');
+const CHROME = process.env.CHROME_BIN || 'google-chrome';
+const ROUTES = [
+  ['home', '#/', 600],
+  ['champions', '#/esports/champions', 400],
+  ['matches', '#/esports/matches', 200],
+  ['teams', '#/esports/teams', 200],
+  ['creators', '#/creators', 200],
+  ['leaks', '#/esports/leaks', 200],
+];
+
+if (!existsSync(path.join(DIST, 'index.html'))) {
+  console.error('smoke: dist/index.html is missing, run npm run build first');
+  process.exit(2);
+}
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+
+const server = createServer(async (req, res) => {
+  const url = decodeURIComponent((req.url || '/').split('?')[0]);
+  const file = path.join(DIST, url === '/' ? 'index.html' : url);
+  try {
+    const body = await readFile(file);
+    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    res.end(body);
+  } catch {
+    const body = await readFile(path.join(DIST, 'index.html'));
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(body);
+  }
+});
+
+const textOf = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const load = (url) =>
+  new Promise((resolve, reject) => {
+    execFile(
+      CHROME,
+      ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--virtual-time-budget=9000', '--dump-dom', url],
+      { maxBuffer: 32 * 1024 * 1024, timeout: 45000 },
+      (err, stdout) => (err && !stdout ? reject(err) : resolve(stdout || ''))
+    );
+  });
+
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;
+let failed = 0;
+
+for (const [name, hash, minChars] of ROUTES) {
+  const url = `http://127.0.0.1:${port}/${hash}`;
+  let html = '';
+  try {
+    html = await load(url);
+  } catch (e) {
+    console.log(`FAIL ${name}: could not load (${e.message})`);
+    failed++;
+    continue;
+  }
+  const text = textOf(html);
+  const broke = /Something went wrong|حدث خطأ غير متوقع|Cannot read propert|is not defined/i.test(text);
+  if (broke || text.length < minChars) {
+    console.log(`FAIL ${name}: ${text.length} chars of text${broke ? ', app error text present' : ''}`);
+    failed++;
+  } else {
+    console.log(`ok   ${name}: ${text.length} chars`);
+  }
+}
+
+server.close();
+if (failed) {
+  console.error(`smoke: ${failed} route(s) failed`);
+  process.exit(1);
+}
+console.log('smoke: every route renders');
