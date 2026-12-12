@@ -370,8 +370,8 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
         {/* Same treatment as the VALORANT cards: the shirt goes to the team colour,
             the face above the fade stays untouched. */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[46%]"
-          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}70 34%, ${tone}dd 64%, ${tone} 100%)` }}
+          className="absolute inset-x-0 bottom-0 h-[40%]"
+          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}00 26%, ${tone}b8 58%, ${tone}f2 82%, ${tone} 100%)` }}
         />
         <div className="absolute inset-x-0 bottom-0 p-3">
           <div className="font-black text-sm truncate" style={{ color: '#fff' }}>
@@ -410,8 +410,8 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; ac
         )}
         {/* The shirt fades into the team's colour; the face above stays clean. */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[46%]"
-          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}70 34%, ${tone}dd 64%, ${tone} 100%)` }}
+          className="absolute inset-x-0 bottom-0 h-[40%]"
+          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}00 26%, ${tone}b8 58%, ${tone}f2 82%, ${tone} 100%)` }}
         />
         <div className="absolute inset-x-0 bottom-0 p-3">
           <div className="font-black text-sm truncate" style={{ color: '#fff' }}>{player.player}</div>
@@ -1153,8 +1153,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           className="relative overflow-hidden rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6"
           style={{
             background:
-              'radial-gradient(120% 140% at 85% 0%, rgba(245,158,11,0.16) 0%, rgba(245,158,11,0.04) 42%, rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0))',
-            border: '1px solid rgba(255,255,255,0.07)',
+              'radial-gradient(120% 140% at 85% 0%, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.06) 42%, rgba(0,0,0,0) 72%), var(--bg-surface)',
+            border: '1px solid var(--border-subtle)',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
           <div className="flex items-center gap-5">
