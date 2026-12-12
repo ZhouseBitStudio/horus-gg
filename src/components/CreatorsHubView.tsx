@@ -3,6 +3,7 @@ import { SortDropdown } from './SortDropdown';
 import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type ValorantRosterPlayer } from '../data/valorantData';
 import { teamAccent } from '../data/teamAccents';
 import { crestUrlForTeam } from '../data/teamCrests';
+import { historicLolTeam, hasNoCurrentSide } from '../data/historicTeams';
 import {
   ArrowLeft,
   ArrowRight,
@@ -341,9 +342,11 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
       className="group relative rounded-2xl overflow-hidden"
       style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}
     >
+      {/* The card is the team's colour, edge to edge. Nothing is laid over the
+          photo: no fade, no vignette, no shadow across the face. */}
       <div
         className="relative aspect-[4/5] overflow-hidden"
-        style={{ background: 'linear-gradient(180deg, rgba(245,158,11,0.18) 0%, rgba(0,0,0,0) 72%)' }}
+        style={{ backgroundColor: tone }}
       >
         {show ? (
           <img
@@ -367,16 +370,11 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
             {roleLabel}
           </span>
         )}
-        {/* Same treatment as the VALORANT cards: the shirt goes to the team colour,
-            the face above the fade stays untouched. */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-[40%]"
-          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}00 26%, ${tone}b8 58%, ${tone}f2 82%, ${tone} 100%)` }}
-        />
-        <div className="absolute inset-x-0 bottom-0 p-3">
-          <div className="font-black text-sm truncate" style={{ color: '#fff' }}>
-            {name}
-          </div>
+      </div>
+      {/* The name sits on its own solid band, so it never needs a gradient to read. */}
+      <div className="px-3 py-2" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
+        <div className="font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>
+          {name}
         </div>
       </div>
     </div>
@@ -401,21 +399,16 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; ac
     <div className="group relative rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
       <div
         className="relative aspect-[4/5] overflow-hidden flex items-center justify-center"
-        style={{ background: 'linear-gradient(180deg, rgba(245,158,11,0.16) 0%, rgba(0,0,0,0) 70%)' }}
+        style={{ backgroundColor: tone }}
       >
         {player.photo ? (
           <img src={player.photo} alt={player.player} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
         ) : (
           <span className="font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.45 }}>{initials}</span>
         )}
-        {/* The shirt fades into the team's colour; the face above stays clean. */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-[40%]"
-          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}00 26%, ${tone}b8 58%, ${tone}f2 82%, ${tone} 100%)` }}
-        />
-        <div className="absolute inset-x-0 bottom-0 p-3">
-          <div className="font-black text-sm truncate" style={{ color: '#fff' }}>{player.player}</div>
-        </div>
+      </div>
+      <div className="px-3 py-2" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
+        <div className="font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>{player.player}</div>
       </div>
     </div>
   );
@@ -499,6 +492,10 @@ const TeamRosterPanel: React.FC<{
   }, [name]);
 
   if (loading) return null;
+
+  // A team with no current side shows nothing where a roster would be, even when a
+  // feed still serves a stale five for it.
+  if (hasNoCurrentSide(name)) return null;
 
   const list =
     roster.length > 0
@@ -1181,7 +1178,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 </h1>
                 {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#f59e0b]" />}
                 {(() => {
-                  const historic = valorantTeamHistoric(activeProfile.name);
+                  const historic = valorantTeamHistoric(activeProfile.name, gameFilter) || (gameFilter === 'lol-pc' ? historicLolTeam(activeProfile.name) : null);
                   if (!historic) return null;
                   return (
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
@@ -2386,7 +2383,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
-                          {valorantTeamHistoric(team.name, gameFilter) && (
+                          {(valorantTeamHistoric(team.name, gameFilter) || historicLolTeam(team.name)) && (
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
                               {lang === 'ar' ? 'تاريخي' : 'Historic'}
                             </span>
