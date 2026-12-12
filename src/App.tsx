@@ -73,6 +73,8 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   if (parts[0] === 'tools') return 'items';
   if (parts[0] === 'matches') return 'matches';
   if (parts[0] === 'glossary' || parts[0] === 'terms') return 'glossary';
+  // Old links called this page creators; it has always been the streamers page.
+  if (parts[0] === 'creators') return 'streamers';
   if (parts[0] === 'esports' && parts[1] === 'matches') return 'matches';
   if (parts[0] === 'esports' && parts[1] === 'teams') return 'teams';
   const first = parts[0] as NavSection;
