@@ -3,6 +3,7 @@ import { ArrowLeft, ExternalLink, Trophy } from 'lucide-react';
 import { valorantRosterFor } from '../data/valorantData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { teamAccent } from '../data/teamAccents';
+import { stripYearFromTitle } from './CreatorsHubView';
 import { accentGradient } from '../data/crestAccent';
 import type { Lang } from '../types';
 
@@ -189,10 +190,10 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
             <img
               src={facts.photo}
               alt={facts.name}
-              className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover object-top shrink-0"
+              className="w-32 h-32 sm:w-48 sm:h-48 rounded-2xl object-cover object-top shrink-0"
             />
           ) : (
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl shrink-0 flex items-center justify-center font-display font-black text-3xl bg-black/25">
+            <div className="w-32 h-32 sm:w-48 sm:h-48 rounded-2xl shrink-0 flex items-center justify-center font-display font-black text-4xl bg-black/25">
               {facts.name.slice(0, 2).toUpperCase()}
             </div>
           )}
@@ -269,7 +270,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
                 className="rounded-xl border px-3.5 py-2 text-[13px] font-bold"
                 style={{ borderColor: 'rgba(245,158,11,0.35)', color: 'var(--brand-gold)' }}
               >
-                {t.year} · {ar ? t.nameAr : t.nameEn}
+                {t.year} · {stripYearFromTitle(ar ? t.nameAr : t.nameEn)}
               </span>
             ))}
           </div>
