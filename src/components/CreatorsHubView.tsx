@@ -2598,7 +2598,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <div className="pt-1">
                 <div className="eyebrow-label pb-1.5" style={{ color: 'var(--text-secondary)' }}>
                   {liveList.length === 0
-                    ? lang === 'ar'
+                    ? liveElsewhere.length > 0
+                      ? lang === 'ar'
+                        ? `مفيش ماتشات شغالة في ${GAME_TITLE[gameFilter]} — في ${liveElsewhere.length} مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}. أقرب المباريات:`
+                        : `Nothing live in ${GAME_TITLE[gameFilter]} — ${liveElsewhere.length} live in ${GAME_TITLE[liveElsewhere[0].game] || ''}. Next up:`
+                      : lang === 'ar'
                       ? 'مفيش ماتشات شغالة دلوقتي — أقرب المباريات'
                       : 'Nothing is live right now. Next up:'
                     : lang === 'ar'
