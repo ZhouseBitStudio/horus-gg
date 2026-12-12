@@ -1472,7 +1472,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         />
                       </div>
                       <div className="pe-10">
-                        <div className="font-semibold text-sm sm:text-base break-words leading-tight" style={{ color: 'var(--text-primary)' }}>
+                        <div className="font-semibold text-sm sm:text-base leading-5 line-clamp-2 min-h-10" style={{ color: 'var(--text-primary)' }}>
                           {champ.name}
                         </div>
                         <div className="text-[12px] flex items-center gap-2 flex-wrap" style={{ color: 'var(--text-secondary)' }}>
@@ -1553,7 +1553,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               {filteredBuildCards.map((b) => {
                 const isSaved = savedIds.includes(b.id);
                 return (
-                  <div key={b.id} className="riot-card overflow-hidden flex flex-col justify-between">
+                  <div key={b.id} className="riot-card h-full overflow-hidden flex flex-col justify-between">
                     <div>
                       <div
                         onClick={() => {
@@ -1597,7 +1597,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       </div>
 
                       <div className="p-4 space-y-3">
-                        <div className="text-xs font-bold">{lang === 'ar' ? b.titleAr : b.titleEn}</div>
+                        <div className="text-xs leading-4 font-bold line-clamp-2 min-h-8">{lang === 'ar' ? b.titleAr : b.titleEn}</div>
                         <div className="flex items-center gap-1.5 flex-wrap" onClick={(e) => e.stopPropagation()}>
                           {b.coreItems.map((item, i) => {
                             const src = getItemIcon(item.itemId);

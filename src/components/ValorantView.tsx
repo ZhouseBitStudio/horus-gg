@@ -666,11 +666,11 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <button
                       key={w.uuid}
                       onClick={() => openWeapon(w)}
-                      className="riot-card p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-transform hover:-translate-y-0.5"
+                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-transform hover:-translate-y-0.5"
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <div>
-                          <div className="font-black text-base">{w.displayName}</div>
+                          <div className="font-black text-base leading-5 line-clamp-2 min-h-10">{w.displayName}</div>
                           <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                             {w.shopData?.categoryText || w.category.replace('EEquippableCategory::', '')}
                           </div>

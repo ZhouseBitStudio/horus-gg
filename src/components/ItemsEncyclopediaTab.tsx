@@ -1295,7 +1295,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <button
               key={it.id}
               onClick={() => openItem(it, false)}
-              className="cv-auto ui-card group p-2 sm:p-2.5 flex flex-col items-center text-center gap-1.5 cursor-pointer transition-transform hover:-translate-y-0.5"
+              className="cv-auto ui-card group min-h-[104px] sm:min-h-[112px] p-2 sm:p-2.5 flex flex-col items-center text-center gap-1.5 cursor-pointer transition-transform hover:-translate-y-0.5"
             >
               {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
                 <img
@@ -1306,7 +1306,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg"
                 />
               )}
-              <div className="text-[11px] sm:text-xs font-bold leading-tight">
+              <div className="min-h-8 text-[11px] sm:text-xs font-bold leading-4 line-clamp-2">
                 {lang === 'ar' && it.nameAr ? it.nameAr : it.name}
               </div>
               <div

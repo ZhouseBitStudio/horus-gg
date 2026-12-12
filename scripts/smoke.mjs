@@ -38,7 +38,23 @@ const ROUTES = [
   ['streamers', '#/streamers', 'صناع المحتوى'],
   ['leaks', '#/esports/leaks', 'التسريبات'],
   ['glossary', '#/glossary', 'المصطلحات'],
+  ['lol-pc-spells', '#/lol-pc/spells', 'السبيلز'],
+  ['wild-rift', '#/wild-rift/all', 'وايلد ريفت'],
+  ['valorant', '#/valorant', 'فالورانت'],
+  ['items-lol-pc', '#/items/lol-pc', 'الأدوات'],
+  ['matches-valorant', '#/esports/matches/valorant', 'مباريات اليوم'],
+  ['teams-valorant', '#/esports/teams/valorant', 'الفرق والمنظمات'],
+  ['tournaments-valorant', '#/esports/tournaments/valorant', 'البطولات'],
+  ['worlds-2025-detail', '#/esports/tournaments/lol-pc/lol-worlds-2025', 'بطولة العالم ليج أوف ليجيندز'],
+  ['valorant-champions-detail', '#/esports/tournaments/valorant/val-champions-2025', 'بطولة العالم فالورانت'],
+  ['streamers-valorant', '#/streamers/valorant', 'صناع المحتوى'],
+  ['champion-detail', '#/lol-pc/all/Ahri', 'Ahri'],
+  ['item-detail', '#/items/lol-pc/3031', 'السيف الأبدي'],
 ];
+const selectedRoutes = new Set((process.env.SMOKE_ROUTE || '').split(',').map((name) => name.trim()).filter(Boolean));
+const routesToRun = selectedRoutes.size
+  ? ROUTES.filter(([name]) => selectedRoutes.has(name))
+  : ROUTES;
 // A page that renders the 404 shell is a broken route, not a pass.
 const NOT_FOUND = 'الصفحة غير موجودة';
 
@@ -91,7 +107,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 let failed = 0;
 
-for (const [name, hash, marker] of ROUTES) {
+for (const [name, hash, marker] of routesToRun) {
   const url = `http://127.0.0.1:${port}/${hash}`;
   let html = '';
   try {
@@ -107,7 +123,7 @@ for (const [name, hash, marker] of ROUTES) {
   const broke = /Something went wrong|حدث خطأ غير متوقع|Cannot read propert|is not defined/i.test(text);
   if (notFound || missingMarker || broke) {
     const why = notFound ? 'renders the 404 page' : missingMarker ? `missing its marker "${marker}"` : 'app error text present';
-    console.log(`FAIL ${name}: ${why}`);
+    console.log(`FAIL ${name}: ${why}\n  rendered: ${text.slice(0, 700)}`);
     failed++;
   } else {
     console.log(`ok   ${name}: ${text.length} chars`);

@@ -2290,27 +2290,27 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         {editionMatches.map((m) => (
                           <div
                             key={m.id}
-                            className="py-2.5 min-h-[44px] grid grid-cols-[1fr_auto_1fr] items-center gap-3"
+                            className="py-2.5 min-h-[56px] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3"
                           >
-                            <div className="flex items-center justify-between gap-2 min-w-0">
-                              <span className={`font-semibold text-xs break-words ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>{m.team1}</span>
+                            <div className="flex items-center justify-between gap-1.5 min-w-0">
+                              <span className={`min-w-0 text-xs leading-4 line-clamp-2 ${m.winnerIndex === 1 ? 'text-[#f59e0b]' : ''}`}>{m.team1}</span>
                               {m.score1 !== undefined && (
                                 <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score1}</span>
                               )}
                             </div>
-                            <div className="shrink-0 min-w-[92px] text-center px-1">
+                            <div className="min-w-[72px] sm:min-w-[92px] max-w-[112px] px-1 text-center">
                               <div className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
                                 {lang === 'ar' ? 'ضد' : 'vs'}
                               </div>
-                              <div className="text-[10px] leading-tight" style={{ color: 'var(--text-secondary)' }}>
+                              <div className="text-[10px] leading-tight line-clamp-2" style={{ color: 'var(--text-secondary)' }}>
                                 {lang === 'ar' ? m.stageAr : m.stageEn} • <bdi dir="ltr">{m.date}{m.timeCairo ? ` ${m.timeCairo}` : ''}</bdi>
                               </div>
                             </div>
-                            <div className="flex items-center justify-between gap-2 min-w-0">
+                            <div className="flex items-center justify-between gap-1.5 min-w-0">
                               {m.score2 !== undefined && (
                                 <span className="font-display font-bold text-sm tabular-nums shrink-0">{m.score2}</span>
                               )}
-                              <span className={`font-semibold text-xs break-words ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>{m.team2}</span>
+                              <span className={`min-w-0 text-xs leading-4 line-clamp-2 ${m.winnerIndex === 2 ? 'text-[#f59e0b]' : ''}`}>{m.team2}</span>
                             </div>
                           </div>
                         ))}
@@ -2527,7 +2527,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   return (
                   <div
                     key={team.id}
-                    className="group relative overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
+                    className="group relative h-full min-h-[224px] overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
                     style={{
                       background: 'linear-gradient(158deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.012) 58%, rgba(245,158,11,0.055) 100%)',
                       border: '1px solid var(--border-subtle)',
@@ -2576,7 +2576,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       </div>
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-bold text-[13px] sm:text-sm leading-tight break-words transition-colors group-hover:text-[#f5b942]">
+                          <span className="font-bold text-[13px] sm:text-sm leading-5 line-clamp-2 min-h-10 min-w-0 transition-colors group-hover:text-[#f5b942]">
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -2586,7 +2586,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] sm:text-[12px] leading-snug break-words" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="text-[11px] sm:text-[12px] leading-4 line-clamp-2 min-h-8" style={{ color: 'var(--text-secondary)' }}>
                           {[countryLabel(team.country, lang), lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn].filter(Boolean).join(' · ')}
                         </div>
                       </div>
