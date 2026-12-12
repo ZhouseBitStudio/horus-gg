@@ -35,6 +35,10 @@ const ValorantView = lazy(() =>
 const LeaksView = lazy(() =>
   import('./components/LeaksView').then((m) => ({ default: m.LeaksView }))
 );
+
+const GlossaryView = lazy(() =>
+  import('./components/GlossaryView').then((m) => ({ default: m.GlossaryView }))
+);
 const CreatorsHubView = lazy(() =>
   import('./components/CreatorsHubView').then((m) => ({ default: m.CreatorsHubView }))
 );
@@ -53,6 +57,7 @@ const VALID_SECTIONS: NavSection[] = [
   'items',
   'valorant',
   'leaks',
+  'glossary',
   'esports',
   'teams',
   'matches',
@@ -67,6 +72,7 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   if (parts.length === 0) return 'home';
   if (parts[0] === 'tools') return 'items';
   if (parts[0] === 'matches') return 'matches';
+  if (parts[0] === 'glossary' || parts[0] === 'terms') return 'glossary';
   if (parts[0] === 'esports' && parts[1] === 'matches') return 'matches';
   if (parts[0] === 'esports' && parts[1] === 'teams') return 'teams';
   const first = parts[0] as NavSection;
@@ -377,6 +383,7 @@ export function App() {
       items: { ar: 'موسوعة الأدوات | HORUS GG', en: 'Items Encyclopedia | HORUS GG' },
       valorant: { ar: 'عملاء وأسلحة فالورانت | HORUS GG', en: 'VALORANT Agents & Weapons | HORUS GG' },
       leaks: { ar: 'التسريبات والتحديثات القادمة | HORUS GG', en: 'Upcoming Leaks & Updates | HORUS GG' },
+      glossary: { ar: 'المصطلحات | HORUS GG', en: 'Esports Glossary | HORUS GG' },
       esports: { ar: 'البطولات | HORUS GG', en: 'Esports Tournaments | HORUS GG' },
       teams: { ar: 'الفرق والمنظمات | HORUS GG', en: 'Esports Teams | HORUS GG' },
       matches: { ar: 'مباريات اليوم والبث المباشر | HORUS GG', en: 'Today Matches & Live Streams | HORUS GG' },
@@ -773,6 +780,8 @@ export function App() {
         )}
 
         {activeSection === 'leaks' && <LeaksView lang={lang} />}
+
+        {activeSection === 'glossary' && <GlossaryView lang={lang} />}
 
         {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
           <CreatorsHubView
