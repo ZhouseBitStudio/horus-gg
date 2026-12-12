@@ -1530,8 +1530,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   : 'Esports Teams'
                 : mainTab === 'matches'
                   ? lang === 'ar'
-                    ? 'مباريات اليوم'
-                    : "Today's Matches"
+                    ? 'المباريات'
+                    : 'Matches'
                   : lang === 'ar'
                     ? 'البطولات'
                     : 'Tournaments'}
