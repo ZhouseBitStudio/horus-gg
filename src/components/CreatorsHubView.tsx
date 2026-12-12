@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
 import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type ValorantRosterPlayer } from '../data/valorantData';
+import { teamAccent } from '../data/teamAccents';
 import {
   ArrowLeft,
   ArrowRight,
@@ -323,7 +324,8 @@ const ROLE_LABEL: Record<string, { ar: string; en: string }> = {
 
 // One player card: portrait first, initials on the same footprint when the feed
 // has no photo of that player, so the row never collapses or shows a stranger.
-const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en' }> = ({ name, role, image, lang }) => {
+const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en'; accent?: string }> = ({ name, role, image, lang, accent }) => {
+  const tone = accent || teamAccent(name);
   const [failed, setFailed] = useState(false);
   const show = Boolean(image) && !failed;
   const initials =
@@ -364,7 +366,12 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
             {roleLabel}
           </span>
         )}
-        <div className="absolute inset-x-0 bottom-0 h-16" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.75))' }} />
+        {/* Same treatment as the VALORANT cards: the shirt goes to the team colour,
+            the face above the fade stays untouched. */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[46%]"
+          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}70 34%, ${tone}dd 64%, ${tone} 100%)` }}
+        />
         <div className="absolute inset-x-0 bottom-0 p-3">
           <div className="font-black text-sm truncate" style={{ color: '#fff' }}>
             {name}
@@ -376,7 +383,8 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
 };
 
 
-const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en' }> = ({ player }) => {
+const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; accent?: string }> = ({ player, accent }) => {
+  const tone = accent || '#101826';
   // The card carries the portrait and the name, nothing else: no platform badge,
   // no handle, no source line. Attribution lives on the privacy page instead.
   const initials =
@@ -399,7 +407,11 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en' }> 
         ) : (
           <span className="font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.45 }}>{initials}</span>
         )}
-        <div className="absolute inset-x-0 bottom-0 h-16" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.75))' }} />
+        {/* The shirt fades into the team's colour; the face above stays clean. */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[46%]"
+          style={{ background: `linear-gradient(180deg, ${tone}00 0%, ${tone}70 34%, ${tone}dd 64%, ${tone} 100%)` }}
+        />
         <div className="absolute inset-x-0 bottom-0 p-3">
           <div className="font-black text-sm truncate" style={{ color: '#fff' }}>{player.player}</div>
         </div>
@@ -443,7 +455,7 @@ const TeamRosterPanel: React.FC<{
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {pulled.players.map((player, idx) => (
-            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} />
+            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} accent={teamAccent(name)} />
           ))}
         </div>
         {pulled.incomplete && (
@@ -507,7 +519,7 @@ const TeamRosterPanel: React.FC<{
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {list.map((player, idx) => (
-            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} />
+            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} accent={teamAccent(name)} />
           ))}
         </div>
       )}
