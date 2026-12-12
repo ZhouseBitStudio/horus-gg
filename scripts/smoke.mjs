@@ -12,13 +12,17 @@ import path from 'node:path';
 const DIST = path.resolve('dist');
 const CHROME = process.env.CHROME_BIN || 'google-chrome';
 const ROUTES = [
-  ['home', '#/', 600],
-  ['champions', '#/esports/champions', 400],
-  ['matches', '#/esports/matches', 200],
-  ['teams', '#/esports/teams', 200],
-  ['creators', '#/creators', 200],
-  ['leaks', '#/esports/leaks', 200],
+  // [name, hash, marker the page must contain]
+  ['home', '#/', 'اختر لعبتك'],
+  ['matches', '#/esports/matches', 'مباريات اليوم'],
+  ['teams', '#/esports/teams', 'الفرق والمنظمات'],
+  ['tournaments', '#/esports', 'البطولات'],
+  ['streamers', '#/streamers', 'صناع المحتوى'],
+  ['leaks', '#/esports/leaks', 'التسريبات'],
+  ['glossary', '#/glossary', 'المصطلحات'],
 ];
+// A page that renders the 404 shell is a broken route, not a pass.
+const NOT_FOUND = 'الصفحة غير موجودة';
 
 if (!existsSync(path.join(DIST, 'index.html'))) {
   console.error('smoke: dist/index.html is missing, run npm run build first');
@@ -64,7 +68,7 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 let failed = 0;
 
-for (const [name, hash, minChars] of ROUTES) {
+for (const [name, hash, marker] of ROUTES) {
   const url = `http://127.0.0.1:${port}/${hash}`;
   let html = '';
   try {
@@ -75,9 +79,12 @@ for (const [name, hash, minChars] of ROUTES) {
     continue;
   }
   const text = textOf(html);
+  const notFound = text.includes(NOT_FOUND);
+  const missingMarker = !text.includes(marker);
   const broke = /Something went wrong|حدث خطأ غير متوقع|Cannot read propert|is not defined/i.test(text);
-  if (broke || text.length < minChars) {
-    console.log(`FAIL ${name}: ${text.length} chars of text${broke ? ', app error text present' : ''}`);
+  if (notFound || missingMarker || broke) {
+    const why = notFound ? 'renders the 404 page' : missingMarker ? `missing its marker "${marker}"` : 'app error text present';
+    console.log(`FAIL ${name}: ${why}`);
     failed++;
   } else {
     console.log(`ok   ${name}: ${text.length} chars`);
