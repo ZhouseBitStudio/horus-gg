@@ -10,6 +10,16 @@ import {
   Users,
   X,
 } from 'lucide-react';
+// A match label reads "Jan 15, 2027, 06:00 PM EET" or "Dec 12, 10:00 AM EET".
+// Left to wrap on its own in a narrow column it breaks at every space and ends
+// up four short lines, so the date and the time are split deliberately and each
+// half is kept on one line.
+function splitTimeLabel(label: string): { date: string; time: string } {
+  const parts = String(label || '').split(', ');
+  if (parts.length < 2) return { date: String(label || ''), time: '' };
+  return { date: parts.slice(0, -1).join(', '), time: parts[parts.length - 1] };
+}
+
 import { getItemIcon } from '../data/cdn';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { LEAKS_DATA } from '../data/leaksData';
@@ -187,16 +197,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     if (live.length > 0) {
       return { homeSpotlight: live, spotlightMode: 'live' as const };
     }
-  // A match label reads "Jan 15, 2027, 06:00 PM EET" or "Dec 12, 10:00 AM EET".
-// Left to wrap on its own in a narrow column it breaks at every space and ends
-// up four short lines, so the date and the time are split deliberately and
-// each half is kept on one line.
-function splitTimeLabel(label: string): { date: string; time: string } {
-  const parts = String(label || '').split(', ');
-  if (parts.length < 2) return { date: String(label || ''), time: '' };
-  return { date: parts.slice(0, -1).join(', '), time: parts[parts.length - 1] };
-}
-
   const nearness = (label?: string) => {
       const t = String(label || '').toLowerCase();
       if (!t) return 2;
