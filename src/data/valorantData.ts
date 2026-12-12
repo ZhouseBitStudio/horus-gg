@@ -402,13 +402,21 @@ const resolvePortrait = (player: ValorantRosterPlayer): ValorantRosterPlayer =>
     ? { ...player, photo: VALORANT_PORTRAITS[player.photo.slice(1)] || null }
     : player;
 
+// The pulled file records these sides under the name they had when it was pulled.
+// A team the site now shows under its current name still has to find its roster.
+const ROSTER_ALIASES: Record<string, string> = {
+  'kiwoom drx': 'drx',
+};
+
+const aliasKey = (name: string): string => ROSTER_ALIASES[rosterKey(name)] || rosterKey(name);
+
 export const valorantRosterFor = (name: string): ValorantRosterTeam | null => {
-  const team = VALORANT_ROSTERS.teams.find((entry) => rosterKey(entry.name) === rosterKey(name));
+  const team = VALORANT_ROSTERS.teams.find((entry) => rosterKey(entry.name) === aliasKey(name));
   return team ? { ...team, players: team.players.map(resolvePortrait) } : null;
 };
 
 export const valorantRosterMissing = (name: string): boolean =>
-  (VALORANT_ROSTERS.notCaptured || []).some((entry) => rosterKey(entry.team) === rosterKey(name));
+  (VALORANT_ROSTERS.notCaptured || []).some((entry) => rosterKey(entry.team) === aliasKey(name));
 
 // A disbanded org keeps its page and its history, but it must not read as a live
 // team, so the pages mark it with the date the source gives for the disband.
@@ -420,6 +428,6 @@ export const valorantTeamHistoric = (
   game?: 'wild-rift' | 'lol-pc' | 'valorant',
 ): { disbandedOn?: string } | null => {
   if (game && game !== 'valorant') return null;
-  const hit = (VALORANT_ROSTERS.historicTeams || []).find((entry) => rosterKey(entry.team) === rosterKey(name));
+  const hit = (VALORANT_ROSTERS.historicTeams || []).find((entry) => rosterKey(entry.team) === aliasKey(name));
   return hit ? { disbandedOn: hit.disbandedOn } : null;
 };
