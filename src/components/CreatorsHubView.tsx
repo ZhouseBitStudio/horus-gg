@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
-import { valorantRosterFor, valorantRosterMissing, type ValorantRosterPlayer } from '../data/valorantData';
+import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type ValorantRosterPlayer } from '../data/valorantData';
 import {
   ArrowLeft,
   ArrowRight,
@@ -1147,6 +1147,17 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   {activeProfile.name}
                 </h1>
                 {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#f59e0b]" />}
+                {(() => {
+                  const historic = valorantTeamHistoric(activeProfile.name);
+                  if (!historic) return null;
+                  return (
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
+                      {lang === 'ar'
+                        ? `فريق تاريخي${historic.disbandedOn ? ` · انحل ${historic.disbandedOn}` : ''}`
+                        : `Historic team${historic.disbandedOn ? ` · disbanded ${historic.disbandedOn}` : ''}`}
+                    </span>
+                  );
+                })()}
               </div>
               <div className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
                 {activeProfile.handle ? `${activeProfile.handle} • ` : ''}
@@ -2307,6 +2318,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
+                          {valorantTeamHistoric(team.name) && (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
+                              {lang === 'ar' ? 'تاريخي' : 'Historic'}
+                            </span>
+                          )}
                         </div>
                         <div className="text-[12px] break-words" style={{ color: 'var(--text-secondary)' }}>
                           {countryLabel(team.country, lang)} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
