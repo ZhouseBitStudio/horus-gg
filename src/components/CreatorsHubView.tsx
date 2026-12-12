@@ -203,7 +203,7 @@ const dateOnlyLabel = (value: string) => {
   return parts.length >= 3 ? `${parts[0]}, ${parts[1]}` : parts[0] || '';
 };
 
-const stripYearFromTitle = (value: string) =>
+export const stripYearFromTitle = (value: string) =>
   value
     // The year only. Taking the brackets with it left titles reading
     // "(Arabian League" with nothing closing them.
@@ -214,7 +214,11 @@ const stripYearFromTitle = (value: string) =>
     .replace(/\(\s*\)/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*[–-]\s*$/, '')
-    .trim();
+    .trim()
+    // Whatever the input shape, never render a bracket that opens and does not
+    // close: the visible title is worse than the extra character.
+    .replace(/\(([^()]*)$/, '$1')
+    .replace(/\)([^()]*)\)/g, '$1)');
 
 
 // Team page results board: the last documented League of Legends series for this
