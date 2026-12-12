@@ -5,13 +5,15 @@ interface Env {
     fetch: (request: Request | string, init?: RequestInit) => Promise<Response>;
   };
   RIOT_API_KEY?: string;
+  LOL_ESPORTS_API_KEY?: string;
   TWITCH_CLIENT_ID?: string;
   TWITCH_CLIENT_SECRET?: string;
   YOUTUBE_API_KEY?: string;
   GRID_API_KEY?: string;
 }
 
-const LOL_API_KEY = '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z';
+const lolEsportsHeaders = (env: Env): HeadersInit | null =>
+  env.LOL_ESPORTS_API_KEY ? { 'x-api-key': env.LOL_ESPORTS_API_KEY } : null;
 
 // Riot Open Access (GRID) is the official, free, delayed source for LoL esports
 // schedules. The Open Access licence (clause 5.2) forbids exposing the data as a
@@ -38,7 +40,8 @@ async function gridCentral<T>(env: Env, query: string): Promise<T | null> {
   }
 }
 
-const gridDay = (offsetDays: number) => new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10);
+const gridDay = (offsetDays: number) =>
+  new Date(Date.now() + offsetDays * 86400000).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 const gridTitleKey = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const LOL_LEAGUES = [
   { id: '98767975604431411', name: 'Worlds' },
@@ -127,14 +130,16 @@ async function handleChampionStats(): Promise<Response> {
 // Verified per-match video links. Riot's own event feed carries the official
 // YouTube ids per game, so nothing here is searched or guessed; each id is then
 // checked with YouTube's oEmbed endpoint and dropped if it does not resolve.
-async function handleMatchVods(url: URL): Promise<Response> {
+async function handleMatchVods(url: URL, env: Env): Promise<Response> {
   const id = (url.searchParams.get('id') || '').trim();
   if (!/^[0-9]{6,25}$/.test(id)) {
     return jsonResponse({ ok: false, error: 'bad id', videos: [] }, 'public, max-age=60');
   }
+  const headers = lolEsportsHeaders(env);
+  if (!headers) return jsonResponse({ ok: false, error: 'not configured', videos: [] }, 'public, max-age=60');
   try {
     const res = await fetch(`https://esports-api.lolesports.com/persisted/gw/getEventDetails?hl=en-US&id=${id}`, {
-      headers: { 'x-api-key': LOL_API_KEY },
+      headers,
       signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) return jsonResponse({ ok: false, error: 'upstream', videos: [] }, 'public, max-age=120');
@@ -199,7 +204,7 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
 
   try {
     const teamsRes = await fetch('https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US', {
-      headers: { 'x-api-key': LOL_API_KEY },
+      headers: lolEsportsHeaders(env) || {},
       cf: { cacheEverything: true, cacheTtl: 3600 },
       signal: AbortSignal.timeout(6000),
     });
@@ -295,7 +300,7 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
         if (!opponent) continue;
         const event = (node.tournament?.name || 'LoL Esports').replace(/\s*\([^)]*\)\s*$/, '');
         if (when.getTime() > now) {
-          if (!out.next) out.next = { date: when.toISOString().slice(0, 10), tournament: event, opponent };
+          if (!out.next) out.next = { date: when.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }), tournament: event, opponent };
           continue;
         }
         const state = await gridSeriesScore(env, node.id);
@@ -304,7 +309,7 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
         const theirs = state.teams.find((t) => t.name.toLowerCase() !== name.toLowerCase());
         if (!mine || !theirs) continue;
         out.results.push({
-          date: when.toISOString().slice(0, 10),
+          date: when.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }),
           tournament: event,
           opponent: theirs.name,
           score: `${mine.score}-${theirs.score}`,
@@ -475,7 +480,7 @@ function cleanGridTournament(name: string): string {
 }
 
 async function handleEsportsTournaments(env: Env): Promise<Response> {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const events: Array<{
     id: string;
     game: 'lol-pc' | 'valorant';
@@ -494,7 +499,7 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
     const lolResults = await Promise.all(
       LOL_LEAGUES.map((lg) =>
         fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
-          headers: { 'x-api-key': LOL_API_KEY },
+          headers: lolEsportsHeaders(env) || {},
         })
           .then((r) => (r.ok ? r.json() : null))
           .then((j) => ({ league: lg.name, data: j }))
@@ -685,9 +690,10 @@ function slimLolMatch(match: {
   };
 }
 
-async function fetchLolTournamentDetail(leagueId: string, slug: string): Promise<TournamentDetail | null> {
+async function fetchLolTournamentDetail(leagueId: string, slug: string, env: Env): Promise<TournamentDetail | null> {
   if (!leagueId || !slug) return null;
-  const headers = { 'x-api-key': LOL_API_KEY };
+  const headers = lolEsportsHeaders(env);
+  if (!headers) return null;
   const listRes = await fetch(
     `https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${encodeURIComponent(leagueId)}`,
     { headers, signal: AbortSignal.timeout(6000) }
@@ -788,12 +794,12 @@ function isCairoToday(date: Date): boolean {
   return fmt(date) === fmt(new Date());
 }
 
-async function handleEsportsTournamentDetail(url: URL): Promise<Response> {
+async function handleEsportsTournamentDetail(url: URL, env: Env): Promise<Response> {
   const game = url.searchParams.get('game') || '';
   try {
     let detail: TournamentDetail | null = null;
     if (game === 'lol-pc') {
-      detail = await fetchLolTournamentDetail(url.searchParams.get('leagueId') || '', url.searchParams.get('slug') || '');
+      detail = await fetchLolTournamentDetail(url.searchParams.get('leagueId') || '', url.searchParams.get('slug') || '', env);
     } else {
       return jsonResponse(
         { ok: false, error: 'Unsupported game for live tournament detail', detail: null },
@@ -1150,7 +1156,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
 
   try {
     const lolJson = await safeFetchJson('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
-      headers: { 'x-api-key': LOL_API_KEY },
+      headers: lolEsportsHeaders(env) || {},
     });
 
     const lolEvents =
@@ -1625,9 +1631,9 @@ export default {
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
     if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches(env));
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments(env));
-    if (pathname === '/api/match-vods') return withSecurityHeaders(await handleMatchVods(url));
+    if (pathname === '/api/match-vods') return withSecurityHeaders(await handleMatchVods(url, env));
     if (pathname === '/api/team-profile') return withSecurityHeaders(await handleTeamProfile(url, env));
-    if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url));
+    if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url, env));
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
     if (pathname === '/api/twitch-live') return withSecurityHeaders(await handleTwitchLive(url, env));
     if (pathname === '/api/kick-live') return withSecurityHeaders(await handleKickLive(url));

@@ -1827,8 +1827,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 </div>
 
                 <div
-                  className={`${activeTournament ? 'max-h-[340px] lg:max-h-[640px] overflow-y-auto' : ''} divide-y`}
-                  style={{ borderColor: 'var(--border-subtle)' }}
+                  className={`${activeTournament ? 'max-h-[340px] lg:max-h-[640px] overflow-y-auto' : ''} grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 p-4`}
                 >
                   {gameTournaments.map((t) => {
                     const isSelected = activeTournament?.id === t.id;
@@ -1845,38 +1844,59 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             selectTournament(t.id);
                           }
                         }}
-                        className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors"
+                        className="group w-full overflow-hidden rounded-2xl border text-start cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-xl"
                         style={{
-                          backgroundColor: isSelected ? 'var(--bg-muted)' : 'transparent',
-                          borderInlineStart: isSelected ? `3px solid ${gameColor}` : '3px solid transparent',
+                          backgroundColor: isSelected ? 'var(--bg-muted)' : 'var(--bg-surface)',
+                          borderColor: isSelected ? gameColor : 'var(--border-subtle)',
                         }}
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          {t.winnerLogo ? (
-                            <img
-                              src={t.winnerLogo}
-                              alt={t.winner}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-10 h-10 rounded-xl object-cover shrink-0"
-                            />
-                          ) : (
-                            <div
-                              className="w-10 h-10 rounded-xl flex items-center justify-center font-display font-black text-xs shrink-0"
-                              style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}
-                            >
-                              {t.winner.slice(0, 3).toUpperCase()}
+                        <div
+                          className="relative isolate min-h-36 overflow-hidden px-4 py-3 flex flex-col justify-between"
+                          style={{
+                            background: `linear-gradient(135deg, ${gameColor}55 0%, var(--bg-elevated) 56%, var(--bg-base) 100%)`,
+                          }}
+                        >
+                          <div className="absolute inset-0 -z-10 opacity-30" aria-hidden="true">
+                            <div className="absolute -end-8 -top-12 h-44 w-44 rounded-full blur-3xl" style={{ backgroundColor: gameColor }} />
+                            {t.winnerLogo && (
+                              <img
+                                src={t.winnerLogo}
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                                className="absolute -end-2 -bottom-10 h-40 w-40 object-contain opacity-70 transition-transform duration-300 group-hover:scale-105"
+                              />
+                            )}
+                          </div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="rounded-full border border-white/15 bg-black/20 px-2.5 py-1 text-[10px] font-bold text-white/90">
+                              {activeGame === 'lol-pc' ? 'LEAGUE OF LEGENDS' : activeGame === 'valorant' ? 'VALORANT' : 'WILD RIFT'}
+                            </span>
+                            <span className="font-display text-xs font-bold text-white/75">{t.year}</span>
+                          </div>
+                          <div className="relative max-w-[78%]">
+                            <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">
+                              {t.scope === 'global' ? (lang === 'ar' ? 'بطولة عالمية' : 'Global event') : t.scope === 'mena' ? 'MENA' : (lang === 'ar' ? 'دوري تنافسي' : 'League event')}
                             </div>
-                          )}
-                          <div className="min-w-0">
-                            <div className="font-extrabold text-sm break-words">
+                            <div className="text-lg font-black leading-tight text-white drop-shadow-md">
                               {stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}
-                            </div>
-                            <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>
-                              {t.winner}
                             </div>
                           </div>
                         </div>
+                        <div className="flex items-center justify-between gap-3 px-4 py-3.5 text-start">
+                          <div className="flex min-w-0 items-center gap-3">
+                          <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${gameColor}18`, color: gameColor }}>
+                            <Trophy className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                              {lang === 'ar' ? 'بطل النسخة' : 'Edition winner'}
+                            </div>
+                            <div className="font-extrabold text-sm break-words">
+                              {t.winner}
+                            </div>
+                          </div>
+                          </div>
 
                         <div className="flex items-center gap-1.5 shrink-0">
                           <span
@@ -1924,7 +1944,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       {lang === 'ar' ? '→ كل البطولات' : '← All tournaments'}
                     </button>
                     {(() => {
-                      const today = new Date().toISOString().slice(0, 10);
+                      const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
                       const start = activeTournament.windowStart || '';
                       const end = activeTournament.windowEnd || '';
                       const state: 'live' | 'soon' | 'done' =

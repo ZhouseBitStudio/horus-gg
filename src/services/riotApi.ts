@@ -208,9 +208,11 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
 export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem[]> {
   const events: LiveTournamentFeedItem[] = [];
 
-  // 1. Try Vercel Serverless Function first (zero CORS issues in production)
+  // Read authenticated tournament data from the same-origin server endpoint.
   try {
-    const apiRes = await fetch('/api/esports-tournaments');
+    const apiRes = await fetch('/api/esports-tournaments', {
+      signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(5000) : undefined,
+    });
     if (apiRes.ok && (apiRes.headers.get('content-type') || '').includes('application/json')) {
       const json = (await apiRes.json()) as { events?: LiveTournamentFeedItem[] };
       if (Array.isArray(json.events) && json.events.length > 0) {
@@ -218,62 +220,10 @@ export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem
       }
     }
   } catch {
-    // fallback to direct public APIs in local dev
+    // Continue with the built-in tournament schedule.
   }
 
-  // 2. Direct public fallback for League of Legends only: the worker is the sole
-  // source of VALORANT fixtures now.
-  if (events.length === 0) {
-    const today = new Date().toISOString().slice(0, 10);
-    const lolLeagues = [
-      { id: '98767975604431411', name: 'Worlds' },
-      { id: '98767991325878492', name: 'MSI' },
-      { id: '113464388705111224', name: 'First Stand' },
-      { id: '98767991310872058', name: 'LCK' },
-      { id: '98767991314006698', name: 'LPL' },
-      { id: '98767991302996019', name: 'LEC' },
-      { id: '109545772895506419', name: 'Arabian League' },
-    ];
-
-    try {
-      const lolResults = await Promise.all([
-        ...lolLeagues.map((lg) =>
-          fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
-            headers: { 'x-api-key': '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z' },
-          })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((j) => ({ league: lg.name, data: j }))
-            .catch(() => ({ league: lg.name, data: null }))
-        ),
-      ]);
-
-      for (const lr of lolResults) {
-        const list = lr.data?.data?.leagues?.[0]?.tournaments || [];
-        for (const t of list.slice(0, 4)) {
-          const start = t.startDate || '';
-          const end = t.endDate || '';
-          const status: 'ongoing' | 'upcoming' | 'completed' =
-            start && end && today >= start && today <= end
-              ? 'ongoing'
-              : start > today
-              ? 'upcoming'
-              : 'completed';
-          events.push({
-            id: `lol-ev-${t.id}`,
-            game: 'lol-pc',
-            status,
-            title: `${lr.league} — ${String(t.slug || '').replace(/_/g, ' ').toUpperCase()}`,
-            dates: start && end ? `${start} → ${end}` : start,
-            url: 'https://lolesports.com/schedule',
-          });
-        }
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  // 3. Ensure upcoming & Wild Rift official global tournaments are always represented without duplicates
+  // Ensure upcoming and Wild Rift tournaments remain available when the API is down.
   const existingKeys = new Set(events.map((e) => e.title.toLowerCase().trim()));
   for (const fb of OFFICIAL_SCHEDULE_FALLBACK) {
     const key = fb.title.toLowerCase().trim();
@@ -321,8 +271,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
   const upcoming: EsportsMatchEntry[] = [];
   const results: EsportsMatchEntry[] = [];
 
-  // 1. Try Cloudflare Worker edge-cached endpoint first (production)
-  let loadedFromWorker = false;
+  // Fetch match data through the same-origin worker endpoint.
   try {
     const apiRes = await fetch('/api/esports-matches', {
       signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(5000) : undefined,
@@ -336,121 +285,12 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
       if (Array.isArray(json.live)) live.push(...json.live);
       if (Array.isArray(json.upcoming)) upcoming.push(...json.upcoming);
       if (Array.isArray(json.results)) results.push(...json.results);
-      if (live.length > 0 || upcoming.length > 0 || results.length > 0) {
-        loadedFromWorker = true;
-      }
     }
   } catch {
-    // fallback to direct endpoints in local dev
+    // Curated results below keep the page useful when the worker is unavailable.
   }
 
-  // 2. Local dev / fallback direct endpoints
-  if (!loadedFromWorker) {
-    try {
-      const withTimeout = (url: string, init?: RequestInit) =>
-        fetch(url, {
-          ...init,
-          signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(4500) : undefined,
-        }).catch(() => null);
-
-      const [lolRes] = await Promise.all([
-        withTimeout('https://esports-api.lolesports.com/persisted/gw/getSchedule?hl=en-US', {
-          headers: { 'x-api-key': '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z' },
-        }),
-      ]);
-
-    if (lolRes?.ok) {
-      const lj = (await lolRes.json()) as {
-        data?: {
-          schedule?: {
-            events?: Array<{
-              id?: string;
-              startTime: string;
-              state: string;
-              blockName?: string;
-              league?: { name: string };
-              match?: {
-                teams?: Array<{
-                  name: string;
-                  code: string;
-                  image?: string;
-                  result?: { outcome?: string; gameWins?: number };
-                }>;
-              };
-            }>;
-          };
-        };
-      };
-      for (const ev of lj.data?.schedule?.events || []) {
-        const teams = ev.match?.teams || [];
-        if (teams.length < 2) continue;
-        const t1 = teams[0];
-        const t2 = teams[1];
-        const dt = new Date(ev.startTime);
-        const formattedTime = Number.isNaN(dt.getTime())
-          ? ev.startTime
-          : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} EET`;
-
-        if (ev.state === 'inProgress') {
-          live.push({
-            id: `lol-live-${ev.id || ev.startTime}`,
-            status: 'live',
-            game: 'lol-pc',
-            event: ev.league?.name || 'LoL Esports',
-            roundInfo: ev.blockName,
-            team1: t1.name,
-            team2: t2.name,
-            team1Logo: secureLogo(t1.image, t1.name),
-            team2Logo: secureLogo(t2.image, t2.name),
-            score1: String(t1.result?.gameWins ?? 0),
-            score2: String(t2.result?.gameWins ?? 0),
-            timeLabel: 'LIVE',
-            url: 'https://lolesports.com/live',
-            isToday: true,
-          });
-        } else if (ev.state === 'unstarted' && upcoming.length < 28) {
-          const isTodayMatch =
-            !Number.isNaN(dt.getTime()) && dt.toDateString() === new Date().toDateString();
-          upcoming.push({
-            id: `lol-up-${ev.id || ev.startTime}`,
-            status: 'upcoming',
-            game: 'lol-pc',
-            event: ev.league?.name || 'LoL Esports',
-            roundInfo: ev.blockName,
-            team1: t1.name,
-            team2: t2.name,
-            team1Logo: secureLogo(t1.image, t1.name),
-            team2Logo: secureLogo(t2.image, t2.name),
-            timeLabel: formattedTime,
-            url: 'https://lolesports.com/schedule',
-            isToday: isTodayMatch,
-          });
-        } else if (ev.state === 'completed' && results.length < 32) {
-          const w1 = t1.result?.gameWins ?? 0;
-          const w2 = t2.result?.gameWins ?? 0;
-          results.push({
-            id: `lol-res-${ev.id || ev.startTime}`,
-            status: 'completed',
-            game: 'lol-pc',
-            event: ev.league?.name || 'LoL Esports',
-            roundInfo: ev.blockName,
-            team1: t1.name,
-            team2: t2.name,
-            team1Logo: secureLogo(t1.image, t1.name),
-            team2Logo: secureLogo(t2.image, t2.name),
-            score1: String(w1),
-            score2: String(w2),
-            winnerIndex: t1.result?.outcome === 'win' ? 1 : t2.result?.outcome === 'win' ? 2 : w1 !== w2 ? (w1 > w2 ? 1 : 2) : undefined,
-            timeLabel: formattedTime,
-            url: 'https://lolesports.com/schedule',
-          });
-        }
-      }
-    }
-    } catch {
-      // graceful fallback
-    }
-  }
+  // Keep curated match results available when the worker is unavailable.
 
   // Fallback to verified TOURNAMENTS_DATA results when the worker is down and for Wild Rift
   const hasValResults = results.some((r) => r.game === 'valorant');

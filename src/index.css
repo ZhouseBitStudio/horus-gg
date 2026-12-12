@@ -76,7 +76,7 @@ html {
 }
 
 body {
-  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.65;
@@ -97,7 +97,7 @@ h3, h4 {
 
 .font-display,
 .font-num {
-  font-family: 'Rajdhani', 'Cairo', sans-serif;
+  font-family: 'Rajdhani', 'IBM Plex Sans Arabic', sans-serif;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -214,6 +214,43 @@ h3, h4 {
 .animate-backdrop-enter {
   animation: horusBackdropEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: opacity, transform;
+}
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(3rem, 8vw, 7rem);
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-gold) 9%, transparent), transparent 58%),
+    var(--bg-base);
+}
+
+.site-footer::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  content: '';
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-gold) 55%, transparent), transparent);
+}
+
+.site-footer a,
+.site-footer button {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.site-footer__columns > div {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+}
+
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Gold used for prices and numeric labels: amber-400 reads at about 1.6:1 on a

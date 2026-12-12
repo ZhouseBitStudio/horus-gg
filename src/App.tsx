@@ -838,14 +838,14 @@ export function App() {
       </Suspense>
 
       <footer
-        className="border-t mt-16"
+        className="site-footer border-t"
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div
           className="page-wrap py-10 space-y-6 text-xs"
           style={{ color: 'var(--text-secondary)' }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="site-footer__columns grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2" dir="ltr">
                 <img src={BRAND_MARK} alt="HORUS GG" width={24} height={24} draggable={false} className="w-6 h-6 shrink-0 object-contain select-none" />

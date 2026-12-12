@@ -4,7 +4,7 @@ interface VercelResponseLike {
   status: (code: number) => { json: (body: unknown) => void };
 }
 
-const LOL_API_KEY = '0TvQnueqKa5mxJntVWt0w4LpLfEkrV1Ta8rQBb9Z';
+const LOL_API_KEY = process.env.LOL_ESPORTS_API_KEY;
 const LOL_LEAGUES = [
   { id: '98767975604431411', name: 'Worlds' },
   { id: '98767991325878492', name: 'MSI' },
@@ -28,7 +28,10 @@ export interface LiveTournamentFeedItem {
 
 export default async function handler(_req: unknown, res: VercelResponseLike) {
   res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1200');
-  const today = new Date().toISOString().slice(0, 10);
+  if (!LOL_API_KEY) {
+    return res.status(503).json({ ok: false, error: 'LOL_ESPORTS_API_KEY is not configured', events: [] });
+  }
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const events: LiveTournamentFeedItem[] = [];
 
   try {
