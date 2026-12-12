@@ -1114,7 +1114,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     // Only the trophies this team actually lifted. A team does not care who else
     // won what, so a participation never reaches this page.
     const teamKey = activeProfile.name.toLowerCase().split(' (')[0].trim();
-    const teamWins = activeProfile.tournaments.filter((t) => (t.winner || '').toLowerCase().includes(teamKey));
+    // The cabinet comes from the tournament records themselves, not from this
+    // team's participation rows: a side that won an event has a trophy even when
+    // no participation row was ever recorded for it, and the row list is exactly
+    // what he did not want to see here.
+    const teamWins = teamKey
+      ? TOURNAMENTS_DATA.filter((t) => (t.winner || '').toLowerCase().includes(teamKey))
+      : [];
     return (
       <div className="page-wrap py-12 sm:py-16 space-y-10 sm:space-y-12">
         {/* Back + Share Bar */}
