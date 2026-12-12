@@ -982,6 +982,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   // FULL TEAM / CREATOR PROFILE PAGE
   if (activeProfile) {
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
+    // Only the trophies this team actually lifted. A team does not care who else
+    // won what, so a participation never reaches this page.
+    const teamKey = activeProfile.name.toLowerCase().split(' (')[0].trim();
+    const teamWins = activeProfile.tournaments.filter((t) => (t.winner || '').toLowerCase().includes(teamKey));
     return (
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
         {/* Back + Share Bar */}
@@ -1111,7 +1115,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           {([
             ['overview', lang === 'ar' ? 'نظرة عامة' : 'Overview'],
             ...(teamMeta.hasHistory ? [['matches', lang === 'ar' ? 'الماتشات' : 'Matches']] : []),
-            ['tournaments', lang === 'ar' ? 'البطولات' : 'Tournaments'],
+            ...(activeProfile.kind === 'creator'
+              ? activeProfile.tournaments.length > 0
+                ? [['tournaments', lang === 'ar' ? 'البطولات' : 'Tournaments']]
+                : []
+              : teamWins.length > 0
+              ? [['tournaments', lang === 'ar' ? 'البطولات' : 'Tournaments']]
+              : []),
             ...(teamMeta.hasRoster || primaryRoster.length > 0
               ? [['players', lang === 'ar' ? 'اللاعيبة' : 'Players']]
               : []),
@@ -1193,7 +1203,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </section>
 
         {/* Tournaments History */}
-        {activeProfile.tournaments.length > 0 ? (
+        {activeProfile.kind === 'creator' && activeProfile.tournaments.length > 0 ? (
           <section data-team-tab="tournaments" className="space-y-4">
             <h2 className="text-base font-extrabold text-amber-400 flex items-center gap-2">
               <Trophy className="w-4 h-4" />
@@ -1215,7 +1225,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               ))}
             </div>
           </section>
-        ) : (
+        ) : activeProfile.kind === 'creator' ? (
           <section data-team-tab="tournaments" className="riot-panel p-5 sm:p-6 space-y-3">
             <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
               <Tv className="w-4 h-4" />
@@ -1258,6 +1268,43 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <Copy className="w-3.5 h-3.5 text-[#f59e0b]" />
                 <span>{lang === 'ar' ? 'نسخ رابط الصفحة' : 'Copy Page URL'}</span>
               </button>
+            </div>
+          </section>
+        ) : null}
+
+        {/* Trophy cabinet: only what this team won, nothing else. */}
+        {activeProfile.kind !== 'creator' && teamWins.length > 0 && (
+          <section data-team-tab="tournaments" className="space-y-4">
+            <h2 className="text-base font-extrabold text-amber-400 flex items-center gap-2">
+              <Trophy className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'خزانة الألقاب' : 'Trophy Cabinet'}</span>
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {teamWins.map((t) => (
+                <div
+                  key={t.id}
+                  className="relative overflow-hidden rounded-2xl p-4"
+                  style={{
+                    background:
+                      'linear-gradient(135deg, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.03) 58%, rgba(0,0,0,0) 100%), var(--bg-surface)',
+                    border: '1px solid rgba(245,158,11,0.32)',
+                  }}
+                >
+                  <Trophy className="absolute -top-3 -end-3 w-20 h-20 pointer-events-none" style={{ color: '#f59e0b', opacity: 0.12 }} />
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-black tracking-[0.18em]" style={{ color: 'var(--brand-gold)' }}>
+                      {t.year}
+                    </span>
+                    <span className="h-px flex-1" style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0.55), transparent)' }} />
+                  </div>
+                  <div className="font-extrabold text-[15px] leading-tight mt-2 relative">
+                    {stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}
+                  </div>
+                  <div className="text-[11px] font-bold mt-1" style={{ color: 'var(--text-secondary)' }}>
+                    {lang === 'ar' ? 'اللقب' : 'Title'}
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
         )}
