@@ -125,7 +125,7 @@ export const AppShell: React.FC<AppShellProps> = ({
     { id: 'glossary', labelAr: 'المصطلحات', labelEn: 'GLOSSARY', icon: <BookOpen className="w-3.5 h-3.5" /> },
     { id: 'esports', labelAr: 'البطولات', labelEn: 'TOURNAMENTS', icon: <Trophy className="w-3.5 h-3.5" /> },
     { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <Tv className="w-3.5 h-3.5" />, inMore: true },
-    { id: 'matches', labelAr: 'مباريات اليوم', labelEn: 'MATCHES', icon: <Radio className="w-3.5 h-3.5" />, inMore: true },
+    { id: 'matches', labelAr: 'المباريات', labelEn: 'MATCHES', icon: <Radio className="w-3.5 h-3.5" />, inMore: true },
     { id: 'streamers', labelAr: 'صناع المحتوى', labelEn: 'CREATORS', icon: <Tv className="w-3.5 h-3.5" />, inMore: true },
     { id: 'leaks', labelAr: 'التسريبات', labelEn: 'LEAKS', icon: <Radio className="w-3.5 h-3.5" />, inMore: true },
   ];
