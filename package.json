@@ -10,7 +10,8 @@
     "cf:dev": "npm run build && npx wrangler dev",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check:types": "tsc --noEmit -p tsconfig.app.json"
+    "check:types": "tsc --noEmit -p tsconfig.app.json",
+    "check:render": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.89.0",
