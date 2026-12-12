@@ -45,6 +45,7 @@ Additional collections such as player roster entries and article copy remain pro
 
 ## Verification
 
+- Pull request: [#17 — Apply Stitch esports platform redesign](https://github.com/ZhouseBitStudio/horus-gg/pull/17) (draft; not merged).
 - `npm run check:content` — passed.
 - `npm run check:types` — passed.
 - `npm run lint` — passed with existing warnings in application code.
@@ -52,6 +53,7 @@ Additional collections such as player roster entries and article copy remain pro
 - `npm run check:render` — all 19 route smoke cases passed in headless Chrome.
 - `npm audit` and `npm audit --omit=dev` — zero reported vulnerabilities.
 - `npx wrangler deploy --dry-run` — Worker bundle completed; only the existing Assets binding was present.
+- Deployed preview check — all 19 route smoke cases passed against the isolated preview Worker; root HTML and match API responded with expected content types and security headers.
 - Mobile screenshot of the tournament route was captured locally. The local browser UI connector was unavailable, so inspection used the headless Chrome capture and route smoke checks.
 
 ## Not included in this UI branch
