@@ -2278,6 +2278,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             );
           });
 
+        // He follows MENA, Europe, Korea and China. Everything else stays on the
+        // page, it just sits below those instead of being what he sees first.
+        const OUR_REGION = /lec|emea|europe|vct emea|lck|korea|seoul|lpl|china|shanghai|chengdu|mena|middle east|resilience|gulf|saudi|egypt|arab|worlds|msi|masters|champions|first stand/i;
+        const isOurRegion = (m: EsportsMatchEntry) => OUR_REGION.test(m.event || '');
+        const ourRegionFirst = (a: EsportsMatchEntry, b: EsportsMatchEntry) =>
+          Number(!isOurRegion(a)) - Number(!isOurRegion(b));
+
         const liveList = filterList(matchCenter.live);
         const upList = filterList(matchCenter.upcoming);
         const resList = filterList(matchCenter.results);
@@ -2289,7 +2296,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         // The live tab never reads as a dead tab. With nothing live it carries a
         // short note and the next fixtures, so the tab still has something in it.
         const livePreview = matchSubTab === 'live' && upList.length > 0 && (liveList.length === 0 || liveList.length < 4);
-        const upcomingPreview = livePreview ? upList.slice(0, liveList.length === 0 ? 6 : 8) : [];
+        const upcomingPreview = livePreview
+          ? [...upList].sort(ourRegionFirst).slice(0, liveList.length === 0 ? 6 : 8)
+          : [];
 
         const renderRow = (m: EsportsMatchEntry) => (
           <button
@@ -2376,7 +2385,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             )}
 
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              {activeList.map(renderRow)}
+              {activeList.filter(isOurRegion).map(renderRow)}
+              {activeList.some((m) => !isOurRegion(m)) && activeList.some(isOurRegion) && (
+                <div className="eyebrow-label pt-3 pb-1" style={{ color: 'var(--text-secondary)' }}>
+                  {lang === 'ar' ? 'مناطق تانية' : 'Other regions'}
+                </div>
+              )}
+              {activeList.filter((m) => !isOurRegion(m)).map(renderRow)}
               {activeList.length === 0 && !livePreview && (
                 <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-secondary)' }}>
                   {matchSubTab === 'live'
