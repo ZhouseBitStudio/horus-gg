@@ -1276,7 +1276,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       const dt = new Date(node.startTimeScheduled);
       const formattedTime = Number.isNaN(dt.getTime())
         ? node.startTimeScheduled
-        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} Cairo`;
+        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} EET`;
       upcoming.push({
         id: `grid-series-${node?.id || key}`,
         status: 'upcoming',
@@ -1386,7 +1386,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       upcoming.push({
         ...common,
         status: 'upcoming',
-        timeLabel: `${cairoTime} Cairo`,
+        timeLabel: `${cairoTime} EET`,
         isToday: isCairoToday(start),
       });
     }
