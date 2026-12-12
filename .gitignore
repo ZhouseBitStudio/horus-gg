@@ -36,3 +36,4 @@ secrets/
 *.sw?
 __pycache__/
 .cache/
+work/

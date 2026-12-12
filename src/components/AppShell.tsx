@@ -189,10 +189,10 @@ export const AppShell: React.FC<AppShellProps> = ({
       )}
       {/* Riot-Style Top Bar */}
       <header
-        className="fixed top-0 inset-x-0 z-40 border-b backdrop-blur-xl"
+        className="fixed top-0 inset-x-0 z-40 border-b"
         style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-subtle)' }}
       >
-        <div className="page-wrap h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="page-wrap h-14 lg:h-16 flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand */}
           <a
             href="#/home"
@@ -371,7 +371,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label={lang === 'ar' ? 'فتح القائمة والبحث' : 'Open menu and search'}
+              aria-label={lang === 'ar' ? 'البحث والمزيد من الأقسام' : 'Search and more sections'}
               aria-expanded={mobileMenuOpen}
               className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg cursor-pointer transition-colors shrink-0"
               style={{
@@ -379,11 +379,38 @@ export const AppShell: React.FC<AppShellProps> = ({
                 color: mobileMenuOpen ? '#0b0e14' : 'var(--text-primary)',
               }}
             >
-              <Menu className="w-4 h-4" />
+              <Search className="w-4 h-4" />
             </button>
           </div>
         </div>
       </header>
+
+      {/* On phones, the game switcher stays in a compact second row under the app bar. */}
+      <nav className="mobile-game-switcher fixed top-14 inset-x-0 z-30 flex lg:hidden" aria-label={lang === 'ar' ? 'اختيار اللعبة' : 'Choose game'}>
+        {([
+          { id: 'wild-rift' as const, ar: 'Wild Rift', en: 'Wild Rift' },
+          { id: 'valorant' as const, ar: 'VALORANT', en: 'VALORANT' },
+          { id: 'lol-pc' as const, ar: 'LoL PC', en: 'LoL PC' },
+        ]).map((game) => {
+          const active = activeSection === game.id || backdropGame === game.id;
+          const accent = getGameColors(game.id, theme).accent;
+          return (
+            <a
+              key={game.id}
+              href={getSectionHref(game.id)}
+              aria-current={active ? 'page' : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                onSelectSection(game.id);
+              }}
+              className="mobile-game-switcher__item flex-1 inline-flex items-center justify-center text-xs font-semibold"
+              style={{ '--game-accent': accent } as React.CSSProperties}
+            >
+              {lang === 'ar' ? game.ar : game.en}
+            </a>
+          );
+        })}
+      </nav>
 
       {/* Side Drawer (Contains Search + Navigation, NO Favorites row) */}
       {mobileMenuOpen && (
@@ -520,12 +547,48 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      <main className="relative z-10 pt-16 pb-12">{children}</main>
+      <main className="relative z-10 pt-[6.125rem] lg:pt-16 pb-24 lg:pb-12">{children}</main>
+
+      <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 lg:hidden" aria-label={lang === 'ar' ? 'التنقل السفلي' : 'Bottom navigation'}>
+        {([
+          { id: 'home' as const, ar: 'الرئيسية', en: 'Home', icon: <Flame className="h-[18px] w-[18px]" /> },
+          { id: 'matches' as const, ar: 'المباريات', en: 'Matches', icon: <Radio className="h-[18px] w-[18px]" /> },
+          { id: 'esports' as const, ar: 'البطولات', en: 'Tournaments', icon: <Trophy className="h-[18px] w-[18px]" /> },
+          { id: 'teams' as const, ar: 'الفرق', en: 'Teams', icon: <Tv className="h-[18px] w-[18px]" /> },
+        ]).map((item) => {
+          const active = activeSection === item.id || (item.id === 'esports' && activeSection === 'esports');
+          return (
+            <a
+              key={item.id}
+              href={getSectionHref(item.id)}
+              aria-current={active ? 'page' : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                onSelectSection(item.id);
+              }}
+              className="app-bottom-nav__item min-h-[58px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold"
+            >
+              {item.icon}
+              <span>{lang === 'ar' ? item.ar : item.en}</span>
+            </a>
+          );
+        })}
+        <button
+          type="button"
+          aria-expanded={mobileMenuOpen}
+          aria-label={lang === 'ar' ? 'المزيد من الأقسام والبحث' : 'More sections and search'}
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className={`app-bottom-nav__item min-h-[58px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${isMoreActive || mobileMenuOpen ? 'text-[var(--brand-gold)]' : ''}`}
+        >
+          <Menu className="h-[18px] w-[18px]" />
+          <span>{lang === 'ar' ? 'المزيد' : 'More'}</span>
+        </button>
+      </nav>
 
       {/* Support & Contact Modal (Vodafone Cash + WhatsApp) */}
       {showSupportModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => {
             setShowSupportModal(false);
             supportBtnRef.current?.focus();

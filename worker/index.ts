@@ -157,9 +157,9 @@ async function handleChampionStats(): Promise<Response> {
       { ok: true, count: Object.keys(stats).length, stats, updatedAt: new Date().toISOString() },
       'public, s-maxage=1800, stale-while-revalidate=3600'
     );
-  } catch (err) {
+  } catch {
     return jsonResponse(
-      { ok: false, error: err instanceof Error ? err.message : 'Failed', stats: {} },
+      { ok: false, error: 'Champion stats source unavailable', stats: {} },
       'no-store',
       502
     );
@@ -608,9 +608,9 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
       { ok: true, count: events.length, events, updatedAt: new Date().toISOString() },
       'public, s-maxage=600, stale-while-revalidate=1200'
     );
-  } catch (err) {
+  } catch {
     return jsonResponse(
-      { ok: false, error: err instanceof Error ? err.message : 'Failed', events: [] },
+      { ok: false, error: 'Esports source unavailable', events: [] },
       'no-store',
       502
     );
@@ -856,9 +856,9 @@ async function handleEsportsTournamentDetail(url: URL, env: Env): Promise<Respon
       { ok: true, detail },
       'public, s-maxage=1800, stale-while-revalidate=3600'
     );
-  } catch (err) {
+  } catch {
     return jsonResponse(
-      { ok: false, error: err instanceof Error ? err.message : 'Failed', detail: null },
+      { ok: false, error: 'Tournament source unavailable', detail: null },
       'no-store',
       502
     );
@@ -1471,9 +1471,9 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       },
       'public, s-maxage=60, stale-while-revalidate=180'
     );
-  } catch (err) {
+  } catch {
     return jsonResponse(
-      { ok: false, error: err instanceof Error ? err.message : 'Failed', live, upcoming, results },
+      { ok: false, error: 'Esports source unavailable', live, upcoming, results },
       'no-store',
       502
     );
@@ -1524,9 +1524,9 @@ async function handleRiotSync(url: URL, env: Env): Promise<Response> {
       },
       'public, s-maxage=300, stale-while-revalidate=600'
     );
-  } catch (err) {
+  } catch {
     return jsonResponse(
-      { ok: false, error: err instanceof Error ? err.message : 'Sync failed', updatedAt: new Date().toISOString() },
+      { ok: false, error: 'Sync failed', updatedAt: new Date().toISOString() },
       'no-store',
       502
     );
@@ -1591,12 +1591,12 @@ async function handleTwitchLive(url: URL, env: Env): Promise<Response> {
       { configured: true, liveMap, liveCount: Object.keys(liveMap).length, updatedAt: new Date().toISOString() },
       'public, s-maxage=120, stale-while-revalidate=300'
     );
-  } catch (err) {
+  } catch {
     return jsonResponse(
       {
         configured: true,
         liveMap: {},
-        error: err instanceof Error ? err.message : 'Twitch sync failed',
+        error: 'Twitch sync failed',
         updatedAt: new Date().toISOString(),
       },
       'no-store',
@@ -1625,9 +1625,9 @@ async function handleWrItems(): Promise<Response> {
       { ok: true, count: Object.keys(itemsById).length, itemsById, updatedAt: new Date().toISOString() },
       'public, s-maxage=3600, stale-while-revalidate=7200'
     );
-  } catch (err) {
+  } catch {
     return jsonResponse(
-      { ok: false, error: err instanceof Error ? err.message : 'Failed', itemsById: {} },
+      { ok: false, error: 'Wild Rift item source unavailable', itemsById: {} },
       'no-store',
       502
     );
