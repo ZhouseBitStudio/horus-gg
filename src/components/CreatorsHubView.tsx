@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
+import { valorantRosterFor, valorantRosterMissing, type ValorantRosterPlayer } from '../data/valorantData';
 import {
   ArrowLeft,
   ArrowRight,
@@ -374,13 +375,90 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
   );
 };
 
+
+const STREAM_STYLE: Record<string, { color: string; label: string; url: (handle: string) => string }> = {
+  kick: { color: '#53FC18', label: 'Kick', url: (h) => `https://kick.com/${h}` },
+  twitch: { color: '#9146FF', label: 'Twitch', url: (h) => `https://www.twitch.tv/${h}` },
+  youtube: { color: '#FF0033', label: 'YouTube', url: (h) => `https://www.youtube.com/${h.startsWith('@') ? h : `@${h}`}` },
+  facebook: { color: '#1877F2', label: 'Facebook', url: (h) => `https://www.facebook.com/${h}` },
+};
+
+const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en' }> = ({ player, lang }) => {
+  const style = STREAM_STYLE[(player.stream?.platform || '').toLowerCase()];
+  const handle = player.stream?.handle || '';
+  const accent = style?.color || 'var(--brand-gold)';
+  const initials = player.player.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').slice(0, 2).map((p) => p.charAt(0)).join('').toUpperCase() || '?';
+  return (
+    <div className="group relative rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+      <div className="relative aspect-[4/5] overflow-hidden flex items-center justify-center" style={{ background: `linear-gradient(180deg, ${accent}22 0%, rgba(0,0,0,0) 70%)` }}>
+        <span className="font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.5 }}>{initials}</span>
+        {style && (
+          <span className="absolute top-2 end-2 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider" style={{ backgroundColor: 'rgba(0,0,0,0.72)', color: accent }}>
+            {style.label}
+          </span>
+        )}
+        <div className="absolute inset-x-0 bottom-0 h-16" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.78))' }} />
+        <div className="absolute inset-x-0 bottom-0 p-3 space-y-1">
+          <div className="font-black text-sm truncate" style={{ color: '#fff' }}>{player.player}</div>
+          {style && handle ? (
+            <a href={style.url(handle)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[10px] font-semibold hover:underline" style={{ color: accent }}>{handle}</a>
+          ) : (
+            <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'من غير قناة مسجلة' : 'No stream recorded'}</div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const REGION_NAME: Record<string, { ar: string; en: string }> = {
+  emea: { ar: 'أوروبا والشرق الأوسط', en: 'EMEA' },
+  mena: { ar: 'الشرق الأوسط وشمال أفريقيا', en: 'MENA' },
+  korea: { ar: 'كوريا', en: 'Korea' },
+  china: { ar: 'الصين', en: 'China' },
+};
+
 // The roster as the player feed knows it, which is the only place a portrait can
 // come from. Falls back to the curated roster names when the feed has none.
 const TeamRosterPanel: React.FC<{
   name: string;
+  game: string;
   lang: 'ar' | 'en';
   fallback: Array<{ ign: string; role?: string; realName?: string; country?: string; mvp?: boolean }>;
-}> = ({ name, lang, fallback }) => {
+}> = ({ name, game, lang, fallback }) => {
+  // VALORANT rosters come from the pulled file: the only source that also carries
+  // each player's region, stream platform and the page the name came from. A team
+  // the source could not cover shows no roster section rather than an empty one.
+  if (game === 'valorant') {
+    if (valorantRosterMissing(name)) return null;
+    const pulled = valorantRosterFor(name);
+    if (!pulled || (pulled.players || []).length === 0) return null;
+    const region = pulled.region ? REGION_NAME[pulled.region] : undefined;
+    const caption = [region ? (lang === 'ar' ? region.ar : region.en) : '', pulled.pulledOn || ''].filter(Boolean).join(' · ');
+    return (
+      <section data-team-tab="players" className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
+            <Users className="w-4 h-4" />
+            <span>{lang === 'ar' ? 'تشكيلة اللاعبين' : 'Team Roster'}</span>
+          </h2>
+          <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>{caption}</span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {pulled.players.map((player, idx) => (
+            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} />
+          ))}
+        </div>
+        {pulled.incomplete && (
+          <p className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+            {lang === 'ar'
+              ? 'المصدر بيسرد الأسماء دي بس، ومش بيفصل الأساسيين عن الجهاز الفني.'
+              : 'The source lists these names only; it does not separate starters from staff.'}
+          </p>
+        )}
+      </section>
+    );
+  }
   const [roster, setRoster] = useState<Array<{ name: string; role?: string; image?: string }>>([]);
   const [loading, setLoading] = useState(true);
 
@@ -1185,6 +1263,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         {/* Roster */}
         <TeamRosterPanel
           name={activeProfile.name}
+          game={gameFilter}
           lang={lang === 'ar' ? 'ar' : 'en'}
           fallback={primaryRoster}
         />
