@@ -43,7 +43,7 @@ export const CURATED_LOL_ROSTERS: Record<string, CuratedLolPlayer[]> = {
     { name: 'Blueboar', image: LOL_PORTRAITS['blueboar'] },
     { name: 'Robenong' },
     { name: 'Mune' },
-    { name: 'Frozen', image: LOL_PORTRAITS['frozen'] },
+    { name: 'Frozen' },
   ],
   'jsk esports': [
     { name: 'Dionelux' },
