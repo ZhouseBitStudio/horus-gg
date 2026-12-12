@@ -23,6 +23,21 @@ interface ValorantViewProps {
   searchQuery: string;
 }
 
+const VAL_ROLE_AR: Record<string, string> = {
+  Duelist: '\u0645\u0628\u0627\u0631\u0632',
+  Initiator: '\u0645\u0628\u0627\u062f\u0631',
+  Controller: '\u0645\u062a\u062d\u0643\u0645',
+  Sentinel: '\u062d\u0627\u0631\u0633',
+};
+
+function safeDecodeSegment(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export const ValorantView: React.FC<ValorantViewProps> = ({
   lang,
   allAgents,
@@ -92,7 +107,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     if (weapons.length === 0) return;
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[0] === 'valorant' && parts[1] === 'weapons' && parts[2]) {
-      const slug = decodeURIComponent(parts[2]).toLowerCase();
+      const slug = safeDecodeSegment(parts[2]).toLowerCase();
       const found = weapons.find((w) => w.displayName.toLowerCase() === slug || w.uuid.toLowerCase() === slug);
       if (found) setActiveWeapon(found);
     }
@@ -103,7 +118,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
       if (parts[0] !== 'valorant') return;
       if (parts[1] === 'weapons' && parts[2]) {
-        const slug = decodeURIComponent(parts[2]).toLowerCase();
+        const slug = safeDecodeSegment(parts[2]).toLowerCase();
         const found = weapons.find((w) => w.displayName.toLowerCase() === slug || w.uuid.toLowerCase() === slug);
         setActiveWeapon(found || null);
       } else {
@@ -144,13 +159,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   }, [lang]);
 
   // Role names as the ar-AE client spells them (they come back from valorant-api in Arabic).
-  const VAL_ROLE_AR: Record<string, string> = {
-    Duelist: 'مبارز',
-    Initiator: 'مبادر',
-    Controller: 'متحكم',
-    Sentinel: 'حارس',
-  };
-
   const roles = ['all', 'Duelist', 'Initiator', 'Controller', 'Sentinel'];
   const q = (localValSearch || searchQuery).trim().toLowerCase();
 
@@ -173,7 +181,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       if (tsA !== tsB) return tsB - tsA;
       return a.displayName.localeCompare(b.displayName);
     });
-  }, [allAgents, q, roleFilter, agentSort]);
+  }, [allAgents, q, roleFilter, agentSort, lang]);
 
   const valPatches = PATCH_TIMELINE.filter((p) => p.game === 'valorant');
 

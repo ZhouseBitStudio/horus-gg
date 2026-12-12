@@ -37,6 +37,14 @@ import {
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
 
+function safeDecodeSegment(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 // A crest on its own is unreadable on this page: a dark logo sinks into the
 // backdrop and a light one glares. Every crest sits on the same light tile, so
 // both read, and every team gets one size and one radius.
@@ -721,9 +729,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     let slug = '';
     if (mode === 'streamers' && parts[0] === 'streamers' && parts[2]) {
-      slug = decodeURIComponent(parts[2]);
+      slug = safeDecodeSegment(parts[2]);
     } else if (mode === 'esports' && parts[0] === 'esports' && parts[3] === 'profile' && parts[4]) {
-      slug = decodeURIComponent(parts[4]);
+      slug = safeDecodeSegment(parts[4]);
     }
     if (!slug) return null;
     const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
@@ -732,7 +740,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       // from the link, and the crest, roster and history come from the API. Only
       // the curated text is missing, and the page already handles an empty bio.
       const rawHash = window.location.hash;
-      const nameParam = rawHash.includes('?n=') ? decodeURIComponent(rawHash.split('?n=')[1] || '') : '';
+      const nameParam = rawHash.includes('?n=') ? safeDecodeSegment(rawHash.split('?n=')[1] || '') : '';
       const displayName = (nameParam || slug.replace(/-/g, ' ')).trim();
       if (!displayName) return null;
       const routeGame = parts[2] === 'lol-pc' || parts[2] === 'valorant' || parts[2] === 'wild-rift' ? parts[2] : 'valorant';
@@ -769,6 +777,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       tournaments: relatedTournaments,
     };
   });
+  const activeProfileRef = React.useRef(activeProfile);
+  React.useEffect(() => {
+    activeProfileRef.current = activeProfile;
+  }, [activeProfile]);
   const [copiedProfileLink, setCopiedProfileLink] = useState(false);
   // The team page is split into four tabs; the sections stay mounted and one is
   // shown at a time, so switching tabs never re-fetches or re-lays-out the page.
@@ -844,9 +856,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const syncDeepHash = () => {
       const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
       if (mode === 'streamers' && parts[0] === 'streamers') {
-        const slug = parts[2] ? decodeURIComponent(parts[2]) : '';
+        const slug = parts[2] ? safeDecodeSegment(parts[2]) : '';
         if (!slug) {
-          if (activeProfile) {
+          if (activeProfileRef.current) {
             setActiveProfile(null);
             requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeProfileRef.current }));
           }
@@ -885,7 +897,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         else if (parts[1] === 'tournaments') setMainTab('tournaments');
 
         if (parts[3] === 'profile' && parts[4]) {
-          const slug = decodeURIComponent(parts[4]);
+          const slug = safeDecodeSegment(parts[4]);
           const found = creators.find((c) => c.id.toLowerCase() === slug.toLowerCase() || c.name.toLowerCase() === slug.toLowerCase());
           if (found) {
             const relatedTournaments = TOURNAMENTS_DATA.filter(
@@ -910,7 +922,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             });
           }
         } else {
-          if (activeProfile) {
+          if (activeProfileRef.current) {
             setActiveProfile(null);
             requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeProfileRef.current }));
           }

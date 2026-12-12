@@ -2,11 +2,8 @@ import { BRAND_MARK } from './components/brandMark';
 import { GRID_MARK } from './components/gridMark';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
-import { HomeOverview } from './components/HomeOverview';
-import { GlobalSearchView, buildGlobalSearchMatches } from './components/GlobalSearchView';
-import { MOBA_BUILDS, PRO_TRICKS } from './data/buildsData';
+import type { SearchSuggestion } from './components/GlobalSearchView';
 import { INITIAL_CREATORS } from './data/creatorsData';
-import { CROSSHAIR_PRESETS, VALORANT_SETUPS, VALORANT_TRICKS } from './data/valorantData';
 import {
   type DDragonChampionSummary,
   type DDragonItemInfo,
@@ -23,7 +20,7 @@ import {
   fetchYouTubeLiveStreams,
   fetchTwitchOpenLiveStreams,
 } from './services/riotApi';
-import type { CreatorProfile, Lang, NavSection } from './types';
+import type { CreatorProfile, CrosshairPreset, Lang, MobaBuild, NavSection, TrickEntry, ValorantSetup } from './types';
 
 // Lazy-loaded views for high initial performance & small chunks
 const ChampionsDirectoryView = lazy(() =>
@@ -34,6 +31,14 @@ const ValorantView = lazy(() =>
 );
 const LeaksView = lazy(() =>
   import('./components/LeaksView').then((m) => ({ default: m.LeaksView }))
+);
+
+const GlobalSearchView = lazy(() =>
+  import('./components/GlobalSearchView').then((m) => ({ default: m.GlobalSearchView }))
+);
+
+const HomeOverview = lazy(() =>
+  import('./components/HomeOverview').then((m) => ({ default: m.HomeOverview }))
 );
 
 const GlossaryView = lazy(() =>
@@ -156,6 +161,7 @@ export function App() {
     }
     return '';
   });
+  const [searchSuggestions, setSearchSuggestions] = useState<SearchSuggestion[]>([]);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
 
   const [liveVersion, setLiveVersion] = useState('16.24.1');
@@ -164,6 +170,11 @@ export function App() {
   const [allSpells, setAllSpells] = useState<DDragonSummonerSpell[]>([]);
   const [loadingChampions, setLoadingChampions] = useState(true);
   const [allAgents, setAllAgents] = useState<ValorantApiAgent[]>([]);
+  const [mobaBuilds, setMobaBuilds] = useState<MobaBuild[]>([]);
+  const [proTricks, setProTricks] = useState<TrickEntry[]>([]);
+  const [valorantSetups, setValorantSetups] = useState<ValorantSetup[]>([]);
+  const [valorantTricks, setValorantTricks] = useState<TrickEntry[]>([]);
+  const [crosshairPresets, setCrosshairPresets] = useState<CrosshairPreset[]>([]);
   const [loadingAgents, setLoadingAgents] = useState(true);
   const [liveTwitchMap, setLiveTwitchMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
   const [liveKickMap, setLiveKickMap] = useState<Record<string, LiveTwitchStreamInfo>>({});
@@ -188,6 +199,33 @@ export function App() {
       return [];
     }
   });
+
+  const allCreators = useMemo(() => [...customCreators, ...INITIAL_CREATORS], [customCreators]);
+
+  useEffect(() => {
+    const needsMobaData = activeSection === 'wild-rift' || activeSection === 'lol-pc';
+    const needsValorantData = activeSection === 'valorant';
+    if (!needsMobaData && !needsValorantData) return;
+    let active = true;
+
+    if (needsMobaData) {
+      import('./data/buildsData').then((data) => {
+        if (!active) return;
+        setMobaBuilds(data.MOBA_BUILDS);
+        setProTricks(data.PRO_TRICKS);
+      });
+    }
+    import('./data/valorantData').then((data) => {
+      if (!active) return;
+      setValorantSetups(data.VALORANT_SETUPS);
+      setValorantTricks(data.VALORANT_TRICKS);
+      setCrosshairPresets(data.CROSSHAIR_PRESETS);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [activeSection]);
 
   useEffect(() => {
     let active = true;
@@ -276,7 +314,7 @@ export function App() {
     return () => {
       active = false;
     };
-  }, [lang, syncNonce]);
+  }, [allCreators, lang, syncNonce]);
 
   // Item and summoner data is the heaviest payload the app pulls (item.json alone
   // is ~750KB). Only the sections that actually list items or spells need it, and
@@ -342,11 +380,10 @@ export function App() {
     setCustomCreators((prev) => [creator, ...prev]);
   };
 
-  const allCreators = useMemo(() => [...customCreators, ...INITIAL_CREATORS], [customCreators]);
   const q = searchQuery.trim().toLowerCase();
 
   const filteredBuilds = useMemo(() => {
-    return MOBA_BUILDS.filter((b) => {
+    return mobaBuilds.filter((b) => {
       if (showSavedOnly && !savedIds.includes(b.id)) return false;
       if (!q) return true;
       return (
@@ -356,10 +393,10 @@ export function App() {
         b.lane.toLowerCase().includes(q)
       );
     });
-  }, [q, showSavedOnly, savedIds]);
+  }, [mobaBuilds, q, showSavedOnly, savedIds]);
 
   const filteredTricks = useMemo(() => {
-    return [...PRO_TRICKS, ...VALORANT_TRICKS].filter((t) => {
+    return [...proTricks, ...valorantTricks].filter((t) => {
       if (!q) return true;
       return (
         t.titleAr.toLowerCase().includes(q) ||
@@ -367,7 +404,7 @@ export function App() {
         t.subject.toLowerCase().includes(q)
       );
     });
-  }, [q]);
+  }, [proTricks, q, valorantTricks]);
 
   const filteredCreators = useMemo(() => {
     return allCreators.filter((c) => {
@@ -381,10 +418,18 @@ export function App() {
     });
   }, [allCreators, q]);
 
-  const searchSuggestions = useMemo(
-    () => buildGlobalSearchMatches(searchQuery, lang, allChampions, allItems, allAgents, allCreators, 8),
-    [searchQuery, lang, allChampions, allItems, allAgents, allCreators]
-  );
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (!query) return;
+    let active = true;
+    import('./components/GlobalSearchView').then(({ buildGlobalSearchMatches }) => {
+      if (!active) return;
+      setSearchSuggestions(buildGlobalSearchMatches(query, lang, allChampions, allItems, allAgents, allCreators, 8));
+    });
+    return () => {
+      active = false;
+    };
+  }, [searchQuery, lang, allChampions, allItems, allAgents, allCreators]);
 
   useEffect(() => {
     const titles: Record<NavSection, { ar: string; en: string }> = {
@@ -784,9 +829,9 @@ export function App() {
             lang={lang}
             allAgents={allAgents}
             loadingAgents={loadingAgents}
-            curatedSetups={VALORANT_SETUPS}
+            curatedSetups={valorantSetups}
             tricks={filteredTricks.filter((t) => t.game === 'valorant')}
-            crosshairs={CROSSHAIR_PRESETS}
+            crosshairs={crosshairPresets}
             searchQuery={searchQuery}
           />
         )}

@@ -4,15 +4,15 @@ import React from 'react';
 // reorders under the bidi algorithm: brackets end up on the wrong side and the Latin
 // run splits. Each Latin run is isolated with <bdi dir="ltr"> so it stays a single unit
 // and the surrounding Arabic keeps its own direction.
-const LATIN_RUN = /[A-Za-z0-9][A-Za-z0-9&'’.,:+\-/ ]*/g;
+const LATIN_RUN_SOURCE = "[A-Za-z0-9][A-Za-z0-9&'’.,:+\\-/ ]*";
 
 export function MixedText({ text }: { text: string }) {
   if (!text) return null;
   const parts: React.ReactNode[] = [];
   let last = 0;
   let match: RegExpExecArray | null;
-  LATIN_RUN.lastIndex = 0;
-  while ((match = LATIN_RUN.exec(text)) !== null) {
+  const latinRun = new RegExp(LATIN_RUN_SOURCE, 'g');
+  while ((match = latinRun.exec(text)) !== null) {
     const raw = match[0];
     const trimmed = raw.replace(/\s+$/, '');
     if (match.index > last) parts.push(text.slice(last, match.index));

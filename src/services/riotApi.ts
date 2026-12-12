@@ -171,12 +171,14 @@ export interface LiveTournamentFeedItem {
 
 const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
   {
-    id: 'lol-lec-2026',
+    id: 'lol-lec-winter-2027',
     game: 'lol-pc',
     status: 'upcoming',
     title: 'LEC Winter 2027 — EMEA',
     dates: '2027-01-15 → 2027-03-14',
-    url: '#/esports/tournaments/lol-pc/lol-lec-2026',
+    // The 2027 Winter split has no curated results page yet. Keep the link on
+    // the tournament hub instead of opening the unrelated 2026 season record.
+    url: '#/esports/tournaments/lol-pc',
   },
   {
     id: 'lol-worlds-2026',

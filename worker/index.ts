@@ -439,20 +439,6 @@ async function gridTeamCrest(env: Env, name: string): Promise<string | undefined
   return logo;
 }
 
-async function gridTeamId(env: Env, name: string): Promise<string | null> {
-  const nameLiteral = graphQLString(name.trim().slice(0, 60));
-  const data = await gridCentral<{ teams?: { edges?: Array<{ node?: { id?: string; name?: string } }> } }>(
-    env,
-    `query{teams(first:20, filter:{name:{contains:${nameLiteral}}}){edges{node{id name title{name}}}}}`
-  );
-  const rows = (data?.teams?.edges || []).map((e) => e.node).filter(Boolean) as Array<{ id?: string; name?: string }>;
-  // The same name exists in more than one title (T1 in Valorant and T1 in LoL),
-  // so the title decides first, then an exact name match.
-  const lol = rows.filter((r) => (r as { title?: { name?: string } })?.title?.name === 'League of Legends');
-  const exact = lol.find((r) => (r.name || '').toLowerCase() === name.toLowerCase());
-  return (exact || (lol.length === 1 ? lol[0] : undefined))?.id ?? null;
-}
-
 async function gridSeriesScore(env: Env, seriesId: string): Promise<{ teams: Array<{ name: string; score: number }> } | null> {
   if (!/^[A-Za-z0-9_-]{1,80}$/.test(seriesId)) return null;
   const key = env.GRID_API_KEY;

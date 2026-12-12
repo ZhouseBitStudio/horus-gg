@@ -10,7 +10,25 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 const DIST = path.resolve('dist');
-const CHROME = process.env.CHROME_BIN || 'google-chrome';
+function findChrome() {
+  if (process.env.CHROME_BIN) return process.env.CHROME_BIN;
+
+  const candidates = process.platform === 'win32'
+    ? [
+        path.join(process.env.PROGRAMFILES || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+        path.join(process.env['PROGRAMFILES(X86)'] || 'C:\\Program Files (x86)', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+        path.join(process.env.LOCALAPPDATA || '', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+        path.join(process.env['PROGRAMFILES(X86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+        path.join(process.env.PROGRAMFILES || 'C:\\Program Files', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+      ]
+    : process.platform === 'darwin'
+      ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge']
+      : ['google-chrome', 'chromium', 'chromium-browser', 'microsoft-edge'];
+
+  return candidates.find((candidate) => existsSync(candidate)) || (process.platform === 'win32' ? null : candidates[0]);
+}
+
+const CHROME = findChrome();
 const ROUTES = [
   // [name, hash, marker the page must contain]
   ['home', '#/', 'اختر لعبتك'],
@@ -26,6 +44,11 @@ const NOT_FOUND = 'الصفحة غير موجودة';
 
 if (!existsSync(path.join(DIST, 'index.html'))) {
   console.error('smoke: dist/index.html is missing, run npm run build first');
+  process.exit(2);
+}
+
+if (!CHROME) {
+  console.error('smoke: Chromium, Chrome, or Edge is required; set CHROME_BIN to its executable path');
   process.exit(2);
 }
 
