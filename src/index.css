@@ -322,3 +322,18 @@ h3, h4 {
 [data-theme='dark'] .dmg-true { color: #ffffff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
 [data-theme='dark'] .dmg-phys { color: #fb923c; background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.32); }
 [data-theme='dark'] .dmg-crit { color: #f87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.32); }
+
+/* Typography, Arabic first.
+   Arabic is a joined script: negative tracking pulls the joins apart and
+   closes the counters, and uppercase means nothing in it. Every Latin-only
+   treatment is scoped away when the page runs right-to-left, and the Latin
+   tracking stays exactly as it was in English. */
+[dir='rtl'] #root h1,
+[dir='rtl'] #root h2,
+[dir='rtl'] #root h3,
+[dir='rtl'] #root h4,
+[dir='rtl'] .section-head__title,
+[dir='rtl'] .eyebrow-label {
+  letter-spacing: normal;
+  text-transform: none;
+}
