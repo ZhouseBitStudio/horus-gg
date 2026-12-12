@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
+import { crestUrlForTeam } from '../data/teamCrests';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
@@ -565,11 +566,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      {tm.avatarUrl && (
+                      {(crestUrlForTeam(tm.name) || tm.avatarUrl) && (
                         <img
                           loading="lazy"
                           decoding="async"
-                          src={tm.avatarUrl}
+                          src={crestUrlForTeam(tm.name) || tm.avatarUrl}
                           alt={tm.name}
                           className="w-8 h-8 rounded-lg object-cover shrink-0"
                           onError={(e) => {
@@ -583,7 +584,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       <span
                         className="w-8 h-8 rounded-lg text-xs font-semibold items-center justify-center shrink-0"
                         style={{
-                          display: tm.avatarUrl ? 'none' : 'flex',
+                          display: (crestUrlForTeam(tm.name) || tm.avatarUrl) ? 'none' : 'flex',
                           backgroundColor: 'var(--bg-muted)',
                           color: 'var(--text-primary)',
                         }}
