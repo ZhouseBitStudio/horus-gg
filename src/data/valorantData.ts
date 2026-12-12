@@ -412,7 +412,14 @@ export const valorantRosterMissing = (name: string): boolean =>
 
 // A disbanded org keeps its page and its history, but it must not read as a live
 // team, so the pages mark it with the date the source gives for the disband.
-export const valorantTeamHistoric = (name: string): { disbandedOn?: string } | null => {
+// The pulled file records VALORANT sides, so a disband date it holds says nothing
+// about the team's other games. Callers pass the game they are rendering and a
+// team that is historic in VALORANT reads as current on its LoL page.
+export const valorantTeamHistoric = (
+  name: string,
+  game?: 'wild-rift' | 'lol-pc' | 'valorant',
+): { disbandedOn?: string } | null => {
+  if (game && game !== 'valorant') return null;
   const hit = (VALORANT_ROSTERS.historicTeams || []).find((entry) => rosterKey(entry.team) === rosterKey(name));
   return hit ? { disbandedOn: hit.disbandedOn } : null;
 };
