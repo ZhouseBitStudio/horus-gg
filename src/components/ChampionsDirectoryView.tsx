@@ -1823,13 +1823,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               ? 'جميع السبيلز الأساسية مع وقت التهدئة والشرح'
               : 'All core Summoner Spells with cooldowns and descriptions'}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {allSpells
               .filter((sp) => Boolean(SUMMONER_SPELLS_INFO[sp.id]) && (game !== 'wild-rift' || sp.id !== 'SummonerTeleport'))
               .map((sp) => {
                 const info = SUMMONER_SPELLS_INFO[sp.id];
                 return (
-                  <div key={sp.id} className="riot-card p-4 flex items-start gap-3.5">
+                  <div key={sp.id} className="riot-card p-4 grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3.5 min-h-[164px]">
                     <img
                       src={getSpellIcon(sp.id, liveVersion, game)}
                       alt={sp.name}
@@ -1839,16 +1839,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       }}
                       className="w-12 h-12 rounded-xl shrink-0"
                     />
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="font-extrabold text-sm break-words">
+                    <div className="min-w-0 flex flex-col gap-2">
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 min-h-10">
+                        <div className="font-extrabold text-sm leading-5 line-clamp-2 min-w-0 overflow-hidden">
                           {lang === 'ar' && info ? `${info.nameAr} • ${sp.name}` : sp.name}
                         </div>
-                        <span className="text-[11px] font-display font-bold text-[#38bdf8] shrink-0">
+                        <span className="text-[11px] leading-5 font-display font-bold text-[#38bdf8] whitespace-nowrap shrink-0">
                           CD: {sp.cooldownBurn}s
                         </span>
                       </div>
-                      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      <p className="text-xs leading-4 line-clamp-3 min-h-12 overflow-hidden" style={{ color: 'var(--text-secondary)' }}>
                         {lang === 'ar' && info ? info.descAr : stripHtml(sp.description)}
                       </p>
                     </div>
