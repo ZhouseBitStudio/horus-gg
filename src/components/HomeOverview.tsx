@@ -534,7 +534,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         {/* 2.5. Prominent Featured Teams (Clean Horizontal Strip Below the 3 Games) */}
         {teamsList.length > 0 && (
           <section className="space-y-3.5">
-            <div className="flex items-center justify-between gap-3">
+            {/* The section action sits with its heading, not pinned to the far
+                edge of the page: at this width the two ends read as unrelated. */}
+            <div className="flex items-center justify-start gap-3 flex-wrap">
               <h2 className="text-[20px] font-bold flex items-center gap-2">
                 <Users className="w-5 h-5" style={{ color: 'var(--accent-blue)' }} />
                 <span>{lang === 'ar' ? 'أبرز الفرق' : 'Featured Teams'}</span>
