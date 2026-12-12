@@ -825,6 +825,23 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
   const q = (localEsportsSearch || searchQuery).trim().toLowerCase();
 
+  // He follows MENA, Europe, Korea and China, so those come first in the list
+  // defaults. Nothing is hidden; the rest simply sits below them.
+  const regionRank = (value: string) => {
+    const text = value || '';
+    if (/مصر|السعودية|الإمارات|قطر|الكويت|البحرين|عمان|الأردن|المغرب|تونس|الجزائر|العراق|لبنان|mena|egypt|saudi|uae|qatar|kuwait|bahrain|oman|jordan|morocco|tunisia|algeria|iraq|lebanon/i.test(text)) return 0;
+    if (/كوريا|korea/i.test(text)) return 1;
+    if (/الصين|china/i.test(text)) return 2;
+    if (/المملكة المتحدة|إسبانيا|فرنسا|ألمانيا|السويد|الدنمارك|بولندا|تركيا|روسيا|أوروبا|united kingdom|spain|france|germany|sweden|denmark|poland|turkey|russia|europe|portugal|italy|finland|norway|netherlands|belgium/i.test(text)) return 3;
+    return 9;
+  };
+  const scopeRank = (scope: string) => {
+    if (/mena/i.test(scope)) return 0;
+    if (/world/i.test(scope)) return 1;
+    if (/major/i.test(scope)) return 2;
+    return 3;
+  };
+
   const filteredTournaments = useMemo(() => {
     const list = TOURNAMENTS_DATA.filter((t) => {
       const matchGame = t.game === gameFilter;
@@ -844,6 +861,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       const favA = savedIds.includes(a.id);
       const favB = savedIds.includes(b.id);
       if (favA !== favB) return Number(favB) - Number(favA);
+      if (tournamentSort === 'newest' || tournamentSort === 'oldest') {
+        const rA = scopeRank(a.scope) * 10 + regionRank(`${a.location} ${a.nameEn}`);
+        const rB = scopeRank(b.scope) * 10 + regionRank(`${b.location} ${b.nameEn}`);
+        if (rA !== rB) return rA - rB;
+      }
       if (tournamentSort === 'az') return a.nameEn.localeCompare(b.nameEn);
       if (tournamentSort === 'teams') return (b.teamsCount || b.participatingTeams.length) - (a.teamsCount || a.participatingTeams.length);
       const yA = parseInt(a.year, 10) || 2024;
@@ -930,6 +952,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       const favA = savedIds.includes(a.id);
       const favB = savedIds.includes(b.id);
       if (favA !== favB) return Number(favB) - Number(favA);
+      const rA = regionRank(a.country);
+      const rB = regionRank(b.country);
+      if (rA !== rB) return rA - rB;
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
   }, [creators, gameFilter, q, savedIds]);
