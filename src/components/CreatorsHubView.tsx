@@ -334,8 +334,8 @@ const InitialsFace: React.FC<{ initials: string; crest?: string }> = ({ initials
         src={crest}
         alt=""
         aria-hidden
-        className="absolute w-[74%] h-[74%] object-contain pointer-events-none select-none"
-        style={{ opacity: 0.18, filter: 'brightness(0) invert(1)' }}
+        className="absolute w-[62%] h-[62%] object-contain pointer-events-none select-none"
+        style={{ opacity: 0.13, filter: 'brightness(0) invert(1)' }}
       />
     )}
     <span
