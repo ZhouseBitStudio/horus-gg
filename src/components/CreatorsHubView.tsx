@@ -127,8 +127,9 @@ interface ActiveTeamProfile {
   tournaments: TournamentRecord[];
 }
 
-function getTournamentSeriesPrefix(id: string): string {
-  return id.replace(/-\d{4}(-[a-z]+)?$/i, '');
+function getTournamentSeriesKey(tournament: TournamentRecord): string {
+  const idPrefix = tournament.id.replace(/-\d{4}(?:-[a-z0-9]+)?$/i, '');
+  return `${tournament.game}:${tournament.seriesKey || idPrefix}`;
 }
 
 // Country flags are regional-indicator pairs that Windows Chrome does not draw,
@@ -639,6 +640,93 @@ const TeamRosterPanel: React.FC<{
   );
 };
 
+const normalizePlayerName = (name: string) =>
+  name.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+const TournamentRosterEntry: React.FC<{
+  player: TournamentRecord['roster'][number];
+  photo?: string;
+  gameColor: string;
+  lang: Lang;
+}> = ({ player, photo, gameColor, lang }) => {
+  const [failed, setFailed] = useState(false);
+  const initials = player.ign.trim().slice(0, 2).toUpperCase() || '?';
+  return (
+    <div className="flex items-center gap-3 min-w-0 rounded-xl p-2.5" style={{ backgroundColor: 'var(--bg-muted)' }}>
+      <div className="w-14 h-[68px] shrink-0 rounded-lg overflow-hidden flex items-center justify-center font-black" style={{ background: `linear-gradient(145deg, ${gameColor}, var(--bg-elevated))`, color: '#fff' }}>
+        {photo && !failed ? (
+          <img src={photo} alt={player.ign} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" onError={() => setFailed(true)} />
+        ) : initials}
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="font-extrabold text-sm flex items-center gap-1.5 break-words">
+          <span>{player.ign}</span>
+          {player.mvp && <Award className="w-3.5 h-3.5 shrink-0 text-[#38bdf8]" aria-label="Finals MVP" />}
+        </div>
+        <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>{player.realName || player.role}</div>
+        <div className="text-[10px] font-bold mt-1" style={{ color: gameColor }}>{player.role}</div>
+      </div>
+      {player.country && <span className="text-base shrink-0">{countryLabel(player.country, lang)}</span>}
+    </div>
+  );
+};
+
+const TournamentRosterPanel: React.FC<{ tournament: TournamentRecord; gameColor: string; lang: Lang }> = ({ tournament, gameColor, lang }) => {
+  const [photos, setPhotos] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (tournament.roster.length === 0) return;
+    let active = true;
+    const addPhoto = (map: Record<string, string>, name: string, photo?: string | null) => {
+      const key = normalizePlayerName(name);
+      if (key && photo && /^https:\/\//i.test(photo)) map[key] = photo;
+    };
+
+    if (tournament.game === 'valorant') {
+      const team = valorantRosterFor(tournament.winner);
+      const map: Record<string, string> = {};
+      for (const player of team?.players || []) addPhoto(map, player.player, player.photo);
+      setPhotos(map);
+      return () => { active = false; };
+    }
+
+    fetch(`/api/team-profile?name=${encodeURIComponent(tournament.winner)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!active || !data?.ok) return;
+        const map: Record<string, string> = {};
+        for (const player of data.roster || []) addPhoto(map, String(player.name || ''), player.image);
+        setPhotos(map);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, [tournament.game, tournament.id, tournament.roster.length, tournament.winner]);
+
+  if (tournament.roster.length === 0) return null;
+  return (
+    <section className="space-y-3">
+      <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[#38bdf8]">
+        <Users className="w-4 h-4" />
+        <span>
+          {lang === 'ar' ? 'تشكيلة الفريق الفائز' : 'Winning roster'}
+          {tournament.coach ? ` · ${lang === 'ar' ? 'المدرب' : 'Coach'}: ${tournament.coach}` : ''}
+        </span>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+        {tournament.roster.map((player) => (
+          <TournamentRosterEntry
+            key={`${tournament.id}-${player.ign}`}
+            player={player}
+            photo={photos[normalizePlayerName(player.ign)]}
+            gameColor={gameColor}
+            lang={lang}
+          />
+        ))}
+      </div>
+    </section>
+  );
+};
+
 export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   mode = 'esports',
   initialTab,
@@ -715,7 +803,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   const [localEsportsSearch, setLocalEsportsSearch] = useState('');
   const [tournamentSort, setTournamentSort] = useState<'newest' | 'oldest' | 'teams' | 'az'>('newest');
   const [streamerSort, setStreamerSort] = useState<'az' | 'featured' | 'live'>('az');
-  const [showPastEditions, setShowPastEditions] = useState(false);
   const [selectedTournamentId, setSelectedTournamentId] = useState<string>(() => {
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[0] === 'esports' && parts[1] === 'tournaments' && parts[3] && parts[3] !== 'profile') {
@@ -1891,10 +1978,41 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         const gameColor =
           activeGame === 'lol-pc' ? '#c8aa6e' : activeGame === 'valorant' ? '#ff4655' : '#38bdf8';
 
-        const gameTournaments = filteredTournaments.filter((t) => t.game === activeGame);
+        const matchingEditions = filteredTournaments.filter((t) => t.game === activeGame);
+        const seriesByKey = new Map<string, TournamentRecord[]>();
+        for (const edition of matchingEditions) {
+          const key = getTournamentSeriesKey(edition);
+          const group = seriesByKey.get(key) || [];
+          group.push(edition);
+          seriesByKey.set(key, group);
+        }
+        const gameTournaments = [...seriesByKey.entries()]
+          .map(([key, matches]) => {
+            const editions = TOURNAMENTS_DATA
+              .filter((edition) => getTournamentSeriesKey(edition) === key)
+              .sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
+            return { key, editions, latest: editions[0] || matches[0] };
+          })
+          .sort((a, b) => {
+            const favoriteA = savedIds.some((id) => a.editions.some((edition) => edition.id === id));
+            const favoriteB = savedIds.some((id) => b.editions.some((edition) => edition.id === id));
+            if (favoriteA !== favoriteB) return Number(favoriteB) - Number(favoriteA);
+            if (tournamentSort === 'newest' || tournamentSort === 'oldest') {
+              const rankA = scopeRank(a.latest.scope) * 10 + regionRank(`${a.latest.location} ${a.latest.nameEn}`);
+              const rankB = scopeRank(b.latest.scope) * 10 + regionRank(`${b.latest.location} ${b.latest.nameEn}`);
+              if (rankA !== rankB) return rankA - rankB;
+            }
+            if (tournamentSort === 'az') return a.latest.nameEn.localeCompare(b.latest.nameEn);
+            if (tournamentSort === 'teams') {
+              return (b.latest.teamsCount || b.latest.participatingTeams.length) - (a.latest.teamsCount || a.latest.participatingTeams.length);
+            }
+            const yearA = parseInt(a.latest.year, 10) || 2024;
+            const yearB = parseInt(b.latest.year, 10) || 2024;
+            return tournamentSort === 'oldest' ? yearA - yearB : yearB - yearA;
+          });
         // The list stands on its own now: a tournament's detail only appears when
         // its own route is open, never as a side panel that bloats the list.
-        const activeTournament = gameTournaments.find((t) => t.id === selectedTournamentId) || null;
+        const activeTournament = TOURNAMENTS_DATA.find((t) => t.game === activeGame && t.id === selectedTournamentId) || null;
 
         const editionMatches = activeTournament?.matches || [];
 
@@ -1919,12 +2037,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <div
                   className={`${activeTournament ? 'max-h-[340px] lg:max-h-[640px] overflow-y-auto' : ''} grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 p-4`}
                 >
-                  {gameTournaments.map((t) => {
-                    const isSelected = activeTournament?.id === t.id;
-                    const isFav = savedIds.includes(t.id);
+                  {gameTournaments.map((series) => {
+                    const t = series.latest;
+                    const isSelected = Boolean(activeTournament && getTournamentSeriesKey(activeTournament) === series.key);
+                    const isFav = series.editions.some((edition) => savedIds.includes(edition.id));
                     return (
                       <div
-                        key={t.id}
+                        key={series.key}
                         onClick={() => selectTournament(t.id)}
                         role="button"
                         tabIndex={0}
@@ -1962,7 +2081,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             <span className="rounded-full border border-white/15 bg-black/20 px-2.5 py-1 text-[10px] font-bold text-white/90">
                               {activeGame === 'lol-pc' ? 'LEAGUE OF LEGENDS' : activeGame === 'valorant' ? 'VALORANT' : 'WILD RIFT'}
                             </span>
-                            <span className="font-display text-xs font-bold text-white/75">{t.year}</span>
+                              <span className="font-display text-xs font-bold text-white/75">{t.year}</span>
                           </div>
                           <div className="relative max-w-[78%]">
                             <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">
@@ -1999,12 +2118,17 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                               ? lang === 'ar' ? 'مينا' : 'MENA'
                               : lang === 'ar' ? 'دوري' : 'League'}
                           </span>
+                          <span className="text-[10px] font-semibold shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                            {lang === 'ar' ? `${series.editions.length} نسخة` : `${series.editions.length} editions`}
+                          </span>
                           {onToggleSave && (
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
-                                onToggleSave(t.id);
+                                const savedEditions = series.editions.filter((edition) => savedIds.includes(edition.id));
+                                if (savedEditions.length > 0) savedEditions.forEach((edition) => onToggleSave(edition.id));
+                                else onToggleSave(t.id);
                               }}
                               title={lang === 'ar' ? 'تثبيت في المفضلة' : 'Favorite'}
                               className="p-1.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
@@ -2064,70 +2188,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       );
                     })()}
                   </div>
-                  {(() => {
-                    const compSlug = (t: TournamentRecord) => (t.editionKey || '').split('/').pop() || '';
-                    // Every previous edition whose result is documented, from the first one on:
-                    // an edition with no recorded champion is left out, not shown blank.
-                    const documented = (t: TournamentRecord) => {
-                      const winner = (t.winner || '').trim();
-                      return winner !== '' && !/^(tbd|tba|unknown|—|-)$/i.test(winner);
-                    };
-                    const family = filteredTournaments
-                      .filter(
-                        (t) =>
-                          t.game === activeTournament.game &&
-                          compSlug(t) !== '' &&
-                          compSlug(t) === compSlug(activeTournament) &&
-                          t.id !== activeTournament.id &&
-                          documented(t)
-                      )
-                      .sort((a, b) => Number(b.year) - Number(a.year));
-                    if (family.length === 0) return null;
-                    return (
-                      <div className="pt-4 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                        <button
-                          onClick={() => setShowPastEditions((v) => !v)}
-                          aria-expanded={showPastEditions}
-                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer transition-colors"
-                          style={{
-                            backgroundColor: showPastEditions ? 'var(--gold)' : 'var(--bg-muted)',
-                            color: showPastEditions ? '#090b0f' : 'var(--text-primary)',
-                          }}
-                        >
-                          {lang === 'ar' ? 'البطولات السابقة' : 'Previous editions'}
-                          <span className="opacity-70">{family.length}</span>
-                        </button>
-                        {showPastEditions && (
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {family.map((ed) => (
-                              <button
-                                key={ed.id}
-                                onClick={() => {
-                                  setShowPastEditions(false);
-                                  selectTournament(ed.id);
-                                }}
-                                className="w-full text-start px-3 py-2.5 rounded-lg flex items-center justify-between gap-3 cursor-pointer transition-colors hover:brightness-110"
-                                style={{ backgroundColor: 'var(--bg-muted)' }}
-                              >
-                                <span className="flex items-center gap-2 min-w-0">
-                                  <span className="font-black text-xs shrink-0" style={{ color: gameColor }}>
-                                    {ed.year}
-                                  </span>
-                                  <span className="text-xs font-bold truncate">
-                                    {stripYearFromTitle(lang === 'ar' ? ed.nameAr : ed.nameEn)}
-                                  </span>
-                                </span>
-                                <span className="text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                                  {ed.winner}
-                                  {ed.score ? ` · ${ed.score}` : ''}
-                                </span>
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })()}
                   <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="flex items-center gap-4">
                       <button
@@ -2315,45 +2375,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   )}
 
-                {/* Roster Grid */}
-                <div className="space-y-3">
-                  <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[#38bdf8]">
-                    <Users className="w-4 h-4" />
-                    <span>
-                      {lang === 'ar' ? 'التشكيلة الفائزة (Roster)' : 'Winning Roster'}
-                      {activeTournament.coach ? ` • Coach: ${activeTournament.coach}` : ''}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {activeTournament.roster.map((player, idx) => (
-                      <div
-                        key={idx}
-                        className="px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2"
-                        style={{ backgroundColor: 'var(--bg-muted)' }}
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          {player.country && <span className="text-base">{countryLabel(player.country, lang)}</span>}
-                          <div className="min-w-0">
-                            <div className="font-extrabold text-sm flex items-center gap-1.5 break-words">
-                              <span>{player.ign}</span>
-                              {player.mvp && (
-                                <span title="Finals MVP" className="text-[#38bdf8] inline-flex items-center">
-                                  <Award className="w-3.5 h-3.5" />
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>
-                              {player.realName || player.role}
-                            </div>
-                          </div>
-                        </div>
-                        <span className="text-[11px] font-bold shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                          {player.role}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <TournamentRosterPanel tournament={activeTournament} gameColor={gameColor} lang={lang} />
 
                 {/* Official Broadcast Channels */}
                 {activeTournament.broadcastChannels && activeTournament.broadcastChannels.length > 0 && (
@@ -2383,12 +2405,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
                 {/* Tournament History Across Years */}
                 {(() => {
-                  const seriesPrefix = getTournamentSeriesPrefix(activeTournament.id);
+                  const seriesKey = getTournamentSeriesKey(activeTournament);
                   const seriesEditions = TOURNAMENTS_DATA.filter(
-                    (item) =>
-                      getTournamentSeriesPrefix(item.id) === seriesPrefix ||
-                      (item.game === activeTournament.game && item.scope === activeTournament.scope && item.id !== activeTournament.id && seriesPrefix.length < 4)
-                  ).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0));
+                    (item) => getTournamentSeriesKey(item) === seriesKey,
+                  ).sort((a, b) => {
+                    const yearDiff = (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
+                    if (yearDiff !== 0) return yearDiff;
+                    return (b.finalDate || b.windowEnd || '').localeCompare(a.finalDate || a.windowEnd || '');
+                  });
 
                   if (seriesEditions.length <= 1) return null;
                   const latestEdition = seriesEditions[0];
@@ -2424,7 +2448,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                                     {ed.runnerUp ? <span style={{ color: 'var(--text-secondary)' }}>{` ${lang === 'ar' ? 'ضد' : 'vs'} ${ed.runnerUp}`}</span> : ''}
                                   </div>
                                   <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                                    {ed.location} {ed.windowStart ? `• ` : ''}{ed.windowStart ? <bdi dir="ltr">{ed.windowStart} – {ed.windowEnd || ''}</bdi> : null}
+                                    {ed.location}{(ed.finalDate || ed.windowStart || ed.windowEnd) ? ' • ' : ''}
+                                    {(ed.finalDate || ed.matches?.find((match) => /final/i.test(match.stageEn))?.date) ? (
+                                      <bdi dir="ltr">{ed.finalDate || ed.matches?.find((match) => /final/i.test(match.stageEn))?.date}</bdi>
+                                    ) : ed.windowStart ? (
+                                      <bdi dir="ltr">{ed.windowStart} – {ed.windowEnd || ''}</bdi>
+                                    ) : null}
                                   </div>
                                 </div>
                               </div>

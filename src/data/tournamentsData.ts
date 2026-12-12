@@ -22,6 +22,8 @@ export interface TournamentMatchRecord {
 export interface TournamentRecord {
   id: string;
   editionKey?: string;
+  /** Stable competition id shared by all years of one event series. */
+  seriesKey?: string;
   game: 'lol-pc' | 'valorant' | 'wild-rift';
   scope: 'global' | 'mena' | 'regional';
   nameAr: string;
@@ -29,6 +31,8 @@ export interface TournamentRecord {
   year: string;
   windowStart?: string;
   windowEnd?: string;
+  /** Date of the grand final when the full event window is not curated. */
+  finalDate?: string;
   location: string;
   prizePool?: string;
   teamsCount?: number;
@@ -53,7 +57,15 @@ export interface TournamentRecord {
   broadcastChannels?: { label: string; url: string }[];
 }
 
-const historicalWorlds = (year: string, winner: string, winnerLogo?: string): TournamentRecord => ({
+const historicalWorlds = (
+  year: string,
+  winner: string,
+  runnerUp: string,
+  score1: number,
+  score2: number,
+  finalDate: string,
+  winnerLogo?: string,
+): TournamentRecord => ({
   id: `lol-worlds-${year}`,
   editionKey: `lol-pc/${year}/worlds`,
   game: 'lol-pc',
@@ -61,20 +73,35 @@ const historicalWorlds = (year: string, winner: string, winnerLogo?: string): To
   nameAr: `بطولة العالم ليج أوف ليجيندز (Worlds ${year})`,
   nameEn: `League of Legends World Championship ${year}`,
   year,
+  finalDate,
   location: 'Global Finals',
   winner,
+  runnerUp,
+  score: `${score1} - ${score2}`,
   winnerLogo,
   status: 'complete',
-  notesAr: `سجل بطل نسخة بطولة العالم لعام ${year}.`,
-  notesEn: `Recorded champion of the ${year} World Championship.`,
+  notesAr: `فاز ${winner} بنهائي Worlds ${year} بنتيجة ${score1}-${score2} أمام ${runnerUp}.`,
+  notesEn: `${winner} won the Worlds ${year} final ${score1}-${score2} against ${runnerUp}.`,
   roster: [],
-  participatingTeams: [winner],
+  participatingTeams: [winner, runnerUp],
+  matches: [{
+    id: `worlds-${year}-final`,
+    stageAr: 'النهائي',
+    stageEn: 'Grand Final',
+    date: finalDate,
+    team1: winner,
+    team2: runnerUp,
+    score1,
+    score2,
+    winnerIndex: 1,
+  }],
   officialSourceUrl: `https://liquipedia.net/leagueoflegends/World_Championship/${year}`,
   sourceLabel: 'Liquipedia',
 });
 
 const historicalValorantEvent = (year: string, event: string, winner: string): TournamentRecord => ({
   id: `val-${year}-${event.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  seriesKey: event.startsWith('Masters') ? 'val-masters' : undefined,
   game: 'valorant',
   scope: 'global',
   nameAr: `بطولة فالورانت ${year} (${event})`,
@@ -253,19 +280,19 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     ],
   },
   // Full League of Legends World Championship winner history.
-  historicalWorlds('2023', 'T1', '/avatars/t1.webp'),
-  historicalWorlds('2022', 'DRX'),
-  historicalWorlds('2021', 'EDward Gaming'),
-  historicalWorlds('2020', 'DAMWON Gaming'),
-  historicalWorlds('2019', 'FunPlus Phoenix'),
-  historicalWorlds('2018', 'Invictus Gaming'),
-  historicalWorlds('2017', 'Samsung Galaxy', '/avatars/kr-geng.webp'),
-  historicalWorlds('2016', 'SK Telecom T1', '/avatars/t1.webp'),
-  historicalWorlds('2015', 'SK Telecom T1', '/avatars/t1.webp'),
-  historicalWorlds('2014', 'Samsung White', '/avatars/kr-geng.webp'),
-  historicalWorlds('2013', 'SK Telecom T1', '/avatars/t1.webp'),
-  historicalWorlds('2012', 'Taipei Assassins'),
-  historicalWorlds('2011', 'Fnatic'),
+  historicalWorlds('2023', 'T1', 'Weibo Gaming', 3, 0, '2023-11-19', '/avatars/t1.webp'),
+  historicalWorlds('2022', 'DRX', 'T1', 3, 2, '2022-11-05', '/avatars/drx.webp'),
+  historicalWorlds('2021', 'EDward Gaming', 'DWG KIA', 3, 2, '2021-11-06'),
+  historicalWorlds('2020', 'DAMWON Gaming', 'Suning', 3, 1, '2020-10-31'),
+  historicalWorlds('2019', 'FunPlus Phoenix', 'G2 Esports', 3, 0, '2019-11-10'),
+  historicalWorlds('2018', 'Invictus Gaming', 'Fnatic', 3, 0, '2018-11-03'),
+  historicalWorlds('2017', 'Samsung Galaxy', 'SK Telecom T1', 3, 0, '2017-11-04', '/avatars/kr-geng.webp'),
+  historicalWorlds('2016', 'SK Telecom T1', 'Samsung Galaxy', 3, 2, '2016-10-29', '/avatars/t1.webp'),
+  historicalWorlds('2015', 'SK Telecom T1', 'KOO Tigers', 3, 1, '2015-10-31', '/avatars/t1.webp'),
+  historicalWorlds('2014', 'Samsung White', 'Royal Club', 3, 1, '2014-10-19', '/avatars/kr-geng.webp'),
+  historicalWorlds('2013', 'SK Telecom T1', 'Royal Club', 3, 0, '2013-10-04', '/avatars/t1.webp'),
+  historicalWorlds('2012', 'Taipei Assassins', 'Azubu Frost', 3, 1, '2012-10-13'),
+  historicalWorlds('2011', 'Fnatic', 'Against All Authority', 2, 1, '2011-06-20'),
 
   // ================= LOL PC: MENA ARABIAN LEAGUE =================
   {
