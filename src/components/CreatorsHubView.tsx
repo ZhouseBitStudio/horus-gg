@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
 import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type ValorantRosterPlayer } from '../data/valorantData';
 import { teamAccent } from '../data/teamAccents';
+import { accentGradient, useTeamAccent } from '../data/crestAccent';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { historicLolTeam, hasNoCurrentSide } from '../data/historicTeams';
 import {
@@ -360,7 +361,7 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
           photo: no fade, no vignette, no shadow across the face. */}
       <div
         className="relative aspect-[4/5] overflow-hidden"
-        style={{ backgroundColor: tone }}
+        style={{ backgroundColor: tone, backgroundImage: accentGradient(tone) }}
       >
         {show ? (
           <img
@@ -403,7 +404,7 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; ac
     <div className="group relative rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
       <div
         className="relative aspect-[4/5] overflow-hidden flex items-center justify-center"
-        style={{ backgroundColor: tone }}
+        style={{ backgroundColor: tone, backgroundImage: accentGradient(tone) }}
       >
         {player.photo ? (
           <img src={player.photo} alt={player.player} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
@@ -433,6 +434,9 @@ const TeamRosterPanel: React.FC<{
   lang: 'ar' | 'en';
   fallback: Array<{ ign: string; role?: string; realName?: string; country?: string; mvp?: boolean }>;
 }> = ({ name, game, lang, fallback }) => {
+  // The card colour is read from the team's own crest and lifted to a bold version
+  // of it, so no team depends on a hand-kept colour list.
+  const accent = useTeamAccent(name, crestUrlForTeam(name));
   // VALORANT rosters come from the pulled file: the only source that also carries
   // each player's region, stream platform and the page the name came from. A team
   // the source could not cover shows no roster section rather than an empty one.
@@ -453,7 +457,7 @@ const TeamRosterPanel: React.FC<{
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {pulled.players.map((player, idx) => (
-            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} accent={teamAccent(name)} crest={crestUrlForTeam(name)} />
+            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} accent={accent} crest={crestUrlForTeam(name)} />
           ))}
         </div>
         {pulled.incomplete && (
@@ -521,7 +525,7 @@ const TeamRosterPanel: React.FC<{
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {list.map((player, idx) => (
-            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} accent={teamAccent(name)} crest={crestUrlForTeam(name)} />
+            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} accent={accent} crest={crestUrlForTeam(name)} />
           ))}
         </div>
       )}
