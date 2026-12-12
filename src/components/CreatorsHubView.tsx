@@ -324,9 +324,32 @@ const ROLE_LABEL: Record<string, { ar: string; en: string }> = {
   support: { ar: 'سبورت', en: 'Support' },
 };
 
+// A player with no usable photo still gets a designed card: the initials large and
+// confident in white on the team's own colour, with the team crest held quietly
+// behind them. Not a grey placeholder: the tone belongs to the card.
+const InitialsFace: React.FC<{ initials: string; crest?: string }> = ({ initials, crest }) => (
+  <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+    {crest && (
+      <img
+        src={crest}
+        alt=""
+        aria-hidden
+        className="absolute w-[74%] h-[74%] object-contain pointer-events-none select-none"
+        style={{ opacity: 0.18, filter: 'brightness(0) invert(1)' }}
+      />
+    )}
+    <span
+      className="relative font-black leading-none"
+      style={{ color: '#ffffff', fontSize: '3.4rem', letterSpacing: '-0.03em', textShadow: '0 2px 16px rgba(0,0,0,0.25)' }}
+    >
+      {initials}
+    </span>
+  </div>
+);
+
 // One player card: portrait first, initials on the same footprint when the feed
 // has no photo of that player, so the row never collapses or shows a stranger.
-const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en'; accent?: string }> = ({ name, role, image, lang, accent }) => {
+const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en'; accent?: string; crest?: string }> = ({ name, role, image, lang, accent, crest }) => {
   const tone = accent || teamAccent(name);
   const [failed, setFailed] = useState(false);
   const show = Boolean(image) && !failed;
@@ -358,9 +381,7 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
             onError={() => setFailed(true)}
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.45 }}>
-            {initials}
-          </div>
+          <InitialsFace initials={initials} crest={crest} />
         )}
         {roleLabel && (
           <span
@@ -382,7 +403,7 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
 };
 
 
-const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; accent?: string }> = ({ player, accent }) => {
+const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; accent?: string; crest?: string }> = ({ player, accent, crest }) => {
   const tone = accent || '#101826';
   // The card carries the portrait and the name, nothing else: no platform badge,
   // no handle, no source line. Attribution lives on the privacy page instead.
@@ -404,7 +425,7 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en'; ac
         {player.photo ? (
           <img src={player.photo} alt={player.player} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
         ) : (
-          <span className="font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.45 }}>{initials}</span>
+          <InitialsFace initials={initials} crest={crest} />
         )}
       </div>
       <div className="px-3 py-2" style={{ backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)' }}>
@@ -449,7 +470,7 @@ const TeamRosterPanel: React.FC<{
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {pulled.players.map((player, idx) => (
-            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} accent={teamAccent(name)} />
+            <RosterCard key={`${player.player}-${idx}`} player={player} lang={lang} accent={teamAccent(name)} crest={crestUrlForTeam(name)} />
           ))}
         </div>
         {pulled.incomplete && (
@@ -517,7 +538,7 @@ const TeamRosterPanel: React.FC<{
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {list.map((player, idx) => (
-            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} accent={teamAccent(name)} />
+            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} accent={teamAccent(name)} crest={crestUrlForTeam(name)} />
           ))}
         </div>
       )}
