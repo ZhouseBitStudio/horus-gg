@@ -1164,7 +1164,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 src={activeProfile.avatarUrl || teamMeta.logo}
                 alt={activeProfile.name}
                 className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl object-contain shrink-0 p-2"
-                style={{ backgroundColor: '#f4f4f5', boxShadow: '0 14px 34px -14px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.08)' }}
+                style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.62) 100%)', boxShadow: '0 14px 34px -14px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.12)' }}
               />
             ) : (
               <div
@@ -2352,7 +2352,16 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       onClick={() => openTeamOrCreator(team.name, team.avatarUrl)}
                       className="flex flex-col items-start gap-3 text-start cursor-pointer min-w-0"
                     >
-                      <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
+                      {/* A crest can be white or near-white, which vanishes on the light
+                          theme. Every crest sits on the same dark plate, so a white mark
+                          reads on both surfaces the way a sponsor wall does. */}
+                      <div
+                        className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center p-2"
+                        style={{
+                          background: 'linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.62) 100%)',
+                          boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)',
+                        }}
+                      >
                         <span
                           aria-hidden
                           className="absolute inset-0 rounded-full blur-lg opacity-70"
