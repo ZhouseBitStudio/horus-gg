@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BRAND_MARK } from './brandMark';
-import { Check, ChevronDown, Coffee, Copy, Crosshair, Flame, Gamepad2, Globe, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X } from 'lucide-react';
+import { Check, ChevronDown, Coffee, Copy, Crosshair, Flame, Gamepad2, Globe, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X, BookOpen } from 'lucide-react';
 import type { Lang, NavSection } from '../types';
 import type { SearchSuggestion } from './GlobalSearchView';
 import { getGameColors } from '../utils/gameColors';
@@ -122,6 +122,7 @@ export const AppShell: React.FC<AppShellProps> = ({
     { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <Swords className="w-3.5 h-3.5" /> },
     { id: 'items', labelAr: 'الأدوات', labelEn: 'ITEMS', icon: <Package className="w-3.5 h-3.5" /> },
     { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <Crosshair className="w-3.5 h-3.5" /> },
+    { id: 'glossary', labelAr: 'المصطلحات', labelEn: 'GLOSSARY', icon: <BookOpen className="w-3.5 h-3.5" /> },
     { id: 'esports', labelAr: 'البطولات', labelEn: 'TOURNAMENTS', icon: <Trophy className="w-3.5 h-3.5" /> },
     { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <Tv className="w-3.5 h-3.5" />, inMore: true },
     { id: 'matches', labelAr: 'مباريات اليوم', labelEn: 'MATCHES', icon: <Radio className="w-3.5 h-3.5" />, inMore: true },
