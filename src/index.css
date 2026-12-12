@@ -322,29 +322,3 @@ h3, h4 {
 [data-theme='dark'] .dmg-true { color: #ffffff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
 [data-theme='dark'] .dmg-phys { color: #fb923c; background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.32); }
 [data-theme='dark'] .dmg-crit { color: #f87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.32); }
-
-/* Arabic copy on this site constantly carries Latin words: team names, tournament
-   names, product names. Inside one RTL paragraph the browser reorders them and a
-   sentence-final period jumps to the front of the Latin run. Making every text
-   block its own bidi paragraph lets it take its direction from its own first
-   strong character, so a Latin word stays where it was written. */
-p,
-li,
-dd,
-dt,
-blockquote,
-figcaption,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  unicode-bidi: plaintext;
-}
-
-/* The same problem inside inline copy: a bare Latin run in an Arabic sentence
-   keeps its own order and does not drag the surrounding punctuation with it. */
-.bidi-safe {
-  unicode-bidi: isolate;
-}
