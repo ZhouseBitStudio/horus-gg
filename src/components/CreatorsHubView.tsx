@@ -391,7 +391,11 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en' }> 
   return (
     <div className="group relative rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
       <div className="relative aspect-[4/5] overflow-hidden flex items-center justify-center" style={{ background: `linear-gradient(180deg, ${accent}22 0%, rgba(0,0,0,0) 70%)` }}>
-        <span className="font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.5 }}>{initials}</span>
+        {player.photo ? (
+          <img src={player.photo} alt={player.player} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+        ) : (
+          <span className="font-black text-3xl" style={{ color: 'var(--text-secondary)', opacity: 0.5 }}>{initials}</span>
+        )}
         {style && (
           <span className="absolute top-2 end-2 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider" style={{ backgroundColor: 'rgba(0,0,0,0.72)', color: accent }}>
             {style.label}
@@ -405,6 +409,7 @@ const RosterCard: React.FC<{ player: ValorantRosterPlayer; lang: 'ar' | 'en' }> 
           ) : (
             <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'من غير قناة مسجلة' : 'No stream recorded'}</div>
           )}
+          {player.photo && player.credit && <div className="text-[9px] opacity-70" style={{ color: '#fff' }}>{player.credit}</div>}
         </div>
       </div>
     </div>
