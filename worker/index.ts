@@ -474,6 +474,66 @@ function cleanGridTournament(name: string): string {
   return trimmed || 'VALORANT';
 }
 
+// TEMPORARY probe: counts GRID (Riot Open Access) LoL series in a date window so
+// we can tell whether the off-season hole in the lolesports feed is a data gap at
+// the source or something we can fill. Remove after the measurement.
+async function handleGridProbe(env: Env, url: URL): Promise<Response> {
+  const from = url.searchParams.get('from') || '2026-11-15';
+  const to = url.searchParams.get('to') || '2027-01-14';
+  if (!env.GRID_API_KEY) {
+    return jsonResponse({ ok: false, error: 'no GRID key in this environment', from, to }, 'no-store');
+  }
+  const gte = `${from}T00:00:00Z`;
+  const lte = `${to}T23:59:59Z`;
+  const series: Array<{ id?: string; start?: string; tournament?: string }> = [];
+  let cursor: string | null = null;
+  let pages = 0;
+  let hasNextPage = false;
+  do {
+    const after = cursor ? `, after: "${cursor}"` : '';
+    const data = await gridCentral<{
+      allSeries?: {
+        pageInfo?: { hasNextPage?: boolean; endCursor?: string };
+        edges?: Array<{ node?: { id?: string; startTimeScheduled?: string; tournament?: { name?: string } } }>;
+      };
+    }>(
+      env,
+      `query{allSeries(first:50${after}, filter:{titleIds:{in:["3"]}, startTimeScheduled:{gte:"${gte}", lte:"${lte}"}}){pageInfo{hasNextPage endCursor} edges{node{id startTimeScheduled tournament{name}}}}}`
+    );
+    const edges = data?.allSeries?.edges || [];
+    for (const edge of edges) {
+      const node = edge?.node;
+      if (!node) continue;
+      series.push({ id: node.id, start: node.startTimeScheduled, tournament: node?.tournament?.name });
+    }
+    hasNextPage = !!data?.allSeries?.pageInfo?.hasNextPage;
+    cursor = data?.allSeries?.pageInfo?.endCursor || null;
+    pages += 1;
+  } while (hasNextPage && cursor && pages < 20);
+
+  const byDay: Record<string, number> = {};
+  const tournaments = new Set<string>();
+  for (const s of series) {
+    const day = String(s.start || '').slice(0, 10);
+    if (day) byDay[day] = (byDay[day] || 0) + 1;
+    if (s.tournament) tournaments.add(s.tournament);
+  }
+  return jsonResponse(
+    {
+      ok: true,
+      from,
+      to,
+      count: series.length,
+      pages,
+      hasNextPage,
+      days: Object.keys(byDay).length,
+      tournaments: [...tournaments],
+      byDay,
+      sample: series.slice(0, 8),
+    },
+    'no-store'
+  );
+}
 async function handleEsportsTournaments(env: Env): Promise<Response> {
   const today = new Date().toISOString().slice(0, 10);
   const events: Array<{
@@ -1623,6 +1683,7 @@ export default {
     }
 
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await handleChampionStats());
+    if (pathname === '/api/grid-probe') return withSecurityHeaders(await handleGridProbe(env, url));
     if (pathname === '/api/esports-matches') return withSecurityHeaders(await handleEsportsMatches(env));
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await handleEsportsTournaments(env));
     if (pathname === '/api/match-vods') return withSecurityHeaders(await handleMatchVods(url));
