@@ -656,6 +656,11 @@ export function App() {
                       ? 'HORUS GG غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما. الإشعارات الكاملة الخاصة بهذه الجهات موجودة في تذييل كل صفحة.'
                       : 'HORUS GG is not affiliated with, endorsed, or sponsored by Riot Games or GRID. The full notices for those third parties are in the footer of every page.'}
                   </p>
+                  <p>
+                    {lang === 'ar'
+                      ? 'الصور الشخصية للاعبين مصدرها صفحات الفرق الرسمية في Riot Games، وTHESPIKE.GG، وLiquipedia، ومواقع الفرق. كل صورة محفوظ مصدرها مع بيانات اللاعب.'
+                      : "Player portraits come from the official Riot Games team pages, THESPIKE.GG, Liquipedia and team sites. Each portrait's source is kept with the player's record."}
+                  </p>
                 </div>
               )}
             </div>
