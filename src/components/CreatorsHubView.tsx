@@ -987,7 +987,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const teamKey = activeProfile.name.toLowerCase().split(' (')[0].trim();
     const teamWins = activeProfile.tournaments.filter((t) => (t.winner || '').toLowerCase().includes(teamKey));
     return (
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10 sm:space-y-12">
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -1028,22 +1028,33 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </div>
 
         {/* Team / Creator Hero Banner */}
-        <section className="riot-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section
+          className="relative overflow-hidden rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6"
+          style={{
+            background:
+              'radial-gradient(120% 140% at 85% 0%, rgba(245,158,11,0.16) 0%, rgba(245,158,11,0.04) 42%, rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0))',
+            border: '1px solid rgba(255,255,255,0.07)',
+          }}
+        >
           <div className="flex items-center gap-5">
             {activeProfile.avatarUrl || teamMeta.logo ? (
               <img loading="lazy" decoding="async"
                 src={activeProfile.avatarUrl || teamMeta.logo}
                 alt={activeProfile.name}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 shadow-lg"
+                className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl object-contain shrink-0 p-2"
+                style={{ backgroundColor: '#f4f4f5', boxShadow: '0 14px 34px -14px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.08)' }}
               />
             ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#f59e0b]/30 to-[#d97706]/30 flex items-center justify-center font-display font-black text-2xl text-white shrink-0">
+              <div
+                className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center font-display font-black text-2xl sm:text-3xl shrink-0"
+                style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: '#f5b942', boxShadow: 'inset 0 0 0 1px rgba(245,158,11,0.28)' }}
+              >
                 {activeProfile.name.slice(0, 2).toUpperCase()}
               </div>
             )}
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-2xl sm:text-4xl font-black">
+                <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.05]">
                   {activeProfile.name}
                 </h1>
                 {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#f59e0b]" />}
@@ -1131,7 +1142,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               type="button"
               onClick={() => setTeamTab(key)}
               aria-selected={teamTab === key}
-              className="relative shrink-0 px-3 sm:px-4 py-3 text-[13px] sm:text-sm font-extrabold cursor-pointer transition-colors"
+              className="relative shrink-0 px-3 sm:px-5 py-3.5 text-[13px] sm:text-sm font-extrabold cursor-pointer transition-colors"
               style={{ color: teamTab === key ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
             >
               {label}
@@ -1177,26 +1188,30 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           data-team-tab="overview"
           className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}
         >
-          <div className="riot-panel rounded-2xl p-4 space-y-1">
+          <div className="rounded-2xl p-4 space-y-1.5"
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الألعاب' : 'Games'}
             </div>
             <div className="font-black text-base">{activeProfile.games.map((g) => (g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'VALORANT')).join(' • ')}</div>
           </div>
-          <div className="riot-panel rounded-2xl p-4 space-y-1">
+          <div className="rounded-2xl p-4 space-y-1.5"
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'المنصات الرسمية' : 'Official Channels'}
             </div>
             <div className="font-black text-base">{activeProfile.platforms.length}</div>
           </div>
-          <div className="riot-panel rounded-2xl p-4 space-y-1">
+          <div className="rounded-2xl p-4 space-y-1.5"
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الدولة / الإقليم' : 'Region'}
             </div>
             <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || 'Global'}</div>
           </div>
           {activeProfile.kind !== 'creator' && (
-          <div className="riot-panel rounded-2xl p-4 space-y-1">
+          <div className="rounded-2xl p-4 space-y-1.5"
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الألقاب' : 'Titles'}
             </div>
