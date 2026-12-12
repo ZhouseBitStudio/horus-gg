@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import {
   ArrowUpLeft,
   ArrowUpRight,
-  BadgeCheck,
   ExternalLink,
   GitBranch,
   Globe2,
@@ -593,7 +592,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       </span>
                       <div className="flex items-center gap-1.5 font-semibold text-sm min-w-0 flex-wrap">
                         <span className="break-words">{tm.name}</span>
-                        {tm.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
                       </div>
                     </div>
                     <span className="text-[12px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
