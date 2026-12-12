@@ -248,6 +248,12 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
           return { name: p.nickname as string, role, image };
         });
 
+      if (!out.logo) {
+        // No crest from the LoL feed: ask GRID for the team's own logo so a team
+        // page does not fall back to initials when the crest exists.
+        out.logo = await gridTeamCrest(env, name);
+      }
+
       const since = new Date(Date.now() - 120 * 86400000).toISOString();
       const until = new Date(Date.now() + 14 * 86400000).toISOString();
       const data = await gridCentral<{
