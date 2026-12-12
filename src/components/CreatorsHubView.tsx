@@ -1173,31 +1173,38 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         />
 
         {/* Profile Quick Stats & Highlights (Prevents empty space on creator profiles) */}
-        <section data-team-tab="overview" className={`grid grid-cols-2 gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
-          <div className="riot-panel p-4 space-y-1">
+        <section
+          data-team-tab="overview"
+          className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}
+        >
+          <div className="riot-panel rounded-2xl p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الألعاب' : 'Games'}
             </div>
             <div className="font-black text-base">{activeProfile.games.map((g) => (g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'VALORANT')).join(' • ')}</div>
           </div>
-          <div className="riot-panel p-4 space-y-1">
+          <div className="riot-panel rounded-2xl p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'المنصات الرسمية' : 'Official Channels'}
             </div>
             <div className="font-black text-base">{activeProfile.platforms.length}</div>
           </div>
-          <div className="riot-panel p-4 space-y-1">
+          <div className="riot-panel rounded-2xl p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الدولة / الإقليم' : 'Region'}
             </div>
             <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || 'Global'}</div>
           </div>
           {activeProfile.kind !== 'creator' && (
-          <div className="riot-panel p-4 space-y-1">
+          <div className="riot-panel rounded-2xl p-4 space-y-1">
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? 'مشاركات البطولات' : 'Tournaments'}
+              {lang === 'ar' ? 'الألقاب' : 'Titles'}
             </div>
-            <div className="font-black text-base">{activeProfile.tournaments.length}</div>
+            {/* A team with no recorded win gets a neutral dash, not a zero that
+                reads like a missing number. */}
+            <div className="font-display font-black text-lg tabular-nums">
+              {teamWins.length > 0 ? teamWins.length : '—'}
+            </div>
           </div>
           )}
         </section>
