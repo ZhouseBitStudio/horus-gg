@@ -178,6 +178,13 @@ const youtubeHandleOf = (url?: string) => (url?.includes('@') ? url.split('@')[1
 
 // Tournament titles carry the edition year for routing and data, but the visible
 // heading reads as the competition alone: the World Championship, MSI, LCK.
+// A past meeting is a date, not a kickoff: the feed's completed rows carry a
+// midnight clock that was never a real start time, so the clock is not shown.
+const dateOnlyLabel = (value: string) => {
+  const parts = String(value || '').split(', ');
+  return parts.length >= 3 ? `${parts[0]}, ${parts[1]}` : parts[0] || '';
+};
+
 const stripYearFromTitle = (value: string) =>
   value
     // The year only. Taking the brackets with it left titles reading
@@ -2748,10 +2755,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           <Award className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
                           <span className="text-sm font-extrabold">{lang === 'ar' ? 'المواجهات المباشرة' : 'Head to head'}</span>
                         </div>
-                        <div className="flex items-center justify-center gap-3 font-display font-black text-lg tabular-nums">
-                          <span>{winsA}</span>
+                        <div className="flex items-center justify-center gap-2 text-[12px]">
+                          <span className="truncate max-w-[40%] text-end">{selectedMatch.team1}</span>
+                          <span className="font-display font-black text-lg tabular-nums">{winsA}</span>
                           <span style={{ color: 'var(--text-secondary)' }}>–</span>
-                          <span>{winsB}</span>
+                          <span className="font-display font-black text-lg tabular-nums">{winsB}</span>
+                          <span className="truncate max-w-[40%] text-start">{selectedMatch.team2}</span>
                         </div>
                         <div className="text-center text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                           {lang === 'ar'
@@ -2762,7 +2771,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           {meetings.slice(0, 3).map((m) => (
                             <div key={m.id} className="py-1.5 flex items-center justify-between gap-2 text-[11px]">
                               <bdi dir="auto" className="truncate">{m.event}</bdi>
-                              <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
+                              <bdi dir="ltr" className="shrink-0 tabular-nums">{dateOnlyLabel(m.timeLabel)}</bdi>
                             </div>
                           ))}
                         </div>
