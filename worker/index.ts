@@ -230,7 +230,7 @@ async function handleMatchVods(url: URL, env: Env): Promise<Response> {
 // source are returned - nothing is filled in to avoid a gap.
 async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
   const name = (url.searchParams.get('name') || '').trim().slice(0, 60);
-  if (name.length < 2) return jsonResponse({ ok: false, error: 'bad name' }, 'public, max-age=60');
+  if (name.length < 2) return jsonResponse({ ok: false, error: 'bad name' }, 'no-store', 400);
   const out: {
     ok: boolean;
     name: string;
@@ -611,7 +611,8 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
   } catch (err) {
     return jsonResponse(
       { ok: false, error: err instanceof Error ? err.message : 'Failed', events: [] },
-      'public, max-age=60'
+      'no-store',
+      502
     );
   }
 }
@@ -1473,7 +1474,8 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
   } catch (err) {
     return jsonResponse(
       { ok: false, error: err instanceof Error ? err.message : 'Failed', live, upcoming, results },
-      'public, max-age=30'
+      'no-store',
+      502
     );
   }
 }
@@ -1525,7 +1527,8 @@ async function handleRiotSync(url: URL, env: Env): Promise<Response> {
   } catch (err) {
     return jsonResponse(
       { ok: false, error: err instanceof Error ? err.message : 'Sync failed', updatedAt: new Date().toISOString() },
-      'public, max-age=60'
+      'no-store',
+      502
     );
   }
 }
@@ -1596,15 +1599,20 @@ async function handleTwitchLive(url: URL, env: Env): Promise<Response> {
         error: err instanceof Error ? err.message : 'Twitch sync failed',
         updatedAt: new Date().toISOString(),
       },
-      'public, max-age=60'
+      'no-store',
+      502
     );
   }
 }
 
 async function handleWrItems(): Promise<Response> {
   try {
-    const raw = await fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/equip/equip.js').then((r) => r.text());
-    const parsed = JSON.parse(raw) as { equipList?: Array<{ equipId?: string; price?: string; iconPath?: string }> };
+    const res = await fetch('https://game.gtimg.cn/images/lgamem/act/lrlib/js/equip/equip.js', { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return jsonResponse({ ok: false, error: 'Wild Rift item source unavailable', itemsById: {} }, 'no-store', 502);
+    const parsed = (await res.json()) as { equipList?: Array<{ equipId?: string; price?: string; iconPath?: string }> };
+    if (!Array.isArray(parsed.equipList) || parsed.equipList.length === 0) {
+      return jsonResponse({ ok: false, error: 'Wild Rift item source returned invalid data', itemsById: {} }, 'no-store', 502);
+    }
     const itemsById: Record<string, { price: number; iconPath: string }> = {};
     for (const eq of parsed.equipList || []) {
       if (!eq.equipId) continue;
@@ -1620,7 +1628,8 @@ async function handleWrItems(): Promise<Response> {
   } catch (err) {
     return jsonResponse(
       { ok: false, error: err instanceof Error ? err.message : 'Failed', itemsById: {} },
-      'public, max-age=60'
+      'no-store',
+      502
     );
   }
 }
