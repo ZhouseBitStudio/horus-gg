@@ -372,7 +372,12 @@ const InitialsFace: React.FC<{ initials: string; crest?: string }> = ({ initials
 
 // One player card: portrait first, initials on the same footprint when the feed
 // has no photo of that player, so the row never collapses or shows a stranger.
-const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en'; accent?: string; crest?: string }> = ({ name, image, accent, crest }) => {
+// A player's name on a roster opens their page. The page is built from the roster
+// data we already hold, so the link needs the team and the game alongside the name.
+const playerHash = (name: string, team: string, game: string) =>
+  `#/player?game=${encodeURIComponent(game)}&team=${encodeURIComponent(team)}&name=${encodeURIComponent(name)}`;
+
+const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 'ar' | 'en'; accent?: string; crest?: string; href?: string }> = ({ name, image, accent, crest, href }) => {
   const tone = accent || teamAccent(name);
   const [failed, setFailed] = useState(false);
   const show = Boolean(image) && !failed;
@@ -383,8 +388,9 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
       .slice(0, 2)
       .toUpperCase() || '?';
   return (
-    <div
-      className="group relative rounded-2xl overflow-hidden"
+    <a
+      href={href || undefined}
+      className="group relative rounded-2xl overflow-hidden block"
       style={{ backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}
     >
       {/* The card is the team's colour, edge to edge. Nothing is laid over the
@@ -414,7 +420,7 @@ const PlayerCard: React.FC<{ name: string; role?: string; image?: string; lang: 
           </div>
         </div>
       </div>
-    </div>
+    </a>
   );
 };
 
@@ -557,7 +563,7 @@ const TeamRosterPanel: React.FC<{
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {list.map((player, idx) => (
-            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} accent={accent} crest={crestUrlForTeam(name)} />
+            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} accent={accent} crest={crestUrlForTeam(name)} href={playerHash(player.name, name, game)} />
           ))}
         </div>
       )}
