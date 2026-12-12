@@ -2725,6 +2725,51 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   </div>
 
+                  {/* Head to head: the previous meetings between these two sides, from
+                      the results we already hold. Renders nothing when they have
+                      never met, and never counts the match you are looking at. */}
+                  {(() => {
+                    const norm = (n: string) => (n || '').trim().toLowerCase();
+                    const a = norm(selectedMatch.team1);
+                    const b = norm(selectedMatch.team2);
+                    if (!a || !b) return null;
+                    const meetings = matchCenter.results.filter((m) => {
+                      if (m.id === selectedMatch.id) return false;
+                      const t1 = norm(m.team1);
+                      const t2 = norm(m.team2);
+                      return (t1 === a && t2 === b) || (t1 === b && t2 === a);
+                    });
+                    if (meetings.length === 0) return null;
+                    const winsA = meetings.filter((m) => (norm(m.team1) === a ? m.winnerIndex === 1 : m.winnerIndex === 2)).length;
+                    const winsB = meetings.filter((m) => (norm(m.team1) === a ? m.winnerIndex === 2 : m.winnerIndex === 1)).length;
+                    return (
+                      <div className="rounded-2xl border p-4 space-y-2" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <div className="flex items-center gap-2">
+                          <Award className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
+                          <span className="text-sm font-extrabold">{lang === 'ar' ? 'المواجهات المباشرة' : 'Head to head'}</span>
+                        </div>
+                        <div className="flex items-center justify-center gap-3 font-display font-black text-lg tabular-nums">
+                          <span>{winsA}</span>
+                          <span style={{ color: 'var(--text-secondary)' }}>–</span>
+                          <span>{winsB}</span>
+                        </div>
+                        <div className="text-center text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                          {lang === 'ar'
+                            ? `${meetings.length} مواجهة سابقة بين الفريقين`
+                            : `${meetings.length} previous ${meetings.length === 1 ? 'meeting' : 'meetings'}`}
+                        </div>
+                        <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+                          {meetings.slice(0, 3).map((m) => (
+                            <div key={m.id} className="py-1.5 flex items-center justify-between gap-2 text-[11px]">
+                              <bdi dir="auto" className="truncate">{m.event}</bdi>
+                              <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
                   {/* GRID series carry no external match page. A button that only
                       reloads this same list is worse than no button at all. */}
                   {/^https?:\/\//i.test(selectedMatch.url || '') && (
