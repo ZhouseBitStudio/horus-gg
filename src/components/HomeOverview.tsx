@@ -22,6 +22,7 @@ function splitTimeLabel(label: string): { date: string; time: string } {
 
 import { getItemIcon } from '../data/cdn';
 import { crestUrlForTeam } from '../data/teamCrests';
+import { seriesScore } from '../utils/matchState';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
@@ -751,9 +752,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                           <CrestTile logo={m.team1Logo} name={m.team1} />
                         </a>
                         <div className="shrink-0 min-w-[64px] text-center font-display font-black text-xl sm:text-2xl tracking-wide">
-                          {m.score1 !== undefined && m.score2 !== undefined ? (
+                          {seriesScore(m) ? (
                             <span>
-                              {m.score1} <span className="text-zinc-500">-</span> {m.score2}
+                              {seriesScore(m)!.a} <span className="text-zinc-500">-</span> {seriesScore(m)!.b}
                             </span>
                           ) : (
                             <span className="text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
