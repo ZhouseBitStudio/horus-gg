@@ -1115,7 +1115,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const teamKey = activeProfile.name.toLowerCase().split(' (')[0].trim();
     const teamWins = activeProfile.tournaments.filter((t) => (t.winner || '').toLowerCase().includes(teamKey));
     return (
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10 sm:space-y-12">
+      <div className="page-wrap py-12 sm:py-16 space-y-10 sm:space-y-12">
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -1479,7 +1479,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   }
 
   return (
-    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="page-wrap py-10 space-y-8">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         <div className="space-y-1.5">
