@@ -963,7 +963,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
     scrollBeforeProfileRef.current = window.scrollY;
     if (matchedCreator) {
-      const targetGame = matchedCreator.games[0] || gameFilter;
+      // Open the profile on the game the visitor is already looking at. A VALORANT
+      // team card used to land on its LoL roster because that was listed first.
+      const targetGame = matchedCreator.games.includes(gameFilter) ? gameFilter : matchedCreator.games[0] || gameFilter;
       const profileHash =
         mode === 'streamers'
           ? `#/streamers/${targetGame}/${encodeURIComponent(matchedCreator.id)}`
