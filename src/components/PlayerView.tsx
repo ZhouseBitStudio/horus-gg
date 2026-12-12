@@ -4,6 +4,7 @@ import { valorantRosterFor } from '../data/valorantData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { teamAccent } from '../data/teamAccents';
 import { stripYearFromTitle } from './CreatorsHubView';
+import { crestUrlForTeam } from '../data/teamCrests';
 import { accentGradient } from '../data/crestAccent';
 import type { Lang } from '../types';
 
@@ -182,9 +183,17 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
 
       {/* The identity block is the page's hero, in the team's own colour. */}
       <section
-        className="relative overflow-hidden rounded-2xl p-5 sm:p-7"
+        className="relative overflow-hidden rounded-2xl p-5 sm:p-7 w-full sm:w-fit sm:max-w-full"
         style={{ backgroundColor: tone, backgroundImage: accentGradient(tone) }}
       >
+        {crestUrlForTeam(facts.team) && (
+          <img
+            src={crestUrlForTeam(facts.team)}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-4 end-2 w-28 h-28 sm:w-36 sm:h-36 object-contain opacity-[0.12]"
+          />
+        )}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
           {facts.photo ? (
             <img
