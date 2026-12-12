@@ -221,18 +221,7 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
   }, [name]);
 
   if (loading) return null;
-  if (!data || (data.results.length === 0 && !data.next)) {
-    return (
-      <div className="riot-panel p-5 sm:p-6 space-y-1">
-        <div className="text-sm font-extrabold">{lang === 'ar' ? 'سجل الماتشات' : 'Match history'}</div>
-        <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {lang === 'ar'
-            ? 'مفيش ماتشات مسجلة للفريق ده على GRID لحد دلوقتي.'
-            : 'No recorded matches for this team on GRID yet.'}
-        </p>
-      </div>
-    );
-  }
+  if (!data || (data.results.length === 0 && !data.next)) return null;
 
   return (
     <div className="riot-panel p-5 sm:p-6 space-y-4">
@@ -271,6 +260,47 @@ const TeamResultsPanel: React.FC<{ name: string; lang: 'ar' | 'en' }> = ({ name,
     </div>
   );
 };
+
+// One read of the team profile for the things the page frame needs: whether the
+// Matches and Players tabs have anything to show, and the team's own crest.
+function useTeamProfileMeta(name?: string): { hasHistory: boolean; hasRoster: boolean; logo?: string } {
+  const [meta, setMeta] = useState<{ hasHistory: boolean; hasRoster: boolean; logo?: string }>({
+    hasHistory: false,
+    hasRoster: false,
+  });
+  useEffect(() => {
+    if (!name) {
+      setMeta({ hasHistory: false, hasRoster: false });
+      return;
+    }
+    let alive = true;
+    const candidates = [name, name.split(/[(|]/)[0].trim()].filter((v, i, a) => v && a.indexOf(v) === i);
+    (async () => {
+      for (const candidate of candidates) {
+        try {
+          const res = await fetch(`/api/team-profile?name=${encodeURIComponent(candidate)}`);
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (!json?.ok) continue;
+          if (alive) {
+            setMeta({
+              hasHistory: (json.results || []).length > 0 || Boolean(json.next),
+              hasRoster: (json.roster || []).length > 0,
+              logo: json.logo,
+            });
+          }
+          return;
+        } catch {
+          /* try the next candidate */
+        }
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [name]);
+  return meta;
+}
 
 // Role names as the site says them; GRID sends the LoL role keys.
 // A team's page lives at #/esports/teams/<game>/profile/<slug>. The display name
@@ -552,6 +582,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   // The team page is split into four tabs; the sections stay mounted and one is
   // shown at a time, so switching tabs never re-fetches or re-lays-out the page.
   const [teamTab, setTeamTab] = useState<'overview' | 'matches' | 'tournaments' | 'players'>('overview');
+  const teamMeta = useTeamProfileMeta(activeProfile?.name);
   const tournamentDetailRef = React.useRef<HTMLDivElement | null>(null);
   const scrollBeforeProfileRef = React.useRef<number>(0);
 
@@ -995,9 +1026,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         {/* Team / Creator Hero Banner */}
         <section className="riot-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            {activeProfile.avatarUrl ? (
+            {activeProfile.avatarUrl || teamMeta.logo ? (
               <img loading="lazy" decoding="async"
-                src={activeProfile.avatarUrl}
+                src={activeProfile.avatarUrl || teamMeta.logo}
                 alt={activeProfile.name}
                 className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 shadow-lg"
               />
@@ -1079,10 +1110,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         >
           {([
             ['overview', lang === 'ar' ? 'نظرة عامة' : 'Overview'],
-            ['matches', lang === 'ar' ? 'الماتشات' : 'Matches'],
+            ...(teamMeta.hasHistory ? [['matches', lang === 'ar' ? 'الماتشات' : 'Matches']] : []),
             ['tournaments', lang === 'ar' ? 'البطولات' : 'Tournaments'],
-            ['players', lang === 'ar' ? 'اللاعيبة' : 'Players'],
-          ] as const).map(([key, label]) => (
+            ...(teamMeta.hasRoster || primaryRoster.length > 0
+              ? [['players', lang === 'ar' ? 'اللاعيبة' : 'Players']]
+              : []),
+          ] as Array<[typeof teamTab, string]>).map(([key, label]) => (
             <button
               key={key}
               type="button"
@@ -1102,9 +1135,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           ))}
         </nav>
 
-        <div data-team-tab="matches">
-          <TeamResultsPanel name={activeProfile.name} lang={lang === 'ar' ? 'ar' : 'en'} />
-        </div>
+        {teamMeta.hasHistory && (
+          <div data-team-tab="matches">
+            <TeamResultsPanel name={activeProfile.name} lang={lang === 'ar' ? 'ar' : 'en'} />
+          </div>
+        )}
 
         {/* About */}
         <section data-team-tab="overview" className="space-y-2">
@@ -2359,8 +2394,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     style={{ backgroundColor: 'var(--bg-muted)' }}
                   >
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                      <TeamMark logo={selectedMatch.team1Logo} name={selectedMatch.team1} size={48} />
-                      <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team1}</span>
+                      <a
+                        href={teamProfileHash(selectedMatch.team1, selectedMatch.game)}
+                        className="flex flex-col items-center gap-2 min-w-0 transition-opacity hover:opacity-85"
+                      >
+                        <TeamMark logo={selectedMatch.team1Logo} name={selectedMatch.team1} size={48} />
+                        <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team1}</span>
+                      </a>
                     </div>
 
                     <div className="text-center shrink-0 px-2">
@@ -2374,8 +2414,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
 
                     <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
-                      <TeamMark logo={selectedMatch.team2Logo} name={selectedMatch.team2} size={48} />
-                      <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team2}</span>
+                      <a
+                        href={teamProfileHash(selectedMatch.team2, selectedMatch.game)}
+                        className="flex flex-col items-center gap-2 min-w-0 transition-opacity hover:opacity-85"
+                      >
+                        <TeamMark logo={selectedMatch.team2Logo} name={selectedMatch.team2} size={48} />
+                        <span className="font-black text-sm sm:text-base break-words w-full">{selectedMatch.team2}</span>
+                      </a>
                     </div>
                   </div>
 
