@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
 import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type ValorantRosterPlayer } from '../data/valorantData';
 import { teamAccent } from '../data/teamAccents';
+import { crestUrlForTeam } from '../data/teamCrests';
 import {
   ArrowLeft,
   ArrowRight,
@@ -2324,7 +2325,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
             {gameTeams.length > 0 ? (
               <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
-                {gameTeams.map((team) => (
+                {gameTeams.map((team) => {
+                  // Curated crest first, then the same feed crest the team page uses,
+                  // and initials only when neither source has one.
+                  const crest = team.avatarUrl || crestUrlForTeam(team.name);
+                  return (
                   <div
                     key={team.id}
                     className="group relative overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
@@ -2352,9 +2357,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           className="absolute inset-0 rounded-full blur-lg opacity-70"
                           style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.3) 0%, rgba(245,158,11,0) 70%)' }}
                         />
-                        {team.avatarUrl ? (
+                        {crest ? (
                           <img
-                            src={team.avatarUrl}
+                            src={crest}
                             alt={team.name}
                             loading="lazy"
                             className="relative w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.06]"
@@ -2400,7 +2405,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       </div>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div className="riot-panel p-8 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
