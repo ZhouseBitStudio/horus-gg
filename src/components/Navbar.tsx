@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-[#070a10]/85 backdrop-blur-xl border-b border-white/[0.06]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="page-wrap h-16 flex items-center justify-between gap-4">
         {/* Brand */}
         <button
           onClick={() => onSelectSection('home')}
