@@ -25,6 +25,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { seriesScore } from '../utils/matchState';
 import { TOURNAMENTS_DATA, type TournamentRecord } from '../data/tournamentsData';
 import { TOURNAMENT_API_MAP } from '../data/tournamentApiMap';
 import { TournamentLiveDetail } from './TournamentLiveDetail';
@@ -2463,6 +2464,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           Number(!isOurRegion(a)) - Number(!isOurRegion(b));
 
         const liveList = filterList(matchCenter.live);
+        // Liveness is a fact about the whole match feed, not about the tab you
+        // happen to be on. When nothing is live in this game but something is
+        // live elsewhere, say where it is instead of reading as "nothing live".
+        const liveElsewhere = matchCenter.live.filter(
+          (m) => m.game !== gameFilter && isRealFixture(m)
+        );
+        const GAME_TITLE: Record<string, string> = { 'lol-pc': 'LoL PC', 'wild-rift': 'Wild Rift', valorant: 'VALORANT' };
         const upList = filterList(matchCenter.upcoming);
         const resList = filterList(matchCenter.results);
         const activeList = matchSubTab === 'live' ? liveList : matchSubTab === 'upcoming' ? upList : resList;
@@ -2501,9 +2509,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <TeamMark logo={m.team1Logo} name={m.team1} />
               </a>
               <div className="shrink-0 px-2 sm:px-3 text-center">
-                {m.score1 !== undefined && m.score2 !== undefined ? (
+                {seriesScore(m) ? (
                   <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
-                    {m.score1} <span style={{ color: 'var(--text-secondary)' }}>–</span> {m.score2}
+                    {seriesScore(m)!.a} <span style={{ color: 'var(--text-secondary)' }}>–</span> {seriesScore(m)!.b}
                   </span>
                 ) : (
                   <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
@@ -2572,7 +2580,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               {activeList.length === 0 && !livePreview && (
                 <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-secondary)' }}>
                   {matchSubTab === 'live'
-                    ? lang === 'ar'
+                    ? liveElsewhere.length > 0
+                      ? lang === 'ar'
+                        ? `مفيش ماتشات شغالة في ${GAME_TITLE[gameFilter]} — في ${liveElsewhere.length} مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`
+                        : `Nothing live in ${GAME_TITLE[gameFilter]} — ${liveElsewhere.length} live in ${GAME_TITLE[liveElsewhere[0].game] || ''}`
+                      : lang === 'ar'
                       ? 'مفيش ماتشات شغالة دلوقتي'
                       : 'No matches are live right now.'
                     : lang === 'ar'
