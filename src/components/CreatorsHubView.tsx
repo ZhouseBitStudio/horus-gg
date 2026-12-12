@@ -492,21 +492,25 @@ const TeamRosterPanel: React.FC<{
       ? roster
       : fallback.map((p) => ({ name: p.ign, role: p.role, image: undefined as string | undefined }));
 
-  // A team with no current side shows nothing where a roster would be: no empty
-  // state, no zero, no explanation.
-  if (list.length === 0) return null;
-
   return (
     <section data-team-tab="players" className="space-y-4">
       <h2 className="text-base font-extrabold text-[#f59e0b] flex items-center gap-2">
         <Users className="w-4 h-4" />
         <span>{lang === 'ar' ? 'تشكيلة اللاعبين' : 'Team Roster'}</span>
       </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        {list.map((player, idx) => (
-          <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} />
-        ))}
-      </div>
+      {list.length === 0 ? (
+        <div className="riot-panel p-5">
+          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {lang === 'ar' ? 'مفيش تشكيلة مسجلة للفريق ده لحد دلوقتي.' : 'No roster recorded for this team yet.'}
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {list.map((player, idx) => (
+            <PlayerCard key={`${player.name}-${idx}`} name={player.name} role={player.role} image={player.image} lang={lang} />
+          ))}
+        </div>
+      )}
     </section>
   );
 };
@@ -1163,7 +1167,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 </h1>
                 {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#f59e0b]" />}
                 {(() => {
-                  const historic = valorantTeamHistoric(activeProfile.name, gameFilter);
+                  const historic = valorantTeamHistoric(activeProfile.name);
                   if (!historic) return null;
                   return (
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
@@ -1311,6 +1315,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
             <div className="font-black text-base">{activeProfile.games.map((g) => (g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'VALORANT')).join(' • ')}</div>
           </div>
+          {/* A team with no linked channel gets no tile: nothing where there is no data. */}
+          {activeProfile.platforms.length > 0 && (
           <div className="rounded-2xl p-4 space-y-1.5"
             style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
@@ -1318,6 +1324,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
             <div className="font-black text-base">{activeProfile.platforms.length}</div>
           </div>
+          )}
           <div className="rounded-2xl p-4 space-y-1.5"
             style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
@@ -1325,16 +1332,16 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
             <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || 'Global'}</div>
           </div>
-          {activeProfile.kind !== 'creator' && (
+          {/* Same rule for titles: a team with no recorded win shows no tile, so the
+              page never prints a zero or a dash where the number should be. */}
+          {activeProfile.kind !== 'creator' && teamWins.length > 0 && (
           <div className="rounded-2xl p-4 space-y-1.5"
             style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الألقاب' : 'Titles'}
             </div>
-            {/* A team with no recorded win gets a neutral dash, not a zero that
-                reads like a missing number. */}
             <div className="font-display font-black text-lg tabular-nums">
-              {teamWins.length > 0 ? teamWins.length : '—'}
+              {teamWins.length}
             </div>
           </div>
           )}
@@ -2304,32 +2311,51 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </h2>
             </div>
             {gameTeams.length > 0 ? (
-              <div className="riot-panel divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
                 {gameTeams.map((team) => (
                   <div
                     key={team.id}
-                    className="px-4 py-3.5 min-h-[56px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors"
+                    className="group relative overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
+                    style={{
+                      background: 'linear-gradient(158deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.012) 58%, rgba(245,158,11,0.055) 100%)',
+                      border: '1px solid var(--border-subtle)',
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 32px -24px rgba(0,0,0,0.9)',
+                    }}
                   >
+                    {/* One gold hairline instead of a frame, so the tile reads as a
+                        surface rather than a box. */}
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-8 top-0 h-[2px] rounded-full"
+                      style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0) 0%, rgba(245,158,11,0.7) 50%, rgba(245,158,11,0) 100%)' }}
+                    />
                     <button
                       type="button"
                       onClick={() => openTeamOrCreator(team.name, team.avatarUrl)}
-                      className="flex items-center gap-3.5 text-start cursor-pointer group min-w-0 flex-1"
+                      className="flex flex-col items-start gap-3 text-start cursor-pointer min-w-0"
                     >
-                      {team.avatarUrl ? (
-                        <img
-                          src={team.avatarUrl}
-                          alt={team.name}
-                          loading="lazy"
-                          className="w-10 h-10 rounded-lg object-cover shrink-0"
+                      <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
+                        <span
+                          aria-hidden
+                          className="absolute inset-0 rounded-full blur-lg opacity-70"
+                          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.3) 0%, rgba(245,158,11,0) 70%)' }}
                         />
-                      ) : (
-                        <div className="w-10 h-10 rounded-lg flex items-center justify-center font-display font-semibold text-sm shrink-0" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--brand-gold)' }}>
-                          {team.name.slice(0, 2).toUpperCase()}
-                        </div>
-                      )}
-                      <div className="min-w-0">
+                        {team.avatarUrl ? (
+                          <img
+                            src={team.avatarUrl}
+                            alt={team.name}
+                            loading="lazy"
+                            className="relative w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.06]"
+                          />
+                        ) : (
+                          <span className="relative font-display font-black text-lg" style={{ color: 'var(--brand-gold)' }}>
+                            {team.name.slice(0, 2).toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+                      <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-semibold text-sm group-hover:underline break-words">
+                          <span className="font-bold text-[13px] sm:text-sm leading-tight break-words transition-colors group-hover:text-[#f5b942]">
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -2339,28 +2365,28 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="text-[12px] break-words" style={{ color: 'var(--text-secondary)' }}>
-                          {countryLabel(team.country, lang)} • {lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn}
+                        <div className="text-[11px] sm:text-[12px] leading-snug break-words" style={{ color: 'var(--text-secondary)' }}>
+                          {[countryLabel(team.country, lang), lang === 'ar' ? team.roleBadgeAr : team.roleBadgeEn].filter(Boolean).join(' · ')}
                         </div>
                       </div>
                     </button>
-
-                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                      {team.platforms.map((p, idx) => (
-                        <a
-                          key={idx}
-                          href={p.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${team.name} — ${p.platform}`}
-                          className="px-3 py-1.5 min-h-[36px] rounded-lg border text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-white/5 transition-colors"
-                          style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-                        >
-                          {getPlatformIcon(p.platform)}
-                          <span>{p.platform}</span>
-                        </a>
-                      ))}
-                    </div>
+                    {team.platforms.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 mt-auto">
+                        {team.platforms.map((p, idx) => (
+                          <a
+                            key={idx}
+                            href={p.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${team.name} — ${p.platform}`}
+                            className="w-8 h-8 rounded-lg inline-flex items-center justify-center opacity-70 hover:opacity-100 hover:bg-white/5 transition"
+                            style={{ border: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}
+                          >
+                            {getPlatformIcon(p.platform)}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
