@@ -315,6 +315,10 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
     // results are optional
   }
 
+  // Last line of defence: the LoL feed and the stored map both hand out http, and
+  // a team without a GRID id never reached the normalisation above.
+  if (out.logo) out.logo = out.logo.replace(/^http:\/\//i, 'https://');
+
   return jsonResponse(out, 'public, s-maxage=600, stale-while-revalidate=1800');
 }
 
