@@ -358,28 +358,54 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       <div className="page-wrap space-y-10">
         {/* 1.5. Selected Game & Live Status Strip (Single Flat Row) */}
         <section
-          className="riot-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+          className="riot-panel px-3 py-2 sm:px-4 sm:py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"
           aria-label={lang === 'ar' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
         >
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
             <span className="eyebrow-label uppercase" style={{ color: 'var(--brand-gold)' }}>
               {lang === 'ar' ? 'حالة اليوم' : 'TODAY'}
             </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-500" />
-              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباشر الآن:' : 'Live:'}</span>
-              <span className="font-display font-semibold">{matchCenter.live.length}</span>
-            </span>
-            <span style={{ color: 'var(--border-subtle)' }}>|</span>
-            <span className="inline-flex items-center gap-2">
-              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباريات اليوم القادمة:' : 'Upcoming today:'}</span>
-              <span className="font-display font-semibold">{matchCenter.upcoming.filter((m) => m.isToday).length}</span>
-            </span>
-            <span style={{ color: 'var(--border-subtle)' }}>|</span>
-            <span className="inline-flex items-center gap-2">
-              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'النتائج المسجلة:' : 'Results:'}</span>
-              <span className="font-display font-semibold">{matchCenter.results.length}</span>
-            </span>
+            {(() => {
+              const liveCount = matchCenter.live.length;
+              const todayCount = matchCenter.upcoming.filter((m) => m.isToday).length;
+              const resultsCount = matchCenter.results.length;
+              const quiet = liveCount === 0 && todayCount === 0;
+              return (
+                <>
+                  {liveCount > 0 ? (
+                    <span className="inline-flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-red-500" />
+                      <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباشر الآن' : 'Live now'}</span>
+                      <span className="font-display font-semibold tabular-nums">{liveCount}</span>
+                    </span>
+                  ) : (
+                    <span style={{ color: 'var(--text-secondary)' }}>
+                      {quiet
+                        ? lang === 'ar'
+                          ? 'مفيش ماتشات مباشرة أو قادمة النهاردة'
+                          : 'Nothing live or upcoming today'
+                        : lang === 'ar'
+                        ? `${todayCount} مباريات النهاردة`
+                        : `${todayCount} today`}
+                    </span>
+                  )}
+                  {liveCount > 0 && todayCount > 0 && (
+                    <span className="inline-flex items-center gap-2">
+                      <span style={{ color: 'var(--border-subtle)' }}>|</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'مباريات النهاردة' : 'Today'}</span>
+                      <span className="font-display font-semibold tabular-nums">{todayCount}</span>
+                    </span>
+                  )}
+                  {resultsCount > 0 && (
+                    <span className="inline-flex items-center gap-2">
+                      <span style={{ color: 'var(--border-subtle)' }}>|</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'نتائج مسجلة' : 'Results'}</span>
+                      <span className="font-display font-semibold tabular-nums">{resultsCount}</span>
+                    </span>
+                  )}
+                </>
+              );
+            })()}
           </div>
           <div className="flex items-center gap-3 text-xs font-semibold">
             <a
@@ -388,7 +414,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate('matches');
               }}
-              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              className="min-h-[36px] sm:min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
               style={{ color: 'var(--accent-blue)' }}
             >
               <span>{lang === 'ar' ? 'مباريات اليوم' : 'Matches'}</span>
@@ -400,7 +426,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 e.preventDefault();
                 onNavigate('esports');
               }}
-              className="min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
+              className="min-h-[36px] sm:min-h-[44px] inline-flex items-center gap-1.5 hover:underline"
               style={{ color: 'var(--accent-blue)' }}
             >
               <span>{lang === 'ar' ? 'البطولات' : 'Tournaments'}</span>
@@ -426,14 +452,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           ) : homeSpotlight.length ? (
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {homeSpotlight.slice(0, 3).map((m) => (
-                <div key={m.id} className="py-3 grid grid-cols-[56px_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
-                  <span className={`w-14 shrink-0 text-center text-[10px] font-extrabold ${m.status === 'live' ? 'text-red-400' : ''}`} style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}>
+                <div key={m.id} className="py-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:grid-cols-[56px_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                  <span className={`hidden sm:block w-14 shrink-0 text-center text-[10px] font-extrabold ${m.status === 'live' ? 'text-red-400' : ''}`} style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}>
                     {m.status === 'live' ? 'LIVE' : splitTimeLabel(m.timeLabel).time}
                   </span>
                   <a href={teamProfileHash(m.team1, m.game)} className="flex min-w-0 items-center justify-end gap-1.5 text-end text-xs sm:text-sm font-bold" title={m.team1}><span className="min-w-0 truncate">{m.team1}</span><CrestTile logo={m.team1Logo} name={m.team1} size={30} /></a>
-                  <bdi dir="ltr" className="shrink-0 px-1 text-xs sm:text-sm font-extrabold tabular-nums" style={{ color: m.status === 'live' ? '#f87171' : 'var(--text-secondary)' }}>
-                    {m.status === 'upcoming' ? (lang === 'ar' ? 'ضد' : 'VS') : (() => { const score = seriesScore(m); return `${score?.a ?? '0'} – ${score?.b ?? '0'}`; })()}
-                  </bdi>
+                  <span className="flex shrink-0 flex-col items-center gap-0.5 px-1">
+                    <span dir="ltr" className={`sm:hidden text-[10px] font-extrabold leading-none ${m.status === 'live' ? 'text-red-400' : ''}`} style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}>
+                      {m.status === 'live' ? 'LIVE' : splitTimeLabel(m.timeLabel).time}
+                    </span>
+                    <bdi dir="ltr" className="text-xs sm:text-sm font-extrabold tabular-nums" style={{ color: m.status === 'live' ? '#f87171' : 'var(--text-secondary)' }}>
+                      {m.status === 'upcoming' ? (lang === 'ar' ? 'ضد' : 'VS') : (() => { const score = seriesScore(m); return `${score?.a ?? '0'} – ${score?.b ?? '0'}`; })()}
+                    </bdi>
+                  </span>
                   <a href={teamProfileHash(m.team2, m.game)} className="flex min-w-0 items-center gap-1.5 text-start text-xs sm:text-sm font-bold" title={m.team2}><CrestTile logo={m.team2Logo} name={m.team2} size={30} /><span className="min-w-0 truncate">{m.team2}</span></a>
                 </div>
               ))}
