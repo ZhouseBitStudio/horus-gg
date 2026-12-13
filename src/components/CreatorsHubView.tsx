@@ -2009,6 +2009,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         // The list stands on its own now: a tournament's detail only appears when
         // its own route is open, never as a side panel that bloats the list.
         const activeTournament = TOURNAMENTS_DATA.find((t) => t.game === activeGame && t.id === selectedTournamentId) || null;
+        const activeIsWorlds = Boolean(activeTournament && /worlds|world championship/i.test(activeTournament.nameEn));
+        const tournamentBrand: BrandMarkName = activeGame === 'lol-pc' ? 'lol-pc' : activeGame === 'valorant' ? 'valorant' : 'wild-rift';
 
         const editionMatches = activeTournament?.matches || [];
 
@@ -2030,9 +2032,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <span>{gameTournaments.length}</span>
                 </div>
 
-                <div
-                  className={`${activeTournament ? 'max-h-[340px] lg:max-h-[640px] overflow-y-auto' : ''} grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 p-4`}
-                >
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 p-3 sm:gap-4 sm:p-5">
                   {gameTournaments.map((series) => {
                     const t = series.latest;
                     const isSelected = Boolean(activeTournament && getTournamentSeriesKey(activeTournament) === series.key);
@@ -2040,47 +2040,57 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     return (
                       <div
                         key={series.key}
-                        className="group w-full min-h-[124px] p-4 text-start border-b transition-colors hover:bg-[var(--bg-elevated)]"
+                        className="group relative flex min-h-[208px] min-w-0 flex-col overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5"
                         style={{
-                          backgroundColor: isSelected ? 'var(--bg-elevated)' : 'transparent',
-                          borderColor: 'var(--border-subtle)',
-                          borderInlineStart: isSelected ? `3px solid ${gameColor}` : '3px solid transparent',
+                          background: isSelected
+                            ? `linear-gradient(145deg, ${gameColor}22, var(--bg-surface) 62%)`
+                            : 'linear-gradient(145deg, var(--bg-elevated), var(--bg-surface) 72%)',
+                          border: `1px solid ${isSelected ? `${gameColor}88` : 'var(--border-subtle)'}`,
+                          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 30px -24px rgba(0,0,0,0.85)',
                         }}
                       >
+                        <span aria-hidden className="absolute inset-x-8 top-0 h-[2px] rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${gameColor}, transparent)` }} />
                         <div className="flex items-start justify-between gap-3">
-                          <button type="button" onClick={() => selectTournament(t.id)} aria-pressed={isSelected} className="min-w-0 flex-1 text-start cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-                            <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
-                              <span style={{ color: gameColor }}>{t.year}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{t.scope === 'global' ? (lang === 'ar' ? 'بطولة عالمية' : 'Global') : t.scope === 'mena' ? 'MENA' : (lang === 'ar' ? 'دوري إقليمي' : 'Regional league')}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{lang === 'ar' ? `${series.editions.length} نسخة` : `${series.editions.length} editions`}</span>
-                            </div>
-                            <div className="font-display text-lg font-bold leading-snug">{stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}</div>
-                            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                              <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'آخر بطل' : 'Latest champion'}</span>
-                              <span className="font-semibold">{t.winner}</span>
-                              {t.score && <bdi dir="ltr" className="font-mono-code text-xs" style={{ color: 'var(--text-secondary)' }}>{t.score}</bdi>}
-                            </div>
+                          <button type="button" onClick={() => selectTournament(t.id)} aria-pressed={isSelected} className="flex min-w-0 flex-1 items-center gap-3 text-start cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ outlineColor: gameColor }}>
+                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl p-2" style={{ backgroundColor: `${gameColor}18`, boxShadow: `inset 0 0 0 1px ${gameColor}44` }}>
+                              <BrandMark brand={tournamentBrand} className="h-full w-full" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="mb-1 flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                                <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: `${gameColor}18`, color: gameColor }}>{t.year}</span>
+                                <span>{t.scope === 'global' ? (lang === 'ar' ? 'عالمية' : 'Global') : t.scope === 'mena' ? 'MENA' : (lang === 'ar' ? 'إقليمية' : 'Regional')}</span>
+                              </span>
+                              <span dir="auto" className="block font-display text-base sm:text-lg font-extrabold leading-snug break-words">{stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}</span>
+                            </span>
                           </button>
-                          <div className="flex shrink-0 items-center gap-2">
-                            {t.winnerLogo && <img src={t.winnerLogo} alt="" loading="lazy" decoding="async" className="h-9 w-9 object-contain" />}
-                            {onToggleSave && (
-                              <button
-                                type="button"
-                                aria-label={lang === 'ar' ? (isFav ? 'إزالة البطولة من المفضلة' : 'إضافة البطولة للمفضلة') : (isFav ? 'Remove tournament from favorites' : 'Add tournament to favorites')}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  const savedEditions = series.editions.filter((edition) => savedIds.includes(edition.id));
-                                  if (savedEditions.length > 0) savedEditions.forEach((edition) => onToggleSave(edition.id));
-                                  else onToggleSave(t.id);
-                                }}
-                                className="rounded-full p-2 hover:bg-[var(--bg-muted)] cursor-pointer"
-                              >
-                                <Heart className={`h-4 w-4 ${isFav ? 'fill-current text-red-500' : 'text-[var(--text-secondary)]'}`} />
-                              </button>
-                            )}
+                          {onToggleSave && (
+                            <button
+                              type="button"
+                              aria-label={lang === 'ar' ? (isFav ? 'إزالة البطولة من المفضلة' : 'إضافة البطولة للمفضلة') : (isFav ? 'Remove tournament from favorites' : 'Add tournament to favorites')}
+                              aria-pressed={isFav}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                const savedEditions = series.editions.filter((edition) => savedIds.includes(edition.id));
+                                if (savedEditions.length > 0) savedEditions.forEach((edition) => onToggleSave(edition.id));
+                                else onToggleSave(t.id);
+                              }}
+                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-muted)] cursor-pointer"
+                              style={{ color: isFav ? '#ef4444' : 'var(--text-secondary)' }}
+                            >
+                              <Heart className={`h-4 w-4 ${isFav ? 'fill-current' : ''}`} />
+                            </button>
+                          )}
+                        </div>
+                        <div className="mt-auto flex min-w-0 items-center gap-3 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                          <TeamMark logo={t.winnerLogo} name={t.winner} size={36} />
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'آخر بطل' : 'Latest champion'}</div>
+                            <div className="truncate text-sm font-bold">{t.winner}</div>
                           </div>
+                          {t.score && <bdi dir="ltr" className="shrink-0 rounded-lg px-2 py-1 font-mono-code text-xs font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>{t.score}</bdi>}
+                          <span className="shrink-0 rounded-full px-2 py-1 text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
+                            {lang === 'ar' ? `${series.editions.length} نسخة` : `${series.editions.length} editions`}
+                          </span>
                         </div>
                       </div>
                     );
@@ -2154,7 +2164,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         )}
                       </button>
 
-                      <div className="space-y-1">
+                      <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
                           <span className="font-bold uppercase" style={{ color: gameColor }}>
                             {activeTournament.game === 'lol-pc' ? 'LoL PC' : activeTournament.game === 'valorant' ? 'Valorant' : 'Wild Rift'}
@@ -2165,7 +2175,18 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {activeTournament.location}
                           </span>
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-black leading-snug">
+                        {activeIsWorlds && activeTournament.year === '2025' && (
+                          <a href="https://lolesports.com/en-gb/news/worlds-2025-ticket-sales" target="_blank" rel="noreferrer" aria-label="Worlds 2025 official event page" className="mb-3 block w-fit overflow-hidden rounded-xl ring-1 ring-white/10">
+                            <img
+                              src="https://cdn.sanity.io/images/dsfx7636/news_live/5acc6d8e824f7ca76b4b9cf1f4b5e3b064916d1f-1920x1080.jpg?w=640&fit=crop&auto=format&q=80"
+                              alt="Worlds 2025 — League of Legends World Championship"
+                              loading="lazy"
+                              decoding="async"
+                              className="h-[72px] w-32 sm:h-[90px] sm:w-40 object-cover object-center transition-transform hover:scale-[1.03]"
+                            />
+                          </a>
+                        )}
+                        <h2 dir="auto" className="break-words text-xl sm:text-2xl font-black leading-snug">
                           {stripYearFromTitle(lang === 'ar' ? activeTournament.nameAr : activeTournament.nameEn)}
                         </h2>
                         <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#38bdf8]">
