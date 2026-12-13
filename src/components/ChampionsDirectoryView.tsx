@@ -6,13 +6,11 @@ import {
   Bookmark,
   BookOpen,
   Calendar,
-  ExternalLink,
   Heart,
   History,
   Loader2,
   Package,
   Palette,
-  Play,
   Search,
   ShieldAlert,
   Sparkles,
@@ -51,6 +49,7 @@ const ItemsEncyclopediaTab = lazy(() =>
   import('./ItemsEncyclopediaTab').then((m) => ({ default: m.ItemsEncyclopediaTab }))
 );
 import { LazyYouTubePlayer } from './LazyYouTubePlayer';
+import { BrandMark } from './GameBrandIcon';
 
 interface ChampionsDirectoryViewProps {
   game: 'wild-rift' | 'lol-pc';
@@ -546,7 +545,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 className="px-4 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90"
                 style={{ backgroundColor: accent, color: '#06080d' }}
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
+                <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                 <span>{lang === 'ar' ? 'فيديو الشرح' : 'Video Guide'}</span>
               </button>
             </div>
@@ -1090,7 +1089,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     className="px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
                     style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#0ac8b9]" />
+                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                     <span>{lang === 'ar' ? `بحث: قصة ${activeChamp.name} بالعربي` : 'Search Arabic Lore'}</span>
                   </a>
                   <a
@@ -1100,7 +1099,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     className="px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
                     style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#38bdf8]" />
+                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                     <span>{lang === 'ar' ? `بحث: ${activeChamp.id} Lore EN` : `Search ${activeChamp.id} Lore EN`}</span>
                   </a>
                 </div>
@@ -1109,7 +1108,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               <section id="champ-video-section" className="riot-panel p-6 space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <h2 className="text-base font-black flex items-center gap-2" style={{ color: accent }}>
-                    <Play className="w-4 h-4 fill-current" />
+                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                     <span>
                       {lang === 'ar'
                         ? `فيديوهات شرح ${activeChamp.name}`
@@ -1126,7 +1125,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5"
                       style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                       <span>{lang === 'ar' ? 'بحث يوتيوب عربي' : 'YouTube AR'}</span>
                     </a>
                     <a
@@ -1138,7 +1137,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5"
                       style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                       <span>{lang === 'ar' ? 'بحث يوتيوب إنجليزي' : 'YouTube EN'}</span>
                     </a>
                   </div>

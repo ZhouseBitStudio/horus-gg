@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, Coins, ExternalLink, GitBranch, LayoutGrid, List, Play, Search, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Coins, GitBranch, LayoutGrid, List, Search, Users, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import { WILD_RIFT_ITEMS_DB, type WildRiftItemMeta } from '../data/wildRiftItems';
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
@@ -7,6 +7,7 @@ import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
+import { BrandMark } from './GameBrandIcon';
 
 // --- Item description rendering -------------------------------------------
 // Values are coloured the way the game's own tooltips colour them: one colour
@@ -1138,7 +1139,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               className="flex-1 py-3 px-5 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
               style={{ backgroundColor: accent, color: '#010a13' }}
             >
-              <Play className="w-4 h-4 fill-current" />
+              <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
               <span>{lang === 'ar' ? 'فيديو شرح الأداة بالعربي' : 'Arabic Item Guide'}</span>
             </a>
             <a
@@ -1150,7 +1151,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               className="py-3 px-5 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5"
               style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
             >
-              <ExternalLink className="w-4 h-4" />
+              <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
               <span>{lang === 'ar' ? 'شرح EN' : 'EN Guide'}</span>
             </a>
           </div>
