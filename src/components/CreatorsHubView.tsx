@@ -62,6 +62,7 @@ function safeDecodeSegment(value: string): string {
 // both read, and every team gets one size and one radius.
 const TeamMark: React.FC<{ logo?: string; name: string; size?: number }> = ({ logo, name, size = 32 }) => {
   const [failed, setFailed] = React.useState(false);
+  const resolvedLogo = logo || crestUrlForTeam(name);
   const initials = (name || '')
     .replace(/[^\p{L}\p{N} ]+/gu, ' ')
     .trim()
@@ -70,7 +71,7 @@ const TeamMark: React.FC<{ logo?: string; name: string; size?: number }> = ({ lo
     .map((w) => w[0] || '')
     .join('')
     .toUpperCase();
-  const showLogo = Boolean(logo) && !failed;
+  const showLogo = Boolean(resolvedLogo) && !failed;
   return (
     <span
       className="shrink-0 inline-flex items-center justify-center overflow-hidden"
@@ -87,7 +88,7 @@ const TeamMark: React.FC<{ logo?: string; name: string; size?: number }> = ({ lo
         <img
           loading="lazy"
           decoding="async"
-          src={logo}
+          src={resolvedLogo}
           alt={name}
           className="w-full h-full object-contain"
           // A pure white crest would vanish on a light tile, so every logo keeps
@@ -2665,7 +2666,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <TeamMark logo={m.team1Logo} name={m.team1} />
               </a>
               <div className="shrink-0 px-2 sm:px-3 text-center">
-                {seriesScore(m) ? (
+                {m.status === 'upcoming' ? (
+                  <span className="font-bold text-sm" style={{ color: 'var(--text-secondary)' }}>·</span>
+                ) : seriesScore(m) ? (
                   <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
                     {seriesScore(m)!.a} <span style={{ color: 'var(--text-secondary)' }}>–</span> {seriesScore(m)!.b}
                   </span>
@@ -2673,6 +2676,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <span className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? 'النتيجة مش مسجلة' : 'No score recorded'}
                   </span>
+                ) : m.status === 'live' ? (
+                  <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">0 <span style={{ color: 'var(--text-secondary)' }}>–</span> 0</span>
                 ) : (
                   <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
                     {lang === 'ar' ? 'ضد' : 'vs'}

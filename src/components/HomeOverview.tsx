@@ -23,6 +23,7 @@ function splitTimeLabel(label: string): { date: string; time: string } {
 
 import { getItemIcon } from '../data/cdn';
 import { crestUrlForTeam } from '../data/teamCrests';
+import { GRID_MARK } from './gridMark';
 import { seriesScore } from '../utils/matchState';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
@@ -44,6 +45,7 @@ import type { SearchSuggestion } from './GlobalSearchView';
 // both read, and every team gets one size and one radius.
 const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ logo, name, size = 32 }) => {
   const [failed, setFailed] = React.useState(false);
+  const resolvedLogo = logo || crestUrlForTeam(name);
   const initials =
     (name || '')
       .replace(/[^\p{L}\p{N} ]+/gu, ' ')
@@ -53,7 +55,7 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
       .map((w) => w[0] || '')
       .join('')
       .toUpperCase() || '?';
-  const showLogo = Boolean(logo) && !failed;
+  const showLogo = Boolean(resolvedLogo) && !failed;
   return (
     <span
       className="shrink-0 inline-flex items-center justify-center overflow-hidden"
@@ -70,7 +72,7 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
         <img
           loading="lazy"
           decoding="async"
-          src={logo}
+          src={resolvedLogo}
           alt={name}
           className="w-full h-full object-contain"
           // A pure white crest would vanish on a light tile, so every logo keeps
@@ -414,24 +416,30 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
               {spotlightMode === 'live'
                 ? (lang === 'ar' ? 'مباريات مباشرة الآن' : 'Live right now')
-                : (lang === 'ar' ? 'أقرب المباريات القادمة' : 'Next matches')}
+                : (lang === 'ar' ? 'المباريات القادمة' : 'Upcoming matches')}
             </h2>
             <button type="button" onClick={() => onNavigate('matches')} className="min-h-[44px] text-xs sm:text-sm font-bold text-[#f59e0b] hover:underline">
               {lang === 'ar' ? 'كل المباريات ←' : 'All matches →'}
             </button>
           </div>
+          <a href="https://grid.gg/riot-open-access/" target="_blank" rel="noreferrer" dir="ltr" className="inline-flex items-center gap-1.5 text-[11px] leading-5 opacity-75 hover:opacity-100" aria-label="Esports data powered by GRID">
+            <img src={GRID_MARK} alt="GRID" className="h-3.5 w-auto" loading="lazy" />
+            <span>Esports data powered by GRID</span>
+          </a>
           {!matchesLoaded ? (
             <p className="py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'جارٍ تحميل المباريات…' : 'Loading matches…'}</p>
           ) : homeSpotlight.length ? (
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {homeSpotlight.slice(0, 3).map((m) => (
-                <div key={m.id} className="py-3 flex items-center gap-3">
+                <div key={m.id} className="py-3 grid grid-cols-[56px_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
                   <span className={`w-14 shrink-0 text-center text-[10px] font-extrabold ${m.status === 'live' ? 'text-red-400' : ''}`} style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}>
                     {m.status === 'live' ? 'LIVE' : splitTimeLabel(m.timeLabel).time}
                   </span>
-                  <a href={teamProfileHash(m.team1, m.game)} className="flex-1 min-w-0 text-end truncate text-sm font-bold">{m.team1}</a>
-                  <span className="shrink-0 text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>{seriesScore(m) ? `${seriesScore(m)!.a} - ${seriesScore(m)!.b}` : (lang === 'ar' ? 'ضد' : 'VS')}</span>
-                  <a href={teamProfileHash(m.team2, m.game)} className="flex-1 min-w-0 truncate text-sm font-bold">{m.team2}</a>
+                  <a href={teamProfileHash(m.team1, m.game)} className="flex min-w-0 items-center justify-end gap-1.5 text-end text-xs sm:text-sm font-bold" title={m.team1}><span className="min-w-0 truncate">{m.team1}</span><CrestTile logo={m.team1Logo} name={m.team1} size={30} /></a>
+                  <bdi dir="ltr" className="shrink-0 px-1 text-xs sm:text-sm font-extrabold tabular-nums" style={{ color: m.status === 'live' ? '#f87171' : 'var(--text-secondary)' }}>
+                    {m.status === 'upcoming' ? '·' : (() => { const score = seriesScore(m); return `${score?.a ?? '0'} – ${score?.b ?? '0'}`; })()}
+                  </bdi>
+                  <a href={teamProfileHash(m.team2, m.game)} className="flex min-w-0 items-center gap-1.5 text-start text-xs sm:text-sm font-bold" title={m.team2}><CrestTile logo={m.team2Logo} name={m.team2} size={30} /><span className="min-w-0 truncate">{m.team2}</span></a>
                 </div>
               ))}
             </div>

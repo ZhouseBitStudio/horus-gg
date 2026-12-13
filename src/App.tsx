@@ -1,5 +1,4 @@
 import { BRAND_MARK } from './components/brandMark';
-import { GRID_MARK } from './components/gridMark';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import type { SearchSuggestion } from './components/GlobalSearchView';
@@ -711,14 +710,20 @@ export function App() {
                   </p>
                   <p>
                     {lang === 'ar'
-                      ? 'HORUS GG غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما. الإشعارات الكاملة الخاصة بهذه الجهات موجودة في تذييل كل صفحة.'
-                      : 'HORUS GG is not affiliated with, endorsed, or sponsored by Riot Games or GRID. The full notices for those third parties are in the footer of every page.'}
+                      ? 'HORUS GG غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما. الإشعارات القانونية الكاملة موجودة في هذه الصفحة.'
+                      : 'HORUS GG is not affiliated with, endorsed, or sponsored by Riot Games or GRID. The full third-party legal notices are on this page.'}
                   </p>
                   <p>
                     {lang === 'ar'
                       ? 'الصور الشخصية للاعبين مصدرها صفحات الفرق الرسمية في Riot Games، وTHESPIKE.GG، وLiquipedia، ومواقع الفرق. كل صورة محفوظ مصدرها مع بيانات اللاعب.'
                       : "Player portraits come from the official Riot Games team pages, THESPIKE.GG, Liquipedia and team sites. Each portrait's source is kept with the player's record."}
                   </p>
+                  <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>{lang === 'ar' ? 'إشعارات الجهات الخارجية' : 'Third-party notices'}</h3>
+                    <p dir="ltr">HORUS GG was created under Riot Games&apos; &quot;Legal Jibber Jabber&quot; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+                    <p dir="ltr">HORUS GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+                    <p dir="ltr">HORUS GG and any product on it are not endorsed or sponsored by Riot Games or GRID.</p>
+                  </div>
                 </div>
               )}
             </div>
@@ -953,20 +958,6 @@ export function App() {
           </div>
           <div className="pt-4 border-t space-y-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
             <div>HORUS GG © 2026</div>
-            {/* Legal notices stay in English on both languages: the wording is the
-                exact required text, so it is not translated. Footer only. */}
-            <div className="space-y-1.5 text-[10px] leading-snug text-center sm:text-start" dir="ltr">
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
-                <span className="inline-flex items-center gap-1.5">
-                  <img src={GRID_MARK} alt="GRID" className="h-4 w-auto opacity-70 shrink-0" draggable={false} />
-                  <span>Official Riot Esports Data powered by GRID</span>
-                </span>
-                <span aria-hidden="true" className="opacity-40">·</span>
-                <span>HORUS GG and any product on it are not endorsed or sponsored by Riot Games or GRID.</span>
-              </div>
-              <p>HORUS GG was created under Riot Games&apos; &quot;Legal Jibber Jabber&quot; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
-              <p>HORUS GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
-            </div>
             <div className="flex justify-center">
               <button
                 type="button"
