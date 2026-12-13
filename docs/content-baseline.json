@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "dd54ebf655f4ba2ac15b8a6f682a446b51478e6f",
+  "generatedFromCommit": "74bc160b8d8ee5d1f530e1d407d61e4e2f325a62",
   "counts": {
     "dataFiles": 24,
     "tournaments": 70,
@@ -22,7 +22,7 @@
     "championHistoryEntries": 30,
     "valorantHistoryEntries": 8,
     "curatedValorantTeamRosters": 23,
-    "curatedTeamCrests": 22,
+    "curatedTeamCrests": 29,
     "smokeRoutes": 19,
     "publicFiles": 550,
     "publicImages": 548,
@@ -77,7 +77,7 @@
     },
     "historicTeams": {},
     "teamCrests": {
-      "TEAM_CREST_URLS": 22
+      "TEAM_CREST_URLS": 29
     }
   },
   "smokeRoutes": [
@@ -115,7 +115,7 @@
     "src/data/patchHistoryData.ts": "9540dabc36e404ba263c148e7d2af1078771afcfad2e59f268e4ffa50b1f9dc1",
     "src/data/spellsData.ts": "03979c3c40069f6b6bcd550f73a2989f4933965a6067bf7268697ba32eef00b3",
     "src/data/teamAccents.ts": "7359dd76fdf3ed088c95f210e73d7bcda6a6d1fd096fc41e7840016f96b95566",
-    "src/data/teamCrests.ts": "f68caa1764d546def1cea11bb8d61979b6e539e1d5d33559f6365d532c542c16",
+    "src/data/teamCrests.ts": "2a9ffc3697f629ecd5abc00b20a0fdf90f28712a87233ab30dbd6c53e156eb78",
     "src/data/tournamentApiMap.ts": "ebd45816661d585956a2d6e45320df8c4c59a4af347e0d582edf119227c568a5",
     "src/data/tournamentsData.ts": "a3290d78453a83957c615b6278ee4ba0422abd6ef54d3e39640f8a6758e33cbe",
     "src/data/valorantData.ts": "53fbc675b4c4e4f8d951aae06c92d7a447b492e219b38bb55fcf2bb59bd7059a",

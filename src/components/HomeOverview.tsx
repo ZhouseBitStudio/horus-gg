@@ -11,7 +11,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-// A match label reads "Jan 15, 2027, 06:00 PM EET" or "Dec 12, 10:00 AM EET".
+// Match labels use the Cairo time zone (whose UTC offset changes seasonally).
 // Left to wrap on its own in a narrow column it breaks at every space and ends
 // up four short lines, so the date and the time are split deliberately and each
 // half is kept on one line.

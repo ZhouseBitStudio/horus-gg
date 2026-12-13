@@ -8,10 +8,10 @@
     "build": "npm run check:types && vite build",
     "deploy": "npm run build && npx wrangler deploy",
     "cf:dev": "npm run build && npx wrangler dev",
-    "lint": "oxlint src scripts",
+    "lint": "oxlint src scripts worker",
     "check:content": "node scripts/content-guard.mjs",
     "preview": "vite preview",
-    "check:types": "tsc --noEmit -p tsconfig.app.json",
+    "check:types": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json",
     "check:render": "node scripts/smoke.mjs"
   },
   "dependencies": {

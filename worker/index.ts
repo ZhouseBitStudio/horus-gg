@@ -12,6 +12,14 @@ interface Env {
   GRID_API_KEY?: string;
 }
 
+type CloudflareFetchInit = RequestInit & {
+  cf?: { cacheEverything?: boolean; cacheTtl?: number };
+};
+
+function workerFetch(input: RequestInfo | URL, init: CloudflareFetchInit): Promise<Response> {
+  return fetch(input, init as RequestInit);
+}
+
 const lolEsportsHeaders = (env: Env): HeadersInit | null =>
   env.LOL_ESPORTS_API_KEY ? { 'x-api-key': env.LOL_ESPORTS_API_KEY } : null;
 
@@ -203,7 +211,7 @@ async function handleMatchVods(url: URL, env: Env): Promise<Response> {
     const verified = await Promise.all(
       candidates.map(async (c) => {
         try {
-          const probe = await fetch(
+          const probe = await workerFetch(
             `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${c.videoId}`)}&format=json`,
             { cf: { cacheEverything: true, cacheTtl: 86400 }, signal: AbortSignal.timeout(4000) }
           );
@@ -246,7 +254,7 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
 
   if (lolHeaders) {
     try {
-      const teamsRes = await fetch('https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US', {
+      const teamsRes = await workerFetch('https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US', {
         headers: lolHeaders,
         cf: { cacheEverything: true, cacheTtl: 3600 },
         signal: AbortSignal.timeout(6000),
@@ -453,21 +461,53 @@ async function gridTeamCrest(env: Env, name: string): Promise<string | undefined
 
 async function gridSeriesScore(env: Env, seriesId: string): Promise<{ teams: Array<{ name: string; score: number }> } | null> {
   if (!/^[A-Za-z0-9_-]{1,80}$/.test(seriesId)) return null;
+  const state = await gridSeriesStateData<{ finished?: boolean; teams?: Array<{ name?: string; score?: number }> }>(
+    env,
+    seriesId,
+    'finished teams{name score}',
+    3600,
+    (state) => Boolean(state.finished),
+  );
+  if (!state?.finished || !state.teams) return null;
+  return { teams: state.teams.filter((t) => t.name).map((t) => ({ name: t.name as string, score: Number(t.score || 0) })) };
+}
+
+async function gridSeriesStateData<T>(
+  env: Env,
+  seriesId: string,
+  fields: string,
+  ttl: number,
+  cacheWhen: (state: T) => boolean = () => true,
+): Promise<T | null> {
   const key = env.GRID_API_KEY;
   if (!key) return null;
+  const cache = (caches as unknown as { default?: Cache }).default;
+  const cacheKey = new Request(`https://grid-state.horus-gg.internal/${encodeURIComponent(seriesId)}/${encodeURIComponent(fields)}`);
+  try {
+    const cached = await cache?.match(cacheKey);
+    if (cached) return (await cached.json()) as T;
+  } catch {
+    // Cache is best effort; GRID remains the source of truth.
+  }
   try {
     const res = await fetch('https://api-op.grid.gg/live-data-feed/series-state/graphql', {
       method: 'POST',
       headers: { 'x-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ query: `query{seriesState(id:${graphQLString(seriesId)}){finished teams{name score}}}` }),
-      cf: { cacheEverything: true, cacheTtl: 3600 },
+      body: JSON.stringify({ query: `query{seriesState(id:${graphQLString(seriesId)}){${fields}}}` }),
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return null;
-    const json = (await res.json()) as { data?: { seriesState?: { finished?: boolean; teams?: Array<{ name?: string; score?: number }> } } };
-    const state = json?.data?.seriesState;
-    if (!state?.finished || !state.teams) return null;
-    return { teams: state.teams.filter((t) => t.name).map((t) => ({ name: t.name as string, score: Number(t.score || 0) })) };
+    const json = (await res.json()) as { data?: { seriesState?: T }; errors?: unknown };
+    const state = json.errors ? null : json.data?.seriesState || null;
+    if (!state) return null;
+    if (cacheWhen(state)) {
+      try {
+        await cache?.put(cacheKey, new Response(JSON.stringify(state), { headers: { 'Cache-Control': `max-age=${ttl}` } }));
+      } catch {
+        // Cache is best effort; do not fail data delivery if it is unavailable.
+      }
+    }
+    return state;
   } catch {
     return null;
   }
@@ -478,30 +518,18 @@ async function gridSeriesState(
   seriesId: string
 ): Promise<{ started: boolean; finished: boolean; teams: Array<{ name: string; score: number }> } | null> {
   if (!/^[A-Za-z0-9_-]{1,80}$/.test(seriesId)) return null;
-  const key = env.GRID_API_KEY;
-  if (!key) return null;
-  try {
-    const res = await fetch('https://api-op.grid.gg/live-data-feed/series-state/graphql', {
-      method: 'POST',
-      headers: { 'x-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ query: `query{seriesState(id:${graphQLString(seriesId)}){started finished teams{name score}}}` }),
-      cf: { cacheEverything: true, cacheTtl: 600 },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return null;
-    const json = (await res.json()) as {
-      data?: { seriesState?: { started?: boolean; finished?: boolean; teams?: Array<{ name?: string; score?: number }> } };
-    };
-    const state = json?.data?.seriesState;
-    if (!state?.teams?.length) return null;
-    return {
-      started: Boolean(state.started),
-      finished: Boolean(state.finished),
-      teams: state.teams.filter((t) => t.name).map((t) => ({ name: t.name as string, score: Number(t.score || 0) })),
-    };
-  } catch {
-    return null;
-  }
+  const state = await gridSeriesStateData<{ started?: boolean; finished?: boolean; teams?: Array<{ name?: string; score?: number }> }>(
+    env,
+    seriesId,
+    'started finished teams{name score}',
+    60,
+  );
+  if (!state?.teams?.length) return null;
+  return {
+    started: Boolean(state.started),
+    finished: Boolean(state.finished),
+    teams: state.teams.filter((t) => t.name).map((t) => ({ name: t.name as string, score: Number(t.score || 0) })),
+  };
 }
 
 // GRID names a tournament "Event (Stage: Stage)" or "Event (Round 1: Round 1)".
@@ -922,7 +950,6 @@ async function twitchGqlLiveMap(
       body: JSON.stringify(
         logins.map((login) => ({ operationName: 'StreamRef', variables: { login }, query: TWITCH_GQL_STREAM }))
       ),
-      cf: { cacheEverything: true, cacheTtl: 150 },
       signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) return null;
@@ -967,7 +994,7 @@ async function handleTwitchLiveOpen(url: URL, env: Env): Promise<Response> {
   await Promise.all(
     slugs.map(async (slug) => {
       try {
-        const res = await fetch(`https://www.twitch.tv/${slug}`, {
+        const res = await workerFetch(`https://www.twitch.tv/${slug}`, {
           headers: {
             'User-Agent':
               'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -1003,9 +1030,9 @@ async function youtubeApiLiveMap(
   let answered = false;
   for (const handle of handles) {
     try {
-      const chRes = await fetch(
+      const chRes = await workerFetch(
         `https://www.googleapis.com/youtube/v3/channels?part=id&forHandle=${encodeURIComponent('@' + handle)}&key=${apiKey}`,
-        { signal: AbortSignal.timeout(7000) }
+        { cf: { cacheEverything: true, cacheTtl: 86400 }, signal: AbortSignal.timeout(7000) }
       );
       if (!chRes.ok) continue;
       const chJson = (await chRes.json()) as { items?: Array<{ id?: string }> };
@@ -1014,9 +1041,9 @@ async function youtubeApiLiveMap(
         answered = true;
         continue;
       }
-      const liveRes = await fetch(
+      const liveRes = await workerFetch(
         `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&eventType=live&type=video&maxResults=1&key=${apiKey}`,
-        { signal: AbortSignal.timeout(7000) }
+        { cf: { cacheEverything: true, cacheTtl: 120 }, signal: AbortSignal.timeout(7000) }
       );
       if (!liveRes.ok) continue;
       answered = true;
@@ -1025,9 +1052,9 @@ async function youtubeApiLiveMap(
       if (!item?.id?.videoId) continue;
       let viewers = 0;
       try {
-        const vidRes = await fetch(
+        const vidRes = await workerFetch(
           `https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id=${item.id.videoId}&key=${apiKey}`,
-          { signal: AbortSignal.timeout(7000) }
+          { cf: { cacheEverything: true, cacheTtl: 120 }, signal: AbortSignal.timeout(7000) }
         );
         if (vidRes.ok) {
           const vidJson = (await vidRes.json()) as { items?: Array<{ liveStreamingDetails?: { concurrentViewers?: string } }> };
@@ -1045,29 +1072,28 @@ async function youtubeApiLiveMap(
 }
 
 async function handleYouTubeLive(url: URL, env: Env): Promise<Response> {
-  const handles = (url.searchParams.get('handles') || '')
+  const handles = [...new Set((url.searchParams.get('handles') || '')
     .split(',')
     .map((h) => h.trim().replace(/^@/, ''))
-    .filter((h) => /^[A-Za-z0-9._-]{2,40}$/.test(h))
-    .slice(0, 20);
+    .filter((h) => /^[A-Za-z0-9._-]{2,40}$/.test(h)))].slice(0, 20);
 
   const forcePage = url.searchParams.get('source') === 'page';
   if (env.YOUTUBE_API_KEY && !forcePage) {
     const api = await youtubeApiLiveMap(handles, env.YOUTUBE_API_KEY);
-    if (api) return jsonResponse({ configured: true, source: 'data-api', liveMap: api }, 'public, max-age=120');
+    if (api) return jsonResponse({ configured: true, source: 'data-api', liveMap: api }, 'public, max-age=120, s-maxage=120, stale-while-revalidate=60');
   }
 
   const liveMap: Record<string, { viewerCount: number; title?: string; platform: 'YouTube' }> = {};
   await Promise.all(
     handles.map(async (handle) => {
       try {
-        const res = await fetch(`https://www.youtube.com/@${encodeURIComponent(handle)}/live`, {
+        const res = await workerFetch(`https://www.youtube.com/@${encodeURIComponent(handle)}/live`, {
           headers: {
             'User-Agent':
               'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
             'Accept-Language': 'en-US,en;q=0.9',
           },
-          cf: { cacheEverything: true, cacheTtl: 300 },
+          cf: { cacheEverything: true, cacheTtl: 120 },
           signal: AbortSignal.timeout(7000),
         });
         if (!res.ok) return;
@@ -1085,27 +1111,27 @@ async function handleYouTubeLive(url: URL, env: Env): Promise<Response> {
       }
     })
   );
-  return jsonResponse({ configured: true, liveMap }, 'public, max-age=300');
+  return jsonResponse({ configured: true, liveMap }, 'public, max-age=120, s-maxage=120, stale-while-revalidate=60');
 }
 
 // Kick channel JSON carries a livestream object while the streamer is live and
 // null while offline, so no API key or app registration is needed.
 async function handleKickLive(url: URL): Promise<Response> {
-  const slugs = (url.searchParams.get('slugs') || '')
+  const slugs = [...new Set((url.searchParams.get('slugs') || '')
     .split(',')
     .map((s) => s.trim().toLowerCase())
-    .filter(Boolean)
-    .slice(0, 60);
+    .filter((s) => /^[a-z0-9_-]{2,50}$/.test(s)))].slice(0, 60);
   const liveMap: Record<string, { viewerCount: number; title?: string; platform: 'Kick' }> = {};
   await Promise.all(
     slugs.map(async (slug) => {
       try {
-        const res = await fetch(`https://kick.com/api/v2/channels/${encodeURIComponent(slug)}`, {
+        const res = await workerFetch(`https://kick.com/api/v2/channels/${encodeURIComponent(slug)}`, {
           headers: {
             'User-Agent':
               'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
             Accept: 'application/json',
           },
+          cf: { cacheEverything: true, cacheTtl: 120 },
           signal: AbortSignal.timeout(6000),
         });
         if (!res.ok) return;
@@ -1122,7 +1148,7 @@ async function handleKickLive(url: URL): Promise<Response> {
       }
     })
   );
-  return jsonResponse({ configured: true, liveMap }, 'public, max-age=60');
+  return jsonResponse({ configured: true, liveMap }, 'public, max-age=120, s-maxage=120, stale-while-revalidate=60');
 }
 
 async function handleEsportsMatches(env: Env): Promise<Response> {
@@ -1140,6 +1166,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     score2?: string;
     winnerIndex?: 1 | 2;
     timeLabel: string;
+    startsAt?: string;
     mapInfo?: string;
     url: string;
     isToday?: boolean;
@@ -1235,7 +1262,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       const dt = new Date(ev.startTime);
       const formattedTime = Number.isNaN(dt.getTime())
         ? ev.startTime
-        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} EET`;
+        : dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo', timeZoneName: 'short' });
 
       if (ev.state === 'inProgress') {
         live.push({
@@ -1332,7 +1359,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       const dt = new Date(node.startTimeScheduled);
       const formattedTime = Number.isNaN(dt.getTime())
         ? node.startTimeScheduled
-        : `${dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' })} EET`;
+        : dt.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo', timeZoneName: 'short' });
       upcoming.push({
         id: `grid-series-${node?.id || key}`,
         status: 'upcoming',
@@ -1408,6 +1435,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       hour: '2-digit',
       minute: '2-digit',
       timeZone: 'Africa/Cairo',
+      timeZoneName: 'short',
     });
     const common = {
       id: `grid-val-${id}`,
@@ -1442,7 +1470,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       upcoming.push({
         ...common,
         status: 'upcoming',
-        timeLabel: `${cairoTime} EET`,
+        timeLabel: cairoTime,
         isToday: isCairoToday(start),
       });
     }
