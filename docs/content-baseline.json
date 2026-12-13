@@ -1,8 +1,8 @@
 {
-  "generatedFromCommit": "1d6a64f2b4b6c0f79a7b84d6008816b346574af3",
+  "generatedFromCommit": "fea170c16189d8fe45f60c73b06bfc127897c070",
   "counts": {
     "dataFiles": 24,
-    "tournaments": 70,
+    "tournaments": 58,
     "championsLoL": 173,
     "championsWildRift": 143,
     "builds": 11,
@@ -30,7 +30,8 @@
   },
   "exports": {
     "tournamentsData": {
-      "TOURNAMENTS_DATA": 70
+      "TEAM_ACHIEVEMENTS_DATA": 12,
+      "TOURNAMENTS_DATA": 58
     },
     "buildsData": {
       "MOBA_BUILDS": 11,
@@ -117,7 +118,7 @@
     "src/data/teamAccents.ts": "7359dd76fdf3ed088c95f210e73d7bcda6a6d1fd096fc41e7840016f96b95566",
     "src/data/teamCrests.ts": "2a9ffc3697f629ecd5abc00b20a0fdf90f28712a87233ab30dbd6c53e156eb78",
     "src/data/tournamentApiMap.ts": "ebd45816661d585956a2d6e45320df8c4c59a4af347e0d582edf119227c568a5",
-    "src/data/tournamentsData.ts": "a3290d78453a83957c615b6278ee4ba0422abd6ef54d3e39640f8a6758e33cbe",
+    "src/data/tournamentsData.ts": "e07cae7ad7228d2a03ecb1a062461a8a53afe0c3949595a4e3960609784e13b8",
     "src/data/valorantData.ts": "53fbc675b4c4e4f8d951aae06c92d7a447b492e219b38bb55fcf2bb59bd7059a",
     "src/data/videoGuidesData.ts": "4bc9059019679b1d6478e73bb60030171484a200c854d53f022b933c4f46789d",
     "src/data/wildRiftAbilities.ts": "34f133a148ae70183ebf5845c002e55ecfbeaec634420ff2ab960a5244d0f290",

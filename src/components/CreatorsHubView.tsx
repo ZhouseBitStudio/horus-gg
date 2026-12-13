@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { seriesScore } from '../utils/matchState';
 import { GRID_MARK } from './gridMark';
-import { TOURNAMENTS_DATA, type TournamentRecord } from '../data/tournamentsData';
+import { TEAM_ACHIEVEMENTS_DATA, TOURNAMENTS_DATA, type TournamentRecord } from '../data/tournamentsData';
 import { TOURNAMENT_API_MAP } from '../data/tournamentApiMap';
 import { TournamentLiveDetail } from './TournamentLiveDetail';
 import {
@@ -1321,12 +1321,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const primaryRoster = activeProfile.tournaments[0]?.roster || [];
     // Only the trophies this team actually lifted. A team does not care who else
     // won what, so a participation never reaches this page.
-    // The cabinet comes from the tournament records themselves, not from this
-    // team's participation rows: a side that won an event has a trophy even when
-    // no participation row was ever recorded for it, and the row list is exactly
-    // what he did not want to see here.
+    // Tournament editions supply verified individual wins; aggregate career
+    // records live in the separate team-achievements dataset.
     const teamWins = activeProfile.name
-      ? TOURNAMENTS_DATA.filter(
+      ? [...TOURNAMENTS_DATA, ...TEAM_ACHIEVEMENTS_DATA].filter(
           (t) => t.game === gameFilter && tournamentTitleCountForTeam(t, activeProfile.name) > 0,
         )
       : [];
