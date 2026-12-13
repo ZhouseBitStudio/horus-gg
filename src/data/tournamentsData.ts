@@ -137,7 +137,7 @@ const HISTORICAL_VALORANT_EVENTS: TournamentRecord[] = [
   historicalValorantEvent('2026', 'Masters London', 'Leviatán'),
 ];
 
-export const TOURNAMENTS_DATA: TournamentRecord[] = [
+const ALL_TOURNAMENT_RECORDS: TournamentRecord[] = [
   ...HISTORICAL_VALORANT_EVENTS,
   {
     id: 'lol-lec-g2-history-through-2025',
@@ -1251,6 +1251,31 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
     ],
   },
 ];
+
+// Aggregated team records belong to team profiles, not to the official
+// tournament directory. Actual tournament editions stay in TOURNAMENTS_DATA.
+const TEAM_ACHIEVEMENT_IDS = new Set([
+  'lol-lec-g2-history-through-2025',
+  'lol-lec-fnatic-history',
+  'lol-lck-t1-history-through-2022',
+  'lol-lck-geng-history-through-2025',
+  'lol-iac-geekay-2021-2022',
+  'val-anubis-2021-history',
+  'val-falcons-mena-history',
+  'val-fnatic-emea-2024-history',
+  'lol-lck-hle-history-2024-2025',
+  'lol-lcs-team-liquid-history-through-2026',
+  'lol-emea-masters-karmine-history',
+  'lol-msi-t1-2016-2017',
+]);
+
+export const TEAM_ACHIEVEMENTS_DATA: TournamentRecord[] = ALL_TOURNAMENT_RECORDS.filter(
+  (record) => TEAM_ACHIEVEMENT_IDS.has(record.id),
+);
+
+export const TOURNAMENTS_DATA: TournamentRecord[] = ALL_TOURNAMENT_RECORDS.filter(
+  (record) => !TEAM_ACHIEVEMENT_IDS.has(record.id),
+);
 
 export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENTS_DATA): string[] {
   const errors: string[] = [];
