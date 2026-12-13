@@ -720,28 +720,36 @@ export interface MultiBuildPreset {
   boots?: { id: string; name: string; nameAr: string };
 }
 
-function liveToPreset(live: LiveChampionData, id: string, game: 'lol-pc' | 'wild-rift'): MultiBuildPreset {
+function liveToPreset(
+  live: LiveChampionData,
+  id: string,
+  game: 'lol-pc' | 'wild-rift',
+  alternative?: NonNullable<LiveChampionData['alternativeItems']>[number],
+): MultiBuildPreset {
   const meta = game === 'wild-rift' ? CHAMPION_DATA_META.wildRift : CHAMPION_DATA_META.lol;
-  const items = live.items.map((it, idx) => ({
+  const sourceItems = live.items.map((it) => ({ ...it }));
+  if (alternative && sourceItems[alternative.slot]) sourceItems[alternative.slot] = alternative.item;
+  const items = sourceItems.map((it, idx) => ({
     id: it.id,
     name: it.name,
     nameAr: it.name,
-    noteAr: idx < live.items.length - 1 ? `أيتم أساسي (${idx + 1})` : 'خيار أساسي إضافي (أعلى فوز)',
-    noteEn: idx < live.items.length - 1 ? `Core slot ${idx + 1}` : 'Extra core slot (highest win rate)',
+    noteAr: `ترتيب العنصر ${idx + 1}`,
+    noteEn: `Item slot ${idx + 1}`,
   }));
-  const strong = live.strongAgainst[0];
+  const labelAr = alternative ? `${id} — بديل: ${alternative.item.name}` : `${id} — الأكثر شيوعًا`;
+  const labelEn = alternative ? `${id} — alternative: ${alternative.item.name}` : `${id} — most common`;
   const summaryEn = game === 'wild-rift'
     ? `${live.keystone ? live.keystone + ' · ' : ''}Wild Rift · patch ${meta.patch}`
     : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? live.winRate.toFixed(1) + '% win rate in ' + meta.bracket + ' on patch ' + meta.patch : meta.source + ' patch ' + meta.patch}` +
-      (strong ? ` · best matchup ${strong.id}${strong.wr ? ' at ' + strong.wr.toFixed(1) + '%' : ''}` : '') + '.';
+      (alternative ? ` · alternative item ${alternative.slot + 1}` : '.');
   const summaryAr = game === 'wild-rift'
     ? `${live.keystone ? live.keystone + ' · ' : ''}وايلد ريفت · باتش ${meta.patch}`
     : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? 'نسبة فوز ' + live.winRate.toFixed(1) + '% في ' + meta.bracket + ' على باتش ' + meta.patch : meta.source + ' باتش ' + meta.patch}` +
-      (strong ? ` · أفضل مواجهة ${strong.id}${strong.wr ? ' بنسبة ' + strong.wr.toFixed(1) + '%' : ''}` : '') + '.';
+      (alternative ? ` · العنصر البديل ${alternative.slot + 1}` : '.');
   return {
-    id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-live`,
-    labelAr: `${id} — البيلد الحالي`,
-    labelEn: `${id} — current build`,
+    id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-${alternative ? `alternative-${alternative.slot}-${alternative.item.id}` : 'standard'}`,
+    labelAr,
+    labelEn,
     summaryAr,
     summaryEn,
     keystone: live.keystone || '—',
@@ -754,7 +762,11 @@ function liveToPreset(live: LiveChampionData, id: string, game: 'lol-pc' | 'wild
 export function getChampionBuildsList(tags: string[], champId = ''): MultiBuildPreset[] {
   const id = champId.trim();
   const live = LOL_CHAMPION_DATA[id];
-  if (live && live.items.length) return [liveToPreset(live, id, 'lol-pc')];
+  if (live && live.items.length) {
+    const alternatives = (live.alternativeItems || []).slice(0, 3);
+    return [liveToPreset(live, id, 'lol-pc'),
+      ...alternatives.map((alternative) => liveToPreset(live, id, 'lol-pc', alternative))];
+  }
   const primary = tags[0] || 'Fighter';
 
   // 0. AP On-Hit Marksmen / Hybrids (Teemo, Kayle, Azir)
