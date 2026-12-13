@@ -2298,7 +2298,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   {/* Edition story and verified highlights stay with the archive. */}
                   <section className="space-y-2 rounded-2xl border p-4 sm:p-5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
                     <h3 className="text-sm sm:text-base font-extrabold" style={{ color: gameColor }}>
-                      {lang === 'ar' ? `قصة نسخة ${activeTournament.year} وأبرز أحداثها` : `${activeTournament.year} Edition Story & Highlights`}
+                      {lang === 'ar' ? `نبذة عن نسخة ${activeTournament.year}` : `About the ${activeTournament.year} edition`}
                     </h3>
                     <p className="text-xs sm:text-sm leading-7" style={{ color: 'var(--text-secondary)' }}>
                       {lang === 'ar' ? activeTournament.notesAr : activeTournament.notesEn}
