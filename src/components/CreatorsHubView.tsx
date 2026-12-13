@@ -1079,6 +1079,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
   const filteredTournaments = useMemo(() => {
     const list = TOURNAMENTS_DATA.filter((t) => {
+      // Per-team title summaries are not tournaments: they live on the team page.
+      if (t.teamAchievement) return false;
       const matchGame = t.game === gameFilter;
       const matchScope = scopeFilter === 'all' || t.scope === scopeFilter;
       if (!matchGame || !matchScope) return false;
