@@ -260,6 +260,7 @@ export interface EsportsMatchEntry {
   mapInfo?: string;
   url: string;
   isToday?: boolean;
+  source?: 'grid';
 }
 
 export interface EsportsMatchCenterData {

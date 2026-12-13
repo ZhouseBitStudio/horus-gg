@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import { seriesScore } from '../utils/matchState';
+import { GRID_MARK } from './gridMark';
 import { TOURNAMENTS_DATA, type TournamentRecord } from '../data/tournamentsData';
 import { TOURNAMENT_API_MAP } from '../data/tournamentApiMap';
 import { TournamentLiveDetail } from './TournamentLiveDetail';
@@ -2667,7 +2668,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </a>
               <div className="shrink-0 px-2 sm:px-3 text-center">
                 {m.status === 'upcoming' ? (
-                  <span className="font-bold text-sm" style={{ color: 'var(--text-secondary)' }}>·</span>
+                  <span dir={lang === 'ar' ? 'rtl' : 'ltr'} className="font-bold text-[10px] sm:text-xs" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'ضد' : 'VS'}</span>
                 ) : seriesScore(m) ? (
                   <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">
                     {seriesScore(m)!.a} <span style={{ color: 'var(--text-secondary)' }}>–</span> {seriesScore(m)!.b}
@@ -2763,6 +2764,22 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 </div>
               )}
             </div>
+
+            {matchSubTab === 'live' && liveList.some((match) => match.source === 'grid') && (
+              <div className="flex justify-end pt-1">
+                <a
+                  href="https://grid.gg/riot-open-access/"
+                  target="_blank"
+                  rel="noreferrer"
+                  dir="ltr"
+                  aria-label="Esports data powered by GRID"
+                  className="inline-flex items-center gap-1 opacity-40 hover:opacity-70 transition-opacity"
+                >
+                  <img src={GRID_MARK} alt="GRID" className="h-2.5 w-auto" loading="lazy" />
+                  <span className="text-[9px] leading-none">Esports data powered by GRID</span>
+                </a>
+              </div>
+            )}
 
             {livePreview && (
               <div className="pt-1">

@@ -23,7 +23,6 @@ function splitTimeLabel(label: string): { date: string; time: string } {
 
 import { getItemIcon } from '../data/cdn';
 import { crestUrlForTeam } from '../data/teamCrests';
-import { GRID_MARK } from './gridMark';
 import { seriesScore } from '../utils/matchState';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE, getWildRiftOfficialImage } from '../data/patchHistoryData';
@@ -422,10 +421,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               {lang === 'ar' ? 'كل المباريات ←' : 'All matches →'}
             </button>
           </div>
-          <a href="https://grid.gg/riot-open-access/" target="_blank" rel="noreferrer" dir="ltr" className="inline-flex items-center gap-1.5 text-[11px] leading-5 opacity-75 hover:opacity-100" aria-label="Esports data powered by GRID">
-            <img src={GRID_MARK} alt="GRID" className="h-3.5 w-auto" loading="lazy" />
-            <span>Esports data powered by GRID</span>
-          </a>
           {!matchesLoaded ? (
             <p className="py-3 text-sm" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'جارٍ تحميل المباريات…' : 'Loading matches…'}</p>
           ) : homeSpotlight.length ? (
@@ -437,7 +432,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   </span>
                   <a href={teamProfileHash(m.team1, m.game)} className="flex min-w-0 items-center justify-end gap-1.5 text-end text-xs sm:text-sm font-bold" title={m.team1}><span className="min-w-0 truncate">{m.team1}</span><CrestTile logo={m.team1Logo} name={m.team1} size={30} /></a>
                   <bdi dir="ltr" className="shrink-0 px-1 text-xs sm:text-sm font-extrabold tabular-nums" style={{ color: m.status === 'live' ? '#f87171' : 'var(--text-secondary)' }}>
-                    {m.status === 'upcoming' ? '·' : (() => { const score = seriesScore(m); return `${score?.a ?? '0'} – ${score?.b ?? '0'}`; })()}
+                    {m.status === 'upcoming' ? (lang === 'ar' ? 'ضد' : 'VS') : (() => { const score = seriesScore(m); return `${score?.a ?? '0'} – ${score?.b ?? '0'}`; })()}
                   </bdi>
                   <a href={teamProfileHash(m.team2, m.game)} className="flex min-w-0 items-center gap-1.5 text-start text-xs sm:text-sm font-bold" title={m.team2}><CrestTile logo={m.team2Logo} name={m.team2} size={30} /><span className="min-w-0 truncate">{m.team2}</span></a>
                 </div>
