@@ -241,6 +241,19 @@ export const stripYearFromTitle = (value: string) =>
     .replace(/\(([^()]*)$/, '$1')
     .replace(/\)([^()]*)\)/g, '$1)');
 
+function tournamentTitleForLanguage(tournament: TournamentRecord, lang: Lang): string {
+  const localized = stripYearFromTitle(lang === 'ar' ? tournament.nameAr : tournament.nameEn);
+  if (lang !== 'ar') return localized;
+  // Arabic card titles should not break an optional English alias onto a second
+  // line. Keep the Arabic title as one writing system; use English only when the
+  // record has no Arabic wording at all.
+  const arabicTitle = localized
+    .replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return /[\u0600-\u06FF]/.test(arabicTitle) ? arabicTitle : stripYearFromTitle(tournament.nameEn);
+}
+
 
 // Team page results board: the last documented League of Legends series for this
 // team, straight from the stored id map behind /api/team-profile. Renders nothing
@@ -537,9 +550,10 @@ function tournamentChampionLabel(tournament: TournamentRecord, teamName: string,
   const record = tournament.championTitleCounts?.find((entry) =>
     normalizeTeamTitleName(entry.team) === normalizeTeamTitleName(teamName),
   );
-  return stripYearFromTitle(
-    lang === 'ar' ? record?.labelAr || tournament.nameAr : record?.labelEn || tournament.nameEn,
-  );
+  const label = lang === 'ar' ? record?.labelAr || tournament.nameAr : record?.labelEn || tournament.nameEn;
+  if (lang !== 'ar') return stripYearFromTitle(label);
+  const arabicLabel = stripYearFromTitle(label).replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '').trim();
+  return /[\u0600-\u06FF]/.test(arabicLabel) ? arabicLabel : stripYearFromTitle(label);
 }
 
 // The roster as the player feed knows it, which is the only place a portrait can
@@ -2084,7 +2098,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                                 <span aria-hidden="true">·</span>
                                 <span>{lang === 'ar' ? `${series.editions.length} نسخة` : `${series.editions.length} editions`}</span>
                               </span>
-                              <span dir="auto" className="block font-display text-base sm:text-lg font-extrabold leading-snug break-words">{stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}</span>
+                              <span dir={lang === 'ar' ? 'rtl' : 'ltr'} className="block min-h-[3rem] line-clamp-2 font-display text-base sm:text-lg font-extrabold leading-6 break-words [overflow-wrap:anywhere]">{tournamentTitleForLanguage(t, lang)}</span>
                             </span>
                           </button>
                           {onToggleSave && (
@@ -2205,8 +2219,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             </div>
                           </div>
                         </div>
-                        <h2 dir="auto" className="break-words text-xl sm:text-2xl font-black leading-snug">
-                          {stripYearFromTitle(lang === 'ar' ? activeTournament.nameAr : activeTournament.nameEn)}
+                        <h2 dir={lang === 'ar' ? 'rtl' : 'ltr'} className="break-words text-xl sm:text-2xl font-black leading-snug [overflow-wrap:anywhere]">
+                          {tournamentTitleForLanguage(activeTournament, lang)}
                         </h2>
                         <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#38bdf8]">
                           <Trophy className="w-4 h-4" />
