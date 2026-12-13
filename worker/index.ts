@@ -78,6 +78,7 @@ async function gridCentral<T>(env: Env, query: string): Promise<T | null> {
 
 const gridDay = (offsetDays: number) =>
   new Date(Date.now() + offsetDays * 86400000).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+const gridIsoMinute = (offsetMs = 0) => new Date(Math.floor((Date.now() + offsetMs) / 60000) * 60000).toISOString();
 const gridTitleKey = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const LOL_LEAGUES = [
   { id: '98767975604431411', name: 'Worlds' },
@@ -327,8 +328,8 @@ async function handleTeamProfile(url: URL, env: Env): Promise<Response> {
       if (out.logo) out.logo = out.logo.replace(/^http:\/\//i, 'https://');
       if (!out.logo) out.logo = await gridTeamCrest(env, name);
 
-      const since = new Date(Date.now() - 120 * 86400000).toISOString();
-      const until = new Date(Date.now() + 14 * 86400000).toISOString();
+      const since = gridIsoMinute(-120 * 86400000);
+      const until = gridIsoMinute(14 * 86400000);
       const data = await gridCentral<{
         allSeries?: { edges?: Array<{ node?: { id?: string; startTimeScheduled?: string; title?: { name?: string }; tournament?: { name?: string }; teams?: Array<{ baseInfo?: { id?: string; name?: string } }> } }> };
       }>(
@@ -1340,7 +1341,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
       };
     }>(
       env,
-      `query{allSeries(first:40, filter:{startTimeScheduled:{gte:"${new Date().toISOString()}", lte:"${new Date(Date.now() + 7 * 86400000).toISOString()}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{name}}}}}}`
+      `query{allSeries(first:40, filter:{startTimeScheduled:{gte:"${gridIsoMinute()}", lte:"${gridIsoMinute(7 * 86400000)}"}}){edges{node{id startTimeScheduled title{name} tournament{name} teams{baseInfo{name}}}}}}`
     );
     const seenLolMatches = new Set(upcoming.filter((m) => m.game === 'lol-pc').map((m) => `${gridTitleKey(m.team1)}|${gridTitleKey(m.team2)}`));
     for (const edge of gridSeries?.allSeries?.edges || []) {
@@ -1377,8 +1378,8 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
   // VALORANT comes from GRID Central Data and nowhere else. GRID carries only the
   // events it provides data for, so an event it does not cover does not appear
   // rather than being taken from another site.
-  const valWindowStart = new Date(Date.now() - 3 * 86400000).toISOString();
-  const valWindowEnd = new Date(Date.now() + 7 * 86400000).toISOString();
+  const valWindowStart = gridIsoMinute(-3 * 86400000);
+  const valWindowEnd = gridIsoMinute(7 * 86400000);
   const valSeries = await gridCentral<{
     allSeries?: {
       edges?: Array<{
