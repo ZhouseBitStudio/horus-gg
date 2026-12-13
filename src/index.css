@@ -289,7 +289,10 @@ h3, h4 {
 .site-footer {
   position: relative;
   isolation: isolate;
-  margin-top: clamp(3rem, 8vw, 7rem);
+  /* Short pages were showing a hole between the last card and the footer: at
+     1440 the old clamp reached 112px on its own. Keep the separation, at a size
+     that reads as spacing instead of missing content. */
+  margin-top: clamp(2rem, 4vw, 4rem);
   background:
     radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-gold) 9%, transparent), transparent 58%),
     var(--bg-base);

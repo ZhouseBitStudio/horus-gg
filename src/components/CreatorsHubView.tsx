@@ -237,6 +237,10 @@ export const stripYearFromTitle = (value: string) =>
     .replace(/\(\s*\)/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*[–-]\s*$/, '')
+    // A conjunction whose second half was a year ("Cup 2021 و2022") is left
+    // dangling once the years go, so the title reads as cut off. Drop it.
+    .replace(/\s+و\s*$/, '')
+    .replace(/\s+(?:and|&)\s*$/i, '')
     .trim()
     // Whatever the input shape, never render a bracket that opens and does not
     // close: the visible title is worse than the extra character.
@@ -1338,7 +1342,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         ? activeProfile.avatarUrl
         : crestUrlForTeam(activeProfile.name) || teamMeta.logo || activeProfile.avatarUrl;
     return (
-      <div className="page-wrap py-12 sm:py-16 space-y-10 sm:space-y-12">
+      <div className="page-wrap pt-12 sm:pt-16 pb-2 sm:pb-3 space-y-10 sm:space-y-12">
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
