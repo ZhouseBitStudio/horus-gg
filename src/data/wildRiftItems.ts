@@ -323,8 +323,8 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
     return [
       {
         id: `wr-${id.toLowerCase()}-live`,
-        labelAr: `${id} — البيلد الحالي`,
-        labelEn: `${id} — current build`,
+        labelAr: `${id} — الأساسي`,
+        labelEn: `${id} — standard`,
         summaryAr: `${live.keystone ? live.keystone + ' · ' : ''}وايلد ريفت · باتش ${meta.patch}`,
         summaryEn: `${live.keystone ? live.keystone + ' · ' : ''}Wild Rift · patch ${meta.patch}`,
         keystone: live.keystone || '—',
@@ -724,4 +724,8 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
       spells: ['SummonerFlash', 'SummonerDot'],
     },
   ];
+}
+
+export function getWildRiftCombos(champId: string): string[][] {
+  return WR_CHAMPION_DATA[champId.trim()]?.combos || [];
 }

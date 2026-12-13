@@ -32,6 +32,7 @@ source does not publish is left out.
 import argparse
 import datetime
 import html as html_lib
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -337,8 +338,10 @@ def scrape_lol(ids, rune_names, workers=5):
                     break
         rec['boots'] = boots
         rec['core'] = core
-        rec['item4'] = [r for r in (item_ref(iname(e.get('id')), e.get('id'))
-                                    for e in items.get('item4') or []) if r]
+        for key in ('item4', 'item5', 'item6'):
+            rec[key] = [dict(item_ref(iname(e.get('id')), e.get('id')) or {},
+                             games=e.get('n'), winRate=e.get('wr'))
+                        for e in items.get(key) or [] if iname(e.get('id'))]
         rec['start'] = [r for r in (item_ref(iname(x), x)
                                     for x in (items.get('start') or {}).get('setUnique') or []) if r]
         runes = (pick.get('runes') or {}).get('set') or {}
@@ -514,6 +517,7 @@ def scrape_wr(slugs, name_to_id, workers=5):
             'situational': pairs,
             'strongAgainst': mapped(strong_raw),
             'counteredBy': mapped(weak_raw),
+            'combos': extract_wr_combos(h, slug),
             'wrPatch': wrpatch,
         }
         m = re.search(r'Patch ([\d.a-z]+)', h)
@@ -521,6 +525,57 @@ def scrape_wr(slugs, name_to_id, workers=5):
         print('wr', slug, 'items', len(out[slug]['finalBuild']),
               'counters', len(out[slug]['counteredBy']), len(out[slug]['strongAgainst']))
     return out
+
+
+class GuideComboParser(HTMLParser):
+    """Read ability icon order from a guide's explicit combo diagram."""
+
+    def __init__(self, champion_slug):
+        super().__init__()
+        self.champion_slug = norm(champion_slug)
+        self.depth = 0
+        self.current = None
+        self.combos = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get('class') or '').split())
+        if tag == 'div':
+            if self.current is None and {'chapter-combo', 'ability-combo'} <= classes:
+                self.current = []
+                self.depth = 1
+            elif self.current is not None:
+                self.depth += 1
+            if self.current is not None and 'auto-attack' in classes:
+                self.current.append('Auto Attack')
+        elif self.current is not None and tag == 'img':
+            src = attrs.get('src') or ''
+            m = re.search(r'/images/ability/([^/?#]+)\.png', src, re.I)
+            if not m:
+                return
+            skill = m.group(1)
+            normalized = norm(skill)
+            if normalized.startswith(self.champion_slug):
+                skill = skill[len(self.champion_slug):].lstrip('-_')
+            words = re.sub(r'[-_]+', ' ', skill).strip()
+            if words:
+                self.current.append(words.title())
+
+    def handle_endtag(self, tag):
+        if self.current is None or tag != 'div':
+            return
+        self.depth -= 1
+        if self.depth <= 0:
+            if len(self.current) >= 2:
+                self.combos.append(self.current)
+            self.current = None
+            self.depth = 0
+
+
+def extract_wr_combos(html, champion_slug):
+    parser = GuideComboParser(champion_slug)
+    parser.feed(html)
+    return parser.combos
 
 
 def build_records(champs, lol_raw, wr_raw, catalog):
@@ -537,13 +592,27 @@ def build_records(champs, lol_raw, wr_raw, catalog):
     for cid, d in lol_raw.items():
         boots = d.get('boots')
         items = [i for i in d.get('core') or [] if not (boots and i['name'] == boots['name'])]
-        for extra in d.get('item4') or []:
-            if len(items) >= 4:
-                break
-            if BOOT_RE.search(extra['name']):
-                continue
-            if all(extra['name'] != i['name'] for i in items):
-                items.append(extra)
+        pending_alternatives = []
+        for slot_key in ('item4', 'item5', 'item6'):
+            candidates = [candidate for candidate in d.get(slot_key, [])
+                          if candidate.get('name') and not BOOT_RE.search(candidate['name'])]
+            selected = next((candidate for candidate in candidates
+                             if all(candidate['name'] != existing['name'] for existing in items)), None)
+            if selected:
+                slot = len(items)
+                items.append({'id': selected.get('id', ''), 'name': selected['name']})
+                selected_games = selected.get('games') or 0
+                for candidate in candidates:
+                    if candidate is selected or any(candidate['name'] == existing['name'] for existing in items):
+                        continue
+                    if selected_games and (candidate.get('games') or 0) < max(100, selected_games * 0.1):
+                        continue
+                    pending_alternatives.append({
+                        'slot': slot,
+                        'item': {'id': candidate.get('id', ''), 'name': candidate['name']},
+                        'games': candidate.get('games'),
+                        'winRate': candidate.get('winRate'),
+                    })
         cnt = [c for c in d.get('counters', []) if c['vs'] != champs[cid]['name']]
         strong = sorted([c for c in cnt if c['wr'] > 50], key=lambda c: -c['wr'])[:4]
         weak = sorted([c for c in cnt if c['wr'] < 50], key=lambda c: c['wr'])[:4]
@@ -553,6 +622,8 @@ def build_records(champs, lol_raw, wr_raw, catalog):
             'runes': d.get('runes') or [],
             'startingItems': d.get('start') or [],
             'items': items,
+            'alternativeItems': [alt for alt in pending_alternatives
+                                 if all(alt['item']['name'] != chosen['name'] for chosen in items)],
             'boots': boots,
             'spells': d.get('spells') or [],
             'strongAgainst': [{'id': name_to_id(c['vs']) or c['vs'], 'wr': c['wr'], 'games': c['games']}
@@ -585,6 +656,7 @@ def build_records(champs, lol_raw, wr_raw, catalog):
             'spells': [SPELL_MAP[s] for s in d.get('spells', []) if s in SPELL_MAP],
             'strongAgainst': d.get('strongAgainst', []),
             'counteredBy': d.get('counteredBy', []),
+            'combos': d.get('combos', []),
         }
     return lol, wr
 
@@ -629,6 +701,8 @@ export interface LiveChampionData {{
   runes?: string[];
   startingItems: LiveItemRef[];
   items: LiveItemRef[];
+  alternativeItems?: {{ slot: number; item: LiveItemRef; games?: number; winRate?: number }}[];
+  combos?: string[][];
   boots?: LiveItemRef | null;
   spells: string[];
   strongAgainst: LiveMatchup[];
@@ -727,6 +801,19 @@ def emit(lol, wr, lolpatch, wrpatch, wrstats_patch):
             o.append('    runes: [%s],' % ', '.join(q(x) for x in d['runes']))
         o.append('    startingItems: [%s],' % ', '.join(item(i) for i in d.get('startingItems', [])))
         o.append('    items: [%s],' % ', '.join(item(i) for i in d.get('items', [])))
+        alternatives = []
+        for alt in d.get('alternativeItems', []):
+            fields = ['slot: %d' % alt['slot'], 'item: %s' % item(alt['item'])]
+            if alt.get('games') is not None:
+                fields.append('games: %d' % alt['games'])
+            if alt.get('winRate') is not None:
+                fields.append('winRate: %s' % alt['winRate'])
+            alternatives.append('{ %s }' % ', '.join(fields))
+        if alternatives:
+            o.append('    alternativeItems: [%s],' % ', '.join(alternatives))
+        if d.get('combos'):
+            o.append('    combos: [%s],' % ', '.join(
+                '[%s]' % ', '.join(q(x) for x in combo) for combo in d['combos']))
         o.append('    boots: %s,' % (item(d['boots']) if d.get('boots') else 'null'))
         o.append('    spells: [%s],' % ', '.join(q(s) for s in d.get('spells', [])))
         o.append('    strongAgainst: [%s],' % ', '.join(matchup(m) for m in d.get('strongAgainst', [])))

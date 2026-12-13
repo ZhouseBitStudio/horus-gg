@@ -27,7 +27,7 @@ import {
   isChampionInWildRift,
 } from '../data/patchHistoryData';
 import { WILD_RIFT_PROFILES } from '../data/wildRiftAbilities';
-import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList } from '../data/wildRiftItems';
+import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList, getWildRiftCombos } from '../data/wildRiftItems';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import {
@@ -442,8 +442,20 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
     const itemGold = (itemId: string) =>
       game === 'lol-pc' ? allItems[itemId]?.gold?.total || 0 : WILD_RIFT_ITEMS_DB[itemId]?.gold || 0;
-    const buildGold =
-      currentBuild.items.reduce((sum, it) => sum + itemGold(it.id), 0) + itemGold(currentBoots.id);
+    const championCombos = game === 'wild-rift'
+      ? getWildRiftCombos(activeChamp.id).map((steps, index) => ({
+          id: `${activeChamp.id}-wr-combo-${index}`,
+          titleAr: `كومبو ${index + 1}`,
+          titleEn: `Combo ${index + 1}`,
+          steps,
+        }))
+      : tricks.filter((trick) => trick.game === 'lol-pc' && trick.subject.toLowerCase() === activeChamp.name.toLowerCase())
+          .map((trick) => ({
+            id: trick.id,
+            titleAr: trick.titleAr,
+            titleEn: trick.titleEn,
+            steps: lang === 'ar' ? trick.stepsAr : trick.stepsEn,
+          }));
 
     const wrProfile = game === 'wild-rift' ? WILD_RIFT_PROFILES[activeChamp.id] : undefined;
     const wrSkillBySlot = new Map((wrProfile?.skills || []).map((s) => [s.slot === 'Passive' ? 'P' : s.slot, s]));
@@ -1035,15 +1047,27 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-baseline gap-2 mt-4 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                  <span className="uppercase tracking-[0.14em] font-semibold">
-                    {lang === 'ar' ? 'إجمالي الذهب' : 'Total gold'}
-                  </span>
-                  <span className="font-display font-bold tabular-nums text-[13px]" style={{ color: 'var(--text-primary)' }}>
-                    {buildGold.toLocaleString('en-US')}
-                  </span>
-                </div>
               </section>
+              {championCombos.length > 0 && (
+                <section className="riot-panel p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Swords className="w-4 h-4" style={{ color: accent }} />
+                    <h2 className="text-base font-black" style={{ color: accent }}>
+                      {lang === 'ar' ? 'الكومبوهات' : 'Combos'}
+                    </h2>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {championCombos.map((combo) => (
+                      <article key={combo.id} className="rounded-xl p-4 space-y-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
+                        <h3 className="text-sm font-bold">{lang === 'ar' ? combo.titleAr : combo.titleEn}</h3>
+                        <p className="text-xs leading-relaxed" dir="auto" style={{ color: 'var(--text-secondary)' }}>
+                          {combo.steps.join(' → ')}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
             </>
           )}
 
