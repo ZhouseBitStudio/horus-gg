@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, ExternalLink, History, Layers, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Sparkles, Swords, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Sparkles, Swords, X } from 'lucide-react';
 import { PATCH_TIMELINE, VALORANT_HISTORY_META } from '../data/patchHistoryData';
 import { VALORANT_VIDEOS } from '../data/videoGuidesData';
 import {
@@ -12,6 +12,7 @@ import {
 import type { CrosshairPreset, Lang, TrickEntry, ValorantSetup } from '../types';
 import { LazyYouTubePlayer } from './LazyYouTubePlayer';
 import { SortDropdown } from './SortDropdown';
+import { BrandMark } from './GameBrandIcon';
 
 interface ValorantViewProps {
   lang: Lang;
@@ -935,7 +936,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     rel="noreferrer"
                     className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
                   >
-                    <ExternalLink className="w-3 h-3 text-[#ff6b77]" />
+                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                     <span>{lang === 'ar' ? `بحث: قصة ${activeAgent.displayName} بالعربي` : 'Search Arabic Lore'}</span>
                   </a>
                   <a
@@ -944,7 +945,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     rel="noreferrer"
                     className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
                   >
-                    <ExternalLink className="w-3 h-3 text-cyan-400" />
+                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                     <span>{lang === 'ar' ? `بحث: ${activeAgent.displayName} Lore EN` : 'Search English Lore'}</span>
                   </a>
                 </div>
@@ -954,7 +955,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <div className="space-y-4">
                 <div className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-muted)' }}>
                   <div className="text-xs font-extrabold text-[#ff6b77] flex items-center gap-1.5">
-                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                     <span>{lang === 'ar' ? `فيديوهات شرح ${activeAgent.displayName}` : `${activeAgent.displayName} Video Guides`}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -964,7 +965,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       rel="noreferrer"
                       className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
-                      <ExternalLink className="w-3 h-3" />
+                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                       <span>{lang === 'ar' ? 'بحث يوتيوب عربي' : 'YouTube AR'}</span>
                     </a>
                     <a
@@ -973,7 +974,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       rel="noreferrer"
                       className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
-                      <ExternalLink className="w-3 h-3" />
+                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                       <span>{lang === 'ar' ? 'بحث يوتيوب إنجليزي' : 'YouTube EN'}</span>
                     </a>
                   </div>

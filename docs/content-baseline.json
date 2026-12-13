@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "34e0cc0e5340d165585bfaedfabcb4fa826f31b5",
+  "generatedFromCommit": "dd54ebf655f4ba2ac15b8a6f682a446b51478e6f",
   "counts": {
     "dataFiles": 24,
     "tournaments": 70,
@@ -24,8 +24,8 @@
     "curatedValorantTeamRosters": 23,
     "curatedTeamCrests": 22,
     "smokeRoutes": 19,
-    "publicFiles": 548,
-    "publicImages": 546,
+    "publicFiles": 550,
+    "publicImages": 548,
     "dataExternalLinks": 648
   },
   "exports": {
@@ -312,6 +312,8 @@
     "public/avatars/za3bolat.webp": "f2efccd006275fb77139832da8f86ba4a8dd5c1637c49604a3a0cc013788e1f4",
     "public/avatars/zoser.jpg": "c5da0c1ed76ed6fa9ea8578e3cb9aefc5f1e3bd99bdfcec1a5200bd671c1fdf1",
     "public/avatars/zoser.webp": "5ae83fc40fe754c6afdb7a0ed943d86f61b827382abefd1ebf784920f147da49",
+    "public/brand/league-of-legends.svg": "6066a11999991a1003546c5180c832462a85d31bec0279223fdd2a960522e41d",
+    "public/brand/wild-rift-logo.png": "d48c9a0771f02f5118a66dc3a68683d48be8815391a5374a5cb10fc4b08b02e2",
     "public/champs/Aatrox.webp": "8285497eb8b9859d5695cf0c079528d1a9625e179209ba4355b3ef281e9d0968",
     "public/champs/Ahri.webp": "ba9eb5213187bb3c547ccc0dc2b2421be616bdf4ae53b941f40cd7b8d9c4b6f9",
     "public/champs/Akali.webp": "aac4cd38cc7f639b176a36fb756de96e79032653dc51cb5294cf61ff2583aa9a",

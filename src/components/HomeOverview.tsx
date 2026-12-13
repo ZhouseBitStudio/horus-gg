@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { BrandMark } from './GameBrandIcon';
 import {
   ArrowUpLeft,
   ArrowUpRight,
@@ -456,6 +457,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             {[
               {
                 id: 'wild-rift' as NavSection,
+                brand: 'wild-rift' as const,
                 titleAr: 'وايلد ريفت',
                 titleEn: 'Wild Rift',
                 subAr: 'الأبطال، البيلدات، والأدوات',
@@ -467,6 +469,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               },
               {
                 id: 'lol-pc' as NavSection,
+                brand: 'lol-pc' as const,
                 titleAr: 'ليج أوف ليجيندز PC',
                 titleEn: 'League of Legends',
                 subAr: `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
@@ -478,6 +481,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               },
               {
                 id: 'valorant' as NavSection,
+                brand: 'valorant' as const,
                 titleAr: 'فالورانت',
                 titleEn: 'VALORANT',
                 subAr: `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
@@ -526,7 +530,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <h3 className="text-2xl font-black text-white">{lang === 'ar' ? g.titleAr : g.titleEn}</h3>
+                      <h3 className="text-2xl font-black text-white flex items-center gap-2.5">
+                        <BrandMark brand={g.brand} className={g.brand === 'wild-rift' ? 'w-12 h-9 shrink-0' : 'w-7 h-7 shrink-0'} />
+                        <span>{lang === 'ar' ? g.titleAr : g.titleEn}</span>
+                      </h3>
                       <p className="text-xs sm:text-sm text-slate-200 mt-1">{lang === 'ar' ? g.subAr : g.subEn}</p>
                     </div>
                     {/* Game-Specific Clean Inline Links (Not Pill Buttons) */}

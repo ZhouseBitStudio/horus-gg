@@ -17,7 +17,6 @@ import {
   ExternalLink,
   Globe2,
   Heart,
-  Play,
   Radio,
   Search,
   Share2,
@@ -1601,7 +1600,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 className="px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold inline-flex items-center gap-2"
                 style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
               >
-                <Play className="w-3.5 h-3.5 text-red-400" />
+                <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                 <span>{lang === 'ar' ? `قناة يوتيوب (${activeProfile.name})` : `${activeProfile.name} YouTube`}</span>
                 <ExternalLink className="w-3 h-3 opacity-60" />
               </a>
