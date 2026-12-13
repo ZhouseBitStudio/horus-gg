@@ -1,5 +1,6 @@
 import React from 'react';
-import { BookOpen, Bookmark, Crosshair, Flame, Gamepad2, Globe, Search, Swords, Tv } from 'lucide-react';
+import { BookOpen, Bookmark, Flame, Globe, Search, Tv } from 'lucide-react';
+import { BrandMark } from './GameBrandIcon';
 import type { Lang, NavSection } from '../types';
 
 interface NavbarProps {
@@ -53,21 +54,21 @@ export const Navbar: React.FC<NavbarProps> = ({
       labelAr: 'وايلد ريفت',
       labelEn: 'Wild Rift',
       activeClass: 'bg-[#00c8ff]/15 text-[#00c8ff] ring-1 ring-[#00c8ff]/30',
-      icon: <Gamepad2 className="w-4 h-4" />,
+      icon: <BrandMark brand="wild-rift" className="w-4 h-4" />,
     },
     {
       id: 'lol-pc',
       labelAr: 'لول بي سي',
       labelEn: 'LoL PC',
       activeClass: 'bg-[#c89b3c]/15 text-[#e6be6a] ring-1 ring-[#c89b3c]/30',
-      icon: <Swords className="w-4 h-4" />,
+      icon: <BrandMark brand="lol-pc" className="w-4 h-4" />,
     },
     {
       id: 'valorant',
       labelAr: 'فالورانت',
       labelEn: 'Valorant',
       activeClass: 'bg-[#ff4655]/15 text-[#ff6b77] ring-1 ring-[#ff4655]/30',
-      icon: <Crosshair className="w-4 h-4" />,
+      icon: <BrandMark brand="valorant" className="w-4 h-4" />,
     },
     {
       id: 'esports',

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
+import { BrandMark, type BrandMarkName } from './GameBrandIcon';
 import { valorantRosterFor, valorantRosterMissing, valorantTeamHistoric, type ValorantRosterPlayer } from '../data/valorantData';
 import { teamAccent } from '../data/teamAccents';
 import { accentGradient, useTeamAccent } from '../data/crestAccent';
@@ -1259,32 +1260,18 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
   const getPlatformIcon = (platformOrLabel: string) => {
     const p = platformOrLabel.toLowerCase();
-    if (p.includes('youtube')) {
-      return (
-        <span className="w-4 h-4 rounded-full bg-red-500/20 text-red-400 inline-flex items-center justify-center shrink-0">
-          <Play className="w-2.5 h-2.5 fill-current" />
-        </span>
-      );
-    }
-    if (p.includes('twitch')) {
-      return (
-        <span className="w-4 h-4 rounded-full bg-purple-500/20 text-purple-400 inline-flex items-center justify-center shrink-0">
-          <Tv className="w-2.5 h-2.5" />
-        </span>
-      );
-    }
-    if (p.includes('kick')) {
-      return (
-        <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 inline-flex items-center justify-center shrink-0">
-          <Radio className="w-2.5 h-2.5" />
-        </span>
-      );
-    }
-    return (
-      <span className="w-4 h-4 rounded-full bg-blue-500/20 text-blue-400 inline-flex items-center justify-center shrink-0">
-        <Globe2 className="w-2.5 h-2.5" />
-      </span>
-    );
+    const brand: BrandMarkName = p.includes('youtube')
+      ? 'youtube'
+      : p.includes('facebook')
+      ? 'facebook'
+      : p.includes('twitch')
+      ? 'twitch'
+      : p.includes('kick')
+      ? 'kick'
+      : p.includes('tiktok')
+      ? 'tiktok'
+      : 'website';
+    return <BrandMark brand={brand} className="w-4 h-4 shrink-0" />;
   };
 
   const getPlatformButtonStyle = (platform: StreamPlatform): React.CSSProperties => {

@@ -534,6 +534,7 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
           LOL_LEAGUES.map((lg) =>
             fetch(`https://esports-api.lolesports.com/persisted/gw/getTournamentsForLeague?hl=en-US&leagueId=${lg.id}`, {
               headers: lolHeaders,
+              signal: AbortSignal.timeout(6000),
             })
               .then((r) => (r.ok ? r.json() : null))
               .then((j) => ({ league: lg.name, data: j }))
@@ -1483,8 +1484,8 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
 async function handleRiotSync(url: URL, env: Env): Promise<Response> {
   try {
     const [versionsRes, valAgentsRes] = await Promise.all([
-      fetch('https://ddragon.leagueoflegends.com/api/versions.json'),
-      fetch('https://valorant-api.com/v1/agents?isPlayableCharacter=true'),
+      fetch('https://ddragon.leagueoflegends.com/api/versions.json', { signal: AbortSignal.timeout(6000) }),
+      fetch('https://valorant-api.com/v1/agents?isPlayableCharacter=true', { signal: AbortSignal.timeout(6000) }),
     ]);
 
     const versions: string[] = versionsRes.ok ? await versionsRes.json() : ['16.24.1'];
@@ -1499,8 +1500,8 @@ async function handleRiotSync(url: URL, env: Env): Promise<Response> {
     if (riotApiKey) {
       const headers = { 'X-Riot-Token': riotApiKey };
       const [statusRes, chalRes] = await Promise.all([
-        fetch(`https://${region}.api.riotgames.com/lol/status/v4/platform-data`, { headers }),
-        fetch(`https://${region}.api.riotgames.com/lol/league/v4/challengerleagues/by-queue/RANKED_SOLO_5x5`, { headers }),
+        fetch(`https://${region}.api.riotgames.com/lol/status/v4/platform-data`, { headers, signal: AbortSignal.timeout(6000) }),
+        fetch(`https://${region}.api.riotgames.com/lol/league/v4/challengerleagues/by-queue/RANKED_SOLO_5x5`, { headers, signal: AbortSignal.timeout(6000) }),
       ]);
 
       if (statusRes.ok) serverStatus = await statusRes.json();
@@ -1553,6 +1554,7 @@ async function handleTwitchLive(url: URL, env: Env): Promise<Response> {
         client_secret: clientSecret,
         grant_type: 'client_credentials',
       }),
+      signal: AbortSignal.timeout(6000),
     });
     if (!tokenRes.ok) throw new Error(`Twitch token HTTP ${tokenRes.status}`);
 
@@ -1561,15 +1563,18 @@ async function handleTwitchLive(url: URL, env: Env): Promise<Response> {
     if (!accessToken) throw new Error('Missing Twitch access_token');
 
     const rawParam = url.searchParams.get('logins');
-    const logins = rawParam
-      ? rawParam.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
-      : DEFAULT_TWITCH_LOGINS;
+    const logins = [...new Set(
+      (rawParam ? rawParam.split(',') : DEFAULT_TWITCH_LOGINS)
+        .map((s) => s.trim().toLowerCase())
+        .filter((login) => /^[a-z0-9_]{1,25}$/.test(login))
+    )].slice(0, 100);
 
     const params = new URLSearchParams();
     logins.slice(0, 100).forEach((l) => params.append('user_login', l));
 
     const streamsRes = await fetch(`https://api.twitch.tv/helix/streams?${params.toString()}`, {
       headers: { 'Client-ID': clientId, Authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(6000),
     });
     if (!streamsRes.ok) throw new Error(`Twitch streams HTTP ${streamsRes.status}`);
 

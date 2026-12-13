@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BRAND_MARK } from './brandMark';
-import { Check, ChevronDown, Coffee, Copy, Crosshair, Flame, Gamepad2, Globe, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Swords, Trophy, Tv, X, BookOpen } from 'lucide-react';
+import { Check, ChevronDown, Coffee, Copy, Flame, Globe, Menu, MessageCircle, Moon, Package, Radio, Search, Sun, Trophy, Tv, X, BookOpen } from 'lucide-react';
+import { BrandMark } from './GameBrandIcon';
 import type { Lang, NavSection } from '../types';
 import type { SearchSuggestion } from './GlobalSearchView';
 import { getGameColors } from '../utils/gameColors';
@@ -118,10 +119,10 @@ export const AppShell: React.FC<AppShellProps> = ({
     inMore?: boolean;
   }[] = [
     { id: 'home', labelAr: 'الرئيسية', labelEn: 'OVERVIEW', icon: <Flame className="w-3.5 h-3.5" /> },
-    { id: 'wild-rift', labelAr: 'وايلد ريفت', labelEn: 'WILD RIFT', icon: <Gamepad2 className="w-3.5 h-3.5" /> },
-    { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <Swords className="w-3.5 h-3.5" /> },
+    { id: 'wild-rift', labelAr: 'وايلد ريفت', labelEn: 'WILD RIFT', icon: <BrandMark brand="wild-rift" className="w-4 h-4" /> },
+    { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
     { id: 'items', labelAr: 'الأدوات', labelEn: 'ITEMS', icon: <Package className="w-3.5 h-3.5" /> },
-    { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <Crosshair className="w-3.5 h-3.5" /> },
+    { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <BrandMark brand="valorant" className="w-4 h-4" /> },
     { id: 'glossary', labelAr: 'المصطلحات', labelEn: 'GLOSSARY', icon: <BookOpen className="w-3.5 h-3.5" /> },
     { id: 'esports', labelAr: 'البطولات', labelEn: 'TOURNAMENTS', icon: <Trophy className="w-3.5 h-3.5" /> },
     { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <Tv className="w-3.5 h-3.5" />, inMore: true },
@@ -388,9 +389,9 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* On phones, the game switcher stays in a compact second row under the app bar. */}
       <nav className="mobile-game-switcher fixed top-14 inset-x-0 z-30 flex lg:hidden" aria-label={lang === 'ar' ? 'اختيار اللعبة' : 'Choose game'}>
         {([
-          { id: 'wild-rift' as const, ar: 'Wild Rift', en: 'Wild Rift' },
-          { id: 'valorant' as const, ar: 'VALORANT', en: 'VALORANT' },
-          { id: 'lol-pc' as const, ar: 'LoL PC', en: 'LoL PC' },
+          { id: 'wild-rift' as const, ar: 'Wild Rift', en: 'Wild Rift', brand: 'wild-rift' as const },
+          { id: 'valorant' as const, ar: 'VALORANT', en: 'VALORANT', brand: 'valorant' as const },
+          { id: 'lol-pc' as const, ar: 'LoL PC', en: 'LoL PC', brand: 'lol-pc' as const },
         ]).map((game) => {
           const active = activeSection === game.id || backdropGame === game.id;
           const accent = getGameColors(game.id, theme).accent;
@@ -403,9 +404,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                 event.preventDefault();
                 onSelectSection(game.id);
               }}
-              className="mobile-game-switcher__item flex-1 inline-flex items-center justify-center text-xs font-semibold"
+              className="mobile-game-switcher__item flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold"
               style={{ '--game-accent': accent } as React.CSSProperties}
             >
+              <BrandMark brand={game.brand} className="w-4 h-4 shrink-0" />
               {lang === 'ar' ? game.ar : game.en}
             </a>
           );
