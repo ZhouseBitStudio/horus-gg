@@ -1303,6 +1303,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         )
       : [];
     const teamTitleCount = teamWins.reduce((total, tournament) => total + tournamentTitleCountForTeam(tournament, activeProfile.name), 0);
+    const teamProfileLogo =
+      activeProfile.kind === 'creator'
+        ? activeProfile.avatarUrl
+        : crestUrlForTeam(activeProfile.name) || teamMeta.logo || activeProfile.avatarUrl;
     return (
       <div className="page-wrap py-12 sm:py-16 space-y-10 sm:space-y-12">
         {/* Back + Share Bar */}
@@ -1354,12 +1358,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
-          <div className="flex items-center gap-5">
-            {activeProfile.avatarUrl || teamMeta.logo ? (
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+            {teamProfileLogo ? (
               <img loading="lazy" decoding="async"
-                src={activeProfile.avatarUrl || teamMeta.logo}
+                src={teamProfileLogo}
                 alt={activeProfile.name}
-                className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl object-contain shrink-0 p-2"
+                className="w-[76px] h-[76px] sm:w-28 sm:h-28 rounded-2xl object-contain shrink-0 p-2"
                 style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.62) 100%)', boxShadow: '0 14px 34px -14px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.12)' }}
               />
             ) : (
@@ -1370,9 +1374,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 {activeProfile.name.slice(0, 2).toUpperCase()}
               </div>
             )}
-            <div className="space-y-1.5">
+            <div className="min-w-0 space-y-1.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.05]">
+                <h1 className="min-w-0 text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight break-words [overflow-wrap:anywhere]">
                   {activeProfile.name}
                 </h1>
                 {activeProfile.verified && <BadgeCheck className="w-5 h-5 text-[#f59e0b]" />}
@@ -1402,6 +1406,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'Valorant'}
                   </span>
                 ))}
+                {activeProfile.kind !== 'creator' && teamTitleCount > 0 && (
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold" style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--brand-gold)' }}>
+                    {lang === 'ar' ? `${teamTitleCount} لقبًا موثقًا` : `${teamTitleCount} recorded titles`}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -1637,11 +1646,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 ? 'العدد مبني على البطولات المسجلة والمتحقق منها في الموقع، ومش معناه إن سجل الفريق التاريخي كامل.'
                 : 'Count reflects verified tournaments currently recorded on the site; it is not a complete career total.'}
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
               {teamWins.map((t) => (
                 <div
                   key={t.id}
-                  className="relative overflow-hidden rounded-2xl p-4 w-full sm:w-[300px] sm:max-w-[340px]"
+                  className="relative min-w-0 min-h-36 overflow-hidden rounded-2xl p-4 sm:p-5"
                   style={{
                     background:
                       'linear-gradient(135deg, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.03) 58%, rgba(0,0,0,0) 100%), var(--bg-surface)',
@@ -1649,30 +1658,26 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   }}
                 >
                   <Trophy className="absolute -top-3 -end-3 w-20 h-20 pointer-events-none" style={{ color: '#f59e0b', opacity: 0.12 }} />
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-black tracking-[0.18em]" style={{ color: 'var(--brand-gold)' }}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex min-h-7 items-center rounded-full px-2.5 text-[11px] font-black tabular-nums" style={{ color: 'var(--brand-gold)', backgroundColor: 'rgba(245,158,11,0.12)' }}>
                       {t.year}
                     </span>
-                    <span className="h-px flex-1" style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0.55), transparent)' }} />
+                    {tournamentTitleCountForTeam(t, activeProfile.name) > 1 && (
+                      <span className="shrink-0 text-[11px] font-bold text-amber-300">
+                        {lang === 'ar'
+                          ? `${tournamentTitleCountForTeam(t, activeProfile.name)} ألقاب`
+                          : `${tournamentTitleCountForTeam(t, activeProfile.name)} titles`}
+                      </span>
+                    )}
                   </div>
-                  <div className="font-extrabold text-[15px] leading-tight mt-2 relative">
+                  <div dir="auto" className="relative mt-3 font-extrabold text-[15px] leading-6 break-normal [overflow-wrap:break-word]">
                     {tournamentChampionLabel(t, activeProfile.name, lang)}
                   </div>
-                  {tournamentTitleCountForTeam(t, activeProfile.name) > 1 && (
-                    <div className="text-xs font-bold mt-2 text-amber-300">
-                      {lang === 'ar'
-                        ? `${tournamentTitleCountForTeam(t, activeProfile.name)} لقبًا مسجلًا`
-                        : `${tournamentTitleCountForTeam(t, activeProfile.name)} recorded titles`}
-                    </div>
-                  )}
                   {t.titleYears && (
-                    <div className="relative mt-2 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    <div dir="auto" className="relative mt-2 text-xs leading-6 break-normal [overflow-wrap:break-word]" style={{ color: 'var(--text-secondary)' }}>
                       {t.titleYears.join(' · ')}
                     </div>
                   )}
-                  <div className="text-[11px] font-bold mt-1" style={{ color: 'var(--text-secondary)' }}>
-                    {lang === 'ar' ? 'اللقب' : 'Title'}
-                  </div>
                   {t.officialSourceUrl && (
                     <a
                       href={t.officialSourceUrl}
@@ -2457,7 +2462,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </h2>
             </div>
             {gameTeams.length > 0 ? (
-              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
                 {gameTeams.map((team) => {
                   // Curated crest first, then the same feed crest the team page uses,
                   // and initials only when neither source has one. The order matters:
@@ -2482,7 +2487,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     />
                     <button
                       type="button"
-                      onClick={() => openTeamOrCreator(team.name, team.avatarUrl)}
+                      onClick={() => openTeamOrCreator(team.name, crest)}
                       className="flex flex-col items-start gap-3 text-start cursor-pointer min-w-0"
                     >
                       {/* A crest can be white or near-white, which vanishes on the light
