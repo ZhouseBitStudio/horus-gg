@@ -1723,6 +1723,7 @@ export default {
       pathname === '/favicon.svg' ||
       pathname === '/icons.svg' ||
       pathname === '/logo.png' ||
+      pathname.startsWith('/brand/') ||
       pathname.startsWith('/avatars/') ||
       pathname.startsWith('/agents/') ||
       pathname.startsWith('/champs/') ||
