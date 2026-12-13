@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "74bc160b8d8ee5d1f530e1d407d61e4e2f325a62",
+  "generatedFromCommit": "ac9b4bd5c130b6fcc752f64cfad4e0f8a8071677",
   "counts": {
     "dataFiles": 24,
     "tournaments": 70,
@@ -18,15 +18,15 @@
     "wildRiftItems": 177,
     "wildRiftChampionProfiles": 11,
     "lolSummonerSpells": 9,
-    "patchTimelineEntries": 14,
+    "patchTimelineEntries": 18,
     "championHistoryEntries": 30,
-    "valorantHistoryEntries": 8,
+    "valorantHistoryEntries": 10,
     "curatedValorantTeamRosters": 23,
     "curatedTeamCrests": 29,
     "smokeRoutes": 19,
     "publicFiles": 550,
     "publicImages": 548,
-    "dataExternalLinks": 648
+    "dataExternalLinks": 655
   },
   "exports": {
     "tournamentsData": {
@@ -66,9 +66,9 @@
     },
     "patchHistoryData": {
       "WILD_RIFT_OFFICIAL_SLUGS": 0,
-      "PATCH_TIMELINE": 14,
+      "PATCH_TIMELINE": 18,
       "CHAMPION_HISTORY_META": 30,
-      "VALORANT_HISTORY_META": 8
+      "VALORANT_HISTORY_META": 10
     },
     "championLiveData": {
       "CHAMPION_DATA_META": 3,
@@ -104,7 +104,7 @@
   "dataFiles": {
     "src/data/buildsData.ts": "f769c75c7e87f600f2fbce06042fc981c0977eaede1f215f6b9e0dc054123b61",
     "src/data/cdn.ts": "c044df4f997ea06594fc01487868f86a8793ae145d301f53e1d1389aac5709b1",
-    "src/data/championLiveData.ts": "41d4080057d77367eed85a9b459e112aec01b98271fa1686cb16e4d79f388762",
+    "src/data/championLiveData.ts": "b094490534ee162b6e0ed9ea5445a08f0f10a51b6a9219a6eff337eb0d3b0595",
     "src/data/championStatsData.ts": "2651edc0065e9ef125421da54980c57c221e5d83be56f536a3d5fea0df5394f4",
     "src/data/creatorsData.ts": "ee1338011543671f6d99726352b3b78e0f685e16204db38f72ed3299fa2457a0",
     "src/data/crestAccent.ts": "5a82b614d3b596b4d93e2099137e0a33be303e0fba1d61e8fc563d98d439c90c",
@@ -112,7 +112,7 @@
     "src/data/historicTeams.ts": "66596d51c5b9ae322c4212bba862401be2926e4364f78477391aea8e9092b551",
     "src/data/itemDescriptionsAr.ts": "48d8ccfdbcbf9ef630d25cdb9d3de3038bf700be02d0449fd37546753f58759c",
     "src/data/leaksData.ts": "78ff2daea03637126e309a62bd74c5e27024056d0edf20748f441874dce7d510",
-    "src/data/patchHistoryData.ts": "9540dabc36e404ba263c148e7d2af1078771afcfad2e59f268e4ffa50b1f9dc1",
+    "src/data/patchHistoryData.ts": "c45294254ab37818ed94e1c66f40c60148bcff3da73176b75356d439a116965f",
     "src/data/spellsData.ts": "03979c3c40069f6b6bcd550f73a2989f4933965a6067bf7268697ba32eef00b3",
     "src/data/teamAccents.ts": "7359dd76fdf3ed088c95f210e73d7bcda6a6d1fd096fc41e7840016f96b95566",
     "src/data/teamCrests.ts": "2a9ffc3697f629ecd5abc00b20a0fdf90f28712a87233ab30dbd6c53e156eb78",
@@ -123,7 +123,7 @@
     "src/data/wildRiftAbilities.ts": "34f133a148ae70183ebf5845c002e55ecfbeaec634420ff2ab960a5244d0f290",
     "src/data/wildRiftAllItems.ts": "61b69a391c0d9c2e35cd46515148e4e823f99c99ca7fcb3f7b34bba4feedf683",
     "src/data/wildRiftImages.ts": "4d7142c3644d4045329352c1558f77b0722e2a7ace7e20b4ddb81f390370c786",
-    "src/data/wildRiftItems.ts": "14b6a94d6f1fed4c8fee38bc2fe6b3cbbf23a5b9c1365e3174be60f75a622dc7",
+    "src/data/wildRiftItems.ts": "01b5d5bd74ed73a22778bd3999670f8217af74a0b27b3f57dd0373e438d1b2c6",
     "src/data/wildRiftItemsPart1.ts": "45230c9415156e6994ce262043efe354d22da2feb6b6bf86e401265d90846cdc",
     "src/data/wildRiftItemsPart2.ts": "909df489122da49e30d671166c13202b757cec06ddfd0a0b8203a88ec0ff3c22"
   },

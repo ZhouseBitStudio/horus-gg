@@ -56,6 +56,7 @@ export interface PatchEvent {
   id: string;
   game: 'lol-pc' | 'wild-rift' | 'valorant';
   patch: string;
+  sourceUrl?: string;
   date: string;
   seasonAr: string;
   seasonEn: string;
@@ -81,6 +82,7 @@ export interface ChampionReleaseMeta {
 export interface ValorantReleaseMeta {
   releaseEpisode: string;
   releaseDate: string;
+  sourceUrl?: string;
   recentPatchStatus?: 'BUFF' | 'NERF' | 'ADJUST' | 'NEW';
   recentPatchNoteAr?: string;
   recentPatchNoteEn?: string;
@@ -88,46 +90,109 @@ export interface ValorantReleaseMeta {
 
 export const PATCH_TIMELINE: PatchEvent[] = [
   {
-    id: 'lol-16-24-1',
+    id: 'lol-26-24',
     game: 'lol-pc',
-    patch: '16.24.1',
+    patch: '26.24',
+    sourceUrl: 'https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-24-notes/',
     date: 'ديسمبر 2026',
     seasonAr: 'الموسم 16',
     seasonEn: 'Season 16',
-    headlineAr: 'تعديلات توازن نهاية الموسم وتحديثات الأدوات القتالية',
-    headlineEn: 'End-of-season balance tuning & combat item adjustments',
-    addedAr: ['تحسينات توازن أبطال الوسط والغابة', 'تحديثات استقرار الخادم للتحديث 16.24.1'],
-    addedEn: ['Mid & Jungle champion balance tuning', 'Live server stability updates for 16.24.1'],
-    removedOrChangedAr: ['ضبط قوة بعض الأدوات الحاسمة في نهاية المباراة'],
-    removedOrChangedEn: ['Late-game critical item tuning'],
+    headlineAr: 'آخر تحديث لعام 2026: تغييرات الأبطال والعناصر ونمط Mayhem',
+    headlineEn: 'Final 2026 patch: champion, item, and Mayhem updates',
+    addedAr: [
+      'تغييرات توازن شملت Akshan وBriar وDarius وEkko وKai\'Sa وKennen وLeona وNeeko وNocturne وRumble وRyze وShaco وVayne وWukong وXayah وZiggs.',
+      'تحديثات لنمط ARAM: Mayhem، وتغييرات خاصة بنمط League Classic.',
+    ],
+    addedEn: [
+      'Balance updates for Akshan, Briar, Darius, Ekko, Kai\'Sa, Kennen, Leona, Neeko, Nocturne, Rumble, Ryze, Shaco, Vayne, Wukong, Xayah, and Ziggs.',
+      'ARAM: Mayhem updates and a final set of changes for League Classic.',
+    ],
+    removedOrChangedAr: ['زاد Ability Haste في Iceborn Gauntlet من 15 إلى 20.'],
+    removedOrChangedEn: ['Iceborn Gauntlet Ability Haste increased from 15 to 20.'],
+  },
+  {
+    id: 'wr-7-3h',
+    game: 'wild-rift',
+    patch: '7.3h',
+    sourceUrl: 'https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/',
+    date: 'ديسمبر 2026',
+    seasonAr: 'وايلد ريفت 7.3',
+    seasonEn: 'Wild Rift 7.3',
+    headlineAr: 'توازن الأبطال والعناصر وتعديل تعويذة الانتقال الآني',
+    headlineEn: 'Champion and item balance; Teleport adjustment',
+    addedAr: [
+      'تعديلات توازن على Tryndamere وFizz وViego وLulu وTristana وYunara وNasus وHwei وVladimir وNocturne وRek\'Sai.',
+      'تحسين Blade of the Ruined King للأبطال القريبين وخفض سعر Fated Ashes وقوة المهارات فيه.',
+    ],
+    addedEn: [
+      'Balance changes for Tryndamere, Fizz, Viego, Lulu, Tristana, Yunara, Nasus, Hwei, Vladimir, Nocturne, and Rek\'Sai.',
+      'Blade of the Ruined King was improved for melee champions; Fated Ashes now costs less and grants less Ability Power.',
+    ],
+    removedOrChangedAr: ['زمن انتظار Teleport ارتفع من 150 إلى 180 ثانية.'],
+    removedOrChangedEn: ['Teleport cooldown increased from 150 to 180 seconds.'],
+  },
+  {
+    id: 'val-13-11',
+    game: 'valorant',
+    patch: '13.11',
+    sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/',
+    date: 'ديسمبر 2026',
+    seasonAr: 'Episode 13 · Act 6',
+    seasonEn: 'Episode 13 · Act 6',
+    headlineAr: 'تعزيز Warden وتحديثات الوكلاء ومتطلبات أمان اللعب التنافسي',
+    headlineEn: 'Warden buff, Agent fixes, and competitive security requirements',
+    addedAr: [
+      'زاد معدل إطلاق Warden من 6.5 إلى 7 طلقات في الثانية، وارتفع اختراق الجدران من متوسط إلى عالٍ.',
+      'أُضيفت متطلبات TPM وSecure Boot للاعبي Ascendant وما فوق على Windows 10 ابتداءً من 11 ديسمبر.',
+    ],
+    addedEn: [
+      'Warden fire rate increased from 6.5 to 7 rounds per second, and wall penetration increased from Medium to High.',
+      'TPM and Secure Boot became required for Ascendant-and-above players on Windows 10 starting December 11.',
+    ],
+    removedOrChangedAr: ['إصلاحات للأخطاء في Hush وYoru وRaze وواجهة اللعب.'],
+    removedOrChangedEn: ['Bug fixes for Hush, Yoru, Raze, and the HUD.'],
   },
   {
     id: 'wr-7-3g',
     game: 'wild-rift',
     patch: '7.3g',
-    date: 'ديسمبر 2026',
+    sourceUrl: 'https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/',
+    date: 'نوفمبر 2026',
     seasonAr: 'وايلد ريفت 7.3',
     seasonEn: 'Wild Rift 7.3',
-    headlineAr: 'إطلاق البطلة الأحدث ريكساي (Rek\'Sai) في وايلد ريفت — التحديث 7.3g',
-    headlineEn: 'Latest Wild Rift Champion Release: Rek\'Sai — Patch 7.3g',
-    addedAr: ['إضافة البطلة الجديدة ريكساي (Rek\'Sai — Jungle / Fighter) إلى وايلد ريفت', 'تحديثات توازن الأدوات والأبطال في التحديث 7.3g'],
-    addedEn: ['Added newest champion Rek\'Sai (Jungle / Fighter) to Wild Rift', 'Patch 7.3g champion & item balance updates'],
-    removedOrChangedAr: ['تعديلات توازن في الغابة وبداية المباراة'],
-    removedOrChangedEn: ['Early-game jungle & lane balance adjustments'],
+    headlineAr: 'تعديلات Vayne وIrelia وGaren وتخفيف قوة Smolder والرماة',
+    headlineEn: 'Vayne, Irelia, and Garen buffs; Smolder and marksman adjustments',
+    addedAr: [
+      'تغييرات توازن على Vayne وIrelia وGaren وAurora وSmolder وSylas، مع تحديثات لعناصر الرماة والرونز.',
+      'إضافات موسمية لأبطال Bard وIrelia في نمط AAA ARAM.',
+    ],
+    addedEn: [
+      'Balance changes for Vayne, Irelia, Garen, Aurora, Smolder, and Sylas, with marksman item and rune updates.',
+      'Seasonal Bard and Irelia changes in AAA ARAM.',
+    ],
+    removedOrChangedAr: ['خفضت التعديلات سرعة هجوم Berserker\'s Greaves وGunmetal Greaves وArdent Censer وبعض العناصر الأخرى.'],
+    removedOrChangedEn: ['Attack speed was reduced on Berserker\'s Greaves, Gunmetal Greaves, Ardent Censer, and other marksman items.'],
   },
   {
-    id: 'lol-16-23',
+    id: 'lol-26-23',
     game: 'lol-pc',
-    patch: '16.23',
+    patch: '26.23',
+    sourceUrl: 'https://www.leagueoflegends.com/en-us/news/game-updates/league-of-legends-patch-26-23-notes/',
     date: 'نوفمبر 2026',
     seasonAr: 'الموسم 16',
     seasonEn: 'Season 16',
-    headlineAr: 'تجهيزات ما قبل الموسم الجديد وتعديلات الرونز',
-    headlineEn: 'Pre-season preparations & rune adjustments',
-    addedAr: ['تحديث مسارات الرونز وتوازن الأبطال الجدد'],
-    addedEn: ['Rune tree updates and new champion tuning'],
-    removedOrChangedAr: ['تعديلات طفيفة على سرعة تنظيف الغابة'],
-    removedOrChangedEn: ['Minor jungle clear speed adjustments'],
+    headlineAr: 'عودة خريطة الشتاء وإضافات Mayhem وتحديثات توازن الأبطال',
+    headlineEn: 'Winter Rift returns with Mayhem and champion updates',
+    addedAr: [
+      'تغييرات توازن على Annie وAzir وEzreal وGalio وGnar وغيرهم، وتحديثات إضافات Mayhem وArena.',
+      'بدأ اختبار Team Voice في أمريكا الشمالية وأوقيانوسيا، وعادت خريطة الشتاء.',
+    ],
+    addedEn: [
+      'Balance changes for Annie, Azir, Ezreal, Galio, Gnar, and others, plus Mayhem and Arena updates.',
+      'Team Voice testing began in North America and Oceania, and the Winter Rift returned.',
+    ],
+    removedOrChangedAr: ['تغييرات متعددة على الأبطال والعناصر في Arena وARAM: Mayhem.'],
+    removedOrChangedEn: ['Multiple champion and item changes in Arena and ARAM: Mayhem.'],
   },
   {
     id: 'lol-14-23',
@@ -256,6 +321,36 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     removedOrChangedEn: ['Baron & Elder pacing updates', 'Old support quest item adjustments'],
   },
   {
+    id: 'val-13-09',
+    game: 'valorant',
+    patch: '13.09',
+    sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1309/',
+    date: 'أكتوبر 2026',
+    seasonAr: 'Episode 13 · Act 6',
+    seasonEn: 'Episode 13 · Act 6',
+    headlineAr: 'إطلاق Hush وتحديثات العملاء وتحسينات سلاح Warden',
+    headlineEn: 'Hush release, Agent updates, and Warden handling improvements',
+    addedAr: ['انضم Hush كـ Duelist جديد بقدرات تحريك الخصوم وتعليقهم مؤقتًا.'],
+    addedEn: ['Hush joined as a new Duelist with abilities that displace and suspend enemies.'],
+    removedOrChangedAr: ['انخفضت زيادة سرعة Clove من Pick-me-Up من 15% إلى 10%، واتعدلت مكافآت قتلها أثناء تفعيل الألت.'],
+    removedOrChangedEn: ['Clove Pick-me-Up bonus movement speed fell from 15% to 10%; kill rewards during her ultimate were updated.'],
+  },
+  {
+    id: 'val-13-00',
+    game: 'valorant',
+    patch: '13.00',
+    sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-00/',
+    date: 'يونيو 2026',
+    seasonAr: 'Episode 13 · Act 4',
+    seasonEn: 'Episode 13 · Act 4',
+    headlineAr: 'تعزيز Veto وتحديثات عملاء وتدوير خريطة Summit',
+    headlineEn: 'Veto buffs, Agent updates, and Summit enters the competitive map pool',
+    addedAr: ['دخلت خريطة Summit إلى التدوير التنافسي، وأضيف نمط Retake لفترة محدودة.'],
+    addedEn: ['Summit entered the competitive map rotation, and the limited-time Retake mode launched.'],
+    removedOrChangedAr: ['قلّ انتظار Interceptor لدى Veto من 30 إلى 20 ثانية، وزاد نطاق Crosscut من 24 إلى 30 مترًا مع تقليل زمن تفعيله.'],
+    removedOrChangedEn: ['Veto Interceptor cooldown fell from 30 to 20 seconds; Crosscut range rose from 24m to 30m and its arming time was reduced.'],
+  },
+  {
     id: 'val-9-04',
     game: 'valorant',
     patch: 'Patch 9.04 – 9.10',
@@ -300,7 +395,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleaseDate: 'Jul 9, 2026',
     wrReleasePatch: '7.2',
     inWildRift: true,
-    recentPatchStatus: 'NEW',
+    recentPatchStatus: undefined,
     recentPatchNoteAr: 'نزلت LoL PC في يوليو 2025 ووايلد ريفت في باتش 7.2 (يوليو 2026).',
     recentPatchNoteEn: 'Released in LoL PC (Jul 2025) and Wild Rift Patch 7.2 (Jul 9, 2026).',
   },
@@ -317,15 +412,15 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleaseDate: 'Nov 2024',
     wrReleasePatch: '5.3b',
     inWildRift: true,
-    recentPatchStatus: 'NEW',
-    recentPatchNoteAr: 'أحدث بطلة في اللعبتين! بقت أقوى Fighter في التوب لين بفضل الداشات اللانهائية.',
-    recentPatchNoteEn: 'Newest champion in both LoL & Wild Rift with high-mobility dash resets.',
+    recentPatchStatus: undefined,
+    recentPatchNoteAr: 'صدرت في League of Legends PC ووايلد ريفت في نوفمبر 2024.',
+    recentPatchNoteEn: 'Released in LoL PC and Wild Rift in November 2024; this release entry is not a current balance rating.',
   },
   Zaahen: {
     lolReleaseDate: 'Nov 19, 2025',
     lolReleasePatch: '25.23',
     inWildRift: false,
-    recentPatchStatus: 'NEW',
+    recentPatchStatus: undefined,
     recentPatchNoteAr: 'متاح في LoL PC فقط (نزل في نوفمبر 2025) — لم ينزل وايلد ريفت حتى الآن.',
     recentPatchNoteEn: 'LoL PC only (released Nov 19, 2025) — not yet in Wild Rift.',
   },
@@ -343,7 +438,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     lolReleaseDate: 'Jul 19, 2023',
     lolReleasePatch: '13.14',
     inWildRift: false,
-    recentPatchStatus: 'ADJUST',
+    recentPatchStatus: undefined,
     recentPatchNoteAr: 'متاحة في LoL PC فقط — لم تنزل وايلد ريفت حتى الآن.',
     recentPatchNoteEn: 'LoL PC only — not yet released in Wild Rift.',
   },
@@ -363,7 +458,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleaseDate: 'Sep 2026',
     wrReleasePatch: '7.3',
     inWildRift: true,
-    recentPatchStatus: 'NEW',
+    recentPatchStatus: undefined,
     recentPatchNoteAr: 'نزل وايلد ريفت في باتش 7.3 (سبتمبر 2026) بـ 10 مهارات مختلفة!',
     recentPatchNoteEn: 'Joined Wild Rift in Patch 7.3 (Sep 2026) with 10 abilities.',
   },
@@ -373,7 +468,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleaseDate: 'Mar 2026',
     wrReleasePatch: '7.0D',
     inWildRift: true,
-    recentPatchStatus: 'NEW',
+    recentPatchStatus: undefined,
     recentPatchNoteAr: 'نزلت وايلد ريفت في باتش 7.0D (مارس 2026).',
     recentPatchNoteEn: 'Released in Wild Rift Patch 7.0D (Mar 2026).',
   },
@@ -383,7 +478,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleaseDate: 'Apr 2026',
     wrReleasePatch: '7.1',
     inWildRift: true,
-    recentPatchStatus: 'NEW',
+    recentPatchStatus: undefined,
   },
   Sylas: {
     lolReleaseDate: 'Jan 25, 2019',
@@ -391,12 +486,12 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleaseDate: 'Nov 2026',
     wrReleasePatch: '7.3f',
     inWildRift: true,
-    recentPatchStatus: 'NEW',
+    recentPatchStatus: undefined,
   },
   RekSai: {
     lolReleaseDate: 'Dec 11, 2014',
     lolReleasePatch: '4.21',
-    wrReleaseDate: 'Dec 2026',
+    wrReleaseDate: 'Dec 4, 2026',
     wrReleasePatch: '7.3g',
     inWildRift: true,
     recentPatchStatus: 'NEW',
@@ -546,19 +641,35 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
 };
 
 export const VALORANT_HISTORY_META: Record<string, ValorantReleaseMeta> = {
+  Hush: {
+    releaseEpisode: 'Episode 13 Act 6 (Patch 13.09)',
+    releaseDate: 'Oct 27, 2026',
+    sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1309/',
+    recentPatchStatus: 'NEW',
+    recentPatchNoteAr: 'أحدث Agent في VALORANT؛ Duelist بقدرات سحب الخصوم والتحكم في مواقعهم.',
+    recentPatchNoteEn: 'Newest VALORANT Agent; a Duelist who displaces and suspends enemies.',
+  },
   Vyse: {
     releaseEpisode: 'Episode 9 Act 2 (Patch 9.04)',
     releaseDate: 'Aug 2024',
-    recentPatchStatus: 'NEW',
-    recentPatchNoteAr: 'أحدث Sentinel في اللعبة! بتقفل السايت بـ Shear وبتمنع الـ Primary Weapon بالألت.',
-    recentPatchNoteEn: 'Newest Sentinel with metal thorns, flash rose, and primary-weapon disarm ult.',
+    recentPatchNoteAr: 'Sentinel تتحكم في المساحات بأدوات معدنية وفلاش وقدرة تمنع الخصوم من استخدام أسلحتهم.',
+    recentPatchNoteEn: 'Sentinel who controls space with metal utility and can disarm enemies with her ultimate.',
+  },
+  Veto: {
+    releaseEpisode: 'Season 2025 Act 5 (Patch 11.07b)',
+    releaseDate: 'Oct 7, 2025',
+    sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-00/',
+    recentPatchStatus: 'BUFF',
+    recentPatchNoteAr: 'تلقى تعزيزًا في التحديث 13.00: قلّ انتظار Interceptor من 30 إلى 20 ثانية واتسع نطاق Crosscut.',
+    recentPatchNoteEn: 'Buffed in Patch 13.00: Interceptor cooldown reduced from 30s to 20s and Crosscut range increased.',
   },
   Clove: {
     releaseEpisode: 'Episode 8 Act 2 (Patch 8.05)',
     releaseDate: 'Mar 2024',
-    recentPatchStatus: 'BUFF',
-    recentPatchNoteAr: 'أشهر Controller هجومي في الرانك عشان تقدر ترمي Smokes حتى بعد ما تموت.',
-    recentPatchNoteEn: 'Top ranked Controller with post-death smokes and self-revive.',
+    sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1309/',
+    recentPatchStatus: 'NERF',
+    recentPatchNoteAr: 'في التحديث 13.09، انخفضت سرعة Pick-me-Up الإضافية من 15% إلى 10%.',
+    recentPatchNoteEn: 'Patch 13.09 reduced Pick-me-Up bonus movement speed from 15% to 10%.',
   },
   Iso: {
     releaseEpisode: 'Episode 7 Act 3 (Patch 7.09)',
@@ -619,21 +730,18 @@ function liveToPreset(live: LiveChampionData, id: string, game: 'lol-pc' | 'wild
     noteEn: idx < live.items.length - 1 ? `Core slot ${idx + 1}` : 'Extra core slot (highest win rate)',
   }));
   const strong = live.strongAgainst[0];
-  const weak = live.counteredBy[0];
   const summaryEn = game === 'wild-rift'
-    ? `${live.keystone ? live.keystone + ' · ' : ''}${meta.source} build guide for patch ${meta.patch}` +
-      (weak ? `, counting ${weak.id} as the matchup to respect.` : '.')
+    ? `${live.keystone ? live.keystone + ' · ' : ''}Wild Rift · patch ${meta.patch}`
     : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? live.winRate.toFixed(1) + '% win rate in ' + meta.bracket + ' on patch ' + meta.patch : meta.source + ' patch ' + meta.patch}` +
       (strong ? ` · best matchup ${strong.id}${strong.wr ? ' at ' + strong.wr.toFixed(1) + '%' : ''}` : '') + '.';
   const summaryAr = game === 'wild-rift'
-    ? `${live.keystone ? live.keystone + ' · ' : ''}دليل ${meta.source} لباتش ${meta.patch}` +
-      (weak ? `، وأصعب مواجهة ${weak.id}.` : '.')
+    ? `${live.keystone ? live.keystone + ' · ' : ''}وايلد ريفت · باتش ${meta.patch}`
     : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? 'نسبة فوز ' + live.winRate.toFixed(1) + '% في ' + meta.bracket + ' على باتش ' + meta.patch : meta.source + ' باتش ' + meta.patch}` +
       (strong ? ` · أفضل مواجهة ${strong.id}${strong.wr ? ' بنسبة ' + strong.wr.toFixed(1) + '%' : ''}` : '') + '.';
   return {
     id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-live`,
-    labelAr: `${id} — البيلد الحالي (${meta.source})`,
-    labelEn: `${id} — current build (${meta.source})`,
+    labelAr: `${id} — البيلد الحالي`,
+    labelEn: `${id} — current build`,
     summaryAr,
     summaryEn,
     keystone: live.keystone || '—',

@@ -43,6 +43,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, '.cache', 'champion-scrape')
+FORCE_REFRESH = False
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/120.0 Safari/537.36')
 
@@ -57,6 +58,14 @@ WR_GUIDE_ALIAS = {'nunu-and-willump': 'nunu-amp-willump'}
 # WRstats slugs that differ from the site's own Wild Rift slugs.
 WRSTATS_ALIAS = {'nunu-amp-willump': 'nunu-and-willump', 'renata-glasc': 'renata',
                  'wukong': 'wukong', 'monkey-king': 'wukong'}
+# Replace the guide's default Syndra path with the most-played ranked item order
+# from WRstats for this patch only. Current evidence: patch 7.3h, Global Diamond+.
+WR_ITEM_OVERRIDES = {
+    ('Syndra', '7.3h'): [
+        'Stormsurge', "Rabadon's Deathcap", 'Void Staff', "Oceanid's Trident",
+        "Liandry's Torment",
+    ],
+}
 ITEM_ALIAS = {'staffofflowingwater': 'staffofflowingwaters'}
 SPELL_BY_ID = {
     1: 'SummonerBoost', 3: 'SummonerExhaust', 4: 'SummonerFlash', 6: 'SummonerHaste',
@@ -125,7 +134,7 @@ def cache_path(kind, slug):
 
 def cached(kind, slug, url, allow_fetch=True):
     path = cache_path(kind, slug)
-    if os.path.exists(path) and os.path.getsize(path) > 1000:
+    if not FORCE_REFRESH and os.path.exists(path) and os.path.getsize(path) > 1000:
         return open(path, encoding='utf-8', errors='ignore').read()
     if not allow_fetch:
         return None
@@ -150,7 +159,7 @@ def prefetch(jobs, workers=5):
         seen.add(key)
         unique.append(job)
     missing = [j for j in unique
-               if not (os.path.exists(cache_path(j[0], j[1]))
+               if FORCE_REFRESH or not (os.path.exists(cache_path(j[0], j[1]))
                        and os.path.getsize(cache_path(j[0], j[1])) > 1000)]
     for kind, slug, _url in missing:
         os.makedirs(os.path.join(CACHE, kind), exist_ok=True)
@@ -286,7 +295,7 @@ def scrape_lol(ids, rune_names, workers=5):
     for cid in ids:
         slug = slugs[cid]
         build = cached('lol', slug, '', allow_fetch=False)
-        if not build or 'win rate in Emerald' not in build:
+        if not build or not ('Average Emerald+ Win Rate:' in build or 'win rate in Emerald' in build):
             print('lol: no build page for', slug)
             continue
         catalog, pick = lol_build_state(build)
@@ -564,6 +573,9 @@ def build_records(champs, lol_raw, wr_raw, catalog):
 
         boots = item(d['boots'][0]) if d.get('boots') else None
         items = [item(x) for x in d.get('finalBuild', []) if not (boots and norm(x) == norm(boots['name']))]
+        override_items = WR_ITEM_OVERRIDES.get((cid, d.get('patch')))
+        if override_items:
+            items = [item(name) for name in override_items]
         wr[cid] = {
             'keystone': (d.get('runes') or [None])[0],
             'runes': d.get('runes', [])[1:5],
@@ -591,6 +603,7 @@ HEADER = '''// AUTO-GENERATED DATA - do not hand-edit.
 //             and 4 lowest (countered by).
 //   Wild Rift: WildRiftFire champion guides for items, boots, runes and spells, patch {wrpatch}
 //             https://www.wildriftfire.com/guide/<champion>
+//             Syndra's 7.3h items use WRstats' most-played ranked build instead of the guide default.
 //             Counters are measured matchup win rates from WRstats (patch {wrstatsPatch})
 //             https://wrstats.app/en/champions/<champion>
 //             The guide's editorial "countered by" list is not used, and no counter list
@@ -641,7 +654,7 @@ export const CHAMPION_DATA_META = {{
     source: 'WRstats',
     url: 'https://wrstats.app/en/champions/{{champion}}',
     patch: '{wrstatsPatch}',
-    capturedAt: '{date}',
+    capturedAt: '{wrstatsDate}',
   }},
 }} as const;
 '''
@@ -652,6 +665,48 @@ def q(s):
 
 
 def emit(lol, wr, lolpatch, wrpatch, wrstats_patch):
+    out = os.path.join(ROOT, 'src', 'data', 'championLiveData.ts')
+    previous = open(out, encoding='utf-8-sig').read() if os.path.exists(out) else ''
+    old_wrstats_patch = re.search(r"wildRiftCounters:\s*\{[^}]*patch:\s*'([^']+)'", previous, re.S)
+    old_wrstats_date = re.search(r"wildRiftCounters:\s*\{[^}]*capturedAt:\s*'([^']+)'", previous, re.S)
+    old_wr_section = previous.split('export const WR_CHAMPION_DATA', 1)
+    has_old_matchups = len(old_wr_section) == 2 and bool(
+        re.search(r"(?m)^    (?:strongAgainst|counteredBy): \[\{", old_wr_section[1]))
+    if not old_wrstats_patch or not old_wrstats_patch.group(1) or not has_old_matchups:
+        try:
+            previous = subprocess.run(['git', 'show', 'HEAD:src/data/championLiveData.ts'],
+                                      cwd=ROOT, capture_output=True, text=True, check=True).stdout
+            old_wrstats_patch = re.search(r"wildRiftCounters:\s*\{[^}]*patch:\s*'([^']+)'", previous, re.S)
+            old_wrstats_date = re.search(r"wildRiftCounters:\s*\{[^}]*capturedAt:\s*'([^']+)'", previous, re.S)
+        except Exception:
+            pass
+    # WRstats can block bulk requests. In that case retain the last verified matchup
+    # records instead of silently replacing every matchup with an empty list.
+    wr_section = previous.split('export const WR_CHAMPION_DATA', 1)
+    if len(wr_section) == 2:
+        blocks = re.findall(r"(?m)^  '([^']+)': \{\n(.*?)(?=^  \},)", wr_section[1], re.S)
+        for cid, body in blocks:
+            if cid not in wr:
+                continue
+            for field in ('strongAgainst', 'counteredBy'):
+                if wr[cid].get(field):
+                    continue
+                found = re.search(r"^    %s: \[(.*?)\],$" % field, body, re.M)
+                if not found or not found.group(1).strip():
+                    continue
+                rows = []
+                for row in re.finditer(r"\{ id: '([^']+)'(?:, wr: ([\d.]+))?(?:, games: (\d+))? \}", found.group(1)):
+                    entry = {'id': row.group(1)}
+                    if row.group(2):
+                        entry['wr'] = float(row.group(2))
+                    if row.group(3):
+                        entry['games'] = int(row.group(3))
+                    rows.append(entry)
+                if rows:
+                    wr[cid][field] = rows
+    if not wrstats_patch:
+        wrstats_patch = old_wrstats_patch.group(1) if old_wrstats_patch else '7.3h'
+    wrstats_date = old_wrstats_date.group(1) if old_wrstats_date else datetime.date.today().isoformat()
     def item(i):
         return '{ id: %s, name: %s }' % (q(i['id']), q(i['name']))
 
@@ -681,14 +736,13 @@ def emit(lol, wr, lolpatch, wrpatch, wrstats_patch):
 
     date = datetime.date.today().isoformat()
     parts = [HEADER.format(date=date, lolpatch=lolpatch, wrpatch=wrpatch,
-                           wrstatsPatch=wrstats_patch, wrcount=len(wr))]
+                           wrstatsPatch=wrstats_patch, wrstatsDate=wrstats_date, wrcount=len(wr))]
     parts.append('\nexport const LOL_CHAMPION_DATA: Record<string, LiveChampionData> = {')
     parts += [champ(cid, lol[cid]) for cid in sorted(lol)]
     parts.append('};\n')
     parts.append('export const WR_CHAMPION_DATA: Record<string, LiveChampionData> = {')
     parts += [champ(cid, wr[cid]) for cid in sorted(wr)]
     parts.append('};\n')
-    out = os.path.join(ROOT, 'src', 'data', 'championLiveData.ts')
     open(out, 'w', encoding='utf-8').write('\n'.join(parts))
     print('wrote', out, len(lol), 'lol champions,', len(wr), 'wild rift champions')
 
@@ -703,7 +757,10 @@ def wr_roster():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--emit', action='store_true', help='only rebuild the TS file from cache')
+    ap.add_argument('--refresh', action='store_true', help='re-fetch source pages instead of using cached pages')
     args = ap.parse_args()
+    global FORCE_REFRESH
+    FORCE_REFRESH = args.refresh
     cache_file = os.path.join(CACHE, 'records.json')
     if args.emit:
         rec = json.load(open(cache_file, encoding='utf-8'))
@@ -719,9 +776,13 @@ def main():
         name_to_id[norm(cid)] = cid
     wr_raw = scrape_wr(slugs, lambda n: name_to_id.get(norm(n)))
     lol, wr = build_records(champs, lol_raw, wr_raw, wr_item_catalog())
+    if not lol or not wr:
+        raise SystemExit('source refresh returned no champion records; keeping the checked-in data unchanged')
     lolpatch = next((v.get('patch') for v in lol_raw.values() if v.get('patch')), '')
     wrpatch = next((v.get('patch') for v in wr_raw.values() if v.get('patch')), '')
     wrstats_patch = next((v.get('wrPatch') for v in wr_raw.values() if v.get('wrPatch')), '')
+    if not any(v.get('strongAgainst') or v.get('counteredBy') for v in wr_raw.values()):
+        wrstats_patch = ''
     os.makedirs(CACHE, exist_ok=True)
     json.dump({'lol': lol, 'wr': wr, 'lolpatch': lolpatch, 'wrpatch': wrpatch,
                'wrstatsPatch': wrstats_patch},
