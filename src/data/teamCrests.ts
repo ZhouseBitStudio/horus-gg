@@ -3,6 +3,7 @@
 // mark in the teams grid instead of two initials. Curated MENA assets are
 // included below so matches can fall back locally without another API request.
 import { MENA_CRESTS } from '../../menaCrests';
+import { INITIAL_CREATORS } from './creatorsData';
 
 export const TEAM_CREST_URLS: Record<string, string> = {
   // The X mark on its own; the feed asset is a wide Korean lockup.
@@ -41,7 +42,16 @@ export const TEAM_CREST_URLS: Record<string, string> = {
 
 const key = (value: string): string => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+// Reuse the site's locally curated team profile images as the fallback catalog.
+// This stays entirely static and does not trigger per-team API requests.
+const TEAM_PROFILE_CRESTS: Record<string, string> = Object.fromEntries(
+  INITIAL_CREATORS
+    .filter((profile) => profile.kind === 'team' && Boolean(profile.avatarUrl))
+    .map((profile) => [key(profile.name), profile.avatarUrl as string]),
+);
+
 export const crestUrlForTeam = (teamName?: string): string | undefined => {
   if (!teamName) return undefined;
-  return TEAM_CREST_URLS[key(teamName)];
+  const normalizedName = key(teamName);
+  return TEAM_CREST_URLS[normalizedName] || TEAM_PROFILE_CRESTS[normalizedName];
 };
