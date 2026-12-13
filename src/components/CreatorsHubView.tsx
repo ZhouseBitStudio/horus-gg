@@ -1299,7 +1299,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     // no participation row was ever recorded for it, and the row list is exactly
     // what he did not want to see here.
     const teamWins = activeProfile.name
-      ? TOURNAMENTS_DATA.filter((t) => tournamentTitleCountForTeam(t, activeProfile.name) > 0)
+      ? TOURNAMENTS_DATA.filter(
+          (t) => t.game === gameFilter && tournamentTitleCountForTeam(t, activeProfile.name) > 0,
+        )
       : [];
     const teamTitleCount = teamWins.reduce((total, tournament) => total + tournamentTitleCountForTeam(tournament, activeProfile.name), 0);
     return (
@@ -1541,13 +1543,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
             <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || 'Global'}</div>
           </div>
-          {/* Same rule for titles: a team with no recorded win shows no tile, so the
-              page never prints a zero or a dash where the number should be. */}
-          {activeProfile.kind !== 'creator' && teamWins.length > 0 && (
+          {activeProfile.kind !== 'creator' && (
           <div className="rounded-2xl p-4 space-y-1.5"
             style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? 'ألقاب مسجلة' : 'Recorded titles'}
+              {lang === 'ar' ? 'ألقاب موثقة في هذه اللعبة' : 'Verified titles in this game'}
             </div>
             <div className="font-display font-black text-lg tabular-nums">
               {teamTitleCount}
@@ -1662,8 +1662,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   {tournamentTitleCountForTeam(t, activeProfile.name) > 1 && (
                     <div className="text-xs font-bold mt-2 text-amber-300">
                       {lang === 'ar'
-                        ? `${tournamentTitleCountForTeam(t, activeProfile.name)} ألقاب في الموسم`
-                        : `${tournamentTitleCountForTeam(t, activeProfile.name)} split titles this season`}
+                        ? `${tournamentTitleCountForTeam(t, activeProfile.name)} لقبًا مسجلًا`
+                        : `${tournamentTitleCountForTeam(t, activeProfile.name)} recorded titles`}
+                    </div>
+                  )}
+                  {t.titleYears && (
+                    <div className="relative mt-2 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {t.titleYears.join(' · ')}
                     </div>
                   )}
                   <div className="text-[11px] font-bold mt-1" style={{ color: 'var(--text-secondary)' }}>
