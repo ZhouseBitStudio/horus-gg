@@ -11,7 +11,6 @@ import {
   ArrowRight,
   Award,
   BadgeCheck,
-  Calendar,
   Check,
   Copy,
   ExternalLink,
@@ -36,6 +35,19 @@ import {
   fetchEsportsMatchCenter,
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
+
+// Worlds is one tournament series: use a centered crop of its official event
+// emblem so the year-specific wordmark never becomes the tournament title.
+const WORLDS_EVENT_MARK_URL = 'https://cdn.sanity.io/images/dsfx7636/news_live/5acc6d8e824f7ca76b4b9cf1f4b5e3b064916d1f-1920x1080.jpg?w=640&fit=crop&auto=format&q=80';
+
+const WorldsTournamentMark: React.FC<{ size: number }> = ({ size }) => (
+  <span
+    className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl"
+    style={{ width: size, height: size, backgroundColor: '#10151d', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)' }}
+  >
+    <img src={WORLDS_EVENT_MARK_URL} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />
+  </span>
+);
 
 function safeDecodeSegment(value: string): string {
   try {
@@ -2009,8 +2021,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         // The list stands on its own now: a tournament's detail only appears when
         // its own route is open, never as a side panel that bloats the list.
         const activeTournament = TOURNAMENTS_DATA.find((t) => t.game === activeGame && t.id === selectedTournamentId) || null;
-        const activeIsWorlds = Boolean(activeTournament && /worlds|world championship/i.test(activeTournament.nameEn));
         const tournamentBrand: BrandMarkName = activeGame === 'lol-pc' ? 'lol-pc' : activeGame === 'valorant' ? 'valorant' : 'wild-rift';
+        const activeTournamentIsWorlds = Boolean(activeTournament && /worlds|world championship/i.test(activeTournament.nameEn));
+        const activeSeriesEditions = activeTournament
+          ? TOURNAMENTS_DATA.filter((item) => getTournamentSeriesKey(item) === getTournamentSeriesKey(activeTournament)).sort((a, b) => {
+              const yearDiff = (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
+              return yearDiff || (b.finalDate || b.windowEnd || '').localeCompare(a.finalDate || a.windowEnd || '');
+            })
+          : [];
 
         const editionMatches = activeTournament?.matches || [];
 
@@ -2035,6 +2053,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 p-3 sm:gap-4 sm:p-5">
                   {gameTournaments.map((series) => {
                     const t = series.latest;
+                    const isWorldsSeries = /worlds|world championship/i.test(t.nameEn);
                     const isSelected = Boolean(activeTournament && getTournamentSeriesKey(activeTournament) === series.key);
                     const isFav = series.editions.some((edition) => savedIds.includes(edition.id));
                     return (
@@ -2052,13 +2071,18 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         <span aria-hidden className="absolute inset-x-8 top-0 h-[2px] rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${gameColor}, transparent)` }} />
                         <div className="flex items-start justify-between gap-3">
                           <button type="button" onClick={() => selectTournament(t.id)} aria-pressed={isSelected} className="flex min-w-0 flex-1 items-center gap-3 text-start cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ outlineColor: gameColor }}>
-                            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl p-2" style={{ backgroundColor: `${gameColor}18`, boxShadow: `inset 0 0 0 1px ${gameColor}44` }}>
-                              <BrandMark brand={tournamentBrand} className="h-full w-full" />
-                            </span>
+                            {isWorldsSeries ? (
+                              <WorldsTournamentMark size={48} />
+                            ) : (
+                              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl p-2" style={{ backgroundColor: `${gameColor}18`, boxShadow: `inset 0 0 0 1px ${gameColor}44` }}>
+                                <BrandMark brand={tournamentBrand} className="h-full w-full" />
+                              </span>
+                            )}
                             <span className="min-w-0">
                               <span className="mb-1 flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
-                                <span className="rounded-full px-2 py-0.5" style={{ backgroundColor: `${gameColor}18`, color: gameColor }}>{t.year}</span>
                                 <span>{t.scope === 'global' ? (lang === 'ar' ? 'عالمية' : 'Global') : t.scope === 'mena' ? 'MENA' : (lang === 'ar' ? 'إقليمية' : 'Regional')}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>{lang === 'ar' ? `${series.editions.length} نسخة` : `${series.editions.length} editions`}</span>
                               </span>
                               <span dir="auto" className="block font-display text-base sm:text-lg font-extrabold leading-snug break-words">{stripYearFromTitle(lang === 'ar' ? t.nameAr : t.nameEn)}</span>
                             </span>
@@ -2082,7 +2106,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           )}
                         </div>
                         <div className="mt-auto flex min-w-0 items-center gap-3 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
-                          <TeamMark logo={t.winnerLogo} name={t.winner} size={36} />
+                          <button type="button" onClick={() => openTeamOrCreator(t.winner, crestUrlForTeam(t.winner) || t.winnerLogo)} aria-label={lang === 'ar' ? `افتح صفحة الفريق ${t.winner}` : `Open ${t.winner} team page`} className="shrink-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ outlineColor: gameColor }}>
+                            <TeamMark logo={crestUrlForTeam(t.winner) || t.winnerLogo} name={t.winner} size={36} />
+                          </button>
                           <div className="min-w-0 flex-1">
                             <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'آخر بطل' : 'Latest champion'}</div>
                             <div className="truncate text-sm font-bold">{t.winner}</div>
@@ -2145,23 +2171,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <div className="flex items-center gap-4">
                       <button
-                        onClick={() => openTeamOrCreator(activeTournament.winner, activeTournament.winnerLogo)}
+                        onClick={() => openTeamOrCreator(activeTournament.winner, crestUrlForTeam(activeTournament.winner) || activeTournament.winnerLogo)}
                         className="shrink-0 cursor-pointer hover:scale-105 transition-transform"
                       >
-                        {activeTournament.winnerLogo ? (
-                          <img loading="lazy" decoding="async"
-                            src={activeTournament.winnerLogo}
-                            alt={activeTournament.winner}
-                            className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#38bdf8]/50"
-                          />
-                        ) : (
-                          <div
-                            className="w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-lg"
-                            style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}
-                          >
-                            {activeTournament.winner.slice(0, 3).toUpperCase()}
-                          </div>
-                        )}
+                        <TeamMark logo={crestUrlForTeam(activeTournament.winner) || activeTournament.winnerLogo} name={activeTournament.winner} size={64} />
                       </button>
 
                       <div className="min-w-0 space-y-1">
@@ -2175,17 +2188,23 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             {activeTournament.location}
                           </span>
                         </div>
-                        {activeIsWorlds && activeTournament.year === '2025' && (
-                          <a href="https://lolesports.com/en-gb/news/worlds-2025-ticket-sales" target="_blank" rel="noreferrer" aria-label="Worlds 2025 official event page" className="mb-3 block w-fit overflow-hidden rounded-xl ring-1 ring-white/10">
-                            <img
-                              src="https://cdn.sanity.io/images/dsfx7636/news_live/5acc6d8e824f7ca76b4b9cf1f4b5e3b064916d1f-1920x1080.jpg?w=640&fit=crop&auto=format&q=80"
-                              alt="Worlds 2025 — League of Legends World Championship"
-                              loading="lazy"
-                              decoding="async"
-                              className="h-[72px] w-32 sm:h-[90px] sm:w-40 object-cover object-center transition-transform hover:scale-[1.03]"
-                            />
-                          </a>
-                        )}
+                        <div className="mb-3 flex items-center gap-3">
+                          {activeTournamentIsWorlds ? (
+                            <WorldsTournamentMark size={64} />
+                          ) : (
+                            <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-xl p-3" style={{ backgroundColor: `${gameColor}18`, boxShadow: `inset 0 0 0 1px ${gameColor}44` }}>
+                              <BrandMark brand={tournamentBrand} className="h-full w-full" />
+                            </span>
+                          )}
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-extrabold uppercase tracking-[0.16em]" style={{ color: gameColor }}>
+                              {activeTournamentIsWorlds ? 'Worlds' : activeTournament.scope === 'global' ? (lang === 'ar' ? 'بطولة عالمية' : 'Global tournament') : activeTournament.scope === 'mena' ? 'MENA' : (lang === 'ar' ? 'بطولة إقليمية' : 'Regional tournament')}
+                            </div>
+                            <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                              {lang === 'ar' ? `${activeSeriesEditions.length} نسخة مسجلة` : `${activeSeriesEditions.length} recorded editions`}
+                            </div>
+                          </div>
+                        </div>
                         <h2 dir="auto" className="break-words text-xl sm:text-2xl font-black leading-snug">
                           {stripYearFromTitle(lang === 'ar' ? activeTournament.nameAr : activeTournament.nameEn)}
                         </h2>
@@ -2213,7 +2232,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         </a>
                       )}
                       <button
-                        onClick={() => openTeamOrCreator(activeTournament.winner, activeTournament.winnerLogo)}
+                        onClick={() => openTeamOrCreator(activeTournament.winner, crestUrlForTeam(activeTournament.winner) || activeTournament.winnerLogo)}
                         className="px-4 py-2 rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
                       >
                         {lang === 'ar' ? 'صفحة الفريق ←' : 'Team Profile →'}
@@ -2221,16 +2240,63 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   </div>
 
-                  {/* What is this tournament? Kept last on the page: the competition,
-                      its state and its results come first. */}
-                  <div className="space-y-1.5 order-last">
-                    <div className="text-xs font-extrabold" style={{ color: gameColor }}>
-                      {lang === 'ar' ? 'ما هي هذه البطولة؟' : 'About this Tournament'}
+                  {/* One competition page owns its edition archive. Year and champion
+                      stay together; the winner crest opens that team's profile. */}
+                  <section className="space-y-3 rounded-2xl border p-4 sm:p-5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+                    <div className="flex flex-wrap items-end justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm sm:text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                          {lang === 'ar' ? 'سجل الأبطال عبر السنوات' : 'Champions Through the Years'}
+                        </h3>
+                        <p className="mt-1 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                          {lang === 'ar' ? 'اضغط على السنة لعرض تفاصيل نسختها، أو على شعار البطل لفتح صفحة الفريق.' : 'Select a year for that edition, or its champion crest to open the team profile.'}
+                        </p>
+                      </div>
+                      <span className="rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}>
+                        {lang === 'ar' ? `${activeSeriesEditions.length} نسخة` : `${activeSeriesEditions.length} editions`}
+                      </span>
                     </div>
-                    <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                      {activeSeriesEditions.map((ed, idx) => {
+                        const isCurrent = ed.id === activeTournament.id;
+                        return (
+                          <div key={ed.id} className="flex min-w-0 items-center gap-3 rounded-xl border p-3" style={{ backgroundColor: isCurrent ? 'var(--bg-elevated)' : 'var(--bg-muted)', borderColor: isCurrent ? gameColor : 'var(--border-subtle)' }}>
+                            <button type="button" onClick={() => selectTournament(ed.id)} aria-current={isCurrent ? 'true' : undefined} className="flex min-w-0 flex-1 items-center gap-3 text-start cursor-pointer rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ outlineColor: gameColor }}>
+                              <bdi dir="ltr" className="inline-flex h-10 min-w-12 shrink-0 items-center justify-center rounded-lg px-2 font-display font-bold text-sm tabular-nums" style={{ color: gameColor, backgroundColor: 'var(--bg-surface)' }}>{ed.year}</bdi>
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate text-xs sm:text-sm font-extrabold">{ed.winner}</span>
+                                {ed.runnerUp && <span className="mt-0.5 block truncate text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? `الوصيف: ${ed.runnerUp}` : `Runner-up: ${ed.runnerUp}`}</span>}
+                              </span>
+                            </button>
+                            <button type="button" onClick={() => openTeamOrCreator(ed.winner, crestUrlForTeam(ed.winner) || ed.winnerLogo)} aria-label={lang === 'ar' ? `افتح صفحة الفريق ${ed.winner}` : `Open ${ed.winner} team page`} title={lang === 'ar' ? `صفحة ${ed.winner}` : `${ed.winner} team page`} className="shrink-0 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ outlineColor: gameColor }}>
+                              <TeamMark logo={crestUrlForTeam(ed.winner) || ed.winnerLogo} name={ed.winner} size={40} />
+                            </button>
+                            <div className="flex shrink-0 flex-col items-end gap-1">
+                              {ed.score && <bdi dir="ltr" className="font-display text-xs font-bold text-emerald-400">{ed.score}</bdi>}
+                              {idx === 0 && <span className="rounded-full px-2 py-0.5 bg-emerald-500/15 text-emerald-400 text-[9px] font-semibold">{lang === 'ar' ? 'الأحدث' : 'Latest'}</span>}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Edition story and verified highlights stay with the archive. */}
+                  <section className="space-y-2 rounded-2xl border p-4 sm:p-5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+                    <h3 className="text-sm sm:text-base font-extrabold" style={{ color: gameColor }}>
+                      {lang === 'ar' ? `قصة نسخة ${activeTournament.year} وأبرز أحداثها` : `${activeTournament.year} Edition Story & Highlights`}
+                    </h3>
+                    <p className="text-xs sm:text-sm leading-7" style={{ color: 'var(--text-secondary)' }}>
                       {lang === 'ar' ? activeTournament.notesAr : activeTournament.notesEn}
                     </p>
-                  </div>
+                    {(activeTournament.finalDate || activeTournament.windowStart || activeTournament.location) && (
+                      <div className="flex flex-wrap gap-2 pt-1 text-[11px]">
+                        {activeTournament.finalDate && <span className="rounded-full px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>{lang === 'ar' ? 'النهائي' : 'Final'} · <bdi dir="ltr">{activeTournament.finalDate}</bdi></span>}
+                        {activeTournament.windowStart && <span className="rounded-full px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}><bdi dir="ltr">{activeTournament.windowStart}{activeTournament.windowEnd ? ` – ${activeTournament.windowEnd}` : ''}</bdi></span>}
+                        {activeTournament.location && <span className="rounded-full px-2.5 py-1" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>{activeTournament.location}</span>}
+                      </div>
+                    )}
+                  </section>
 
                   {/* Live enrichment from the free esports APIs (Riot Esports / VLR.gg) */}
                   <TournamentLiveDetail
@@ -2367,80 +2433,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
                   </div>
                 )}
-
-                {/* Tournament History Across Years */}
-                {(() => {
-                  const seriesKey = getTournamentSeriesKey(activeTournament);
-                  const seriesEditions = TOURNAMENTS_DATA.filter(
-                    (item) => getTournamentSeriesKey(item) === seriesKey,
-                  ).sort((a, b) => {
-                    const yearDiff = (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
-                    if (yearDiff !== 0) return yearDiff;
-                    return (b.finalDate || b.windowEnd || '').localeCompare(a.finalDate || a.windowEnd || '');
-                  });
-
-                  if (seriesEditions.length <= 1) return null;
-                  const latestEdition = seriesEditions[0];
-                  return (
-                    <div className="pt-4 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[#38bdf8]">
-                          <Calendar className="w-4 h-4" />
-                          <span>{lang === 'ar' ? 'تاريخ البطولة عبر السنوات' : 'Tournament History Across Years'}</span>
-                        </div>
-                        <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                          {lang === 'ar' ? `الأحدث: ${latestEdition.year}` : `Latest: ${latestEdition.year}`}
-                        </span>
-                      </div>
-                      <div className="riot-panel divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-                        {seriesEditions.map((ed, idx) => {
-                          const isCurrent = ed.id === activeTournament.id;
-                          return (
-                            <button
-                              key={ed.id}
-                              type="button"
-                              onClick={() => selectTournament(ed.id)}
-                              className="w-full px-4 py-3 min-h-[48px] text-start flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors hover:bg-white/5"
-                              style={{
-                                backgroundColor: isCurrent ? 'var(--bg-elevated)' : 'transparent',
-                              }}
-                            >
-                              <div className="flex items-center gap-3 min-w-0">
-                                <bdi dir="ltr" className="font-display font-semibold text-sm" style={{ color: 'var(--accent-blue)' }}>{ed.year}</bdi>
-                                <div className="min-w-0">
-                                  <div className="text-xs sm:text-sm font-semibold break-words">
-                                    {ed.winner}
-                                    {ed.runnerUp ? <span style={{ color: 'var(--text-secondary)' }}>{` ${lang === 'ar' ? 'ضد' : 'vs'} ${ed.runnerUp}`}</span> : ''}
-                                  </div>
-                                  <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                                    {ed.location}{(ed.finalDate || ed.windowStart || ed.windowEnd) ? ' • ' : ''}
-                                    {(ed.finalDate || ed.matches?.find((match) => /final/i.test(match.stageEn))?.date) ? (
-                                      <bdi dir="ltr">{ed.finalDate || ed.matches?.find((match) => /final/i.test(match.stageEn))?.date}</bdi>
-                                    ) : ed.windowStart ? (
-                                      <bdi dir="ltr">{ed.windowStart} – {ed.windowEnd || ''}</bdi>
-                                    ) : null}
-                                  </div>
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-2 shrink-0">
-                                {ed.score && (
-                                  <bdi dir="ltr" className="font-display font-semibold text-sm text-emerald-400">
-                                    {ed.score}
-                                  </bdi>
-                                )}
-                                {idx === 0 && (
-                                  <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-semibold">
-                                    {lang === 'ar' ? 'الأحدث' : 'Latest'}
-                                  </span>
-                                )}
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })()}
 
                 {/* Participating Teams */}
                 <div className="pt-4 border-t space-y-2" style={{ borderColor: 'var(--border-subtle)' }}>
