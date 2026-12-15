@@ -11,47 +11,47 @@ export function getGameColors(game: GameKey, theme: 'dark' | 'light' = 'dark'): 
   if (game === 'lol-pc') {
     return theme === 'light'
       ? {
-          accent: '#8a5000',
+          accent: '#734200',
           activeText: '#ffffff',
-          tintBg: 'rgba(138, 80, 0, 0.12)',
-          glowRgba: 'rgba(138, 80, 0, 0.14)',
+          tintBg: 'rgba(115, 66, 0, 0.14)',
+          glowRgba: 'rgba(115, 66, 0, 0.16)',
         }
       : {
-          accent: '#c89b3c',
-          activeText: '#1a1200',
-          tintBg: 'rgba(200, 155, 60, 0.14)',
-          glowRgba: 'rgba(200, 155, 60, 0.16)',
+          accent: '#8c661c',
+          activeText: '#ffffff',
+          tintBg: 'rgba(140, 102, 28, 0.16)',
+          glowRgba: 'rgba(140, 102, 28, 0.18)',
         };
   }
 
   if (game === 'valorant') {
     return theme === 'light'
       ? {
-          accent: '#b42332',
+          accent: '#8f1926',
           activeText: '#ffffff',
-          tintBg: 'rgba(180, 35, 50, 0.11)',
-          glowRgba: 'rgba(180, 35, 50, 0.14)',
+          tintBg: 'rgba(143, 25, 38, 0.13)',
+          glowRgba: 'rgba(143, 25, 38, 0.16)',
         }
       : {
-          accent: '#d92638',
+          accent: '#9b1c28',
           activeText: '#ffffff',
-          tintBg: 'rgba(217, 38, 56, 0.15)',
-          glowRgba: 'rgba(217, 38, 56, 0.18)',
+          tintBg: 'rgba(155, 28, 40, 0.18)',
+          glowRgba: 'rgba(155, 28, 40, 0.2)',
         };
   }
 
   // wild-rift
   return theme === 'light'
     ? {
-        accent: '#006c80',
+        accent: '#005666',
         activeText: '#ffffff',
-        tintBg: 'rgba(0, 108, 128, 0.12)',
-        glowRgba: 'rgba(0, 108, 128, 0.14)',
+        tintBg: 'rgba(0, 86, 102, 0.14)',
+        glowRgba: 'rgba(0, 86, 102, 0.16)',
       }
     : {
-        accent: '#00b8d9',
-        activeText: '#001f26',
-        tintBg: 'rgba(0, 184, 217, 0.14)',
-        glowRgba: 'rgba(0, 184, 217, 0.16)',
+        accent: '#0284c7',
+        activeText: '#ffffff',
+        tintBg: 'rgba(2, 132, 199, 0.16)',
+        glowRgba: 'rgba(2, 132, 199, 0.18)',
       };
 }

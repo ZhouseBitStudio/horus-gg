@@ -1,5 +1,5 @@
 import { isChampionInWildRift } from './patchHistoryData';
-import { CHAMPION_DATA_META, LOL_CHAMPION_DATA, WR_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
+import { LOL_CHAMPION_DATA, WR_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
 
 export function getLiveChampionData(
   champId: string,
@@ -11,25 +11,11 @@ export function getLiveChampionData(
 /** Wrap a Latin or numeric run so it cannot reorder the Arabic around it. */
 const iso = (v: string | number) => `\u2068${v}\u2069`;
 
-function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-rift' | 'lol-pc'): { ar: string; en: string } {
-  const meta = game === 'wild-rift' ? CHAMPION_DATA_META.wildRift : CHAMPION_DATA_META.lol;
+function liveMatchupReason(live: LiveChampionData, _champId: string, game: 'wild-rift' | 'lol-pc'): { ar: string; en: string } {
   const best = live.strongAgainst[0];
   const worst = live.counteredBy[0];
   if (game === 'wild-rift') {
-    const counters = CHAMPION_DATA_META.wildRiftCounters;
-    // Champion ids come as slugs ("LeeSin"); show them as names ("Lee Sin").
-    const disp = (id: string) => id.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
-    const list = live.counteredBy.map((m) => disp(m.id));
-    if (!list.length) {
-      return {
-        ar: `أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)}) لا تسجل أبطالاً محددين يتغلبون على ${iso(disp(champId))}، فلم تُعرض قائمة مخترعة.`,
-        en: `${counters.source} (patch ${counters.patch}) does not list specific champions that beat ${champId}, so none are shown rather than invented.`,
-      };
-    }
-    return {
-      ar: `وفق أرقام ${iso(counters.source)} (باتش ${iso(counters.patch)})، يخسر ${iso(disp(champId))} أمام ${list.map(iso).join(' و ')}.`,
-      en: `Per ${counters.source} measured matchups (patch ${counters.patch}), ${champId} is countered by ${list.join(', ')}.`,
-    };
+    return { ar: '', en: '' };
   }
   const partsEn: string[] = [];
   const partsAr: string[] = [];
@@ -41,9 +27,10 @@ function liveMatchupReason(live: LiveChampionData, champId: string, game: 'wild-
     partsEn.push(`hardest ${worst.id} at ${worst.wr.toFixed(1)}%`);
     partsAr.push(`أصعب مواجهة ضد ${iso(worst.id)} بنسبة فوز ${iso(`${worst.wr.toFixed(1)}%`)}`);
   }
+  if (!partsAr.length) return { ar: '', en: '' };
   return {
-    ar: `أرقام ${iso(meta.source)} في ${iso(meta.bracket)} على باتش ${iso(meta.patch)}: ${partsAr.join('، ')}.`,
-    en: `${meta.source} ${meta.bracket} numbers on patch ${meta.patch}: ${partsEn.join(', ')}.`,
+    ar: `${partsAr.join('، ')}.`,
+    en: `${partsEn.join(', ')}.`,
   };
 }
 
@@ -59,6 +46,7 @@ export interface ChampionLiveStat {
 export interface ChampionCounterData {
   strongAgainst: string[];
   counteredBy: string[];
+  matchupRates?: Record<string, number>;
   reasonAr?: string;
   reasonEn?: string;
 }
@@ -1408,9 +1396,14 @@ export function getChampionMatchups(
   const live = getLiveChampionData(champId, game);
   if (live && (live.strongAgainst.length > 0 || live.counteredBy.length > 0)) {
     const reason = liveMatchupReason(live, champId, game);
+    const matchupRates: Record<string, number> = {};
+    for (const m of [...live.strongAgainst, ...live.counteredBy]) {
+      if (typeof m.wr === 'number') matchupRates[m.id] = m.wr;
+    }
     return {
       strongAgainst: live.strongAgainst.map((m) => m.id),
       counteredBy: live.counteredBy.map((m) => m.id),
+      matchupRates,
       reasonAr: reason.ar,
       reasonEn: reason.en,
     };

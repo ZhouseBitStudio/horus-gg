@@ -2,23 +2,23 @@
 
 :root,
 [data-theme='dark'] {
-  --bg-base: #0d1017;
-  --bg-surface: #141821;
-  --bg-elevated: #1a1f2a;
-  --bg-muted: #222836;
-  --text-primary: #e6e9f2;
-  --text-secondary: #9ca3b5;
-  --border-subtle: #262d3d;
-  --border-strong: #41495b;
-  --tooltip-bg: #141821;
-  --header-bg: #0d1017;
-  --brand-gold: #fabc4d;
-  --accent-blue: #79b8fe;
-  --gold: #fabc4d;
-  --price-gold: #fabc4d;
-  --game-lol: #c89b3c;
+  --bg-base: #090c11;
+  --bg-surface: #111318;
+  --bg-elevated: #171a20;
+  --bg-muted: #1f232b;
+  --text-primary: #edeae2;
+  --text-secondary: #a1a4ad;
+  --border-subtle: #252830;
+  --border-strong: #464954;
+  --tooltip-bg: #111318;
+  --header-bg: #090c11;
+  --brand-gold: #cdae6e;
+  --accent-blue: #10c5b5;
+  --gold: #cdae6e;
+  --price-gold: #cdae6e;
+  --game-lol: #c8aa6b;
   --game-val: #d92638;
-  --game-wr: #00b8d9;
+  --game-wr: #10c5b5;
   --live: #d92638;
   --on-live: #ffffff;
   --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
@@ -139,24 +139,69 @@ h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
+.riot-panel,
+.rounded-2xl.border:not([role="dialog"]),
+.rounded-xl.border:not([role="dialog"]),
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: 2px !important;
+}
+
 .riot-panel {
+  position: relative;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: var(--r-lg);
   box-shadow: none;
 }
 
+.riot-panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(205, 174, 110, 0.55), rgba(16, 197, 181, 0.4), transparent);
+  pointer-events: none;
+}
+
 .riot-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: var(--r-md);
   box-shadow: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .riot-panel,
 .riot-card {
   box-shadow: none !important;
+}
+
+/* Unified Pro Esports geometry: crisp 4px buttons, 6px cards & icon frames */
+.horus-btn-chamfer,
+.horus-btn-angled,
+.horus-btn-soft {
+  border-radius: 4px;
+  transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+}
+.horus-btn-chamfer:hover,
+.horus-btn-angled:hover,
+.horus-btn-soft:hover {
+  transform: translateY(-1px);
+}
+
+.horus-btn-tab {
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.horus-icon-hex,
+.horus-icon-oct,
+.horus-icon-bevel {
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 6px;
 }
 
 .app-bottom-nav {
@@ -204,6 +249,51 @@ h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@keyframes horusAiFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(200, 155, 60, 0.42);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(200, 155, 60, 0);
+  }
+}
+
+@keyframes horusEyePulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.45));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+  }
+}
+
+.horus-ai-fab {
+  animation: horusAiFloat 2.8s ease-in-out infinite;
+}
+
+.horus-ai-eye {
+  animation: horusEyePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes horusNotifDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.horus-notif-popup {
+  animation: horusNotifDrop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .riot-card:hover {
@@ -289,7 +379,10 @@ h3, h4 {
 .site-footer {
   position: relative;
   isolation: isolate;
-  margin-top: clamp(3rem, 8vw, 7rem);
+  /* Short pages were showing a hole between the last card and the footer: at
+     1440 the old clamp reached 112px on its own. Keep the separation, at a size
+     that reads as spacing instead of missing content. */
+  margin-top: clamp(2rem, 4vw, 4rem);
   background:
     radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-gold) 9%, transparent), transparent 58%),
     var(--bg-base);
@@ -472,4 +565,130 @@ h3, h4 {
 
 [dir='rtl'] #root h4 {
   line-height: 1.5;
+}
+
+/* Low-end / legacy mobile GPU performance: disable heavy backdrop blurs on small
+   viewports and skip off-screen panel painting while keeping identical visuals. */
+@media (max-width: 767px) {
+  .backdrop-blur-xl,
+  .backdrop-blur-lg,
+  .backdrop-blur-md,
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+.riot-panel,
+.rounded-2xl.border:not([role="dialog"]),
+.rounded-xl.border:not([role="dialog"]),
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: 2px !important;
+}
+
+.riot-panel {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+@keyframes horusDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes horusEyeOpen {
+  0% {
+    transform: scaleY(0.18) scaleX(0.92);
+    opacity: 0.5;
+  }
+  60% {
+    transform: scaleY(1.08) scaleX(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-horus-dropdown {
+  animation: horusDropdownIn 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.horus-ai-eye {
+  animation: horusEyeOpen 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+
+
+
+@keyframes horusSidebarInRtl {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes horusSidebarInLtr {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[dir="rtl"] .animate-horus-sidebar {
+  animation: horusSidebarInRtl 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[dir="ltr"] .animate-horus-sidebar {
+  animation: horusSidebarInLtr 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes horusImgFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+main img {
+  background-color: rgba(255, 255, 255, 0.04);
+  animation: horusImgFadeIn 220ms ease-out both;
+}
+
+.riot-panel,
+.rounded-2xl.border:not([role="dialog"]),
+.rounded-xl.border:not([role="dialog"]),
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: 2px !important;
+}
+
+.riot-panel {
+  border-radius: 2px !important;
+  background-image: linear-gradient(
+    155deg,
+    rgba(22, 30, 46, 0.92) 0%,
+    rgba(11, 14, 22, 0.96) 55%,
+    rgba(17, 24, 39, 0.94) 100%
+  );
+  border-color: rgba(205, 174, 110, 0.22);
+  border-top: 2px solid rgba(205, 174, 110, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.35);
 }

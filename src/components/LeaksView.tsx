@@ -8,7 +8,24 @@ interface LeaksViewProps {
 }
 
 export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
-  const [gameFilter, setGameFilter] = useState<'all' | 'lol-pc' | 'wild-rift' | 'valorant'>('all');
+  const [gameFilter, setGameFilter] = useState<'all' | 'lol-pc' | 'wild-rift' | 'valorant'>(() => {
+    try {
+      const saved = sessionStorage.getItem('horus_session_leaks_game');
+      if (saved === 'all' || saved === 'lol-pc' || saved === 'wild-rift' || saved === 'valorant') {
+        return saved;
+      }
+    } catch {
+      // ignore
+    }
+    return 'all';
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('horus_session_leaks_game', gameFilter);
+    } catch {
+      // ignore
+    }
+  }, [gameFilter]);
   const [liveVersions, setLiveVersions] = useState<string[]>([]);
 
   useEffect(() => {
@@ -27,9 +44,9 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   );
 
   const gameMeta = {
-    'lol-pc': { label: 'LoL PC', color: '#c8aa6e' },
-    'wild-rift': { label: 'Wild Rift', color: '#38bdf8' },
-    valorant: { label: 'Valorant', color: '#ff4655' },
+    'lol-pc': { label: 'LoL PC', color: '#8f7139' },
+    'wild-rift': { label: 'Wild Rift', color: '#0284c7' },
+    valorant: { label: 'Valorant', color: '#9b1c28' },
   };
 
   const statusLabel = {
@@ -44,13 +61,13 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         <div>
           <div className="text-[10px] font-semibold uppercase tracking-[0.22em] mb-2" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar' ? 'تسريبات وتحديثات قادمة' : 'Leaks & upcoming'}
+            {lang !== 'en' ? 'تسريبات وتحديثات قادمة' : 'Leaks & upcoming'}
           </div>
           <h1 className="text-2xl sm:text-3xl font-black leading-tight">
-            {lang === 'ar' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
+            {lang !== 'en' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
           </h1>
           <p className="text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar'
+            {lang !== 'en'
               ? 'الأبطال والعملاء الجدد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
               : 'Confirmed roadmaps, datamines, and upcoming champions, agents and map changes.'}
           </p>
@@ -73,7 +90,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
                 color: gameFilter === g.id ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
-              {lang === 'ar' ? g.ar : g.en}
+              {lang !== 'en' ? g.ar : g.en}
             </button>
           ))}
         </div>
@@ -83,7 +100,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       {liveVersions.length > 0 && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 border-b text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
           <span className="font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar' ? 'إصدارات Riot الرسمية' : 'Riot patch versions'}
+            {lang !== 'en' ? 'إصدارات Riot الرسمية' : 'Riot patch versions'}
           </span>
           {liveVersions.map((ver, idx) => (
             <span
@@ -92,7 +109,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
               style={{ color: idx === 0 ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: idx === 0 ? 700 : 400 }}
             >
               {ver}
-              {idx === 0 ? (lang === 'ar' ? ' (الحالي)' : ' (live)') : ''}
+              {idx === 0 ? (lang !== 'en' ? ' (الحالي)' : ' (live)') : ''}
             </span>
           ))}
         </div>
@@ -103,7 +120,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
         {filtered.map((item) => {
           const gm = gameMeta[item.game];
           const st = statusLabel[item.status];
-          const highlights = lang === 'ar' ? item.highlightsAr : item.highlightsEn;
+          const highlights = lang !== 'en' ? item.highlightsAr : item.highlightsEn;
           return (
             <article key={item.id} className="py-5 first:pt-4">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
@@ -111,18 +128,18 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
                   <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: gm.color }} />
                   {gm.label}
                 </span>
-                <span style={{ color: st.color }}>{lang === 'ar' ? st.ar : st.en}</span>
+                <span style={{ color: st.color }}>{lang !== 'en' ? st.ar : st.en}</span>
                 <span className="font-normal normal-case tracking-normal tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? item.etaAr : item.etaEn}
+                  {lang !== 'en' ? item.etaAr : item.etaEn}
                 </span>
               </div>
 
               <h2 className="text-lg sm:text-xl font-bold leading-snug mt-2 break-words">
-                {lang === 'ar' ? item.titleAr : item.titleEn}
+                {lang !== 'en' ? item.titleAr : item.titleEn}
               </h2>
 
               <p className="text-[13px] sm:text-sm leading-relaxed mt-1.5 max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? item.summaryAr : item.summaryEn}
+                {lang !== 'en' ? item.summaryAr : item.summaryEn}
               </p>
 
               {highlights.length > 0 && (
@@ -141,7 +158,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       </div>
 
       <p className="text-[11px] pt-4 border-t leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-        {lang === 'ar'
+        {lang !== 'en'
           ? 'يتم تحديث القسم فور صدور إعلانات Riot الرسمية أو تسريبات ملفات التحديثات.'
           : 'Updated as official Riot announcements and verified datamines surface.'}
       </p>

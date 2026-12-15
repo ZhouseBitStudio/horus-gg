@@ -18,7 +18,7 @@ type Props = {
  * its date, and a pointer to the other game when that one still has fixtures.
  */
 export const MatchesOffSeason: React.FC<Props> = ({ lang, gameLabel, nextFixture, lastResults, otherGame, onSelect }) => {
-  const ar = lang === 'ar';
+  const ar = lang !== 'en';
   return (
     <div className="py-8 text-center">
       <div className="eyebrow-label" style={{ color: 'var(--text-secondary)' }}>
@@ -87,7 +87,7 @@ export const MatchesOffSeason: React.FC<Props> = ({ lang, gameLabel, nextFixture
             ? `وفي ${otherGame.label} ${otherGame.count} مباريات قادمة في نفس الفترة`
             : `${otherGame.label} has ${otherGame.count} upcoming matches in the same period`}
           <span className="px-1">—</span>
-          <a href={`#/esports/matches/${otherGame.game}`} className="underline" style={{ color: 'var(--text-primary)' }}>
+          <a href={`/esports/matches/${otherGame.game}`} className="underline" style={{ color: 'var(--text-primary)' }}>
             {ar ? 'شوفها' : 'See them'}
           </a>
         </div>

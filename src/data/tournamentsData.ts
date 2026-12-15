@@ -24,6 +24,8 @@ export interface TournamentRecord {
   editionKey?: string;
   /** Stable competition id shared by all years of one event series. */
   seriesKey?: string;
+  /** Per-team title summary, not a tournament: belongs on the team page, not the tournaments list. */
+  teamAchievement?: boolean;
   game: 'lol-pc' | 'valorant' | 'wild-rift';
   scope: 'global' | 'mena' | 'regional';
   nameAr: string;
@@ -141,6 +143,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   ...HISTORICAL_VALORANT_EVENTS,
   {
     id: 'lol-lec-g2-history-through-2025',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'ألقاب G2 التاريخية في EU LCS / LEC (حتى 2025)',
@@ -159,6 +162,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lec-fnatic-history',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'ألقاب Fnatic الأوروبية التاريخية',
@@ -177,6 +181,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lck-t1-history-through-2022',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'ألقاب T1 التاريخية في LCK حتى 2022',
@@ -195,6 +200,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lck-geng-history-through-2025',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'ألقاب Gen.G في LCK حتى 2025',
@@ -265,6 +271,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'val-anubis-2021-history',
+    teamAchievement: true,
     game: 'valorant',
     scope: 'global',
     nameAr: 'ألقاب Anubis Gaming في بطولات Valorant لعام 2021',
@@ -283,6 +290,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'val-falcons-mena-history',
+    teamAchievement: true,
     game: 'valorant',
     scope: 'mena',
     nameAr: 'ألقاب Team Falcons في دوري Valorant لمنطقة MENA',
@@ -320,6 +328,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'val-fnatic-emea-2024-history',
+    teamAchievement: true,
     game: 'valorant',
     scope: 'regional',
     nameAr: 'ألقاب Fnatic في VCT EMEA لعام 2024',
@@ -338,6 +347,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lck-hle-history-2024-2025',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'ألقاب Hanwha Life Esports الكبرى 2024–2025',
@@ -356,6 +366,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lcs-team-liquid-history-through-2026',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'ألقاب Team Liquid في LCS',
@@ -374,6 +385,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-emea-masters-karmine-history',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'ألقاب Karmine Corp في EMEA Masters',
@@ -392,6 +404,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-lec-karmine-2025-winter',
+    seriesKey: 'lol-lec',
     game: 'lol-pc',
     scope: 'regional',
     nameAr: 'LEC Winter 2025',
@@ -410,6 +423,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'lol-msi-t1-2016-2017',
+    teamAchievement: true,
     game: 'lol-pc',
     scope: 'global',
     nameAr: 'لقبا T1 في Mid-Season Invitational',
@@ -1201,6 +1215,7 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
   },
   {
     id: 'val-americas-2026',
+    teamAchievement: true,
     game: 'valorant',
     scope: 'regional',
     nameAr: 'ألقاب VCT Americas لعام 2026',

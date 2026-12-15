@@ -293,6 +293,69 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'في الـ Clutch 1v1، صوت وقعة واحدة ممكن يكشف مكانك ويضيع الراوند.',
     proNoteEn: 'A single fall-audio cue gives away your position in 1v1 clutches.'
+  },
+  {
+    id: 'val-trick-deadzone',
+    game: 'valorant',
+    titleAr: 'تريكة الـ Deadzoning (الضرب الدقيق أثناء تغيير الاتجاه)',
+    titleEn: 'Deadzone Counter-Strafing & Timing',
+    categoryAr: 'حركة وتصويب',
+    categoryEn: 'Aim & Movement',
+    subject: 'All Agents',
+    difficulty: 'احترافي',
+    difficultyEn: 'Pro',
+    stepsAr: [
+      'تحرك بـ A أو D وعند اللحظة التي تلمس فيها الزر العكسي (تصل سرعتك لصفر لجزء من الثانية)، أطلق طلقة أو طلقتين من Vandal ثم أكمل الحركة.',
+      'هذه التقنية تجعل هدفك متحركاً دائماً في أعين الخصم بينما رصاصتك تخرج بدقة 100%.'
+    ],
+    stepsEn: [
+      'Strafe left or right and fire a 1–2 bullet burst at the exact zero-velocity moment when reversing direction.',
+      'You remain an elusive moving target while maintaining 100% first-shot accuracy.'
+    ],
+    proNoteAr: 'تدرّب عليها في الـ Range على البوتات مع تشغيل Shooting Error Graph لتضبط التوقيت.',
+    proNoteEn: 'Practice in the Range with the Shooting Error Graph enabled to master zero-velocity timing.'
+  },
+  {
+    id: 'val-trick-slicing-pie',
+    game: 'valorant',
+    titleAr: 'تقطيع الزوايا (Slicing the Pie) بدل الدخول المكشوف',
+    titleEn: 'Slicing the Pie & Angle Isolation',
+    categoryAr: 'تموضع وتكتيك',
+    categoryEn: 'Positioning',
+    subject: 'All Agents',
+    difficulty: 'أساسي',
+    difficultyEn: 'Basic',
+    stepsAr: [
+      'بدل ما تخرج بـ W أمام 3 زوايا في نفس الوقت، تحرك بـ A أو D ببطء وافحص كل زاوية لوحدها (1v1).',
+      'احرص على أن تكون بعيداً عن الحائط الذي تنظر منه؛ اللاعب الأبعد عن الزاوية يرى الخصم أولاً (Angle Advantage).'
+    ],
+    stepsEn: [
+      'Clear sites angle-by-angle using A/D strafes so you only ever expose yourself to one 1v1 at a time.',
+      'Hug the far wall when peeking—geometry gives the player farther from the corner earlier vision.'
+    ],
+    proNoteAr: 'المسافة من الحائط تمنحك رؤية أسرع بجزء من الثانية قد يحسم كل مواجهة.',
+    proNoteEn: 'Distance from cover grants crucial milliseconds of peeker angle advantage.'
+  },
+  {
+    id: 'val-trick-spike-timing',
+    game: 'valorant',
+    titleAr: 'قراءة وقت الـ Spike (الـ 7 ثوانٍ والـ 4 ثوانٍ الذهبية)',
+    titleEn: 'Spike Defuse Timing & Half-Tap Mindgames',
+    categoryAr: 'كلتش ووعي خريطة',
+    categoryEn: 'Clutch & Macro',
+    subject: 'All Agents',
+    difficulty: 'متوسط',
+    difficultyEn: 'Intermediate',
+    stepsAr: [
+      'الـ Spike يأخذ 45 ثانية للانفجار، و7 ثوانٍ للـ Defuse الكامل (3.5 ثانية للنصف).',
+      'عند سماع تسارع صوت النبض للمرة الثانية (آخر 10 ثوانٍ) ومعك أقل من 7 ثوانٍ، ابدأ بـ Tap سريع لإجبار المهاجم على الظهور أو اخطف النصف فوراً.'
+    ],
+    stepsEn: [
+      'The Spike takes 45s to detonate and 7s to full-defuse (3.5s to stick half).',
+      'Use the 10-second and 5-second beep speed-ups to decide whether to fake-tap or commit to half.'
+    ],
+    proNoteAr: 'لا تجعل خطوة واحدة تفصلك عن الـ Defuse؛ إذا ثبتت على النصف ثم قتلت الخصم، يكفيك 3.5 ثانية فقط.',
+    proNoteEn: 'Sticking half before taking the duel means you only need 3.5s left on the clock afterward.'
   }
 ];
 

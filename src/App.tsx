@@ -1,6 +1,7 @@
 import { BRAND_MARK } from './components/brandMark';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
+import { HomeOverview } from './components/HomeOverview';
 import type { SearchSuggestion } from './components/GlobalSearchView';
 import { INITIAL_CREATORS } from './data/creatorsData';
 import {
@@ -19,6 +20,10 @@ import {
   fetchTwitchOpenLiveStreams,
 } from './services/riotApi';
 import type { CreatorProfile, CrosshairPreset, Lang, MobaBuild, NavSection, TrickEntry, ValorantSetup } from './types';
+import { getRouteParts, navigateRoute, replaceRoute, toCleanPath } from './utils/navigation';
+import { registerHorusServiceWorker, syncPushFavorites } from './utils/pushClient';
+import { fetchAuthMe, fetchSiteOverrides, logoutAccount, syncUserCloudData, type AuthUser, type UserCloudData } from './utils/authClient';
+import { loadCoachMemory, mergeCoachMemory, type CoachPlayerMemory } from './utils/coachMemory';
 
 // Lazy-loaded views for high initial performance & small chunks
 const ChampionsDirectoryView = lazy(() =>
@@ -30,13 +35,12 @@ const ValorantView = lazy(() =>
 const LeaksView = lazy(() =>
   import('./components/LeaksView').then((m) => ({ default: m.LeaksView }))
 );
+const SettingsAdminView = lazy(() =>
+  import('./components/SettingsAdminView').then((m) => ({ default: m.SettingsAdminView }))
+);
 
 const GlobalSearchView = lazy(() =>
   import('./components/GlobalSearchView').then((m) => ({ default: m.GlobalSearchView }))
-);
-
-const HomeOverview = lazy(() =>
-  import('./components/HomeOverview').then((m) => ({ default: m.HomeOverview }))
 );
 
 const GlossaryView = lazy(() =>
@@ -54,7 +58,7 @@ const ItemsEncyclopediaTab = lazy(() =>
 );
 
 function getHashParts(): string[] {
-  return window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  return getRouteParts();
 }
 
 const VALID_SECTIONS: NavSection[] = [
@@ -74,6 +78,7 @@ const VALID_SECTIONS: NavSection[] = [
   'about',
   'contact',
   'privacy',
+  'settings',
 ];
 
 function resolveSectionFromParts(parts: string[]): NavSection {
@@ -89,6 +94,8 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   if (head0 === 'creators') return 'streamers';
   if (head0 === 'esports' && parts[1] === 'matches') return 'matches';
   if (head0 === 'esports' && parts[1] === 'teams') return 'teams';
+  // Legacy link: the leaks page used to live under /esports/leaks.
+  if (head0 === 'esports' && parts[1] === 'leaks') return 'leaks';
   const first = parts[0] as NavSection;
   return VALID_SECTIONS.includes(first) ? first : 'not-found';
 }
@@ -114,12 +121,31 @@ export function App() {
   // top. Without this, a click from deep down a long page (the Items card on the
   // home page, a footer link) kept the old scroll offset and dropped the visitor
   // into the middle, or the end, of the section they had just opened.
+  useEffect(() => {
+    void registerHorusServiceWorker();
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    const onDocumentClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = (e.target as HTMLElement | null)?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor || anchor.target || anchor.hasAttribute('download')) return;
+      const rawHref = anchor.getAttribute('href') || '';
+      if (rawHref.startsWith('/') && !rawHref.startsWith('//')) {
+        e.preventDefault();
+        navigateRoute(rawHref);
+      }
+    };
+    document.addEventListener('click', onDocumentClick);
+    return () => document.removeEventListener('click', onDocumentClick);
+  }, []);
+
   const previousSectionRef = useRef<NavSection | null>(null);
   useEffect(() => {
     const previous = previousSectionRef.current;
     previousSectionRef.current = activeSection;
     if (previous !== null && previous !== activeSection) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, [activeSection]);
   const [itemsGame, setItemsGame] = useState<'wild-rift' | 'lol-pc'>(() => {
@@ -138,8 +164,15 @@ export function App() {
     return undefined;
   });
   const [navResetNonce, setNavResetNonce] = useState(0);
-  const [esportsGame, setEsportsGame] = useState<'wild-rift' | 'lol-pc' | 'valorant'>('lol-pc');
-  const [lang, setLang] = useState<Lang>('ar');
+  const [esportsGame, setEsportsGame] = useState<'all' | 'wild-rift' | 'lol-pc' | 'valorant'>('all');
+  const [lang, setLang] = useState<Lang>(() => {
+    try {
+      const saved = localStorage.getItem('horus_lang');
+      return saved === 'en' ? 'en' : 'ar';
+    } catch {
+      return 'ar';
+    }
+  });
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = localStorage.getItem('rift_val_theme');
@@ -189,6 +222,146 @@ export function App() {
     }
   });
 
+  const [notifyCreatorIds, setNotifyCreatorIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('horus_live_notify_ids');
+      if (raw) return JSON.parse(raw);
+      const savedRaw = localStorage.getItem('rift_val_saved');
+      return savedRaw ? JSON.parse(savedRaw) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminCreators, setAdminCreators] = useState<CreatorProfile[]>([]);
+  const cloudSyncReadyRef = useRef(false);
+
+  const [cloudSyncBump, setCloudSyncBump] = useState(0);
+
+  const readLocalCoachThreads = (): unknown[] => {
+    try {
+      const raw = localStorage.getItem('horus_coach_threads_v1');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.slice(0, 25) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const readLocalFabHidden = (): boolean => {
+    try {
+      return localStorage.getItem('horus_fab_hidden_v1') === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  const applyCloudData = (data?: UserCloudData) => {
+    if (!data) return;
+    if (Array.isArray(data.favorites) && data.favorites.length > 0) {
+      setSavedIds((prev) => Array.from(new Set([...prev, ...data.favorites])).slice(0, 200));
+    }
+    if (Array.isArray(data.notifyIds) && data.notifyIds.length > 0) {
+      setNotifyCreatorIds((prev) => Array.from(new Set([...prev, ...data.notifyIds])).slice(0, 200));
+    }
+    if (Array.isArray(data.coachThreads) && data.coachThreads.length > 0) {
+      try {
+        const local = readLocalCoachThreads() as Array<{ id?: string }>;
+        const mergedMap = new Map<string, unknown>();
+        for (const t of data.coachThreads as Array<{ id?: string }>) {
+          if (t && typeof t === 'object' && typeof t.id === 'string') mergedMap.set(t.id, t);
+        }
+        for (const t of local) {
+          if (t && typeof t === 'object' && typeof t.id === 'string' && !mergedMap.has(t.id)) {
+            mergedMap.set(t.id, t);
+          }
+        }
+        const merged = Array.from(mergedMap.values()).slice(0, 25);
+        if (merged.length > 0) {
+          localStorage.setItem('horus_coach_threads_v1', JSON.stringify(merged));
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+    const prefs = data.prefs;
+    if (prefs && typeof prefs === 'object') {
+      if (prefs.lang === 'ar' || prefs.lang === 'en') {
+        setLang(prefs.lang);
+      }
+      if (prefs.theme === 'dark' || prefs.theme === 'light') {
+        setTheme(prefs.theme);
+      }
+      if (typeof prefs.fabHidden === 'boolean') {
+        try {
+          localStorage.setItem('horus_fab_hidden_v1', prefs.fabHidden ? '1' : '0');
+          window.dispatchEvent(new Event('horus:prefs-synced'));
+        } catch {
+          // ignore
+        }
+      }
+      if (typeof prefs.avatarUrl === 'string' && prefs.avatarUrl.startsWith('data:image/')) {
+        try {
+          localStorage.setItem('horus_user_avatar_v1', prefs.avatarUrl);
+          window.dispatchEvent(new Event('horus:prefs-synced'));
+        } catch {
+          // ignore
+        }
+      }
+      if (Array.isArray(prefs.customCreators) && prefs.customCreators.length > 0) {
+        const remoteCreators = (prefs.customCreators as CreatorProfile[]).filter(
+          (c) => c && typeof c === 'object' && typeof c.id === 'string' && typeof c.name === 'string'
+        );
+        if (remoteCreators.length > 0) {
+          setCustomCreators((prev) => {
+            const byId = new Map<string, CreatorProfile>();
+            for (const c of prev) byId.set(c.id, c);
+            for (const c of remoteCreators) {
+              if (!byId.has(c.id)) byId.set(c.id, c);
+            }
+            return Array.from(byId.values()).slice(0, 50);
+          });
+        }
+      }
+      if (prefs.coachMemory && typeof prefs.coachMemory === 'object') {
+        mergeCoachMemory(prefs.coachMemory as Partial<CoachPlayerMemory>);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const onSyncNeeded = () => setCloudSyncBump((n) => n + 1);
+    window.addEventListener('horus:cloud-sync-needed', onSyncNeeded);
+    return () => window.removeEventListener('horus:cloud-sync-needed', onSyncNeeded);
+  }, []);
+
+  const loadOverrides = () => {
+    void fetchSiteOverrides().then((res) => {
+      if (res.ok && Array.isArray(res.creators)) {
+        setAdminCreators(res.creators as CreatorProfile[]);
+      }
+    });
+  };
+
+  useEffect(() => {
+    let active = true;
+    loadOverrides();
+    void fetchAuthMe().then((res) => {
+      if (!active) return;
+      if (res.ok && res.user) {
+        setAuthUser(res.user);
+        setIsAdmin(Boolean(res.isAdmin));
+        applyCloudData(res.data);
+      }
+      cloudSyncReadyRef.current = true;
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const [customCreators, setCustomCreators] = useState<CreatorProfile[]>(() => {
     try {
       const raw = localStorage.getItem('rift_val_custom_creators');
@@ -198,7 +371,35 @@ export function App() {
     }
   });
 
-  const allCreators = useMemo(() => [...customCreators, ...INITIAL_CREATORS], [customCreators]);
+  const buildCloudSnapshot = (): UserCloudData => ({
+    favorites: savedIds,
+    notifyIds: notifyCreatorIds,
+    coachThreads: readLocalCoachThreads(),
+    prefs: {
+      lang,
+      theme,
+      fabHidden: readLocalFabHidden(),
+      avatarUrl: (() => {
+        try {
+          return localStorage.getItem('horus_user_avatar_v1') || '';
+        } catch {
+          return '';
+        }
+      })(),
+      customCreators: customCreators.slice(0, 50),
+      coachMemory: loadCoachMemory(),
+    },
+  });
+
+  useEffect(() => {
+    if (!authUser || !cloudSyncReadyRef.current) return;
+    const timer = window.setTimeout(() => {
+      void syncUserCloudData(buildCloudSnapshot());
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, [authUser, savedIds, notifyCreatorIds, lang, theme, customCreators, cloudSyncBump]);
+
+  const allCreators = useMemo(() => [...adminCreators, ...customCreators, ...INITIAL_CREATORS], [adminCreators, customCreators]);
 
   useEffect(() => {
     const needsMobaData = activeSection === 'wild-rift' || activeSection === 'lol-pc';
@@ -230,84 +431,246 @@ export function App() {
     setLoadingChampions(true);
     setLoadingAgents(true);
 
-    fetchLatestDDragonVersion().then((ver) => {
+    const runCatalogSync = () => {
       if (!active) return;
-      setLiveVersion(ver);
-      fetchAllLolChampions(ver, lang).then((champs) => {
+      fetchLatestDDragonVersion().then((ver) => {
         if (!active) return;
-        const sorted = [...champs].sort((a, b) => Number(b.key) - Number(a.key));
-        setAllChampions(sorted);
-        setLoadingChampions(false);
+        setLiveVersion(ver);
+        fetchAllLolChampions(ver, lang).then((champs) => {
+          if (!active) return;
+          const sorted = [...champs].sort((a, b) => Number(b.key) - Number(a.key));
+          setAllChampions(sorted);
+          setLoadingChampions(false);
+        });
       });
-    });
 
-    fetchAllValorantAgents(lang).then((agents) => {
-      if (!active) return;
-      const sorted = [...agents].sort(
-        (a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime()
-      );
-      setAllAgents(sorted);
-      setLoadingAgents(false);
-    });
-
-    // Kick channels are checked the same way, so a creator live on either platform lights up.
-    const kickSlugs = allCreators
-      .flatMap((c) => c.platforms.filter((p) => p.platform === 'Kick').map((p) => p.url.split('kick.com/')[1]?.split(/[/?#]/)[0] || ''))
-      .filter(Boolean);
-    // The Twitch API route needs credentials that are not configured, so the
-    // channel page is read directly as well; whichever answers lights the badge.
-    const twitchLogins = allCreators
-      .flatMap((c) => c.platforms.filter((p) => p.platform === 'Twitch').map((p) => p.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0] || ''))
-      .filter(Boolean);
-    fetchTwitchOpenLiveStreams(twitchLogins).then((map) => {
-      if (!active) return;
-      setLiveTwitchMap(map);
-    });
-
-    fetchKickLiveStreams(kickSlugs).then((map) => {
-      if (!active) return;
-      setLiveKickMap(map);
-    });
-
-    // YouTube is checked for creators whose only live-capable channel is YouTube, and
-    // at most once every two hours: the official Data API allows about 100 channel
-    // checks a day, so a 15-minute sweep would burn the quota before the evening.
-    const YT_SWEEP_MS = 8 * 60 * 60 * 1000;
-    const lastYtSweep = Number(localStorage.getItem('horus_yt_sweep_at') || 0);
-    const ytDue = Date.now() - lastYtSweep > YT_SWEEP_MS;
-    const ytHandleList = (c: { platforms: { platform: string; url: string }[] }) =>
-      c.platforms
-        .filter((p) => p.platform === 'YouTube' && p.url.includes('@'))
-        .map((p) => p.url.split('@')[1]?.split(/[/?#]/)[0] || '')
-        .filter(Boolean);
-    // Page read covers every creator with a YouTube channel and costs nothing.
-    const ytHandles = allCreators.flatMap(ytHandleList);
-    // The quota-limited official sweep only covers creators who have no other channel.
-    const ytOfficialHandles = allCreators
-      .filter((c) => !c.platforms.some((p) => p.platform === 'Twitch' || p.platform === 'Kick'))
-      .flatMap(ytHandleList);
-
-    // The free Data API key allows about 100 channel checks a day, so the official
-    // sweep runs every eight hours; the channel-page read keeps the fifteen-minute
-    // freshness in between without spending any quota.
-    fetchYouTubeLiveStreams(ytHandles).then((map) => {
-      if (!active) return;
-      setLiveYoutubeMap((prev) => ({ ...prev, ...map }));
-    });
-    if (ytDue) {
-      fetchYouTubeLiveStreams(ytOfficialHandles, true).then((map) => {
+      fetchAllValorantAgents(lang).then((agents) => {
         if (!active) return;
-        localStorage.setItem('horus_yt_sweep_at', String(Date.now()));
+        const sorted = [...agents].sort(
+          (a, b) => new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime()
+        );
+        setAllAgents(sorted);
+        setLoadingAgents(false);
+      });
+    };
+
+    const runLiveStreamsSync = () => {
+      if (!active) return;
+      // Kick channels are checked the same way, so a creator live on either platform lights up.
+      const kickSlugs = allCreators
+        .flatMap((c) => c.platforms.filter((p) => p.platform === 'Kick').map((p) => p.url.split('kick.com/')[1]?.split(/[/?#]/)[0] || ''))
+        .filter(Boolean);
+      // The Twitch API route needs credentials that are not configured, so the
+      // channel page is read directly as well; whichever answers lights the badge.
+      const twitchLogins = allCreators
+        .flatMap((c) => c.platforms.filter((p) => p.platform === 'Twitch').map((p) => p.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0] || ''))
+        .filter(Boolean);
+      fetchTwitchOpenLiveStreams(twitchLogins).then((map) => {
+        if (!active) return;
+        setLiveTwitchMap(map);
+      });
+
+      fetchKickLiveStreams(kickSlugs).then((map) => {
+        if (!active) return;
+        setLiveKickMap(map);
+      });
+
+      const YT_SWEEP_MS = 8 * 60 * 60 * 1000;
+      const lastYtSweep = Number(localStorage.getItem('horus_yt_sweep_at') || 0);
+      const ytDue = Date.now() - lastYtSweep > YT_SWEEP_MS;
+      const ytHandleList = (c: { platforms: { platform: string; url: string }[] }) =>
+        c.platforms
+          .filter((p) => p.platform === 'YouTube' && p.url.includes('@'))
+          .map((p) => p.url.split('@')[1]?.split(/[/?#]/)[0] || '')
+          .filter(Boolean);
+      const ytHandles = allCreators.flatMap(ytHandleList);
+      const ytOfficialHandles = allCreators
+        .filter((c) => !c.platforms.some((p) => p.platform === 'Twitch' || p.platform === 'Kick'))
+        .flatMap(ytHandleList);
+
+      fetchYouTubeLiveStreams(ytHandles).then((map) => {
+        if (!active) return;
         setLiveYoutubeMap((prev) => ({ ...prev, ...map }));
       });
+      if (ytDue) {
+        fetchYouTubeLiveStreams(ytOfficialHandles, true).then((map) => {
+          if (!active) return;
+          localStorage.setItem('horus_yt_sweep_at', String(Date.now()));
+          setLiveYoutubeMap((prev) => ({ ...prev, ...map }));
+        });
+      }
+
+      setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    };
+
+    const isCatalogScreen =
+      activeSection === 'lol-pc' ||
+      activeSection === 'wild-rift' ||
+      activeSection === 'valorant' ||
+      activeSection === 'search';
+
+    let catalogTimer: number | undefined;
+    if (isCatalogScreen) {
+      runCatalogSync();
+    } else {
+      catalogTimer = window.setTimeout(runCatalogSync, 3500);
     }
 
-    setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    const streamTimer = window.setTimeout(
+      runLiveStreamsSync,
+      activeSection === 'streamers' ? 200 : 4500
+    );
+    const streamInterval = window.setInterval(runLiveStreamsSync, 120000);
 
     return () => {
       active = false;
+      if (catalogTimer !== undefined) window.clearTimeout(catalogTimer);
+      window.clearTimeout(streamTimer);
+      window.clearInterval(streamInterval);
     };
   }, [allCreators, lang, syncNonce]);
+
+  type LiveToastItem = {
+    id: string;
+    creatorId: string;
+    name: string;
+    avatar?: string;
+    platform: 'Twitch' | 'Kick' | 'YouTube';
+    color: string;
+    route: string;
+  };
+  const [liveToasts, setLiveToasts] = useState<LiveToastItem[]>([]);
+  const notifiedLiveRef = useRef<Set<string> | null>(null);
+  if (notifiedLiveRef.current === null) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('horus_notified_live_v1') || '[]');
+      notifiedLiveRef.current = new Set(Array.isArray(saved) ? saved : []);
+    } catch {
+      notifiedLiveRef.current = new Set();
+    }
+  }
+
+  useEffect(() => {
+    const notified = notifiedLiveRef.current!;
+    const newlyLive: LiveToastItem[] = [];
+    const platformColor: Record<'Twitch' | 'Kick' | 'YouTube', string> = {
+      Twitch: '#9146ff',
+      Kick: '#53fc18',
+      YouTube: '#ff0033',
+    };
+
+    for (const c of allCreators) {
+      if (c.kind === 'team' || !notifyCreatorIds.includes(c.id)) continue;
+      const tw = c.platforms.find((p) => p.platform === 'Twitch');
+      const kick = c.platforms.find((p) => p.platform === 'Kick');
+      const yt = c.platforms.find((p) => p.platform === 'YouTube' && p.url.includes('@'));
+      const twSlug = tw?.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0]?.toLowerCase() || '';
+      const kickSlug = kick?.url.split('kick.com/')[1]?.split(/[/?#]/)[0]?.toLowerCase() || '';
+      const ytHandle = yt?.url.split('@')[1]?.split(/[/?#]/)[0]?.toLowerCase() || '';
+
+      const livePlatform: 'Twitch' | 'Kick' | 'YouTube' | null =
+        twSlug && liveTwitchMap[twSlug]
+          ? 'Twitch'
+          : kickSlug && liveKickMap[kickSlug]
+          ? 'Kick'
+          : ytHandle && liveYoutubeMap[ytHandle]
+          ? 'YouTube'
+          : null;
+
+      if (!livePlatform) continue;
+      const key = `${c.id}:${livePlatform}`;
+      if (notified.has(key)) continue;
+      notified.add(key);
+
+      const gameSlug = c.games[0] || 'lol-pc';
+      newlyLive.push({
+        id: `${key}:${Date.now()}`,
+        creatorId: c.id,
+        name: c.name,
+        avatar: c.avatarUrl,
+        platform: livePlatform,
+        color: platformColor[livePlatform],
+        route: `/streamers/${gameSlug}/${encodeURIComponent(c.id)}`,
+      });
+    }
+
+    if (newlyLive.length === 0) return;
+
+    try {
+      sessionStorage.setItem('horus_notified_live_v1', JSON.stringify([...notified]));
+    } catch {
+      // ignore
+    }
+
+    const toShow = newlyLive.slice(0, 3);
+    setLiveToasts((prev) => [...toShow, ...prev].slice(0, 4));
+
+    const timers = toShow.map((item) =>
+      window.setTimeout(() => {
+        setLiveToasts((prev) => prev.filter((t) => t.id !== item.id));
+      }, 9000)
+    );
+
+    void (async () => {
+      try {
+        if (
+          typeof Notification !== 'undefined' &&
+          Notification.permission === 'granted' &&
+          localStorage.getItem('horus_live_notify_enabled') === '1'
+        ) {
+          const swReg = 'serviceWorker' in navigator
+            ? await navigator.serviceWorker.getRegistration('/').catch(() => undefined)
+            : undefined;
+          for (const item of toShow) {
+            const title = lang !== 'en' ? `${item.name} طلع لايف الآن!` : `${item.name} is LIVE now!`;
+            const body =
+              lang !== 'en'
+                ? `مباشر على ${item.platform} — اضغط للمشاهدة`
+                : `Streaming on ${item.platform} — click to open`;
+            if (swReg && 'showNotification' in swReg) {
+              await swReg.showNotification(title, {
+                body,
+                icon: item.avatar || '/logo.png',
+                badge: '/favicon.png',
+                tag: `horus-live-${item.creatorId}`,
+                renotify: true,
+                vibrate: [200, 100, 200],
+                dir: 'rtl',
+                lang: 'ar',
+                data: { url: item.route },
+              } as NotificationOptions);
+            } else {
+              const n = new Notification(title, {
+                body,
+                icon: item.avatar || '/logo.png',
+                tag: `horus-live-${item.creatorId}`,
+              });
+              n.onclick = () => {
+                window.focus();
+                navigateRoute(item.route);
+                n.close();
+              };
+            }
+          }
+        }
+      } catch {
+        // ignore browser notification errors
+      }
+    })();
+
+    return () => {
+      for (const id of timers) window.clearTimeout(id);
+    };
+  }, [allCreators, liveTwitchMap, liveKickMap, liveYoutubeMap, lang, notifyCreatorIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('horus_live_notify_ids', JSON.stringify(notifyCreatorIds));
+    } catch {
+      // ignore
+    }
+    void syncPushFavorites(notifyCreatorIds);
+  }, [notifyCreatorIds]);
 
   // Item and summoner data is the heaviest payload the app pulls (item.json alone
   // is ~750KB). Only the sections that actually list items or spells need it, and
@@ -350,6 +713,11 @@ export function App() {
   useEffect(() => {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
+    try {
+      localStorage.setItem('horus_lang', lang);
+    } catch {
+      // Ignore storage errors
+    }
   }, [lang]);
 
   useEffect(() => {
@@ -366,7 +734,18 @@ export function App() {
   }, [customCreators]);
 
   const toggleSave = (id: string) => {
-    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    const removing = savedIds.includes(id);
+    setSavedIds((prev) => (removing ? prev.filter((x) => x !== id) : [...prev, id]));
+    if (removing) {
+      setNotifyCreatorIds((prev) => prev.filter((x) => x !== id));
+    }
+  };
+
+  const setCreatorNotifyPref = (id: string, enable: boolean) => {
+    setNotifyCreatorIds((prev) => {
+      if (enable) return prev.includes(id) ? prev : [...prev, id];
+      return prev.filter((x) => x !== id);
+    });
   };
 
   const handleAddCreator = (creator: CreatorProfile) => {
@@ -442,27 +821,37 @@ export function App() {
       about: { ar: 'عن الموقع | HORUS GG', en: 'About | HORUS GG' },
       contact: { ar: 'تواصل معنا | HORUS GG', en: 'Contact Us | HORUS GG' },
       privacy: { ar: 'سياسة الخصوصية | HORUS GG', en: 'Privacy Policy | HORUS GG' },
+      settings: { ar: 'الإعدادات والتحكم | HORUS GG', en: 'Settings & Control Panel | HORUS GG' },
       'not-found': { ar: 'الصفحة غير موجودة (404) | HORUS GG', en: 'Page Not Found (404) | HORUS GG' },
     };
     const t = titles[activeSection] || titles.home;
-    document.title = lang === 'ar' ? t.ar : t.en;
+    document.title = lang !== 'en' ? t.ar : t.en;
   }, [activeSection, lang, searchQuery]);
 
   useEffect(() => {
     const syncFromHash = () => {
+      if (window.location.hash.startsWith('#/')) {
+        window.history.replaceState(null, '', toCleanPath(window.location.hash));
+      }
       const parts = getHashParts();
       const first = parts[0] as string | undefined;
       if (first === 'tools') {
-        const next = `#/items/${itemsGame}`;
+        const next = `/items/${itemsGame}`;
         window.history.replaceState(null, '', next);
         setActiveSection('items');
+        setItemSlug(undefined);
+        return;
+      }
+      if (first === 'esports' && parts[1] === 'leaks') {
+        window.history.replaceState(null, '', '/leaks');
+        setActiveSection('leaks');
         setItemSlug(undefined);
         return;
       }
       if (first === 'matches') {
         const sub = parts[1];
         const valid = sub === 'live' || sub === 'upcoming' || sub === 'results' ? sub : undefined;
-        window.history.replaceState(null, '', valid ? `#/esports/matches/${valid}` : '#/esports/matches');
+        window.history.replaceState(null, '', valid ? `/esports/matches/${valid}` : '/esports/matches');
         setMatchSubTab(valid);
         setActiveSection('matches');
         setItemSlug(undefined);
@@ -492,7 +881,7 @@ export function App() {
           } catch {
             setItemSlug(parts.slice(2).join('/'));
           }
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         } else {
           setItemSlug(undefined);
         }
@@ -515,19 +904,21 @@ export function App() {
     }
     setActiveSection(section);
     if (section === 'wild-rift' || section === 'lol-pc') {
-      window.location.hash = `#/${section}/all`;
+      navigateRoute(`/${section}/all`);
     } else if (section === 'items') {
-      window.location.hash = `#/items/${itemsGame}`;
+      navigateRoute(`/items/${itemsGame}`);
     } else if (section === 'matches') {
-      window.location.hash = `#/esports/matches/${esportsGame}`;
+      navigateRoute(`/esports/matches/${esportsGame}`);
     } else if (section === 'teams') {
-      window.location.hash = `#/esports/teams/${esportsGame}`;
+      navigateRoute(`/esports/teams/${esportsGame}`);
     } else if (section === 'esports') {
-      window.location.hash = `#/esports/tournaments/${esportsGame}`;
+      navigateRoute(`/esports/tournaments/${esportsGame}`);
     } else if (section === 'search') {
-      window.location.hash = searchQuery.trim() ? `#/search/${encodeURIComponent(searchQuery.trim())}` : '#/search';
+      navigateRoute(searchQuery.trim() ? `/search/${encodeURIComponent(searchQuery.trim())}` : '/search');
+    } else if (section === 'home') {
+      navigateRoute('/');
     } else {
-      window.location.hash = `#/${section}`;
+      navigateRoute(`/${section}`);
     }
     setNavResetNonce((n) => n + 1);
   };
@@ -537,8 +928,8 @@ export function App() {
     if (!clean) return;
     setSearchQuery(clean);
     setActiveSection('search');
-    window.location.hash = `#/search/${encodeURIComponent(clean)}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateRoute(`/search/${encodeURIComponent(clean)}`);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const backdropGame: 'wild-rift' | 'lol-pc' | 'valorant' | null =
@@ -551,7 +942,7 @@ export function App() {
           : activeSection === 'items'
             ? itemsGame
             : activeSection === 'esports' || activeSection === 'matches' || activeSection === 'streamers'
-              ? esportsGame
+              ? (esportsGame === 'all' ? null : esportsGame)
               : null;
 
   return (
@@ -571,11 +962,26 @@ export function App() {
       onToggleSavedOnly={() => setShowSavedOnly((prev) => !prev)}
       liveVersion={liveVersion}
       backdropGame={backdropGame}
+      liveTwitchMap={liveTwitchMap}
+      liveKickMap={liveKickMap}
+      liveYoutubeMap={liveYoutubeMap}
+      authUser={authUser}
+      onAuthSuccess={(user, data) => {
+        setAuthUser(user);
+        applyCloudData(data);
+        cloudSyncReadyRef.current = true;
+      }}
+      onLogout={async () => {
+        await logoutAccount();
+        setAuthUser(null);
+        setIsAdmin(false);
+      }}
+      getLocalSyncSnapshot={() => buildCloudSnapshot()}
     >
       <Suspense
         fallback={
-          <div className="py-24 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar' ? 'جاري التحميل...' : 'Loading...'}
+          <div className="min-h-[70vh] py-24 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {lang === 'ar' ? 'جارٍ التحميل...' : 'Loading...'}
           </div>
         }
       >
@@ -617,11 +1023,11 @@ export function App() {
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar'
                 ? 'الرابط الذي طلبته غير صحيح أو تم نقله. يمكنك العودة للرئيسية أو استخدام البحث للوصول لأي بطل أو أداة أو بطولة.'
-                : 'The requested URL does not exist or has been moved. Return to home or use search to find champions, items, or tournaments.'}
+                : 'The requested URL does not exist or has moved. Return to home or use search to find champions, items, or tournaments.'}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <a
-                href="#/home"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   handleSelectSection('home');
@@ -631,7 +1037,7 @@ export function App() {
                 {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
               </a>
               <a
-                href="#/esports/tournaments/lol-pc"
+                href="/esports/tournaments/all"
                 onClick={(e) => {
                   e.preventDefault();
                   handleSelectSection('esports');
@@ -648,7 +1054,7 @@ export function App() {
         {(activeSection === 'about' || activeSection === 'contact' || activeSection === 'privacy') && (
           <div className="max-w-[820px] mx-auto px-4 sm:px-6 py-12 space-y-6">
             <a
-              href="#/home"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
                 handleSelectSection('home');
@@ -656,25 +1062,25 @@ export function App() {
               className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold"
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
-              {lang === 'ar' ? '← العودة للرئيسية' : '← Back to Home'}
+              {lang !== 'en' ? '← العودة للرئيسية' : '← Back to Home'}
             </a>
             <div className="riot-panel p-6 sm:p-8 space-y-4">
               <h1 className="font-black">
                 {activeSection === 'about'
-                  ? lang === 'ar'
+                  ? lang !== 'en'
                     ? 'عن منصة HORUS GG'
                     : 'About HORUS GG'
                   : activeSection === 'contact'
-                    ? lang === 'ar'
+                    ? lang !== 'en'
                       ? 'تواصل معنا'
                       : 'Contact Us'
-                    : lang === 'ar'
+                    : lang !== 'en'
                       ? 'سياسة الخصوصية'
                       : 'Privacy Policy'}
               </h1>
               {activeSection === 'about' && (
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar'
+                  {lang !== 'en'
                     ? 'HORUS GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والبيلدات والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
                     : 'HORUS GG is a bilingual esports and gaming platform dedicated to League of Legends PC, Wild Rift, and VALORANT—providing champion builds, items, live tournaments, matches, and content creators.'}
                 </p>
@@ -682,7 +1088,7 @@ export function App() {
               {activeSection === 'contact' && (
                 <div className="space-y-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
                   <p>
-                    {lang === 'ar'
+                    {lang !== 'en'
                       ? 'للاقتراحات، إضافة صانع محتوى، أو الإبلاغ عن خطأ، يمكنك التواصل معنا مباشرة عبر واتساب:'
                       : 'For suggestions, creator submissions, or bug reports, reach out directly on WhatsApp:'}
                   </p>
@@ -692,34 +1098,24 @@ export function App() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#f59e0b] text-[#0b0e14] font-extrabold text-sm"
                   >
-                    {lang === 'ar' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
+                    {lang !== 'en' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
                   </a>
                 </div>
               )}
               {activeSection === 'privacy' && (
                 <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   <p>
-                    {lang === 'ar'
-                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك فقط (مثل اللغة المختارة، الوضع الليلي أو النهاري، وقائمة المفضلة) ولا يجمع أو يبيع أي بيانات شخصية.'
-                      : 'HORUS GG stores your preferences locally in your browser only (language, theme, and favorites) and does not collect or sell personal data.'}
+                    {lang !== 'en'
+                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (مثل اللغة، المظهر، والمفضلة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك، ولا نبيع أو نشارك بياناتك لأغراض إعلانية.'
+                      : 'HORUS GG stores your preferences locally in your browser (language, theme, and favorites). If you optionally sign in (with email or Google), we only use your name and email to sync your favorites and settings, and we never sell or share your data for advertising.'}
                   </p>
                   <p>
-                    {lang === 'ar'
-                      ? 'بيانات الرياضات الإلكترونية في الموقع تأتي من جهات خارجية: بيانات Riot Games الرسمية للرياضات الإلكترونية، ومنصة GRID.'
-                      : "The esports data on this site comes from third parties: Riot Games' official esports data and GRID."}
-                  </p>
-                  <p>
-                    {lang === 'ar'
-                      ? 'HORUS GG غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما. الإشعارات القانونية الكاملة موجودة في هذه الصفحة.'
-                      : 'HORUS GG is not affiliated with, endorsed, or sponsored by Riot Games or GRID. The full third-party legal notices are on this page.'}
-                  </p>
-                  <p>
-                    {lang === 'ar'
-                      ? 'الصور الشخصية للاعبين مصدرها صفحات الفرق الرسمية في Riot Games، وTHESPIKE.GG، وLiquipedia، ومواقع الفرق. كل صورة محفوظ مصدرها مع بيانات اللاعب.'
-                      : "Player portraits come from the official Riot Games team pages, THESPIKE.GG, Liquipedia and team sites. Each portrait's source is kept with the player's record."}
+                    {lang !== 'en'
+                      ? 'HORUS GG منصة مستقلة غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما.'
+                      : 'HORUS GG is an independent platform not affiliated with, endorsed, or sponsored by Riot Games or GRID.'}
                   </p>
                   <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>{lang === 'ar' ? 'إشعارات الجهات الخارجية' : 'Third-party notices'}</h3>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? 'إشعارات الجهات الخارجية' : 'Third-party notices'}</h3>
                     <p dir="ltr">HORUS GG was created under Riot Games&apos; &quot;Legal Jibber Jabber&quot; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
                     <p dir="ltr">HORUS GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
                     <p dir="ltr">HORUS GG and any product on it are not endorsed or sponsored by Riot Games or GRID.</p>
@@ -758,10 +1154,10 @@ export function App() {
               >
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-black">
-                    {lang === 'ar' ? 'الأدوات' : 'Items'}
+                    {lang !== 'en' ? 'الأدوات' : 'Items'}
                   </h1>
                   <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-                    {lang === 'ar'
+                    {lang !== 'en'
                       ? 'اختر اللعبة واضغط على أي أداة لفتح صفحتها الخاصة ومعرفة خصائصها، بتعمل إيه، تنفع مع مين، ومكوناتها بالتفصيل.'
                       : 'Choose a game and click any item to open its dedicated page with stats, passives, best champions, and components.'}
                   </p>
@@ -774,11 +1170,11 @@ export function App() {
                     onClick={() => {
                       setItemsGame('wild-rift');
                       setItemSlug(undefined);
-                      window.history.replaceState(null, '', '#/items/wild-rift');
+                      replaceRoute('/items/wild-rift');
                     }}
                     className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
-                      backgroundColor: itemsGame === 'wild-rift' ? '#38bdf8' : 'transparent',
+                      backgroundColor: itemsGame === 'wild-rift' ? '#0284c7' : 'transparent',
                       color: itemsGame === 'wild-rift' ? '#030406' : 'var(--text-secondary)',
                     }}
                   >
@@ -788,11 +1184,11 @@ export function App() {
                     onClick={() => {
                       setItemsGame('lol-pc');
                       setItemSlug(undefined);
-                      window.history.replaceState(null, '', '#/items/lol-pc');
+                      replaceRoute('/items/lol-pc');
                     }}
                     className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
-                      backgroundColor: itemsGame === 'lol-pc' ? '#c8aa6e' : 'transparent',
+                      backgroundColor: itemsGame === 'lol-pc' ? '#8f7139' : 'transparent',
                       color: itemsGame === 'lol-pc' ? '#030406' : 'var(--text-secondary)',
                     }}
                   >
@@ -809,14 +1205,14 @@ export function App() {
               liveVersion={liveVersion}
               allItems={allItems}
               searchQuery={searchQuery}
-              accent={itemsGame === 'wild-rift' ? '#38bdf8' : '#c8aa6e'}
+              accent={itemsGame === 'wild-rift' ? '#0284c7' : '#8f7139'}
               resetNonce={navResetNonce}
               initialItemKey={itemSlug}
               onNavigateItem={(slug) => {
                 if (slug) {
-                  window.location.hash = `#/items/${itemsGame}/${encodeURIComponent(slug)}`;
+                  navigateRoute(`/items/${itemsGame}/${encodeURIComponent(slug)}`);
                 } else {
-                  window.location.hash = `#/items/${itemsGame}`;
+                  navigateRoute(`/items/${itemsGame}`);
                 }
               }}
             />
@@ -836,6 +1232,23 @@ export function App() {
         )}
 
         {activeSection === 'leaks' && <LeaksView lang={lang} />}
+        {activeSection === 'settings' && (
+          <SettingsAdminView
+            lang={lang}
+            theme={theme}
+            onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+            onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            authUser={authUser}
+            isAdmin={isAdmin}
+            onOpenAuth={() => window.dispatchEvent(new Event('horus:open-auth-modal'))}
+            onLogout={async () => {
+              await logoutAccount();
+              setAuthUser(null);
+              setIsAdmin(false);
+            }}
+            onOverridesChanged={loadOverrides}
+          />
+        )}
 
         {activeSection === 'glossary' && <GlossaryView lang={lang} />}
 
@@ -858,6 +1271,8 @@ export function App() {
             onAddCreator={handleAddCreator}
             savedIds={savedIds}
             onToggleSave={toggleSave}
+            notifyCreatorIds={notifyCreatorIds}
+            onSetNotifyCreator={setCreatorNotifyPref}
             onGameChange={setEsportsGame}
           />
         )}
@@ -876,10 +1291,74 @@ export function App() {
             onAddCreator={handleAddCreator}
             savedIds={savedIds}
             onToggleSave={toggleSave}
+            notifyCreatorIds={notifyCreatorIds}
+            onSetNotifyCreator={setCreatorNotifyPref}
             onGameChange={setEsportsGame}
           />
         )}
       </Suspense>
+
+      {liveToasts.length > 0 && (
+        <div
+          aria-live="polite"
+          className="fixed top-28 lg:top-20 inset-x-0 z-[70] flex flex-col items-center gap-2 px-3 pointer-events-none"
+        >
+          {liveToasts.map((toast) => (
+            <div
+              key={toast.id}
+              className="horus-notif-popup pointer-events-auto flex items-center gap-3 p-3 rounded-2xl border shadow-2xl backdrop-blur-md max-w-[360px] w-full"
+              style={{
+                backgroundColor: 'rgba(11, 14, 20, 0.94)',
+                borderColor: toast.color,
+                boxShadow: `0 0 18px ${toast.color}40`,
+              }}
+            >
+              <a
+                href={toast.route}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateRoute(toast.route);
+                  setLiveToasts((prev) => prev.filter((t) => t.id !== toast.id));
+                }}
+                className="flex items-center gap-3 min-w-0 flex-1 text-start"
+              >
+                {toast.avatar ? (
+                  <img
+                    src={toast.avatar}
+                    alt={toast.name}
+                    className="w-10 h-10 rounded-full object-cover shrink-0 ring-2"
+                    style={{ ['--tw-ring-color' as string]: toast.color }}
+                  />
+                ) : (
+                  <div
+                    className="w-10 h-10 rounded-full shrink-0 flex items-center justify-center font-bold text-xs"
+                    style={{ backgroundColor: `${toast.color}22`, color: toast.color }}
+                  >
+                    LIVE
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: toast.color }} />
+                    <span className="text-xs font-extrabold text-white truncate">{toast.name}</span>
+                  </div>
+                  <div className="text-[11px] font-semibold truncate" style={{ color: toast.color }}>
+                    {lang !== 'en' ? `طلع لايف على ${toast.platform}` : `LIVE on ${toast.platform}`}
+                  </div>
+                </div>
+              </a>
+              <button
+                type="button"
+                aria-label={lang !== 'en' ? 'إغلاق الإشعار' : 'Dismiss'}
+                onClick={() => setLiveToasts((prev) => prev.filter((t) => t.id !== toast.id))}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
 
       <footer
         className="site-footer border-t"
@@ -891,82 +1370,74 @@ export function App() {
         >
           <div className="site-footer__columns grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2" dir="ltr">
+              <div className="flex items-center gap-2 justify-start">
                 <img src={BRAND_MARK} alt="HORUS GG" width={24} height={24} draggable={false} className="w-6 h-6 shrink-0 object-contain select-none" />
-                <div className="font-display font-black text-base tracking-wider leading-none" style={{ color: 'var(--text-primary)' }}>
+                <div dir="ltr" className="font-display font-black text-base tracking-wider leading-none" style={{ color: 'var(--text-primary)' }}>
                   HORUS <span className="text-[#f59e0b]">GG</span>
                 </div>
               </div>
               <p className="leading-relaxed">
                 {lang === 'ar'
-                  ? 'منصة الرياضات الإلكترونية: الأبطال، البيلدات، الأدوات، البطولات، وصناع المحتوى.'
+                  ? 'منصة الرياضات الإلكترونية: الأبطال، التجهيزات، الأدوات، البطولات، وصنّاع المحتوى.'
                   : 'Esports & Gaming Platform: Champions, Builds, Items, Tournaments & Content Creators.'}
               </p>
             </div>
-            <div className="space-y-2">
-              <div className="font-extrabold text-xs" style={{ color: 'var(--text-primary)' }}>
-                {lang === 'ar' ? 'الأقسام الرئيسية' : 'Quick Links'}
+            <div className="space-y-2.5">
+              <div className="font-extrabold text-xs uppercase tracking-wider" style={{ color: 'var(--brand-gold)' }}>
+                {lang !== 'en' ? 'الأقسام الرئيسية' : 'Quick Links'}
               </div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2">
-                <a href="#/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#38bdf8] py-1">
-                  {lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors">
+                  {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
-                <a href="#/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#c8aa6e] py-1">
-                  {lang === 'ar' ? 'لول بي سي' : 'LoL PC'}
+                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#cdae6e] transition-colors">
+                  {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
                 </a>
-                <a href="#/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[#f59e0b] py-1">
-                  {lang === 'ar' ? 'الأدوات' : 'Items'}
+                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[#f59e0b] transition-colors">
+                  {lang !== 'en' ? 'الأدوات' : 'Items'}
                 </a>
-                <a href="#/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] py-1">
-                  {lang === 'ar' ? 'فالورانت' : 'VALORANT'}
+                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors">
+                  {lang !== 'en' ? 'فالورانت' : 'VALORANT'}
                 </a>
-                <a href="#/esports/tournaments/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[#f59e0b] py-1">
-                  {lang === 'ar' ? 'البطولات' : 'Tournaments'}
+                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[#f59e0b] transition-colors">
+                  {lang !== 'en' ? 'البطولات' : 'Tournaments'}
                 </a>
-                <a href="#/streamers/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[#f59e0b] py-1">
-                  {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
+                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[#f59e0b] transition-colors">
+                  {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
                 </a>
               </div>
             </div>
-            <div className="space-y-2">
-              <div className="font-extrabold text-xs" style={{ color: 'var(--text-primary)' }}>
-                {lang === 'ar' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
+            <div className="space-y-2.5">
+              <div className="font-extrabold text-xs uppercase tracking-wider" style={{ color: 'var(--brand-gold)' }}>
+                {lang !== 'en' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
               </div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2">
-                <a href="#/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[#f59e0b] py-1">
-                  {lang === 'ar' ? 'عن الموقع' : 'About'}
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[#f59e0b] transition-colors">
+                  {lang !== 'en' ? 'عن الموقع' : 'About'}
                 </a>
-                <a href="#/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[#f59e0b] py-1">
-                  {lang === 'ar' ? 'تواصل معنا' : 'Contact'}
+                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[#f59e0b] transition-colors">
+                  {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
                 </a>
-                <a href="#/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[#f59e0b] py-1">
-                  {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
+                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[#f59e0b] transition-colors">
+                  {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </a>
-                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#f59e0b] py-1">
+                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
                   WhatsApp
                 </a>
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-                  className="hover:text-[#f59e0b] py-1 cursor-pointer font-bold"
-                  style={{ color: 'var(--brand-gold)' }}
-                >
-                  {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
-                </button>
               </div>
             </div>
           </div>
-          <div className="pt-4 border-t space-y-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
-            <div>HORUS GG © 2026</div>
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-                className="px-5 py-2 min-h-[40px] rounded-md bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-bold cursor-pointer transition-colors"
-              >
-                {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
-              </button>
+          <div className="pt-5 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
+              HORUS GG © 2026 — {lang !== 'en' ? 'منصة الرياضات الإلكترونية العربية' : 'Arabic Esports & Gaming Hub'}
             </div>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
+              className="px-4 py-2 min-h-[38px] rounded-lg bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
+            >
+              {lang !== 'en' ? 'ادعم المنصة' : 'Support HORUS GG'}
+            </button>
           </div>
         </div>
       </footer>

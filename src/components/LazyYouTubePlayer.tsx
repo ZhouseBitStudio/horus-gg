@@ -71,7 +71,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
   videoId,
   title,
   badgeText,
-  accentColor = '#38bdf8',
+  accentColor = '#0284c7',
   lang,
 }) => {
   const storageKey = `horus_yt_pos_${videoId}`;
@@ -172,7 +172,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
         </span>
         {savedSeconds > 0 && (
           <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">
-            {lang === 'ar'
+            {lang !== 'en'
               ? `متوقف عند ${formatTime(savedSeconds)}`
               : `Paused at ${formatTime(savedSeconds)}`}
           </span>
@@ -196,10 +196,10 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
           <Play className="w-4 h-4 fill-current" />
           <span>
             {savedSeconds > 0
-              ? lang === 'ar'
+              ? lang !== 'en'
                 ? `استكمال (${formatTime(savedSeconds)})`
                 : `Resume (${formatTime(savedSeconds)})`
-              : lang === 'ar'
+              : lang !== 'en'
               ? 'تشغيل الفيديو'
               : 'Play Video'}
           </span>
@@ -214,7 +214,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
               setStartFromZero(true);
               setLoaded(true);
             }}
-            title={lang === 'ar' ? 'ابدأ من الأول' : 'Start from 0:00'}
+            title={lang !== 'en' ? 'ابدأ من الأول' : 'Start from 0:00'}
             className="p-2.5 rounded-full cursor-pointer"
             style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-secondary)' }}
           >

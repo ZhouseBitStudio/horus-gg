@@ -10,7 +10,7 @@ interface GlossaryViewProps {
 // خانة المصطلحات: كل مصطلح في سطر، الاسم الإنجليزي زي ما الناس بتكتبه، والشرح
 // العربي تحته. البحث بيشتغل عربي وإنجليزي.
 export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
-  const ar = lang === 'ar';
+  const ar = lang !== 'en';
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'all' | GlossaryCategory>('all');
 

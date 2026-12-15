@@ -15,6 +15,8 @@ interface ItemTooltipProps {
   wrItemData?: WildRiftItemMeta;
   customNoteAr?: string;
   customNoteEn?: string;
+  customIconSrc?: string;
+  categoryLabel?: string;
   lang: Lang;
   children: React.ReactNode;
 }
@@ -92,6 +94,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   wrItemData,
   customNoteAr,
   customNoteEn,
+  customIconSrc,
+  categoryLabel,
   lang,
   children,
 }) => {
@@ -140,7 +144,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
 
   const parsedDDragon = itemData?.description ? parseDDragonStats(itemData.description) : { stats: [], body: '' };
   const arOverride =
-    lang === 'ar' && itemId
+    lang !== 'en' && itemId
       ? game === 'wild-rift'
         ? WR_ITEMS_AR[itemId]
         : LOL_ITEMS_AR[itemId]
@@ -149,7 +153,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const statsList = arOverride
     ? arOverride.statsAr
     : isWR
-      ? lang === 'ar'
+      ? lang !== 'en'
         ? wrItemData!.statsAr
         : wrItemData!.statsEn
       : parsedDDragon.stats;
@@ -157,20 +161,20 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const passiveText = arOverride
     ? arOverride.descAr
     : isWR
-      ? lang === 'ar'
+      ? lang !== 'en'
         ? wrItemData!.passiveAr
         : wrItemData!.passiveEn
       : parsedDDragon.body || itemData?.plaintext || '';
 
-  const note = lang === 'ar' ? customNoteAr : customNoteEn;
-  const iconSrc = getItemIcon(itemId);
+  const note = lang !== 'en' ? customNoteAr : customNoteEn;
+  const iconSrc = customIconSrc || getItemIcon(itemId);
 
   const displayTitle =
-    lang === 'ar'
+    (lang !== 'en'
       ? [nameAr, officialName && officialName !== nameAr ? officialName : null]
           .filter(Boolean)
           .join(' • ')
-      : officialName || name;
+      : officialName || name) || name;
 
   return (
     <div
@@ -210,9 +214,9 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
                 <div className="flex items-center gap-2 mt-0.5">
                   <span
                     className="text-[10px] font-bold uppercase"
-                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#38bdf8' }}
+                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#0284c7' }}
                   >
-                    {lang === 'ar' ? (game === 'wild-rift' ? 'أداة Wild Rift' : 'أداة LoL PC') : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
+                    {categoryLabel || (lang !== 'en' ? 'أداة' : 'Item')}
                   </span>
                   {gold ? (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">

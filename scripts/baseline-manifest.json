@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-12T23:09:09.481Z",
+  "routes": [
+    "home",
+    "wild-rift",
+    "lol-pc",
+    "items",
+    "valorant",
+    "leaks",
+    "glossary",
+    "player",
+    "esports",
+    "teams",
+    "matches",
+    "streamers",
+    "search",
+    "about",
+    "contact",
+    "privacy"
+  ],
+  "dataFiles": {
+    "buildsData.ts": {
+      "sha256": "0c0aa9b0eb48fea647a49c19cda357a2769ca8f2757f6f16767a593322f49110",
+      "counts": {
+        "MOBA_BUILDS": 11,
+        "PRO_TRICKS": 6
+      }
+    },
+    "cdn.ts": {
+      "sha256": "5e22dcae29b35740f74224cd705ef92562acf4ce7fa13bbb07e845af139a37c4",
+      "counts": {}
+    },
+    "championLiveData.ts": {
+      "sha256": "66b1f80bf401a472c6d6b05b0b385484ccb5ec2f22f2fb80935b8a43143b88ff",
+      "counts": {
+        "CHAMPION_DATA_META": 3,
+        "LOL_CHAMPION_DATA": 173,
+        "WR_CHAMPION_DATA": 143
+      }
+    },
+    "championStatsData.ts": {
+      "sha256": "ff9061483cad79fdcd194f0b7cc73ca39f1171bbac69a085c64d776d3b265bf4",
+      "counts": {
+        "__importError": "Cannot find module 'C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\patchHistoryData' imported from C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\championStatsData.ts"
+      }
+    },
+    "creatorsData.ts": {
+      "sha256": "31444f6246e7fa9e05e3e535e1756949f15c40ed44389b96976475dfa7c78290",
+      "counts": {
+        "__importError": "Cannot find module 'C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\menaCrests' imported from C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\creatorsData.ts"
+      }
+    },
+    "crestAccent.ts": {
+      "sha256": "586a1701c7f3867ba6bd217107363aca1208848a54ffe34745e795bf5cb4a92a",
+      "counts": {
+        "__importError": "Cannot find module 'C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\teamAccents' imported from C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\crestAccent.ts"
+      }
+    },
+    "glossary.ts": {
+      "sha256": "9bdcf495ffc707a1ba121a0ce8a067267d5e8dc4154ee07fbe6b1267ba37382d",
+      "counts": {
+        "GLOSSARY": 43,
+        "GLOSSARY_CATEGORIES": 6
+      }
+    },
+    "historicTeams.ts": {
+      "sha256": "1677ec08e355e9b5a9bad65c9cbf3b540cca5da2c9a5c580a02a2a26cb9b262f",
+      "counts": {}
+    },
+    "itemDescriptionsAr.ts": {
+      "sha256": "b039832a25609511007f05d4e6ae9d2dabc19ae4e499ce70feb0d30020555ed3",
+      "counts": {
+        "LOL_ITEMS_AR": 235,
+        "WR_ITEMS_AR": 177
+      }
+    },
+    "leaksData.ts": {
+      "sha256": "88ebf0beb995ba630dce9067dbd1cb48255c33a71ff4417b210835863606b791",
+      "counts": {
+        "LEAKS_DATA": 4
+      }
+    },
+    "patchHistoryData.ts": {
+      "sha256": "9f15877d5ea9d49b42c97a61c5ae2c83b9d0dbf361a9390ffbbcece06913e92d",
+      "counts": {
+        "__importError": "Cannot find module 'C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\wildRiftImages' imported from C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\patchHistoryData.ts"
+      }
+    },
+    "spellsData.ts": {
+      "sha256": "969c06bd3e526a004fe9a69ac144f2cc558a43b54e1d390d7de29d0a27044730",
+      "counts": {
+        "SUMMONER_SPELLS_INFO": 9
+      }
+    },
+    "teamAccents.ts": {
+      "sha256": "405638c8e7b077087d742ce0b8f2fd0c527744bbeaf5d7b95b3e48db6673f30e",
+      "counts": {}
+    },
+    "teamCrests.ts": {
+      "sha256": "9dea62c02067c4b71de5fcfc6d2fc45e5013268221e23d67892a29f9dc3a96ea",
+      "counts": {
+        "TEAM_CREST_URLS": 22
+      }
+    },
+    "tournamentApiMap.ts": {
+      "sha256": "eb4997bb92fdcfc4206aba9891e2521c40a844a0524ed0b4577b2a3003174360",
+      "counts": {
+        "TOURNAMENT_API_MAP": 18
+      }
+    },
+    "tournamentsData.ts": {
+      "sha256": "4904d7b6b3613b35f4c303c92994bdd04eab9d6762ed21664145d7b0c94143b8",
+      "counts": {
+        "TOURNAMENTS_DATA": 51
+      }
+    },
+    "valorantData.ts": {
+      "sha256": "439f867097ac43d5dca12f36e42b720565ce129f3f1370732429247677b3827b",
+      "counts": {
+        "__importError": "Cannot find module 'C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\valorantPortraits' imported from C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\valorantData.ts"
+      }
+    },
+    "videoGuidesData.ts": {
+      "sha256": "8052ef167d8001e83fd889c8d19eea28a23e8a9db920d361ab694b29dfe97029",
+      "counts": {
+        "CHAMPION_LORE_VIDEOS": 17,
+        "CHAMPION_VIDEOS": 9,
+        "VALORANT_VIDEOS": 4
+      }
+    },
+    "wildRiftAbilities.ts": {
+      "sha256": "7e20a7db0aa9c2ee9a939f30c017d77e68a1ab19859f7c223549c3eb7b46cb37",
+      "counts": {
+        "WILD_RIFT_PROFILES": 11
+      }
+    },
+    "wildRiftAllItems.ts": {
+      "sha256": "5e93ab7e2970dfa12b1499e6c59a70c76cbffc1b30a49a53649defdfad8a1474",
+      "counts": {
+        "__importError": "Cannot find module 'C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\wildRiftItemsPart1' imported from C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\wildRiftAllItems.ts"
+      }
+    },
+    "wildRiftImages.ts": {
+      "sha256": "e3b57b7ef5abb9ba3eafae55dda46e835113d12db79c2f0c51cdf75299958ba2",
+      "counts": {
+        "WILD_RIFT_IMAGES": 144
+      }
+    },
+    "wildRiftItems.ts": {
+      "sha256": "93078ae3968565dfdc9653c85b8ffd052f4014fb6bbef490e1aa84566688a911",
+      "counts": {
+        "__importError": "Cannot find module 'C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\championLiveData' imported from C:\\Users\\IBN DEV\\.gemini\\antigravity\\scratch\\horus-gg\\src\\data\\wildRiftItems.ts"
+      }
+    },
+    "wildRiftItemsPart1.ts": {
+      "sha256": "32595bd2477b56560cad44d6fb904cc9070dd973e825bf3d68faf7218f0569ce",
+      "counts": {
+        "WILD_RIFT_PART1": 88
+      }
+    },
+    "wildRiftItemsPart2.ts": {
+      "sha256": "ead8397d5702fa147857c556917d118a065528a6ca3cf55381d90c8a75fbfa76",
+      "counts": {
+        "WILD_RIFT_PART2": 89
+      }
+    }
+  }
+}

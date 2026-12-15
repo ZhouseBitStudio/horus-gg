@@ -15,5 +15,29 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PUSH_SUBS",
+      "id": "4a421f17cad8465e94bb9086462778f4"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "horus_db",
+      "database_id": "9c855fb9-54f4-4522-ba1a-88545c56595f"
+    }
+  ],
+  "vars": {
+    "VAPID_PUBLIC_KEY": "BIG913_Bw2cadCsdVoIKQOTq7GcBsSIoEdWjVOzwz0z2oro3BrmTeQfyECWuO39JZ1kjMCHFGJ3dba62gBE7ROQ"
+  },
+  "triggers": {
+    "crons": [
+      "*/2 * * * *"
+    ]
   }
 }

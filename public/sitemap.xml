@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://horus-gg.horusgg.workers.dev/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/wild-rift/all</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/lol-pc/all</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/items/wild-rift</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/items/lol-pc</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/esports/tournaments/all</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/esports/teams/all</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/esports/matches/all</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/streamers/all</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/leaks</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/glossary</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/privacy</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>

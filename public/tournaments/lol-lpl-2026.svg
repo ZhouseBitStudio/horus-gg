@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="8" fill="#141821" stroke="#262D3D" stroke-width="2"/>
+  <path d="M12 14h40v22c0 12-20 18-20 18S12 48 12 36V14z" fill="#1A1F2A" stroke="#C89B3C" stroke-width="2"/>
+  <text x="32" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="13" fill="#C89B3C">LPLCH</text>
+</svg>

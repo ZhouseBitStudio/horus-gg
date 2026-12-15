@@ -178,7 +178,7 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
     dates: '2027-01-15 → 2027-03-14',
     // The 2027 Winter split has no curated results page yet. Keep the link on
     // the tournament hub instead of opening the unrelated 2026 season record.
-    url: '#/esports/tournaments/lol-pc',
+    url: '/esports/tournaments/lol-pc',
   },
   {
     id: 'lol-worlds-2026',
@@ -187,7 +187,7 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
     title: 'League of Legends World Championship (Worlds 2026)',
     dates: '2026-10-15 → 2026-11-14',
     prize: 'US$5,000,000',
-    url: '#/esports/tournaments/lol-pc/lol-worlds-2026',
+    url: '/esports/tournaments/lol-pc/lol-worlds-2026',
   },
   {
     id: 'val-champions-2026',
@@ -195,7 +195,7 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
     status: 'completed',
     title: 'VALORANT Champions 2026 (Shanghai)',
     dates: '2026-09-24 → 2026-10-18',
-    url: '#/esports/tournaments/valorant/val-champions-2026',
+    url: '/esports/tournaments/valorant/val-champions-2026',
   },
   {
     id: 'wr-super-2026',
@@ -203,7 +203,7 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
     status: 'completed',
     title: 'Wild Rift Super League (WRL) 2025–2026',
     dates: '2026-02-01 → 2026-08-30',
-    url: '#/esports/tournaments/wild-rift/wr-super-2026',
+    url: '/esports/tournaments/wild-rift/wr-super-2026',
   },
 ];
 
@@ -317,7 +317,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
           score2: String(m.score2),
           winnerIndex: m.winnerIndex,
           timeLabel: m.timeCairo ? `${m.date} ${m.timeCairo} EET` : m.date,
-          url: `#/esports/tournaments/${t.game}/${t.id}`,
+          url: `/esports/tournaments/${t.game}/${t.id}`,
         });
       }
     } else if (t.runnerUp) {
@@ -335,7 +335,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
         score2: firstScore ? firstScore.split('-')[1]?.trim() : undefined,
         winnerIndex: 1,
         timeLabel: t.year,
-        url: `#/esports/tournaments/${t.game}/${t.id}`,
+        url: `/esports/tournaments/${t.game}/${t.id}`,
       });
     }
   }
@@ -448,9 +448,9 @@ export async function fetchKickLiveStreams(
 
 export async function fetchAllLolChampions(
   version: string,
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<DDragonChampionSummary[]> {
-  const locale = lang === 'ar' ? 'ar_AE' : 'en_US';
+  const locale = lang !== 'en' ? 'ar_AE' : 'en_US';
   try {
     const res = await fetch(
       `https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/champion.json`
@@ -466,9 +466,9 @@ export async function fetchAllLolChampions(
 export async function fetchChampionDetail(
   version: string,
   championId: string,
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<DDragonChampionDetail | null> {
-  const locale = lang === 'ar' ? 'ar_AE' : 'en_US';
+  const locale = lang !== 'en' ? 'ar_AE' : 'en_US';
   try {
     const res = await fetch(
       `https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/champion/${championId}.json`
@@ -490,9 +490,9 @@ const ARABIC_ITEM_NAME_FIXES: Record<string, string> = {
 
 export async function fetchAllItems(
   version: string,
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<Record<string, DDragonItemInfo>> {
-  const locale = lang === 'ar' ? 'ar_AE' : 'en_US';
+  const locale = lang !== 'en' ? 'ar_AE' : 'en_US';
   try {
     const res = await fetch(
       `https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/item.json`
@@ -500,7 +500,7 @@ export async function fetchAllItems(
     if (!res.ok) return {};
     const json = await res.json();
     const data = (json.data || {}) as Record<string, DDragonItemInfo>;
-    if (lang === 'ar') {
+    if (lang !== 'en') {
       for (const item of Object.values(data)) {
         if (item?.name && ARABIC_ITEM_NAME_FIXES[item.name]) {
           item.name = ARABIC_ITEM_NAME_FIXES[item.name];
@@ -515,9 +515,9 @@ export async function fetchAllItems(
 
 export async function fetchAllRunes(
   version: string,
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<DDragonRuneTree[]> {
-  const locale = lang === 'ar' ? 'ar_AE' : 'en_US';
+  const locale = lang !== 'en' ? 'ar_AE' : 'en_US';
   try {
     const res = await fetch(
       `https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/runesReforged.json`
@@ -535,9 +535,9 @@ export function getDDragonRuneIcon(iconPath: string): string {
 
 export async function fetchAllSummonerSpells(
   version: string,
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<DDragonSummonerSpell[]> {
-  const locale = lang === 'ar' ? 'ar_AE' : 'en_US';
+  const locale = lang !== 'en' ? 'ar_AE' : 'en_US';
   try {
     const res = await fetch(
       `https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/summoner.json`
@@ -551,9 +551,9 @@ export async function fetchAllSummonerSpells(
 }
 
 export async function fetchAllValorantAgents(
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<ValorantApiAgent[]> {
-  const locale = lang === 'ar' ? 'ar-AE' : 'en-US';
+  const locale = lang !== 'en' ? 'ar-AE' : 'en-US';
   try {
     const res = await fetch(
       `https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=${locale}`
@@ -631,9 +631,9 @@ export interface ValorantApiMap {
 }
 
 export async function fetchValorantWeapons(
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<ValorantApiWeapon[]> {
-  const locale = lang === 'ar' ? 'ar-AE' : 'en-US';
+  const locale = lang !== 'en' ? 'ar-AE' : 'en-US';
   try {
     const res = await fetch(`https://valorant-api.com/v1/weapons?language=${locale}`);
     if (!res.ok) return [];
@@ -645,9 +645,9 @@ export async function fetchValorantWeapons(
 }
 
 export async function fetchValorantMaps(
-  lang: 'ar' | 'en' = 'ar'
+  lang: 'ar' | 'en' | 'eg' = 'ar'
 ): Promise<ValorantApiMap[]> {
-  const locale = lang === 'ar' ? 'ar-AE' : 'en-US';
+  const locale = lang !== 'en' ? 'ar-AE' : 'en-US';
   try {
     const res = await fetch(`https://valorant-api.com/v1/maps?language=${locale}`);
     if (!res.ok) return [];

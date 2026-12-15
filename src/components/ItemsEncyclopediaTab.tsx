@@ -1,33 +1,38 @@
 import React, { useMemo, useState } from 'react';
+import { navigateRoute } from '../utils/navigation';
 import { ArrowLeft, ArrowRight, ChevronDown, Coins, GitBranch, LayoutGrid, List, Search, Users, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
-import { WILD_RIFT_ITEMS_DB, type WildRiftItemMeta } from '../data/wildRiftItems';
+import { WILD_RIFT_ITEMS_DB, WR_ITEM_AR_NAMES, type WildRiftItemMeta } from '../data/wildRiftItems';
 import { WILD_RIFT_ALL_ITEMS } from '../data/wildRiftAllItems';
 import { LOL_ITEMS_AR, WR_ITEMS_AR } from '../data/itemDescriptionsAr';
+import { getItemProTip } from '../data/itemProTips';
 import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
+import { DragScrollRow } from './DragScrollRow';
 import { BrandMark } from './GameBrandIcon';
 
 // --- Item description rendering -------------------------------------------
 // Values are coloured the way the game's own tooltips colour them: one colour
 // per stat or damage type, so a stat block reads at a glance.
 const STAT_COLORS: Array<[RegExp, string]> = [
-  [/قوة المهارات/, '#7dd3fc'],
-  [/ضرر هجوم/, '#fbbf24'],
-  [/سرعة الهجوم/, '#fb923c'],
-  [/الضربة الحرجة/, '#f87171'],
-  [/صحة/, '#4ade80'],
-  [/مانا/, '#60a5fa'],
-  [/دروع/, '#facc15'],
-  [/مقاومة سحر/, '#c084fc'],
-  [/تسريع المهارات/, '#2dd4bf'],
-  [/سرعة الحركة/, '#a3e635'],
-  [/سرقة الحياة|الامتصاص الشامل/, '#fb7185'],
-  [/الصلابة|مقاومة الإبطاء/, '#94a3b8'],
-  [/فتك|اختراق/, '#f59e0b'],
-  [/علاج|دروع/, '#34d399'],
-  [/ذهب/, '#fcd34d'],
+  [/القوى السحرية|قوة المهارات|ability power|\bap\b/i, '#c084fc'],
+  [/اختراق السحر|magic pen/i, '#a78bfa'],
+  [/مقاومة السحر|مقاومة سحر|magic resist/i, '#0284c7'],
+  [/ضرر الهجوم|ضرر هجوم|attack damage|\bad\b/i, '#fb923c'],
+  [/اختراق الدروع|اختراق دروع|فتك|armor pen|lethality/i, '#f97316'],
+  [/سرعة الهجوم|attack speed/i, '#fbbf24'],
+  [/الضربة الحرجة|ضربة حرجة|crit/i, '#f87171'],
+  [/الصحة|صحة|health|\bhp\b/i, '#4ade80'],
+  [/استعادة المانا|استعادة مانا|mana regen/i, '#7dd3fc'],
+  [/المانا|مانا|mana/i, '#60a5fa'],
+  [/الدروع|دروع|armor/i, '#facc15'],
+  [/تسريع المهارات|تسارع|ability haste/i, '#2dd4bf'],
+  [/سرعة الحركة|move(?:ment)? speed/i, '#a3e635'],
+  [/سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, '#fb7185'],
+  [/الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, '#94a3b8'],
+  [/علاج|درع|heal|shield/i, '#34d399'],
+  [/ذهب|gold/i, '#fcd34d'],
 ];
 
 function statColor(label: string): string {
@@ -37,9 +42,35 @@ function statColor(label: string): string {
   return 'var(--text-primary)';
 }
 
-function splitStatChip(chip: string): { value: string; label: string } {
+function normalizeStatLabel(raw: string, lang: Lang): string {
+  const s = raw.trim();
+  if (lang === 'en') return s;
+  const low = s.toLowerCase();
+  if (/ability power|قوة المهارات|قوى سحرية|\bap\b/.test(low)) return 'القوى السحرية';
+  if (/magic pen|اختراق السحر|اختراق سحر/.test(low)) return 'اختراق السحر';
+  if (/magic resist|مقاومة السحر|مقاومة سحر/.test(low)) return 'مقاومة السحر';
+  if (/armor pen|lethality|اختراق الدروع|اختراق دروع|فتك/.test(low)) return 'اختراق الدروع';
+  if (/attack damage|ضرر الهجوم|ضرر هجوم|\bad\b/.test(low)) return 'ضرر الهجوم';
+  if (/attack speed|سرعة الهجوم/.test(low)) return 'سرعة الهجوم';
+  if (/crit|الضربة الحرجة|ضربة حرجة/.test(low)) return 'الضربة الحرجة';
+  if (/health regen|استعادة الصحة/.test(low)) return 'استعادة الصحة';
+  if (/health|\bhp\b|الصحة|صحة/.test(low)) return 'الصحة';
+  if (/mana regen|استعادة المانا|استعادة مانا/.test(low)) return 'استعادة المانا';
+  if (/mana|المانا|مانا/.test(low)) return 'المانا';
+  if (/armor|الدروع|دروع/.test(low)) return 'الدروع';
+  if (/ability haste|تسريع المهارات|تسارع/.test(low)) return 'تسريع المهارات';
+  if (/move|سرعة الحركة/.test(low)) return 'سرعة الحركة';
+  if (/omnivamp|الامتصاص الشامل/.test(low)) return 'الامتصاص الشامل';
+  if (/life ?steal|سرقة الحياة/.test(low)) return 'سرقة الحياة';
+  if (/heal and shield|قوة العلاج والدرع/.test(low)) return 'قوة العلاج والدرع';
+  if (/tenacity|الصلابة/.test(low)) return 'الصلابة';
+  return s;
+}
+
+function splitStatChip(chip: string, lang: Lang = 'ar'): { value: string; label: string } {
   const m = chip.match(/^([+\-]?[\d.,]+%?)\s+(.*)$/);
-  return m ? { value: m[1], label: m[2] } : { value: '', label: chip };
+  if (!m) return { value: '', label: normalizeStatLabel(chip, lang) };
+  return { value: m[1], label: normalizeStatLabel(m[2], lang) };
 }
 
 // A description is one entry per passive ("النحت: ... الحماس: ..."), so split it
@@ -96,8 +127,8 @@ function RichText({ text }: { text: string }) {
       const before = text.slice(Math.max(0, m.index - 70), m.index);
       let color = near ? DAMAGE_COLORS[near] : '#e2e8f0';
       if (!near) {
-        if (/قوة المهارات|سحري/.test(before)) color = DAMAGE_COLORS.magic;
-        else if (/ضرر هجوم|فيزيائي/.test(before)) color = DAMAGE_COLORS.phys;
+        if (/القوى السحرية|قوة المهارات|سحري/.test(before)) color = DAMAGE_COLORS.magic;
+        else if (/ضرر الهجوم|ضرر هجوم|فيزيائي/.test(before)) color = DAMAGE_COLORS.phys;
         else if (/علاج|يعالج|تعالج|معاودة/.test(before)) color = '#4ade80';
         else if (/درع|تدريع|الدروع/.test(before)) color = '#93c5fd';
         else if (/ذهب/.test(before)) color = '#fcd34d';
@@ -363,6 +394,68 @@ function getBestForMeta(tags: string[], name: string, stats: string[] = []): {
   };
 }
 
+function getItemCardStyle(it: UnifiedItem, lang: Lang) {
+  const joined = `${it.tags.join(' ')} ${it.stats.join(' ')} ${it.name}`.toLowerCase();
+  const isBoot =
+    it.tags.includes('Boots') ||
+    /\b(boots|greaves|steelcaps|treads|lucidity|shoes|crushers|advance|swiftmarch|zephyr|synchronized soles|symbiotic soles)\b/i.test(it.name);
+  const isSupport =
+    !isBoot &&
+    (it.tags.includes('GoldPer') ||
+      /قوة العلاج والدرع|heal and shield power|ardent|flowing water|mikael|redemption|imperial mandate|moonstone|shurelya|dawncore|echoes of helia|harmonic echo|dream maker|bloodsong|celestial opposition|solstice sleigh|zaz'zak|black mist scythe|bulwark of the mountain|relic shield|spectral sickle|ancient coin|knight's vow|locket of the iron|diadem of songs|yordle trap|world atlas|runic compass|bounty of worlds/i.test(joined));
+  const isMagic =
+    !isBoot &&
+    !isSupport &&
+    (it.tags.includes('SpellDamage') || /القوى السحرية|قوة المهارات|ability power|\bap\b|magic pen|اختراق السحر/.test(joined));
+  const isPhysical =
+    !isBoot &&
+    !isSupport &&
+    !isMagic &&
+    (it.tags.some((t) => ['Damage', 'CriticalStrike', 'AttackSpeed', 'ArmorPenetration', 'LifeSteal'].includes(t)) ||
+      /ضرر الهجوم|ضرر هجوم|attack damage|سرعة الهجوم|attack speed|ضربة حرجة|crit|اختراق الدروع|armor pen|lethality|سرقة الحياة|life steal/.test(joined));
+
+  const cat: 'ad' | 'ap' | 'tank' | 'support' | 'boots' = isBoot
+    ? 'boots'
+    : isSupport
+    ? 'support'
+    : isMagic
+    ? 'ap'
+    : isPhysical
+    ? 'ad'
+    : 'tank';
+
+  const tagMap = {
+    ad: { labelAr: 'Physical • هجوم', labelEn: 'Physical • AD', color: '#fb923c' },
+    ap: { labelAr: 'Magic • سحر', labelEn: 'Magic • AP', color: '#c084fc' },
+    tank: { labelAr: 'Defense • دفاع', labelEn: 'Defense • Tank', color: '#4ade80' },
+    support: { labelAr: 'Support • دعم', labelEn: 'Support • Utility', color: '#0284c7' },
+    boots: { labelAr: 'Boots • أحذية', labelEn: 'Boots • Speed', color: '#94a3b8' },
+  };
+  const badge = tagMap[cat];
+  const coloredStats = it.stats.slice(0, 3).map((st) => {
+    const { value, label } = splitStatChip(st, lang);
+    const color = statColor(label);
+    return {
+      text: value ? `${value} ${label}` : label,
+      color,
+    };
+  });
+  const statSummary = it.stats
+    .slice(0, 3)
+    .map((st) => splitStatChip(st, lang).label)
+    .filter((v, i, a) => Boolean(v) && a.indexOf(v) === i)
+    .join(' + ');
+  const passiveFirst = (it.passive || '').replace(/\s+/g, ' ').split(/[.،•]/)[0].trim();
+  const shortSummary =
+    statSummary && passiveFirst && passiveFirst.length <= 75
+      ? `${statSummary} — ${passiveFirst}`
+      : statSummary || passiveFirst;
+
+  const tip = getItemProTip(it.name, lang, it.bestFor, it.from.length, it.into.length, it.id);
+
+  return { badge, coloredStats, shortSummary, tip };
+}
+
 export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   game,
   lang,
@@ -382,6 +475,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
   const [fullTree, setFullTree] = useState<boolean>(false);
+  const scrollBeforeItemRef = React.useRef<number>(0);
+  const prevInitialItemKeyRef = React.useRef<string | undefined>(initialItemKey);
 
   React.useEffect(() => {
     if (resetNonce > 0 && !initialItemKey) {
@@ -389,13 +484,28 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     }
   }, [resetNonce, initialItemKey]);
 
+  React.useLayoutEffect(() => {
+    const prev = prevInitialItemKeyRef.current;
+    prevInitialItemKeyRef.current = initialItemKey;
+    if (prev && !initialItemKey && scrollBeforeItemRef.current > 0) {
+      const targetY = scrollBeforeItemRef.current;
+      window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      });
+    }
+  }, [initialItemKey]);
+
   const navigateToItem = (item: UnifiedItem) => {
+    if (!initialItemKey) {
+      scrollBeforeItemRef.current = window.scrollY;
+    }
     if (onNavigateItem) {
       onNavigateItem(item.id);
     } else {
-      window.location.hash = `#/items/${game}/${encodeURIComponent(item.id)}`;
+      navigateRoute(`/items/${game}/${encodeURIComponent(item.id)}`);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const openItem = (item: UnifiedItem, _pushHistory = false) => {
@@ -408,7 +518,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     } else if (onNavigateItem) {
       onNavigateItem(null);
     } else {
-      window.location.hash = `#/items/${game}`;
+      navigateRoute(`/items/${game}`);
     }
   };
 
@@ -416,7 +526,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     if (onNavigateItem) {
       onNavigateItem(null);
     } else {
-      window.location.hash = `#/items/${game}`;
+      navigateRoute(`/items/${game}`);
     }
   };
 
@@ -436,11 +546,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         map.set(it.id, {
           id: it.id,
           name: it.name,
-          nameAr: matched?.nameAr,
+          nameAr: WR_ITEM_AR_NAMES[it.id] || matched?.nameAr,
           gold: it.gold,
           tags: it.stats,
-          stats: lang === 'ar' && ar ? ar.statsAr : it.stats,
-          passive: lang === 'ar' && ar ? ar.descAr : it.passive,
+          stats: lang !== 'en' && ar ? ar.statsAr : it.stats,
+          passive: lang !== 'en' && ar ? ar.descAr : it.passive,
           iconUrl: it.iconUrl,
           bestFor: it.bestFor,
           from: it.from || [],
@@ -458,8 +568,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             nameAr: m.nameAr,
             gold: m.gold,
             tags: m.statsEn,
-            stats: lang === 'ar' ? (arDb ? arDb.statsAr : m.statsAr) : m.statsEn,
-            passive: lang === 'ar' ? (arDb ? arDb.descAr : m.passiveAr) : m.passiveEn,
+            stats: lang !== 'en' ? (arDb ? arDb.statsAr : m.statsAr) : m.statsEn,
+            passive: lang !== 'en' ? (arDb ? arDb.descAr : m.passiveAr) : m.passiveEn,
             iconUrl: getItemIcon(m.id, liveVersion) || undefined,
             from: [],
             into: [],
@@ -488,7 +598,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       });
       Object.entries(allItems).forEach(([id, it]) => {
         const parsed = parseDDragonStats(it.description || '');
-        const ar = lang === 'ar' ? LOL_ITEMS_AR[id] : undefined;
+        const ar = lang !== 'en' ? LOL_ITEMS_AR[id] : undefined;
         map.set(id, {
           id,
           name: it.name,
@@ -642,17 +752,17 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     setVisibleCount(48);
   }, [q, game, itemCatFilter, itemSort]);
 
-  const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
+  const BackIcon = lang !== 'en' ? ArrowRight : ArrowLeft;
 
   if (initialItemKey) {
     if (!selectedItem) {
       return (
         <div className="riot-card p-8 sm:p-12 text-center space-y-4">
           <div className="text-lg font-black">
-            {lang === 'ar' ? 'لم يتم العثور على هذه الأداة' : 'Item not found'}
+            {lang !== 'en' ? 'لم يتم العثور على هذه الأداة' : 'Item not found'}
           </div>
           <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar'
+            {lang !== 'en'
               ? 'قد تكون الأداة تابعة للعبة أخرى أو تم تعديل اسمها في التحديث الجديد.'
               : 'This item may belong to the other game or was updated in the latest patch.'}
           </p>
@@ -663,14 +773,14 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
             >
               <BackIcon className="w-4 h-4" />
-              <span>{lang === 'ar' ? 'رجوع' : 'Back'}</span>
+              <span>{lang !== 'en' ? 'رجوع' : 'Back'}</span>
             </button>
             <button
               onClick={goAllItems}
               className="px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer"
               style={{ backgroundColor: accent, color: '#010a13' }}
             >
-              {lang === 'ar' ? 'عرض كل الأدوات' : 'View All Items'}
+              {lang !== 'en' ? 'عرض كل الأدوات' : 'View All Items'}
             </button>
           </div>
         </div>
@@ -689,7 +799,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
           >
             <BackIcon className="w-4 h-4" />
-            <span>{lang === 'ar' ? 'رجوع' : 'Back'}</span>
+            <span>{lang !== 'en' ? 'رجوع' : 'Back'}</span>
           </button>
 
           <button
@@ -699,7 +809,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           >
             <LayoutGrid className="w-3.5 h-3.5" />
             <span>
-              {lang === 'ar'
+              {lang !== 'en'
                 ? game === 'wild-rift' ? 'كل أدوات وايلد ريفت' : 'كل أدوات لول بي سي'
                 : game === 'wild-rift' ? 'All Wild Rift Items' : 'All LoL PC Items'}
             </span>
@@ -733,7 +843,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider"
                   style={{ backgroundColor: `${accent}1f`, color: accent }}
                 >
-                  {lang === 'ar'
+                  {lang !== 'en'
                     ? game === 'wild-rift' ? 'أداة وايلد ريفت' : 'أداة لول بي سي'
                     : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
                 </span>
@@ -749,9 +859,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-black leading-snug">
-                {lang === 'ar' && selectedItem.nameAr ? selectedItem.nameAr : selectedItem.name}
+                {lang !== 'en' && selectedItem.nameAr ? selectedItem.nameAr : selectedItem.name}
               </h1>
-              {lang === 'ar' && selectedItem.nameAr && (
+              {lang !== 'en' && selectedItem.nameAr && (
                 <div className="text-[11px] sm:text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
                   {selectedItem.name}
                 </div>
@@ -763,11 +873,12 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           {selectedItem.stats.length > 0 && (
             <div className="space-y-3">
               <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'الخصائص' : 'Stats'}
+                {lang !== 'en' ? 'الخصائص' : 'Stats'}
               </div>
               <div className="ui-card overflow-hidden max-w-md">
                 {selectedItem.stats.map((st, idx) => {
-                  const { value, label } = splitStatChip(st);
+                  const { value, label } = splitStatChip(st, lang);
+                  const c = statColor(label);
                   return (
                     <div
                       key={idx}
@@ -776,7 +887,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     >
                       <span
                         className="text-[11px] sm:text-xs font-bold leading-tight"
-                        style={{ color: 'var(--text-secondary)' }}
+                        style={{ color: c }}
                       >
                         {label}
                       </span>
@@ -784,7 +895,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         <span
                           dir="ltr"
                           className="text-sm font-black tabular-nums shrink-0"
-                          style={{ color: statColor(label) }}
+                          style={{ color: c }}
                         >
                           {value}
                         </span>
@@ -796,10 +907,47 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </div>
           )}
 
+          {/* Prominent Pro Tip inside item details */}
+          <div
+            className="p-4 sm:p-5 rounded-2xl border space-y-2.5"
+            style={{
+              borderColor: 'color-mix(in srgb, var(--brand-gold) 45%, transparent)',
+              backgroundColor: 'color-mix(in srgb, var(--brand-gold) 8%, var(--bg-muted))',
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs sm:text-sm font-black" style={{ color: 'var(--brand-gold)' }}>
+                {lang !== 'en' ? 'تريكة الأداة — متى تشتريها؟' : 'Pro Tip — When & Why to Buy'}
+              </span>
+              <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en' ? rec.rolesAr : rec.rolesEn}
+              </span>
+            </div>
+            <p className="text-sm leading-relaxed font-semibold" style={{ color: 'var(--text-primary)' }}>
+              {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
+            </p>
+            {rec.champs.length > 0 && rec.champs[0] !== 'All Champions' && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                  {lang !== 'en' ? 'ممتازة مع:' : 'Best on:'}
+                </span>
+                {rec.champs.map((ch) => (
+                  <span
+                    key={ch}
+                    className="px-2 py-0.5 rounded-full text-[11px] font-bold border"
+                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                  >
+                    {ch}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* What it does: one block per passive, so long items stay readable */}
           <div className="space-y-3">
             <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? 'بتعمل إيه الأداة دي؟' : 'Item Effect & Passive'}
+              {lang !== 'en' ? 'بتعمل إيه الأداة دي؟' : 'Item Effect & Passive'}
             </div>
             <div>
               <div className="space-y-4 max-w-[68ch]">
@@ -809,10 +957,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                       {
                         name: '',
                         text: selectedItem.stats.length > 0
-                          ? lang === 'ar'
+                          ? lang !== 'en'
                             ? `أداة أساسية تمنح: ${selectedItem.stats.join(' • ')}`
                             : `Component item granting: ${selectedItem.stats.join(' • ')}`
-                          : lang === 'ar'
+                          : lang !== 'en'
                           ? 'أداة أساسية لرفع القوة القتالية.'
                           : 'Core combat item.',
                       },
@@ -845,13 +993,13 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             >
               <div className="text-xs font-extrabold uppercase flex items-center gap-1.5" style={{ color: accent }}>
                 <GitBranch className="w-4 h-4" />
-                <span>{lang === 'ar' ? 'المكونات والتطويرات' : 'Components & Upgrades'}</span>
+                <span>{lang !== 'en' ? 'المكونات والتطويرات' : 'Components & Upgrades'}</span>
               </div>
 
               {selectedItem.into.length > 0 && (
                 <div className="space-y-2 pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                   <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                    {lang === 'ar' ? 'تتطور إلى:' : 'Builds Into:'}
+                    {lang !== 'en' ? 'تتطور إلى:' : 'Builds Into:'}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {selectedItem.into
@@ -868,7 +1016,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           <div className="text-start">
                             <div className="text-xs font-bold leading-tight">{up.nameAr || up.name}</div>
                             <div className="text-[10px] font-bold text-amber-400">
-                              {up.gold} {lang === 'ar' ? 'ذهب' : 'g'}
+                              {up.gold} {lang !== 'en' ? 'ذهب' : 'g'}
                               {up.stats[0] ? ` • ${up.stats[0]}` : ''}
                             </div>
                           </div>
@@ -892,9 +1040,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             onClick={() => (node.id !== selectedItem.id ? setInspectedComponent(node) : undefined)}
                             title={
                               node.id !== selectedItem.id
-                                ? lang === 'ar'
-                                  ? `اضغط لعرض تفاصيل ${node.nameAr || node.name}`
-                                  : `Click to preview ${node.name}`
+                                ? lang !== 'en'
+                                  ? `${node.nameAr || node.name}`
+                                  : node.name
                                 : undefined
                             }
                             className={`flex flex-col items-center gap-1 p-1.5 sm:p-2.5 rounded-xl transition-all ${
@@ -918,7 +1066,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                               {node.nameAr || node.name}
                             </bdi>
                             <span className="text-[10px] font-extrabold text-amber-400">
-                              {node.gold} {lang === 'ar' ? 'ذهب' : 'g'}
+                              {node.gold} {lang !== 'en' ? 'ذهب' : 'g'}
                             </span>
                             {node.stats[0] && (
                               <span className="hidden sm:block text-[9px] font-semibold max-w-[104px] truncate text-center" style={{ color: 'var(--text-secondary)' }}>
@@ -1002,7 +1150,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                   depth === 0 ? 'text-[11px]' : 'text-[10px]'
                                 }`}
                               >
-                                {node.gold} {lang === 'ar' ? 'ذهب' : 'g'}
+                                {node.gold} {lang !== 'en' ? 'ذهب' : 'g'}
                               </span>
                             </span>
                           </button>
@@ -1019,7 +1167,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                       <>
                         <div className="flex items-center justify-between gap-2">
                           <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-                            {lang === 'ar' ? 'بتتكون من:' : 'Builds From:'}
+                            {lang !== 'en' ? 'بتتكون من:' : 'Builds From:'}
                           </div>
                           {selectedItem.from.some((id) => (allItemsLookup.get(id)?.from.length ?? 0) > 0) && (
                             <button
@@ -1031,8 +1179,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${fullTree ? 'rotate-180' : ''}`} />
                               <span>
                                 {fullTree
-                                  ? lang === 'ar' ? 'عرض أقل' : 'Show less'
-                                  : lang === 'ar' ? 'عرض كل المستويات' : 'Show all levels'}
+                                  ? lang !== 'en' ? 'عرض أقل' : 'Show less'
+                                  : lang !== 'en' ? 'عرض كل المستويات' : 'Show all levels'}
                               </span>
                             </button>
                           )}
@@ -1058,19 +1206,19 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 )}
                                 <div>
                                   <div className="text-xs sm:text-sm font-black">
-                                    {lang === 'ar' && inspectedComponent.nameAr
+                                    {lang !== 'en' && inspectedComponent.nameAr
                                       ? `${inspectedComponent.nameAr} • ${inspectedComponent.name}`
                                       : inspectedComponent.name}
                                   </div>
                                   <div className="text-[11px] font-bold text-amber-400">
-                                    {inspectedComponent.gold} {lang === 'ar' ? 'ذهب' : 'Gold'}
+                                    {inspectedComponent.gold} {lang !== 'en' ? 'ذهب' : 'Gold'}
                                   </div>
                                 </div>
                               </div>
                               <button
                                 onClick={() => setInspectedComponent(null)}
                                 className="p-1.5 rounded-full hover:bg-white/10 cursor-pointer"
-                                title={lang === 'ar' ? 'إغلاق' : 'Close'}
+                                title={lang !== 'en' ? 'إغلاق' : 'Close'}
                               >
                                 <X className="w-4 h-4" />
                               </button>
@@ -1110,10 +1258,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           >
             <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: 'var(--brand-gold)' }}>
               <Users className="w-4 h-4" />
-              <span>{lang === 'ar' ? 'تنفع مع مين؟' : 'Best Used By'}</span>
+              <span>{lang !== 'en' ? 'تنفع مع مين؟' : 'Best Used By'}</span>
             </div>
             <div className="text-xs sm:text-sm font-bold">
-              {lang === 'ar' ? rec.rolesAr : selectedItem.bestFor || rec.rolesEn}
+              {lang !== 'en' ? rec.rolesAr : selectedItem.bestFor || rec.rolesEn}
             </div>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {rec.champs.map((ch) => (
@@ -1140,7 +1288,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               style={{ backgroundColor: accent, color: '#010a13' }}
             >
               <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-              <span>{lang === 'ar' ? 'فيديو شرح الأداة بالعربي' : 'Arabic Item Guide'}</span>
+              <span>{lang !== 'en' ? 'فيديو شرح الأداة بالعربي' : 'Arabic Item Guide'}</span>
             </a>
             <a
               href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
@@ -1152,7 +1300,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
             >
               <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-              <span>{lang === 'ar' ? 'شرح EN' : 'EN Guide'}</span>
+              <span>{lang !== 'en' ? 'شرح EN' : 'EN Guide'}</span>
             </a>
           </div>
         </div>
@@ -1181,7 +1329,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             type="text"
             value={localItemSearch}
             onChange={(e) => setLocalItemSearch(e.target.value)}
-            placeholder={lang === 'ar' ? 'ابحث عن أداة بالاسم...' : 'Search item by name...'}
+            placeholder={lang !== 'en' ? 'ابحث عن أداة بالاسم...' : 'Search item by name...'}
             className="w-full h-10 ps-10 pe-3 rounded-lg border text-[13px] outline-none transition-colors"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           />
@@ -1191,13 +1339,13 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           <SortDropdown
             value={itemSort}
             onChange={setItemSort}
-            label={lang === 'ar' ? 'ترتيب حسب:' : 'Sort by:'}
+            label={lang !== 'en' ? 'ترتيب حسب:' : 'Sort by:'}
             accent={accent}
             options={[
-              { value: 'gold-desc', label: lang === 'ar' ? 'الأغلى سعراً' : 'Highest Gold' },
-              { value: 'gold-asc', label: lang === 'ar' ? 'الأرخص سعراً' : 'Lowest Gold' },
-              { value: 'az', label: lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)' },
-              { value: 'za', label: lang === 'ar' ? 'الاسم (Z - A)' : 'Name (Z - A)' },
+              { value: 'gold-desc', label: lang !== 'en' ? 'الأغلى سعراً' : 'Highest Gold' },
+              { value: 'gold-asc', label: lang !== 'en' ? 'الأرخص سعراً' : 'Lowest Gold' },
+              { value: 'az', label: lang !== 'en' ? 'الاسم (A - Z)' : 'Name (A - Z)' },
+              { value: 'za', label: lang !== 'en' ? 'الاسم (Z - A)' : 'Name (Z - A)' },
             ]}
           />
 
@@ -1208,7 +1356,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              title={lang === 'ar' ? 'عرض شبكة' : 'Grid View'}
+              title={lang !== 'en' ? 'عرض شبكة' : 'Grid View'}
               aria-pressed={viewMode === 'grid'}
               className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
@@ -1221,7 +1369,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              title={lang === 'ar' ? 'عرض قائمة' : 'List View'}
+              title={lang !== 'en' ? 'عرض قائمة' : 'List View'}
               aria-pressed={viewMode === 'list'}
               className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
@@ -1235,9 +1383,12 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         </div>
       </div>
 
-      {/* Filter chips + meta line */}
+      {/* Esports Underline Category Tabs + meta line */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <DragScrollRow
+          className="flex items-center gap-4 sm:gap-5 border-b"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
           {[
             { id: 'all', ar: 'الكل', en: 'All' },
             ...(game === 'wild-rift' ? [{ id: 'Completed', ar: 'أدوات كاملة', en: 'Completed' }] : []),
@@ -1255,23 +1406,25 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   { id: 'Basic', ar: 'أدوات صغيرة وأساسية', en: 'Basic & Starter' },
                   { id: 'Consumable', ar: 'الجرعات والكاشفات', en: 'Potions & Wards' },
                 ]),
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setItemCatFilter(cat.id)}
-              aria-pressed={itemCatFilter === cat.id}
-              className="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer whitespace-nowrap transition-colors border"
-              style={{
-                backgroundColor: itemCatFilter === cat.id ? accent : 'transparent',
-                borderColor: itemCatFilter === cat.id ? accent : 'var(--border-subtle)',
-                color: itemCatFilter === cat.id ? '#010a13' : 'var(--text-secondary)',
-              }}
-            >
-              {lang === 'ar' ? cat.ar : cat.en}
-            </button>
-          ))}
-        </div>
+          ].map((cat) => {
+            const active = itemCatFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setItemCatFilter(cat.id)}
+                aria-pressed={active}
+                className="pb-2 text-xs font-extrabold cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[var(--text-primary)]"
+                style={{
+                  borderColor: active ? accent : 'transparent',
+                  color: active ? accent : 'var(--text-secondary)',
+                }}
+              >
+                {lang !== 'en' ? cat.ar : cat.en}
+              </button>
+            );
+          })}
+        </DragScrollRow>
 
         <div
           className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-semibold"
@@ -1279,46 +1432,87 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         >
           <span>
             <span style={{ color: 'var(--text-primary)' }}>{itemsList.length}</span>{' '}
-            {lang === 'ar' ? 'أداة' : 'items'}
+            {lang !== 'en' ? 'أداة' : 'items'}
           </span>
           <span style={{ color: 'var(--border-subtle)' }}>|</span>
           <span>
-            {lang === 'ar' ? 'مرتبة حسب: ' : 'Sorted by: '}
-            {sortLabels[itemSort] ? (lang === 'ar' ? sortLabels[itemSort].ar : sortLabels[itemSort].en) : ''}
+            {lang !== 'en' ? 'مرتبة حسب: ' : 'Sorted by: '}
+            {sortLabels[itemSort] ? (lang !== 'en' ? sortLabels[itemSort].ar : sortLabels[itemSort].en) : ''}
           </span>
         </div>
       </div>
 
       {/* Items Display: Grid or List View */}
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
-          {visibleItems.map((it) => (
-            <button
-              key={it.id}
-              onClick={() => openItem(it, false)}
-              className="cv-auto ui-card group min-h-[104px] sm:min-h-[112px] p-2 sm:p-2.5 flex flex-col items-center text-center gap-1.5 cursor-pointer transition-transform hover:-translate-y-0.5"
-            >
-              {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
-                <img
-                  src={it.iconUrl || getItemIcon(it.id, liveVersion)!}
-                  alt={it.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg"
-                />
-              )}
-              <div className="min-h-8 text-[11px] sm:text-xs font-bold leading-4 line-clamp-2">
-                {lang === 'ar' && it.nameAr ? it.nameAr : it.name}
-              </div>
-              <div
-                className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold mt-auto"
-                style={{ color: 'var(--brand-gold)' }}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {visibleItems.map((it) => {
+            const { badge, shortSummary, tip } = getItemCardStyle(it, lang);
+            const iconSrc = it.iconUrl || getItemIcon(it.id, liveVersion);
+            return (
+              <button
+                key={it.id}
+                type="button"
+                onClick={() => openItem(it, false)}
+                className="cv-auto rounded-md border-s-2 p-3 flex flex-col justify-between gap-2 text-start cursor-pointer transition-all hover:-translate-y-0.5 hover:bg-[var(--bg-elevated)]"
+                style={{ backgroundColor: 'var(--bg-surface)', borderInlineStartColor: badge.color }}
               >
-                <Coins className="w-3 h-3" />
-                <span>{it.gold}</span>
-              </div>
-            </button>
-          ))}
+                <div className="flex items-start gap-2.5">
+                  {iconSrc && (
+                    <img
+                      src={iconSrc}
+                      alt={it.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-10 h-10 rounded-md shrink-0 object-cover"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="text-sm font-black leading-tight truncate" style={{ color: 'var(--text-primary)' }} dir="ltr">
+                      {it.name}
+                    </div>
+                    {it.nameAr && it.nameAr !== it.name && (
+                      <div className="text-[11px] font-semibold truncate" style={{ color: 'var(--text-secondary)' }}>
+                        {it.nameAr}
+                      </div>
+                    )}
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <span
+                        className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-bold"
+                        style={{
+                          color: badge.color,
+                          backgroundColor: `${badge.color}18`,
+                        }}
+                      >
+                        {lang !== 'en' ? badge.labelAr : badge.labelEn}
+                      </span>
+                      {it.gold > 0 && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold" style={{ color: 'var(--brand-gold)' }}>
+                          <Coins className="w-3 h-3" />
+                          <span>{it.gold}</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {shortSummary && (
+                  <p className="text-[13px] leading-relaxed line-clamp-2" style={{ color: 'var(--text-primary)' }}>
+                    {shortSummary}
+                  </p>
+                )}
+
+                <div
+                  className="rounded-lg border px-2.5 py-1.5 text-xs leading-snug line-clamp-2"
+                  style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                >
+                  <span className="font-extrabold me-1" style={{ color: 'var(--brand-gold)' }}>
+                    {lang !== 'en' ? 'تريكة:' : 'Tip:'}
+                  </span>
+                  <span>{tip}</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       ) : (
         <div className="space-y-2">
@@ -1340,7 +1534,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 )}
                 <div className="min-w-0 space-y-1">
                   <div className="font-bold text-[13px] leading-tight">
-                    {lang === 'ar' && it.nameAr ? it.nameAr : it.name}
+                    {lang !== 'en' && it.nameAr ? it.nameAr : it.name}
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {it.stats.slice(0, 3).map((st, idx) => (
@@ -1375,7 +1569,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             className="min-h-[44px] px-6 rounded-lg border text-sm font-bold cursor-pointer transition-colors"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           >
-            {lang === 'ar'
+            {lang !== 'en'
               ? `عرض المزيد (${Math.min(visibleCount, itemsList.length)} من ${itemsList.length})`
               : `Show more (${Math.min(visibleCount, itemsList.length)} of ${itemsList.length})`}
           </button>

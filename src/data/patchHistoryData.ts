@@ -1,5 +1,5 @@
 import { WILD_RIFT_IMAGES } from './wildRiftImages';
-import { CHAMPION_DATA_META, LOL_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
+import { LOL_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
 
 // Exact official Wild Rift champion slugs pulled from wildrift.leagueoflegends.com/en-us/champions/
 export const WILD_RIFT_OFFICIAL_SLUGS = new Set<string>([
@@ -249,6 +249,32 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     addedEn: ['Added Voidgrubs & Voidmites', 'Summoner\'s Rift terrain overhaul', 'Smolder released in 14.3'],
     removedOrChangedAr: ['إزالة نظام الـ Mythic Items بالكامل', 'إزالة أيتمز زي Galeforce و Goredrinker و Duskblade', 'إزالة Stopwatch'],
     removedOrChangedEn: ['Removed Mythic Item tier completely', 'Removed Galeforce, Goredrinker, Duskblade, Stopwatch'],
+  },
+  {
+    id: 'wr-7-3h',
+    game: 'wild-rift',
+    patch: 'Patch 7.3h (Latest)',
+    date: 'Dec 9, 2026',
+    seasonAr: 'موسم 2026 (وايلد ريفت)',
+    seasonEn: 'Wild Rift 2026 Season',
+    headlineAr: 'تحديث التوازن 7.3h — تقوية 6 أبطال وإضعاف تعويذة Teleport',
+    headlineEn: 'Patch 7.3h Balance — 6 Champion Buffs & Teleport Nerf',
+    addedAr: [
+      'تقوية: Tryndamere و Fizz و Viego و Lulu و Tristana و Yunara',
+      'تكامل Rek\'Sai الكامل في الجنجل',
+    ],
+    addedEn: [
+      'Buffs: Tryndamere, Fizz, Viego, Lulu, Tristana & Yunara',
+      'Rek\'Sai integrated into jungle roster',
+    ],
+    removedOrChangedAr: [
+      'إضعاف تعويذة Teleport لتقليل الأمان المجاني في الـ Baron Lane',
+      'تغييرات شاملة لمتجر الرامي (Marksman) وضرر Smite المتدرج (7.3)',
+    ],
+    removedOrChangedEn: [
+      'Teleport spell nerfed to make early Baron lane trades more punishing',
+      'Marksman shop rework & scaling Smite burn (7.3 cycle)',
+    ],
   },
   {
     id: 'wr-7-3',
@@ -638,6 +664,48 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '2.4',
     inWildRift: true,
   },
+  Garen: { lolReleaseDate: 'Apr 27, 2010', lolReleasePatch: '1.0.0.83', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Ashe: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Ezreal: { lolReleaseDate: 'Mar 16, 2010', lolReleasePatch: '1.0.0.79', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Zed: { lolReleaseDate: 'Nov 13, 2012', lolReleasePatch: '1.0.0.151', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Akali: { lolReleaseDate: 'May 11, 2010', lolReleasePatch: '1.0.0.85', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0a', inWildRift: true },
+  Varus: { lolReleaseDate: 'May 8, 2012', lolReleasePatch: '1.0.0.139', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Malphite: { lolReleaseDate: 'Sep 2, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Orianna: { lolReleaseDate: 'Jun 1, 2011', lolReleasePatch: '1.0.0.119', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Fiora: { lolReleaseDate: 'Feb 29, 2012', lolReleasePatch: '1.0.0.135', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Jax: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Vayne: { lolReleaseDate: 'May 10, 2011', lolReleasePatch: '1.0.0.118', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Ziggs: { lolReleaseDate: 'Feb 1, 2012', lolReleasePatch: '1.0.0.133', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Nasus: { lolReleaseDate: 'Oct 1, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Blitzcrank: { lolReleaseDate: 'Sep 2, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Fizz: { lolReleaseDate: 'Nov 15, 2011', lolReleasePatch: '1.0.0.129', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Soraka: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Draven: { lolReleaseDate: 'Jun 6, 2012', lolReleasePatch: '1.0.0.141', wrReleaseDate: 'Dec 2020', wrReleasePatch: '1.1', inWildRift: true },
+  Teemo: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Jan 2021', wrReleasePatch: '2.0', inWildRift: true },
+  Lulu: { lolReleaseDate: 'Mar 20, 2012', lolReleasePatch: '1.0.0.136', wrReleaseDate: 'Jan 2021', wrReleasePatch: '2.0', inWildRift: true },
+  Katarina: { lolReleaseDate: 'Sep 19, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Mar 2021', wrReleasePatch: '2.1a', inWildRift: true },
+  Leona: { lolReleaseDate: 'Jul 13, 2011', lolReleasePatch: '1.0.0.121', wrReleaseDate: 'Mar 2021', wrReleasePatch: '2.1b', inWildRift: true },
+  Diana: { lolReleaseDate: 'Aug 7, 2012', lolReleasePatch: '1.0.0.144', wrReleaseDate: 'Mar 2021', wrReleasePatch: '2.1b', inWildRift: true },
+  Galio: { lolReleaseDate: 'Aug 10, 2010', lolReleasePatch: '1.0.0.98', wrReleaseDate: 'Apr 2021', wrReleasePatch: '2.2', inWildRift: true },
+  Rammus: { lolReleaseDate: 'Jul 10, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Apr 2021', wrReleasePatch: '2.2a', inWildRift: true },
+  Renekton: { lolReleaseDate: 'Jan 18, 2011', lolReleasePatch: '1.0.0.109', wrReleaseDate: 'May 2021', wrReleasePatch: '2.2b', inWildRift: true },
+  Irelia: { lolReleaseDate: 'Nov 16, 2010', lolReleasePatch: '1.0.0.105', wrReleaseDate: 'Jun 2021', wrReleasePatch: '2.3', inWildRift: true },
+  Riven: { lolReleaseDate: 'Sep 14, 2011', lolReleasePatch: '1.0.0.125', wrReleaseDate: 'Jun 2021', wrReleasePatch: '2.3', inWildRift: true },
+  Lucian: { lolReleaseDate: 'Aug 22, 2013', lolReleasePatch: '3.10a', wrReleaseDate: 'Jul 2021', wrReleasePatch: '2.3c', inWildRift: true },
+  Braum: { lolReleaseDate: 'May 12, 2014', lolReleasePatch: '4.7', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Veigar: { lolReleaseDate: 'Jul 24, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2021', wrReleasePatch: '2.5', inWildRift: true },
+  Caitlyn: { lolReleaseDate: 'Jan 4, 2011', lolReleasePatch: '1.0.0.108', wrReleaseDate: 'Oct 2021', wrReleasePatch: '2.5', inWildRift: true },
+  Morgana: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Dec 2021', wrReleasePatch: '2.6', inWildRift: true },
+  Kayle: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Dec 2021', wrReleasePatch: '2.6', inWildRift: true },
+  Sett: { lolReleaseDate: 'Jan 14, 2020', lolReleasePatch: '10.1', wrReleaseDate: 'Jan 2022', wrReleasePatch: '3.0', inWildRift: true },
+  Karma: { lolReleaseDate: 'Feb 1, 2011', lolReleasePatch: '1.0.0.110', wrReleaseDate: 'Mar 2022', wrReleasePatch: '3.1', inWildRift: true },
+  Nautilus: { lolReleaseDate: 'Feb 14, 2012', lolReleasePatch: '1.0.0.134', wrReleaseDate: 'Jun 2022', wrReleasePatch: '3.2b', inWildRift: true },
+  Samira: { lolReleaseDate: 'Sep 21, 2020', lolReleasePatch: '10.19', wrReleaseDate: 'Aug 2022', wrReleasePatch: '3.3b', inWildRift: true },
+  Yone: { lolReleaseDate: 'Aug 6, 2020', lolReleasePatch: '10.16', wrReleaseDate: 'Sep 2022', wrReleasePatch: '3.4', inWildRift: true },
+  Gwen: { lolReleaseDate: 'Apr 15, 2021', lolReleasePatch: '11.8', wrReleaseDate: 'Sep 2022', wrReleasePatch: '3.4', inWildRift: true },
+  Swain: { lolReleaseDate: 'Oct 5, 2010', lolReleasePatch: '1.0.0.102', wrReleaseDate: 'May 2023', wrReleasePatch: '4.2', inWildRift: true },
+  Sivir: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Nov 2023', wrReleasePatch: '4.4b', inWildRift: true },
+  Syndra: { lolReleaseDate: 'Sep 13, 2012', lolReleasePatch: '1.0.0.146', wrReleaseDate: 'Jan 2024', wrReleasePatch: '5.0', inWildRift: true },
 };
 
 export const VALORANT_HISTORY_META: Record<string, ValorantReleaseMeta> = {
@@ -715,20 +783,186 @@ export interface MultiBuildPreset {
   summaryAr: string;
   summaryEn: string;
   keystone: string;
+  runes?: string[];
+  startingItems?: { id: string; name: string; nameAr: string }[];
+  skillPriority?: string;
   items: { id: string; name: string; nameAr: string; noteAr: string; noteEn: string }[];
   spells: string[];
   boots?: { id: string; name: string; nameAr: string };
+  bootEnchant?: { id: string; name: string; nameAr: string };
+}
+
+function buildLolArchetypePreset(
+  mode: 'offensive' | 'defensive',
+  id: string,
+  live: LiveChampionData,
+  tags: string[]
+): MultiBuildPreset {
+  const baseSeen = new Set<string>();
+  const baseCore = (live.items || [])
+    .filter((it) => {
+      if (!it?.id || baseSeen.has(it.id)) return false;
+      baseSeen.add(it.id);
+      return true;
+    })
+    .slice(0, 5)
+    .map((it) => ({ ...it }));
+  const baseIds = new Set(baseCore.map((it) => it.id));
+
+  const isMage = tags.includes('Mage') || baseIds.has('3089') || baseIds.has('6655') || baseIds.has('3118') || baseIds.has('4645');
+  const isEnchanter = tags.includes('Support') && !tags.includes('Tank') && !isMage;
+  const isTank = tags.includes('Tank') && !tags.includes('Fighter') && !tags.includes('Assassin');
+  const isMarksman = tags.includes('Marksman') || baseIds.has('3031') || baseIds.has('6672');
+  const isAssassin = tags.includes('Assassin') && !isMage;
+
+  const offensivePool: { id: string; name: string }[] = isEnchanter
+    ? [
+        { id: '4005', name: 'Imperial Mandate' },
+        { id: '3504', name: 'Ardent Censer' },
+        { id: '6616', name: 'Staff of Flowing Water' },
+        { id: '3089', name: "Rabadon's Deathcap" },
+      ]
+    : isMage
+    ? [
+        { id: '3089', name: "Rabadon's Deathcap" },
+        { id: '4645', name: 'Shadowflame' },
+        { id: '4646', name: 'Stormsurge' },
+        { id: '3135', name: 'Void Staff' },
+        { id: '3100', name: 'Lich Bane' },
+      ]
+    : isMarksman
+    ? [
+        { id: '3031', name: 'Infinity Edge' },
+        { id: '6676', name: 'The Collector' },
+        { id: '3036', name: "Lord Dominik's Regards" },
+        { id: '6672', name: 'Kraken Slayer' },
+        { id: '3094', name: 'Rapid Firecannon' },
+      ]
+    : isAssassin
+    ? [
+        { id: '6697', name: 'Hubris' },
+        { id: '6701', name: 'Opportunity' },
+        { id: '3142', name: "Youmuu's Ghostblade" },
+        { id: '6694', name: "Serylda's Grudge" },
+        { id: '6692', name: 'Eclipse' },
+      ]
+    : isTank
+    ? [
+        { id: '3084', name: 'Heartsteel' },
+        { id: '3068', name: 'Sunfire Aegis' },
+        { id: '3748', name: 'Titanic Hydra' },
+        { id: '6653', name: "Liandry's Torment" },
+      ]
+    : [
+        { id: '6692', name: 'Eclipse' },
+        { id: '6610', name: 'Sundered Sky' },
+        { id: '3078', name: 'Trinity Force' },
+        { id: '3161', name: 'Spear of Shojin' },
+        { id: '3153', name: 'Blade of the Ruined King' },
+      ];
+
+  const defensivePool: { id: string; name: string }[] = isEnchanter
+    ? [
+        { id: '3190', name: 'Locket of the Iron Solari' },
+        { id: '3222', name: "Mikael's Blessing" },
+        { id: '3107', name: 'Redemption' },
+        { id: '3157', name: "Zhonya's Hourglass" },
+      ]
+    : isMage
+    ? [
+        { id: '3157', name: "Zhonya's Hourglass" },
+        { id: '3102', name: "Banshee's Veil" },
+        { id: '6657', name: 'Rod of Ages' },
+        { id: '3165', name: 'Morellonomicon' },
+      ]
+    : isTank
+    ? [
+        { id: '6665', name: "Jak'Sho, The Protean" },
+        { id: '3143', name: "Randuin's Omen" },
+        { id: '3110', name: 'Frozen Heart' },
+        { id: '3075', name: 'Thornmail' },
+        { id: '2504', name: 'Kaenic Rookern' },
+      ]
+    : isMarksman
+    ? [
+        { id: '6673', name: 'Immortal Shieldbow' },
+        { id: '3026', name: 'Guardian Angel' },
+        { id: '3072', name: 'Bloodthirster' },
+        { id: '3033', name: 'Mortal Reminder' },
+      ]
+    : [
+        { id: '3053', name: "Sterak's Gage" },
+        { id: '6333', name: "Death's Dance" },
+        { id: '3156', name: 'Maw of Malmortius' },
+        { id: '3065', name: 'Spirit Visage' },
+        { id: '3026', name: 'Guardian Angel' },
+      ];
+
+  const pool = mode === 'offensive' ? offensivePool : defensivePool;
+  const picks = pool.filter((cand) => !baseIds.has(cand.id));
+  const items = baseCore.map((it) => ({ ...it }));
+  let pickIdx = 0;
+  for (const slotIdx of [4, 3, 2]) {
+    if (pickIdx >= 2 || pickIdx >= picks.length) break;
+    if (slotIdx < items.length) {
+      items[slotIdx] = picks[pickIdx++];
+    }
+  }
+
+  const boot =
+    mode === 'offensive'
+      ? isMage
+        ? { id: '3020', name: "Sorcerer's Shoes", nameAr: "Sorcerer's Shoes" }
+        : isMarksman
+        ? { id: '3006', name: "Berserker's Greaves", nameAr: "Berserker's Greaves" }
+        : { id: '3158', name: 'Ionian Boots of Lucidity', nameAr: 'Ionian Boots of Lucidity' }
+      : live.boots?.id === '3047'
+      ? { id: '3111', name: "Mercury's Treads", nameAr: "Mercury's Treads" }
+      : { id: '3047', name: 'Plated Steelcaps', nameAr: 'Plated Steelcaps' };
+
+  const baseRunes = [...(live.runes || [])];
+  if (mode === 'defensive' && baseRunes.length >= 5) {
+    baseRunes[baseRunes.length - 1] = 'Bone Plating';
+  } else if (mode === 'offensive' && baseRunes.length >= 5) {
+    baseRunes[baseRunes.length - 1] = isMage ? 'Scorch' : 'Sudden Impact';
+  }
+
+  return {
+    id: `${id.toLowerCase()}-lol-${mode}`,
+    labelAr: mode === 'offensive' ? 'بيلد هجومي' : 'بيلد دفاعي',
+    labelEn: mode === 'offensive' ? 'Offensive' : 'Defensive',
+    summaryAr: '',
+    summaryEn: '',
+    keystone: live.keystone || '—',
+    runes: baseRunes,
+    startingItems: [],
+    skillPriority: live.skillPriority,
+    items: items.map((it, idx) => ({
+      id: it.id,
+      name: it.name,
+      nameAr: it.name,
+      noteAr: `ترتيب العنصر ${idx + 1}`,
+      noteEn: `Item slot ${idx + 1}`,
+    })),
+    spells: live.spells,
+    boots: live.boots === null ? undefined : boot,
+  };
 }
 
 function liveToPreset(
   live: LiveChampionData,
   id: string,
   game: 'lol-pc' | 'wild-rift',
-  alternative?: NonNullable<LiveChampionData['alternativeItems']>[number],
 ): MultiBuildPreset {
-  const meta = game === 'wild-rift' ? CHAMPION_DATA_META.wildRift : CHAMPION_DATA_META.lol;
-  const sourceItems = live.items.map((it) => ({ ...it }));
-  if (alternative && sourceItems[alternative.slot]) sourceItems[alternative.slot] = alternative.item;
+  const baseSeen = new Set<string>();
+  const sourceItems = live.items
+    .filter((it) => {
+      if (!it?.id || baseSeen.has(it.id)) return false;
+      baseSeen.add(it.id);
+      return true;
+    })
+    .slice(0, 5)
+    .map((it) => ({ ...it }));
   const items = sourceItems.map((it, idx) => ({
     id: it.id,
     name: it.name,
@@ -736,36 +970,38 @@ function liveToPreset(
     noteAr: `ترتيب العنصر ${idx + 1}`,
     noteEn: `Item slot ${idx + 1}`,
   }));
-  const labelAr = alternative ? `${id} — بديل: ${alternative.item.name}` : `${id} — الأكثر شيوعًا`;
-  const labelEn = alternative ? `${id} — alternative: ${alternative.item.name}` : `${id} — most common`;
-  const summaryEn = game === 'wild-rift'
-    ? `${live.keystone ? live.keystone + ' · ' : ''}Wild Rift · patch ${meta.patch}`
-    : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? live.winRate.toFixed(1) + '% win rate in ' + meta.bracket + ' on patch ' + meta.patch : meta.source + ' patch ' + meta.patch}` +
-      (alternative ? ` · alternative item ${alternative.slot + 1}` : '.');
-  const summaryAr = game === 'wild-rift'
-    ? `${live.keystone ? live.keystone + ' · ' : ''}وايلد ريفت · باتش ${meta.patch}`
-    : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? 'نسبة فوز ' + live.winRate.toFixed(1) + '% في ' + meta.bracket + ' على باتش ' + meta.patch : meta.source + ' باتش ' + meta.patch}` +
-      (alternative ? ` · العنصر البديل ${alternative.slot + 1}` : '.');
   return {
-    id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-${alternative ? `alternative-${alternative.slot}-${alternative.item.id}` : 'standard'}`,
-    labelAr,
-    labelEn,
-    summaryAr,
-    summaryEn,
+    id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-standard`,
+    labelAr: 'الأساسي',
+    labelEn: 'Core',
+    summaryAr: '',
+    summaryEn: '',
     keystone: live.keystone || '—',
+    runes: live.runes,
+    startingItems: [],
+    skillPriority: live.skillPriority,
     items,
     spells: live.spells,
     boots: live.boots ? { id: live.boots.id, name: live.boots.name, nameAr: live.boots.name } : undefined,
+    bootEnchant: live.bootEnchant
+      ? { id: live.bootEnchant.id, name: live.bootEnchant.name, nameAr: live.bootEnchant.nameAr || live.bootEnchant.name }
+      : undefined,
   };
+}
+
+export function getLolCombos(champId: string): string[][] {
+  return LOL_CHAMPION_DATA[champId.trim()]?.combos || [];
 }
 
 export function getChampionBuildsList(tags: string[], champId = ''): MultiBuildPreset[] {
   const id = champId.trim();
   const live = LOL_CHAMPION_DATA[id];
   if (live && live.items.length) {
-    const alternatives = (live.alternativeItems || []).slice(0, 3);
-    return [liveToPreset(live, id, 'lol-pc'),
-      ...alternatives.map((alternative) => liveToPreset(live, id, 'lol-pc', alternative))];
+    return [
+      liveToPreset(live, id, 'lol-pc'),
+      buildLolArchetypePreset('offensive', id, live, tags),
+      buildLolArchetypePreset('defensive', id, live, tags),
+    ];
   }
   const primary = tags[0] || 'Fighter';
 
