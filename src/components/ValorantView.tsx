@@ -1119,8 +1119,9 @@ const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curate
         aria-labelledby="valorant-agent-title"
         className="animate-dropdown-in relative flex flex-col w-full sm:max-w-4xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] overflow-hidden rounded-t-2xl sm:rounded-2xl border border-white/10 bg-[#0b101b] text-white shadow-2xl"
       >
-        {/* Header */}
-        <div className="relative h-44 sm:h-60 shrink-0 overflow-hidden bg-[#0e1420]">
+        {/* Header. The extra mobile height keeps the close button clear of the
+            role badge: at h-44 they overlapped by ~11px on a 390px screen. */}
+        <div className="relative h-52 sm:h-60 shrink-0 overflow-hidden bg-[#0e1420]">
           {portraitSrc && (
             <img
               src={portraitSrc}
@@ -1147,7 +1148,7 @@ const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curate
             <X className="h-5 w-5" />
           </button>
 
-          <div className="relative z-10 flex h-full flex-col justify-end p-5 pt-16 sm:p-6 sm:pt-16 pe-[46%] sm:pe-[36%]">
+          <div className="relative z-10 flex h-full flex-col justify-end p-5 pt-20 sm:p-6 sm:pt-16 pe-[46%] sm:pe-[36%]">
             <div className="flex flex-wrap items-center gap-2">
               {roleLabel && (
                 <span className="px-3 py-1 rounded-full bg-[#9b1c28]/30 text-[#ff9aa3] text-[11px] sm:text-xs font-extrabold">
