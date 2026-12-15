@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { getRouteParts, navigateRoute, replaceRoute } from '../utils/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Lightbulb, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Swords, X } from 'lucide-react';
 import { PATCH_TIMELINE, VALORANT_HISTORY_META } from '../data/patchHistoryData';
@@ -32,6 +33,77 @@ const VAL_ROLE_AR: Record<string, string> = {
   Initiator: '\u0645\u0628\u0627\u062f\u0631',
   Controller: '\u0645\u062a\u062d\u0643\u0645',
   Sentinel: '\u062d\u0627\u0631\u0633',
+};
+
+// valorant-api returns localized display names, while the curated history,
+// video guides and loadouts are keyed by the English agent name. Keep a stable
+// UUID -> English-name map so those lookups (and "newest" sorting) work in
+// Arabic too. Unknown future agents simply fall back to their localized name.
+const AGENT_ENGLISH_NAME_BY_UUID: Record<string, string> = {
+  '41fb69c1-4189-7b37-f117-bcaf1e96f1bf': 'Astra',
+  '5f8d3a7f-467b-97f3-062c-13acf203c006': 'Breach',
+  '9f0d8ba9-4140-b941-57d3-a7ad57c6b417': 'Brimstone',
+  '22697a3d-45bf-8dd7-4fec-84a9e28c69d7': 'Chamber',
+  '1dbf2edd-4729-0984-3115-daa5eed44993': 'Clove',
+  '117ed9e3-49f3-6512-3ccf-0cada7e3823b': 'Cypher',
+  'cc8b64c8-4b25-4ff9-6e7f-37b4da43d235': 'Deadlock',
+  'dade69b4-4f5a-8528-247b-219e5a1facd6': 'Fade',
+  'e370fa57-4757-3604-3648-499e1f642d3f': 'Gekko',
+  '95b78ed7-4637-86d9-7e41-71ba8c293152': 'Harbor',
+  'ddd5a15c-4fbe-42fa-3789-11a55ca5ee04': 'Hush',
+  '0e38b510-41a8-5780-5e8f-568b2a4f2d6c': 'Iso',
+  'add6443a-41bd-e414-f6ad-e58d267f4e95': 'Jett',
+  '601dbbe7-43ce-be57-2a40-4abd24953621': 'KAY/O',
+  '1e58de9c-4950-5125-93e9-a0aee9f98746': 'Killjoy',
+  '7c8a4701-4de6-9355-b254-e09bc2a34b72': 'Miks',
+  'bb2a4828-46eb-8cd1-e765-15848195d751': 'Neon',
+  '8e253930-4c05-31dd-1b6c-968525494517': 'Omen',
+  'eb93336a-449b-9c1b-0a54-a891f7921d69': 'Phoenix',
+  'f94c3b30-42be-e959-889c-5aa313dba261': 'Raze',
+  'a3bfb853-43b2-7238-a4f1-ad90e9e46bcc': 'Reyna',
+  '569fdd95-4d10-43ab-ca70-79becc718b46': 'Sage',
+  '6f2a04ca-43e0-be17-7f36-b3908627744d': 'Skye',
+  '320b2a48-4d9b-a075-30f1-1f93a9b638fa': 'Sova',
+  'b444168c-4e35-8076-db47-ef9bf368f384': 'Tejo',
+  '92eeef5d-43b5-1d4a-8d03-b3927a09034b': 'Veto',
+  '707eab51-4836-f488-046a-cda6bf494859': 'Viper',
+  'efba5359-4016-a1e5-7626-b1ae76895940': 'Vyse',
+  'df1cb487-4902-002e-5c17-d28e83e78588': 'Waylay',
+  '7f94d92c-4234-0a36-9646-3a87eb8b5c89': 'Yoru',
+};
+
+function agentEnglishName(agent: ValorantApiAgent): string {
+  return AGENT_ENGLISH_NAME_BY_UUID[agent.uuid] || agent.displayName;
+}
+
+const ABILITY_SLOT_META: Record<string, { ar: string; en: string; key?: string }> = {
+  Ability1: { ar: 'القدرة الأولى', en: 'Ability 1', key: 'C' },
+  Ability2: { ar: 'القدرة الثانية', en: 'Ability 2', key: 'Q' },
+  Grenade: { ar: 'القدرة المميزة', en: 'Signature', key: 'E' },
+  Ultimate: { ar: 'القدرة القاضية', en: 'Ultimate', key: 'X' },
+  Passive: { ar: 'قدرة سلبية', en: 'Passive' },
+};
+
+function abilitySlotInfo(slot: string, lang: Lang): { label: string; key?: string } {
+  const meta = ABILITY_SLOT_META[slot];
+  if (!meta) return { label: slot };
+  return { label: lang === 'en' ? meta.en : meta.ar, key: meta.key };
+}
+
+function abilityParagraphs(description: string): string[] {
+  return description
+    .replace(/<[^>]+>/g, '')
+    .replace(/\r/g, '')
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+const RELEASE_STATUS_META: Record<string, { ar: string; en: string; className: string }> = {
+  NEW: { ar: 'جديد', en: 'NEW', className: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25' },
+  BUFF: { ar: 'تعزيز', en: 'BUFF', className: 'bg-sky-500/15 text-sky-300 border-sky-400/25' },
+  NERF: { ar: 'تضعيف', en: 'NERF', className: 'bg-rose-500/15 text-rose-300 border-rose-400/25' },
+  ADJUST: { ar: 'تعديل', en: 'ADJUST', className: 'bg-amber-500/15 text-amber-300 border-amber-400/25' },
 };
 
 function safeDecodeSegment(value: string): string {
@@ -82,7 +154,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       window.dispatchEvent(new CustomEvent('horus-backdrop-change', { detail: { img: null } }));
     };
   }, [activeAgent]);
-  const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
   const [weapons, setWeapons] = useState<ValorantApiWeapon[]>([]);
   const [activeWeapon, setActiveWeapon] = useState<ValorantApiWeapon | null>(null);
   const [selectedSkinIdx, setSelectedSkinIdx] = useState<number>(0);
@@ -182,7 +253,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
   const filteredAgents = useMemo(() => {
     const list = allAgents.filter((a) => {
-      if (q && !a.displayName.toLowerCase().includes(q)) return false;
+      const english = agentEnglishName(a);
+      if (q && !a.displayName.toLowerCase().includes(q) && !english.toLowerCase().includes(q)) return false;
       const roleTarget = lang !== 'en' ? VAL_ROLE_AR[roleFilter] || roleFilter : roleFilter;
       if (roleFilter !== 'all' && a.role?.displayName !== roleTarget) return false;
       return true;
@@ -190,8 +262,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     return [...list].sort((a, b) => {
       if (agentSort === 'az') return a.displayName.localeCompare(b.displayName);
       if (agentSort === 'role') return (a.role?.displayName || '').localeCompare(b.role?.displayName || '');
-      const metaA = VALORANT_HISTORY_META[a.displayName]?.releaseDate;
-      const metaB = VALORANT_HISTORY_META[b.displayName]?.releaseDate;
+      const metaA = VALORANT_HISTORY_META[agentEnglishName(a)]?.releaseDate;
+      const metaB = VALORANT_HISTORY_META[agentEnglishName(b)]?.releaseDate;
       const apiA = a.releaseDate && !a.releaseDate.startsWith('1970') ? Date.parse(a.releaseDate) : 0;
       const apiB = b.releaseDate && !b.releaseDate.startsWith('1970') ? Date.parse(b.releaseDate) : 0;
       const tsA = (metaA ? Date.parse(metaA) : 0) || (Number.isNaN(apiA) ? 0 : apiA);
@@ -212,10 +284,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       // ignore
     }
   };
-
-  const matchedSetup = activeAgent
-    ? curatedSetups.find((s) => s.agent.toLowerCase() === activeAgent.displayName.toLowerCase())
-    : undefined;
 
   return (
     <div className="page-wrap py-8 sm:py-10 page-stack">
@@ -351,17 +419,50 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 {lang !== 'en' ? 'جاري تحميل جميع عملاء فالورانت...' : 'Loading all Valorant agents...'}
               </span>
             </div>
+          ) : filteredAgents.length === 0 ? (
+            <div className="py-16 px-4 rounded-2xl border border-dashed flex flex-col items-center justify-center gap-3 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+              <Search className="w-7 h-7" style={{ color: 'var(--text-secondary)' }} />
+              <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                {allAgents.length === 0
+                  ? lang !== 'en' ? 'تعذر تحميل قائمة العملاء حالياً' : 'Could not load the agents list right now'
+                  : lang !== 'en' ? 'لا يوجد عملاء مطابقون لبحثك' : 'No agents match your search'}
+              </div>
+              <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
+                {allAgents.length === 0
+                  ? lang !== 'en' ? 'تأكد من اتصالك بالإنترنت ثم حدّث الصفحة.' : 'Check your connection and refresh the page.'
+                  : lang !== 'en' ? 'جرّب اسم عميل آخر أو غيّر فلتر الدور.' : 'Try another agent name or change the role filter.'}
+              </p>
+              {allAgents.length === 0 ? (
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="mt-1 px-4 py-2 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+                >
+                  {lang !== 'en' ? 'إعادة المحاولة' : 'Retry'}
+                </button>
+              ) : (
+                (localValSearch || roleFilter !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLocalValSearch('');
+                      setRoleFilter('all');
+                    }}
+                    className="mt-1 px-4 py-2 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+                  >
+                    {lang !== 'en' ? 'مسح البحث والفلاتر' : 'Clear search & filters'}
+                  </button>
+                )
+              )}
+            </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {filteredAgents.map((agent) => {
-                const meta = VALORANT_HISTORY_META[agent.displayName];
+                const meta = VALORANT_HISTORY_META[agentEnglishName(agent)];
                 return (
                   <button
                     key={agent.uuid}
-                    onClick={() => {
-                      setSelectedAbilityIdx(0);
-                      setActiveAgent(agent);
-                    }}
+                    onClick={() => setActiveAgent(agent)}
                     className="group relative rounded-2xl overflow-hidden bg-[#0e1420] text-start transition-all cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl hover:-translate-y-1"
                   >
                     <img
@@ -913,218 +1014,377 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
       {/* FULL AGENT MODAL */}
       {activeAgent && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          onClick={() => setActiveAgent(null)}
-        >
-          <div
-            className="w-full max-w-4xl bg-[#0b101b] border border-white/10 rounded-2xl overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
+        <AgentDetailModal
+          key={activeAgent.uuid}
+          agent={activeAgent}
+          lang={lang}
+          curatedSetups={curatedSetups}
+          onClose={() => setActiveAgent(null)}
+        />
+      )}
+    </div>
+  );
+};
+
+interface AgentDetailModalProps {
+  agent: ValorantApiAgent;
+  lang: Lang;
+  curatedSetups: ValorantSetup[];
+  onClose: () => void;
+}
+
+const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curatedSetups, onClose }) => {
+  const [selectedAbilityIdx, setSelectedAbilityIdx] = useState(0);
+  const [portraitSrc, setPortraitSrc] = useState(agent.fullPortrait || agent.displayIcon || '');
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const isEn = lang === 'en';
+  const canonicalName = agentEnglishName(agent);
+  const meta = VALORANT_HISTORY_META[canonicalName];
+  const videos = VALORANT_VIDEOS[canonicalName];
+  const matchedSetup = curatedSetups.find((s) => s.agent.toLowerCase() === canonicalName.toLowerCase());
+  const abilities = agent.abilities || [];
+  const currentAbility = abilities[selectedAbilityIdx] || abilities[0];
+  const currentSlot = currentAbility ? abilitySlotInfo(currentAbility.slot, lang) : null;
+  const roleLabel = agent.role
+    ? isEn
+      ? agent.role.displayName
+      : VAL_ROLE_AR[agent.role.displayName] || agent.role.displayName
+    : '';
+  const releaseStatus = meta?.recentPatchStatus ? RELEASE_STATUS_META[meta.recentPatchStatus] : undefined;
+  const sideFade = isEn
+    ? 'linear-gradient(to right, #0b101b 0%, rgba(11,16,27,0.88) 25%, rgba(11,16,27,0.35) 45%, rgba(11,16,27,0) 66%)'
+    : 'linear-gradient(to left, #0b101b 0%, rgba(11,16,27,0.88) 25%, rgba(11,16,27,0.35) 45%, rgba(11,16,27,0) 66%)';
+
+  // Lock page scroll while the dialog is open, move focus inside it, and
+  // return focus to the agent card when it closes.
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      previouslyFocused?.focus({ preventScroll: true });
+    };
+  }, []);
+
+  // Escape closes the dialog and Tab stays inside it.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const root = dialogRef.current;
+      if (!root) return;
+      const focusables = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), input, select, textarea'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !root.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !root.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md sm:p-6"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      role="presentation"
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="valorant-agent-title"
+        className="animate-dropdown-in relative flex flex-col w-full sm:max-w-4xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] overflow-hidden rounded-t-2xl sm:rounded-2xl border border-white/10 bg-[#0b101b] text-white shadow-2xl"
+      >
+        {/* Header */}
+        <div className="relative h-44 sm:h-60 shrink-0 overflow-hidden bg-[#0e1420]">
+          {portraitSrc && (
+            <img
+              src={portraitSrc}
+              alt={agent.displayName}
+              loading="eager"
+              decoding="async"
+              onError={() => {
+                if (agent.displayIcon && portraitSrc !== agent.displayIcon) setPortraitSrc(agent.displayIcon);
+                else setPortraitSrc('');
+              }}
+              className="pointer-events-none select-none absolute bottom-0 end-0 h-full w-auto max-w-[58%] sm:max-w-[48%] object-contain object-bottom opacity-95 drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+            />
+          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b101b] via-[#0b101b]/35 to-transparent" />
+          <div className="pointer-events-none absolute inset-0" style={{ background: sideFade }} />
+
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label={isEn ? 'Close agent details' : 'إغلاق تفاصيل العميل'}
+            className="absolute top-3 start-3 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-black/80 cursor-pointer"
           >
-            <div className="relative h-56 shrink-0 bg-gradient-to-r from-[#9b1c28]/20 via-[#0e1420] to-[#0b101b] overflow-hidden flex items-end p-6">
-              <img loading="lazy" decoding="async"
-                src={activeAgent.fullPortrait || activeAgent.displayIcon}
-                alt={activeAgent.displayName}
-                className="absolute end-4 top-0 h-full object-contain opacity-90"
-              />
-              <button
-                onClick={() => setActiveAgent(null)}
-                className="absolute top-4 end-4 z-20 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="relative z-10 max-w-lg space-y-1">
-                <span className="px-3 py-1 rounded-full bg-[#9b1c28]/25 text-[#c93845] text-xs font-bold">
-                  {activeAgent.role?.displayName}
+            <X className="h-5 w-5" />
+          </button>
+
+          <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-6 pe-[46%] sm:pe-[36%]">
+            <div className="flex flex-wrap items-center gap-2">
+              {roleLabel && (
+                <span className="px-3 py-1 rounded-full bg-[#9b1c28]/30 text-[#ff9aa3] text-[11px] sm:text-xs font-extrabold">
+                  {roleLabel}
                 </span>
-                <h2 className="text-3xl font-black text-white">{activeAgent.displayName}</h2>
-                {VALORANT_HISTORY_META[activeAgent.displayName] && (
-                  <div className="text-xs text-slate-300">
-                    {VALORANT_HISTORY_META[activeAgent.displayName].releaseEpisode} •{' '}
-                    {VALORANT_HISTORY_META[activeAgent.displayName].releaseDate}
-                  </div>
-                )}
-              </div>
+              )}
+              {releaseStatus && (
+                <span className={`px-2.5 py-1 rounded-full border text-[10px] sm:text-[11px] font-extrabold ${releaseStatus.className}`}>
+                  {isEn ? releaseStatus.en : releaseStatus.ar}
+                </span>
+              )}
             </div>
-
-            <div className="p-6 space-y-6 overflow-y-auto">
-              {/* Lore */}
-              <div className="space-y-2">
-                <h3 className="text-sm font-extrabold text-white">
-                  {lang !== 'en' ? 'قصة الإيجنت (Lore)' : 'Agent Biography'}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed bg-white/[0.03] p-4 rounded-xl">
-                  {activeAgent.description}
-                </p>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${activeAgent.displayName} فالورانت`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
-                  >
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang !== 'en' ? `بحث: قصة ${activeAgent.displayName} بالعربي` : 'Search Arabic Lore'}</span>
-                  </a>
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${activeAgent.displayName} valorant lore story`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
-                  >
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang !== 'en' ? `بحث: ${activeAgent.displayName} Lore EN` : 'Search English Lore'}</span>
-                  </a>
-                </div>
+            <h2 id="valorant-agent-title" className="mt-2 text-xl sm:text-4xl font-black leading-tight text-white break-words">
+              {agent.displayName}
+            </h2>
+            {meta && (
+              <div className="mt-1.5 text-[11px] sm:text-xs text-slate-300 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2 gap-y-0.5">
+                <span>{meta.releaseEpisode}</span>
+                <span className="hidden sm:inline text-slate-500">•</span>
+                <span>{meta.releaseDate}</span>
               </div>
+            )}
+          </div>
+        </div>
 
-              {/* Video Guide Section (Zero-preload until clicked, Arabic & English) */}
-              <div className="space-y-4">
-                <div className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                  <div className="text-xs font-extrabold text-[#c93845] flex items-center gap-1.5">
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang !== 'en' ? `فيديوهات شرح ${activeAgent.displayName}` : `${activeAgent.displayName} Video Guides`}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${activeAgent.displayName} فالورانت`)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1.5"
+        {/* Content */}
+        <div
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 sm:py-6 space-y-6"
+          style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
+        >
+          {/* Abilities first: gameplay info is what visitors open an agent for */}
+          {abilities.length > 0 && (
+            <section className="space-y-3">
+              <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                <Shield className="w-4 h-4 text-[#ff9aa3]" />
+                <span>{isEn ? 'Abilities Breakdown' : 'شرح القدرات بالتفصيل'}</span>
+              </h3>
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                {abilities.map((ab, idx) => {
+                  const active = currentAbility === ab;
+                  const slotInfo = abilitySlotInfo(ab.slot, lang);
+                  return (
+                    <button
+                      key={`${ab.slot}-${idx}`}
+                      type="button"
+                      onClick={() => setSelectedAbilityIdx(idx)}
+                      aria-pressed={active}
+                      className={`min-h-[52px] p-2.5 rounded-xl border flex items-center gap-2.5 text-start cursor-pointer transition-all ${
+                        active
+                          ? 'border-[#c93845] bg-[#9b1c28]/20'
+                          : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.08]'
+                      }`}
                     >
-                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                      <span>{lang !== 'en' ? 'بحث يوتيوب عربي' : 'YouTube AR'}</span>
-                    </a>
-                    <a
-                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${activeAgent.displayName} valorant pro guide lineups`)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1.5"
-                    >
-                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                      <span>{lang !== 'en' ? 'بحث يوتيوب إنجليزي' : 'YouTube EN'}</span>
-                    </a>
-                  </div>
-                </div>
-
-                {VALORANT_VIDEOS[activeAgent.displayName] && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {VALORANT_VIDEOS[activeAgent.displayName].ar && (
-                      <LazyYouTubePlayer
-                        key={`${activeAgent.uuid}-ar`}
-                        videoId={VALORANT_VIDEOS[activeAgent.displayName].ar!.videoId}
-                        title={
-                          lang !== 'en'
-                            ? VALORANT_VIDEOS[activeAgent.displayName].ar!.titleAr
-                            : VALORANT_VIDEOS[activeAgent.displayName].ar!.titleEn
-                        }
-                        badgeText={lang !== 'en' ? 'شرح عربي' : 'Arabic Guide'}
-                        accentColor="#9b1c28"
-                        lang={lang}
-                      />
-                    )}
-                    {VALORANT_VIDEOS[activeAgent.displayName].en && (
-                      <LazyYouTubePlayer
-                        key={`${activeAgent.uuid}-en`}
-                        videoId={VALORANT_VIDEOS[activeAgent.displayName].en!.videoId}
-                        title={
-                          lang !== 'en'
-                            ? VALORANT_VIDEOS[activeAgent.displayName].en!.titleAr
-                            : VALORANT_VIDEOS[activeAgent.displayName].en!.titleEn
-                        }
-                        badgeText="English Pro Guide"
-                        accentColor="#0ac8b9"
-                        lang={lang}
-                      />
-                    )}
-                  </div>
-                )}
+                      {ab.displayIcon ? (
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={ab.displayIcon}
+                          alt=""
+                          className="w-8 h-8 shrink-0 object-contain"
+                        />
+                      ) : (
+                        <span className="w-8 h-8 shrink-0 rounded-lg bg-white/[0.06] inline-flex items-center justify-center text-slate-400">
+                          <Shield className="w-4 h-4" />
+                        </span>
+                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-bold text-slate-400 leading-tight">{slotInfo.label}</span>
+                        <span className="block text-xs font-extrabold text-white truncate">{ab.displayName}</span>
+                      </span>
+                      {slotInfo.key && (
+                        <kbd className="hidden sm:inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-md border border-white/15 bg-black/30 text-[10px] font-extrabold text-slate-300">
+                          {slotInfo.key}
+                        </kbd>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
-
-              {/* Abilities — Interactive Showcase */}
-              {(() => {
-                const activeAbilities = activeAgent.abilities.filter((ab) => ab.slot !== 'Passive');
-                const currentAb = activeAbilities[selectedAbilityIdx] || activeAbilities[0];
-                return (
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-[#c93845]" />
-                      <span>{lang !== 'en' ? 'شرح القدرات بالتفصيل (Abilities)' : 'Detailed Abilities Breakdown'}</span>
-                    </h3>
-                    <div className="flex flex-wrap gap-2.5">
-                      {activeAbilities.map((ab, idx) => {
-                        const active = selectedAbilityIdx === idx;
-                        return (
-                          <button
-                            key={ab.slot}
-                            type="button"
-                            onClick={() => setSelectedAbilityIdx(idx)}
-                            className={`p-2.5 rounded-xl border flex items-center gap-2 cursor-pointer transition-all ${
-                              active ? 'border-[#9b1c28] bg-[#9b1c28]/15' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.08]'
-                            }`}
-                          >
-                            {ab.displayIcon && <img loading="lazy" decoding="async" src={ab.displayIcon} alt={ab.displayName} className="w-7 h-7" />}
-                            <span className="text-xs font-bold text-white">{ab.displayName}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {currentAb && (
-                      <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                        <div className="text-xs sm:text-sm font-extrabold text-[#c93845]">
-                          {currentAb.slot} — {currentAb.displayName}
-                        </div>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                          {currentAb.description.replace(/<[^>]+>/g, '')}
-                        </p>
-                      </div>
+              {currentAbility && currentSlot && (
+                <div className="p-4 rounded-xl bg-white/[0.04] space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {currentSlot.key && (
+                      <kbd className="inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-md border border-[#c93845]/50 bg-[#9b1c28]/25 text-[11px] font-extrabold text-[#ffb3ba]">
+                        {currentSlot.key}
+                      </kbd>
                     )}
-                  </div>
-                );
-              })()}
-
-              {/* Curated Loadout & Lineups if available */}
-              {matchedSetup && (
-                <div className="space-y-4 pt-2 border-t border-white/[0.08]">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#9b1c28]" />
-                    <span>{lang !== 'en' ? 'التسليح واللاين أبس' : 'Loadout & Lineups'}</span>
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-white/[0.03]">
-                      <div className="text-slate-400">Pistol</div>
-                      <div className="font-bold text-white mt-1">{matchedSetup.weaponLoadout.pistol}</div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-white/[0.03]">
-                      <div className="text-slate-400">Eco</div>
-                      <div className="font-bold text-amber-300 mt-1">{matchedSetup.weaponLoadout.eco}</div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-white/[0.03]">
-                      <div className="text-slate-400">Full Buy</div>
-                      <div className="font-bold text-emerald-400 mt-1">{matchedSetup.weaponLoadout.fullBuy}</div>
-                    </div>
+                    <span className="text-[11px] font-extrabold text-slate-400">{currentSlot.label}</span>
+                    <span className="text-slate-600">•</span>
+                    <span className="text-xs sm:text-sm font-extrabold text-[#ff9aa3]">{currentAbility.displayName}</span>
                   </div>
                   <div className="space-y-2">
-                    {matchedSetup.lineups.map((ln, idx) => (
-                      <div key={idx} className="p-3.5 rounded-xl bg-white/[0.03]">
-                        <div className="text-xs font-bold text-[#c93845] mb-1">
-                          {ln.map} • {ln.site} ({ln.side})
-                        </div>
-                        <div className="text-sm font-bold text-white">
-                          {lang !== 'en' ? ln.titleAr : ln.titleEn}
-                        </div>
-                        <p className="text-xs text-slate-300 mt-1">
-                          {lang !== 'en' ? ln.descriptionAr : ln.descriptionEn}
-                        </p>
-                      </div>
+                    {abilityParagraphs(currentAbility.description).map((paragraph, idx) => (
+                      <p key={idx} dir="auto" className="text-xs sm:text-sm text-slate-200 leading-7">
+                        {paragraph}
+                      </p>
                     ))}
                   </div>
                 </div>
               )}
+            </section>
+          )}
+
+          {/* Curated Loadout & Lineups */}
+          {matchedSetup && (
+            <section className="space-y-3 pt-4 border-t border-white/[0.08]">
+              <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#ff9aa3]" />
+                <span>{isEn ? 'Loadout & Lineups' : 'التسليح واللاين أبس'}</span>
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-white/[0.03]">
+                  <div className="text-slate-400">{isEn ? 'Pistol' : 'مسدس'}</div>
+                  <div className="font-bold text-white mt-1">{matchedSetup.weaponLoadout.pistol}</div>
+                </div>
+                <div className="p-3 rounded-xl bg-white/[0.03]">
+                  <div className="text-slate-400">{isEn ? 'Eco' : 'إيكو'}</div>
+                  <div className="font-bold text-amber-300 mt-1">{matchedSetup.weaponLoadout.eco}</div>
+                </div>
+                <div className="p-3 rounded-xl bg-white/[0.03]">
+                  <div className="text-slate-400">{isEn ? 'Full Buy' : 'فُل باي'}</div>
+                  <div className="font-bold text-emerald-400 mt-1">{matchedSetup.weaponLoadout.fullBuy}</div>
+                </div>
+              </div>
+              <div className="space-y-2">
+                {matchedSetup.lineups.map((ln, idx) => (
+                  <div key={idx} className="p-3.5 rounded-xl bg-white/[0.03]">
+                    <div className="text-xs font-bold text-[#ff9aa3] mb-1">
+                      {ln.map} • {ln.site} ({ln.side})
+                    </div>
+                    <div className="text-sm font-bold text-white">
+                      {isEn ? ln.titleEn : ln.titleAr}
+                    </div>
+                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                      {isEn ? ln.descriptionEn : ln.descriptionAr}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Biography */}
+          <section className="space-y-2.5 pt-4 border-t border-white/[0.08]">
+            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+              <span className="inline-block h-4 w-1 rounded-full bg-[#c93845]" />
+              <span>{isEn ? 'Agent Biography' : 'قصة العميل'}</span>
+            </h3>
+            <p
+              dir="auto"
+              className="text-[13px] sm:text-sm text-slate-300 leading-7 bg-white/[0.03] p-4 rounded-xl"
+            >
+              {agent.description}
+            </p>
+            <div className="flex flex-wrap gap-2 pt-0.5">
+              <a
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${agent.displayName} فالورانت`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
+              >
+                <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                <span>{isEn ? 'Search Arabic Lore' : `بحث: قصة ${agent.displayName} بالعربي`}</span>
+              </a>
+              <a
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${agent.displayName} valorant lore story`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
+              >
+                <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                <span>{isEn ? 'Search English Lore' : `بحث: ${agent.displayName} Lore EN`}</span>
+              </a>
             </div>
-          </div>
+          </section>
+
+          {/* Video Guides (zero-preload until clicked) */}
+          <section className="space-y-3 pt-4 border-t border-white/[0.08]">
+            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+              <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+              <span>{isEn ? `${agent.displayName} Video Guides` : `فيديوهات شرح ${agent.displayName}`}</span>
+            </h3>
+            {videos && (videos.ar || videos.en) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {videos.ar && (
+                  <LazyYouTubePlayer
+                    key={`${agent.uuid}-ar`}
+                    videoId={videos.ar.videoId}
+                    title={isEn ? videos.ar.titleEn : videos.ar.titleAr}
+                    badgeText={isEn ? 'Arabic Guide' : 'شرح عربي'}
+                    accentColor="#9b1c28"
+                    lang={lang}
+                  />
+                )}
+                {videos.en && (
+                  <LazyYouTubePlayer
+                    key={`${agent.uuid}-en`}
+                    videoId={videos.en.videoId}
+                    title={isEn ? videos.en.titleEn : videos.en.titleAr}
+                    badgeText={isEn ? 'English Pro Guide' : 'شرح احترافي إنجليزي'}
+                    accentColor="#0ac8b9"
+                    lang={lang}
+                  />
+                )}
+              </div>
+            )}
+            <div
+              className="p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              style={{ backgroundColor: 'var(--bg-muted)' }}
+            >
+              <span className="text-[11px] sm:text-xs font-bold text-slate-300">
+                {isEn ? 'More guides on YouTube' : 'المزيد من الشروحات على يوتيوب'}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${agent.displayName} فالورانت`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                  <span>{isEn ? 'YouTube AR' : 'بحث يوتيوب عربي'}</span>
+                </a>
+                <a
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${agent.displayName} valorant pro guide lineups`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                  <span>{isEn ? 'YouTube EN' : 'بحث يوتيوب إنجليزي'}</span>
+                </a>
+              </div>
+            </div>
+          </section>
         </div>
-      )}
-    </div>
+      </div>
+    </div>,
+    document.body
   );
 };
