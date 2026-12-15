@@ -27,6 +27,7 @@ import { LEAKS_DATA } from '../data/leaksData';
 import { PATCH_TIMELINE } from '../data/patchHistoryData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { getGameColors } from '../utils/gameColors';
+import { GRID_MARK } from './gridMark';
 import {
   type EsportsMatchCenterData,
   type EsportsMatchEntry,
@@ -570,6 +571,23 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           ) : (
             <p className="py-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'لا توجد مباريات مباشرة أو قادمة مسجّلة الآن.' : 'No live or upcoming matches on record right now.'}</p>
           )}
+          {/* The data credit lives here and only here on the home page: one line,
+              directly under the last match row, never in the footer. */}
+          <div className="flex justify-end pt-1.5">
+            <a
+              href="https://grid.gg/riot-open-access/"
+              target="_blank"
+              rel="noreferrer"
+              dir="ltr"
+              aria-label="Esports data powered by GRID"
+              className="inline-flex items-center gap-1.5 opacity-70 hover:opacity-100 transition-opacity"
+            >
+              <img src={GRID_MARK} alt="GRID" className="h-3.5 w-auto shrink-0" loading="lazy" />
+              <span className="text-[10px] sm:text-[11px] leading-none whitespace-nowrap" style={{ color: 'var(--text-secondary)' }}>
+                Esports data powered by GRID
+              </span>
+            </a>
+          </div>
         </section>
 
         {/* 2. Choose Your Game (3 Game Tiles) */}
