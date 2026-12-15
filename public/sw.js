@@ -36,7 +36,9 @@ self.addEventListener('push', (event) => {
       icon: data.icon || '/logo.png',
       badge: '/favicon.png',
       tag: data.tag || 'horus-live-push',
-      renotify: true,
+      // One alert per live session: never re-buzz or replace-and-renotify.
+      renotify: false,
+      requireInteraction: false,
       vibrate: [200, 100, 200],
       dir: 'rtl',
       lang: 'ar',

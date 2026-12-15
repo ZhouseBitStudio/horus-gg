@@ -1,4 +1,4 @@
-import { getBrowserUnlockGuide, showDeviceNotification, subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
+import { getBrowserUnlockGuide, subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 import { getRouteParts, getRouteQueryParam, navigateRoute } from '../utils/navigation';
 import React, { useEffect, useMemo, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
@@ -865,36 +865,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   });
 
   
-  const fireImmediateLiveOrConfirmDeviceNotif = async (targetIds: string[]) => {
-    const watched = creators.filter((c) => c.kind !== 'team' && targetIds.includes(c.id));
-    let sentLive = false;
-    for (const c of watched) {
-      const { activeList } = getCreatorLivePlatforms(c.platforms);
-      if (activeList.length > 0) {
-        const plat = activeList[0].platform;
-        const gameSlug = c.games[0] || 'lol-pc';
-        await showDeviceNotification(
-          lang !== 'en' ? `${c.name} طلع لايف الآن!` : `${c.name} is LIVE now!`,
-          lang !== 'en' ? `مباشر على ${plat} — اضغط للمشاهدة` : `Streaming on ${plat} — click to watch`,
-          c.avatarUrl || '/logo.png',
-          `/streamers/${gameSlug}/${encodeURIComponent(c.id)}`,
-          `horus-live-${c.id}`
-        );
-        sentLive = true;
-        break;
-      }
-    }
-    if (!sentLive) {
-      await showDeviceNotification(
-        lang !== 'en' ? 'HORUS GG — تم تفعيل إشعارات الجهاز' : 'HORUS GG — Device Alerts Active',
-        lang !== 'en' ? 'هيوصلك إشعار على الجهاز أول ما أي ستريمر من المفضلة يطلع لايف.' : 'You will get a device notification when a favorite streamer goes live.',
-        '/logo.png',
-        '/streamers/all',
-        'horus-live-confirm'
-      );
-    }
-  };
-
   const toggleLiveNotifications = async () => {
     setNotifyFeedback(null);
     if (notifyEnabled) {
@@ -909,7 +879,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     if (res.ok) {
       try { localStorage.setItem('horus_live_notify_enabled', '1'); } catch {}
       setNotifyEnabled(true);
-      void fireImmediateLiveOrConfirmDeviceNotif(targetIds);
       if (res.messageAr || res.messageEn) {
         // Success toast suppressed
       }
@@ -3584,7 +3553,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   if (res.ok) {
                     try { localStorage.setItem('horus_live_notify_enabled', '1'); } catch {}
                     setNotifyEnabled(true);
-                    void fireImmediateLiveOrConfirmDeviceNotif(nextList);
                   }
                   if (!res.ok) { if (res.reason === 'denied') setShowDeniedPopup(true); else if (res.messageAr || res.messageEn) setNotifyFeedback(lang !== 'en' ? (res.messageAr || '') : (res.messageEn || '')); }
                   setNotifyPromptCreator(null);

@@ -540,19 +540,16 @@ export function App() {
     route: string;
   };
   const [liveToasts, setLiveToasts] = useState<LiveToastItem[]>([]);
-  const notifiedLiveRef = useRef<Set<string> | null>(null);
-  if (notifiedLiveRef.current === null) {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('horus_notified_live_v1') || '[]');
-      notifiedLiveRef.current = new Set(Array.isArray(saved) ? saved : []);
-    } catch {
-      notifiedLiveRef.current = new Set();
-    }
-  }
+  // Keys already seen live during this page load. Fresh on every visit, and
+  // seeded silently for the first few seconds while the live feeds hydrate:
+  // opening the site must never re-announce streamers who were already live.
+  const notifiedLiveRef = useRef<Set<string>>(new Set());
+  const liveBaselineUntilRef = useRef<number>(Date.now() + 30000);
 
   useEffect(() => {
-    const notified = notifiedLiveRef.current!;
+    const notified = notifiedLiveRef.current;
     const newlyLive: LiveToastItem[] = [];
+    const inBaselineWindow = Date.now() < liveBaselineUntilRef.current;
     const platformColor: Record<'Twitch' | 'Kick' | 'YouTube', string> = {
       Twitch: '#9146ff',
       Kick: '#53fc18',
@@ -581,6 +578,7 @@ export function App() {
       const key = `${c.id}:${livePlatform}`;
       if (notified.has(key)) continue;
       notified.add(key);
+      if (inBaselineWindow) continue;
 
       const gameSlug = c.games[0] || 'lol-pc';
       newlyLive.push({
@@ -596,72 +594,21 @@ export function App() {
 
     if (newlyLive.length === 0) return;
 
-    try {
-      sessionStorage.setItem('horus_notified_live_v1', JSON.stringify([...notified]));
-    } catch {
-      // ignore
-    }
-
-    const toShow = newlyLive.slice(0, 3);
-    setLiveToasts((prev) => [...toShow, ...prev].slice(0, 4));
+    // In-page toast only. Device notifications are sent once by the server
+    // push worker when a streamer actually goes live, never by the client on load.
+    const toShow = newlyLive.slice(0, 2);
+    setLiveToasts((prev) => [...toShow, ...prev].slice(0, 3));
 
     const timers = toShow.map((item) =>
       window.setTimeout(() => {
         setLiveToasts((prev) => prev.filter((t) => t.id !== item.id));
-      }, 9000)
+      }, 6000)
     );
-
-    void (async () => {
-      try {
-        if (
-          typeof Notification !== 'undefined' &&
-          Notification.permission === 'granted' &&
-          localStorage.getItem('horus_live_notify_enabled') === '1'
-        ) {
-          const swReg = 'serviceWorker' in navigator
-            ? await navigator.serviceWorker.getRegistration('/').catch(() => undefined)
-            : undefined;
-          for (const item of toShow) {
-            const title = lang !== 'en' ? `${item.name} طلع لايف الآن!` : `${item.name} is LIVE now!`;
-            const body =
-              lang !== 'en'
-                ? `مباشر على ${item.platform} — اضغط للمشاهدة`
-                : `Streaming on ${item.platform} — click to open`;
-            if (swReg && 'showNotification' in swReg) {
-              await swReg.showNotification(title, {
-                body,
-                icon: item.avatar || '/logo.png',
-                badge: '/favicon.png',
-                tag: `horus-live-${item.creatorId}`,
-                renotify: true,
-                vibrate: [200, 100, 200],
-                dir: 'rtl',
-                lang: 'ar',
-                data: { url: item.route },
-              } as NotificationOptions);
-            } else {
-              const n = new Notification(title, {
-                body,
-                icon: item.avatar || '/logo.png',
-                tag: `horus-live-${item.creatorId}`,
-              });
-              n.onclick = () => {
-                window.focus();
-                navigateRoute(item.route);
-                n.close();
-              };
-            }
-          }
-        }
-      } catch {
-        // ignore browser notification errors
-      }
-    })();
 
     return () => {
       for (const id of timers) window.clearTimeout(id);
     };
-  }, [allCreators, liveTwitchMap, liveKickMap, liveYoutubeMap, lang, notifyCreatorIds]);
+  }, [allCreators, liveTwitchMap, liveKickMap, liveYoutubeMap, notifyCreatorIds]);
 
   useEffect(() => {
     try {

@@ -1222,21 +1222,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                       if (res.ok) {
                         try { localStorage.setItem('horus_live_notify_enabled', '1'); } catch {}
                         setSettingsNotifyOn(true);
-                        if ('serviceWorker' in navigator) {
-                          const reg = await navigator.serviceWorker.getRegistration('/').catch(() => undefined);
-                          if (reg && 'showNotification' in reg) {
-                            await reg.showNotification('HORUS GG — تم تفعيل الإشعارات', {
-                              body: 'هيوصلك إشعار على الجهاز أول ما ستريمر من المفضلة يطلع لايف.',
-                              icon: '/logo.png',
-                              badge: '/favicon.png',
-                              tag: 'horus-test-notif',
-                              dir: 'rtl',
-                              lang: 'ar',
-                              data: { url: '/streamers/all' },
-                            }).catch(() => undefined);
-                          }
-                        }
-                        if (res.messageAr || res.messageEn) setSettingsNotifyMsg(lang !== 'en' ? (res.messageAr || '') : (res.messageEn || ''));
+                        setSettingsNotifyMsg(
+                          lang !== 'en'
+                            ? 'تم تفعيل الإشعارات — هيوصلك إشعار مرة واحدة أول ما أي ستريمر من المفضلة يطلع لايف.'
+                            : 'Alerts enabled — you will get one notification when a favorite streamer goes live.'
+                        );
                       } else {
                         setSettingsNotifyMsg(lang !== 'en' ? (res.messageAr || 'تعذر تفعيل الإشعارات') : (res.messageEn || 'Could not enable alerts'));
                       }

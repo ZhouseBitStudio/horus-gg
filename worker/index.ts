@@ -2629,7 +2629,8 @@ export default {
     const kickMap: Record<string, { viewerCount: number; title?: string }> = kickRes.liveMap || {};
     const ytMap: Record<string, { viewerCount: number; title?: string }> = ytRes.liveMap || {};
 
-    let prevState: Record<string, { platform: string; liveAt: number }> = {};
+    type LiveStateEntry = { platform: string; liveAt: number; lastSeenAt?: number };
+    let prevState: Record<string, LiveStateEntry> = {};
     try {
       const saved = await env.PUSH_SUBS.get('live_state_v1');
       if (saved) prevState = JSON.parse(saved);
@@ -2637,9 +2638,13 @@ export default {
       prevState = {};
     }
 
-    const nextState: Record<string, { platform: string; liveAt: number }> = {};
+    const nextState: Record<string, LiveStateEntry> = {};
     const now = Date.now();
-    const SIX_HOURS = 6 * 60 * 60 * 1000;
+    // Failed provider checks look like "offline" for a single poll. Keep a
+    // previously alerted session alive across that gap so a hiccup never
+    // resets the dedupe and sends the same alert again. Real offline streams
+    // drop out after this grace window, so their next stream alerts normally.
+    const OFFLINE_GRACE_MS = 15 * 60 * 1000;
 
     for (const c of watchedCreators) {
       const twSlug = c.platforms.find((p) => p.platform === 'Twitch')?.url.split('twitch.tv/')[1]?.split(/[/?#]/)[0]?.toLowerCase() || '';
@@ -2657,9 +2662,20 @@ export default {
 
       if (!livePlatform) continue;
       const stateKey = `${c.id}:${livePlatform}`;
-      const wasLive = prevState[stateKey] && now - prevState[stateKey].liveAt < SIX_HOURS;
-      nextState[stateKey] = { platform: livePlatform, liveAt: prevState[stateKey]?.liveAt || now };
-      if (wasLive) continue;
+      const prev = prevState[stateKey];
+      // Already alerted in this live session (any platform) — keep suppressing
+      // until the streamer actually goes offline past the grace window.
+      const recentSession = Object.entries(prevState).some(
+        ([key, entry]) =>
+          key.startsWith(`${c.id}:`) &&
+          now - (entry.lastSeenAt ?? entry.liveAt ?? 0) < OFFLINE_GRACE_MS
+      );
+      nextState[stateKey] = {
+        platform: livePlatform,
+        liveAt: prev?.liveAt || now,
+        lastSeenAt: now,
+      };
+      if (prev || recentSession) continue;
 
       const gameSlug = c.games[0] || 'lol-pc';
       const targetUrl = `/streamers/${gameSlug}/${encodeURIComponent(c.id)}`;
@@ -2680,6 +2696,16 @@ export default {
         if (status === 'expired') {
           await env.PUSH_SUBS.delete(item.kvKey);
         }
+      }
+    }
+
+    // Carry unobserved entries through the grace window; drop them once they
+    // have been offline long enough to count as a finished stream.
+    for (const [key, entry] of Object.entries(prevState)) {
+      if (nextState[key]) continue;
+      const lastSeen = entry.lastSeenAt ?? entry.liveAt ?? 0;
+      if (now - lastSeen < OFFLINE_GRACE_MS) {
+        nextState[key] = entry;
       }
     }
 
