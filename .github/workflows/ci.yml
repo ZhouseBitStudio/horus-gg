@@ -29,7 +29,7 @@ jobs:
         run: npm run check:types
 
       - name: Content guard
-        run: npm run test:content-guard
+        run: npm run check:content
 
       - name: Build
         run: npm run build
