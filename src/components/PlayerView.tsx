@@ -61,6 +61,13 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
     let active = true;
 
     const load = async () => {
+      // A bare /player visit has no team/name: don't call the API with an
+      // empty name (it answered 400 and logged a console error).
+      if (!team.trim() || !name.trim()) {
+        setFacts(null);
+        setLoading(false);
+        return;
+      }
       if (game === 'valorant') {
         const roster = valorantRosterFor(team);
         const found = roster?.players.find((p) => norm(p.player) === norm(name));

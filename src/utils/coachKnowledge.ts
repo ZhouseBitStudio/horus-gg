@@ -29,6 +29,23 @@ export interface CoachMatchesSnapshot {
 
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, '');
 
+// Matching a name inside a flattened string matched across word borders:
+// "ازاي اكسر" contained "زايا" so it was read as Xayah. Compare whole
+// tokens (and multi-word phrases as consecutive tokens) instead.
+const containsPhrase = (tokens: string[], phrase: string) => {
+  const target = normalize(phrase);
+  if (!target) return false;
+  for (let i = 0; i < tokens.length; i++) {
+    let joined = '';
+    for (let j = i; j < tokens.length; j++) {
+      joined += normalize(tokens[j]);
+      if (joined === target) return true;
+      if (joined.length >= target.length) break;
+    }
+  }
+  return false;
+};
+
 const CHAMP_ALIASES: Record<string, string> = {
   موندو: 'DrMundo',
   دكتورموندو: 'DrMundo',
@@ -302,8 +319,20 @@ export function buildCoachContext(
     .split(/[\s,،؟?!.]+/)
     .map((t) => t.trim())
     .filter((t) => t.length >= 2);
+  // Latin tokens are safe to compare against English ids/names. Arabic
+  // tokens must never be compared to them: stripping the Arabic letters
+  // left an empty string that matched EVERY item key.
+  const latinTokens = tokens.filter((t) => /^[a-z0-9]+$/.test(t));
+  const arTokens = tokens.filter((t) => /[\u0600-\u06ff]/.test(t));
+  // "Wild Rift" is the game name, not an item/term/trick name. Matching it
+  // against datasets pulled in Riftmaker, the "Wildcard" glossary entry and
+  // Wild Rift tricks for every Wild Rift question.
+  const coreQuery = qLower.replace(/wild\s*rift/g, ' ').replace(/وايلد\s*ريف[ت]?/g, ' ');
+  const coreLatinTokens = latinTokens.filter((t) => coreQuery.includes(t));
+  const coreArTokens = arTokens.filter((t) => coreQuery.includes(t));
 
   const chunks: string[] = [];
+  const itemTipChunks: string[] = [];
 
   if (liveStreamStatus) {
     chunks.push(liveStreamStatus);
@@ -386,39 +415,39 @@ export function buildCoachContext(
   // 2. Champions: Stats, Curated Tricks, Builds, Lore, Wild Rift Abilities
   const matchedChamps = new Set<string>();
   for (const [alias, targetId] of Object.entries(CHAMP_ALIASES)) {
-    if (qNorm.includes(alias) || qLower.includes(alias)) {
+    if (containsPhrase(tokens, alias)) {
       matchedChamps.add(targetId);
     }
   }
   for (const champId of Object.keys(CURATED_CHAMPION_TRICKS)) {
-    if (qNorm.includes(champId.toLowerCase()) || tokens.some((t) => champId.toLowerCase().includes(t) && t.length >= 3)) {
+    if (containsPhrase(tokens, champId)) {
       matchedChamps.add(champId);
     }
   }
   for (const champId of Object.keys(EXTRA_CHAMPION_TRICKS)) {
-    if (qNorm.includes(champId.toLowerCase()) || tokens.some((t) => champId.toLowerCase().includes(t) && t.length >= 3)) {
+    if (containsPhrase(tokens, champId)) {
       matchedChamps.add(champId);
     }
   }
   for (const champId of Object.keys(EXTRA_CHAMPION_TRICKS_2)) {
-    if (qNorm.includes(champId.toLowerCase()) || tokens.some((t) => champId.toLowerCase().includes(t) && t.length >= 3)) {
+    if (containsPhrase(tokens, champId)) {
       matchedChamps.add(champId);
     }
   }
   for (const champId of Object.keys(WR_CHAMPION_STATS)) {
-    if (qNorm.includes(champId.toLowerCase())) {
+    if (containsPhrase(tokens, champId)) {
       matchedChamps.add(champId);
     }
   }
   for (const champId of Object.keys(WILD_RIFT_PROFILES)) {
-    if (qNorm.includes(champId.toLowerCase())) {
+    if (containsPhrase(tokens, champId)) {
       matchedChamps.add(champId);
     }
   }
 
   for (const champId of [...matchedChamps].slice(0, 3)) {
     const stat = WR_CHAMPION_STATS[champId];
-    if (stat && game !== 'valorant') {
+    if (stat && (game === 'wild-rift' || game === 'all')) {
       chunks.push(
         `[Wild Rift Stats: ${champId}] Lane: ${stat.lane} | WinRate: ${stat.winRate}% | PickRate: ${stat.pickRate}% | BanRate: ${stat.banRate}%`
       );
@@ -462,9 +491,9 @@ export function buildCoachContext(
     }
     const champVid = CHAMPION_VIDEOS[champId];
     if (champVid) {
-      const vidId = lang === 'ar' ? champVid.ar : champVid.en;
-      if (vidId) {
-        chunks.push(`[Verified Champion Video Guide (${champId})]: https://www.youtube.com/watch?v=${vidId}`);
+      const vid = lang === 'ar' ? champVid.ar : champVid.en;
+      if (vid?.videoId) {
+        chunks.push(`[Verified Champion Video Guide (${champId})]: ${vid.titleEn} https://www.youtube.com/watch?v=${vid.videoId}`);
       }
     }
   }
@@ -475,14 +504,19 @@ export function buildCoachContext(
   const asksFunnyCreator = /بيضحك|ضحك|مضحك|كوميدي|دمه خفيف|أجمل|احسن ستريمر|أفضل ستريمر|funny|comedy|laugh|entertaining/i.test(qLower);
   const asksFacebook = /فيس|فيسبوك|facebook|fb|أخبار|اخبار|news/i.test(qLower);
   const asksCreatorsGeneral = /صناع|صانع|محتوى|ستريمر|يوتيوبر|creator|creators|streamer|streamers|youtuber/i.test(qLower);
+  const asksTournament = /بطول|بطولة|tournament|worlds|msi|masters|champions|دوري|league/i.test(qLower);
+  // "Worlds 2025" mentions a tournament, not a person: do not spend the
+  // context budget on every creator whose bio happens to say "Worlds".
+  const wantsPeople = asksCreatorsGeneral || asksTeams || asksEgypt || asksFunnyCreator || asksFacebook;
   let matchedCreatorsCount = 0;
   for (const c of INITIAL_CREATORS) {
+    if (game !== 'all' && c.kind === 'team' && !c.games.includes(game)) continue;
     const platHay = c.platforms.map((p) => `${p.platform} ${p.label}`).join(' ').toLowerCase();
     const cHay = `${c.name} ${c.nameAr || ''} ${c.handle || ''} ${c.country} ${c.roleBadgeAr || ''} ${c.roleBadgeEn || ''} ${c.specialtyAr || ''} ${platHay}`.toLowerCase();
     const isEgyptianMatch = asksEgypt && (c.country.includes('مصر') || /egypt/i.test(c.specialtyEn));
     const isComedyMatch = asksFunnyCreator && c.kind !== 'team' && /كوميدي|comedy/i.test(cHay);
     const isFacebookMatch = asksFacebook && c.platforms.some((p) => p.platform === 'Facebook');
-    const isDirectMatch =
+    const isExactNameMatch =
       qLower.includes(c.name.toLowerCase()) ||
       (c.nameAr && qLower.includes(c.nameAr.toLowerCase())) ||
       (c.handle && qLower.includes(c.handle.toLowerCase())) ||
@@ -494,10 +528,18 @@ export function buildCoachContext(
       (/زعبول|زعبلات|za3bolat/.test(qLower) && c.id === 'creator-za3bolat') ||
       (/فارس|fares/.test(qLower) && c.id === 'creator-faresgaming') ||
       (/شيكو|sheko/.test(qLower) && c.id === 'creator-shekottv') ||
-      (/بانا|bana/.test(qLower) && c.id === 'creator-banaplayzz') ||
-      tokens.some((t) => t.length >= 3 && cHay.includes(t));
+      (/بانا|bana/.test(qLower) && c.id === 'creator-banaplayzz');
+    const tokenMatch = tokens.some((t) => t.length >= 3 && cHay.includes(t));
 
-    if (isDirectMatch || isComedyMatch || isFacebookMatch || (asksTeams && c.kind === 'team' && (!asksEgypt || isEgyptianMatch)) || (isEgyptianMatch && c.kind === 'team')) {
+    const include =
+      isExactNameMatch ||
+      (wantsPeople && !asksTournament &&
+        (tokenMatch ||
+          isComedyMatch ||
+          isFacebookMatch ||
+          (asksTeams && c.kind === 'team' && (!asksEgypt || isEgyptianMatch)) ||
+          (isEgyptianMatch && c.kind === 'team')));
+    if (include) {
       const g = c.games[0] || 'lol-pc';
       const siteRoute = c.kind === 'team' ? `/esports/teams/${g}` : `/streamers/${g}/${c.id}`;
       const mainLinks = c.platforms.slice(0, 2).map((p) => `${p.platform}: ${p.url}`).join(' | ');
@@ -510,7 +552,7 @@ export function buildCoachContext(
       );
       matchedCreatorsCount++;
     }
-    if (chunks.length >= 14) break;
+    if (matchedCreatorsCount >= 5) break;
   }
   if (asksCreatorsGeneral && matchedCreatorsCount === 0) {
     const allCreators = INITIAL_CREATORS.filter((c) => c.kind !== 'team');
@@ -526,43 +568,77 @@ export function buildCoachContext(
     }
   }
 
+  // Rank tournaments so a year in the question ("Worlds 2025") wins over the
+  // first tournament that merely shares a word.
+  const yearToken = tokens.find((t) => /^20\d\d$/.test(t));
+  const tournamentIntent =
+    Boolean(yearToken) || /بطول|بطولة|دوري|كأس|كاس|tournament|worlds|msi|masters|champions|فاز|كسب|winner/i.test(qLower);
+  const tokenVariants = (tok: string) => {
+    const variants = new Set([tok]);
+    if (tok.endsWith('s')) variants.add(tok.slice(0, -1));
+    if (/[\u0600-\u06ff]/.test(tok)) {
+      const bare = tok.replace(/^(?:ال|ب|و|ل|ك|ف)/, '');
+      if (bare.length >= 3) variants.add(bare);
+    }
+    return [...variants];
+  };
+  const tournamentMatches: Array<{ t: (typeof TOURNAMENTS_DATA)[number]; score: number }> = [];
   for (const t of TOURNAMENTS_DATA) {
-    const tHay = `${t.nameEn} ${t.nameAr} ${t.winner || ''} ${t.runnerUp || ''}`.toLowerCase();
-    if (
-      tokens.some((tok) => tok.length >= 3 && tHay.includes(tok)) ||
-      /tournament|worlds|msi|champions|masters|بطول/.test(qLower)
-    ) {
-      if (game === 'all' || t.game === game) {
-        chunks.push(
-          `[Tournament (${t.game}): ${lang === 'ar' ? t.nameAr : t.nameEn} (${t.year})] SitePage: /esports/tournaments/${t.game} | Winner: ${t.winner || 'TBD'} | Runner-up: ${t.runnerUp || '-'} | Status: ${t.status}`
-        );
+    if (game !== 'all' && t.game !== game) continue;
+    const nameHay = `${t.nameEn} ${t.nameAr}`.toLowerCase();
+    const peopleHay = `${t.winner || ''} ${t.runnerUp || ''}`.toLowerCase();
+    const yearHay = String(t.year);
+    let score = 0;
+    let nameHits = 0;
+    if (tournamentIntent) {
+      for (const tok of tokens) {
+        if (tok.length >= 3 && tokenVariants(tok).some((v) => nameHay.includes(v))) nameHits++;
       }
     }
-    if (chunks.length >= 14) break;
+    score += nameHits * 3;
+    if (tournamentIntent && yearToken && yearHay === yearToken) score += 5;
+    if (tokens.some((tok) => tok.length >= 3 && tokenVariants(tok).some((v) => peopleHay.includes(v)))) score += 3;
+    if (score === 0 && tournamentIntent) score += 1;
+    if (score > 0) tournamentMatches.push({ t, score });
   }
+  tournamentMatches
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .forEach(({ t }) => {
+      chunks.push(
+        `[Tournament (${t.game}): ${lang === 'ar' ? t.nameAr : t.nameEn} (${t.year})] SitePage: /esports/tournaments/${t.game} | Winner: ${t.winner || 'TBD'} | Runner-up: ${t.runnerUp || '-'} | Score: ${t.score || '-'} | Status: ${t.status || 'complete'}${t.notesAr && lang === 'ar' ? ` | ${t.notesAr}` : t.notesEn ? ` | ${t.notesEn}` : ''}`
+      );
+    });
 
   // 4. Items & Item Pro Tips
+  const itemQuery = coreQuery;
+  const itemLatinTokens = coreLatinTokens;
+  const itemArTokens = coreArTokens.filter((t) => t.length >= 4);
+  let matchedItems = 0;
   for (const item of Object.values(WILD_RIFT_ITEMS_DB)) {
     const idNorm = normalize(item.id);
     const nameLower = item.name.toLowerCase();
     if (
-      qLower.includes(nameLower) ||
-      (item.nameAr && query.includes(item.nameAr)) ||
-      tokens.some((t) => t.length >= 4 && (nameLower.includes(t) || idNorm.includes(t)))
+      itemQuery.includes(nameLower) ||
+      (item.nameAr && (fullText.includes(item.nameAr) || itemArTokens.some((t) => item.nameAr.includes(t)))) ||
+      itemLatinTokens.some((t) => t.length >= 4 && (nameLower.includes(t) || idNorm.includes(t)))
     ) {
       const stats = (lang === 'ar' ? item.statsAr : item.statsEn).slice(0, 3).join(', ');
       const passive = lang === 'ar' ? item.passiveAr : item.passiveEn;
       chunks.push(
         `[Wild Rift Item: ${item.name} / ${item.nameAr}] ${stats}${passive ? ` | ${passive}` : ''}`
       );
+      matchedItems++;
     }
-    if (chunks.length >= 16) break;
+    if (matchedItems >= 3) break;
   }
 
+  // Generic item tips are collected separately and only appended when the
+  // answer is still short: they used to fill the whole context.
   for (const [key, tip] of Object.entries(ITEM_PRO_TIPS)) {
     if (
       qNorm.includes(key) ||
-      tokens.some((t) => t.length >= 4 && key.includes(t.replace(/[^a-z0-9]/g, ''))) ||
+      coreLatinTokens.some((t) => t.length >= 4 && key.includes(t)) ||
       (/زونيا/.test(qLower) && key === 'zhonyashourglass') ||
       (/انفينيتي|إنفينيتي/.test(qLower) && key === 'infinityedge') ||
       (/ثورنميل|الشوك/.test(qLower) && key === 'thornmail') ||
@@ -570,9 +646,9 @@ export function buildCoachContext(
       (/كليفر|الساطور/.test(qLower) && key === 'blackcleaver') ||
       (/كراكن/.test(qLower) && key === 'krakenslayer')
     ) {
-      chunks.push(`[Item Tip: ${key}] ${lang === 'ar' ? tip.ar : tip.en}`);
+      itemTipChunks.push(`[Item Tip: ${key}] ${lang === 'ar' ? tip.ar : tip.en}`);
     }
-    if (chunks.length >= 18) break;
+    if (itemTipChunks.length >= 4) break;
   }
 
   // 5. Runes & Summoner Spells
@@ -591,15 +667,21 @@ export function buildCoachContext(
   }
 
   // 6. General MOBA Pro Tricks & VALORANT Tricks & Crosshairs
-  for (const tr of PRO_TRICKS) {
-    if (game !== 'all' && tr.game !== game) continue;
-    const hay = `${tr.titleAr} ${tr.titleEn} ${tr.categoryAr} ${tr.subject}`.toLowerCase();
-    if (tokens.some((t) => t.length >= 3 && hay.includes(t))) {
-      chunks.push(
-        `[Pro Trick (${tr.game}): ${lang === 'ar' ? tr.titleAr : tr.titleEn}] ${(lang === 'ar' ? tr.stepsAr : tr.stepsEn).join(' ')}`
-      );
+  // Only when the question is not already about a specific champion, so the
+  // answer does not drift into other champions' tricks.
+  if (matchedChamps.size === 0) {
+    let matchedTricks = 0;
+    for (const tr of PRO_TRICKS) {
+      if (game !== 'all' && tr.game !== game) continue;
+      const hay = `${tr.titleAr} ${tr.titleEn} ${tr.categoryAr} ${tr.subject}`.toLowerCase();
+      if (tokens.some((t) => t.length >= 3 && hay.includes(t))) {
+        chunks.push(
+          `[Pro Trick (${tr.game}): ${lang === 'ar' ? tr.titleAr : tr.titleEn}] ${(lang === 'ar' ? tr.stepsAr : tr.stepsEn).join(' ')}`
+        );
+        matchedTricks++;
+      }
+      if (matchedTricks >= 3) break;
     }
-    if (chunks.length >= 20) break;
   }
 
   if (game === 'valorant' || game === 'all') {
@@ -624,8 +706,8 @@ export function buildCoachContext(
         );
         const valVid = VALORANT_VIDEOS[setup.agent];
         if (valVid) {
-          const vId = lang === 'ar' ? valVid.ar : valVid.en;
-          if (vId) chunks.push(`[Verified VALORANT Video (${setup.agent})]: https://www.youtube.com/watch?v=${vId}`);
+          const vid = lang === 'ar' ? valVid.ar : valVid.en;
+          if (vid?.videoId) chunks.push(`[Verified VALORANT Video (${setup.agent})]: ${vid.titleEn} https://www.youtube.com/watch?v=${vid.videoId}`);
         }
       }
     }
@@ -638,17 +720,17 @@ export function buildCoachContext(
     }
     for (const tr of VALORANT_TRICKS) {
       const hay = `${tr.titleAr} ${tr.titleEn} ${tr.categoryAr} ${tr.categoryEn}`.toLowerCase();
-      if (tokens.some((t) => hay.includes(t)) || qLower.includes('valorant') || query.includes('فالورانت')) {
+      if (tokens.some((t) => t.length >= 4 && coreQuery.includes(t) && hay.includes(t)) || qLower.includes('valorant') || query.includes('فالورانت')) {
         chunks.push(
           `[VALORANT Trick: ${lang === 'ar' ? tr.titleAr : tr.titleEn}] ${(lang === 'ar' ? tr.stepsAr : tr.stepsEn).join(' ')}`
         );
       }
     }
-    if (qLower.includes('crosshair') || query.includes('إيم') || query.includes('تصويب')) {
-      const top = CROSSHAIR_PRESETS.slice(0, 3)
+    if (/crosshair|كروس|كروسهير|تصويب|إيم|aim/i.test(qLower)) {
+      const top = CROSSHAIR_PRESETS.slice(0, 4)
         .map((c) => `${c.player} (${c.name}): ${c.code}`)
         .join(' | ');
-      chunks.push(`[VALORANT Pro Crosshairs] ${top}`);
+      chunks.push(`[VALORANT Pro Crosshairs] ${top} | SitePage: /valorant/crosshairs`);
     }
   }
 
@@ -663,9 +745,9 @@ export function buildCoachContext(
   // 7. Glossary & Patches
   for (const g of GLOSSARY) {
     if (
-      qLower.includes(g.term.toLowerCase()) ||
+      coreQuery.includes(g.term.toLowerCase()) ||
       (g.ar && query.includes(g.ar)) ||
-      tokens.some((t) => t.length >= 4 && g.term.toLowerCase().includes(t))
+      tokens.some((t) => t.length >= 4 && coreQuery.includes(t) && g.term.toLowerCase().includes(t))
     ) {
       chunks.push(`[Term: ${g.term}${g.ar ? ` / ${g.ar}` : ''}] ${g.short}`);
     }
@@ -679,7 +761,16 @@ export function buildCoachContext(
     }
   }
 
-  if (chunks.length < 4 && game !== 'valorant') {
+  if (
+    chunks.length < 10 &&
+    (matchedChamps.size > 0 ||
+      /ايت|آيت|item|أداة|اداة|تانك|tank|بيلد|build|ضرر|damage|heal|درع|armor|anti/i.test(qLower))
+  ) {
+    chunks.push(...itemTipChunks.slice(0, 4));
+  }
+
+  const asksMechanics = /ازاي|إزاي|كيف|how|تريكة|تريكات|ميكانيك|كومبو|اتعلم|أتعلم|العب|ألعب|بيلد|build|اكسر|counter|ضد|wave|جانجل|jungle/i.test(qLower);
+  if (chunks.length === 0 && game !== 'valorant' && asksMechanics) {
     const generalTricks = PRO_TRICKS.filter((tr) => game === 'all' || tr.game === game).slice(0, 3);
     for (const tr of generalTricks) {
       chunks.push(
@@ -697,5 +788,29 @@ export function buildCoachContext(
     );
   }
 
-  return chunks.slice(0, 16).join('\n').slice(0, 3800);
+  // Assemble within the context budget without ever cutting a line in half
+  // (the old `.slice(0, 3800)` could end with "[Pro Trick: ك").
+  const MAX_CONTEXT = 3800;
+  const MAX_CHUNKS = 18;
+  const clip = (text: string, max: number) => {
+    if (text.length <= max) return text;
+    const cut = text.slice(0, max);
+    const lastStop = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('!'), cut.lastIndexOf('؟'), cut.lastIndexOf('\n'));
+    return lastStop > max * 0.5 ? cut.slice(0, lastStop + 1) : `${cut}…`;
+  };
+  const selected: string[] = [];
+  const seen = new Set<string>();
+  let used = 0;
+  for (const chunk of chunks) {
+    const text = clip(chunk.trim(), 900);
+    if (!text) continue;
+    const dedupeKey = text.slice(0, 90);
+    if (seen.has(dedupeKey)) continue;
+    if (used + text.length + 1 > MAX_CONTEXT) continue;
+    seen.add(dedupeKey);
+    selected.push(text);
+    used += text.length + 1;
+    if (selected.length >= MAX_CHUNKS) break;
+  }
+  return selected.join('\n');
 }

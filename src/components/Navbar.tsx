@@ -132,6 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
+              aria-label={lang !== 'en' ? 'البحث في الموقع' : 'Search the site'}
               placeholder={
                 lang !== 'en'
                   ? 'ابحث عن أي بطل، إيجنت، ستريمر...'

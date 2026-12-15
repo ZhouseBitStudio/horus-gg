@@ -1024,6 +1024,23 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   };
   const [selectedMatch, setSelectedMatch] = useState<EsportsMatchEntry | null>(null);
   const [matchCenter, setMatchCenter] = useState<EsportsMatchCenterData>({ live: [], upcoming: [], results: [] });
+  // Opening مباريات on an empty "live" tab looked like a blank page even
+  // though results existed. Pick the first tab that actually has matches,
+  // once, unless the route asked for a specific tab.
+  const autoPickedMatchTab = React.useRef(false);
+  React.useEffect(() => {
+    if (initialMatchSubTab || autoPickedMatchTab.current) return;
+    const has = (list: EsportsMatchEntry[]) => list.some((m) => m.team1 && m.team2);
+    if (!has(matchCenter.live)) {
+      if (has(matchCenter.upcoming)) {
+        autoPickedMatchTab.current = true;
+        setMatchSubTab('upcoming');
+      } else if (has(matchCenter.results)) {
+        autoPickedMatchTab.current = true;
+        setMatchSubTab('results');
+      }
+    }
+  }, [matchCenter, initialMatchSubTab]);
 
   React.useEffect(() => {
     let mounted = true;
@@ -1986,6 +2003,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             type="text"
             value={localEsportsSearch}
             onChange={(e) => setLocalEsportsSearch(e.target.value)}
+            aria-label={
+              mainTab === 'tournaments'
+                ? lang !== 'en' ? 'ابحث عن بطولة أو فريق أو لاعب' : 'Search tournament, team, or player'
+                : mainTab === 'matches'
+                  ? lang !== 'en' ? 'ابحث عن مباراة أو فريق أو بطولة' : 'Search match, team, or tournament'
+                  : lang !== 'en' ? 'ابحث في الفرق وصناع المحتوى' : 'Search teams and creators'
+            }
             placeholder={
               mainTab === 'tournaments'
                 ? lang !== 'en'
@@ -2880,7 +2904,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => openTeamOrCreator(team.name, team.logo)}
-                                className="block w-full text-start truncate text-sm font-black hover:text-[#f59e0b] transition-colors cursor-pointer"
+                                className="block w-full min-h-[32px] text-start truncate text-sm font-black hover:text-[#f59e0b] transition-colors cursor-pointer"
                               >
                                 {team.name}
                               </button>
@@ -2906,7 +2930,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                                   setMainTab('tournaments');
                                   selectTournament(ed.id);
                                 }}
-                                className="px-2 py-0.5 rounded-md text-[10px] font-semibold border transition-colors hover:border-[#f59e0b]/50 cursor-pointer"
+                                className="px-2 py-0.5 min-h-[32px] inline-flex items-center rounded-md text-[10px] font-semibold border transition-colors hover:border-[#f59e0b]/50 cursor-pointer"
                                 style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                               >
                                 {lang !== 'en' ? ed.nameAr : ed.nameEn} ({ed.year})
@@ -3070,17 +3094,42 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               )}
               {activeList.filter((m) => !isOurRegion(m)).map(renderRow)}
               {activeList.length === 0 && (
-                <div className="py-10 text-center text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  {matchSubTab === 'live'
-                    ? liveElsewhere.length > 0
-                      ? t3(
-                          lang,
-                          `لا توجد مباريات جارية في ${GAME_TITLE[gameFilter]} — يوجد ${liveElsewhere.length} بث مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
-                          `مفيش ماتشات شغالة في ${GAME_TITLE[gameFilter]} — في ${liveElsewhere.length} مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
-                          `Nothing live in ${GAME_TITLE[gameFilter]} — ${liveElsewhere.length} live in ${GAME_TITLE[liveElsewhere[0].game] || ''}`
-                        )
-                      : t3(lang, 'لا توجد مباريات جارية حالياً.', 'مفيش ماتشات شغالة دلوقتي.', 'No matches are live right now.')
-                    : t3(lang, 'لا توجد مباريات هنا.', 'مفيش ماتشات هنا.', 'No matches here.')}
+                <div className="py-10 text-center text-[13px] space-y-3" style={{ color: 'var(--text-secondary)' }}>
+                  <div>
+                    {matchSubTab === 'live'
+                      ? liveElsewhere.length > 0
+                        ? t3(
+                            lang,
+                            `لا توجد مباريات جارية في ${GAME_TITLE[gameFilter]} — يوجد ${liveElsewhere.length} بث مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
+                            `مفيش ماتشات شغالة في ${GAME_TITLE[gameFilter]} — في ${liveElsewhere.length} مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
+                            `Nothing live in ${GAME_TITLE[gameFilter]} — ${liveElsewhere.length} live in ${GAME_TITLE[liveElsewhere[0].game] || ''}`
+                          )
+                        : t3(lang, 'لا توجد مباريات جارية حالياً.', 'مفيش ماتشات شغالة دلوقتي.', 'No matches are live right now.')
+                      : t3(lang, 'لا توجد مباريات هنا.', 'مفيش ماتشات هنا.', 'No matches here.')}
+                  </div>
+                  {(() => {
+                    const alternatives = [
+                      { id: 'live' as const, count: liveList.length, label: t3(lang, 'المباشر', 'المباشر', 'Live') },
+                      { id: 'upcoming' as const, count: upList.length, label: t3(lang, 'القادمة', 'الجاية', 'Upcoming') },
+                      { id: 'results' as const, count: resList.length, label: t3(lang, 'النتائج', 'النتائج', 'Results') },
+                    ].filter((t) => t.id !== matchSubTab && t.count > 0);
+                    if (alternatives.length === 0) return null;
+                    return (
+                      <div className="flex flex-wrap justify-center gap-2">
+                        {alternatives.map((t) => (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setMatchSubTab(t.id)}
+                            className="min-h-[36px] px-3.5 rounded-full border text-xs font-bold cursor-pointer transition-colors hover:border-[#f59e0b]/60"
+                            style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                          >
+                            {t.label} ({t.count})
+                          </button>
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
             </div>

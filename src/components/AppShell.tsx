@@ -947,7 +947,9 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      <main className="relative z-10 pt-[6.125rem] lg:pt-16 pb-24 lg:pb-12">{children}</main>
+      {/* No z-index here: it created a stacking context that trapped in-page
+          modals (z-50) below the fixed header and bottom nav (z-40). */}
+      <main className="relative pt-[6.125rem] lg:pt-16 pb-24 lg:pb-12">{children}</main>
 
       <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 lg:hidden" aria-label={lang !== 'en' ? 'التنقل السفلي' : 'Bottom navigation'}>
         {([
@@ -1487,6 +1489,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       maxLength={32}
                       value={authUsername}
                       onChange={(e) => setAuthUsername(e.target.value)}
+                      aria-label={lang !== 'en' ? 'اسم المستخدم' : 'Username'}
                       placeholder={lang !== 'en' ? 'مثال: HorusPlayer' : 'e.g. HorusPlayer'}
                       className="w-full px-3 py-2.5 rounded-xl border text-xs outline-none focus:border-amber-400"
                       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
@@ -1709,7 +1712,15 @@ export const AppShell: React.FC<AppShellProps> = ({
             dockSide={typeof window !== 'undefined' && fabPos.x + 24 < window.innerWidth / 2 ? 'left' : 'right'}
             onToggleExpand={() => setCoachFullPage((v) => !v)}
             lang={lang}
-            defaultGame="all"
+            defaultGame={
+              activeSection === 'valorant'
+                ? 'valorant'
+                : activeSection === 'wild-rift'
+                  ? 'wild-rift'
+                  : activeSection === 'lol-pc'
+                    ? 'lol-pc'
+                    : 'all'
+            }
             liveTwitchMap={liveTwitchMap}
             liveKickMap={liveKickMap}
             liveYoutubeMap={liveYoutubeMap}

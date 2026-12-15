@@ -416,6 +416,16 @@ h3, h4 {
   border-radius: 4px;
 }
 
+/* Keyboard users get a visible ring everywhere, not just in the footer. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 2px;
+}
+
 /* Gold used for prices and numeric labels: amber-400 reads at about 1.6:1 on a
    white card, so the light theme swaps it for a darker gold (4.6:1+) while the
    dark theme keeps the original colour. */
@@ -669,7 +679,6 @@ h3, h4 {
 }
 
 main img {
-  background-color: rgba(255, 255, 255, 0.04);
   animation: horusImgFadeIn 220ms ease-out both;
 }
 

@@ -1329,6 +1329,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             type="text"
             value={localItemSearch}
             onChange={(e) => setLocalItemSearch(e.target.value)}
+            aria-label={lang !== 'en' ? 'ابحث عن أداة بالاسم' : 'Search items by name'}
             placeholder={lang !== 'en' ? 'ابحث عن أداة بالاسم...' : 'Search item by name...'}
             className="w-full h-10 ps-10 pe-3 rounded-lg border text-[13px] outline-none transition-colors"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
@@ -1570,8 +1571,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           >
             {lang !== 'en'
-              ? `عرض المزيد (${Math.min(visibleCount, itemsList.length)} من ${itemsList.length})`
-              : `Show more (${Math.min(visibleCount, itemsList.length)} of ${itemsList.length})`}
+              ? `عرض المزيد (${itemsList.length - Math.min(visibleCount, itemsList.length)} متبقي)`
+              : `Show more (${itemsList.length - Math.min(visibleCount, itemsList.length)} left)`}
           </button>
         </div>
       )}

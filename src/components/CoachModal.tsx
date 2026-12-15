@@ -887,7 +887,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           context,
           history: messages.slice(-8).map((m) => ({ role: m.role, content: m.content })),
         }),
-        signal: AbortSignal.timeout(15000),
+        // Generous enough for the provider fallback chain, which now keeps
+        // itself under a 20s server-side budget.
+        signal: AbortSignal.timeout(25000),
       });
       const json = (await res.json()) as {
         ok?: boolean;
@@ -1291,6 +1293,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           dir={input.trim() ? detectTextDir(input) : lang === 'ar' ? 'rtl' : 'ltr'}
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          aria-label={lang === 'ar' ? 'اسأل حورس' : 'Ask Horus'}
           placeholder={
             recording
               ? lang === 'ar'

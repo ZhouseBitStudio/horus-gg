@@ -236,6 +236,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
               onSearchChange(next);
               window.history.replaceState(null, '', next.trim() ? `/search/${encodeURIComponent(next.trim())}` : '/search');
             }}
+            aria-label={lang !== 'en' ? 'بحث شامل في الموقع' : 'Search the whole site'}
             placeholder={lang !== 'en' ? 'ابحث عن بطل، عميل، أداة، صانع محتوى، أو بطولة...' : 'Search champion, agent, item, creator, or tournament...'}
             className="w-full py-3 ps-11 pe-4 rounded-xl text-sm outline-none border"
             style={{

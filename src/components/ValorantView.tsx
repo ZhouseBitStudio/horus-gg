@@ -377,6 +377,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 type="text"
                 value={localValSearch}
                 onChange={(e) => setLocalValSearch(e.target.value)}
+                aria-label={lang !== 'en' ? 'ابحث عن عميل بالاسم' : 'Search agents by name'}
                 placeholder={lang !== 'en' ? 'ابحث عن عميل بالاسم...' : 'Search agent by name...'}
                 className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none bg-white/[0.04] text-white"
                 style={{ borderColor: 'var(--border-subtle)' }}

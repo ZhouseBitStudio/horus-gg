@@ -379,6 +379,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   required
                   value={banEmailInput}
                   onChange={(e) => setBanEmailInput(e.target.value)}
+                  aria-label={isAr ? 'الإيميل المراد حظره' : 'Email to ban'}
                   placeholder={isAr ? 'اكتب الإيميل لحظره...' : 'Email to ban...'}
                   dir="ltr"
                   className="flex-1 px-3 py-2.5 rounded-xl border text-xs outline-none"
@@ -388,6 +389,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   type="text"
                   value={banReasonInput}
                   onChange={(e) => setBanReasonInput(e.target.value)}
+                  aria-label={isAr ? 'سبب الحظر' : 'Ban reason'}
                   placeholder={isAr ? 'السبب (اختياري)' : 'Reason (optional)'}
                   className="sm:w-48 px-3 py-2.5 rounded-xl border text-xs outline-none"
                   style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}

@@ -2566,6 +2566,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 type="text"
                 value={localChampSearch}
                 onChange={(e) => setLocalChampSearch(e.target.value)}
+                aria-label={t3(lang, 'ابحث عن بطل بالاسم أو اللقب', 'دوّر على بطل بالاسم أو اللقب', 'Search champion by name or title')}
                 placeholder={t3(lang, 'ابحث عن بطل بالاسم أو اللقب...', 'دوّر على بطل بالاسم أو اللقب...', 'Search champion by name or title...')}
                 className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none transition-colors"
                 style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
@@ -3032,6 +3033,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   type="text"
                   value={runeSearch}
                   onChange={(e) => setRuneSearch(e.target.value)}
+                  aria-label={lang !== 'en' ? 'ابحث باسم الرونة أو تأثيرها' : 'Search runes by name or effect'}
                   placeholder={lang !== 'en' ? 'ابحث باسم الرونة أو تأثيرها...' : 'Search runes...'}
                   className="w-full ps-9 pe-3 py-2 rounded-xl border text-xs font-medium"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
