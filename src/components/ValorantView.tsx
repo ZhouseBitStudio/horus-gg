@@ -1147,7 +1147,7 @@ const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curate
             <X className="h-5 w-5" />
           </button>
 
-          <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-6 pe-[46%] sm:pe-[36%]">
+          <div className="relative z-10 flex h-full flex-col justify-end p-5 pt-16 sm:p-6 sm:pt-16 pe-[46%] sm:pe-[36%]">
             <div className="flex flex-wrap items-center gap-2">
               {roleLabel && (
                 <span className="px-3 py-1 rounded-full bg-[#9b1c28]/30 text-[#ff9aa3] text-[11px] sm:text-xs font-extrabold">

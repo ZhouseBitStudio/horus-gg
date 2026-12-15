@@ -228,6 +228,171 @@ function parseReleaseTs(dateStr?: string): number {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+const CHAMPION_CUSTOM_TIPS: Record<string, { allyAr: string[]; allyEn: string[]; enemyAr: string[]; enemyEn: string[] }> = {
+  mel: {
+    allyAr: [
+      'استخدمي مهارة W (Rebuttal) في اللحظة الصح لعكس الـ Projectiles والمهارات الخطيرة على أصحابها.',
+      'راكمي علامات الباسيف (Searing Brilliance) على الهدف بالمهارات والضربات العادية قبل ما تفجريها بـ R.',
+      'اضبطي مسافة Q وE عشان تسيطري على الـ Wave وتضغطي على الخصم من بعيد بأمان.',
+    ],
+    allyEn: [
+      'Time W (Rebuttal) carefully to reflect key enemy projectiles and crowd control back at them.',
+      'Stack your passive marks with abilities and auto-attacks before executing with R.',
+      'Use Q and E at max range to poke safely and control minion waves.',
+    ],
+    enemyAr: [
+      'متضربش مهاراتك الأساسية (زي Stun أو Hook) وهي لسه معاها W، استنى تخلصها الأول.',
+      'اتحرك بزاوية عشان تتفادى Q وE، وحاول تقفل عليها المسافة لما مهارات الدفاع عندها تكون في Cooldown.',
+      'احذر من البقاء بـ HP قليل لما يكون عليك علامات الباسيف لأن الألتيميت بتاعها بينفجر من أي مسافة.',
+    ],
+    enemyEn: [
+      'Bait out Mel’s W (Rebuttal) before committing key projectiles or crowd control.',
+      'Sidestep her Q and E and punish her when her defensive cooldowns are down.',
+      'Watch your passive stacks at low HP—her ultimate can execute from anywhere.',
+    ],
+  },
+  lux: {
+    allyAr: [
+      'استغلي الباسيف (Illumination) واضربي ضربة عادية بعد كل مهارة عشان تطلعي أعلى دمج في اللين.',
+      'احتفظي بـ Q (Light Binding) للدفاع ضد الـ Ganks أو لما تتأكدي من إصابة الخصم.',
+      'تقدري تستخدمي E للإبطاء وكشف الأماكن المظلمة قبل ما تدخلي.',
+    ],
+    allyEn: [
+      'Weave auto-attacks between abilities to proc your Illumination passive for maximum burst.',
+      'Save Q (Light Binding) to peel divers or guarantee a full combo.',
+      'Use E to scout brush and zone enemies off waves.',
+    ],
+    enemyAr: [
+      'اتحرك يمين وشمال باستمرار عشان تتفادى Q، ولو ضاعت منها تقدر تهجم عليها فوراً.',
+      'خليك ورا المينيونز عشان تصد Q، وحاول تشتري Tenacity أو Cleanse لو عندها Burst عالي.',
+      'اقفل عليها المسافة بسرعة لأنها ضعيفة جداً في القتال القريب من غير Q.',
+    ],
+    enemyEn: [
+      'Stay behind minions and sidestep her Q; punish her aggressively whenever it is on cooldown.',
+      'Build early Magic Resist or Tenacity to survive her full-combo burst.',
+      'Close the gap quickly—Lux is immobile and vulnerable once her snare misses.',
+    ],
+  },
+  ambessa: {
+    allyAr: [
+      'استخدمي الـ Dash من الباسيف بعد كل مهارة عشان تتحركي بين الضربات وتسترجعي طاقة.',
+      'وفري W لصد الضربات القوية في التريدات، وادخلي بـ R على الـ Carry المعزول.',
+    ],
+    allyEn: [
+      'Chain passive dashes between abilities to stick to targets and refund energy.',
+      'Save W to absorb burst trades and look for R angles onto isolated carries.',
+    ],
+    enemyAr: [
+      'اشتري Anti-Heal بدري وحاول تثبتها بـ CC لأن حركتها السريعة بتعتمد على استخدام المهارات.',
+      'اتفرقوا في التيم فايت عشان متاخدش R على أكتر من لاعب وتكسب الدرع والدم.',
+    ],
+    enemyEn: [
+      'Lock her down with hard CC and build early Anti-Heal to curb her sustain.',
+      'Avoid lining up so she cannot catch multiple targets with her R.',
+    ],
+  },
+  aurora: {
+    allyAr: [
+      'فعلي الباسيف بـ 3 ضربات أو مهارات عشان تكسبي سرعة حركة وهيل وتكسبي التريدات.',
+      'استخدمي W للاختفاء وإعادة التمركز، وR لعزل الأعداء في التيم فايت.',
+    ],
+    allyEn: [
+      'Trigger your 3-hit passive for bonus movement speed and healing in trades.',
+      'Use W to reposition safely and R to trap priority targets in teamfights.',
+    ],
+    enemyAr: [
+      'ابعد عن حواف الألتيميت بتاعها واستنى W تخلص قبل ما ترمي مهاراتك الأساسية.',
+    ],
+    enemyEn: [
+      'Respect her R boundary and wait out her W invisibility before committing key spells.',
+    ],
+  },
+};
+
+function getFallbackTips(champ: { id: string; name: string; role?: string }, lang: Lang): { allytips: string[]; enemytips: string[] } {
+  const key = champ.id.toLowerCase();
+  const custom = CHAMPION_CUSTOM_TIPS[key];
+  if (custom) {
+    return {
+      allytips: lang !== 'en' ? custom.allyAr : custom.allyEn,
+      enemytips: lang !== 'en' ? custom.enemyAr : custom.enemyEn,
+    };
+  }
+  const role = (champ.role || '').toLowerCase();
+  const isSupport = role.includes('support');
+  const isMage = role.includes('mage');
+  const isMarksman = role.includes('marksman') || role.includes('adc');
+  const isAssassin = role.includes('assassin');
+  const isTank = role.includes('tank');
+
+  if (lang !== 'en') {
+    const allytips = isSupport
+      ? [
+          `ركز على حماية الـ Carry وتوفير الرؤية (Wards) حول الأهداف المهمة باستخدام ${champ.name}.`,
+          'احتفظ بمهارات الـ CC أو الحماية لصد هجمات الـ Assassins وقت الفايت.',
+        ]
+      : isMarksman
+      ? [
+          `حافظ على مسافتك في التيم فايت واضرب أقرب هدف آمن باستخدام ${champ.name}.`,
+          'اهتم بالـ Farm في بداية الجيم واستغل تفوقك بعد أول أو تاني Item أساسي.',
+        ]
+      : isAssassin
+      ? [
+          `استنى الـ CC بتاع الخصم يخلص قبل ما تدخل بـ ${champ.name} على الـ Carry.`,
+          'استغل الـ Roaming والـ Flanking من الأماكن المظلمة لخطف أهداف معزولة.',
+        ]
+      : isTank
+      ? [
+          `افتح الفايتات لصالح فريقك بـ ${champ.name} وامتص الضرر عن الـ Carries.`,
+          'راقب تمركز فريقك قبل ما تندفع عشان يلحقوا يتابعوا معاك.',
+        ]
+      : isMage
+      ? [
+          `اضغط على الخصم من مسافة آمنة وحافظ على مهارات التحكم لوقت الحاجة.`,
+          'ادفع الـ Wave بسرعة قبل ما تتحرك تساعد الجنجل أو اللينات التانية.',
+        ]
+      : [
+          `استغل قوة ${champ.name} في التريدات القصيرة وادخل لما مهارات الخصم تكون في Cooldown.`,
+          'راقب الخريطة باستمرار واستفد من تفوقك في الـ Side Lanes أو التيم فايت.',
+        ];
+    const enemytips = [
+      `راقب فترات الـ Cooldown لمهارات ${champ.name} الأساسية واستغلها للدخول في تريد.`,
+      'حافظ على تمركزك في الفايت واشتري Items دفاعية مناسبة (Armor / MR / Anti-Heal) حسب نوع ضرره.',
+    ];
+    return { allytips, enemytips };
+  }
+
+  const allytips = isSupport
+    ? [
+        `Focus on peeling your carries and controlling vision around objectives with ${champ.name}.`,
+        'Hold your key crowd control or utility spells for enemy divers.',
+      ]
+    : isMarksman
+    ? [
+        `Maintain safe positioning in teamfights and hit the closest priority target with ${champ.name}.`,
+        'Focus on consistent farming early to hit your core item spikes.',
+      ]
+    : isAssassin
+    ? [
+        `Wait for key enemy crowd control to be used before diving the backline with ${champ.name}.`,
+        'Look for flanks from fog of war to catch isolated targets.',
+      ]
+    : isTank
+    ? [
+        `Engage when your team is in range to follow up and absorb frontline damage with ${champ.name}.`,
+        'Peel for your carries if enemy divers threaten your backline.',
+      ]
+    : [
+        `Trade around ${champ.name}'s key ability cooldowns and manage wave control.`,
+        'Track the enemy jungler before committing to extended trades.',
+      ];
+  const enemytips = [
+    `Track ${champ.name}'s key cooldowns and punish aggressively when they are down.`,
+    'Position carefully in teamfights and itemize defensively against their primary damage type.',
+  ];
+  return { allytips, enemytips };
+}
+
 function simplifyChampionTip(tip: string, lang: Lang): string {
   if (lang === 'en') return tip;
   if (/محاطًا بأعدائه|محاطا بأعدائه|إمكانية قتل ووكونغ أصعب/.test(tip)) {
@@ -1023,6 +1188,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               )}
 
+              {game === 'wild-rift' && !champStat && (
+                <div
+                  className="w-full sm:w-auto text-[11px] font-bold px-3.5 py-2.5 horus-btn-chamfer border border-white/10 bg-black/60 backdrop-blur-md"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {lang !== 'en' ? 'إحصائيات وايلد ريفت لهذا البطل مش متاحة حالياً' : 'Wild Rift stats are not available for this champion yet'}
+                </div>
+              )}
+
               {champDetail && (
                 <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
@@ -1092,6 +1266,17 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         ? 'المهارات (Passive + Q / W / E / R)'
                         : 'Abilities (Passive + Q / W / E / R)'}
                   </h2>
+
+                  {game === 'wild-rift' && !WILD_RIFT_PROFILES[activeChamp.id] && (
+                    <p
+                      className="text-[11px] leading-relaxed rounded-lg border px-3 py-2"
+                      style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                    >
+                      {lang !== 'en'
+                        ? 'بيانات مهارات وايلد ريفت مش متوفرة لهذا البطل حالياً — المعروض هو وصف نسخة لول بي سي، والأرقام قد تختلف.'
+                        : 'Wild Rift ability data is not available for this champion yet. The abilities shown are the LoL PC kit and numbers may differ.'}
+                    </p>
+                  )}
 
                   {loadingDetail ? (
                         <div className="py-8 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1422,29 +1607,29 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </div>
                   </div>
 
-                  {champDetail && (champDetail.allytips.length > 0 || champDetail.enemytips.length > 0) && (
+                  {((champDetail?.allytips?.length ?? 0) > 0 || (champDetail?.enemytips?.length ?? 0) > 0 || getFallbackTips(activeChamp, lang).allytips.length > 0) && (
                     <div className="riot-panel p-6 space-y-4">
-                      {champDetail.allytips.length > 0 && (
+                      {(champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips).length > 0 && (
                         <div className="space-y-2">
                           <h3 className="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>{lang !== 'en' ? `نصايح اللعب بـ ${activeChamp.name}` : `Playing As ${activeChamp.name}`}</span>
                           </h3>
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                            {champDetail.allytips.slice(0, 3).map((tip, i) => (
+                            {(champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips).slice(0, 3).map((tip, i) => (
                               <li key={i}>• {simplifyChampionTip(tip, lang)}</li>
                             ))}
                           </ul>
                         </div>
                       )}
-                      {champDetail.enemytips.length > 0 && (
+                      {(champDetail?.enemytips?.length ? champDetail.enemytips : getFallbackTips(activeChamp, lang).enemytips).length > 0 && (
                         <div className="space-y-2 pt-3 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                           <h3 className="text-xs font-extrabold text-rose-400 flex items-center gap-1.5">
                             <ShieldAlert className="w-3.5 h-3.5" />
                             <span>{lang !== 'en' ? `إزاي تلعب ضد ${activeChamp.name}` : `Playing Against ${activeChamp.name}`}</span>
                           </h3>
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                            {champDetail.enemytips.slice(0, 3).map((tip, i) => (
+                            {(champDetail?.enemytips?.length ? champDetail.enemytips : getFallbackTips(activeChamp, lang).enemytips).slice(0, 3).map((tip, i) => (
                               <li key={i}>• {simplifyChampionTip(tip, lang)}</li>
                             ))}
                           </ul>
