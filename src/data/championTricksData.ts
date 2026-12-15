@@ -465,7 +465,7 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Parking the Ball between the wave and enemy mage zones them off CS.'
     }
   },
-  LeBlanc: {
+  Leblanc: {
     lol: {
       titleAr: 'خطف الأهداف بـ W-Q-R-E والعودة التلقائية لنسخة الـ Passive',
       titleEn: 'W Gap-Close Q-R-E & Double Chain Lockdown',
@@ -485,7 +485,7 @@ export const CURATED_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr
       summaryEn: 'Adapting (R) between (Q) burst, (W) mobility, and (E) lockdown defines great LeBlanc play.'
     }
   },
-  KhaZix: {
+  Khazix: {
     lol: {
       titleAr: 'القفز المزدوج (Double Jump E-Q) واستغلال عزلة الهدف',
       titleEn: 'Mid-Air Q Reset & E Double-Jump',

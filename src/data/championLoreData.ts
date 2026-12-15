@@ -126,7 +126,7 @@ const CHAMP_REGION_MAP: Record<string, string> = {
   Ahri: 'ionia', Akali: 'ionia', Hwei: 'ionia', Irelia: 'ionia', Ivern: 'ionia',
   Jhin: 'ionia', Karma: 'ionia', Kayn: 'ionia', Kennen: 'ionia', LeeSin: 'ionia',
   Lillia: 'ionia', MasterYi: 'ionia', Sett: 'ionia', Shen: 'ionia', Syndra: 'ionia',
-  Varus: 'ionia', Wukong: 'ionia', MonkeyKing: 'ionia', Xayah: 'ionia', Rakan: 'ionia',
+  Varus: 'ionia', MonkeyKing: 'ionia', Xayah: 'ionia', Rakan: 'ionia',
   Yasuo: 'ionia', Yone: 'ionia', Zed: 'ionia', Aurora: 'freljord', Yunara: 'ionia',
 
   Fiora: 'demacia', Galio: 'demacia', Garen: 'demacia', JarvanIV: 'demacia',
@@ -135,7 +135,7 @@ const CHAMP_REGION_MAP: Record<string, string> = {
   Sylas: 'demacia', Vayne: 'demacia', XinZhao: 'demacia',
 
   Ambessa: 'noxus', Briar: 'noxus', Cassiopeia: 'noxus', Darius: 'noxus',
-  Draven: 'noxus', Katarina: 'noxus', Kled: 'noxus', LeBlanc: 'noxus',
+  Draven: 'noxus', Katarina: 'noxus', Kled: 'noxus', Leblanc: 'noxus',
   Mel: 'noxus', Mordekaiser: 'noxus', Rell: 'noxus', Riven: 'noxus',
   Samira: 'noxus', Sion: 'noxus', Swain: 'noxus', Talon: 'noxus', Vladimir: 'noxus',
 
@@ -151,7 +151,7 @@ const CHAMP_REGION_MAP: Record<string, string> = {
   Renata: 'zaun', Singed: 'zaun', Twitch: 'zaun', Urgot: 'zaun', Viktor: 'zaun',
   Warwick: 'zaun', Zac: 'zaun', Zeri: 'zaun', Ziggs: 'zaun',
 
-  Akshan: 'shurima', Amumu: 'shurima', Azir: 'shurima', Jax: 'shurima', Ksante: 'shurima',
+  Akshan: 'shurima', Amumu: 'shurima', Azir: 'shurima', Jax: 'shurima', KSante: 'shurima',
   Naafiri: 'shurima', Nasus: 'shurima', Rammus: 'shurima', Renekton: 'shurima',
   Sivir: 'shurima', Skarner: 'shurima', Taliyah: 'shurima', Xerath: 'shurima',
 

@@ -16,6 +16,7 @@ npm run build
 npm run check:content    # verify protected data/public content against docs/content-baseline.json
 npm run baseline:content # refresh the baseline after a reviewed content change
 npm run audit:champions  # per-champion data completeness report (add --verbose for details)
+npm run audit:content    # integrity check: duplicate ids, bad champion keys, broken urls/text
 ```
 
 `check:content` is part of CI. Only refresh the baseline after reviewing what changed.

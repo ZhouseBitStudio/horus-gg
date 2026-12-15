@@ -1817,7 +1817,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     creatorCredit: 'HORUS GG'
   },
   {
-    id: 'trick-ahri-eflash',
+    id: 'trick-ahri-eflash-combo',
     game: 'lol-pc',
     titleAr: 'كومبو Ahri المفاجئ (E + وميض)',
     titleEn: 'Ahri E-Flash Charm',
