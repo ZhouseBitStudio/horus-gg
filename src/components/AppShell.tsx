@@ -331,6 +331,12 @@ export const AppShell: React.FC<AppShellProps> = ({
   const esportsMoreNavItems = navItems.filter((i) => i.group === 'esports');
   const moreNavItems = navItems.filter((i) => Boolean(i.group));
   const isMoreActive = moreNavItems.some((i) => i.id === activeSection);
+  // Same live indicator everywhere: the mobile bottom bar already had it, the
+  // desktop header and the drawer did not.
+  const hasLiveCreators =
+    Object.keys(liveTwitchMap || {}).length > 0 ||
+    Object.keys(liveKickMap || {}).length > 0 ||
+    Object.keys(liveYoutubeMap || {}).length > 0;
 
   const getNavActiveColors = (id: NavSection) => {
     if (id === 'wild-rift' || id === 'lol-pc' || id === 'valorant') {
@@ -455,7 +461,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                     color: active ? activeColors.text : 'var(--text-secondary)',
                   }}
                 >
-                  {item.icon}
+                  <span className="relative inline-flex items-center justify-center">
+                    {item.icon}
+                    {item.id === 'streamers' && hasLiveCreators && (
+                      <span className="absolute -top-0.5 -end-1 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                    )}
+                  </span>
                   <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
                 </a>
               );
@@ -768,7 +779,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                         color: active ? getNavActiveColors(item.id).bg : 'var(--text-primary)',
                       }}
                     >
-                      {item.icon}
+                      <span className="relative inline-flex items-center justify-center">
+                        {item.icon}
+                        {item.id === 'streamers' && hasLiveCreators && (
+                          <span className="absolute -top-0.5 -end-1 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                        )}
+                      </span>
                       <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
                     </a>
                   );
@@ -986,9 +1002,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         >
           <span className="relative inline-flex items-center justify-center">
             <HorusCreatorsIcon className="h-[18px] w-[18px]" />
-            {(Object.keys(liveTwitchMap || {}).length > 0 ||
-              Object.keys(liveKickMap || {}).length > 0 ||
-              Object.keys(liveYoutubeMap || {}).length > 0) && (
+            {hasLiveCreators && (
               <span className="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
             )}
           </span>

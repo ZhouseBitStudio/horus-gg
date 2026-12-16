@@ -846,7 +846,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <span>{lang !== 'en' ? 'صناع المحتوى' : 'Creators'}</span>
                 </span>
               </div>
-              <h3 className="text-base font-semibold">
+              <h3 className="text-base font-semibold group-hover:text-[var(--brand-gold)] transition-colors">
                 {lang !== 'en' ? 'أشهر صناع المحتوى وقنواتهم الرسمية' : 'Top Creators & Official Channels'}
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
