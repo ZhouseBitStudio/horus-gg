@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "6bb0fbdba4077f9ba2f002b67502860aa515cd7a",
+  "generatedFromCommit": "b8ca01c8dd1402d2aecb24c4ae493e354b44ae45",
   "counts": {
     "dataFiles": 30,
     "tournaments": 70,
@@ -18,7 +18,7 @@
     "wildRiftItems": 177,
     "wildRiftChampionProfiles": 143,
     "lolSummonerSpells": 9,
-    "patchTimelineEntries": 19,
+    "patchTimelineEntries": 20,
     "championHistoryEntries": 72,
     "valorantHistoryEntries": 10,
     "curatedValorantTeamRosters": 23,
@@ -26,7 +26,7 @@
     "smokeRoutes": 19,
     "publicFiles": 725,
     "publicImages": 719,
-    "dataExternalLinks": 1380
+    "dataExternalLinks": 1381
   },
   "exports": {
     "tournamentsData": {
@@ -67,7 +67,7 @@
     },
     "patchHistoryData": {
       "WILD_RIFT_OFFICIAL_SLUGS": 0,
-      "PATCH_TIMELINE": 19,
+      "PATCH_TIMELINE": 20,
       "CHAMPION_HISTORY_META": 72,
       "VALORANT_HISTORY_META": 10
     },
@@ -118,7 +118,7 @@
     "src/data/itemDescriptionsAr.ts": "48d8ccfdbcbf9ef630d25cdb9d3de3038bf700be02d0449fd37546753f58759c",
     "src/data/itemProTips.ts": "2ce5817546eff6fcf4755667aaaa44962505ed127b9e51465cb48930a0241d83",
     "src/data/leaksData.ts": "78ff2daea03637126e309a62bd74c5e27024056d0edf20748f441874dce7d510",
-    "src/data/patchHistoryData.ts": "9b6752d4528a3b4b5627805cccad8ac2fa2b9ac002a6c00bdcc08b40b5104771",
+    "src/data/patchHistoryData.ts": "32a2fe5ce0e94a8c317fdb9b5532c39ab679cc048d896a83e82a6efd36b65a24",
     "src/data/runeIcons.ts": "0f0883d844a7c2118d5f2da1848f390a94cf46fe7e9ff46534b1826d4fa2c204",
     "src/data/spellsData.ts": "2dd98f995482cab50533816d5b1c4ebc86a6a95c0f6ff94e9bbbb5d82d7dbe3b",
     "src/data/teamAccents.ts": "7359dd76fdf3ed088c95f210e73d7bcda6a6d1fd096fc41e7840016f96b95566",

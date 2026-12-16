@@ -90,6 +90,45 @@ export interface ValorantReleaseMeta {
 
 export const PATCH_TIMELINE: PatchEvent[] = [
   {
+    id: 'wr-8-0',
+    game: 'wild-rift',
+    patch: '8.0',
+    sourceUrl: 'https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-8-0-treasure-mall-launch/',
+    date: 'ديسمبر 2026',
+    seasonAr: 'موسم وايلد 8.0',
+    seasonEn: 'Wild Rift 8.0',
+    headlineAr: 'تحديث 8.0: إطلاق «سوق الكنوز» ونظام جوائز جديد مع مظهر نادر مجاني كل شهر',
+    headlineEn: 'Patch 8.0: Treasure Mall launch, a new reward track, and a free Rare skin every month',
+    addedAr: [
+      '«سوق الكنوز» بيجمع الأنشطة اليومية والمهام الأسبوعية والجوائز الشهرية في مكان واحد بدل ما تكون متفرقة على أنظمة مختلفة.',
+      'مسار جوائز شهري جديد بيمنح مظهر Rare مجاني في نهايته، مع جوائز محطات بارزة طول الطريق.',
+      'عملة جديدة اسمها «عملة الحظ» (Fortune Coin) تتكسب من الأنشطة وصناديق البراميل وتتصرف في متجر الاستلام.',
+      'صناديق براميل فيها العملة الجديدة، وممكن تحتوي كمان عناصر تجميلية قديمة أو ألوان للمظهر الشهري.',
+      'متجر استلام محدّث باختيارات أكتر مرونة ومحتوى بيتجدد مع الوقت.',
+      'المظاهر الشهرية السابقة هتتاح للاستبدال من المتجر في وقت لاحق لو حد فاته شهر.',
+    ],
+    addedEn: [
+      'Treasure Mall brings daily activities, weekly missions and monthly rewards into one place instead of separate systems.',
+      'A new monthly reward track with a free Rare skin at the end and milestone rewards along the way.',
+      'Fortune Coin, a new currency earned from activities and barrel chests and spent in the redemption shop.',
+      'Barrel chests contain the new currency and may also include past cosmetics or chromas for the monthly skin.',
+      'A refreshed redemption shop with more flexible choices and rotating content.',
+      'Previously featured monthly skins will be redeemable from the shop later on.',
+    ],
+    removedOrChangedAr: [
+      '«الأساطير المجموعة» بياخد تصميم جديد ونظام جوائز أبسط وأوضح.',
+      'الجوائز غير المستلمة من النظام القديم هتتحول تلقائياً حسب قواعده الأصلية، والجواهر المبهرة هتفضل متاحة مؤقتاً وتتحول تلقائياً لعملات الحظ في يوليو 2027.',
+      'العملة الجديدة ليها صلاحية، والنظام بيصرف الأقرب للانتهاء الأول، وفيه تنبيهات قبل ما يتمسح أي رصيد متبقي.',
+      'التفاصيل النهائية للتحويل وعروض المتجر هتتنشر في معلومات التحديث.',
+    ],
+    removedOrChangedEn: [
+      'Collected Legends gets a new look and a simpler rewards system.',
+      'Unclaimed rewards from the old system are auto-claimed and converted under its original rules; Wondrous Gems stay usable for a limited time and convert to Fortune Coins in July 2027.',
+      'The new currency expires, the system spends the closest-to-expiry balance first, and reminders are sent before any remaining balance is cleared.',
+      'Final conversion details and shop offerings will be shared in the patch notes.',
+    ],
+  },
+  {
     id: 'lol-26-24',
     game: 'lol-pc',
     patch: '26.24',
