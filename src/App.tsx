@@ -538,8 +538,10 @@ export function App() {
     platform: 'Twitch' | 'Kick' | 'YouTube';
     color: string;
     route: string;
+    closing?: boolean;
   };
   const [liveToasts, setLiveToasts] = useState<LiveToastItem[]>([]);
+  const toastTimersRef = useRef<Map<string, number[]>>(new Map());
   // Keys already seen live during this page load. Fresh on every visit, and
   // seeded silently for the first few seconds while the live feeds hydrate:
   // opening the site must never re-announce streamers who were already live.
@@ -599,16 +601,38 @@ export function App() {
     const toShow = newlyLive.slice(0, 2);
     setLiveToasts((prev) => [...toShow, ...prev].slice(0, 3));
 
-    const timers = toShow.map((item) =>
-      window.setTimeout(() => {
+    // Two seconds on screen, then the exit animation, then removal.
+    for (const item of toShow) {
+      const hide = window.setTimeout(() => {
+        setLiveToasts((prev) => prev.map((t) => (t.id === item.id ? { ...t, closing: true } : t)));
+      }, 2000);
+      const remove = window.setTimeout(() => {
         setLiveToasts((prev) => prev.filter((t) => t.id !== item.id));
-      }, 6000)
-    );
-
-    return () => {
-      for (const id of timers) window.clearTimeout(id);
-    };
+        toastTimersRef.current.delete(item.id);
+      }, 2380);
+      toastTimersRef.current.set(item.id, [hide, remove]);
+    }
   }, [allCreators, liveTwitchMap, liveKickMap, liveYoutubeMap, notifyCreatorIds]);
+
+  const dismissLiveToast = (id: string) => {
+    for (const timer of toastTimersRef.current.get(id) || []) window.clearTimeout(timer);
+    setLiveToasts((prev) => prev.map((t) => (t.id === id ? { ...t, closing: true } : t)));
+    const remove = window.setTimeout(() => {
+      setLiveToasts((prev) => prev.filter((t) => t.id !== id));
+      toastTimersRef.current.delete(id);
+    }, 380);
+    toastTimersRef.current.set(id, [remove]);
+  };
+
+  useEffect(
+    () => () => {
+      for (const timers of toastTimersRef.current.values()) {
+        for (const timer of timers) window.clearTimeout(timer);
+      }
+      toastTimersRef.current.clear();
+    },
+    []
+  );
 
   useEffect(() => {
     try {
@@ -1253,7 +1277,7 @@ export function App() {
           {liveToasts.map((toast) => (
             <div
               key={toast.id}
-              className="horus-notif-popup pointer-events-auto flex items-center gap-3 p-3 rounded-2xl border shadow-2xl backdrop-blur-md max-w-[360px] w-full"
+              className={`horus-notif-popup${toast.closing ? ' horus-notif-popup--out' : ''} pointer-events-auto flex items-center gap-3 p-3 rounded-2xl border shadow-2xl backdrop-blur-md max-w-[360px] w-full`}
               style={{
                 backgroundColor: 'rgba(11, 14, 20, 0.94)',
                 borderColor: toast.color,
@@ -1265,7 +1289,7 @@ export function App() {
                 onClick={(e) => {
                   e.preventDefault();
                   navigateRoute(toast.route);
-                  setLiveToasts((prev) => prev.filter((t) => t.id !== toast.id));
+                  dismissLiveToast(toast.id);
                 }}
                 className="flex items-center gap-3 min-w-0 flex-1 text-start"
               >
@@ -1297,7 +1321,7 @@ export function App() {
               <button
                 type="button"
                 aria-label={lang !== 'en' ? 'إغلاق الإشعار' : 'Dismiss'}
-                onClick={() => setLiveToasts((prev) => prev.filter((t) => t.id !== toast.id))}
+                onClick={() => dismissLiveToast(toast.id)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
               >
                 ✕
