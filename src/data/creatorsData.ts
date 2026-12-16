@@ -59,6 +59,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'YouTube', url: 'https://www.youtube.com/@Faresgaming500', label: 'YouTube (@Faresgaming500)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/faresgaming500', label: 'Twitch (faresgaming500)' },
       { platform: 'Kick', url: 'https://kick.com/faresgaming500', label: 'Kick (faresgaming500)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@faresgaming500', label: 'TikTok (@faresgaming500)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61570195921871', label: 'Facebook' },
     ],
   },
   {
@@ -80,6 +82,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/mrzar3a', label: 'Twitch (mrzar3a)' },
       { platform: 'Kick', url: 'https://kick.com/mrzar3a', label: 'Kick (mrzar3a)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/Elzar3awee', label: 'Facebook (MrZar3a)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@mrzar3a', label: 'TikTok (@mrzar3a)' },
     ],
   },
   {
@@ -116,6 +119,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@Za3bolatYT', label: 'YouTube (@Za3bolatYT)' },
       { platform: 'Kick', url: 'https://kick.com/za3bolat-100', label: 'Kick (za3bolat-100)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/za3bolat', label: 'Twitch (za3bolat)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@za3bolat', label: 'TikTok (@za3bolat)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61582335964381', label: 'Facebook' },
     ],
   },
   {
@@ -149,6 +155,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Facebook', url: 'https://www.facebook.com/people/SHEKOttv/61561407848804/', label: 'Facebook (SHEKOttv)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/sheko_ttv', label: 'Twitch (sheko_ttv)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@sheko_ttv', label: 'YouTube (@sheko_ttv)' },
     ],
   },
   {
@@ -165,6 +172,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Egyptian-Arabic creator, esports talent and Riot Partner — LoL & Wild Rift items, patches, champions and lore, tournament commentary and gaming news.',
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@BanaPlayzz', label: 'YouTube (@BanaPlayzz)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/BanaPlayzz', label: 'Twitch (BanaPlayzz)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@banaplayz', label: 'TikTok (@banaplayz)' },
     ],
   },
   {
@@ -183,6 +192,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@Meroxii', label: 'YouTube (@Meroxii)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/meroxii', label: 'Twitch (meroxii)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/gaming/meroxii', label: 'Facebook' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@meroxi', label: 'TikTok (@meroxi)' },
     ],
   },
   {
@@ -201,6 +212,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@xWeebMaster', label: 'YouTube (@xWeebMaster)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/xweebmaster', label: 'Twitch (xweebmaster)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@xweebmaster', label: 'TikTok (@xweebmaster)' },
     ],
   },
   {
@@ -219,6 +231,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@ShaDowZa_', label: 'YouTube (@ShaDowZa_)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/shadowza', label: 'Twitch (shadowza)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/ShaDowZa', label: 'Facebook' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@shadowza_', label: 'TikTok (@shadowza_)' },
     ],
   },
   {
@@ -237,6 +251,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@ArabLoL', label: 'YouTube (@ArabLoL)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@wildirftal', label: 'TikTok (@wildirftal)' },
     ],
   },
   {
@@ -286,6 +301,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/ifearless72', label: 'Twitch (ifearless72)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@ifearless72', label: 'YouTube (@ifearless72)' },
     ],
   },
   {
@@ -302,6 +318,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/etarcos_', label: 'Twitch (etarcos_)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@etarcos1846', label: 'YouTube (@etarcos1846)' },
     ],
   },
   {
@@ -323,6 +340,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/snowar12', label: 'Twitch (snowar12)' },
       { platform: 'Kick', url: 'https://kick.com/snowar12', label: 'Kick (snowar12)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/Snowoffcial/', label: 'Facebook' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@snowar_official', label: 'TikTok (@snowar_official)' },
     ],
   },
   {
@@ -363,6 +381,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/maged_lol', label: 'Twitch (maged_lol)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@magedEG2', label: 'YouTube (@magedEG2)' },
+      { platform: 'Kick', url: 'https://kick.com/magedv1', label: 'Kick (magedv1)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/MagedLoL', label: 'Facebook' },
     ],
   },
   {
@@ -380,6 +400,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@Rated_LoL', label: 'YouTube' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/Rated.LoL1', label: 'Facebook' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@rated_lol', label: 'TikTok (@rated_lol)' },
     ],
   },
   {
@@ -401,6 +423,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/helldemon_lol', label: 'Twitch' },
       { platform: 'Kick', url: 'https://kick.com/helldemon_lol', label: 'Kick' },
       { platform: 'Facebook', url: 'https://www.facebook.com/helldemonloll', label: 'Facebook' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@HellDemon_lol', label: 'TikTok (@HellDemon_lol)' },
     ],
   },
   {
@@ -421,6 +444,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/megooii', label: 'Twitch' },
       { platform: 'Kick', url: 'https://kick.com/megooii', label: 'Kick (megooii)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@mego-', label: 'YouTube (@mego-)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@megooii_', label: 'TikTok (@megooii_)' },
     ],
   },
   {
@@ -438,6 +462,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@ouddo', label: 'YouTube (@ouddo)' },
+      { platform: 'Kick', url: 'https://kick.com/xoudox', label: 'Kick (xoudox)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@oudolol', label: 'TikTok (@oudolol)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/oudotodo', label: 'Facebook' },
     ],
   },
   {
@@ -457,6 +484,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'Twitch', url: 'https://www.twitch.tv/shededoo', label: 'Twitch' },
       { platform: 'Kick', url: 'https://kick.com/shededoo', label: 'Kick (shededoo)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@shededo', label: 'YouTube (@shededo)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@shededoo', label: 'TikTok (@shededoo)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100057758032848', label: 'Facebook' },
     ],
   },
   {
@@ -509,6 +538,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@ZOSERYT', label: 'YouTube' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/zosertv', label: 'Twitch' },
+      { platform: 'Kick', url: 'https://kick.com/zoser', label: 'Kick (zoser)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@zoserlive', label: 'TikTok (@zoserlive)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61590536711245', label: 'Facebook' },
     ],
   },
   {
@@ -673,6 +705,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/omaraminz', label: 'Twitch (omaraminz)' },
       { platform: 'Kick', url: 'https://kick.com/omaraminz', label: 'Kick (omaraminz)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@omaraminz', label: 'YouTube (@omaraminz)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@dvlomar', label: 'TikTok (@dvlomar)' },
     ],
   },
   {
@@ -690,6 +724,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/tunavalo', label: 'Twitch (tunavalo)' },
       { platform: 'Kick', url: 'https://kick.com/tunavalo', label: 'Kick (tunavalo)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@tunavalo', label: 'YouTube (@tunavalo)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@tunavlr', label: 'TikTok (@tunavlr)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/TunaVLR', label: 'Facebook' },
     ],
   },
   {
@@ -742,6 +779,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/tarik', label: 'Twitch (tarik)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@tarik', label: 'YouTube (@tarik)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@therealtarik', label: 'TikTok (@therealtarik)' },
     ],
   },
   {
@@ -761,6 +799,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/tenz', label: 'Twitch (tenz)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@TenZ', label: 'YouTube (@TenZ)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@tenzofficial', label: 'TikTok (@tenzofficial)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/TenZVAL', label: 'Facebook' },
     ],
   },
   {
@@ -778,6 +818,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/gofns', label: 'Twitch (gofns)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@gofns', label: 'YouTube (@gofns)' },
     ],
   },
   {
@@ -830,6 +871,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/kyedae', label: 'Twitch (kyedae)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@Kyedae', label: 'YouTube (@Kyedae)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@kyedae', label: 'TikTok (@kyedae)' },
     ],
   },
 
@@ -850,6 +892,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/jskillz_lol', label: 'Twitch (jskillz_lol)' },
       { platform: 'Kick', url: 'https://kick.com/jskillz_lol', label: 'Kick (jskillz_lol)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@jskillz_lol', label: 'YouTube (@jskillz_lol)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@khaledessamjs', label: 'TikTok (@khaledessamjs)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/JusTSkiLLzZ', label: 'Facebook' },
     ],
   },
   {
@@ -867,6 +912,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/datturaz', label: 'Twitch (datturaz)' },
       { platform: 'Kick', url: 'https://kick.com/datturaz', label: 'Kick (datturaz)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@datturaa4772', label: 'YouTube (@datturaa4772)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@Datturalol', label: 'TikTok (@Datturalol)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/DatturaLoL', label: 'Facebook' },
     ],
   },
   {
@@ -992,6 +1040,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@Darkbreaker', label: 'YouTube (@Darkbreaker)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/darkbreakerwr', label: 'Twitch (darkbreakerwr)' },
     ],
   },
 
@@ -1088,6 +1137,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/nattynattlol', label: 'Twitch (nattynattlol)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@LoLNattyNatt', label: 'YouTube (@LoLNattyNatt)' },
     ],
   },
   {
@@ -1106,6 +1156,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/spear_shot', label: 'Twitch (spear_shot)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@SpearShot', label: 'YouTube (@SpearShot)' },
     ],
   },
   {
@@ -1123,6 +1174,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/humzh', label: 'Twitch (humzh)' },
+      { platform: 'Kick', url: 'https://kick.com/humzh', label: 'Kick (humzh)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@humzh', label: 'YouTube (@humzh)' },
     ],
   },
   {
@@ -1140,6 +1193,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/scrubnoob', label: 'Twitch (scrubnoob)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@scrubnoob', label: 'YouTube (@scrubnoob)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@scrubnooblol', label: 'TikTok (@scrubnooblol)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/ScrubNoob-102595274488564', label: 'Facebook' },
     ],
   },
   {
@@ -1157,6 +1213,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/phantasm247', label: 'Twitch (phantasm247)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@PhantasmEUW', label: 'YouTube (@PhantasmEUW)' },
     ],
   },
   {
@@ -1174,6 +1231,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/detdert', label: 'Twitch (detdert)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@detdert9798', label: 'YouTube (@detdert9798)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@tdetdert', label: 'TikTok (@tdetdert)' },
     ],
   },
   {
@@ -1192,6 +1251,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/lol_nemesis', label: 'Twitch (lol_nemesis)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@NemesisLoL', label: 'YouTube (@NemesisLoL)' },
+      { platform: 'Kick', url: 'https://kick.com/lol_nemesis', label: 'Kick (lol_nemesis)' },
     ],
   },
   {
@@ -1210,6 +1270,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/rekkles', label: 'Twitch (rekkles)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@Rekkles', label: 'YouTube (@Rekkles)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/RekklesLoL', label: 'Facebook' },
     ],
   },
   {
@@ -1226,6 +1287,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/drututt', label: 'Twitch (drututt)' },
+      { platform: 'Kick', url: 'https://kick.com/drututt', label: 'Kick (drututt)' },
     ],
   },
   {
@@ -1262,6 +1324,9 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'Twitch', url: 'https://www.twitch.tv/azzapp', label: 'Twitch (azzapp)' },
       { platform: 'YouTube', url: 'https://www.youtube.com/@Azzapp', label: 'YouTube (@Azzapp)' },
+      { platform: 'Kick', url: 'https://kick.com/azzapp', label: 'Kick (azzapp)' },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@azz.app', label: 'TikTok (@azz.app)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/AzzappLoL', label: 'Facebook' },
     ],
   },
   {
@@ -1337,7 +1402,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     specialtyEn: 'Former World Champion and Dplus KIA mid laner; Korean Challenger streams.',
     verified: true,
     platforms: [
-      { platform: 'YouTube', url: 'https://www.youtube.com/@ShowMaker', label: 'YouTube (@ShowMaker)' },
+      { platform: 'YouTube', url: 'https://www.youtube.com/@showtube722', label: 'YouTube (@showtube722)' },
     ],
   },
   {
