@@ -490,10 +490,11 @@ export function buildCoachContext(
       }
     }
     const champVid = CHAMPION_VIDEOS[champId];
-    if (champVid) {
+    // CHAMPION_VIDEOS are LoL PC guides; do not offer them as Wild Rift ones.
+    if (champVid && game !== 'wild-rift') {
       const vid = lang === 'ar' ? champVid.ar : champVid.en;
       if (vid?.videoId) {
-        chunks.push(`[Verified Champion Video Guide (${champId})]: ${vid.titleEn} https://www.youtube.com/watch?v=${vid.videoId}`);
+        chunks.push(`[LoL PC Video Guide (${champId})]: ${vid.titleEn} https://www.youtube.com/watch?v=${vid.videoId}`);
       }
     }
   }
@@ -616,6 +617,8 @@ export function buildCoachContext(
   const itemArTokens = coreArTokens.filter((t) => t.length >= 4);
   let matchedItems = 0;
   for (const item of Object.values(WILD_RIFT_ITEMS_DB)) {
+    // This database is Wild Rift only; never use it for a LoL PC answer.
+    if (game === 'lol-pc') break;
     const idNorm = normalize(item.id);
     const nameLower = item.name.toLowerCase();
     if (
@@ -646,6 +649,11 @@ export function buildCoachContext(
       (/كليفر|الساطور/.test(qLower) && key === 'blackcleaver') ||
       (/كراكن/.test(qLower) && key === 'krakenslayer')
     ) {
+      // Keep the games separate: a Wild Rift item tip is useless in a LoL
+      // answer and a LoL item tip is wrong on the Rift.
+      const wrItem = Boolean(WILD_RIFT_ITEMS_DB[key]);
+      if (game === 'wild-rift' && !wrItem) continue;
+      if (game === 'lol-pc' && wrItem) continue;
       itemTipChunks.push(`[Item Tip: ${key}] ${lang === 'ar' ? tip.ar : tip.en}`);
     }
     if (itemTipChunks.length >= 4) break;
@@ -653,6 +661,8 @@ export function buildCoachContext(
 
   // 5. Runes & Summoner Spells
   for (const [key, desc] of Object.entries(RUNE_DESCRIPTIONS)) {
+    // RUNE_DESCRIPTIONS is the LoL PC rune set; Wild Rift has its own runes.
+    if (game === 'wild-rift') break;
     const arName = RUNE_AR_NAMES[key] || key;
     if (qNorm.includes(key) || (arName && query.includes(arName.split('(')[0].trim()))) {
       chunks.push(`[Rune: ${arName}] ${lang === 'ar' ? desc.ar : desc.en}`);
@@ -718,9 +728,10 @@ export function buildCoachContext(
         chunks.push(`[VALORANT Roster: ${team.name} (${(team.region || 'VCT').toUpperCase()})]: ${rosterNames}`);
       }
     }
+    const valorantIntent = game === 'valorant' || qLower.includes('valorant') || query.includes('فالورانت');
     for (const tr of VALORANT_TRICKS) {
       const hay = `${tr.titleAr} ${tr.titleEn} ${tr.categoryAr} ${tr.categoryEn}`.toLowerCase();
-      if (tokens.some((t) => t.length >= 4 && coreQuery.includes(t) && hay.includes(t)) || qLower.includes('valorant') || query.includes('فالورانت')) {
+      if (valorantIntent && (tokens.some((t) => t.length >= 4 && coreQuery.includes(t) && hay.includes(t)) || qLower.includes('valorant') || query.includes('فالورانت'))) {
         chunks.push(
           `[VALORANT Trick: ${lang === 'ar' ? tr.titleAr : tr.titleEn}] ${(lang === 'ar' ? tr.stepsAr : tr.stepsEn).join(' ')}`
         );

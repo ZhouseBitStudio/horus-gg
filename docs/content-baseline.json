@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "b8ca01c8dd1402d2aecb24c4ae493e354b44ae45",
+  "generatedFromCommit": "8d95c70a821cad74c1e1f0fb0b4d867e70fd62d8",
   "counts": {
     "dataFiles": 30,
     "tournaments": 70,
@@ -107,8 +107,8 @@
     "src/data/cdn.ts": "c044df4f997ea06594fc01487868f86a8793ae145d301f53e1d1389aac5709b1",
     "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
     "src/data/championLoreData.ts": "965559b04fd5a267b2c2a23f1dcf406143811070d66a72e40539ffd9547fbada",
-    "src/data/championStatsData.ts": "482e8804f1cfaa34de9651aab1cadc59e40fa8c66a7be812cbd29951067e120a",
-    "src/data/championTricksData.ts": "4abd85b1711d324565b3f71596e06fe823708d649bc00d7c2d4556514b91a35a",
+    "src/data/championStatsData.ts": "3e4c1e55152f07e966eeb441086a647337d22ea7488143c62c731c5f934f4bdd",
+    "src/data/championTricksData.ts": "dfd79109bee80e5cf59553e01de4d74157dc4e4cc6c1d4f1774b499d567806ea",
     "src/data/championTricksExtra.ts": "8f5e1f400db26d24673b948fa656ab8f975a6cba6e6c9dafd671f5c4fe4dda97",
     "src/data/championTricksExtra2.ts": "5a82ddf5e2e7d5c344ee7a8df60c22cdd042fe0262965f2d12a401af46f29cbe",
     "src/data/creatorsData.ts": "fb4705accd36ebc6e2ed250a48644f9ecb21303a15bca4bcc65e94118734ee96",

@@ -1454,3 +1454,30 @@ export function getChampionMatchups(
     reasonEn: ROLE_MATCHUP_REASONS[primaryRole]?.en || ROLE_MATCHUP_REASONS.Fighter.en,
   };
 }
+
+export interface WildRiftRuneEntry {
+  name: string;
+  keystone: boolean;
+  champions: string[];
+}
+
+// Wild Rift has its own rune set (some runes do not exist in LoL PC and vice
+// versa), so the PC rune tree must not be shown on Wild Rift pages. This
+// catalog is derived from the runes actually used by Wild Rift champions.
+export function getWildRiftRunesCatalog(): WildRiftRuneEntry[] {
+  const map = new Map<string, { keystone: boolean; champions: Set<string> }>();
+  const add = (name: string, keystone: boolean, champId: string) => {
+    if (!name) return;
+    const entry = map.get(name) || { keystone: false, champions: new Set<string>() };
+    entry.keystone = entry.keystone || keystone;
+    entry.champions.add(champId);
+    map.set(name, entry);
+  };
+  for (const [id, data] of Object.entries(WR_CHAMPION_DATA)) {
+    if (data.keystone) add(data.keystone, true, id);
+    for (const rune of data.runes || []) add(rune, false, id);
+  }
+  return [...map.entries()]
+    .map(([name, entry]) => ({ name, keystone: entry.keystone, champions: [...entry.champions].sort() }))
+    .sort((a, b) => b.champions.length - a.champions.length || a.name.localeCompare(b.name));
+}

@@ -1089,16 +1089,17 @@ export function getChampionTricks(
   lang: 'ar' | 'en' | 'eg',
 ): ChampionProTrick[] {
   const curated = findCuratedChampionTrick(champId);
-  if (curated) {
-    const picked = game === 'wild-rift' && curated.wr ? curated.wr : curated.lol;
-    return [picked];
-  }
+  if (curated && game !== 'wild-rift') return [curated.lol];
+  // Wild Rift: use its own variant when it exists, otherwise fall through and
+  // generate a Wild Rift trick from the Wild Rift kit instead of showing the
+  // LoL PC trick on a Wild Rift page.
+  if (curated?.wr) return [curated.wr];
 
   const primaryTag = tags[0] || 'Fighter';
   const s1 = spellNames[0] || (game === 'wild-rift' ? (lang !== 'en' ? 'المهارة 1' : 'Skill 1') : 'Q');
   const s2 = spellNames[1] || (game === 'wild-rift' ? (lang !== 'en' ? 'المهارة 2' : 'Skill 2') : 'W');
   const s3 = spellNames[2] || (game === 'wild-rift' ? (lang !== 'en' ? 'المهارة 3' : 'Skill 3') : 'E');
-  const ult = spellNames[3] || (game === 'wild-rift' ? 'Ult' : 'R');
+  const ult = spellNames[3] || (game === 'wild-rift' ? '4' : 'R');
   const pass = passiveName || (lang !== 'en' ? 'الـ Passive' : 'Passive');
 
   if (primaryTag === 'Marksman') {

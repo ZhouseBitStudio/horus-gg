@@ -21,7 +21,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { getChampIcon, getItemIcon, getSpellIcon } from '../data/cdn';
-import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups } from '../data/championStatsData';
+import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups, getWildRiftRunesCatalog } from '../data/championStatsData';
 import {
   CHAMPION_HISTORY_META,
   PATCH_TIMELINE,
@@ -83,6 +83,16 @@ const formatBuildTabLabel = (raw: string, champId: string, idx: number, lang: La
 };
 
 const stripHtmlText = (html: string) => html.replace(/<[^>]+>/g, '');
+
+// Riot's champion tips use the LoL PC keys (Q/W/E/R/Ult). On Wild Rift pages
+// the same advice must speak Wild Rift (1/2/3/4).
+const toWildRiftTerms = (text: string) =>
+  text
+    .replace(/\bQ\b/g, '1')
+    .replace(/\bW\b/g, '2')
+    .replace(/\bE\b/g, '3')
+    .replace(/\bR\b/g, '4')
+    .replace(/\bUlt(?:imate)?\b/gi, '4');
 
 function buildAbilitiesForChamp(
   detail: DDragonChampionDetail,
@@ -1146,7 +1156,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           <div className="relative z-10 page-wrap pb-7 pt-10 sm:pt-14 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div className="flex items-center sm:items-end gap-3.5 sm:gap-5">
               <img loading="lazy" decoding="async"
-                src={getDDragonChampSquare(liveVersion, activeChamp.id)}
+                src={
+                  game === 'wild-rift'
+                    ? getWildRiftOfficialImage(activeChamp.id) || getDDragonChampSquare(liveVersion, activeChamp.id)
+                    : getDDragonChampSquare(liveVersion, activeChamp.id)
+                }
                 alt={activeChamp.name}
                 className="w-20 h-20 sm:w-24 sm:h-24 horus-icon-bevel shrink-0 object-cover object-top shadow-2xl"
                 style={{ border: `2px solid ${accent}` }}
@@ -1191,7 +1205,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               )}
 
-              {champDetail && (
+              {/* Base stats come from the LoL PC data file; Wild Rift has its
+                  own numbers, so never show the PC values on a Wild Rift page. */}
+              {champDetail && game !== 'wild-rift' && (
                 <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
                     {[
@@ -1387,7 +1403,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   desc = abilitiesList[3]?.desc;
                                 } else if (up.startsWith('R') || up === 'ULT') {
                                   iconUrl = abilitiesList[4]?.icon;
-                                  badge = game === 'wild-rift' ? 'Ult' : up;
+                                  badge = game === 'wild-rift' ? '4' : up;
                                   label = abilitiesList[4]?.name || badge;
                                   desc = abilitiesList[4]?.desc;
                                 } else if (up === 'FLASH' || tok === 'وميض' || tok === 'فلاش') {
@@ -1412,7 +1428,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             } else {
                               const slotIdx = matchAbilitySlot(step);
                               if (slotIdx >= 0) {
-                                const slotBadges = game === 'wild-rift' ? ['P', '1', '2', '3', 'Ult'] : ['P', 'Q', 'W', 'E', 'R'];
+                                const slotBadges = game === 'wild-rift' ? ['P', '1', '2', '3', '4'] : ['P', 'Q', 'W', 'E', 'R'];
                                 resolvedTokens.push({
                                   id: `${combo.id}-tok-${resolvedTokens.length}`,
                                   iconUrl: abilitiesList[slotIdx]?.icon,
@@ -1602,7 +1618,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           </h3>
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                             {(champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips).slice(0, 3).map((tip, i) => (
-                              <li key={i}>• {simplifyChampionTip(tip, lang)}</li>
+                              <li key={i}>• {simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang)}</li>
                             ))}
                           </ul>
                         </div>
@@ -1615,7 +1631,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           </h3>
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                             {(champDetail?.enemytips?.length ? champDetail.enemytips : getFallbackTips(activeChamp, lang).enemytips).slice(0, 3).map((tip, i) => (
-                              <li key={i}>• {simplifyChampionTip(tip, lang)}</li>
+                              <li key={i}>• {simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang)}</li>
                             ))}
                           </ul>
                         </div>
@@ -1847,8 +1863,49 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 </section>
 
-                {/* Dedicated Mobile-First Full Rune Tree Section */}
-                {(() => {
+                {/* Runes: Wild Rift has its own rune set, so it gets a flat
+                    list instead of the LoL PC rune tree. */}
+                {game === 'wild-rift' ? (
+                  <section
+                    className="p-3.5 sm:p-5 rounded-2xl border space-y-3"
+                    style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                  >
+                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                      <h2 className="text-sm sm:text-base font-black flex items-center gap-2" style={{ color: accent }}>
+                        <Sparkles className="w-4 h-4" />
+                        <span>{lang !== 'en' ? 'رونز وايلد ريفت' : 'Wild Rift Runes'}</span>
+                      </h2>
+                      <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                        {lang !== 'en' ? 'من بيانات وايلد ريفت' : 'From Wild Rift data'}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {currentBuild.keystone && (
+                        <span
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-extrabold"
+                          style={{ borderColor: `${accent}66`, backgroundColor: `${accent}1a`, color: accent }}
+                        >
+                          {getRuneIcon(currentBuild.keystone) && (
+                            <img loading="lazy" decoding="async" src={getRuneIcon(currentBuild.keystone)!} alt="" className="w-4 h-4 object-contain" />
+                          )}
+                          {getRuneNameAr(currentBuild.keystone) || currentBuild.keystone}
+                        </span>
+                      )}
+                      {currentRunes.map((rune) => (
+                        <span
+                          key={rune}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold"
+                          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+                        >
+                          {getRuneIcon(rune) && (
+                            <img loading="lazy" decoding="async" src={getRuneIcon(rune)!} alt="" className="w-4 h-4 object-contain" />
+                          )}
+                          {getRuneNameAr(rune) || rune}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+                ) : (() => {
                   const primaryRunesList = currentRunes.slice(0, 3);
                   const secondaryRunesList = currentRunes.slice(3);
                   const primaryTree =
@@ -2263,7 +2320,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   return champRegex.test(blob);
                 });
                 const matchedCurated = [...directCurated, ...challengerMentioned];
-                const spellSlotTokens = game === 'wild-rift' ? ['1', '2', '3', 'Ult'] : ['Q', 'W', 'E', 'R'];
+                const spellSlotTokens = game === 'wild-rift' ? ['1', '2', '3', '4'] : ['Q', 'W', 'E', 'R'];
                 const generatedTricks =
                   directCurated.length > 0
                     ? []
@@ -2561,7 +2618,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         : `${activeChamp.name} Video Guides`}
                     </span>
                   </h2>
-                  {!CHAMPION_VIDEOS[activeChamp.id] && (
+                  {(game === 'wild-rift' || !CHAMPION_VIDEOS[activeChamp.id]) && (
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <a
                         href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
@@ -2591,7 +2648,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   )}
                 </div>
 
-                {CHAMPION_VIDEOS[activeChamp.id] && (
+                {game !== 'wild-rift' && CHAMPION_VIDEOS[activeChamp.id] && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {CHAMPION_VIDEOS[activeChamp.id].ar && (
                       <LazyYouTubePlayer
@@ -3161,6 +3218,111 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
       {/* TAB 3A: STANDALONE RUNES ENCYCLOPEDIA */}
       {subTab === 'runes' && (() => {
+        // Wild Rift has its own rune set. Showing the LoL PC rune trees here
+        // mixed two different games, so WR pages get the runes that Wild Rift
+        // champions actually use.
+        if (game === 'wild-rift') {
+          const catalog = getWildRiftRunesCatalog();
+          const champLabel = (id: string) => allChampions.find((c) => c.id === id)?.name || id;
+          const q = runeSearch.trim().toLowerCase();
+          const filtered = catalog.filter(
+            (r) =>
+              !q ||
+              r.name.toLowerCase().includes(q) ||
+              r.champions.some((id) => id.toLowerCase().includes(q) || champLabel(id).toLowerCase().includes(q))
+          );
+          const groups = [
+            { title: lang !== 'en' ? 'المفاتيح (Keystones)' : 'Keystones', list: filtered.filter((r) => r.keystone) },
+            { title: lang !== 'en' ? 'الرونز الفرعية' : 'Minor Runes', list: filtered.filter((r) => !r.keystone) },
+          ];
+          return (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-black" style={{ color: accent }}>
+                    {lang !== 'en' ? 'رونز وايلد ريفت' : 'Wild Rift Runes'}
+                  </h2>
+                  <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en'
+                      ? `الرونز المستخدمة فعلياً مع أبطال وايلد ريفت (${catalog.length})`
+                      : `Runes actually used by Wild Rift champions (${catalog.length})`}
+                  </p>
+                </div>
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3" style={{ color: 'var(--text-secondary)' }} />
+                  <input
+                    type="text"
+                    value={runeSearch}
+                    onChange={(e) => setRuneSearch(e.target.value)}
+                    aria-label={lang !== 'en' ? 'ابحث في رونز وايلد ريفت' : 'Search Wild Rift runes'}
+                    placeholder={lang !== 'en' ? 'ابحث باسم الرونة أو بطل...' : 'Search rune or champion...'}
+                    className="w-full ps-9 pe-3 py-2 rounded-xl border text-xs font-medium"
+                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                  />
+                </div>
+              </div>
+              {groups.map((group) => (
+                <section key={group.title} className="space-y-3">
+                  <h3 className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                    {group.title} ({group.list.length})
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {group.list.map((r) => {
+                      const icon = getRuneIcon(r.name);
+                      return (
+                        <div key={r.name} className="riot-card p-3.5 space-y-2.5">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {icon ? (
+                              <img loading="lazy" decoding="async" src={icon} alt="" className="w-9 h-9 rounded-lg shrink-0 object-contain" />
+                            ) : (
+                              <span
+                                className="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center font-display font-black text-sm"
+                                style={{ backgroundColor: 'var(--bg-muted)', color: accent }}
+                              >
+                                {r.name.slice(0, 1).toUpperCase()}
+                              </span>
+                            )}
+                            <div className="min-w-0">
+                              <div className="text-[13px] font-black truncate" style={{ color: 'var(--text-primary)' }}>
+                                {r.name}
+                              </div>
+                              <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                                {lang !== 'en'
+                                  ? `${r.champions.length} بطل`
+                                  : `${r.champions.length} champion${r.champions.length === 1 ? '' : 's'}`}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {r.champions.slice(0, 7).map((id) => (
+                              <span
+                                key={id}
+                                className="px-1.5 py-0.5 rounded text-[9px] font-bold"
+                                style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
+                              >
+                                {champLabel(id)}
+                              </span>
+                            ))}
+                            {r.champions.length > 7 && (
+                              <span className="text-[9px] font-bold self-center" style={{ color: 'var(--text-secondary)' }}>
+                                +{r.champions.length - 7}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))}
+              {filtered.length === 0 && (
+                <div className="py-12 text-center text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
+                  {lang !== 'en' ? 'مفيش رونز مطابقة للبحث.' : 'No runes match your search.'}
+                </div>
+              )}
+            </div>
+          );
+        }
         const allRunes = getAllRunesCatalog();
         const trees: Array<{ id: typeof runeTreeFilter; ar: string; en: string; color: string; icon?: string }> = [
           { id: 'all', ar: `الكل (${allRunes.length})`, en: `All (${allRunes.length})`, color: accent },
@@ -3344,7 +3506,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {allSpells
-              .filter((sp) => Boolean(SUMMONER_SPELLS_INFO[sp.id]) && (game !== 'wild-rift' || sp.id !== 'SummonerTeleport'))
+              .filter((sp) => Boolean(SUMMONER_SPELLS_INFO[sp.id]))
               .map((sp) => {
                 const info = SUMMONER_SPELLS_INFO[sp.id];
                 return (
@@ -3363,9 +3525,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <div className="font-extrabold text-sm leading-5 line-clamp-2 min-w-0 overflow-hidden">
                           {lang !== 'en' && info ? `${info.nameAr} • ${sp.name}` : sp.name}
                         </div>
-                        <span className="text-[11px] leading-5 font-display font-bold text-[#0284c7] whitespace-nowrap shrink-0">
-                          CD: {sp.cooldownBurn}s
-                        </span>
+                        {game !== 'wild-rift' && (
+                          <span className="text-[11px] leading-5 font-display font-bold text-[#0284c7] whitespace-nowrap shrink-0">
+                            CD: {sp.cooldownBurn}s
+                          </span>
+                        )}
                       </div>
                       <p className="text-xs leading-4 line-clamp-3 min-h-12 overflow-hidden" style={{ color: 'var(--text-secondary)' }}>
                         {lang !== 'en' && info ? info.descAr : stripHtml(sp.description)}
