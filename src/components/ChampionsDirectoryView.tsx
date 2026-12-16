@@ -61,7 +61,7 @@ import { LazyYouTubePlayer } from './LazyYouTubePlayer';
 import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTournamentsIcon } from './HorusNavIcons';
 import { DragScrollRow } from './DragScrollRow';
-import { t3 } from '../utils/i18n';
+import { patchDateLabel, t3 } from '../utils/i18n';
 
 interface AbilityMeta {
   key: string;
@@ -3751,7 +3751,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
                 <span className="text-xs flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
                   <Calendar className="w-3.5 h-3.5" />
-                  {p.date}
+                  {patchDateLabel(p.date, lang)}
                 </span>
               </div>
               <h3 className="text-base font-bold">{lang !== 'en' ? p.headlineAr : p.headlineEn}</h3>

@@ -2,7 +2,7 @@ import { navigateRoute } from '../utils/navigation';
 import React, { useMemo } from 'react';
 import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTeamsIcon } from './HorusNavIcons';
-import { t3 } from '../utils/i18n';
+import { patchDateLabel, t3 } from '../utils/i18n';
 import {
   ExternalLink,
   GitBranch,
@@ -1049,7 +1049,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     <span className="font-display tabular-nums text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.patch}</span>
                     <span className="text-[13px] sm:text-sm font-medium leading-snug break-words">{lang !== 'en' ? p.headlineAr : p.headlineEn}</span>
                   </div>
-                  <span className="text-[11px] tabular-nums shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.date}</span>
+                  <span className="text-[11px] tabular-nums shrink-0" style={{ color: 'var(--text-secondary)' }}>{patchDateLabel(p.date, lang)}</span>
                 </button>
               ))}
             </div>

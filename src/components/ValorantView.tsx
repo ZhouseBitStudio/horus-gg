@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getRouteParts, navigateRoute, replaceRoute } from '../utils/navigation';
+import { patchDateLabel } from '../utils/i18n';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Lightbulb, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Swords } from 'lucide-react';
 import { PATCH_TIMELINE, VALORANT_HISTORY_META } from '../data/patchHistoryData';
 import { VALORANT_VIDEOS } from '../data/videoGuidesData';
@@ -1103,7 +1104,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 </div>
                 <span className="text-xs text-slate-400 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
-                  {p.date}
+                  {patchDateLabel(p.date, lang)}
                 </span>
               </div>
               <h3 className="text-base font-bold text-slate-100">{lang !== 'en' ? p.headlineAr : p.headlineEn}</h3>
