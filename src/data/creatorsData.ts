@@ -321,6 +321,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@snowargaming', label: 'YouTube (@snowargaming)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/snowar12', label: 'Twitch (snowar12)' },
+      { platform: 'Kick', url: 'https://kick.com/snowar12', label: 'Kick (snowar12)' },
       { platform: 'Facebook', url: 'https://www.facebook.com/Snowoffcial/', label: 'Facebook' },
     ],
   },
