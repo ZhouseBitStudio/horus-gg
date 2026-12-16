@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "394a129993e60549582dc78e3aa3a6e15c0a87db",
+  "generatedFromCommit": "6bb0fbdba4077f9ba2f002b67502860aa515cd7a",
   "counts": {
     "dataFiles": 30,
     "tournaments": 70,
@@ -12,11 +12,11 @@
     "glossaryCategories": 6,
     "leaks": 4,
     "valorantSetups": 5,
-    "valorantTricks": 6,
+    "valorantTricks": 14,
     "crosshairPresets": 4,
     "valorantTeams": 23,
     "wildRiftItems": 177,
-    "wildRiftChampionProfiles": 11,
+    "wildRiftChampionProfiles": 143,
     "lolSummonerSpells": 9,
     "patchTimelineEntries": 19,
     "championHistoryEntries": 72,
@@ -26,7 +26,7 @@
     "smokeRoutes": 19,
     "publicFiles": 725,
     "publicImages": 719,
-    "dataExternalLinks": 665
+    "dataExternalLinks": 1380
   },
   "exports": {
     "tournamentsData": {
@@ -48,7 +48,7 @@
     },
     "valorantData": {
       "VALORANT_SETUPS": 5,
-      "VALORANT_TRICKS": 6,
+      "VALORANT_TRICKS": 14,
       "CROSSHAIR_PRESETS": 4,
       "VALORANT_ROSTERS": 23
     },
@@ -56,7 +56,7 @@
       "WILD_RIFT_ALL_ITEMS": 177
     },
     "wildRiftAbilities": {
-      "WILD_RIFT_PROFILES": 11
+      "WILD_RIFT_PROFILES": 143
     },
     "wildRiftItems": {
       "WILD_RIFT_ITEMS_DB": 207,
@@ -125,9 +125,9 @@
     "src/data/teamCrests.ts": "66870fd84b2571b370f5f1bd55a6501dc925c82e21fa89b3c4f051b78d6cb69a",
     "src/data/tournamentApiMap.ts": "ebd45816661d585956a2d6e45320df8c4c59a4af347e0d582edf119227c568a5",
     "src/data/tournamentsData.ts": "7f0bdbbfe19569d4193e7925599a620988d26fb1e81f9543a2b1ecb06bf66278",
-    "src/data/valorantData.ts": "525c4cf9b1a4df2cc349106eed523312332503256bad4c36f715b1f3ee28ca8b",
+    "src/data/valorantData.ts": "2b6b3aa6b9054e5370dedfb3460dbb5dd636e1b3815acbb5ec4da79a9a4595e2",
     "src/data/videoGuidesData.ts": "d38b2e194d6fd0d82c1d46efe79a00d9a0ee8615889fdbed44d323afccf40b75",
-    "src/data/wildRiftAbilities.ts": "34f133a148ae70183ebf5845c002e55ecfbeaec634420ff2ab960a5244d0f290",
+    "src/data/wildRiftAbilities.ts": "17a98548fd1eab7753fe748ec10e64cbb00708c172a7e33d58e44d528e13b1aa",
     "src/data/wildRiftAllItems.ts": "61b69a391c0d9c2e35cd46515148e4e823f99c99ca7fcb3f7b34bba4feedf683",
     "src/data/wildRiftImages.ts": "4d7142c3644d4045329352c1558f77b0722e2a7ace7e20b4ddb81f390370c786",
     "src/data/wildRiftItems.ts": "cbc2b708e527e26496f8ccd520f077ad91397be161782cf52f407ef8b45fdf81",
@@ -596,7 +596,7 @@
     "public/runes/unshakeable.avif": "c9ad670e168f46920dac4f34ae680697a4f6501a462860cc8eef931faa025ac4",
     "public/runes/waterwalking.png": "c3d4d56136a22fc51b42c906f90fe3cffd44468fd12013d26dfc72124426b6a8",
     "public/runes/zombie-ward.avif": "e58fffb60b08172b2e2b6ad679e49fd130f1193f00a7285bedd1098ec24ba3e0",
-    "public/sitemap.xml": "51e173bcc90cfafa824b3db4b4da32e943bc952a5c1a7f044862d713e1deb99a",
+    "public/sitemap.xml": "f0cf6c19679a3a6d92d3d8a210d9d7611280dba1875556c668babd914b8c2079",
     "public/sw.js": "98eccf334195d3dd7a7a068c0a11f77519b1d5e9bfa823176c71e7c1c9d8907a",
     "public/teams/anubis-gaming.png": "b158af77b50174e066f4090f1184e9615a2e45166f7fb7a46a23022625d746c1",
     "public/teams/anubis-gaming.webp": "1b094ae09c99918a7a5f00997b49faf0096c57a3b0dc512848c68c3d4c7cf33b",

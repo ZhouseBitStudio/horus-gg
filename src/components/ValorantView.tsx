@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useMemo, useState } from 'react';
 import { getRouteParts, navigateRoute, replaceRoute } from '../utils/navigation';
-import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Lightbulb, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Swords, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Lightbulb, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Swords } from 'lucide-react';
 import { PATCH_TIMELINE, VALORANT_HISTORY_META } from '../data/patchHistoryData';
 import { VALORANT_VIDEOS } from '../data/videoGuidesData';
 import {
@@ -114,6 +113,21 @@ function safeDecodeSegment(value: string): string {
   }
 }
 
+// Every agent gets a stable, readable URL: /valorant/agents/jett, /kay-o ...
+const agentSlug = (agent: ValorantApiAgent): string =>
+  agentEnglishName(agent)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const findAgentByRouteSlug = (agents: ValorantApiAgent[], rawSlug: string): ValorantApiAgent | undefined => {
+  const slug = rawSlug.trim().toLowerCase();
+  if (!slug) return undefined;
+  return agents.find(
+    (a) => a.uuid.toLowerCase() === slug || agentSlug(a) === slug || a.displayName.toLowerCase() === slug
+  );
+};
+
 export const ValorantView: React.FC<ValorantViewProps> = ({
   lang,
   allAgents,
@@ -135,6 +149,55 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const [localValSearch, setLocalValSearch] = useState<string>('');
   const [agentSort, setAgentSort] = useState<'newest' | 'az' | 'role'>('newest');
   const [activeAgent, setActiveAgent] = useState<ValorantApiAgent | null>(null);
+  const [agentRouteSlug, setAgentRouteSlug] = useState<string>(() => {
+    const parts = getRouteParts();
+    return parts[0] === 'valorant' && parts[1] === 'agents' && parts[2] ? safeDecodeSegment(parts[2]) : '';
+  });
+  const scrollBeforeAgentRef = React.useRef<number>(0);
+  const prevActiveAgentRef = React.useRef<ValorantApiAgent | null>(activeAgent);
+
+  const openAgent = (agent: ValorantApiAgent) => {
+    scrollBeforeAgentRef.current = window.scrollY;
+    setAgentRouteSlug(agentSlug(agent));
+    setActiveAgent(agent);
+    navigateRoute(`/valorant/agents/${agentSlug(agent)}`);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const closeAgent = () => {
+    setActiveAgent(null);
+    setAgentRouteSlug('');
+    navigateRoute('/valorant/agents');
+  };
+
+  // Keep the list's scroll position when coming back from an agent page.
+  React.useLayoutEffect(() => {
+    const prev = prevActiveAgentRef.current;
+    prevActiveAgentRef.current = activeAgent;
+    if (prev && !activeAgent && scrollBeforeAgentRef.current > 0) {
+      const targetY = scrollBeforeAgentRef.current;
+      window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      });
+    }
+  }, [activeAgent]);
+
+  // Direct links (/valorant/agents/jett) resolve once the agent list loads.
+  React.useEffect(() => {
+    if (!agentRouteSlug || allAgents.length === 0) return;
+    const found = findAgentByRouteSlug(allAgents, agentRouteSlug);
+    if (found) setActiveAgent(found);
+  }, [allAgents, agentRouteSlug]);
+
+  React.useEffect(() => {
+    if (!activeAgent) return;
+    const previous = document.title;
+    document.title = `${activeAgent.displayName} — VALORANT | HORUS GG`;
+    return () => {
+      document.title = previous;
+    };
+  }, [activeAgent]);
 
   React.useEffect(() => {
     if (activeAgent) {
@@ -210,8 +273,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         const slug = safeDecodeSegment(parts[2]).toLowerCase();
         const found = weapons.find((w) => w.displayName.toLowerCase() === slug || w.uuid.toLowerCase() === slug);
         setActiveWeapon(found || null);
+      } else if (parts[1] === 'agents' && parts[2]) {
+        const slug = safeDecodeSegment(parts[2]);
+        setAgentRouteSlug(slug);
+        setActiveAgent(findAgentByRouteSlug(allAgents, slug) || null);
+        setSubTab('agents');
       } else {
         setActiveWeapon(null);
+        setActiveAgent(null);
+        setAgentRouteSlug('');
         if (parts[1] === 'agents' || parts[1] === 'weapons' || parts[1] === 'maps' || parts[1] === 'tricks' || parts[1] === 'crosshairs' || parts[1] === 'patches') {
           setSubTab(parts[1]);
         }
@@ -219,11 +289,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, [weapons]);
+  }, [weapons, allAgents]);
 
   React.useEffect(() => {
     const parts = getRouteParts();
     if (parts[0] === 'valorant' && parts[1] === 'weapons' && parts[2]) return;
+    if (parts[0] === 'valorant' && parts[1] === 'agents' && parts[2]) return;
     const nextPath = `/valorant/${subTab}`;
     if (window.location.pathname !== nextPath) {
       replaceRoute(nextPath);
@@ -352,7 +423,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             return (
               <button
                 key={tab.id}
-                onClick={() => setSubTab(tab.id as typeof subTab)}
+                onClick={() => {
+                  setActiveAgent(null);
+                  setAgentRouteSlug('');
+                  setSubTab(tab.id as typeof subTab);
+                  navigateRoute(`/valorant/${tab.id}`);
+                }}
                 className="pb-2.5 text-xs font-extrabold tracking-wide flex items-center gap-1.5 whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
                 style={{
                   borderColor: active ? '#9b1c28' : 'transparent',
@@ -370,6 +446,36 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       {/* ALL AGENTS */}
       {subTab === 'agents' && (
         <div className="space-y-5">
+          {activeAgent ? (
+            <AgentDetail
+              key={activeAgent.uuid}
+              agent={activeAgent}
+              lang={lang}
+              curatedSetups={curatedSetups}
+              onBack={closeAgent}
+            />
+          ) : agentRouteSlug && !loadingAgents && allAgents.length > 0 ? (
+            <div
+              className="py-16 px-4 rounded-2xl border border-dashed flex flex-col items-center justify-center gap-3 text-center"
+              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+            >
+              <Search className="w-7 h-7" style={{ color: 'var(--text-secondary)' }} />
+              <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                {lang !== 'en' ? 'العميل مش موجود' : 'Agent not found'}
+              </div>
+              <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en' ? 'الرابط قد يكون قديم أو الاسم غلط.' : 'The link may be old or the name is wrong.'}
+              </p>
+              <button
+                type="button"
+                onClick={closeAgent}
+                className="mt-1 px-4 py-2 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+              >
+                {lang !== 'en' ? 'كل العملاء' : 'All agents'}
+              </button>
+            </div>
+          ) : (
+            <>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 text-slate-400 pointer-events-none" />
@@ -461,9 +567,14 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               {filteredAgents.map((agent) => {
                 const meta = VALORANT_HISTORY_META[agentEnglishName(agent)];
                 return (
-                  <button
+                  <a
                     key={agent.uuid}
-                    onClick={() => setActiveAgent(agent)}
+                    href={`/valorant/agents/${agentSlug(agent)}`}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      openAgent(agent);
+                    }}
                     className="group relative rounded-2xl overflow-hidden bg-[#0e1420] text-start transition-all cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl hover:-translate-y-1"
                   >
                     <img
@@ -494,10 +605,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="text-[10px] text-slate-400 mt-0.5">{meta.releaseEpisode}</div>
                       )}
                     </div>
-                  </button>
+                  </a>
                 );
               })}
             </div>
+          )}
+            </>
           )}
         </div>
       )}
@@ -1013,32 +1126,20 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         </div>
       )}
 
-      {/* FULL AGENT MODAL */}
-      {activeAgent && (
-        <AgentDetailModal
-          key={activeAgent.uuid}
-          agent={activeAgent}
-          lang={lang}
-          curatedSetups={curatedSetups}
-          onClose={() => setActiveAgent(null)}
-        />
-      )}
     </div>
   );
 };
 
-interface AgentDetailModalProps {
+interface AgentDetailProps {
   agent: ValorantApiAgent;
   lang: Lang;
   curatedSetups: ValorantSetup[];
-  onClose: () => void;
+  onBack: () => void;
 }
 
-const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curatedSetups, onClose }) => {
+const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, onBack }) => {
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState(0);
   const [portraitSrc, setPortraitSrc] = useState(agent.fullPortrait || agent.displayIcon || '');
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const isEn = lang === 'en';
   const canonicalName = agentEnglishName(agent);
   const meta = VALORANT_HISTORY_META[canonicalName];
@@ -1057,69 +1158,12 @@ const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curate
     ? 'linear-gradient(to right, #0b101b 0%, rgba(11,16,27,0.88) 25%, rgba(11,16,27,0.35) 45%, rgba(11,16,27,0) 66%)'
     : 'linear-gradient(to left, #0b101b 0%, rgba(11,16,27,0.88) 25%, rgba(11,16,27,0.35) 45%, rgba(11,16,27,0) 66%)';
 
-  // Lock page scroll while the dialog is open, move focus inside it, and
-  // return focus to the agent card when it closes.
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus({ preventScroll: true });
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      previouslyFocused?.focus({ preventScroll: true });
-    };
-  }, []);
-
-  // Escape closes the dialog and Tab stays inside it.
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      const root = dialogRef.current;
-      if (!root) return;
-      const focusables = Array.from(
-        root.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), input, select, textarea'
-        )
-      ).filter((el) => el.offsetParent !== null);
-      if (focusables.length === 0) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey) {
-        if (active === first || !root.contains(active)) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else if (active === last || !root.contains(active)) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md sm:p-6"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      role="presentation"
+  return (
+    <section
+      aria-labelledby="valorant-agent-title"
+      className="animate-dropdown-in relative flex flex-col w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] text-white shadow-2xl"
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="valorant-agent-title"
-        className="animate-dropdown-in relative flex flex-col w-full sm:max-w-4xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] overflow-hidden rounded-t-2xl sm:rounded-2xl border border-white/10 bg-[#0b101b] text-white shadow-2xl"
-      >
-        {/* Header. The extra mobile height keeps the close button clear of the
+        {/* Header. The extra mobile height keeps the back button clear of the
             role badge: at h-44 they overlapped by ~11px on a 390px screen. */}
         <div className="relative h-52 sm:h-60 shrink-0 overflow-hidden bg-[#0e1420]">
           {portraitSrc && (
@@ -1138,15 +1182,19 @@ const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curate
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b101b] via-[#0b101b]/35 to-transparent" />
           <div className="pointer-events-none absolute inset-0" style={{ background: sideFade }} />
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label={isEn ? 'Close agent details' : 'إغلاق تفاصيل العميل'}
-            className="absolute top-3 start-3 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-black/80 cursor-pointer"
+          <a
+            href="/valorant/agents"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onBack();
+            }}
+            aria-label={isEn ? 'Back to all agents' : 'رجوع لكل العملاء'}
+            className="absolute top-3 start-3 z-20 inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3.5 text-white backdrop-blur-md transition-colors hover:bg-black/80 cursor-pointer"
           >
-            <X className="h-5 w-5" />
-          </button>
+            <ArrowLeft className={`h-4 w-4 ${isEn ? '' : 'rotate-180'}`} />
+            <span className="text-xs font-extrabold">{isEn ? 'All agents' : 'كل العملاء'}</span>
+          </a>
 
           <div className="relative z-10 flex h-full flex-col justify-end p-5 pt-20 sm:p-6 sm:pt-16 pe-[46%] sm:pe-[36%]">
             <div className="flex flex-wrap items-center gap-2">
@@ -1175,10 +1223,7 @@ const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curate
         </div>
 
         {/* Content */}
-        <div
-          className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 sm:py-6 space-y-6"
-          style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
-        >
+        <div className="px-4 sm:px-6 py-5 sm:py-6 space-y-6">
           {/* Abilities first: gameplay info is what visitors open an agent for */}
           {abilities.length > 0 && (
             <section className="space-y-3">
@@ -1385,8 +1430,6 @@ const AgentDetailModal: React.FC<AgentDetailModalProps> = ({ agent, lang, curate
             </div>
           </section>
         </div>
-      </div>
-    </div>,
-    document.body
+    </section>
   );
 };

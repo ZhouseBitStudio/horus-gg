@@ -6,6 +6,36 @@
   <url><loc>https://horus-gg.horusgg.workers.dev/items/wild-rift</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://horus-gg.horusgg.workers.dev/items/lol-pc</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://horus-gg.horusgg.workers.dev/valorant</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/astra</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/breach</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/brimstone</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/chamber</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/clove</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/cypher</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/deadlock</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/fade</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/gekko</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/harbor</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/hush</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/iso</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/jett</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/kay-o</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/killjoy</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/miks</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/neon</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/omen</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/phoenix</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/raze</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/reyna</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/sage</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/skye</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/sova</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/tejo</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/veto</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/viper</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/vyse</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/waylay</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horus-gg.horusgg.workers.dev/valorant/agents/yoru</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://horus-gg.horusgg.workers.dev/esports/tournaments/all</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://horus-gg.horusgg.workers.dev/esports/teams/all</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://horus-gg.horusgg.workers.dev/esports/matches/all</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>

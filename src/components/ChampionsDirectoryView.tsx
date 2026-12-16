@@ -106,12 +106,13 @@ function buildAbilitiesForChamp(
           ? wrSkillBySlot.get('P')!.descAr
           : wrSkillBySlot.get('P')!.descEn
         : stripHtmlText(detail.passive.description),
-      icon: getDDragonPassiveIcon(version, detail.passive.image.full),
+      icon: wrSkillBySlot.get('P')?.icon || getDDragonPassiveIcon(version, detail.passive.image.full),
       cd: 'Passive',
       cost: '',
     },
     ...detail.spells.map((sp, i) => {
-      const slotKey = game === 'wild-rift' ? ['1', '2', '3', 'Ult'][i] : ['Q', 'W', 'E', 'R'][i];
+      // Wild Rift numbers its kit 1 / 2 / 3 / 4, never "Ult".
+      const slotKey = game === 'wild-rift' ? ['1', '2', '3', '4'][i] : ['Q', 'W', 'E', 'R'][i];
       const wrSk = wrSkillBySlot.get(slotKey);
       return {
         key: slotKey,
@@ -121,9 +122,11 @@ function buildAbilitiesForChamp(
             : wrSk.nameEn
           : sp.name,
         desc: wrSk ? (lang !== 'en' ? wrSk.descAr : wrSk.descEn) : stripHtmlText(sp.description),
-        icon: getDDragonSpellIcon(version, sp.image.full),
-        cd: `${sp.cooldownBurn}s`,
-        cost: sp.costBurn !== '0' ? sp.costBurn : '',
+        icon: wrSk?.icon || getDDragonSpellIcon(version, sp.image.full),
+        // Cooldowns and costs on this page come from the LoL PC data file;
+        // never present them as Wild Rift numbers.
+        cd: wrSk ? '' : `${sp.cooldownBurn}s`,
+        cost: wrSk || sp.costBurn === '0' ? '' : sp.costBurn,
       };
     }),
   ];
@@ -1188,15 +1191,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               )}
 
-              {game === 'wild-rift' && !champStat && (
-                <div
-                  className="w-full sm:w-auto text-[11px] font-bold px-3.5 py-2.5 horus-btn-chamfer border border-white/10 bg-black/60 backdrop-blur-md"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  {lang !== 'en' ? 'إحصائيات وايلد ريفت لهذا البطل مش متاحة حالياً' : 'Wild Rift stats are not available for this champion yet'}
-                </div>
-              )}
-
               {champDetail && (
                 <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
@@ -1260,23 +1254,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   <h2 className="text-base font-black" style={{ color: accent }}>
                     {game === 'wild-rift'
                       ? lang !== 'en'
-                        ? 'مهارات وايلد ريفت (Passive + 1 / 2 / 3 / Ult)'
-                        : 'Wild Rift Abilities (Passive + 1 / 2 / 3 / Ult)'
+                        ? 'مهارات وايلد ريفت (Passive + 1 / 2 / 3 / 4)'
+                        : 'Wild Rift Abilities (Passive + 1 / 2 / 3 / 4)'
                       : lang !== 'en'
                         ? 'المهارات (Passive + Q / W / E / R)'
                         : 'Abilities (Passive + Q / W / E / R)'}
                   </h2>
-
-                  {game === 'wild-rift' && !WILD_RIFT_PROFILES[activeChamp.id] && (
-                    <p
-                      className="text-[11px] leading-relaxed rounded-lg border px-3 py-2"
-                      style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
-                    >
-                      {lang !== 'en'
-                        ? 'بيانات مهارات وايلد ريفت مش متوفرة لهذا البطل حالياً — المعروض هو وصف نسخة لول بي سي، والأرقام قد تختلف.'
-                        : 'Wild Rift ability data is not available for this champion yet. The abilities shown are the LoL PC kit and numbers may differ.'}
-                    </p>
-                  )}
 
                   {loadingDetail ? (
                         <div className="py-8 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -1526,7 +1509,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   dir={combo.steps.every((s) => /^[\x00-\x7F]+$/.test(s)) ? 'ltr' : 'auto'}
                                   style={{ color: 'var(--text-secondary)' }}
                                 >
-                                  {combo.steps.join(' → ')}
+                                  {combo.steps
+                                    .map((step) => (game === 'wild-rift' && /^ult(imate)?$/i.test(step.trim()) ? '4' : step))
+                                    .join(' → ')}
                                 </p>
                               )}
                             </article>
