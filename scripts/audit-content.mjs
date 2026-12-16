@@ -9,12 +9,12 @@ const issues = [];
 const flag = (kind, detail) => issues.push(`[${kind}] ${detail}`);
 
 try {
-  const [tour, creators, builds, valorant, wrItems, wrAll, live, patch, videos, glossary, leaks, spells, crests, stats, tricks, extra, extra2, wrAb] = await Promise.all([
+  const [tour, creators, builds, valorant, wrItems, wrAll, live, patch, videos, glossary, leaks, spells, crests, stats, tricks, extra, extra2, wrAb, vs] = await Promise.all([
     load('tournamentsData'), load('creatorsData'), load('buildsData'), load('valorantData'),
     load('wildRiftItems'), load('wildRiftAllItems'), load('championLiveData'), load('patchHistoryData'),
     load('videoGuidesData'), load('glossary'), load('leaksData'), load('spellsData'), load('teamCrests'),
     load('championStatsData'), load('championTricksData'), load('championTricksExtra'), load('championTricksExtra2'),
-    load('wildRiftAbilities'),
+    load('wildRiftAbilities'), load('championVsTips'),
   ]);
 
   const lolIds = new Set(Object.keys(live.LOL_CHAMPION_DATA));
@@ -83,6 +83,12 @@ try {
   checkChampKeys('EXTRA_CHAMPION_TRICKS', extra.EXTRA_CHAMPION_TRICKS);
   checkChampKeys('EXTRA_CHAMPION_TRICKS_2', extra2.EXTRA_CHAMPION_TRICKS_2);
   checkChampKeys('WILD_RIFT_PROFILES', wrAb.WILD_RIFT_PROFILES, wrIds);
+  checkChampKeys('CHAMPION_VS_TIPS', vs.CHAMPION_VS_TIPS);
+  for (const [id, tips] of Object.entries(vs.CHAMPION_VS_TIPS)) {
+    if (!Array.isArray(tips) || tips.length === 0) flag('VS_TIPS', `${id}: no tips`);
+    else if (tips.some((t) => typeof t !== 'string' || !t.trim())) flag('VS_TIPS', `${id}: empty tip`);
+    else if (tips.some((t) => /[A-Za-z]{3,}\s*\([^)]*[A-Za-z][^)]*\)/.test(t) && /undefined|NaN/.test(t))) flag('VS_TIPS', `${id}: placeholder text`);
+  }
   // Wild Rift has exclusives (Norra) that DDragon does not know about; they
   // are valid keys even though they are not in the PC-based roster.
   for (const key of Object.keys(stats.WR_CHAMPION_STATS)) {

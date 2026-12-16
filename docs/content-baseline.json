@@ -1,7 +1,7 @@
 {
-  "generatedFromCommit": "8d95c70a821cad74c1e1f0fb0b4d867e70fd62d8",
+  "generatedFromCommit": "4f00506704a3b13612d4873496bd878add912127",
   "counts": {
-    "dataFiles": 30,
+    "dataFiles": 31,
     "tournaments": 70,
     "championsLoL": 173,
     "championsWildRift": 143,
@@ -111,6 +111,7 @@
     "src/data/championTricksData.ts": "dfd79109bee80e5cf59553e01de4d74157dc4e4cc6c1d4f1774b499d567806ea",
     "src/data/championTricksExtra.ts": "8f5e1f400db26d24673b948fa656ab8f975a6cba6e6c9dafd671f5c4fe4dda97",
     "src/data/championTricksExtra2.ts": "5a82ddf5e2e7d5c344ee7a8df60c22cdd042fe0262965f2d12a401af46f29cbe",
+    "src/data/championVsTips.ts": "af00aef690e5a67ea7547f276133a8678d8ffc7856f78f77284b5d382b5927c0",
     "src/data/creatorsData.ts": "fb4705accd36ebc6e2ed250a48644f9ecb21303a15bca4bcc65e94118734ee96",
     "src/data/crestAccent.ts": "5a82b614d3b596b4d93e2099137e0a33be303e0fba1d61e8fc563d98d439c90c",
     "src/data/glossary.ts": "38f19da315470361c26b75edada62da2c99ca6c91054a3f1ce2e2b35c72883fb",

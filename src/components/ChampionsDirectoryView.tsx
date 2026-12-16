@@ -37,6 +37,7 @@ import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import { getChampionTricks } from '../data/championTricksData';
 import { getChampionLoreProfile } from '../data/championLoreData';
+import { CHAMPION_VS_TIPS } from '../data/championVsTips';
 import {
   type DDragonChampionDetail,
   type DDragonChampionSummary,
@@ -1100,6 +1101,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
     const matchups = getChampionMatchups(activeChamp.id, activeChamp.tags, game, liveStatsMap);
+    const allyTips = champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips;
+    // Our own simple Arabic bullets come first; Riot's tips (localized) are the
+    // fallback for champions we have not written yet or for the English UI.
+    const customVsTips = lang !== 'en' ? CHAMPION_VS_TIPS[activeChamp.id] : undefined;
+    const enemyTips = customVsTips?.length
+      ? customVsTips
+      : champDetail?.enemytips?.length
+      ? champDetail.enemytips
+      : getFallbackTips(activeChamp, lang).enemytips;
     const openChampById = (cid: string) => {
       const found = allChampions.find((c) => c.id.toLowerCase() === cid.toLowerCase());
       if (found) {
@@ -1608,29 +1618,29 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </div>
                   </div>
 
-                  {((champDetail?.allytips?.length ?? 0) > 0 || (champDetail?.enemytips?.length ?? 0) > 0 || getFallbackTips(activeChamp, lang).allytips.length > 0) && (
+                  {(allyTips.length > 0 || enemyTips.length > 0) && (
                     <div className="riot-panel p-6 space-y-4">
-                      {(champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips).length > 0 && (
+                      {allyTips.length > 0 && (
                         <div className="space-y-2">
                           <h3 className="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>{lang !== 'en' ? `نصايح اللعب بـ ${activeChamp.name}` : `Playing As ${activeChamp.name}`}</span>
                           </h3>
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                            {(champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips).slice(0, 3).map((tip, i) => (
+                            {allyTips.slice(0, 3).map((tip, i) => (
                               <li key={i}>• {simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang)}</li>
                             ))}
                           </ul>
                         </div>
                       )}
-                      {(champDetail?.enemytips?.length ? champDetail.enemytips : getFallbackTips(activeChamp, lang).enemytips).length > 0 && (
+                      {enemyTips.length > 0 && (
                         <div className="space-y-2 pt-3 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                           <h3 className="text-xs font-extrabold text-rose-400 flex items-center gap-1.5">
                             <ShieldAlert className="w-3.5 h-3.5" />
                             <span>{lang !== 'en' ? `إزاي تلعب ضد ${activeChamp.name}` : `Playing Against ${activeChamp.name}`}</span>
                           </h3>
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                            {(champDetail?.enemytips?.length ? champDetail.enemytips : getFallbackTips(activeChamp, lang).enemytips).slice(0, 3).map((tip, i) => (
+                            {enemyTips.slice(0, customVsTips?.length ? 6 : 3).map((tip, i) => (
                               <li key={i}>• {simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang)}</li>
                             ))}
                           </ul>
