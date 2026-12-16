@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "4f00506704a3b13612d4873496bd878add912127",
+  "generatedFromCommit": "4f13fe02af8fbb345242ce014cc4632c2fb7a7e8",
   "counts": {
     "dataFiles": 31,
     "tournaments": 70,
@@ -26,7 +26,7 @@
     "smokeRoutes": 19,
     "publicFiles": 725,
     "publicImages": 719,
-    "dataExternalLinks": 1381
+    "dataExternalLinks": 1382
   },
   "exports": {
     "tournamentsData": {
@@ -112,7 +112,7 @@
     "src/data/championTricksExtra.ts": "8f5e1f400db26d24673b948fa656ab8f975a6cba6e6c9dafd671f5c4fe4dda97",
     "src/data/championTricksExtra2.ts": "5a82ddf5e2e7d5c344ee7a8df60c22cdd042fe0262965f2d12a401af46f29cbe",
     "src/data/championVsTips.ts": "af00aef690e5a67ea7547f276133a8678d8ffc7856f78f77284b5d382b5927c0",
-    "src/data/creatorsData.ts": "fb4705accd36ebc6e2ed250a48644f9ecb21303a15bca4bcc65e94118734ee96",
+    "src/data/creatorsData.ts": "476113c05e264949860e034187be9229810b4df94fccb4da1d92678e90b27785",
     "src/data/crestAccent.ts": "5a82b614d3b596b4d93e2099137e0a33be303e0fba1d61e8fc563d98d439c90c",
     "src/data/glossary.ts": "38f19da315470361c26b75edada62da2c99ca6c91054a3f1ce2e2b35c72883fb",
     "src/data/historicTeams.ts": "66596d51c5b9ae322c4212bba862401be2926e4364f78477391aea8e9092b551",
