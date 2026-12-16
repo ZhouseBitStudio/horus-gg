@@ -1,4 +1,5 @@
 import { getRouteParts, navigateRoute } from '../utils/navigation';
+import { matchesSearch } from '../utils/searchMatch';
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
 import {
@@ -680,9 +681,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         const normQ = normalizeArQuery(q);
         const mappedId = ARABIC_CHAMP_ALIASES[normQ];
         const matchesDirect =
-          c.name.toLowerCase().includes(q) ||
-          c.id.toLowerCase().includes(q) ||
-          c.title.toLowerCase().includes(q) ||
+          [c.name, c.nameEn, c.id, c.title].filter(Boolean).some((value) => matchesSearch(String(value), q)) ||
           normalizeArQuery(c.name).includes(normQ);
         const matchesAlias = mappedId ? c.id.toLowerCase().includes(mappedId) : false;
         if (!matchesDirect && !matchesAlias) {
@@ -1639,11 +1638,24 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             <ShieldAlert className="w-3.5 h-3.5" />
                             <span>{lang !== 'en' ? `إزاي تلعب ضد ${activeChamp.name}` : `Playing Against ${activeChamp.name}`}</span>
                           </h3>
+                          {customVsTips?.length ? (
+                            <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                              الشرح مبسّط: بنقولك أخطر حاجة عنده وإيه اللي تعمله. Q/W/E/R أزرار المهارات في لول بي سي، و1/2/3/4 في وايلد ريفت.
+                            </p>
+                          ) : null}
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                             {enemyTips.slice(0, customVsTips?.length ? 6 : 3).map((tip, i) => (
                               <li key={i}>• {simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang)}</li>
                             ))}
                           </ul>
+                          {customVsTips?.length ? (
+                            <details className="text-[11px] rounded-lg border px-3 py-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                              <summary className="font-bold cursor-pointer">مصطلحات الشرح</summary>
+                              <p className="mt-1.5 leading-relaxed">
+                                CC = تثبيت أو تحكم في الحركة • Anti-Heal = تقليل الشفاء • AOE = ضرر في مساحة • Untargetable = ما ينفعش تستهدفه مؤقتاً • Burst = ضرر مفاجئ كبير • Kite = تضرب وتتحرك.
+                              </p>
+                            </details>
+                          ) : null}
                         </div>
                       )}
                     </div>

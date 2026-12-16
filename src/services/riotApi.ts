@@ -16,6 +16,8 @@ export interface DDragonChampionSummary {
   id: string;
   key: string;
   name: string;
+  /** Canonical English name, kept even when the UI is Arabic (for search). */
+  nameEn?: string;
   title: string;
   blurb: string;
   tags: string[];
@@ -457,7 +459,17 @@ export async function fetchAllLolChampions(
     );
     if (!res.ok) return [];
     const json = await res.json();
-    return Object.values(json.data) as DDragonChampionSummary[];
+    const champions = Object.values(json.data) as DDragonChampionSummary[];
+    if (locale === 'en_US') return champions.map((c) => ({ ...c, nameEn: c.name }));
+    // Also fetch the English list so searching "Wukong" works while the UI
+    // shows "ووكونغ". Failures are non-fatal: the Arabic list still works.
+    const enRes = await fetch(
+      `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`
+    );
+    if (!enRes.ok) return champions;
+    const enJson = await enRes.json();
+    const enById = enJson.data as Record<string, { name?: string }>;
+    return champions.map((c) => ({ ...c, nameEn: enById[c.id]?.name || c.name }));
   } catch {
     return [];
   }

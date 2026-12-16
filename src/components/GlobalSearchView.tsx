@@ -4,6 +4,7 @@ import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
 import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, getDDragonChampSquare } from '../services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from '../types';
+import { matchesSearch } from '../utils/searchMatch';
 
 export interface SearchSuggestion {
   id: string;
@@ -30,11 +31,12 @@ export function buildGlobalSearchMatches(
 
   // 1. Champions
   const champMatches = allChampions
-    .filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.id.toLowerCase().includes(q) ||
-        c.title.toLowerCase().includes(q)
+    .filter((c) =>
+      // nameEn covers "Wukong" while the Arabic UI shows "ووكونغ"; matchesSearch
+      // covers Arabic spelling variants like "وكونج" and small typos.
+      [c.name, c.nameEn, c.id, c.title]
+        .filter(Boolean)
+        .some((value) => matchesSearch(String(value), rawQuery))
     )
     .slice(0, limitPerGroup);
   for (const c of champMatches) {
@@ -50,7 +52,7 @@ export function buildGlobalSearchMatches(
 
   // 2. VALORANT Agents
   const agentMatches = allAgents
-    .filter((a) => a.displayName.toLowerCase().includes(q) || a.role?.displayName.toLowerCase().includes(q))
+    .filter((a) => matchesSearch(a.displayName, rawQuery) || matchesSearch(a.role?.displayName || '', rawQuery))
     .slice(0, limitPerGroup);
   for (const a of agentMatches) {
     results.push({
