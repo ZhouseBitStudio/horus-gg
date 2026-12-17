@@ -10,6 +10,7 @@ import type { DDragonItemInfo } from '../services/riotApi';
 import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
 import { DragScrollRow } from './DragScrollRow';
+import { ItemTooltip } from './ItemTooltip';
 import { BrandMark } from './GameBrandIcon';
 import { matchesSearch } from '../utils/searchMatch';
 
@@ -1476,73 +1477,53 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
       {/* Items Display: Grid or List View */}
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        // Icon-only square grid: every detail (name, price, stats, tip) lives in
+        // the hover tooltip, which is portaled so no card can clip it.
+        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
           {visibleItems.map((it) => {
-            const { badge, shortSummary, tip } = getItemCardStyle(it, lang);
+            const { badge, tip } = getItemCardStyle(it, lang);
             const iconSrc = it.iconUrl || getItemIcon(it.id, liveVersion);
+            // The tooltip already prints the English name, so drop the
+            // parenthetical from the Arabic one to avoid "X (Y) • Y".
+            const arName = it.nameAr?.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || it.nameAr;
             return (
-              <button
+              <ItemTooltip
                 key={it.id}
-                type="button"
-                onClick={() => openItem(it, false)}
-                className="cv-auto rounded-md border-s-2 p-3 flex flex-col justify-between gap-2 text-start cursor-pointer transition-all hover:-translate-y-0.5 hover:bg-[var(--bg-elevated)]"
-                style={{ backgroundColor: 'var(--bg-surface)', borderInlineStartColor: badge.color }}
+                game={game}
+                itemId={it.id}
+                name={it.name}
+                nameAr={arName}
+                itemData={game === 'lol-pc' ? allItems[it.id] : undefined}
+                wrItemData={game === 'wild-rift' ? WILD_RIFT_ITEMS_DB[it.id] : undefined}
+                customNoteAr={tip}
+                customNoteEn={tip}
+                categoryLabel={lang !== 'en' ? badge.labelAr : badge.labelEn}
+                lang={lang}
               >
-                <div className="flex items-start gap-2.5">
-                  {iconSrc && (
-                    <img
-                      src={iconSrc}
-                      alt={it.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-10 h-10 rounded-md shrink-0 object-cover"
-                    />
-                  )}
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="text-sm font-black leading-tight truncate" style={{ color: 'var(--text-primary)' }} dir="ltr">
-                      {it.name}
-                    </div>
-                    {lang !== 'en' && it.nameAr && it.nameAr !== it.name && (
-                      <div className="text-[11px] font-semibold truncate" style={{ color: 'var(--text-secondary)' }}>
-                        {it.nameAr}
-                      </div>
-                    )}
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <span
-                        className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-bold"
-                        style={{
-                          color: badge.color,
-                          backgroundColor: `${badge.color}18`,
-                        }}
-                      >
-                        {lang !== 'en' ? badge.labelAr : badge.labelEn}
-                      </span>
-                      {it.gold > 0 && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold" style={{ color: 'var(--brand-gold)' }}>
-                          <Coins className="w-3 h-3" />
-                          <span>{it.gold}</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {shortSummary && (
-                  <p className="text-[13px] leading-relaxed line-clamp-2" style={{ color: 'var(--text-primary)' }}>
-                    {shortSummary}
-                  </p>
-                )}
-
-                <div
-                  className="rounded-lg border px-2.5 py-1.5 text-xs leading-snug line-clamp-2"
-                  style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    // The wrapper pins the tooltip on click; here a click should
+                    // just open the item page.
+                    e.stopPropagation();
+                    openItem(it, false);
+                  }}
+                  aria-label={lang !== 'en' && it.nameAr ? `${it.nameAr} (${it.name})` : it.name}
+                  className="cv-auto w-full aspect-square rounded-lg border overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
-                  <span className="font-extrabold me-1" style={{ color: 'var(--brand-gold)' }}>
-                    {lang !== 'en' ? 'تريكة: ' : 'Tip: '}
-                  </span>
-                  <span>{tip}</span>
-                </div>
-              </button>
+                  {iconSrc ? (
+                    <img src={iconSrc} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  ) : (
+                    <span
+                      className="flex h-full w-full items-center justify-center text-[10px] font-bold"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {it.name.slice(0, 2)}
+                    </span>
+                  )}
+                </button>
+              </ItemTooltip>
             );
           })}
         </div>
