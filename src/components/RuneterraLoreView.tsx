@@ -55,6 +55,15 @@ const MAP_MARKERS = WORLD_ORDER.filter((id) => RUNETERRA_REGION_DETAILS[id]?.map
 
 const shortRegionName = (nameAr: string): string => nameAr.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
+/** Arabic counts take the dual and the plural: 1 بطل واحد, 2 بطلان, 3-10 أبطال. */
+const champCountLabel = (ar: boolean, n: number): string => {
+  if (!ar) return n === 1 ? '1 champion' : `${n} champions`;
+  if (n === 1) return 'بطل واحد';
+  if (n === 2) return 'بطلان';
+  if (n >= 3 && n <= 10) return `${n} أبطال`;
+  return `${n} بطل`;
+};
+
 const FACT_ICONS = [Crown, Globe2, Zap, Shield];
 
 const RegionEmblem: React.FC<{
@@ -83,7 +92,7 @@ const RegionEmblem: React.FC<{
         <img src={detail.emblem} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
       ) : (
         <span className="text-sm font-black" style={{ color }}>
-          {id === 'void' ? 'V' : id === 'bandle' ? 'B' : shortRegionName(RUNETERRA_REGIONS[id]?.nameAr || id).slice(0, 1)}
+          {shortRegionName(RUNETERRA_REGIONS[id]?.nameAr || id).slice(0, 1)}
         </span>
       )}
     </span>
@@ -204,17 +213,44 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   useEffect(() => {
     if (!dialogOpen) return;
     const prevOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = 'hidden';
+    const focusDialog = window.requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('[role="dialog"] button')?.focus();
+    });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveChampId(null);
         setLightbox(null);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+        const focusable = dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) {
+          e.preventDefault();
+          dialog?.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      window.cancelAnimationFrame(focusDialog);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
+      previousFocus?.focus();
     };
   }, [dialogOpen]);
 
@@ -232,9 +268,9 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     : [];
 
   return (
-    <div className="page-wrap py-6 sm:py-10 space-y-7 sm:space-y-10">
+    <div className="page-wrap flex flex-col py-6 sm:py-10 gap-7 sm:gap-10">
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <header className="relative overflow-hidden rounded-[28px] border min-h-[420px] sm:min-h-[460px] flex items-end" style={{ borderColor: 'var(--border-strong)' }}>
+      <header className="relative order-0 overflow-hidden rounded-[28px] border min-h-[340px] sm:min-h-[390px] flex items-end" style={{ borderColor: 'var(--border-strong)' }}>
         <img
           src="/lore/official-map.jpg"
           alt={ar ? 'خريطة رونتيرا الرسمية من Riot Games' : 'The official Runeterra map from Riot Games'}
@@ -271,14 +307,14 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             </h1>
             <p className="text-sm sm:text-base leading-relaxed text-white/85 max-w-2xl">
               {ar
-                ? 'كل عالم لوحده: الخريطة الرسمية، الحكاية بشرح مبسط وتفصيلي، أهم الأماكن، أبطال تبدأ بيهم، معرض الصور الرسمي، والفيديوهات والقصص اللي بتحكي حكايته. دوس على أي منطقة على الخريطة أو من الكروت تحت.'
+                ? 'ابدأ من الخريطة الرسمية: اختار منطقة، وافتح حكايتها وأبطالها وأحداثها. وبعدها تنقّل بين بقية عوالم رونتيرا.'
                 : 'Every world on its own: the official map, a plain-language story with full detail, key places, champions to start with, official artwork, and the videos and stories that tell its tale. Tap any region on the map or on the cards below.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {[
               { icon: <Globe2 className="w-3.5 h-3.5" />, label: ar ? `${WORLD_ORDER.length} عالم ومنطقة` : `${WORLD_ORDER.length} worlds & regions` },
-              { icon: <Users className="w-3.5 h-3.5" />, label: ar ? `${allChampions.length} بطل بقصصهم` : `${allChampions.length} champions` },
+              { icon: <Users className="w-3.5 h-3.5" />, label: allChampions.length ? (ar ? `${allChampions.length} بطل بقصصهم` : `${allChampions.length} champions`) : (ar ? 'جارٍ تحميل الأبطال…' : 'Loading champions…') },
               { icon: <ImageIcon className="w-3.5 h-3.5" />, label: ar ? `${totals.gallery} صورة رسمية` : `${totals.gallery} official artworks` },
               { icon: <Play className="w-3.5 h-3.5" />, label: ar ? `${totals.media} فيديو وقصة` : `${totals.media} videos & stories` },
             ].map((s, i) => (
@@ -316,7 +352,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       </header>
 
       {/* ───────────────────────── WORLD PICKER ───────────────────────── */}
-      <section className="space-y-3" aria-labelledby="worlds-heading">
+      <section className="order-2 space-y-3" aria-labelledby="worlds-heading">
         <div className="flex items-end justify-between gap-3 flex-wrap">
           <div>
             <h2 id="worlds-heading" className="text-xl sm:text-2xl font-black flex items-center gap-2">
@@ -380,12 +416,10 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <span className="block text-[10px] font-bold text-white/70 truncate" dir="ltr">
                     {meta.nameEn}
                   </span>
-                  {count > 0 && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-white/85 pt-0.5">
-                      <Users className="w-3 h-3" style={{ color: meta.color }} />
-                      {ar ? `${count} بطل` : `${count} champs`}
-                    </span>
-                  )}
+                  <span className="inline-flex items-center gap-1 text-[10px] font-black text-white/85 pt-0.5">
+                    <Users className="w-3 h-3" style={{ color: meta.color }} />
+                    {count ? champCountLabel(ar, count) : allChampions.length ? (ar ? 'لا يوجد أبطال' : 'No champions') : (ar ? 'جارٍ التحميل…' : 'Loading…')}
+                  </span>
                 </span>
               </button>
             );
@@ -394,7 +428,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       </section>
 
       {/* ───────────────────────── OFFICIAL MAP + SELECTED SUMMARY ───────────────────────── */}
-      <section id="world-map" className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] gap-5 scroll-mt-24">
+      <section id="world-map" className="order-1 grid grid-cols-1 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] gap-5 scroll-mt-24">
         <div className="riot-panel p-3 sm:p-4 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div>
@@ -403,7 +437,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 {ar ? 'خريطة رونتيرا الرسمية' : 'The Official Runeterra Map'}
               </h2>
               <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                {ar ? 'نفس الخريطة اللي على موقع Riot الرسمي — دوس على شعار أي منطقة عشان تختارها.' : 'The same map used on Riot’s official site — tap any region emblem to select it.'}
+                {ar ? 'اختار نقطة على الخريطة عشان تفتح حكاية المنطقة وأبطالها وخطها الزمني.' : 'Choose a point on the map to open the region story, champions and timeline.'}
               </p>
             </div>
             <span
@@ -443,7 +477,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 <button
                   key={key}
                   type="button"
-                  onClick={() => selectRegion(key)}
+                  onClick={() => selectRegion(key, true)}
                   aria-pressed={active}
                   aria-label={ar ? `اختر ${shortRegionName(meta.nameAr)}` : `Select ${meta.nameEn}`}
                   title={ar ? shortRegionName(meta.nameAr) : meta.nameEn}
@@ -487,7 +521,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             {/* Bandle City is not on the material map */}
             <button
               type="button"
-              onClick={() => selectRegion('bandle')}
+              onClick={() => selectRegion('bandle', true)}
               aria-pressed={activeRegion === 'bandle'}
               className="absolute bottom-2.5 start-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[10px] font-black text-white cursor-pointer transition-colors hover:bg-black/70"
               style={{
@@ -504,8 +538,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             <span className="inline-flex items-center gap-1.5 font-bold">
               <MapPin className="w-3 h-3" style={{ color: 'var(--brand-gold)' }} />
               {ar
-                ? 'الخريطة دي هي خريطة اللعبة الرسمية (منطقة فالوران وشوريما وأيونيا) — وكل شعار بيفتح تفاصيل المنطقة.'
-                : 'This is Riot’s official world map texture (Valoran, Shurima, Ionia and beyond) — every emblem opens a region.'}
+                ? 'الخريطة الرسمية من Riot. اختار أي علامة لقراءة الحكاية بالعربي، أو استخدم قائمة العوالم أسفل الخريطة.'
+                : 'Official map from Riot. Select any marker to read the Arabic story, or use the world list below.'}
             </span>
             <a
               href="https://map.leagueoflegends.com/en_US/"
@@ -546,15 +580,15 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             {ar ? detail?.summaryAr.split(/\n{2,}/)[0] : detail?.summaryEn}
           </p>
           <div className="grid grid-cols-3 gap-2">
-            {regionChamps.length > 0 && (
+            {(!allChampions.length || regionChamps.length > 0) && (
               <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-                <div className="text-lg font-black">{regionChamps.length}</div>
-                <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'بطل' : 'champions'}</div>
+                <div className="text-lg font-black">{allChampions.length ? regionChamps.length : '…'}</div>
+                <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{allChampions.length ? (ar ? 'بطل' : 'champions') : (ar ? 'جارٍ التحميل' : 'loading')}</div>
               </div>
             )}
-            {(world ? world.gallery.length : 0) > 0 && (
+            {(!world || world.gallery.length > 0) && (
               <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-                <div className="text-lg font-black">{world ? world.gallery.length : 0}</div>
+                <div className="text-lg font-black">{world ? world.gallery.length : '…'}</div>
                 <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'صورة' : 'artworks'}</div>
               </div>
             )}
@@ -596,7 +630,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
 
       {/* ───────────────────────── REGION DETAIL ───────────────────────── */}
       {world && detail && (
-        <section id="region-detail" className="space-y-5 scroll-mt-24">
+        <section id="region-detail" className="order-3 space-y-5 scroll-mt-24">
           {/* Region hero banner */}
           <div className="relative overflow-hidden rounded-[28px] border" style={{ borderColor: `${region.color}66` }}>
             <div className="relative h-[280px] sm:h-[360px]">
@@ -638,8 +672,12 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
                       {ar ? region.nameAr : region.nameEn}
                     </h2>
-                    <div className="text-xs sm:text-sm font-bold text-white/75" dir="ltr">
-                      {region.nameEn === world.nameEn ? region.nameEn : `${region.nameEn} • ${world.nameEn}`}
+                    <div className="text-xs sm:text-sm font-bold text-white/75" dir={ar ? 'rtl' : 'ltr'}>
+                      {ar
+                        ? `حكاية من عالم رونتيرا · ${shortRegionName(region.nameAr)}`
+                        : region.nameEn === world.nameEn
+                        ? region.nameEn
+                        : `${region.nameEn} • ${world.nameEn}`}
                     </div>
                     <p className="text-xs sm:text-sm font-bold text-white/90 max-w-2xl leading-relaxed">
                       {ar ? detail.taglineAr : detail.taglineEn}
@@ -649,7 +687,11 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 <div className="flex flex-wrap gap-1.5">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black text-white" style={{ backgroundColor: 'rgba(5,8,13,0.62)', border: `1px solid ${region.color}88` }}>
                     <Users className="w-3.5 h-3.5" style={{ color: region.color }} />
-                    {regionChamps.length > 0 ? (ar ? `${regionChamps.length} بطل` : `${regionChamps.length} champions`) : (ar ? 'بدون أبطال بعد' : 'No champions yet')}
+                    {!allChampions.length
+                      ? (ar ? 'جارٍ تحميل الأبطال…' : 'Loading champions…')
+                      : regionChamps.length
+                      ? champCountLabel(ar, regionChamps.length)
+                      : (ar ? 'بدون أبطال بعد' : 'No champions yet')}
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black text-white" style={{ backgroundColor: 'rgba(5,8,13,0.62)', border: '1px solid rgba(255,255,255,0.2)' }}>
                     <ImageIcon className="w-3.5 h-3.5" style={{ color: 'var(--brand-gold)' }} />
@@ -986,6 +1028,16 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     ? 'الصور والنص الرسمي والقصص كلها متجمعة من موقع Universe الرسمي بتاع Riot Games، والشرح العربي مكتوب بأسلوب مبسط عشان الكل يفهم.'
                     : 'Artwork, official text and stories come from Riot Games’ Universe site; the plain-language explanations are written for newcomers.'}
                 </p>
+              <a
+                href={`https://universe.leagueoflegends.com/en_US/region/${activeRegion === 'bandle' ? 'bandle-city' : activeRegion}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-2 text-xs font-black hover:underline"
+                style={{ color: 'var(--brand-gold)' }}
+              >
+                {ar ? 'افتح مصدر Riot لهذه المنطقة' : 'Open Riot’s source for this region'}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
               </div>
             </div>
           </div>
@@ -1035,7 +1087,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       )}
 
       {/* ───────────────────────── TIMELINE ───────────────────────── */}
-      <section id="timeline" className="riot-panel p-5 sm:p-6 space-y-5 scroll-mt-24">
+      <section id="timeline" className="order-4 riot-panel p-5 sm:p-6 space-y-5 scroll-mt-24">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <h2 className="text-xl sm:text-2xl font-black flex items-center gap-2">
@@ -1043,7 +1095,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               {ar ? 'تاريخ رونتيرا في محطات' : 'Runeterra’s story in eras'}
             </h2>
             <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              {ar ? 'دوس على أي محطة عشان تقرأ تفاصيلها. الترتيب من الأقدم للأحدث.' : 'Tap any era to read its details, from oldest to newest.'}
+              {ar ? 'افتح كل محطة واقرأ الحكاية بالتدريج. الترتيب سردي تقريبي لأن عالم رونتيرا لا يحدد تاريخاً دقيقاً لكل حدث.' : 'Open each chapter to follow the story. The order is approximate because Runeterra has no exact date for every event.'}
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black border" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
