@@ -61,7 +61,7 @@ import { LazyYouTubePlayer } from './LazyYouTubePlayer';
 import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTournamentsIcon } from './HorusNavIcons';
 import { DragScrollRow } from './DragScrollRow';
-import { patchDateLabel, t3 } from '../utils/i18n';
+import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
 
 interface AbilityMeta {
   key: string;
@@ -85,6 +85,49 @@ const formatBuildTabLabel = (raw: string, champId: string, idx: number, lang: La
 };
 
 const stripHtmlText = (html: string) => html.replace(/<[^>]+>/g, '');
+
+const CHAMPION_ID_DISPLAY: Record<string, string> = {
+  RekSai: "Rek'Sai",
+  MissFortune: 'Miss Fortune',
+  TwistedFate: 'Twisted Fate',
+  DrMundo: 'Dr. Mundo',
+  XinZhao: 'Xin Zhao',
+  JarvanIV: 'Jarvan IV',
+  LeeSin: 'Lee Sin',
+  MasterYi: 'Master Yi',
+  TahmKench: 'Tahm Kench',
+  KogMaw: 'Kog’Maw',
+  VelKoz: 'Vel’Koz',
+  ChoGath: 'Cho’Gath',
+  KaiSa: 'Kai’Sa',
+  LeBlanc: 'LeBlanc',
+  MonkeyKing: 'Wukong',
+};
+
+/** DDragon ids like "RekSai"/"MissFortune" -> readable champion names. */
+function formatChampionId(id: string): string {
+  if (!id) return '';
+  if (CHAMPION_ID_DISPLAY[id]) return CHAMPION_ID_DISPLAY[id];
+  return id.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
+/** Arabic labels for MobaLane ids (used on build cards / modals). */
+function laneArLabel(lane: string): string {
+  switch (lane.toLowerCase()) {
+    case 'top':
+      return 'المسار العلوي';
+    case 'jungle':
+      return 'الغابة (الجانجل)';
+    case 'mid':
+      return 'المسار الأوسط';
+    case 'adc':
+      return 'المسار السفلي (ADC)';
+    case 'support':
+      return 'الدعم';
+    default:
+      return lane;
+  }
+}
 
 // Riot's champion tips use the LoL PC keys (Q/W/E/R/Ult). On Wild Rift pages
 // the same advice must speak Wild Rift (1/2/3/4).
@@ -246,7 +289,7 @@ function parseReleaseTs(dateStr?: string): number {
 const CHAMPION_CUSTOM_TIPS: Record<string, { allyAr: string[]; allyEn: string[]; enemyAr: string[]; enemyEn: string[] }> = {
   mel: {
     allyAr: [
-      'استخدمي مهارة W (Rebuttal) في اللحظة الصح لعكس الـ Projectiles والمهارات الخطيرة على أصحابها.',
+      'استخدمي مهارة W (Rebuttal) في اللحظة الصح لعكس المقذوفات والمهارات الخطيرة على أصحابها.',
       'راكمي علامات الباسيف (Searing Brilliance) على الهدف بالمهارات والضربات العادية قبل ما تفجريها بـ R.',
       'اضبطي مسافة Q وE عشان تسيطري على الـ Wave وتضغطي على الخصم من بعيد بأمان.',
     ],
@@ -425,7 +468,12 @@ function simplifyChampionTip(tip: string, lang: Lang): string {
     .replace(/معدل تجديد الصحة/g, 'الهيل')
     .replace(/إمكانية قتل/g, 'قتل')
     .replace(/يُلحق ضررًا|يلحق ضررًا/g, 'يعمل ضرر')
-    .replace(/الحلفاء/g, 'تيمك');
+    .replace(/الحلفاء/g, 'تيمك')
+    // Riot's Arabic tips sometimes put the sign first ("%55") or forget the
+    // space after a full stop ("آري.وتستعيد").
+    .replace(/%(\d+(?:\.\d+)?)/g, '$1%')
+    .replace(/([.!?])(?=[\u0600-\u06FF])/g, '$1 ')
+    .replace(/[ \t]{2,}/g, ' ');
 }
 
 export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
@@ -1327,12 +1375,25 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   <span style={{ color: accentText }}>{activeAbility.key}</span> — {activeAbility.name}
                                 </h3>
                                 <div className="text-xs font-display font-bold" style={{ color: 'var(--text-secondary)' }}>
-                                  {activeAbility.cd && <span>CD: {activeAbility.cd}</span>}
-                                  {activeAbility.cost && <span> • Cost: {activeAbility.cost}</span>}
+                                  {activeAbility.cd && (
+                                    <span>
+                                      {lang !== 'en'
+                                        ? `التبريد: ${activeAbility.cd === 'Passive' ? 'سلبي (Passive)' : activeAbility.cd}`
+                                        : `CD: ${activeAbility.cd}`}
+                                    </span>
+                                  )}
+                                  {activeAbility.cost && (
+                                    <span> • {lang !== 'en' ? 'التكلفة' : 'Cost'}: {activeAbility.cost}</span>
+                                  )}
                                 </div>
                               </div>
                               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                {activeAbility.desc}
+                                {lang !== 'en'
+                                  ? (activeAbility.desc || '')
+                                      .replace(/([.!?])(?=[\u0600-\u06FF])/g, '$1 ')
+                                      .replace(/%(\d+(?:\.\d+)?)/g, '$1%')
+                                      .replace(/[ \t]{2,}/g, ' ')
+                                  : activeAbility.desc}
                               </p>
                             </div>
                           )}
@@ -1465,9 +1526,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 <span
                                   className="text-[10px] font-bold px-2 py-0.5 rounded"
                                   style={{ backgroundColor: 'var(--bg-surface)', color: accentText }}
-                                  dir="ltr"
+                                  dir={lang !== 'en' ? 'rtl' : 'ltr'}
                                 >
-                                  Combo
+                                  {lang !== 'en' ? 'كومبو' : 'Combo'}
                                 </span>
                               </div>
 
@@ -1578,8 +1639,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                               style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                             >
-                              <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
-                              <span>{cid}</span>
+                              <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={formatChampionId(cid)} className="w-6 h-6 rounded-full" />
+                              <span>{formatChampionId(cid)}</span>
                               {typeof wr === 'number' && (
                                 <span className="text-[10px] font-black text-emerald-400 tabular-nums" dir="ltr">
                                   {wr.toFixed(1)}%
@@ -1593,7 +1654,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
                     <div className="space-y-2.5 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                       <div className="text-xs font-extrabold text-rose-400">
-                        {lang !== 'en' ? `بيكاونتره (${activeChamp.name} ضعيف ضد):` : `Countered By:`}
+                        {lang !== 'en' ? `أبطال ${activeChamp.name} بيخسر قدامهم:` : `Countered By:`}
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {matchups.counteredBy.map((cid) => {
@@ -1606,8 +1667,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-85 transition-opacity"
                               style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                             >
-                              <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-6 h-6 rounded-full" />
-                              <span>{cid}</span>
+                              <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={formatChampionId(cid)} className="w-6 h-6 rounded-full" />
+                              <span>{formatChampionId(cid)}</span>
                               {typeof wr === 'number' && (
                                 <span className="text-[10px] font-black text-rose-400 tabular-nums" dir="ltr">
                                   {wr.toFixed(1)}%
@@ -1643,7 +1704,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           </h3>
                           {customVsTips?.length ? (
                             <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                              الشرح مبسّط: بنقولك أخطر حاجة عنده وإيه اللي تعمله. Q/W/E/R أزرار المهارات في لول بي سي، و1/2/3/4 في وايلد ريفت.
+                              الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. Q/W/E/R أزرار المهارات في لول بي سي، و1/2/3/4 في وايلد ريفت.
                             </p>
                           ) : null}
                           <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -1917,7 +1978,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {getRuneIcon(currentBuild.keystone) && (
                             <img loading="lazy" decoding="async" src={getRuneIcon(currentBuild.keystone)!} alt="" className="w-4 h-4 object-contain" />
                           )}
-                          {getRuneNameAr(currentBuild.keystone) || currentBuild.keystone}
+                          {lang !== 'en' ? getRuneNameAr(currentBuild.keystone) || currentBuild.keystone : currentBuild.keystone}
                         </span>
                       )}
                       {currentRunes.map((rune) => (
@@ -1929,7 +1990,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {getRuneIcon(rune) && (
                             <img loading="lazy" decoding="async" src={getRuneIcon(rune)!} alt="" className="w-4 h-4 object-contain" />
                           )}
-                          {getRuneNameAr(rune) || rune}
+                          {lang !== 'en' ? getRuneNameAr(rune) || rune : rune}
                         </span>
                       ))}
                     </div>
@@ -2568,7 +2629,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                             >
                               <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-5 h-5 rounded-full" />
-                              <span>{cid}</span>
+                              <span>{formatChampionId(cid)}</span>
                             </button>
                           ))}
                         </div>
@@ -2589,7 +2650,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                             >
                               <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-5 h-5 rounded-full" />
-                              <span>{cid}</span>
+                              <span>{formatChampionId(cid)}</span>
                             </button>
                           ))}
                         </div>
@@ -2728,7 +2789,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <h1 className="text-2xl sm:text-3xl font-black">
               {game === 'wild-rift'
                 ? lang !== 'en'
-                  ? 'وايلد ريفت — الأبطال، البيلدات، والباتشات'
+                  ? 'وايلد ريفت — الأبطال، التجهيزات، والباتشات'
                   : 'Wild Rift — Champions, Builds & Patches'
                 : lang !== 'en'
                 ? 'لول بي سي — كل الأبطال، القصة، والمهارات'
@@ -3015,7 +3076,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             <div>
                               <div className="font-extrabold text-base text-[#f0e6d2]">{b.champion}</div>
                               <div className="text-[11px] uppercase" style={{ color: accentText }}>
-                                {b.lane} • {b.winRate} WR
+                                {lang !== 'en' ? `${laneArLabel(b.lane)} • نسبة الفوز ${b.winRate}` : `${b.lane} • ${b.winRate} WR`}
                               </div>
                             </div>
                           </div>
@@ -3054,11 +3115,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           })}
                         </div>
                         <div className="flex items-center justify-between text-xs pt-1">
-                          <span className="font-semibold" style={{ color: accentText }}>{b.runes.keystone}</span>
+                          <span className="font-semibold" style={{ color: accentText }}>{lang !== 'en' ? getRuneNameAr(b.runes.keystone) : b.runes.keystone}</span>
                           <div className="flex gap-1">
-                            {b.spells.map((sp) => (
-                              <img loading="lazy" decoding="async" key={sp.spellKey} src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-6 h-6 rounded border border-white/10" />
-                            ))}
+                            {b.spells.map((sp) => {
+                              const spellName = lang !== 'en' ? SUMMONER_SPELLS_INFO[sp.spellKey]?.nameAr || sp.name : sp.name;
+                              return (
+                                <img loading="lazy" decoding="async" key={sp.spellKey} src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={spellName} title={spellName} className="w-6 h-6 rounded border border-white/10" />
+                              );
+                            })}
                           </div>
                         </div>
                       </div>
@@ -3099,7 +3163,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       <div>
                         <h3 className="text-lg font-black">{selectedBuildCard.champion} — {lang !== 'en' ? selectedBuildCard.titleAr : selectedBuildCard.titleEn}</h3>
                         <div className="text-xs font-bold" style={{ color: accentText }}>
-                          {selectedBuildCard.lane.toUpperCase()} • {selectedBuildCard.tier} Tier • {selectedBuildCard.winRate} WR
+                          {lang !== 'en'
+                            ? `${laneArLabel(selectedBuildCard.lane)} • تصنيف ${selectedBuildCard.tier} • نسبة الفوز ${selectedBuildCard.winRate}`
+                            : `${selectedBuildCard.lane.toUpperCase()} • ${selectedBuildCard.tier} Tier • ${selectedBuildCard.winRate} WR`}
                         </div>
                       </div>
                     </div>
@@ -3148,7 +3214,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
                         {lang !== 'en' ? 'الرونز الأساسية:' : 'Primary Runes:'}
                       </div>
-                      <div className="text-xs font-black text-[#0284c7]">{selectedBuildCard.runes.keystone}</div>
+                      <div className="text-xs font-black text-[#0284c7]">{lang !== 'en' ? getRuneNameAr(selectedBuildCard.runes.keystone) : selectedBuildCard.runes.keystone}</div>
                       <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                         {selectedBuildCard.runes.primaryRunes.join(' • ')}
                       </div>
@@ -3164,12 +3230,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           : []
                       )}
                       <div className="flex items-center gap-2 pt-1">
-                        {selectedBuildCard.spells.map((sp) => (
-                          <span key={sp.spellKey} className="inline-flex items-center gap-1 text-[11px] font-bold">
-                            <img loading="lazy" decoding="async" src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={sp.name} className="w-5 h-5 rounded" />
-                            <span>{sp.name}</span>
-                          </span>
-                        ))}
+                        {selectedBuildCard.spells.map((sp) => {
+                          const spellName = lang !== 'en' ? SUMMONER_SPELLS_INFO[sp.spellKey]?.nameAr || sp.name : sp.name;
+                          return (
+                            <span key={sp.spellKey} className="inline-flex items-center gap-1 text-[11px] font-bold">
+                              <img loading="lazy" decoding="async" src={getSpellIcon(sp.spellKey, liveVersion, game)} alt={spellName} className="w-5 h-5 rounded" />
+                              <span>{spellName}</span>
+                            </span>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -3253,15 +3322,17 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         if (game === 'wild-rift') {
           const catalog = getWildRiftRunesCatalog();
           const champLabel = (id: string) => allChampions.find((c) => c.id === id)?.name || id;
-          const q = runeSearch.trim().toLowerCase();
+          const q = runeSearch.trim();
+          const runeLabel = (name: string) => (lang !== 'en' ? getRuneNameAr(name) || name : name);
           const filtered = catalog.filter(
             (r) =>
               !q ||
-              r.name.toLowerCase().includes(q) ||
-              r.champions.some((id) => id.toLowerCase().includes(q) || champLabel(id).toLowerCase().includes(q))
+              matchesSearch(r.name, q) ||
+              matchesSearch(runeLabel(r.name), q) ||
+              r.champions.some((id) => matchesSearch(id, q) || matchesSearch(champLabel(id), q))
           );
           const groups = [
-            { title: lang !== 'en' ? 'المفاتيح (Keystones)' : 'Keystones', list: filtered.filter((r) => r.keystone) },
+            { title: lang !== 'en' ? 'الرونز الأساسية (Keystones)' : 'Keystones', list: filtered.filter((r) => r.keystone) },
             { title: lang !== 'en' ? 'الرونز الفرعية' : 'Minor Runes', list: filtered.filter((r) => !r.keystone) },
           ];
           return (
@@ -3299,7 +3370,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     {group.list.map((r) => {
                       const icon = getRuneIcon(r.name);
                       return (
-                        <div key={r.name} className="riot-card p-3.5 space-y-2.5">
+                        <div key={r.name} className="riot-card p-3.5 space-y-2.5" title={runeLabel(r.name)}>
                           <div className="flex items-center gap-2.5 min-w-0">
                             {icon ? (
                               <img loading="lazy" decoding="async" src={icon} alt="" className="w-9 h-9 rounded-lg shrink-0 object-contain" />
@@ -3313,7 +3384,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             )}
                             <div className="min-w-0">
                               <div className="text-[13px] font-black truncate" style={{ color: 'var(--text-primary)' }}>
-                                {r.name}
+                                {runeLabel(r.name)}
                               </div>
                               <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
                                 {lang !== 'en'
@@ -3366,10 +3437,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           if (runeTreeFilter !== 'all' && r.tree.id !== runeTreeFilter) return false;
           if (!qNorm) return true;
           return (
-            r.nameEn.toLowerCase().includes(qNorm) ||
-            r.nameAr.toLowerCase().includes(qNorm) ||
-            r.descAr.toLowerCase().includes(qNorm) ||
-            r.descEn.toLowerCase().includes(qNorm)
+            matchesSearch(r.nameEn, runeSearch) ||
+            matchesSearch(r.nameAr, runeSearch) ||
+            matchesSearch(r.descAr, runeSearch) ||
+            matchesSearch(r.descEn, runeSearch)
           );
         });
         const keystones = filteredRunes.filter((r) => r.isKeystone);
@@ -3428,7 +3499,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             {keystones.length > 0 && (
               <section className="space-y-3">
                 <div className="text-xs font-black uppercase tracking-wider" style={{ color: 'var(--gold-text)' }}>
-                  {lang !== 'en' ? `الرونز الأساسية — Keystones (${keystones.length})` : `Keystones (${keystones.length})`}
+                  {lang !== 'en' ? `الرونز الأساسية (Keystones) (${keystones.length})` : `Keystones (${keystones.length})`}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {keystones.map((r) => (
@@ -3447,7 +3518,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             background: `linear-gradient(135deg, ${r.tree.color}, #ffffff55, ${r.tree.color})`,
                           }}
                         >
-                          <img loading="lazy" decoding="async" src={r.icon} alt={r.nameEn} className="w-full h-full horus-icon-hex object-cover" style={{ backgroundColor: 'var(--bg-muted)' }} />
+                          <img loading="lazy" decoding="async" src={r.icon} alt={lang !== 'en' ? r.nameAr || r.nameEn : r.nameEn} className="w-full h-full horus-icon-hex object-cover" style={{ backgroundColor: 'var(--bg-muted)' }} />
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
@@ -3459,7 +3530,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               {lang !== 'en' ? r.tree.nameAr : r.tree.nameEn}
                             </span>
                             <span className="text-[10px] font-bold" style={{ color: 'var(--gold-text)' }}>
-                              Keystone
+                              {lang !== 'en' ? 'رون أساسي' : 'Keystone'}
                             </span>
                           </div>
                           <h3 className="text-sm font-black mt-1" style={{ color: 'var(--text-primary)' }}>
@@ -3498,7 +3569,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             loading="lazy"
                             decoding="async"
                             src={r.icon}
-                            alt={r.nameEn}
+                            alt={lang !== 'en' ? r.nameAr || r.nameEn : r.nameEn}
                             className="w-full h-full horus-icon-hex object-cover"
                             style={{ backgroundColor: 'var(--bg-muted)' }}
                           />
@@ -3530,7 +3601,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         <div className="space-y-6">
           <div className="text-xs sm:text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en'
-              ? 'جميع السبيلز الأساسية مع وقت التهدئة والشرح'
+              ? 'جميع التعاويذ الأساسية مع فترة التبريد والشرح'
               : 'All core Summoner Spells with cooldowns and descriptions'}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
@@ -3542,7 +3613,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   <div key={sp.id} className="riot-card p-4 grid grid-cols-[48px_minmax(0,1fr)] items-start gap-3.5 min-h-[164px]">
                     <img
                       src={getSpellIcon(sp.id, liveVersion, game)}
-                      alt={sp.name}
+                      alt={lang !== 'en' && info ? info.nameAr : sp.name}
                       loading="lazy"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
@@ -3552,11 +3623,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     <div className="min-w-0 flex flex-col gap-2">
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 min-h-10">
                         <div className="font-extrabold text-sm leading-5 line-clamp-2 min-w-0 overflow-hidden">
-                          {lang !== 'en' && info ? `${info.nameAr} • ${sp.name}` : sp.name}
+                          {lang !== 'en' && info ? info.nameAr : sp.name}
                         </div>
                         {game !== 'wild-rift' && (
                           <span className="text-[11px] leading-5 font-display font-bold text-[#0284c7] whitespace-nowrap shrink-0">
-                            CD: {sp.cooldownBurn}s
+                            {lang !== 'en' ? `التبريد: ${sp.cooldownBurn}ث` : `CD: ${sp.cooldownBurn}s`}
                           </span>
                         )}
                       </div>
@@ -3768,7 +3839,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-0.5 text-xs font-extrabold border" style={{ borderColor: accent, color: accentText }}>
-                    {p.patch}
+                    {patchLabel(p.patch)}
                   </span>
                   <span className="text-sm font-bold">{lang !== 'en' ? p.seasonAr : p.seasonEn}</span>
                 </div>

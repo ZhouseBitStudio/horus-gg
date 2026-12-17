@@ -48,7 +48,11 @@ export const matchesSearch = (haystack: string, rawQuery: string): boolean => {
   const hay = normalize(haystack);
   if (!hay) return false;
   if (hay.includes(query)) return true;
-  if (squeeze(hay).replace(/ /g, '').includes(squeeze(query).replace(/ /g, ''))) return true;
+  // Space-insensitive containment helps multi-word handles ("Mr Zar3a" vs
+  // "MrZar3a"), but on 3-letter queries it glues separate words together
+  // ("جي" + "تو" matching "جيت").
+  if (query.replace(/ /g, '').length >= 4 &&
+    squeeze(hay).replace(/ /g, '').includes(squeeze(query).replace(/ /g, ''))) return true;
 
   // Very short queries must match exactly: "vi" should not return "Yi".
   const compact = query.replace(/ /g, '');
@@ -64,7 +68,23 @@ export const matchesSearch = (haystack: string, rawQuery: string): boolean => {
         // Ignore 1-2 letter fragments ("K" from "K'Sante") so they do not
         // match every query that contains that letter.
         if (a.length < 3 || b.length < 3) return false;
-        if (a.includes(b) || b.includes(a)) return true;
+        // Only the haystack word may contain the query word; the reverse lets a
+        // short word inside the haystack match a longer query ("نوب" in "انوبيس").
+        if (a.includes(b)) return true;
+        if (a[0] !== b[0]) return false;
+        // Three-letter names (آري -> اري) only match when the shorter word is a
+        // subsequence, i.e. the user added a letter ("اهري"). A substitution is
+        // not forgiven here: "جيت" must not pull in "جين".
+        if (a.length === 3 || b.length === 3) {
+          const short = a.length <= b.length ? a : b;
+          const long = a.length <= b.length ? b : a;
+          // One extra letter at most: "اهري" -> "اري" yes, "انوبيس" -> "اني" no.
+          if (short.length === long.length || long.length - short.length > 1) return false;
+          let i = 0;
+          for (const ch of long) if (ch === short[i]) i++;
+          return i === short.length;
+        }
+        // Longer words get one or two typos, still starting with the same letter.
         if (Math.abs(a.length - b.length) > tolerance) return false;
         return editDistance(a, b) <= tolerance;
       })

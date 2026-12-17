@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getRouteParts, navigateRoute, replaceRoute } from '../utils/navigation';
-import { patchDateLabel } from '../utils/i18n';
+import { patchDateLabel, patchLabel } from '../utils/i18n';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Lightbulb, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Swords } from 'lucide-react';
 import { PATCH_TIMELINE, VALORANT_HISTORY_META } from '../data/patchHistoryData';
 import { VALORANT_VIDEOS } from '../data/videoGuidesData';
@@ -34,6 +34,38 @@ const VAL_ROLE_AR: Record<string, string> = {
   Controller: '\u0645\u062a\u062d\u0643\u0645',
   Sentinel: '\u062d\u0627\u0631\u0633',
 };
+
+// Clean up the few weapon categories the ar-AE API localizes awkwardly.
+const WEAPON_CATEGORY_AR: Record<string, string> = {
+  'بنادق الشوتغن': 'بنادق رش (شوتغن)',
+  'مسدسات رشاشة': 'رشاشات (SMG)',
+  Melee: '',
+};
+
+function weaponCategoryLabel(w: ValorantApiWeapon, lang: Lang): string {
+  const raw = (w.shopData?.categoryText || w.category.replace('EEquippableCategory::', '')).trim();
+  if (lang === 'en') return raw;
+  return WEAPON_CATEGORY_AR[raw] ?? raw;
+}
+
+function weaponDisplayName(w: ValorantApiWeapon, lang: Lang): string {
+  if (lang !== 'en' && w.displayName === 'Melee') return 'سلاح يدوي';
+  return w.displayName;
+}
+
+function releaseEpisodeLabel(episode: string, lang: Lang): string {
+  if (lang === 'en') return episode;
+  return episode
+    .replace(/^Episode (\d+) Act (\d+)/, 'الحلقة $1، الفصل $2')
+    .replace(/^Season (\d+) Act (\d+)/, 'موسم $1، الفصل $2')
+    .replace(/^Beta \/ Launch/, 'النسخة التجريبية / الإطلاق')
+    .replace(/\(Patch ([^)]+)\)/, '(تحديث $1)');
+}
+
+function mapDisplayName(name: string, lang: Lang): string {
+  if (lang === 'en') return name;
+  return name === 'هايفن' ? 'هافن' : name;
+}
 
 // valorant-api returns localized display names, while the curated history,
 // video guides and loadouts are keyed by the English agent name. Keep a stable
@@ -261,7 +293,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     const parts = getRouteParts();
     if (parts[0] === 'valorant' && parts[1] === 'weapons' && parts[2]) {
       const slug = safeDecodeSegment(parts[2]).toLowerCase();
-      const found = weapons.find((w) => w.displayName.toLowerCase() === slug || w.uuid.toLowerCase() === slug);
+      const found = weapons.find(
+        (w) =>
+          w.displayName.toLowerCase() === slug ||
+          (w.displayNameEn || '').toLowerCase() === slug ||
+          w.uuid.toLowerCase() === slug
+      );
       if (found) setActiveWeapon(found);
     }
   }, [weapons]);
@@ -272,7 +309,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       if (parts[0] !== 'valorant') return;
       if (parts[1] === 'weapons' && parts[2]) {
         const slug = safeDecodeSegment(parts[2]).toLowerCase();
-        const found = weapons.find((w) => w.displayName.toLowerCase() === slug || w.uuid.toLowerCase() === slug);
+        const found = weapons.find(
+          (w) =>
+            w.displayName.toLowerCase() === slug ||
+            (w.displayNameEn || '').toLowerCase() === slug ||
+            w.uuid.toLowerCase() === slug
+        );
         setActiveWeapon(found || null);
       } else if (parts[1] === 'agents' && parts[2]) {
         const slug = safeDecodeSegment(parts[2]);
@@ -414,8 +456,10 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         >
           {[
             { id: 'agents', ar: `العملاء (${allAgents.length})`, en: `Agents (${allAgents.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'weapons', ar: `الأسلحة (${weapons.length})`, en: `Weapons (${weapons.length})`, icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'maps', ar: `الخرائط (${maps.length})`, en: `Maps (${maps.length})`, icon: <MapIcon className="w-3.5 h-3.5 shrink-0" /> },
+            // Counts appear once the lazy lists have loaded; "(0)" would read as
+            // "no weapons/maps" while the request is still in flight.
+            { id: 'weapons', ar: weapons.length ? `الأسلحة (${weapons.length})` : 'الأسلحة', en: weapons.length ? `Weapons (${weapons.length})` : 'Weapons', icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'maps', ar: maps.length ? `الخرائط (${maps.length})` : 'الخرائط', en: maps.length ? `Maps (${maps.length})` : 'Maps', icon: <MapIcon className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'tricks', ar: `الحيل (${tricks.length})`, en: `Tricks (${tricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'crosshairs', ar: `التصويب (${crosshairs.length})`, en: `Crosshairs (${crosshairs.length})`, icon: <Crosshair className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5 shrink-0" /> },
@@ -604,7 +648,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="font-extrabold text-base text-white break-words">{agent.displayName}</div>
                       </div>
                       {meta?.releaseEpisode && (
-                        <div className="text-[10px] text-slate-400 mt-0.5">{meta.releaseEpisode}</div>
+                        <div className="text-[10px] text-slate-400 mt-0.5">{releaseEpisodeLabel(meta.releaseEpisode, lang)}</div>
                       )}
                     </div>
                   </a>
@@ -653,7 +697,11 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       <span>{lang !== 'en' ? 'العودة لكل الأسلحة' : 'Back to All Weapons'}</span>
                     </button>
                     <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
-                      {activeWeapon.shopData?.cost ? `${activeWeapon.shopData.cost} Credits` : lang !== 'en' ? 'مجاني' : 'Free'}
+                      {activeWeapon.shopData?.cost
+                        ? `${activeWeapon.shopData.cost} ${lang !== 'en' ? 'كريدت' : 'Credits'}`
+                        : lang !== 'en'
+                        ? 'مجاني'
+                        : 'Free'}
                     </span>
                   </div>
 
@@ -670,10 +718,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       )}
                       <div className="flex-1 w-full space-y-4">
                         <div>
-                          <span className="text-[11px] font-extrabold uppercase text-[var(--game-val-text)]">
-                            {activeWeapon.shopData?.categoryText || activeWeapon.category.replace('EEquippableCategory::', '')}
-                          </span>
-                          <h2 className="text-2xl sm:text-3xl font-black">{activeWeapon.displayName}</h2>
+                          {weaponCategoryLabel(activeWeapon, lang) && (
+                            <span className="text-[11px] font-extrabold uppercase text-[var(--game-val-text)]">
+                              {weaponCategoryLabel(activeWeapon, lang)}
+                            </span>
+                          )}
+                          <h2 className="text-2xl sm:text-3xl font-black">{weaponDisplayName(activeWeapon, lang)}</h2>
                         </div>
 
                         {activeWeapon.weaponStats && (
@@ -903,7 +953,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {weapons
-                .filter((w) => !q || w.displayName.toLowerCase().includes(q))
+                .filter(
+                  (w) =>
+                    !q ||
+                    w.displayName.toLowerCase().includes(q) ||
+                    (w.displayNameEn || '').toLowerCase().includes(q)
+                )
                 .sort((a, b) => (b.shopData?.cost || 0) - (a.shopData?.cost || 0))
                 .map((w) => {
                   const firstRange = w.weaponStats?.damageRanges?.[0];
@@ -915,13 +970,17 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <div>
-                          <div className="font-black text-base leading-5 line-clamp-2 min-h-10">{w.displayName}</div>
+                          <div className="font-black text-base leading-5 line-clamp-2 min-h-10">{weaponDisplayName(w, lang)}</div>
                           <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                            {w.shopData?.categoryText || w.category.replace('EEquippableCategory::', '')}
+                            {weaponCategoryLabel(w, lang)}
                           </div>
                         </div>
                         <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
-                          {w.shopData?.cost ? `${w.shopData.cost} Credits` : lang !== 'en' ? 'مجاني' : 'Free'}
+                          {w.shopData?.cost
+                            ? `${w.shopData.cost} ${lang !== 'en' ? 'كريدت' : 'Credits'}`
+                            : lang !== 'en'
+                            ? 'مجاني'
+                            : 'Free'}
                         </span>
                       </div>
 
@@ -971,7 +1030,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       {subTab === 'maps' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {maps
-            .filter((m) => !q || m.displayName.toLowerCase().includes(q))
+            .filter((m, i, arr) => arr.findIndex((x) => x.displayName === m.displayName) === i)
+            .filter(
+              (m) =>
+                !q ||
+                m.displayName.toLowerCase().includes(q) ||
+                (m.displayNameEn || '').toLowerCase().includes(q)
+            )
             .map((m) => (
               <div key={m.uuid} className="riot-card overflow-hidden flex flex-col justify-between">
                 <div className="relative h-44 overflow-hidden">
@@ -979,13 +1044,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090b0f] via-transparent to-transparent" />
                   <div className="absolute bottom-3 start-4 end-4 flex items-end justify-between">
                     <div>
-                      <div className="font-black text-lg text-white">{m.displayName}</div>
+                      <div className="font-black text-lg text-white">{mapDisplayName(m.displayName, lang)}</div>
                       {m.tacticalDescription && (
                         <div className="text-xs font-bold text-[var(--game-val-text)]">{m.tacticalDescription}</div>
                       )}
                     </div>
-                    {m.coordinates && (
-                      <span className="text-[10px] font-mono text-zinc-300 bg-black/50 px-2 py-0.5 rounded-full">
+                    {/* The Arabic API returns localized placeholder coordinates
+                        ("45°26'BF'N"), so only show them while the UI is English. */}
+                    {m.coordinates && lang === 'en' && (
+                      <span dir="ltr" className="text-[10px] font-mono text-zinc-300 bg-black/50 px-2 py-0.5 rounded-full">
                         {m.coordinates}
                       </span>
                     )}
@@ -1103,7 +1170,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#9b1c28]/20 text-[var(--game-val-text)]">
-                    {p.patch}
+                    {patchLabel(p.patch)}
                   </span>
                   <span className="text-sm font-bold text-white">
                     {lang !== 'en' ? p.seasonAr : p.seasonEn}
@@ -1222,7 +1289,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
             </h2>
             {meta && (
               <div className="mt-1.5 text-[11px] sm:text-xs text-slate-300 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2 gap-y-0.5">
-                <span>{meta.releaseEpisode}</span>
+                <span>{releaseEpisodeLabel(meta.releaseEpisode, lang)}</span>
                 <span className="hidden sm:inline text-slate-500">•</span>
                 <span>{meta.releaseDate}</span>
               </div>

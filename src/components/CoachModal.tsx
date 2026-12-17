@@ -975,7 +975,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <img
             src={BRAND_MARK}
-            alt="حورس"
+            alt={lang === 'ar' ? 'حورس' : 'Horus'}
             width={24}
             height={24}
             className="w-6 h-6 rounded-md object-contain shrink-0"

@@ -1,6 +1,7 @@
-// Glossary of the terms an Arabic-speaking esports fan actually hits on this
-// site. The English term is the one people search for; the Arabic is the
-// explanation, written to be read once and understood, not to sound official.
+// Glossary of the terms an esports fan actually hits on this site.
+// The English term is the one people search for; the Arabic is the
+// explanation for Arabic readers, written to be read once and understood,
+// not to sound official. English mode reads the shortEn / detailEn fields.
 
 export type GlossaryCategory = 'basics' | 'structure' | 'matches' | 'teams' | 'ingame' | 'valorant';
 
@@ -14,8 +15,12 @@ export type GlossaryTerm = {
   category: GlossaryCategory;
   /** One or two sentences: what it means, in plain Arabic. */
   short: string;
-  /** Optional extra line for the terms that need an example to land. */
+  /** Optional extra line for the terms that need an example to land (Arabic). */
   detail?: string;
+  /** One or two sentences: what it means, in plain English. */
+  shortEn: string;
+  /** Optional extra line for the terms that need an example to land (English). */
+  detailEn?: string;
 };
 
 export const GLOSSARY_CATEGORIES: { id: GlossaryCategory; ar: string; en: string }[] = [
@@ -34,13 +39,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     term: 'GG',
     category: 'basics',
     short: 'اختصار good game، بتتقال آخر الماتش. لو الخصم قالها الأول معناها إنه معترف إنك كسبت بجدارة.',
+    shortEn: 'Short for "good game" — said at the end of a match. If your opponent says it first, they are admitting you deserved the win.',
     detail: 'في الكورة الإلكترونية بقت تحية عادية: أول ما الماتش يخلص، الفريقين بيكتبوها في الشات. لو حد قالها وإنت لسه بتلعب، فده مش GG، ده استفزاز.',
+    detailEn: 'In esports it has become a normal handshake: when the match ends, both teams type it in chat. If someone says it while the game is still going, that is not a GG — that is taunting.',
   },
   {
     id: 'ez',
     term: 'EZ',
     category: 'basics',
     short: 'اختصار easy، بتتقال بعد الفوز بمعنى "كانت سهلة". غالبًا بتتقال للاستفزاز، والرد عليها إنك تكمل تلعب.',
+    shortEn: 'Short for "easy" — said after a win to mean "that was easy". It is usually meant as a taunt; the best reply is to just keep playing.',
   },
   {
     id: 'meta',
@@ -48,7 +56,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'الميتا',
     category: 'basics',
     short: 'الطريقة اللي بيلعب بيها أحسن اللاعبين دلوقتي: الأبطال، الأسلحة، والخطط اللي بتكسب أكتر من غيرها في النسخة الحالية.',
+    shortEn: 'The way the best players play right now: the champions, weapons and strategies that win more than anything else in the current patch.',
     detail: 'الميتا مش ثابتة. بتتغير مع كل تحديث، ولما فريق يلاقي حاجة جديدة تكسب، الباقي بيقلدها وتبقى هي الميتا.',
+    detailEn: 'The meta is not fixed. It shifts with every patch, and when a team finds something new that wins, everyone copies it and it becomes the meta.',
   },
   {
     id: 'patch',
@@ -56,6 +66,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'تحديث',
     category: 'basics',
     short: 'التحديث اللي بينزل من الشركة وبيغير أرقام اللعبة: قوة أبطال، أسعار أدوات، أو تصليحات.',
+    shortEn: "An update from the developer that changes the game's numbers: champion power, item prices or bug fixes.",
   },
   {
     id: 'buff-nerf',
@@ -63,6 +74,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'تقوية / إضعاف',
     category: 'basics',
     short: 'Buff يعني اللعبة قوّت الحاجة. Nerf يعني ضعّفتها. الاتنين بيحصلوا في نفس التحديث عادة.',
+    shortEn: 'Buff means the game made something stronger. Nerf means it made it weaker. Both usually happen in the same patch.',
   },
 
   // Tournament structure
@@ -72,7 +84,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'الأدوار الإقصائية',
     category: 'structure',
     short: 'آخر مرحلة في البطولة، اللي فيها الخسارة معناها خروج. اللي بيكسب فيها بيكمل، واللي بيخسر بيرجع بيته.',
+    shortEn: "The final stage of a tournament, where losing means you are out. Win and you move on; lose and you go home.",
     detail: 'قبلها بيكون فيه دور مجموعات أو دوري عادي، وده اللي بيحدد مين يتأهل للـ playoffs ومين لأ.',
+    detailEn: 'Before it there is usually a group stage or regular season that decides who qualifies for the playoffs.',
   },
   {
     id: 'play-ins',
@@ -80,6 +94,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'الدور التمهيدي',
     category: 'structure',
     short: 'بوابة دخول للبطولة الكبيرة. الفرق اللي مش متأهلة على طول بتلعب فيه عشان تاخد آخر أماكن الـ playoffs.',
+    shortEn: "The entry gate to a big tournament. Teams that did not qualify directly play here for the last spots in the main event.",
   },
   {
     id: 'group-stage',
@@ -87,7 +102,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'دور المجموعات',
     category: 'structure',
     short: 'الفرق بتتقسم مجموعات، وكل مجموعة بتلعب فيما بينها، وأول اتنين أو تلاتة بيكملوا.',
+    shortEn: 'Teams are split into groups and play each other inside their group; the top two or three advance.',
     detail: 'الميزة إن كل فريق بيلعب أكتر من ماتش، فماتش واحد وحش مش بيخرجك على طول.',
+    detailEn: 'The upside is that every team plays several matches, so one bad game does not knock you out immediately.',
   },
   {
     id: 'upper-lower-bracket',
@@ -95,7 +112,9 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'الشجرة العلوية والسفلية',
     category: 'structure',
     short: 'في النظام ده الخسارة في الشجرة العلوية بتنزلك للسفلية مش بتخرجك. اللي بيخسر في السفلية بيخرج.',
+    shortEn: 'In this format, losing in the upper bracket drops you to the lower bracket instead of eliminating you. Lose in the lower bracket and you are out.',
     detail: 'الفايز من العلوية بيوصل للنهائي وهو مرتاح. الفايز من السفلية بيوصل بعد ماتشات أكتر، وده اللي بيخلي القصص حلوة.',
+    detailEn: 'The upper bracket winner reaches the final rested. The lower bracket winner gets there after more matches, which is what makes the run so dramatic.',
   },
   {
     id: 'seeding',
@@ -103,6 +122,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'التصنيف',
     category: 'structure',
     short: 'ترتيب الفرق قبل القرعة، عشان الأقوى ما يتقابلوش بدري. الأول بيلعب مع الأخير عادة.',
+    shortEn: 'How teams are ordered before the draw so the strongest do not meet early. Usually the top seed plays the lowest seed.',
   },
   {
     id: 'qualifier',
@@ -110,20 +130,23 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'التصفيات',
     category: 'structure',
     short: 'بطولة صغيرة، أو سلسلة منها، بتحدد مين ياخد مكان في البطولة الكبيرة.',
+    shortEn: 'A smaller tournament, or a series of them, that decides who earns a place at the big event.',
   },
   {
     id: 'wildcard',
     term: 'Wildcard',
-    ar: 'بطاقة استثنائية',
+    ar: 'وايلد كارد (بطاقة دعوة)',
     category: 'structure',
     short: 'مكان في البطولة مش جاي من التصفيات ولا من الترتيب، بيتحدد بمعيار تاني أو بدعوة.',
+    shortEn: 'A tournament spot that does not come from qualifiers or standings — it is given by another criterion or an invitation.',
   },
   {
     id: 'split',
     term: 'Split',
-    ar: 'شوط',
+    ar: 'مرحلة (سبليت)',
     category: 'structure',
-    short: 'الموسم بيتقسم شطور. كل شوط ليه دوري وتصفيات وأدوار إقصائية، وبعدها النقاط بتتجمع على مدار الموسم.',
+    short: 'الموسم بيتقسم مراحل (سبليتات). كل مرحلة ليها دوري وتصفيات وأدوار إقصائية، وبعدها النقاط بتتجمع على مدار الموسم.',
+    shortEn: 'The season is divided into splits. Each split has its own regular season, qualifiers and playoffs, and points add up across the year.',
   },
   {
     id: 'kickoff',
@@ -131,6 +154,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'الافتتاحية',
     category: 'structure',
     short: 'أول بطولة في الموسم. بتبدأ بعد فترة راحة، وبتكون أول مرة نشوف فيها تشكيلات الفرق الجديدة.',
+    shortEn: "The first tournament of the season. It starts after the break and is the first time we see the teams' new rosters.",
   },
   {
     id: 'regular-season',
@@ -138,6 +162,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'الدوري',
     category: 'structure',
     short: 'الجزء الطويل من الموسم: كل فريق بيلعب مع الكل، والترتيب بيتحدد بالنقاط.',
+    shortEn: 'The long part of the season: every team plays everyone, and the standings are decided by points.',
   },
   {
     id: 'tier',
@@ -145,39 +170,45 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'المستوى',
     category: 'structure',
     short: 'تصنيف غير رسمي لقوة البطولة. Tier 1 أعلى مستوى في العالم، وبعده Tier 2 وهكذا. الرقم أقل = مستوى أعلى.',
+    shortEn: 'An unofficial ranking of tournament strength. Tier 1 is the top level in the world, then Tier 2 and so on. Lower number = higher level.',
   },
   {
     id: 'vct',
     term: 'VCT',
     category: 'structure',
     short: 'Valorant Champions Tour، السلسلة الرسمية اللي بتنظمها Riot لفالورانت في كل العالم.',
+    shortEn: 'Valorant Champions Tour — the official Riot-run series for VALORANT around the world.',
   },
   {
     id: 'vcl',
     term: 'VCL',
     category: 'structure',
     short: 'Valorant Challengers، المستوى اللي تحت الـ VCT مباشرة. منه الفرق بتطلع للـ VCT.',
+    shortEn: 'Valorant Challengers — the level directly below the VCT. Teams climb from here into the VCT.',
   },
   {
     id: 'erl',
     term: 'ERL',
     category: 'structure',
-    short: 'دوري إقليمي أوروبي في ليج أوف ليجيندز. كل منطقة ليها ERL بتغذي الدوري الأوروبي الكبير.',
+    short: 'ERL (EMEA Regional League): دوري إقليمي تابع لمنطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) في ليج أوف ليجيندز، زي الدوري العربي.',
+    shortEn: 'ERL (EMEA Regional League): a regional league in League of Legends covering Europe, the Middle East and Africa — the Arabian League is one of them.',
   },
   {
     id: 'masters-champions',
     term: 'Masters / Champions',
     category: 'structure',
     short: 'أكبر بطولتين في فالورانت. Masters في وسط الموسم، وChampions في آخره وهي أهمهم.',
+    shortEn: 'The two biggest VALORANT tournaments. Masters is mid-season, and Champions is at the end of the year and the most important of the two.',
   },
 
   // Match format
   {
     id: 'bo3-bo5',
     term: 'Best of 3 / Best of 5',
-    ar: 'أفضل من ٣ / أفضل من ٥',
+    ar: 'الفوز بـ 2 من 3 خرائط / 3 من 5 خرائط',
     category: 'matches',
     short: 'الفريق اللي بيكسب أغلبية الماتشات بيكسب السلسلة. في Bo3 محتاج اتنين، وفي Bo5 محتاج تلاتة.',
+    shortEn: 'The team that wins the majority of the maps wins the series. In a Bo3 you need two map wins; in a Bo5 you need three.',
   },
   {
     id: 'match-point',
@@ -185,6 +216,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'نقطة الحسم',
     category: 'matches',
     short: 'الفريق بقى على خريطة واحدة من الفوز بالسلسلة. كل جولة بعد كده ممكن تحسم.',
+    shortEn: 'A team is one map away from winning the series. Every round after that could decide it.',
   },
   {
     id: 'overtime',
@@ -192,28 +224,33 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'وقت إضافي',
     category: 'matches',
     short: 'التعادل في نهاية الخريطة بيوديك لوقت إضافي. كل فريق بيلعب جولات زيادة لحد ما حد يسبق بفارق نقطتين.',
+    shortEn: 'A tie at the end of the map sends the game to overtime. Teams play extra rounds until someone leads by two.',
   },
   {
     id: 'map-pool',
     term: 'Map pool',
-    ar: 'الخرايط المتاحة',
+    ar: 'الخرائط المتاحة',
     category: 'matches',
-    short: 'الخرايط اللي البطولة بتتلعب عليها. كل فريق بيلعب على جزء منها بس، وده اللي بيخلي التحضير مهم.',
+    short: 'الخرائط اللي البطولة بتتلعب عليها. كل فريق بيلعب على جزء منها بس، وده اللي بيخلي التحضير مهم.',
+    shortEn: 'The maps a tournament is played on. Each team only plays a part of them, which is what makes preparation matter.',
   },
   {
     id: 'veto',
     term: 'Veto',
     ar: 'الاستبعاد',
     category: 'matches',
-    short: 'الفريقين بيشيلوا خرايط بالتبادل قبل الماتش، لحد ما تفضل الخرايط اللي هيتلعبوا. كل فريق بيشيل الخريطة اللي مش بيلعبها.',
+    short: 'الفريقين بيشيلوا خرائط بالتبادل قبل الماتش، لحد ما تفضل الخرائط اللي هيتلعبوا. كل فريق بيشيل الخريطة اللي مش بيلعبها.',
+    shortEn: 'The two teams take turns removing maps before the match until only the maps to be played remain. Each team bans the map it does not want to play.',
   },
   {
     id: 'lan-online',
     term: 'LAN / Online',
-    ar: 'على أرض الملعب / أونلاين',
+    ar: 'حضوري (LAN) / أونلاين',
     category: 'matches',
     short: 'LAN يعني الفرق في مكان واحد على أجهزة البطولة. Online يعني كل واحد بيلعب من مكانه. الـ LAN هي المقياس الحقيقي.',
+    shortEn: "LAN means the teams are in one place on the tournament's own PCs. Online means everyone plays from wherever they are. LAN is the true test.",
     detail: 'في الأونلاين فيه بينج وقطع نت، فنتيجة الماتش مش دايمًا بتعكس المستوى. عشان كده بطولات الـ LAN ليها وزن أكبر.',
+    detailEn: 'Online brings ping and connection drops, so a result does not always reflect the real level. That is why LAN titles carry more weight.',
   },
 
   // Teams and players
@@ -223,6 +260,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'التشكيلة',
     category: 'teams',
     short: 'قايمة اللاعبين المسجلين في الفريق دلوقتي.',
+    shortEn: 'The list of players currently signed to a team.',
   },
   {
     id: 'sub',
@@ -230,6 +268,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'بديل',
     category: 'teams',
     short: 'لاعب على الدكة، بينزل مكان واحد من الأساسيين لما يحصل ظرف أو لما الخطة تتغير.',
+    shortEn: 'A bench player who steps in for a starter when something comes up or the plan changes.',
   },
   {
     id: 'benched',
@@ -237,6 +276,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'على الدكة',
     category: 'teams',
     short: 'لاعب لسه في الفريق بس مش بيلعب. مش خروج، بس مش مشاركة.',
+    shortEn: 'A player still on the team but not playing. Not a release — just not in the starting lineup.',
   },
   {
     id: 'free-agent',
@@ -244,6 +284,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'لاعب حر',
     category: 'teams',
     short: 'لاعب من غير فريق، وممكن أي حد يتعاقد معاه من غير ما يدفع لفريق تاني.',
+    shortEn: 'A player without a team who can be signed by anyone without paying another team.',
   },
   {
     id: 'transfer-window',
@@ -251,6 +292,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'فترة الانتقالات',
     category: 'teams',
     short: 'الفترة اللي الفرق مسموح لها تغير فيها التشكيلة. براها التغيير ممنوع أو محتاج موافقة.',
+    shortEn: 'The period when teams are allowed to change their roster. Outside it, changes are banned or need approval.',
   },
   {
     id: 'scrim',
@@ -258,12 +300,14 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'تمرين',
     category: 'teams',
     short: 'ماتش تدريبي بين فريقين، مش بيتذاع ومش بيتحسب. الفرق بتستخدمه تجرب خطط قبل البطولة.',
+    shortEn: 'A practice match between two teams, not streamed and not counted. Teams use it to test strategies before a tournament.',
   },
   {
     id: 'mvp',
     term: 'MVP',
     category: 'teams',
     short: 'أحسن لاعب في الماتش أو البطولة، حسب التصويت أو الأرقام.',
+    shortEn: 'The best player of a match or tournament, decided by votes or stats.',
   },
   {
     id: 'igl',
@@ -271,6 +315,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'قائد الفريق',
     category: 'teams',
     short: 'In-game leader، اللاعب اللي بياخد القرارات في الماتش: إمتى نهجم، إمتى نستنى، ونروح فين.',
+    shortEn: 'In-game leader — the player who makes the calls during a match: when to attack, when to wait, and where to go.',
   },
   {
     id: 'entry-fragger',
@@ -278,13 +323,15 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'فاتح الهجوم',
     category: 'teams',
     short: 'أول واحد بيدخل الموقع في الهجوم. شغله إنه يفتح الطريق، وغالبًا بيموت الأول.',
+    shortEn: 'The first player into a site on attack. Their job is to open the way, and they usually die first.',
   },
   {
     id: 'lurker',
     term: 'Lurker',
-    ar: 'اللي بيلف لوحده',
+    ar: 'المتسلل',
     category: 'teams',
     short: 'لاعب بيلعب بعيد عن فريقه، بيستنى الفرصة ويضرب من ورا أو من ناحية تانية.',
+    shortEn: 'A player who plays away from the team, waits for the moment and hits from behind or from another side.',
   },
 
   // In game
@@ -294,6 +341,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'إيس',
     category: 'ingame',
     short: 'لاعب واحد يقتل الخمسة في الجولة لوحده. أندر حاجة في الماتش.',
+    shortEn: 'One player killing all five enemies in a single round. The rarest thing in a match.',
   },
   {
     id: 'clutch',
@@ -301,6 +349,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'كلاتش',
     category: 'ingame',
     short: 'موقف صعب جدًا والفريق كله ميت، ولاعب واحد بيقلبه ويكسب الجولة.',
+    shortEn: 'A very tough spot where the rest of the team is dead and one player turns it around to win the round.',
   },
   {
     id: 'eco-round',
@@ -308,6 +357,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'جولة اقتصادية',
     category: 'ingame',
     short: 'جولة الفريق بيلعبها بأقل فلوس، عشان يوفر للجولة اللي بعدها. الخسارة فيها مقبولة لو الفلوس اتحفظت.',
+    shortEn: 'A round a team plays with very little money to save up for the next one. Losing it is fine as long as the cash is kept.',
   },
 
   // VALORANT
@@ -317,6 +367,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'المبارز',
     category: 'valorant',
     short: 'دور في فالورانت شغله إنه يفتح القتل. عنده أدوات بتساعده يدخل وياخد دويلات.',
+    shortEn: 'A VALORANT role built around getting the first kill. Their kit helps them enter and take duels.',
   },
   {
     id: 'initiator',
@@ -324,6 +375,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'المبادر',
     category: 'valorant',
     short: 'دور بيكشف للفريق ويجهز الدخول: فلاشات، معلومات عن مكان الخصم، وضغط قبل الهجوم.',
+    shortEn: 'A role that reveals for the team and sets up the entry: flashes, info on enemy positions and pressure before the push.',
   },
   {
     id: 'controller',
@@ -331,13 +383,16 @@ export const GLOSSARY: GlossaryTerm[] = [
     ar: 'المتحكم',
     category: 'valorant',
     short: 'دور مسؤول عن الدخان، بيقطع الرؤية ويقفل الممرات عشان الفريق يعدي بأمان.',
+    shortEn: 'The role in charge of smokes, cutting vision and blocking lanes so the team can cross safely.',
   },
   {
     id: 'sentinel',
     term: 'Sentinel',
-    ar: 'الحامي',
+    ar: 'الحارس',
     category: 'valorant',
     short: 'دور بيحمي الموقع بأدوات ثابتة: كاميرات، فخاخ، وجدران. شغله إنه يخلي الخصم يدفع التمن لو دخل.',
+    shortEn: 'A role that locks down a site with stationary tools: cameras, traps and walls. Their job is to make the enemy pay for entering.',
+    // Agents page uses الحارس for Sentinel; keep the glossary aligned.
   },
 ];
 
@@ -352,7 +407,7 @@ export function searchGlossary(query: string, terms: GlossaryTerm[] = GLOSSARY):
     .replace(/ة/g, 'ه');
   if (!q) return terms;
   return terms.filter((t) => {
-    const hay = [t.term, t.ar || '', t.short, t.detail || '']
+    const hay = [t.term, t.ar || '', t.short, t.detail || '', t.shortEn, t.detailEn || '']
       .join(' ')
       .toLowerCase()
       .replace(/[\u064B-\u0652]/g, '')

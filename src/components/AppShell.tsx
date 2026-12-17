@@ -735,8 +735,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    aria-label={lang !== 'en' ? 'ابحث عن بطل أو أداة أو صانع محتوى' : 'Search champion, item, or creator'}
-                    placeholder={lang === 'ar' ? 'ابحث عن بطل أو أداة أو صانع محتوى...' : 'Search champion, item, creator...'}
+                    aria-label={lang !== 'en' ? 'ابحث عن بطل أو عميل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, agent, item, creator, or tournament'}
+                    placeholder={lang === 'ar' ? 'ابحث عن بطل أو عميل أو أداة أو صانع محتوى أو بطولة...' : 'Search champion, agent, item, creator, or tournament...'}
                     className="w-full min-h-[44px] text-sm py-2.5 ps-10 pe-3.5 rounded-lg border outline-none"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   />
@@ -1722,7 +1722,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         >
           <img
             src={BRAND_MARK}
-            alt="حورس AI"
+            alt={lang !== 'en' ? 'حورس AI' : 'Horus AI'}
             width={28}
             height={28}
             draggable={false}

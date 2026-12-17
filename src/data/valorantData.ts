@@ -555,7 +555,7 @@ export const CROSSHAIR_PRESETS: CrosshairPreset[] = [
     innerLength: 4,
     innerThickness: 2,
     innerOffset: 2,
-    notesAr: 'أشهر كروس هير للـ Duelists والـ Headshots الدقيقة.',
+    notesAr: 'أشهر كروس هير للمبارزين وللتصويب الدقيق على الرأس.',
     notesEn: 'Crisp cyan cross ideal for crisp headshots and Jett/Reyna entries.'
   },
   {
@@ -583,7 +583,7 @@ export const CROSSHAIR_PRESETS: CrosshairPreset[] = [
     innerLength: 2,
     innerThickness: 2,
     innerOffset: 0,
-    notesAr: 'نقطة صافية بتجبر عينك تركز على الراس فقط من مسافات بعيدة.',
+    notesAr: 'نقطة صافية بتجبر عينك تركز على الرأس فقط من مسافات بعيدة.',
     notesEn: 'Pure center dot that forces disciplined micro-adjustments.'
   },
   {

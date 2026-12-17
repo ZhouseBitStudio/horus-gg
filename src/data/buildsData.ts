@@ -573,7 +573,7 @@ export const MOBA_BUILDS: MobaBuild[] = [
     game: 'lol-pc',
     champion: 'Thresh',
     championKey: 'Thresh',
-    titleAr: 'ثريش - سبورت كونترول وبيكميكر',
+    titleAr: 'ثريش - تحكم في السبورت وصانع ألعاب',
     titleEn: 'Thresh - Lantern & Hook Control',
     lane: 'support',
     tier: 'S',
@@ -762,7 +762,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     game: 'lol-pc',
     titleAr: 'التوقيت الذهبي لـ Zhonya\'s Hourglass (Stasis)',
     titleEn: 'Perfect Zhonya\'s Hourglass (Stasis) Timing',
-    categoryAr: 'ميكانيكس الأيتمز',
+    categoryAr: 'ميكانيكا الأدوات',
     categoryEn: 'Itemization',
     subject: 'General / Macro',
     difficulty: 'متوسط',
@@ -792,7 +792,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     game: 'lol-pc',
     titleAr: 'الفرق بين Lethality و% Armor Pen ومتى تختار كل واحدة؟',
     titleEn: 'Flat Lethality vs % Armor Penetration',
-    categoryAr: 'ميكانيكس الأيتمز',
+    categoryAr: 'ميكانيكا الأدوات',
     categoryEn: 'Itemization',
     subject: 'General / Macro',
     difficulty: 'متوسط',
@@ -1726,16 +1726,16 @@ export const PRO_TRICKS: TrickEntry[] = [
   {
     id: 'trick-wards-deep-jungle',
     game: 'lol-pc',
-    titleAr: 'الوارد العميق في غابة الخصم (Deep Warding)',
+    titleAr: 'الكاشف العميق في غابة الخصم (Deep Warding)',
     titleEn: 'Deep Jungle Warding',
-    categoryAr: 'الرؤية والواردات',
+    categoryAr: 'الرؤية والكواشف',
     categoryEn: 'Wards & Vision',
     subject: 'Wards',
     difficulty: 'متوسط',
     difficultyEn: 'Intermediate',
     stepsAr: [
-      'بعد دفع موجة المينيونز تحت برج الخصم، تحرك إلى غابة الخصم وضع وارد عند معسكر الـ Raptors أو Blue/Gromp.',
-      'هذا الوارد يكشف مسار الجانجلر قبل وصوله لأي مسار بـ 15-20 ثانية كاملة.',
+      'بعد دفع موجة المينيونز تحت برج الخصم، تحرك إلى غابة الخصم وضع كاشفًا عند معسكر الـ Raptors أو Blue/Gromp.',
+      'هذا الكاشف يكشف مسار الجانجلر قبل وصوله لأي مسار بـ 15-20 ثانية كاملة.',
       'لا تدخل غابة الخصم بدون معرفة مكان الميد والجانجلر على الخريطة.'
     ],
     stepsEn: [
@@ -1743,55 +1743,55 @@ export const PRO_TRICKS: TrickEntry[] = [
       'Tracking camps gives your whole team 15-20 seconds of early warning.',
       'Never invade for deep vision without lane priority.'
     ],
-    proNoteAr: 'وارد واحد عند الـ Raptors يغنيك عن واردين في النهر لأنه يكشف الجانب الآخر من الخريطة.',
+    proNoteAr: 'كاشف واحد عند الـ Raptors يغنيك عن كاشفين في النهر لأنه يكشف الجانب الآخر من الخريطة.',
     proNoteEn: 'A single Raptor ward reveals far more jungle pathing than a river bush ward.',
     creatorCredit: 'HORUS GG'
   },
   {
     id: 'trick-wards-control-sweeper',
     game: 'lol-pc',
-    titleAr: 'توقيت Control Ward وOracle Lens قبل التنين والبارون',
+    titleAr: 'توقيت كاشف التحكم (Control Ward) وعدسة أوراكل (Oracle Lens) قبل التنين والبارون',
     titleEn: 'Control Ward & Sweeper Timing',
-    categoryAr: 'الرؤية والواردات',
+    categoryAr: 'الرؤية والكواشف',
     categoryEn: 'Wards & Vision',
     subject: 'Wards',
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'قبل ظهور التنين أو البارون بـ 45 ثانية، عد للقاعدة واشترِ Control Ward.',
-      'امسح الرؤية داخل حفرة التنين أو البارون باستخدام Oracle Lens أولاً.',
-      'ضع Control Ward خلف جدار الحفرة أو في العشب المقابل لإجبار الخصم على الدخول بدون رؤية.'
+      'قبل ظهور التنين أو البارون بـ 45 ثانية، ارجع للقاعدة واشترِ كاشف تحكم (Control Ward).',
+      'امسح الرؤية داخل حفرة التنين أو البارون باستخدام عدسة أوراكل (Oracle Lens) أولاً.',
+      'ضع كاشف التحكم خلف جدار الحفرة أو في العشب المقابل لإجبار الخصم على الدخول بدون رؤية.'
     ],
     stepsEn: [
       'Recall 45 seconds before Dragon or Baron spawns to pick up a Control Ward.',
       'Sweep the pit and river approaches with Oracle Lens first.',
       'Force enemies to face-check into darkness when contesting.'
     ],
-    proNoteAr: 'لا تضرب وارد الخصم المكشوف بالـ Control Ward أثناء القتال إذا كان ذلك سيعطيكم موقعاً سيئاً—رؤيته معطّلة بالفعل.',
+    proNoteAr: 'لا تهدر وقتك في تدمير كاشف الخصم المكشوف بكاشف التحكم أثناء القتال إذا كان ذلك سيعطيكم موقعًا سيئًا — رؤيته معطّلة بالفعل.',
     proNoteEn: 'A disabled ward covered by your Control Ward grants no vision; only clear it when safe.',
     creatorCredit: 'HORUS GG'
   },
   {
     id: 'trick-wr-wards-scryers',
     game: 'wild-rift',
-    titleAr: 'استخدام الواردات وزهرة الكشف (Scryer’s Bloom) في وايلد ريفت',
+    titleAr: 'استخدام الكواشف وزهرة الكشف (Scryer’s Bloom) في وايلد ريفت',
     titleEn: 'Wild Rift Wards & Scryer’s Bloom',
-    categoryAr: 'الرؤية والواردات',
+    categoryAr: 'الرؤية والكواشف',
     categoryEn: 'Wards & Vision',
     subject: 'Wards',
     difficulty: 'أساسي',
     difficultyEn: 'Basic',
     stepsAr: [
-      'في الدقيقة 0:50 ضع الوارد الأول على عشب النهر أو عند مدخل غابة الخصم لكشف أول Gank.',
-      'استخدم زهرة الكشف (Scryer’s Bloom) باتجاه التنين أو البارون قبل البدء لمسح واردات الخصم مجاناً.',
-      'بدّل إلى Sweeper Lens في منتصف الجيم عندما يلعب فريقك في الهجوم أو عند وجود أبطال اختفاء مثل Evelynn وTeemo.'
+      'في الدقيقة 0:50 ضع الكاشف الأول على عشب النهر أو عند مدخل غابة الخصم لكشف أول Gank.',
+      'استخدم زهرة الكشف (Scryer’s Bloom) باتجاه التنين أو البارون قبل البدء لمسح كواشف الخصم مجانًا.',
+      'بدّل إلى عدسة الكسح (Sweeper Lens) في منتصف المباراة عندما يلعب فريقك في الهجوم أو عند وجود أبطال اختفاء مثل Evelynn وTeemo.'
     ],
     stepsEn: [
       'Drop your first ward around 0:50 on river or enemy jungle entrance to spot early ganks.',
       'Hit Scryer’s Bloom toward Dragon/Baron pit to reveal enemy wards safely.',
       'Swap to Sweeper Lens mid-game when ahead or against stealth champions.'
     ],
-    proNoteAr: 'خريطة وايلد ريفت صغيرة؛ وضع الوارد على حافة العشب يمنحك زاوية رؤية أوسع.',
+    proNoteAr: 'خريطة وايلد ريفت صغيرة؛ وضع الكاشف على حافة العشب يمنحك زاوية رؤية أوسع.',
     proNoteEn: 'Place wards on the outer edge of bushes for maximum sightline coverage.',
     creatorCredit: 'HORUS GG'
   },
@@ -1851,7 +1851,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     difficultyEn: 'Pro',
     stepsAr: [
       'أصب الخصم بـ Q1 ثم فعّل Q2 للاندفاع نحوه.',
-      'ضع وارد خلف الخصم واضغط W للانتقال خلفه، ثم R لدفعه نحو فريقك.'
+      'ضع كاشفًا خلف الخصم واضغط W للانتقال خلفه، ثم R لدفعه نحو فريقك.'
     ],
     stepsEn: [
       'Land Q1 and take Q2 to gap-close.',

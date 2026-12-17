@@ -40,7 +40,7 @@ const ROUTES = [
   ['streamers', '#/streamers', 'صناع المحتوى'],
   ['leaks', '#/esports/leaks', 'التسريبات'],
   ['glossary', '#/glossary', 'المصطلحات'],
-  ['lol-pc-spells', '#/lol-pc/spells', 'السبيلز'],
+  ['lol-pc-spells', '#/lol-pc/spells', 'التعاويذ'],
   ['wild-rift', '#/wild-rift/all', 'وايلد ريفت'],
   ['valorant', '#/valorant', 'فالورانت'],
   ['items-lol-pc', '#/items/lol-pc', 'الأدوات'],

@@ -46,6 +46,7 @@ import {
   fetchEsportsMatchCenter,
 } from '../services/riotApi';
 import type { CreatorProfile, Lang, StreamPlatform } from '../types';
+import { matchesSearch } from '../utils/searchMatch';
 
 // Worlds is one tournament series: use a centered crop of its official event
 // emblem so the year-specific wordmark never becomes the tournament title.
@@ -175,6 +176,7 @@ const COUNTRY_EN: Record<string, string> = {
   'مصر / العالم العربي': 'Egypt / Arab World',
   'العالم العربي': 'Arab World',
   'عالمي': 'Global',
+  'أوروبا': 'Europe',
   'الإمارات / MENA': 'UAE / MENA',
   'السعودية': 'Saudi Arabia',
   'السعودية / MENA': 'Saudi Arabia / MENA',
@@ -1218,12 +1220,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       if (!matchGame || !matchScope) return false;
       if (!q) return true;
       return (
-        t.nameAr.toLowerCase().includes(q) ||
-        t.nameEn.toLowerCase().includes(q) ||
-        t.winner.toLowerCase().includes(q) ||
-        t.location.toLowerCase().includes(q) ||
-        t.participatingTeams.some((pt) => pt.toLowerCase().includes(q)) ||
-        t.roster.some((r) => r.ign.toLowerCase().includes(q) || r.realName?.toLowerCase().includes(q))
+        matchesSearch(t.nameAr || '', q) ||
+        matchesSearch(t.nameEn || '', q) ||
+        matchesSearch(t.winner || '', q) ||
+        matchesSearch(t.location || '', q) ||
+        t.participatingTeams.some((pt) => matchesSearch(pt, q)) ||
+        t.roster.some((r) => matchesSearch(r.ign || '', q) || matchesSearch(r.realName || '', q))
       );
     });
     return [...list].sort((a, b) => {
@@ -1278,11 +1280,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       if (!matchGame) return false;
       if (!q) return true;
       return (
-        c.name.toLowerCase().includes(q) ||
-        c.handle.toLowerCase().includes(q) ||
-        c.country.toLowerCase().includes(q) ||
-        c.specialtyAr.toLowerCase().includes(q) ||
-        c.specialtyEn.toLowerCase().includes(q)
+        matchesSearch(c.name, q) ||
+        matchesSearch(c.nameAr || '', q) ||
+        matchesSearch(c.handle, q) ||
+        matchesSearch(c.country, q) ||
+        matchesSearch(c.specialtyAr || '', q) ||
+        matchesSearch(c.specialtyEn || '', q)
       );
     });
     return [...list].sort((a, b) => {
@@ -1311,10 +1314,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       if (!c.games.includes(gameFilter)) return false;
       if (!q) return true;
       return (
-        c.name.toLowerCase().includes(q) ||
-        c.handle.toLowerCase().includes(q) ||
-        c.country.toLowerCase().includes(q) ||
-        c.specialtyAr.toLowerCase().includes(q)
+        matchesSearch(c.name, q) ||
+        matchesSearch(c.nameAr || '', q) ||
+        matchesSearch(c.handle, q) ||
+        matchesSearch(c.country, q) ||
+        matchesSearch(c.specialtyAr || '', q) ||
+        matchesSearch(c.specialtyEn || '', q)
       );
     });
     return [...list].sort((a, b) => {
@@ -1670,7 +1675,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           role="tablist"
           className="flex items-center gap-1 sm:gap-2 overflow-x-auto border-b"
           style={{ borderColor: 'var(--border-subtle)', scrollbarWidth: 'none' }}
-          aria-label={lang !== 'en' ? 'اقسام صفحة الفريق' : 'Team sections'}
+          aria-label={lang !== 'en' ? (activeProfile.kind === 'creator' ? 'أقسام صفحة صانع المحتوى' : 'أقسام صفحة الفريق') : activeProfile.kind === 'creator' ? 'Creator sections' : 'Team sections'}
         >
           {([
             ['overview', lang !== 'en' ? 'نظرة عامة' : 'Overview'],
@@ -1761,7 +1766,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en' ? 'الدولة / الإقليم' : 'Region'}
             </div>
-            <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || 'Global'}</div>
+            <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || (lang !== 'en' ? 'عالمي' : 'Global')}</div>
           </div>
           {activeProfile.kind !== 'creator' && (
           <div className="rounded-2xl p-4 space-y-1.5"
@@ -2208,7 +2213,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {[
               { id: 'all', ar: 'كل البطولات', en: 'All Scopes' },
               { id: 'global', ar: 'بطولات العالم', en: 'Worlds' },
-              { id: 'mena', ar: 'بطولات المينا', en: 'MENA' },
+              { id: 'mena', ar: 'بطولات MENA', en: 'MENA' },
               { id: 'regional', ar: 'دوريات كبرى', en: 'Major' },
             ].map((s) => (
               <button
@@ -2948,7 +2953,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                                 className="px-2 py-0.5 min-h-[32px] inline-flex items-center rounded-md text-[10px] font-semibold border transition-colors hover:border-[#f59e0b]/50 cursor-pointer"
                                 style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                               >
-                                {lang !== 'en' ? ed.nameAr : ed.nameEn} ({ed.year})
+                                {(() => {
+                                  const title = lang !== 'en' ? ed.nameAr : ed.nameEn;
+                                  // Some titles already carry the year ("... 2025–2026"),
+                                  // don't print it twice.
+                                  return ed.year && !title.includes(ed.year) ? `${title} (${ed.year})` : title;
+                                })()}
                               </button>
                             ))}
                           </div>
@@ -3070,7 +3080,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
             <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
               {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
-              <bdi dir="auto" className="break-words">{m.event}</bdi>
+              <bdi dir="auto" className="break-words">{lang !== 'en' ? m.eventAr || m.event : m.event}</bdi>
               <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
               {m.status === 'upcoming' && countdownLabel(m.startsAt, lang) && (
                 <span className="shrink-0 font-bold" style={{ color: 'var(--brand-gold)' }}>
@@ -3232,10 +3242,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   </div>
 
                   <div className="text-center space-y-1">
-                    <div className="text-xs font-extrabold text-[var(--amber-text)]">{selectedMatch.event}</div>
-                    {selectedMatch.roundInfo && (
+                    <div className="text-xs font-extrabold text-[var(--amber-text)]">{lang !== 'en' ? selectedMatch.eventAr || selectedMatch.event : selectedMatch.event}</div>
+                    {(selectedMatch.roundInfo || selectedMatch.roundInfoAr) && (
                       <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                        {selectedMatch.roundInfo}
+                        {lang !== 'en' ? selectedMatch.roundInfoAr || selectedMatch.roundInfo : selectedMatch.roundInfo}
                       </div>
                     )}
                     {selectedMatch.mapInfo && (
@@ -3316,7 +3326,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                           {meetings.slice(0, 3).map((m) => (
                             <div key={m.id} className="py-1.5 flex items-center justify-between gap-2 text-[11px]">
-                              <bdi dir="auto" className="truncate">{m.event}</bdi>
+                              <bdi dir="auto" className="truncate">{lang !== 'en' ? m.eventAr || m.event : m.event}</bdi>
                               <bdi dir="ltr" className="shrink-0 tabular-nums">{dateOnlyLabel(m.timeLabel)}</bdi>
                             </div>
                           ))}
@@ -3428,7 +3438,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     ))}
                   </div>
                   <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>
-                    {creator.handle} • {countryLabel(creator.country, lang)}
+                    {creator.handle}{countryLabel(creator.country, lang) ? ` • ${countryLabel(creator.country, lang)}` : ''}
                   </div>
                   <p className="text-xs leading-4 line-clamp-2 min-h-8 overflow-hidden" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? creator.specialtyAr : creator.specialtyEn}

@@ -1052,7 +1052,7 @@ export function App() {
               {activeSection === 'about' && (
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'HORUS GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والبيلدات والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
+                    ? 'HORUS GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والتجهيزات (البيلدات) والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
                     : 'HORUS GG is a bilingual esports and gaming platform dedicated to League of Legends PC, Wild Rift, and VALORANT—providing champion builds, items, live tournaments, matches, and content creators.'}
                 </p>
               )}

@@ -24,10 +24,16 @@ export function buildGlobalSearchMatches(
   creators: CreatorProfile[],
   limitPerGroup = 12
 ): SearchSuggestion[] {
-  const q = rawQuery.trim().toLowerCase();
+  const q = rawQuery.trim();
   if (!q) return [];
 
   const results: SearchSuggestion[] = [];
+
+  // "نصل اللانهاية (Infinity Edge)" must not become "... (Infinity Edge) (Infinity Edge)".
+  const bilingualTitle = (arName: string, enName?: string): string => {
+    if (!enName || arName.toLowerCase().includes(enName.toLowerCase())) return arName;
+    return `${arName} (${enName})`;
+  };
 
   // 1. Champions
   const champMatches = allChampions
@@ -44,7 +50,7 @@ export function buildGlobalSearchMatches(
       id: `champ-${c.id}`,
       category: 'champion',
       title: c.name,
-      subtitle: lang !== 'en' ? `بطل LoL PC / وايلد ريفت • ${c.title}` : `Champion • ${c.title}`,
+      subtitle: lang !== 'en' ? 'بطل LoL PC / وايلد ريفت' : `Champion • ${c.title}`,
       href: `/lol-pc/all/${c.id}`,
       image: getDDragonChampSquare('16.24.1', c.id),
     });
@@ -52,7 +58,11 @@ export function buildGlobalSearchMatches(
 
   // 2. VALORANT Agents
   const agentMatches = allAgents
-    .filter((a) => matchesSearch(a.displayName, rawQuery) || matchesSearch(a.role?.displayName || '', rawQuery))
+    .filter(
+      (a) =>
+        matchesSearch(a.displayName, rawQuery) ||
+        matchesSearch(a.role?.displayName || '', rawQuery)
+    )
     .slice(0, limitPerGroup);
   for (const a of agentMatches) {
     results.push({
@@ -60,20 +70,22 @@ export function buildGlobalSearchMatches(
       category: 'agent',
       title: a.displayName,
       subtitle: lang !== 'en' ? `عميل VALORANT • ${a.role?.displayName || ''}` : `VALORANT Agent • ${a.role?.displayName || ''}`,
-      href: '/valorant',
+      // Every agent has its own page; the UUID resolves even when the API
+      // returns localized display names.
+      href: `/valorant/agents/${a.uuid}`,
       image: a.displayIcon,
     });
   }
 
   // 3. Items (Wild Rift + LoL PC)
   const wrMatches = Object.values(WILD_RIFT_ITEMS_DB)
-    .filter((it) => it.name.toLowerCase().includes(q) || it.nameAr.toLowerCase().includes(q))
+    .filter((it) => matchesSearch(it.name, rawQuery) || matchesSearch(it.nameAr, rawQuery))
     .slice(0, limitPerGroup);
   for (const it of wrMatches) {
     results.push({
       id: `wr-item-${it.name}`,
       category: 'item',
-      title: lang !== 'en' ? `${it.nameAr} (${it.name})` : it.name,
+      title: lang !== 'en' ? bilingualTitle(it.nameAr, it.name) : it.name,
       subtitle: lang !== 'en' ? 'أداة وايلد ريفت' : 'Wild Rift Item',
       href: `/items/wild-rift/${encodeURIComponent(it.name)}`,
     });
@@ -84,13 +96,13 @@ export function buildGlobalSearchMatches(
   for (const [id, info] of Object.entries(allItems)) {
     if (lolItemCount >= limitPerGroup) break;
     if (!info.name || seenLolItems.has(info.name)) continue;
-    if (info.name.toLowerCase().includes(q)) {
+    if (matchesSearch(info.name, rawQuery) || matchesSearch(info.nameEn || '', rawQuery)) {
       seenLolItems.add(info.name);
       lolItemCount++;
       results.push({
         id: `lol-item-${id}`,
         category: 'item',
-        title: info.name,
+        title: lang !== 'en' && info.nameEn ? bilingualTitle(info.name, info.nameEn) : info.name,
         subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC Item',
         href: `/items/lol-pc/${encodeURIComponent(info.name)}`,
       });
@@ -101,9 +113,11 @@ export function buildGlobalSearchMatches(
   const creatorMatches = creators
     .filter(
       (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.nameAr.toLowerCase().includes(q) ||
-        c.handle.toLowerCase().includes(q)
+        matchesSearch(c.name, rawQuery) ||
+        matchesSearch(c.nameAr || '', rawQuery) ||
+        matchesSearch(c.handle, rawQuery) ||
+        matchesSearch(c.specialtyAr || '', rawQuery) ||
+        matchesSearch(c.specialtyEn || '', rawQuery)
     )
     .slice(0, limitPerGroup);
   for (const c of creatorMatches) {
@@ -130,10 +144,11 @@ export function buildGlobalSearchMatches(
   // 5. Tournaments
   const tourneyMatches = TOURNAMENTS_DATA.filter(
     (t) =>
-      t.nameAr.toLowerCase().includes(q) ||
-      t.nameEn.toLowerCase().includes(q) ||
-      t.winner.toLowerCase().includes(q) ||
-      t.location.toLowerCase().includes(q)
+      matchesSearch(t.nameAr || '', rawQuery) ||
+      matchesSearch(t.nameEn || '', rawQuery) ||
+      matchesSearch(t.winner || '', rawQuery) ||
+      matchesSearch(t.location || '', rawQuery) ||
+      (t.participatingTeams || []).some((team) => matchesSearch(team, rawQuery))
   ).slice(0, limitPerGroup);
   for (const t of tourneyMatches) {
     results.push({
@@ -145,7 +160,14 @@ export function buildGlobalSearchMatches(
     });
   }
 
-  return results;
+  // De-duplicate by destination so the same Wild Rift item or page never shows
+  // up twice when two data sources share a name.
+  const seenHref = new Set<string>();
+  return results.filter((r) => {
+    if (seenHref.has(r.href)) return false;
+    seenHref.add(r.href);
+    return true;
+  });
 }
 
 interface GlobalSearchViewProps {
@@ -252,7 +274,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
 
       {!query.trim() ? (
         <div className="riot-panel p-10 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? 'اكتب كلمة للبحث في الأبطال والأدوات وصناع المحتوى والبطولات.' : 'Type a query to search champions, items, creators, and tournaments.'}
+          {lang !== 'en' ? 'اكتب كلمة للبحث في الأبطال والعملاء والأدوات والفرق وصناع المحتوى والبطولات.' : 'Type a query to search champions, agents, items, teams, creators, and tournaments.'}
         </div>
       ) : results.length === 0 ? (
         <div className="riot-panel p-10 text-center space-y-2">
@@ -260,7 +282,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
             {lang !== 'en' ? `لا توجد نتائج مطابقة لـ «${query}»` : `No results found for "${query}"`}
           </div>
           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en' ? 'جرّب البحث باسم بطل مثل Ahri أو أداة أو صانع محتوى.' : 'Try searching for a champion like Ahri, an item, or a creator.'}
+            {lang !== 'en' ? 'جرّب البحث باسم بطل (مثل آهري أو Ahri) أو عميل أو أداة أو صانع محتوى.' : 'Try searching for a champion (like Ahri), an agent, an item, or a creator.'}
           </p>
         </div>
       ) : (

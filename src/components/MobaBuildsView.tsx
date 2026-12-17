@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Check, Flame, ShieldAlert, Sparkles, Swords } from 'lucide-react';
 import { getChampIcon, getChampSplash, getItemIcon, getSpellIcon } from '../data/cdn';
+import { getRuneNameAr } from '../data/runeIcons';
 import type { Lang, MobaBuild, MobaLane, TrickEntry } from '../types';
 
 interface MobaBuildsViewProps {
@@ -80,7 +81,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             }`}
           >
             <Swords className="w-4 h-4" style={{ color: accent }} />
-            <span>{lang !== 'en' ? `البيلدات (${builds.length})` : `Builds (${builds.length})`}</span>
+            <span>{lang !== 'en' ? `التجهيزات (${builds.length})` : `Builds (${builds.length})`}</span>
           </button>
           <button
             onClick={() => setSubTab('tricks')}
@@ -342,18 +343,23 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                         {lang !== 'en' ? 'الرونز (Runes)' : 'Runes Setup'}
                       </div>
                       <div className="text-sm font-bold text-white">
-                        Keystone: <span className="text-[#8c661c]">{activeBuild.runes.keystone}</span>
-                        {lang !== 'en' && <span className="text-xs text-slate-400 ms-1.5">({activeBuild.runes.keystoneAr})</span>}
+                        {lang !== 'en' ? 'رون أساسي: ' : 'Keystone: '}
+                        <span className="text-[#8c661c]">
+                          {lang !== 'en' ? getRuneNameAr(activeBuild.runes.keystone) : activeBuild.runes.keystone}
+                        </span>
+                        {lang !== 'en' && activeBuild.runes.keystoneAr && (
+                          <span className="text-xs text-slate-400 ms-1.5">({activeBuild.runes.keystoneAr})</span>
+                        )}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {activeBuild.runes.primaryRunes.map((r) => (
                           <span key={r} className="px-2 py-0.5 text-[11px] bg-white/5 border border-white/10 text-slate-200">
-                            {r}
+                            {lang !== 'en' ? getRuneNameAr(r) : r}
                           </span>
                         ))}
                         {activeBuild.runes.secondaryRunes.map((r) => (
                           <span key={r} className="px-2 py-0.5 text-[11px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
-                            {r}
+                            {lang !== 'en' ? getRuneNameAr(r) : r}
                           </span>
                         ))}
                       </div>

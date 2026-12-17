@@ -55,6 +55,8 @@ export interface DDragonChampionDetail extends DDragonChampionSummary {
 
 export interface DDragonItemInfo {
   name: string;
+  /** Canonical English name, kept when the UI is Arabic (for search). */
+  nameEn?: string;
   plaintext: string;
   description: string;
   gold: { base?: number; total: number; sell: number; purchasable: boolean };
@@ -248,7 +250,10 @@ export interface EsportsMatchEntry {
   status: 'live' | 'upcoming' | 'completed';
   game: 'valorant' | 'lol-pc' | 'wild-rift';
   event: string;
+  /** Arabic event name for the Arabic UI (the feed itself is English). */
+  eventAr?: string;
   roundInfo?: string;
+  roundInfoAr?: string;
   team1: string;
   team2: string;
   team1Logo?: string;
@@ -312,7 +317,9 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
           status: 'completed',
           game: t.game,
           event: t.nameEn,
+          eventAr: t.nameAr,
           roundInfo: m.stageEn,
+          roundInfoAr: m.stageAr,
           team1: m.team1,
           team2: m.team2,
           score1: String(m.score1),
@@ -322,14 +329,23 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
           url: `/esports/tournaments/${t.game}/${t.id}`,
         });
       }
-    } else if (t.runnerUp) {
+    } else if (
+      t.runnerUp &&
+      // A tournament with several champions has no single final; joining the
+      // winners ("Fnatic / Team Liquid / ...") as one team would read like a
+      // real fixture with no score.
+      !String(t.winner).includes(' / ') &&
+      !String(t.runnerUp).includes(' / ')
+    ) {
       const firstScore = t.score;
       results.push({
         id: `tourn-final-${t.id}`,
         status: 'completed',
         game: t.game,
         event: t.nameEn,
+        eventAr: t.nameAr,
         roundInfo: 'Grand Final',
+        roundInfoAr: 'النهائي',
         team1: t.winner,
         team2: t.runnerUp,
         team1Logo: secureLogo(t.winnerLogo, t.winner),
@@ -495,7 +511,7 @@ export async function fetchChampionDetail(
 
 const ARABIC_ITEM_NAME_FIXES: Record<string, string> = {
   'قوة الثلاثوت': 'قوة الثالوث',
-  'معيق الخطوات': 'حذاء السرعة',
+  'معيق الخطوات': 'كاسر الخطى (Stridebreaker)',
   'قبعة موت رابدون': 'قبعة الموت رابدون',
   'تحية اللورد دومينيك': 'تحيات اللورد دومينيك',
 };
@@ -506,17 +522,30 @@ export async function fetchAllItems(
 ): Promise<Record<string, DDragonItemInfo>> {
   const locale = lang !== 'en' ? 'ar_AE' : 'en_US';
   try {
-    const res = await fetch(
-      `https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/item.json`
-    );
+    const [res, enRes] = await Promise.all([
+      fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/item.json`),
+      lang !== 'en'
+        ? fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/item.json`).catch(() => null)
+        : Promise.resolve(null),
+    ]);
     if (!res.ok) return {};
     const json = await res.json();
     const data = (json.data || {}) as Record<string, DDragonItemInfo>;
     if (lang !== 'en') {
-      for (const item of Object.values(data)) {
+      let enData: Record<string, { name?: string }> | null = null;
+      if (enRes && enRes.ok) {
+        try {
+          enData = ((await enRes.json()).data || {}) as Record<string, { name?: string }>;
+        } catch {
+          enData = null;
+        }
+      }
+      for (const [id, item] of Object.entries(data)) {
         if (item?.name && ARABIC_ITEM_NAME_FIXES[item.name]) {
           item.name = ARABIC_ITEM_NAME_FIXES[item.name];
         }
+        const enName = enData?.[id]?.name;
+        if (enName) item.nameEn = enName;
       }
     }
     return data;
@@ -581,6 +610,8 @@ export async function fetchAllValorantAgents(
 export interface ValorantApiWeapon {
   uuid: string;
   displayName: string;
+  /** Canonical English name, kept when the UI is Arabic (for search). */
+  displayNameEn?: string;
   category: string;
   displayIcon: string;
   shopData?: {
@@ -631,6 +662,8 @@ export interface ValorantApiWeapon {
 export interface ValorantApiMap {
   uuid: string;
   displayName: string;
+  /** Canonical English name, kept when the UI is Arabic (for search). */
+  displayNameEn?: string;
   tacticalDescription?: string;
   coordinates?: string;
   displayIcon?: string;
@@ -647,10 +680,27 @@ export async function fetchValorantWeapons(
 ): Promise<ValorantApiWeapon[]> {
   const locale = lang !== 'en' ? 'ar-AE' : 'en-US';
   try {
-    const res = await fetch(`https://valorant-api.com/v1/weapons?language=${locale}`);
+    const [res, enRes] = await Promise.all([
+      fetch(`https://valorant-api.com/v1/weapons?language=${locale}`),
+      lang !== 'en'
+        ? fetch('https://valorant-api.com/v1/weapons?language=en-US').catch(() => null)
+        : Promise.resolve(null),
+    ]);
     if (!res.ok) return [];
     const json = await res.json();
-    return (json.data || []) as ValorantApiWeapon[];
+    const data = (json.data || []) as ValorantApiWeapon[];
+    if (enRes && enRes.ok) {
+      try {
+        const enJson = await enRes.json();
+        const enById = new Map(
+          ((enJson.data || []) as ValorantApiWeapon[]).map((w) => [w.uuid, w.displayName])
+        );
+        for (const w of data) w.displayNameEn = enById.get(w.uuid);
+      } catch {
+        // English names are only used for search; the page still works without them.
+      }
+    }
+    return data;
   } catch {
     return [];
   }
@@ -661,11 +711,30 @@ export async function fetchValorantMaps(
 ): Promise<ValorantApiMap[]> {
   const locale = lang !== 'en' ? 'ar-AE' : 'en-US';
   try {
-    const res = await fetch(`https://valorant-api.com/v1/maps?language=${locale}`);
+    const [res, enRes] = await Promise.all([
+      fetch(`https://valorant-api.com/v1/maps?language=${locale}`),
+      lang !== 'en'
+        ? fetch('https://valorant-api.com/v1/maps?language=en-US').catch(() => null)
+        : Promise.resolve(null),
+    ]);
     if (!res.ok) return [];
     const json = await res.json();
-    return ((json.data || []) as ValorantApiMap[]).filter(
-      (m) => m.splash && !m.displayName.toLowerCase().includes('the range')
+    const data = (json.data || []) as ValorantApiMap[];
+    if (enRes && enRes.ok) {
+      try {
+        const enJson = await enRes.json();
+        const enById = new Map(
+          ((enJson.data || []) as ValorantApiMap[]).map((m) => [m.uuid, m.displayName])
+        );
+        for (const m of data) m.displayNameEn = enById.get(m.uuid);
+      } catch {
+        // English names are only used for search; the page still works without them.
+      }
+    }
+    // The Range is localized ("ميدان الرماية") in Arabic, so filter on the
+    // canonical English name when we have it.
+    return data.filter(
+      (m) => m.splash && !(m.displayNameEn || m.displayName).toLowerCase().includes('the range')
     );
   } catch {
     return [];

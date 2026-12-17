@@ -11,6 +11,7 @@ import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
 import { DragScrollRow } from './DragScrollRow';
 import { BrandMark } from './GameBrandIcon';
+import { matchesSearch } from '../utils/searchMatch';
 
 // --- Item description rendering -------------------------------------------
 // Values are coloured the way the game's own tooltips colour them: one colour
@@ -52,7 +53,8 @@ function normalizeStatLabel(raw: string, lang: Lang): string {
   if (/armor pen|lethality|اختراق الدروع|اختراق دروع|فتك/.test(low)) return 'اختراق الدروع';
   if (/attack damage|ضرر الهجوم|ضرر هجوم|\bad\b/.test(low)) return 'ضرر الهجوم';
   if (/attack speed|سرعة الهجوم/.test(low)) return 'سرعة الهجوم';
-  if (/crit|الضربة الحرجة|ضربة حرجة/.test(low)) return 'الضربة الحرجة';
+  if (/crit(?:ical)?\s*(?:strike\s*)?damage|ضرر الضربة الحرجة|ضرر ضربة حرجة/.test(low)) return 'ضرر الضربة الحرجة';
+  if (/crit|نسبة الضربة الحرجة|الضربة الحرجة|ضربة حرجة/.test(low)) return 'نسبة الضربة الحرجة';
   if (/health regen|استعادة الصحة/.test(low)) return 'استعادة الصحة';
   if (/health|\bhp\b|الصحة|صحة/.test(low)) return 'الصحة';
   if (/mana regen|استعادة المانا|استعادة مانا/.test(low)) return 'استعادة المانا';
@@ -425,11 +427,11 @@ function getItemCardStyle(it: UnifiedItem, lang: Lang) {
     : 'tank';
 
   const tagMap = {
-    ad: { labelAr: 'Physical • هجوم', labelEn: 'Physical • AD', color: 'var(--stat-ad)' },
-    ap: { labelAr: 'Magic • سحر', labelEn: 'Magic • AP', color: 'var(--stat-ap)' },
-    tank: { labelAr: 'Defense • دفاع', labelEn: 'Defense • Tank', color: 'var(--stat-hp)' },
-    support: { labelAr: 'Support • دعم', labelEn: 'Support • Utility', color: 'var(--stat-mr)' },
-    boots: { labelAr: 'Boots • أحذية', labelEn: 'Boots • Speed', color: 'var(--stat-tenacity)' },
+    ad: { labelAr: 'هجوم جسدي', labelEn: 'Physical • AD', color: 'var(--stat-ad)' },
+    ap: { labelAr: 'قوة السحر', labelEn: 'Magic • AP', color: 'var(--stat-ap)' },
+    tank: { labelAr: 'دفاع', labelEn: 'Defense • Tank', color: 'var(--stat-hp)' },
+    support: { labelAr: 'دعم', labelEn: 'Support • Utility', color: 'var(--stat-mr)' },
+    boots: { labelAr: 'أحذية', labelEn: 'Boots • Speed', color: 'var(--stat-tenacity)' },
   };
   const badge = tagMap[cat];
   const coloredStats = it.stats.slice(0, 3).map((st) => {
@@ -445,9 +447,23 @@ function getItemCardStyle(it: UnifiedItem, lang: Lang) {
     .map((st) => splitStatChip(st, lang).label)
     .filter((v, i, a) => Boolean(v) && a.indexOf(v) === i)
     .join(' + ');
-  const passiveFirst = (it.passive || '').replace(/\s+/g, ' ').split(/[.،•]/)[0].trim();
+  // First sentence of the passive, never split inside a decimal ("2.5") and never
+  // cut on an Arabic comma ("،") which only separates clauses mid-sentence. Long
+  // sentences are capped at a word boundary with an ellipsis so the card stays tidy.
+  const rawPassive = (it.passive || '')
+    .replace(/\s+/g, ' ')
+    .replace(/(\d)\.(\d)/g, '$1\u0001$2')
+    .split(/[.•\n]/)[0]
+    .replace(/\u0001/g, '.')
+    .trim();
+  let passiveFirst = rawPassive;
+  if (passiveFirst.length > 78) {
+    const cut = passiveFirst.slice(0, 78);
+    const lastSpace = cut.lastIndexOf(' ');
+    passiveFirst = `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+  }
   const shortSummary =
-    statSummary && passiveFirst && passiveFirst.length <= 75
+    statSummary && passiveFirst
       ? `${statSummary} — ${passiveFirst}`
       : statSummary || passiveFirst;
 
@@ -604,7 +620,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         const ar = lang !== 'en' ? LOL_ITEMS_AR[id] : undefined;
         map.set(id, {
           id,
-          name: it.name,
+          // Keep the English name as the canonical key (for pro tips, icons and
+          // search) and the Riot Arabic name as the localized subtitle.
+          name: lang !== 'en' ? it.nameEn || it.name : it.name,
+          nameAr: lang !== 'en' ? it.name : undefined,
           gold: it.gold?.total || 0,
           tags: it.tags || [],
           stats: ar ? ar.statsAr : parsed.stats,
@@ -695,9 +714,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           const matched = dbByName.get(it.name.trim().toLowerCase());
           if (
             q &&
-            !it.name.toLowerCase().includes(q) &&
-            !(matched?.nameAr?.toLowerCase().includes(q)) &&
-            !it.shortDescription.toLowerCase().includes(q)
+            !matchesSearch(it.name, q) &&
+            !matchesSearch(matched?.nameAr || allItemsLookup.get(it.id)?.nameAr || '', q) &&
+            !matchesSearch(it.shortDescription, q)
           ) {
             return false;
           }
@@ -724,7 +743,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
     const seenNames = new Set<string>();
     return Object.entries(allItems)
-      .filter(([, it]) => {
+      .filter(([id, it]) => {
         if (!it.gold?.purchasable && !it.tags?.includes('Trinket')) return false;
         if (it.maps && it.maps['11'] === false) return false;
         if (itemCatFilter === 'Basic') {
@@ -734,7 +753,13 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         } else if (itemCatFilter !== 'all' && !it.tags?.includes(itemCatFilter)) {
           return false;
         }
-        if (q && !it.name.toLowerCase().includes(q) && !it.plaintext?.toLowerCase().includes(q)) {
+        if (
+          q &&
+          !matchesSearch(it.name, q) &&
+          !matchesSearch(it.nameEn || '', q) &&
+          !matchesSearch(allItemsLookup.get(id)?.nameAr || '', q) &&
+          !matchesSearch(it.plaintext || '', q)
+        ) {
           return false;
         }
         const key = it.name.trim().toLowerCase();
@@ -1020,7 +1045,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         >
                           {up.iconUrl && <img loading="lazy" decoding="async" src={up.iconUrl} alt={up.name} className="w-8 h-8 rounded-lg" />}
                           <div className="text-start">
-                            <div className="text-xs font-bold leading-tight">{up.nameAr || up.name}</div>
+                            <div className="text-xs font-bold leading-tight">{lang !== 'en' ? up.nameAr || up.name : up.name}</div>
                             <div className="text-[10px] font-bold text-[var(--amber-text)]">
                               {up.gold} {lang !== 'en' ? 'ذهب' : 'g'}
                               {up.stats[0] ? ` • ${up.stats[0]}` : ''}
@@ -1069,7 +1094,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                               />
                             )}
                             <bdi dir="auto" className="text-[10px] sm:text-[11px] font-bold max-w-[68px] sm:max-w-[100px] leading-tight text-center">
-                              {node.nameAr || node.name}
+                              {lang !== 'en' ? node.nameAr || node.name : node.name}
                             </bdi>
                             <span className="text-[10px] font-extrabold text-[var(--amber-text)]">
                               {node.gold} {lang !== 'en' ? 'ذهب' : 'g'}
@@ -1149,7 +1174,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                   depth === 0 ? 'text-xs' : depth === 1 ? 'text-[11px]' : 'text-[10.5px]'
                                 }`}
                               >
-                                {node.nameAr || node.name}
+                                {lang !== 'en' ? node.nameAr || node.name : node.name}
                               </bdi>
                               <span
                                 className={`block font-extrabold text-[var(--amber-text)] ${
@@ -1306,7 +1331,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
             >
               <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-              <span>{lang !== 'en' ? 'شرح EN' : 'EN Guide'}</span>
+              <span>{lang !== 'en' ? 'شرح بالإنجليزية' : 'EN Guide'}</span>
             </a>
           </div>
         </div>
@@ -1477,7 +1502,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     <div className="text-sm font-black leading-tight truncate" style={{ color: 'var(--text-primary)' }} dir="ltr">
                       {it.name}
                     </div>
-                    {it.nameAr && it.nameAr !== it.name && (
+                    {lang !== 'en' && it.nameAr && it.nameAr !== it.name && (
                       <div className="text-[11px] font-semibold truncate" style={{ color: 'var(--text-secondary)' }}>
                         {it.nameAr}
                       </div>
@@ -1513,7 +1538,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                 >
                   <span className="font-extrabold me-1" style={{ color: 'var(--brand-gold)' }}>
-                    {lang !== 'en' ? 'تريكة:' : 'Tip:'}
+                    {lang !== 'en' ? 'تريكة: ' : 'Tip: '}
                   </span>
                   <span>{tip}</span>
                 </div>

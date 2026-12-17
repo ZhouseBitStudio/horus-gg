@@ -185,7 +185,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Bruiser anti-heal option with HP and Ability Haste.',
   },
   'hullbreaker': {
-    ar: 'تقوّي المينيونز وتفجر الأبراج بسرعة جنونية عندما تدفع المسار وحدك (Split Push).',
+    ar: 'تقوّي المينيونز وتفجر الأبراج بسرعة جنونية عندما تدفع المسار وحدك (الدفع المنفرد / Split Push).',
     en: 'Turns split-pushers into unstoppable tower-melting threats.',
   },
   'overlordsbloodmail': {
@@ -485,7 +485,7 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Energized attack applies a massive 99% slow so combos never miss.',
   },
   'umbralglaive': {
-    ar: 'يكشف ويدمر الواردات بضربة واحدة أو ضربتين! أفضل أداة للتحكم في الرؤية لـ Pyke وGraves وRengar.',
+    ar: 'يكشف ويدمر الكواشف بضربة واحدة أو ضربتين! أفضل أداة للتحكم في الرؤية لـ Pyke وGraves وRengar.',
     en: 'Automatically reveals and one-shots enemy wards for total vision dominance.',
   },
   'experimentalhexplate': {
@@ -617,11 +617,11 @@ export const ITEM_PRO_TIPS: Record<string, ItemProTip> = {
     en: 'Displacing enemies shreds their resistances and grants bonus takedown gold.',
   },
   'blackmistscythe': {
-    ar: 'أداة بداية السبورت الهجومي — تجمع ذهباً من ضرب الأبطال والأبراج وتمنحك واردات إضافية.',
+    ar: 'أداة بداية السبورت الهجومي — تجمع ذهباً من ضرب الأبطال والأبراج وتمنحك كواشف إضافية.',
     en: 'Poke/AD support quest item generating gold and vision wards.',
   },
   'bulwarkofthemountain': {
-    ar: 'أداة بداية السبورت التانك — تقتل المينيونز لمشاركة الذهب مع الـ Carry وتمنح واردات.',
+    ar: 'أداة بداية السبورت التانك — تقتل المينيونز لمشاركة الذهب مع الـ Carry وتمنح كواشف.',
     en: 'Tank support quest item sharing minion gold with your ADC and granting wards.',
   },
   'bastionbreaker': {

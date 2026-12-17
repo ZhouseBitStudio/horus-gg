@@ -135,8 +135,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label={lang !== 'en' ? 'البحث في الموقع' : 'Search the site'}
               placeholder={
                 lang !== 'en'
-                  ? 'ابحث عن أي بطل، إيجنت، ستريمر...'
-                  : 'Search any champion, agent, creator...'
+                  ? 'ابحث عن بطل، عميل، أداة، أو بطولة...'
+                  : 'Search champion, agent, item, or tournament...'
               }
               className="w-full bg-[#0e1420]/90 border border-white/[0.08] focus:border-[#0379a1]/60 rounded-full text-xs sm:text-sm text-white placeholder:text-slate-500 py-2 ps-10 pe-4 outline-none transition-colors"
             />

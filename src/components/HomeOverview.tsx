@@ -1,8 +1,9 @@
 import { navigateRoute } from '../utils/navigation';
+import { matchesSearch } from '../utils/searchMatch';
 import React, { useMemo } from 'react';
 import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTeamsIcon } from './HorusNavIcons';
-import { patchDateLabel, t3 } from '../utils/i18n';
+import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
 import {
   ExternalLink,
   GitBranch,
@@ -220,13 +221,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     if (!q) return { creators: [], tournaments: [] };
     return {
       creators: creators
-        .filter((c) => c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q))
+        .filter(
+          (c) =>
+            matchesSearch(c.name, q) ||
+            matchesSearch(c.nameAr || '', q) ||
+            matchesSearch(c.handle, q) ||
+            matchesSearch(c.specialtyAr || '', q)
+        )
         .slice(0, 5),
       tournaments: TOURNAMENTS_DATA.filter(
         (t) =>
-          t.nameAr.toLowerCase().includes(q) ||
-          t.nameEn.toLowerCase().includes(q) ||
-          t.winner.toLowerCase().includes(q)
+          matchesSearch(t.nameAr || '', q) ||
+          matchesSearch(t.nameEn || '', q) ||
+          matchesSearch(t.winner || '', q)
       ).slice(0, 4),
     };
   }, [q, creators]);
@@ -279,8 +286,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <p className="text-xs sm:text-sm font-medium leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {t3(
                 lang,
-                'منصة الرياضات الإلكترونية للأبطال وأدوات بطولات Riot',
-                'منصة الإيسبورتس والألعاب للأبطال، البيلدات، وبطولات Riot',
+                'منصة الرياضات الإلكترونية للأبطال والأدوات وبطولات Riot',
+                'منصة الرياضات الإلكترونية للأبطال والأدوات وبطولات Riot',
                 'Esports Hub for Champions, Items & Riot Leagues'
               )}
             </p>
@@ -507,7 +514,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         {m.event && (
                           <>
                             <span className="opacity-40">•</span>
-                            <span className="truncate">{m.event}</span>
+                            <span className="truncate">{lang !== 'en' ? m.eventAr || m.event : m.event}</span>
                           </>
                         )}
                       </span>
@@ -598,7 +605,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 img: '/hero/wild-rift-card.webp',
                 accent: getGameColors('wild-rift', theme).accent,
                 tag: 'MOBILE MOBA',
-                tagAr: t3(lang, 'لعبة هاتف', 'لعبة موبايل', 'MOBILE MOBA'),
+                tagAr: t3(lang, 'لعبة موبايل', 'لعبة موبايل', 'MOBILE MOBA'),
               },
               {
                 id: 'lol-pc' as NavSection,
@@ -608,7 +615,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subAr: t3(
                   lang,
                   `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
-                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والبيلدات`,
+                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
                   `${totalChampionsCount || '169+'} Champions, Lore & Builds`
                 ),
                 subEn: `${totalChampionsCount || '169+'} Champions, Lore & Builds`,
@@ -624,11 +631,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 titleEn: 'VALORANT',
                 subAr: t3(
                   lang,
-                  `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
-                  `${totalAgentsCount || '26+'} عميل بالقدرات، اللاين أبس، وإعدادات الإيم`,
-                  `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`
+                  `${totalAgentsCount || '30+'} عميل بقدراتهم وأدوارهم ومؤشرات التصويب`,
+                  `${totalAgentsCount || '30+'} عميل بقدراتهم وخطوط القدرات وإعدادات الإيم`,
+                  `${totalAgentsCount || '30+'} Agents, Lineups & Crosshairs`
                 ),
-                subEn: `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`,
+                subEn: `${totalAgentsCount || '30+'} Agents, Lineups & Crosshairs`,
                 img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95.webp',
                 imgFallback: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
                 accent: getGameColors('valorant', theme).accent,
@@ -819,7 +826,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang !== 'en'
-                  ? 'كل أدوات وايلد ريفت ولول بي سي بصفحات مخصصة، الخصائص، ومكونات كل أداة.'
+                  ? 'كل أدوات وايلد ريفت ولول بي سي بصفحات مخصصة تعرض الخصائص ومكونات كل أداة.'
                   : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
               </p>
             </div>
@@ -1049,7 +1056,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="w-full py-3 text-start flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 cursor-pointer hover:opacity-80 transition-opacity"
                 >
                   <div className="flex items-baseline gap-3 min-w-0">
-                    <span className="font-display tabular-nums text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{p.patch}</span>
+                    <span className="font-display tabular-nums text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{patchLabel(p.patch)}</span>
                     <span className="text-[13px] sm:text-sm font-medium leading-snug break-words">{lang !== 'en' ? p.headlineAr : p.headlineEn}</span>
                   </div>
                   <span className="text-[11px] tabular-nums shrink-0" style={{ color: 'var(--text-secondary)' }}>{patchDateLabel(p.date, lang)}</span>
@@ -1128,10 +1135,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
 
             <div className="text-center space-y-1">
-              <div className="text-xs font-extrabold text-[var(--amber-text)]">{selectedMatch.event}</div>
-              {selectedMatch.roundInfo && (
+              <div className="text-xs font-extrabold text-[var(--amber-text)]">{lang !== 'en' ? selectedMatch.eventAr || selectedMatch.event : selectedMatch.event}</div>
+              {(selectedMatch.roundInfo || selectedMatch.roundInfoAr) && (
                 <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  {selectedMatch.roundInfo}
+                  {lang !== 'en' ? selectedMatch.roundInfoAr || selectedMatch.roundInfo : selectedMatch.roundInfo}
                 </div>
               )}
               {selectedMatch.mapInfo && (
