@@ -102,18 +102,12 @@ function officialAbilityVideo(championKey: string, slot: string): string | undef
 // Stream Riot's clip directly in the native player. A separate metadata probe
 // can time out or be throttled even when the actual video URL is healthy, which
 // used to hide clips such as Morgana's ultimate altogether.
-const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?: number }> = ({
+const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string }> = ({
   url,
   lang,
   color,
-  request = 0,
 }) => {
-  const [open, setOpen] = useState(false);
-  // Clicking an ability opens its player immediately; no preflight request can
-  // block a valid clip from being displayed.
-  useEffect(() => {
-    if (request > 0) setOpen(true);
-  }, [request, url]);
+  const [open, setOpen] = useState(true);
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -143,14 +137,12 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
           playsInline
           preload="metadata"
           dir="ltr"
-          // Browsers can refuse the first autoplay attempt before data arrives,
-          // and unmuted autoplay is blocked without a gesture. The passive starts
-          // muted; otherwise retry once, then fall back to muted playback so the
-          // clip still moves (the controls let the visitor unmute).
-          muted={request <= 1}
+          // Muted autoplay is allowed by browsers; visitors can unmute from the
+          // native controls after the clip begins.
+          muted
           ref={(el) => {
             if (!el) return;
-            if (request <= 1) el.muted = true;
+            el.muted = true;
             el.play().catch(() => {
               el.muted = true;
               el.play().catch(() => {});
@@ -648,9 +640,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   // Without this, the previous champion's selected slot carried over.
   useEffect(() => {
     setSelectedAbilityIdx(0);
-    // A fresh champion page starts muted (browsers only allow muted autoplay
-    // without a gesture); clicking an ability icon then plays with sound.
-    setVideoRequest(1);
   }, [activeChamp?.id]);
   const scrollBeforeChampRef = useRef<number>(0);
   const prevActiveChampRef = useRef<DDragonChampionSummary | null>(activeChamp);
@@ -744,9 +733,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     };
   }, [activeChamp, selectedSkinNum, game]);
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
-  // The preview video opens by itself: the passive on page load, and whichever
-  // ability the visitor clicks next (no second click on "فيديو رسمي" needed).
-  const [videoRequest, setVideoRequest] = useState<number>(1);
   const [expandedPrimaryRunes, setExpandedPrimaryRunes] = useState<boolean>(false);
   const [expandedSecondaryRunes, setExpandedSecondaryRunes] = useState<boolean>(false);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore'>('kit');
@@ -1525,7 +1511,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                   key={ab.key}
                                   onClick={() => {
                                     setSelectedAbilityIdx(idx);
-                                    setVideoRequest((n) => n + 1);
                                   }}
                                   className={`relative p-1 rounded-xl transition-all cursor-pointer ${
                                     active ? 'scale-105 ring-2' : 'opacity-65 hover:opacity-100'
@@ -1582,7 +1567,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 </div>
                               </div>
                               {activeAbility.videoUrl && (
-                                <AbilityVideo url={activeAbility.videoUrl} lang={lang} color={accentText} request={videoRequest} />
+                                <AbilityVideo
+                                  key={`${activeChamp.id}-${activeAbility.key}-${activeAbility.videoUrl}`}
+                                  url={activeAbility.videoUrl}
+                                  lang={lang}
+                                  color={accentText}
+                                />
                               )}
                               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                                 {lang !== 'en'
