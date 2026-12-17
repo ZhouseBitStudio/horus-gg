@@ -79,6 +79,7 @@ interface AbilityMeta {
   name: string;
   desc: string;
   icon: string;
+  fallbackIcon: string;
   cd?: string;
   cost?: string;
   /** Official Riot ability preview video (LoL PC), when one exists. */
@@ -107,31 +108,45 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
   color,
   request = 0,
 }) => {
-  const [available, setAvailable] = useState(false);
+  const [videoStatus, setVideoStatus] = useState<'checking' | 'available' | 'unavailable'>('checking');
   const [open, setOpen] = useState(false);
   useEffect(() => {
     let alive = true;
     let attempt = 0;
     let video: HTMLVideoElement | null = null;
-    setAvailable(false);
+    let retryTimer: number | undefined;
+    let timeoutTimer: number | undefined;
+    setVideoStatus('checking');
     setOpen(false);
+    const failAttempt = () => {
+      if (!alive) return;
+      if (video) {
+        video.onloadedmetadata = null;
+        video.onerror = null;
+        video.src = '';
+      }
+      if (++attempt < 2) retryTimer = window.setTimeout(tryLoad, 1500);
+      else setVideoStatus('unavailable');
+    };
     // A slow CDN response once hid a clip that exists, so retry once on error.
     const tryLoad = () => {
       if (!alive) return;
       video = document.createElement('video');
       video.preload = 'metadata';
       video.onloadedmetadata = () => {
-        if (alive) setAvailable(true);
-      };
-      video.onerror = () => {
         if (!alive) return;
-        if (++attempt < 2) window.setTimeout(tryLoad, 1500);
+        if (timeoutTimer) window.clearTimeout(timeoutTimer);
+        setVideoStatus('available');
       };
+      video.onerror = failAttempt;
       video.src = url;
+      timeoutTimer = window.setTimeout(failAttempt, 10_000);
     };
     tryLoad();
     return () => {
       alive = false;
+      if (retryTimer) window.clearTimeout(retryTimer);
+      if (timeoutTimer) window.clearTimeout(timeoutTimer);
       if (video) video.src = '';
     };
   }, [url]);
@@ -139,9 +154,25 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
   // clip is known to exist. Closing it by hand is respected (the effect only
   // reruns when the request or availability changes).
   useEffect(() => {
-    if (request > 0 && available) setOpen(true);
-  }, [request, available]);
-  if (!available) return null;
+    if (request > 0 && videoStatus === 'available') setOpen(true);
+  }, [request, videoStatus]);
+  if (videoStatus === 'checking') {
+    return (
+      <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
+        {lang !== 'en' ? 'جاري التحقق من فيديو المهارة…' : 'Checking ability video…'}
+      </p>
+    );
+  }
+  if (videoStatus === 'unavailable') {
+    return (
+      <p className="flex flex-wrap items-center gap-2 text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
+        <span>{lang !== 'en' ? 'فيديو المهارة غير متاح حالياً.' : 'The ability video is unavailable right now.'}</span>
+        <a href={url} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+          {lang !== 'en' ? 'جرّب فتح المصدر الرسمي' : 'Try the official source'}
+        </a>
+      </p>
+    );
+  }
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -288,13 +319,13 @@ function laneArLabel(lane: string): string {
 
 // Riot's champion tips use the LoL PC keys (Q/W/E/R/Ult). On Wild Rift pages
 // the same advice must speak Wild Rift (1/2/3/4).
-const toWildRiftTerms = (text: string) =>
+const toWildRiftTerms = (text: string, lang: Lang) =>
   text
     .replace(/\bQ\b/g, '1')
     .replace(/\bW\b/g, '2')
     .replace(/\bE\b/g, '3')
-    .replace(/\bR\b/g, '4')
-    .replace(/\bUlt(?:imate)?\b/gi, '4');
+    .replace(/\bR\b/gi, lang === 'en' ? 'Ult (4)' : 'ألت (4)')
+    .replace(/\bUlt(?:imate)?\b/gi, lang === 'en' ? 'Ult (4)' : 'ألت (4)');
 
 function buildAbilitiesForChamp(
   detail: DDragonChampionDetail,
@@ -319,13 +350,14 @@ function buildAbilitiesForChamp(
           : wrSkillBySlot.get('P')!.descEn
         : stripHtmlText(detail.passive.description),
       icon: wrSkillBySlot.get('P')?.icon || getDDragonPassiveIcon(version, detail.passive.image.full),
+      fallbackIcon: getDDragonPassiveIcon(version, detail.passive.image.full),
       cd: 'Passive',
       cost: '',
       videoUrl:
         game === 'lol-pc' ? officialAbilityVideo(detail.key, 'P') : getWildRiftAbilityVideo(champId, 'P'),
     },
     ...detail.spells.map((sp, i) => {
-      // Wild Rift numbers its kit 1 / 2 / 3 / 4, never "Ult".
+      // Wild Rift uses 1 / 2 / 3 / 4 as keybinds; show the fourth skill as Ult (4) in Arabic.
       const slotKey = game === 'wild-rift' ? ['1', '2', '3', '4'][i] : ['Q', 'W', 'E', 'R'][i];
       const wrSk = wrSkillBySlot.get(slotKey);
       return {
@@ -337,6 +369,7 @@ function buildAbilitiesForChamp(
           : sp.name,
         desc: wrSk ? (lang !== 'en' ? wrSk.descAr : wrSk.descEn) : stripHtmlText(sp.description),
         icon: wrSk?.icon || getDDragonSpellIcon(version, sp.image.full),
+        fallbackIcon: getDDragonSpellIcon(version, sp.image.full),
         // Cooldowns and costs on this page come from the LoL PC data file;
         // never present them as Wild Rift numbers.
         cd: wrSk ? '' : `${sp.cooldownBurn}s`,
@@ -373,7 +406,7 @@ function resolveAbilityFromToken(token: string, abilities: AbilityMeta[]): Abili
   if (/^(q[123]?|1|skill\s*1|المهارة\s*1)$/i.test(stripped)) return abilities[1];
   if (/^(w[123]?|2|skill\s*2|المهارة\s*2)$/i.test(stripped)) return abilities[2];
   if (/^(e[123]?|3|skill\s*3|المهارة\s*3)$/i.test(stripped)) return abilities[3];
-  if (/^(r[123]?|ult|ultimate|الألتميت(?:\s*\(ult\))?)$/i.test(stripped)) return abilities[4];
+  if (/^(r[123]?|4|ult|ultimate|ألت(?:\s*\(4\))?|الألتميت(?:\s*\(ult\))?)$/i.test(stripped)) return abilities[4];
   return undefined;
 }
 
@@ -1538,7 +1571,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   <h2 className="text-base font-black" style={{ color: accentText }}>
                     {game === 'wild-rift'
                       ? lang !== 'en'
-                        ? 'مهارات وايلد ريفت (Passive + 1 / 2 / 3 / 4)'
+                        ? 'مهارات وايلد ريفت (Passive + 1 / 2 / 3 / ألت (4))'
                         : 'Wild Rift Abilities (Passive + 1 / 2 / 3 / 4)'
                       : lang !== 'en'
                         ? 'المهارات (Passive + Q / W / E / R)'
@@ -1566,13 +1599,26 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                     active ? 'scale-105 ring-2' : 'opacity-65 hover:opacity-100'
                                   }`}
                                   style={active ? { '--tw-ring-color': accent } as React.CSSProperties : undefined}
+                                  aria-label={game === 'wild-rift' && ab.key === '4' && lang !== 'en' ? `ألت (4): ${ab.name}` : `${ab.key}: ${ab.name}`}
+                                  title={game === 'wild-rift' && ab.key === '4' && lang !== 'en' ? `ألت (4) — ${ab.name}` : ab.name}
                                 >
-                                  <img loading="lazy" decoding="async" src={ab.icon} alt={ab.name} className="w-12 h-12 sm:w-14 sm:h-14 horus-icon-bevel object-cover" />
+                                  <img
+                                    loading="lazy"
+                                    decoding="async"
+                                    src={ab.icon}
+                                    alt={ab.name}
+                                    onError={(event) => {
+                                      const image = event.currentTarget;
+                                      if (image.src !== ab.fallbackIcon && ab.fallbackIcon) image.src = ab.fallbackIcon;
+                                      else image.style.visibility = 'hidden';
+                                    }}
+                                    className="w-12 h-12 sm:w-14 sm:h-14 horus-icon-bevel object-cover"
+                                  />
                                   <span
                                     className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[#010a13] text-[10px] font-display font-bold"
                                     style={{ color: accentText }}
                                   >
-                                    {ab.key}
+                                    {game === 'wild-rift' && ab.key === '4' && lang !== 'en' ? 'ألت' : ab.key}
                                   </span>
                                 </button>
                               );
@@ -1583,7 +1629,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             <div className="p-4 sm:p-5 rounded-2xl space-y-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <h3 className="text-base sm:text-lg font-extrabold">
-                                  <span style={{ color: accentText }}>{activeAbility.key}</span> — {activeAbility.name}
+                                  <span style={{ color: accentText }}>
+                                    {game === 'wild-rift' && activeAbility.key === '4' && lang !== 'en'
+                                      ? 'ألت (4)'
+                                      : activeAbility.key}
+                                  </span>{' '}
+                                  — {activeAbility.name}
                                 </h3>
                                 <div className="text-xs font-display font-bold" style={{ color: 'var(--text-secondary)' }}>
                                   {activeAbility.cd && (
@@ -1979,7 +2030,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {(() => {
                             const shown = allyTips
                               .slice(0, 3)
-                              .map((tip) => simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang));
+                              .map((tip) => simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip, lang) : tip, lang));
                             return (
                               <>
                                 <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -2007,7 +2058,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {(() => {
                             const shown = enemyTips
                               .slice(0, customVsTips?.length ? 6 : 3)
-                              .map((tip) => simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang));
+                              .map((tip) => simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip, lang) : tip, lang));
                             return (
                               <>
                                 <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
