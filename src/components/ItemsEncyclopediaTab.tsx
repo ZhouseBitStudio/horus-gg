@@ -491,7 +491,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   const [localItemSearch, setLocalItemSearch] = useState<string>('');
   const [itemSort, setItemSort] = useState<'gold-desc' | 'gold-asc' | 'az' | 'za'>('gold-desc');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [visibleCount, setVisibleCount] = useState<number>(48);
   const [selectedItem, setSelectedItem] = useState<UnifiedItem | null>(null);
   const [inspectedComponent, setInspectedComponent] = useState<UnifiedItem | null>(null);
   const [fullTree, setFullTree] = useState<boolean>(false);
@@ -776,10 +775,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       })
       .map(([id]) => allItemsLookup.get(id)!);
   }, [game, allItems, itemCatFilter, q, itemSort, allItemsLookup]);
-
-  React.useEffect(() => {
-    setVisibleCount(48);
-  }, [q, game, itemCatFilter, itemSort]);
 
   const BackIcon = lang !== 'en' ? ArrowRight : ArrowLeft;
 
@@ -1338,7 +1333,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
     );
   }
 
-  const visibleItems = itemsList.slice(0, visibleCount);
+  const visibleItems = itemsList;
   const sortLabels: Record<string, { ar: string; en: string }> = {
     'gold-desc': { ar: 'الأغلى سعراً', en: 'Highest gold' },
     'gold-asc': { ar: 'الأرخص سعراً', en: 'Lowest gold' },
@@ -1575,20 +1570,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         </div>
       )}
 
-      {visibleCount < itemsList.length && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => setVisibleCount((c) => c + 48)}
-            className="min-h-[44px] px-6 rounded-lg border text-sm font-bold cursor-pointer transition-colors"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-          >
-            {lang !== 'en'
-              ? `عرض المزيد (${itemsList.length - Math.min(visibleCount, itemsList.length)} متبقي)`
-              : `Show more (${itemsList.length - Math.min(visibleCount, itemsList.length)} left)`}
-          </button>
-        </div>
-      )}
     </div>
   );
 };

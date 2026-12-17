@@ -2566,6 +2566,7 @@ export default {
       pathname.startsWith('/champs/') ||
       pathname.startsWith('/wr-items/') ||
       pathname.startsWith('/wr-spells/') ||
+      pathname.startsWith('/lore/') ||
       pathname.startsWith('/runes/') ||
       pathname.startsWith('/teams/') ||
       pathname.startsWith('/tournaments/') ||
