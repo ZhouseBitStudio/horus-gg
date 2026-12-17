@@ -99,80 +99,23 @@ function officialAbilityVideo(championKey: string, slot: string): string | undef
   return `${ABILITY_VIDEO_BASE}/${padded}/ability_${padded}_${slot}1.mp4`;
 }
 
-// Some champions have no clip for a given slot (the CDN answers 403), so the
-// button is only shown after the video metadata actually loads. The clip is
-// streamed from Riot's CDN into an inline player; nothing is downloaded here.
+// Stream Riot's clip directly in the native player. A separate metadata probe
+// can time out or be throttled even when the actual video URL is healthy, which
+// used to hide clips such as Morgana's ultimate altogether.
 const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?: number }> = ({
   url,
   lang,
   color,
   request = 0,
 }) => {
-  const [videoStatus, setVideoStatus] = useState<'checking' | 'available' | 'unavailable'>('checking');
   const [open, setOpen] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  // Clicking an ability opens its player immediately; no preflight request can
+  // block a valid clip from being displayed.
   useEffect(() => {
-    let alive = true;
-    let attempt = 0;
-    let video: HTMLVideoElement | null = null;
-    let retryTimer: number | undefined;
-    let timeoutTimer: number | undefined;
-    setVideoStatus('checking');
-    setOpen(false);
-    const failAttempt = () => {
-      if (!alive) return;
-      if (video) {
-        video.onloadedmetadata = null;
-        video.onerror = null;
-        video.src = '';
-      }
-      if (++attempt < 2) retryTimer = window.setTimeout(tryLoad, 1500);
-      else setVideoStatus('unavailable');
-    };
-    // A slow CDN response once hid a clip that exists, so retry once on error.
-    const tryLoad = () => {
-      if (!alive) return;
-      video = document.createElement('video');
-      video.preload = 'metadata';
-      video.onloadedmetadata = () => {
-        if (!alive) return;
-        if (timeoutTimer) window.clearTimeout(timeoutTimer);
-        setVideoStatus('available');
-      };
-      video.onerror = failAttempt;
-      video.src = url;
-      timeoutTimer = window.setTimeout(failAttempt, 10_000);
-    };
-    tryLoad();
-    return () => {
-      alive = false;
-      if (retryTimer) window.clearTimeout(retryTimer);
-      if (timeoutTimer) window.clearTimeout(timeoutTimer);
-      if (video) video.src = '';
-    };
-  }, [url]);
-  // Clicking the ability icon bumps `request`: open the player as soon as the
-  // clip is known to exist. Closing it by hand is respected (the effect only
-  // reruns when the request or availability changes).
-  useEffect(() => {
-    if (request > 0 && videoStatus === 'available') setOpen(true);
-  }, [request, videoStatus]);
-  if (videoStatus === 'checking') {
-    return (
-      <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
-        {lang !== 'en' ? 'جاري التحقق من فيديو المهارة…' : 'Checking ability video…'}
-      </p>
-    );
-  }
-  if (videoStatus === 'unavailable') {
-    return (
-      <p className="flex flex-wrap items-center gap-2 text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
-        <span>{lang !== 'en' ? 'فيديو المهارة غير متاح حالياً.' : 'The ability video is unavailable right now.'}</span>
-        <a href={url} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-          {lang !== 'en' ? 'جرّب فتح المصدر الرسمي' : 'Try the official source'}
-        </a>
-      </p>
-    );
-  }
+    if (request > 0) setOpen(true);
+    setVideoFailed(false);
+  }, [request, url]);
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -211,6 +154,7 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
           playsInline
           preload="metadata"
           dir="ltr"
+          onError={() => setVideoFailed(true)}
           // Browsers can refuse the first autoplay attempt before data arrives,
           // and unmuted autoplay is blocked without a gesture. The passive starts
           // muted; otherwise retry once, then fall back to muted playback so the
@@ -227,6 +171,14 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
           className="w-full max-w-2xl rounded-xl border"
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
         />
+      )}
+      {videoFailed && (
+        <p className="flex flex-wrap items-center gap-2 text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
+          <span>{lang !== 'en' ? 'تعذّر تشغيل الفيديو هنا.' : 'This video could not be played here.'}</span>
+          <a href={url} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+            {lang !== 'en' ? 'افتح مصدر Riot الرسمي' : 'Open Riot’s official source'}
+          </a>
+        </p>
       )}
     </div>
   );
