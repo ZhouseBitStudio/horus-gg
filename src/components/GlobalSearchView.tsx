@@ -279,7 +279,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
       ) : results.length === 0 ? (
         <div className="riot-panel p-10 text-center space-y-2">
           <div className="text-base font-black">
-            {lang !== 'en' ? `لا توجد نتائج مطابقة لـ «${query}»` : `No results found for "${query}"`}
+            {lang !== 'en' ? `مفيش نتائج مطابقة لـ «${query}»` : `No results found for "${query}"`}
           </div>
           <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en' ? 'جرّب البحث باسم بطل (مثل آهري أو Ahri) أو عميل أو أداة أو صانع محتوى.' : 'Try searching for a champion (like Ahri), an agent, an item, or a creator.'}

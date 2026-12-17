@@ -382,22 +382,25 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             const resultsCount = matchCenter.results.length;
             return (
               <div className="flex flex-wrap items-center gap-4 sm:gap-5 text-xs sm:text-sm">
+                {liveCount > 0 && (
                 <button
                   type="button"
                   onClick={() => onNavigate('matches')}
                   className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
                 >
-                  <span className={`w-2 h-2 rounded-full ${liveCount > 0 ? 'bg-red-500 animate-pulse' : 'bg-zinc-500'}`} />
+                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
                   <span style={{ color: liveCount > 0 ? '#f87171' : 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'مباشر' : 'Live'}
                   </span>
-                  <span className="font-display font-black tabular-nums" style={{ color: liveCount > 0 ? '#f87171' : 'var(--text-primary)' }}>
+                  <span className="font-display font-black tabular-nums" style={{ color: '#f87171' }}>
                     {liveCount}
                   </span>
                 </button>
+                )}
 
-                <span style={{ color: 'var(--border-subtle)' }}>·</span>
+                {liveCount > 0 && upcomingCount > 0 && <span style={{ color: 'var(--border-subtle)' }}>·</span>}
 
+                {upcomingCount > 0 && (
                 <button
                   type="button"
                   onClick={() => onNavigate('matches')}
@@ -411,9 +414,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {upcomingCount}
                   </span>
                 </button>
+                )}
 
-                <span style={{ color: 'var(--border-subtle)' }}>·</span>
+                {upcomingCount > 0 && resultsCount > 0 && <span style={{ color: 'var(--border-subtle)' }}>·</span>}
 
+                {resultsCount > 0 && (
                 <button
                   type="button"
                   onClick={() => onNavigate('matches')}
@@ -426,6 +431,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     {resultsCount}
                   </span>
                 </button>
+                )}
               </div>
             );
           })()}
@@ -457,6 +463,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </section>
 
         {/* Matches are the first content block so live and upcoming games are visible sooner. */}
+        {(!matchesLoaded || homeSpotlight.length > 0) && (
         <section className="space-y-3" aria-label={lang !== 'en' ? 'المباريات المباشرة والقادمة' : 'Live and upcoming matches'}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
@@ -576,9 +583,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               })}
             </div>
           ) : (
-            <p className="py-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'لا توجد مباريات مباشرة أو قادمة مسجّلة الآن.' : 'No live or upcoming matches on record right now.'}</p>
+            <p className="py-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'مفيش مباريات مباشرة أو قادمة مسجلة دلوقتي.' : 'No live or upcoming matches on record right now.'}</p>
           )}
         </section>
+        )}
 
         {/* 2. Choose Your Game (3 Game Tiles) */}
         <section className="space-y-4">

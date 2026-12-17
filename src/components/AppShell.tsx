@@ -407,6 +407,14 @@ export const AppShell: React.FC<AppShellProps> = ({
           />
         </div>
       )}
+      {/* Keyboard users get to the content before the eleven header controls. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:text-sm"
+        style={{ backgroundColor: 'var(--brand-gold)', color: '#0b0e14' }}
+      >
+        {lang !== 'en' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
+      </a>
       {/* Riot-Style Top Bar */}
       <header
         className="fixed top-0 inset-x-0 z-40 border-b"
@@ -963,7 +971,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
             <p style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'أقدر أساعدك إزاي؟ أنا الكوتشينج بتاعك يا باشا، وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان حورس AI يجاوبك في أي وقت!'
+                ? 'أقدر أساعدك إزاي؟ أنا الكوتش بتاعك يا باشا, وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان حورس AI يجاوبك في أي وقت!'
                 : 'How can I help you today? I am your personal AI coach — explore champion guides, items, builds, live creators, esports tournaments, and ask Horus AI anytime!'}
             </p>
           </div>
@@ -980,7 +988,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* No z-index here: it created a stacking context that trapped in-page
           modals (z-50) below the fixed header and bottom nav (z-40). */}
-      <main className="relative pt-[6.125rem] lg:pt-16 pb-24 lg:pb-12">{children}</main>
+      <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-40 lg:pb-12">{children}</main>
 
       <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 lg:hidden" aria-label={lang !== 'en' ? 'التنقل السفلي' : 'Bottom navigation'}>
         {([
@@ -1455,10 +1463,27 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </div>
 
                 <form
+                  noValidate
                   className="space-y-3.5"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   setAuthError(null);
+                  // Validate here rather than leaving it to the browser: the
+                  // native tooltips arrive in the browser's language, and this
+                  // site speaks Arabic.
+                  const emailValue = authEmail.trim();
+                  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue)) {
+                    setAuthError(lang !== 'en' ? 'اكتب بريد إلكتروني صحيح زي name@example.com' : 'Enter a valid email address, like name@example.com');
+                    return;
+                  }
+                  if (authMode === 'register' && authUsername.trim().length < 2) {
+                    setAuthError(lang !== 'en' ? 'الاسم لازم يكون حرفين على الأقل' : 'The name needs at least two characters');
+                    return;
+                  }
+                  if (authPassword.length < 6) {
+                    setAuthError(lang !== 'en' ? 'كلمة المرور لازم تكون 6 أحرف على الأقل' : 'The password needs at least six characters');
+                    return;
+                  }
                   setAuthBusy(true);
                   try {
                     const snapshot = getLocalSyncSnapshot ? getLocalSyncSnapshot() : undefined;

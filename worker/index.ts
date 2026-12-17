@@ -2511,6 +2511,12 @@ export default {
       return withSecurityHeaders(jsonResponse({ ok: true }, 'no-store'));
     }
 
+    // Unknown API path: answer in JSON with a 404 rather than falling through
+    // to the SPA shell, which would hand an HTML page to a caller expecting JSON.
+    if (pathname.startsWith('/api/')) {
+      return withSecurityHeaders(jsonResponse({ ok: false, error: 'Not found' }, 'no-store', 404));
+    }
+
     if (pathname.startsWith('/assets/')) {
       const assetRes = await env.ASSETS.fetch(request);
       const contentType = assetRes.headers.get('Content-Type') || '';
@@ -2566,7 +2572,7 @@ export default {
       pathname.startsWith('/champs/') ||
       pathname.startsWith('/wr-items/') ||
       pathname.startsWith('/wr-spells/') ||
-      pathname.startsWith('/lore/') ||
+      (pathname.startsWith('/lore/') && /\.[a-z0-9]{1,8}$/i.test(pathname)) ||
       pathname.startsWith('/runes/') ||
       pathname.startsWith('/teams/') ||
       pathname.startsWith('/tournaments/') ||
@@ -2590,6 +2596,13 @@ export default {
       );
     }
 
+    const KNOWN_APP_PREFIXES = [
+      '/wild-rift', '/lol-pc', '/items', '/valorant', '/leaks', '/lore', '/glossary',
+      '/player', '/esports', '/teams', '/matches', '/streamers', '/search',
+      '/about', '/contact', '/privacy', '/settings', '/tools', '/terms', '/creators',
+    ];
+    const isKnownAppPath =
+      pathname === '/' || KNOWN_APP_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'));
     const assetRequest = isSpaRoute
       ? new Request(new URL('/index.html', url.origin).toString(), {
           method: request.method,
@@ -2619,7 +2632,10 @@ export default {
       ? 'public, max-age=31536000, immutable'
       : 'public, max-age=604800, stale-while-revalidate=86400';
 
-    return withSecurityHeaders(res, {
+    const shellRes = isSpaRoute && !isKnownAppPath
+      ? new Response(res.body, { status: 404, headers: res.headers })
+      : res;
+    return withSecurityHeaders(shellRes, {
       isHtml: isRoot || isSpaRoute || contentType.includes('text/html'),
       cacheControl,
       noIndex: isWorkersDevHost,

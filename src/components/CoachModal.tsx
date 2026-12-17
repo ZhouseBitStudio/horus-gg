@@ -951,7 +951,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       className={
         isExpanded
           ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-xl border shadow-2xl overscroll-contain'
-          : `fixed bottom-[136px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
+          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
       }
       style={{
         backgroundColor: 'var(--bg-base)',
@@ -1102,7 +1102,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
               {threads.length === 0 ? (
                 <div className="text-[11px] p-2 text-center" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'لا توجد محادثات محفوظة بعد.' : 'No saved chats yet.'}
+                  {lang === 'ar' ? 'مفيش محادثات محفوظة لسه.' : 'No saved chats yet.'}
                 </div>
               ) : (
                 threads.map((t) => {

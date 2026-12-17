@@ -92,7 +92,11 @@ const RegionEmblem: React.FC<{
 
 export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allChampions, liveVersion }) => {
   const ar = lang !== 'en';
-  const [activeRegion, setActiveRegion] = useState<string>('ionia');
+  const [activeRegion, setActiveRegion] = useState<string>(() => {
+    const match = typeof window !== 'undefined' ? window.location.pathname.match(/^\/lore\/([a-z0-9-]+)\/?$/i) : null;
+    const slug = match ? match[1].toLowerCase() : '';
+    return slug && RUNETERRA_REGIONS[slug] ? slug : 'ionia';
+  });
   const [activeChampId, setActiveChampId] = useState<string | null>(null);
   const [openEra, setOpenEra] = useState<number>(0);
   const [showOfficialText, setShowOfficialText] = useState<boolean>(false);
@@ -376,10 +380,12 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <span className="block text-[10px] font-bold text-white/70 truncate" dir="ltr">
                     {meta.nameEn}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-black text-white/85 pt-0.5">
-                    <Users className="w-3 h-3" style={{ color: meta.color }} />
-                    {ar ? `${count} بطل` : `${count} champs`}
-                  </span>
+                  {count > 0 && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black text-white/85 pt-0.5">
+                      <Users className="w-3 h-3" style={{ color: meta.color }} />
+                      {ar ? `${count} بطل` : `${count} champs`}
+                    </span>
+                  )}
                 </span>
               </button>
             );
@@ -540,18 +546,24 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             {ar ? detail?.summaryAr.split(/\n{2,}/)[0] : detail?.summaryEn}
           </p>
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-              <div className="text-lg font-black">{regionChamps.length}</div>
-              <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'بطل' : 'champions'}</div>
-            </div>
-            <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-              <div className="text-lg font-black">{world ? world.gallery.length : 0}</div>
-              <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'صورة' : 'artworks'}</div>
-            </div>
-            <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-              <div className="text-lg font-black">{mediaItems.length}</div>
-              <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'قصة وفيديو' : 'stories'}</div>
-            </div>
+            {regionChamps.length > 0 && (
+              <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                <div className="text-lg font-black">{regionChamps.length}</div>
+                <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'بطل' : 'champions'}</div>
+              </div>
+            )}
+            {(world ? world.gallery.length : 0) > 0 && (
+              <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                <div className="text-lg font-black">{world ? world.gallery.length : 0}</div>
+                <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'صورة' : 'artworks'}</div>
+              </div>
+            )}
+            {mediaItems.length > 0 && (
+              <div className="rounded-xl border p-2.5 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                <div className="text-lg font-black">{mediaItems.length}</div>
+                <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{ar ? 'قصة وفيديو' : 'stories'}</div>
+              </div>
+            )}
           </div>
           <button
             type="button"
@@ -627,7 +639,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                       {ar ? region.nameAr : region.nameEn}
                     </h2>
                     <div className="text-xs sm:text-sm font-bold text-white/75" dir="ltr">
-                      {region.nameEn} • {world.nameEn}
+                      {region.nameEn === world.nameEn ? region.nameEn : `${region.nameEn} • ${world.nameEn}`}
                     </div>
                     <p className="text-xs sm:text-sm font-bold text-white/90 max-w-2xl leading-relaxed">
                       {ar ? detail.taglineAr : detail.taglineEn}
@@ -637,7 +649,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 <div className="flex flex-wrap gap-1.5">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black text-white" style={{ backgroundColor: 'rgba(5,8,13,0.62)', border: `1px solid ${region.color}88` }}>
                     <Users className="w-3.5 h-3.5" style={{ color: region.color }} />
-                    {ar ? `${regionChamps.length} بطل` : `${regionChamps.length} champions`}
+                    {regionChamps.length > 0 ? (ar ? `${regionChamps.length} بطل` : `${regionChamps.length} champions`) : (ar ? 'بدون أبطال بعد' : 'No champions yet')}
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black text-white" style={{ backgroundColor: 'rgba(5,8,13,0.62)', border: '1px solid rgba(255,255,255,0.2)' }}>
                     <ImageIcon className="w-3.5 h-3.5" style={{ color: 'var(--brand-gold)' }} />

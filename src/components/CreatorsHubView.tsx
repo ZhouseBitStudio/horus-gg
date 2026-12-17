@@ -2302,7 +2302,17 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       ? `بطولات ${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'}`
                       : `${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'} Tournaments`}
                   </span>
-                  <span>{gameTournaments.length}</span>
+                  <span>
+                    {lang !== 'en'
+                      ? gameTournaments.length === 1
+                        ? 'بطولة واحدة'
+                        : gameTournaments.length === 2
+                          ? 'بطولتان'
+                          : gameTournaments.length <= 10
+                            ? `${gameTournaments.length} بطولات`
+                            : `${gameTournaments.length} بطولة`
+                      : `${gameTournaments.length} ${gameTournaments.length === 1 ? 'tournament' : 'tournaments'}`}
+                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 p-3 sm:gap-4 sm:p-5">
@@ -2366,7 +2376,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           </button>
                           <div className="min-w-0 flex-1">
                             <div className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'آخر بطل' : 'Latest champion'}</div>
-                            <div className="truncate text-sm font-bold">{t.winner}</div>
+                            <div className="text-sm font-bold leading-snug break-words">{t.winner}</div>
                           </div>
                           {t.score && <bdi dir="ltr" className="shrink-0 rounded-lg px-2 py-1 font-mono-code text-xs font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>{t.score}</bdi>}
                           <span className="shrink-0 rounded-full px-2 py-1 text-[10px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
@@ -2828,7 +2838,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               </div>
             ) : (
               <div className="riot-panel p-8 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? 'لا توجد فرق مطابقة للبحث.' : 'No teams match your filter.'}
+                {lang !== 'en' ? 'مفيش فرق مطابقة للبحث.' : 'No teams match your filter.'}
               </div>
             )}
 
@@ -3095,9 +3105,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               {[
-                { id: 'live' as const, ar: `مباشر (${liveList.length})`, en: `Live (${liveList.length})`, dot: liveList.length > 0 },
-                { id: 'upcoming' as const, ar: t3(lang, `القادمة (${upList.length})`, `الجاية (${upList.length})`, `Upcoming (${upList.length})`), en: `Upcoming (${upList.length})`, dot: false },
-                { id: 'results' as const, ar: `النتائج (${resList.length})`, en: `Results (${resList.length})`, dot: false },
+                { id: 'live' as const, ar: liveList.length > 0 ? `مباشر (${liveList.length})` : 'مباشر', en: liveList.length > 0 ? `Live (${liveList.length})` : 'Live', dot: liveList.length > 0 },
+                { id: 'upcoming' as const, ar: upList.length > 0 ? t3(lang, `القادمة (${upList.length})`, `الجاية (${upList.length})`, `Upcoming (${upList.length})`) : t3(lang, 'القادمة', 'الجاية', 'Upcoming'), en: upList.length > 0 ? `Upcoming (${upList.length})` : 'Upcoming', dot: false },
+                { id: 'results' as const, ar: resList.length > 0 ? `النتائج (${resList.length})` : 'النتائج', en: resList.length > 0 ? `Results (${resList.length})` : 'Results', dot: false },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -3129,12 +3139,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       ? liveElsewhere.length > 0
                         ? t3(
                             lang,
-                            `لا توجد مباريات جارية في ${GAME_TITLE[gameFilter]} — يوجد ${liveElsewhere.length} بث مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
+                            `مفيش ماتشات شغالة في ${GAME_TITLE[gameFilter]} — في ${liveElsewhere.length} مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
                             `مفيش ماتشات شغالة في ${GAME_TITLE[gameFilter]} — في ${liveElsewhere.length} مباشر في ${GAME_TITLE[liveElsewhere[0].game] || ''}`,
                             `Nothing live in ${GAME_TITLE[gameFilter]} — ${liveElsewhere.length} live in ${GAME_TITLE[liveElsewhere[0].game] || ''}`
                           )
-                        : t3(lang, 'لا توجد مباريات جارية حالياً.', 'مفيش ماتشات شغالة دلوقتي.', 'No matches are live right now.')
-                      : t3(lang, 'لا توجد مباريات هنا.', 'مفيش ماتشات هنا.', 'No matches here.')}
+                        : t3(lang, 'مفيش ماتشات شغالة دلوقتي.', 'مفيش ماتشات شغالة دلوقتي.', 'No matches are live right now.')
+                      : t3(lang, 'مفيش ماتشات هنا.', 'مفيش ماتشات هنا.', 'No matches here.')}
                   </div>
                   {(() => {
                     const alternatives = [
@@ -3580,7 +3590,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         ? 'مفيش حد لايف دلوقتي في اللعبة دي.'
                         : 'Nobody is live in this game right now.'
                       : lang !== 'en'
-                        ? 'لا يوجد صناع محتوى مطابقون للبحث الحالي.'
+                        ? 'مفيش صناع محتوى مطابقين للبحث الحالي.'
                         : 'No creators match your current filter.'}
                   </span>
                 </div>

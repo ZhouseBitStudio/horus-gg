@@ -578,7 +578,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
                 {allAgents.length === 0
                   ? lang !== 'en' ? 'تعذر تحميل قائمة العملاء حالياً' : 'Could not load the agents list right now'
-                  : lang !== 'en' ? 'لا يوجد عملاء مطابقون لبحثك' : 'No agents match your search'}
+                  : lang !== 'en' ? 'مفيش عملاء مطابقين لبحثك' : 'No agents match your search'}
               </div>
               <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
                 {allAgents.length === 0
