@@ -88,12 +88,15 @@ function officialAbilityVideo(championKey: string, slot: string): string | undef
 }
 
 // Some champions have no clip for a given slot (the CDN answers 403), so the
-// link is only shown after the video metadata actually loads.
-const AbilityVideoLink: React.FC<{ url: string; lang: Lang; color: string }> = ({ url, lang, color }) => {
+// button is only shown after the video metadata actually loads. The clip is
+// streamed from Riot's CDN into an inline player; nothing is downloaded here.
+const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string }> = ({ url, lang, color }) => {
   const [available, setAvailable] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     let alive = true;
     setAvailable(false);
+    setOpen(false);
     const video = document.createElement('video');
     video.preload = 'metadata';
     video.onloadedmetadata = () => {
@@ -110,16 +113,53 @@ const AbilityVideoLink: React.FC<{ url: string; lang: Lang; color: string }> = (
   }, [url]);
   if (!available) return null;
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-opacity hover:opacity-85"
-      style={{ borderColor: color, color }}
-    >
-      <Play className="w-3 h-3" />
-      {lang !== 'en' ? 'فيديو رسمي' : 'Official video'}
-    </a>
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-opacity hover:opacity-85 cursor-pointer"
+          style={{ borderColor: color, color }}
+        >
+          <Play className="w-3 h-3" />
+          {open
+            ? lang !== 'en'
+              ? 'إخفاء الفيديو'
+              : 'Hide video'
+            : lang !== 'en'
+            ? 'فيديو رسمي'
+            : 'Official video'}
+        </button>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[10px] font-semibold underline opacity-70 hover:opacity-100"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          {lang !== 'en' ? 'فتح في تاب جديد' : 'Open in new tab'}
+        </a>
+      </div>
+      {open && (
+        <video
+          key={url}
+          src={url}
+          controls
+          autoPlay
+          playsInline
+          preload="metadata"
+          dir="ltr"
+          // Browsers can refuse the first autoplay attempt before data arrives;
+          // retry once playable and silently fall back to the controls.
+          onCanPlay={(e) => {
+            e.currentTarget.play().catch(() => {});
+          }}
+          className="w-full max-w-2xl rounded-xl border"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
+        />
+      )}
+    </div>
   );
 };
 
@@ -1442,7 +1482,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 </div>
                               </div>
                               {activeAbility.videoUrl && (
-                                <AbilityVideoLink url={activeAbility.videoUrl} lang={lang} color={accentText} />
+                                <AbilityVideo url={activeAbility.videoUrl} lang={lang} color={accentText} />
                               )}
                               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                                 {lang !== 'en'
