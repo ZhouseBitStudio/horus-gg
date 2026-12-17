@@ -36,6 +36,9 @@ const ValorantView = lazy(() =>
 const LeaksView = lazy(() =>
   import('./components/LeaksView').then((m) => ({ default: m.LeaksView }))
 );
+const RuneterraLoreView = lazy(() =>
+  import('./components/RuneterraLoreView').then((m) => ({ default: m.RuneterraLoreView }))
+);
 const SettingsAdminView = lazy(() =>
   import('./components/SettingsAdminView').then((m) => ({ default: m.SettingsAdminView }))
 );
@@ -69,6 +72,7 @@ const VALID_SECTIONS: NavSection[] = [
   'items',
   'valorant',
   'leaks',
+  'lore',
   'glossary',
   'player',
   'esports',
@@ -782,6 +786,7 @@ export function App() {
       items: { ar: 'موسوعة الأدوات | HORUS GG', en: 'Items Encyclopedia | HORUS GG' },
       valorant: { ar: 'عملاء وأسلحة فالورانت | HORUS GG', en: 'VALORANT Agents & Weapons | HORUS GG' },
       leaks: { ar: 'التسريبات والتحديثات القادمة | HORUS GG', en: 'Upcoming Leaks & Updates | HORUS GG' },
+      lore: { ar: 'رونتيرا: القصة والعوالم | HORUS GG', en: 'Runeterra: Story & Worlds | HORUS GG' },
       glossary: { ar: 'المصطلحات | HORUS GG', en: 'Esports Glossary | HORUS GG' },
       player: { ar: 'لاعب | HORUS GG', en: 'Player | HORUS GG' },
       esports: { ar: 'البطولات | HORUS GG', en: 'Esports Tournaments | HORUS GG' },
@@ -1203,6 +1208,7 @@ export function App() {
         )}
 
         {activeSection === 'leaks' && <LeaksView lang={lang} />}
+        {activeSection === 'lore' && <RuneterraLoreView lang={lang} allChampions={allChampions} />}
         {activeSection === 'settings' && (
           <SettingsAdminView
             lang={lang}
