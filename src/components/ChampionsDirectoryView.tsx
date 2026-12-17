@@ -453,7 +453,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   });
   const [runeTreeFilter, setRuneTreeFilter] = useState<'all' | 'precision' | 'domination' | 'sorcery' | 'resolve' | 'inspiration'>('all');
   const [runeSearch, setRuneSearch] = useState('');
-  const [tricksFilter, setTricksFilter] = useState<'all' | 'mechanics' | 'macro' | 'champions'>('all');
+  const [tricksFilter, setTricksFilter] = useState<'all' | 'mechanics' | 'macro' | 'pc' | 'champions'>('all');
   const [tricksDiffFilter, setTricksDiffFilter] = useState<'all' | 'basic' | 'intermediate' | 'pro'>('all');
   const [roleFilter, setRoleFilter] = useState<string>('all');
   const [localChampSearch, setLocalChampSearch] = useState<string>('');
@@ -725,9 +725,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
   const gamePatches = PATCH_TIMELINE.filter((p) => p.game === game);
   const isComboTrick = (t: TrickEntry) =>
-    t.categoryEn === 'Champion Combos' ||
-    t.categoryEn === 'Flash Buffers' ||
-    /combo|كومبو/i.test(`${t.id} ${t.titleEn} ${t.titleAr} ${t.categoryAr}`);
+    !t.categoryEn.startsWith('PC ') &&
+    (t.categoryEn === 'Champion Combos' ||
+      t.categoryEn === 'Flash Buffers' ||
+      /combo|كومبو/i.test(`${t.id} ${t.titleEn} ${t.titleAr} ${t.categoryAr}`));
 
   const gameTricks = tricks.filter((t) => !isComboTrick(t) && t.game === game);
 
@@ -3572,26 +3573,33 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
       {/* TAB 4: TRICKS */}
       {subTab === 'tricks' && (() => {
+        const isPcControl = (t: TrickEntry) => t.categoryEn.startsWith('PC ');
         const isMechanics = (t: TrickEntry) =>
-          ['Game Mechanics', 'Counter Building', 'Itemization'].includes(t.categoryEn);
+          !isPcControl(t) && ['Game Mechanics', 'Counter Building', 'Itemization'].includes(t.categoryEn);
         const isMacro = (t: TrickEntry) =>
-          ['Wave Management', 'Jungle', 'Vision', 'Macro', 'Support'].some((k) => t.categoryEn.includes(k)) ||
-          (t.subject === 'General / Macro' && !isMechanics(t));
+          !isPcControl(t) &&
+          !isMechanics(t) &&
+          (['Wave Management', 'Jungle', 'Vision', 'Macro', 'Support'].some((k) => t.categoryEn.includes(k)) ||
+            t.subject === 'General / Macro');
+        const activeTricksFilter = game === 'lol-pc' || tricksFilter !== 'pc' ? tricksFilter : 'all';
         const filteredTricks = gameTricks.filter((t) => {
           const catMatch =
-            tricksFilter === 'all'
+            activeTricksFilter === 'all'
               ? true
-              : tricksFilter === 'mechanics'
+              : activeTricksFilter === 'pc'
+              ? isPcControl(t)
+              : activeTricksFilter === 'mechanics'
               ? isMechanics(t)
-              : tricksFilter === 'macro'
+              : activeTricksFilter === 'macro'
               ? isMacro(t)
-              : !isMechanics(t) && !isMacro(t);
+              : !isMechanics(t) && !isMacro(t) && !isPcControl(t);
           if (!catMatch) return false;
           if (tricksDiffFilter === 'basic') return t.difficultyEn === 'Basic';
           if (tricksDiffFilter === 'intermediate') return t.difficultyEn === 'Intermediate';
           if (tricksDiffFilter === 'pro') return t.difficultyEn === 'Pro';
           return true;
         });
+        const pcControlCount = gameTricks.filter(isPcControl).length;
 
         const diffBadgeColor = (d: string) =>
           d === 'Basic' ? 'var(--stat-hp)' : d === 'Pro' ? 'var(--stat-crit)' : 'var(--gold-text)';
@@ -3605,9 +3613,18 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   { id: 'all' as const, ar: `الكل (${gameTricks.length})`, en: `All (${gameTricks.length})` },
                   { id: 'mechanics' as const, ar: 'ميكانيكس الضرر والأدوات', en: 'Mechanics & Counter Items' },
                   { id: 'macro' as const, ar: 'إدارة اللين والرؤية', en: 'Wave, Vision & Macro' },
+                  ...(game === 'lol-pc'
+                    ? [
+                        {
+                          id: 'pc' as const,
+                          ar: `🖱️ ماوس وإعدادات البي سي (${pcControlCount})`,
+                          en: `🖱️ Mouse & PC Settings (${pcControlCount})`,
+                        },
+                      ]
+                    : []),
                   { id: 'champions' as const, ar: 'تريكات الأبطال', en: 'Champion Tips' },
                 ].map((pill) => {
-                  const active = tricksFilter === pill.id;
+                  const active = activeTricksFilter === pill.id;
                   return (
                     <button
                       key={pill.id}

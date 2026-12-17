@@ -1,4 +1,5 @@
 import type { MobaBuild, TrickEntry } from '../types';
+import { LOL_PC_CONTROL_TRICKS } from './lolPcControlTricks';
 
 export const MOBA_BUILDS: MobaBuild[] = [
   // ================= WILD RIFT =================
@@ -2280,5 +2281,6 @@ export const PRO_TRICKS: TrickEntry[] = [
     proNoteAr: 'اجمع 4 Stacks من Passive قبل بدء القتال لتفوز في أي مواجهة.',
     proNoteEn: 'Keep 4 Ionian Fervor stacks before committing an all-in.',
     creatorCredit: 'HORUS GG'
-  }
+  },
+  ...LOL_PC_CONTROL_TRICKS
 ];

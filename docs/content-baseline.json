@@ -1,12 +1,12 @@
 {
-  "generatedFromCommit": "db5578f211a5589c24ec6cdd11781f6bc060ecf6",
+  "generatedFromCommit": "ee4c6a0deb40883f5e8ecc71b2e687ad7d4cea8a",
   "counts": {
-    "dataFiles": 31,
+    "dataFiles": 32,
     "tournaments": 70,
     "championsLoL": 173,
     "championsWildRift": 143,
     "builds": 11,
-    "proTricks": 72,
+    "proTricks": 111,
     "creators": 96,
     "glossaryTerms": 43,
     "glossaryCategories": 6,
@@ -34,7 +34,7 @@
     },
     "buildsData": {
       "MOBA_BUILDS": 11,
-      "PRO_TRICKS": 72
+      "PRO_TRICKS": 111
     },
     "creatorsData": {
       "INITIAL_CREATORS": 96
@@ -103,7 +103,7 @@
     "item-detail"
   ],
   "dataFiles": {
-    "src/data/buildsData.ts": "f2f1c8d42b80f90a4322ad9d818e4dcbe88add85e8f5b40d68489739caefdd36",
+    "src/data/buildsData.ts": "0768fa9e4c8ba9e4e3d721cef008a712efe424ccaabe9b9af5e59df10066608f",
     "src/data/cdn.ts": "c044df4f997ea06594fc01487868f86a8793ae145d301f53e1d1389aac5709b1",
     "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
     "src/data/championLoreData.ts": "965559b04fd5a267b2c2a23f1dcf406143811070d66a72e40539ffd9547fbada",
@@ -119,6 +119,7 @@
     "src/data/itemDescriptionsAr.ts": "48d8ccfdbcbf9ef630d25cdb9d3de3038bf700be02d0449fd37546753f58759c",
     "src/data/itemProTips.ts": "2ce5817546eff6fcf4755667aaaa44962505ed127b9e51465cb48930a0241d83",
     "src/data/leaksData.ts": "78ff2daea03637126e309a62bd74c5e27024056d0edf20748f441874dce7d510",
+    "src/data/lolPcControlTricks.ts": "2dde4aee17a1c3683c8748778241748f7e2d6ba023dddf77a097406e2afd5baa",
     "src/data/patchHistoryData.ts": "32a2fe5ce0e94a8c317fdb9b5532c39ab679cc048d896a83e82a6efd36b65a24",
     "src/data/runeIcons.ts": "0f0883d844a7c2118d5f2da1848f390a94cf46fe7e9ff46534b1826d4fa2c204",
     "src/data/spellsData.ts": "2dd98f995482cab50533816d5b1c4ebc86a6a95c0f6ff94e9bbbb5d82d7dbe3b",
