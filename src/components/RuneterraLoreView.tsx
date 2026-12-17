@@ -200,17 +200,44 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   useEffect(() => {
     if (!dialogOpen) return;
     const prevOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     document.body.style.overflow = 'hidden';
+    const focusDialog = window.requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('[role="dialog"] button')?.focus();
+    });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveChampId(null);
         setLightbox(null);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+        const focusable = dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) {
+          e.preventDefault();
+          dialog?.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !dialog?.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !dialog?.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      window.cancelAnimationFrame(focusDialog);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
+      previousFocus?.focus();
     };
   }, [dialogOpen]);
 
