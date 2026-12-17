@@ -171,10 +171,18 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
           playsInline
           preload="metadata"
           dir="ltr"
-          // Browsers can refuse the first autoplay attempt before data arrives;
-          // retry once playable and silently fall back to the controls.
-          onCanPlay={(e) => {
-            e.currentTarget.play().catch(() => {});
+          // Browsers can refuse the first autoplay attempt before data arrives,
+          // and unmuted autoplay is blocked without a gesture. The passive starts
+          // muted; otherwise retry once, then fall back to muted playback so the
+          // clip still moves (the controls let the visitor unmute).
+          muted={request <= 1}
+          ref={(el) => {
+            if (!el) return;
+            if (request <= 1) el.muted = true;
+            el.play().catch(() => {
+              el.muted = true;
+              el.play().catch(() => {});
+            });
           }}
           className="w-full max-w-2xl rounded-xl border"
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
@@ -640,7 +648,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   // Without this, the previous champion's selected slot carried over.
   useEffect(() => {
     setSelectedAbilityIdx(0);
-    setVideoRequest(0);
+    // A fresh champion page starts muted (browsers only allow muted autoplay
+    // without a gesture); clicking an ability icon then plays with sound.
+    setVideoRequest(1);
   }, [activeChamp?.id]);
   const scrollBeforeChampRef = useRef<number>(0);
   const prevActiveChampRef = useRef<DDragonChampionSummary | null>(activeChamp);
@@ -734,9 +744,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     };
   }, [activeChamp, selectedSkinNum, game]);
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
-  // Bumped when the visitor clicks an ability icon: the preview video opens and
-  // starts by itself instead of waiting for a second click on "فيديو رسمي".
-  const [videoRequest, setVideoRequest] = useState<number>(0);
+  // The preview video opens by itself: the passive on page load, and whichever
+  // ability the visitor clicks next (no second click on "فيديو رسمي" needed).
+  const [videoRequest, setVideoRequest] = useState<number>(1);
   const [expandedPrimaryRunes, setExpandedPrimaryRunes] = useState<boolean>(false);
   const [expandedSecondaryRunes, setExpandedSecondaryRunes] = useState<boolean>(false);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore'>('kit');
