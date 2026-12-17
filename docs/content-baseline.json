@@ -1,7 +1,7 @@
 {
-  "generatedFromCommit": "8833be9a6e70bc6efc0211cbe402555ac3a9ff3d",
+  "generatedFromCommit": "8224b8f510a454057aeb52e2f91e911fb0bd2241",
   "counts": {
-    "dataFiles": 34,
+    "dataFiles": 36,
     "tournaments": 70,
     "championsLoL": 173,
     "championsWildRift": 143,
@@ -26,7 +26,7 @@
     "smokeRoutes": 19,
     "publicFiles": 725,
     "publicImages": 719,
-    "dataExternalLinks": 2174
+    "dataExternalLinks": 2176
   },
   "exports": {
     "tournamentsData": {
@@ -120,6 +120,7 @@
     "src/data/itemProTips.ts": "e06a4f2c43fc7b1ab2078bcbee77a7efb3b34f74103e1166eb28dfab6a58ced1",
     "src/data/leaksData.ts": "ecc71d9e12ffc430ed5153451f73d12fbcf9eac15bb1fbf2e43e6282eb32d601",
     "src/data/lolPcControlTricks.ts": "e6f08c42ea18616c48c537f45e60739a83b142672fb3a44eecad33964f6d6639",
+    "src/data/lolRunesData.ts": "9fa7983b7c2435e43335779045a9ac9e0ce8db30fd9b71a19da132a5a126eae9",
     "src/data/patchHistoryData.ts": "44fbc44b8f685aa52b7287180557f2d2258e25f9a2f37ec0a4ef308e8b8ae709",
     "src/data/runeIcons.ts": "82d21e0da49c21138b66a4b28cf10411e199364b53b43e5e9c32b88bee24845b",
     "src/data/runeterraTimeline.ts": "c8ef49cc69dbe1f7d3b6e0e7d55973d9195a936b2b87ca7223378f165628d8d7",
@@ -136,7 +137,8 @@
     "src/data/wildRiftImages.ts": "4d7142c3644d4045329352c1558f77b0722e2a7ace7e20b4ddb81f390370c786",
     "src/data/wildRiftItems.ts": "9d834bc2111b46c3dd1f16c0f41472bb9a36a46413fe7429422353096717e008",
     "src/data/wildRiftItemsPart1.ts": "45230c9415156e6994ce262043efe354d22da2feb6b6bf86e401265d90846cdc",
-    "src/data/wildRiftItemsPart2.ts": "909df489122da49e30d671166c13202b757cec06ddfd0a0b8203a88ec0ff3c22"
+    "src/data/wildRiftItemsPart2.ts": "909df489122da49e30d671166c13202b757cec06ddfd0a0b8203a88ec0ff3c22",
+    "src/data/wildRiftRunesData.ts": "1f3e91ffed57e58a8aaa6621faf208a1f7616d23a9669005594ccb8fe93829a8"
   },
   "publicFiles": {
     "public/.well-known/security.txt": "0b28effea537e9f2a77cbc397ddb7a9040d4fa9f3de0776797e955c20671e551",

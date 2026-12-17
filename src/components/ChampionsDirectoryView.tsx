@@ -23,7 +23,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { getChampIcon, getItemIcon, getSpellIcon } from '../data/cdn';
-import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups, getWildRiftRunesCatalog } from '../data/championStatsData';
+import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups } from '../data/championStatsData';
 import {
   CHAMPION_HISTORY_META,
   PATCH_TIMELINE,
@@ -664,7 +664,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     }
     return 'all';
   });
-  const [runeSearch, setRuneSearch] = useState('');
   const [tricksFilter, setTricksFilter] = useState<'all' | 'mechanics' | 'macro' | 'pc' | 'champions'>('all');
   const [tricksDiffFilter, setTricksDiffFilter] = useState<'all' | 'basic' | 'intermediate' | 'pro'>('all');
   const [roleFilter, setRoleFilter] = useState<string>('all');
@@ -3615,122 +3614,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       )}
 
       {/* TAB 3A: STANDALONE RUNES ENCYCLOPEDIA */}
-      {subTab === 'runes' && (() => {
-        // Wild Rift has its own rune set. Showing the LoL PC rune trees here
-        // mixed two different games, so WR pages get the runes that Wild Rift
-        // champions actually use.
-        if (game === 'wild-rift') {
-          const catalog = getWildRiftRunesCatalog();
-          const champLabel = (id: string) => allChampions.find((c) => c.id === id)?.name || id;
-          const q = runeSearch.trim();
-          const runeLabel = (name: string) => (lang !== 'en' ? getRuneNameAr(name) || name : name);
-          const filtered = catalog.filter(
-            (r) =>
-              !q ||
-              matchesSearch(r.name, q) ||
-              matchesSearch(runeLabel(r.name), q) ||
-              r.champions.some((id) => matchesSearch(id, q) || matchesSearch(champLabel(id), q))
-          );
-          const groups = [
-            { title: lang !== 'en' ? 'الرونز الأساسية (Keystones)' : 'Keystones', list: filtered.filter((r) => r.keystone) },
-            { title: lang !== 'en' ? 'الرونز الفرعية' : 'Minor Runes', list: filtered.filter((r) => !r.keystone) },
-          ];
-          return (
-            <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-black" style={{ color: accentText }}>
-                    {lang !== 'en' ? 'رونز وايلد ريفت' : 'Wild Rift Runes'}
-                  </h2>
-                  <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en'
-                      ? `الرونز المستخدمة فعلياً مع أبطال وايلد ريفت (${catalog.length})`
-                      : `Runes actually used by Wild Rift champions (${catalog.length})`}
-                  </p>
-                </div>
-                <div className="relative w-full sm:w-64">
-                  <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3" style={{ color: 'var(--text-secondary)' }} />
-                  <input
-                    type="text"
-                    value={runeSearch}
-                    onChange={(e) => setRuneSearch(e.target.value)}
-                    aria-label={lang !== 'en' ? 'ابحث في رونز وايلد ريفت' : 'Search Wild Rift runes'}
-                    placeholder={lang !== 'en' ? 'ابحث باسم الرونة أو بطل...' : 'Search rune or champion...'}
-                    className="w-full ps-9 pe-3 py-2 rounded-xl border text-xs font-medium"
-                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-                  />
-                </div>
-              </div>
-              {groups.map((group) => (
-                <section key={group.title} className="space-y-3">
-                  <h3 className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
-                    {group.title} ({group.list.length})
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {group.list.map((r) => {
-                      const icon = getRuneIcon(r.name);
-                      const desc = getRuneDesc(r.name, lang);
-                      return (
-                        <div key={r.name} className="riot-card p-3.5 space-y-2.5" title={runeLabel(r.name)}>
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            {icon ? (
-                              <img loading="lazy" decoding="async" src={icon} alt="" className="w-9 h-9 rounded-lg shrink-0 object-contain" />
-                            ) : (
-                              <span
-                                className="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center font-display font-black text-sm"
-                                style={{ backgroundColor: 'var(--bg-muted)', color: accentText }}
-                              >
-                                {r.name.slice(0, 1).toUpperCase()}
-                              </span>
-                            )}
-                            <div className="min-w-0">
-                              <div className="text-[13px] font-black truncate" style={{ color: 'var(--text-primary)' }}>
-                                {runeLabel(r.name)}
-                              </div>
-                              <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                                {lang !== 'en'
-                                  ? `${r.champions.length} بطل`
-                                  : `${r.champions.length} champion${r.champions.length === 1 ? '' : 's'}`}
-                              </div>
-                            </div>
-                          </div>
-                          {desc && (
-                            <p className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                              {desc}
-                            </p>
-                          )}
-                          <div className="flex flex-wrap gap-1">
-                            {r.champions.slice(0, 7).map((id) => (
-                              <span
-                                key={id}
-                                className="px-1.5 py-0.5 rounded text-[9px] font-bold"
-                                style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
-                              >
-                                {champLabel(id)}
-                              </span>
-                            ))}
-                            {r.champions.length > 7 && (
-                              <span className="text-[9px] font-bold self-center" style={{ color: 'var(--text-secondary)' }}>
-                                +{r.champions.length - 7}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-              ))}
-              {filtered.length === 0 && (
-                <div className="py-12 text-center text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? 'مفيش رونز مطابقة للبحث.' : 'No runes match your search.'}
-                </div>
-              )}
-            </div>
-          );
-        }
-        return <RuneTreeBrowser lang={lang} accent={accent} accentText={accentText} />;
-      })()}
+      {subTab === 'runes' && (
+        <RuneTreeBrowser
+          lang={lang}
+          accent={accent}
+          accentText={accentText}
+          game={game === 'wild-rift' ? 'wild-rift' : 'lol-pc'}
+          allChampions={allChampions}
+        />
+      )}
 
       {/* TAB 3B: SUMMONER SPELLS ENCYCLOPEDIA */}
       {subTab === 'spells' && (

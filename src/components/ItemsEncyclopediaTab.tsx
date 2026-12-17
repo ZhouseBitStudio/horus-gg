@@ -1477,7 +1477,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
       {viewMode === 'grid' ? (
         // Icon-only square grid: every detail (name, price, stats, tip) lives in
         // the hover tooltip, which is portaled so no card can clip it.
-        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
+        <div
+          className="grid gap-2"
+          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(48px, 1fr))' }}
+        >
           {visibleItems.map((it) => {
             const { badge, tip } = getItemCardStyle(it, lang);
             const iconSrc = it.iconUrl || getItemIcon(it.id, liveVersion);
