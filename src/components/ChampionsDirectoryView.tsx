@@ -109,12 +109,10 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
   request = 0,
 }) => {
   const [open, setOpen] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
   // Clicking an ability opens its player immediately; no preflight request can
   // block a valid clip from being displayed.
   useEffect(() => {
     if (request > 0) setOpen(true);
-    setVideoFailed(false);
   }, [request, url]);
   return (
     <div className="space-y-2">
@@ -135,15 +133,6 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
             ? 'فيديو رسمي'
             : 'Official video'}
         </button>
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[10px] font-semibold underline opacity-70 hover:opacity-100"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          {lang !== 'en' ? 'فتح في تاب جديد' : 'Open in new tab'}
-        </a>
       </div>
       {open && (
         <video
@@ -154,7 +143,6 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
           playsInline
           preload="metadata"
           dir="ltr"
-          onError={() => setVideoFailed(true)}
           // Browsers can refuse the first autoplay attempt before data arrives,
           // and unmuted autoplay is blocked without a gesture. The passive starts
           // muted; otherwise retry once, then fall back to muted playback so the
@@ -171,14 +159,6 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
           className="w-full max-w-2xl rounded-xl border"
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
         />
-      )}
-      {videoFailed && (
-        <p className="flex flex-wrap items-center gap-2 text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
-          <span>{lang !== 'en' ? 'تعذّر تشغيل الفيديو هنا.' : 'This video could not be played here.'}</span>
-          <a href={url} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-            {lang !== 'en' ? 'افتح مصدر Riot الرسمي' : 'Open Riot’s official source'}
-          </a>
-        </p>
       )}
     </div>
   );
