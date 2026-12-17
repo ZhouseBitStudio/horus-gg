@@ -4,6 +4,7 @@ import { AppShell } from './components/AppShell';
 import { HomeOverview } from './components/HomeOverview';
 import type { SearchSuggestion } from './components/GlobalSearchView';
 import { INITIAL_CREATORS } from './data/creatorsData';
+import { CROSSHAIR_PRESETS, VALORANT_SETUPS, VALORANT_TRICKS } from './data/valorantData';
 import {
   type DDragonChampionSummary,
   type DDragonItemInfo,
@@ -414,12 +415,11 @@ export function App() {
         setProTricks(data.PRO_TRICKS);
       });
     }
-    import('./data/valorantData').then((data) => {
-      if (!active) return;
-      setValorantSetups(data.VALORANT_SETUPS);
-      setValorantTricks(data.VALORANT_TRICKS);
-      setCrosshairPresets(data.CROSSHAIR_PRESETS);
-    });
+    // valorantData is imported statically elsewhere (coach, creators hub), so a
+    // dynamic import here never split it into its own chunk; set it directly.
+    setValorantSetups(VALORANT_SETUPS);
+    setValorantTricks(VALORANT_TRICKS);
+    setCrosshairPresets(CROSSHAIR_PRESETS);
 
     return () => {
       active = false;

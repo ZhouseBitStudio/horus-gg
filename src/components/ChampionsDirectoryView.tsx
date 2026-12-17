@@ -64,6 +64,14 @@ import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTournamentsIcon } from './HorusNavIcons';
 import { DragScrollRow } from './DragScrollRow';
 import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
+import {
+  abilityHints,
+  abilityTags,
+  abilityTermExplain,
+  abilityTermLabel,
+  detectAbilityTerms,
+  splitAbilitySentences,
+} from '../utils/abilityExplainer';
 
 interface AbilityMeta {
   key: string;
@@ -848,6 +856,35 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     Support: 'داعم',
   };
 
+  // One-line explanation of the champion's main role, so "ساحر • قاتل" means
+  // something to a beginner instead of being two labels.
+  const roleExplainMap: Record<string, { ar: string; en: string }> = {
+    Fighter: {
+      ar: 'مقاتل: بيحب القتال القريب وبيخلط الضربات العادية بالمهارات.',
+      en: 'Fighter: thrives in close combat, mixing attacks with abilities.',
+    },
+    Mage: {
+      ar: 'ساحر: ضرره سحري من مسافة وبيعتمد على مهاراته (AP).',
+      en: 'Mage: ranged magic damage built around abilities (AP).',
+    },
+    Assassin: {
+      ar: 'قاتل: بيدخل بسرعة، يقتل الهدف الضعيف، ويخرج.',
+      en: 'Assassin: dives in, kills a squishy target, and gets out.',
+    },
+    Marksman: {
+      ar: 'رامي: ضرر مستمر من بعيد بالضربات العادية (AD).',
+      en: 'Marksman: sustained ranged damage with basic attacks (AD).',
+    },
+    Tank: {
+      ar: 'مدافع: بيتحمل الضرر ويفتح الفايت لفريقه.',
+      en: 'Tank: soaks damage and starts fights for the team.',
+    },
+    Support: {
+      ar: 'داعم: بيحمي فريقه ويجهّز القتلات بدل ما ياخدها.',
+      en: 'Support: protects the team and sets up kills.',
+    },
+  };
+
   const roles = [
     { id: 'all', labelAr: 'الكل', labelEn: 'ALL' },
     { id: 'new', labelAr: 'أحدث الأبطال', labelEn: 'NEW & REWORKED' },
@@ -1378,6 +1415,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       .join(' • ')}
                   </span>
                 </div>
+                {activeChamp.tags[0] && roleExplainMap[activeChamp.tags[0]] && (
+                  <p className="text-[11px] leading-4 text-zinc-400">
+                    {lang !== 'en' ? roleExplainMap[activeChamp.tags[0]].ar : roleExplainMap[activeChamp.tags[0]].en}
+                  </p>
+                )}
                 <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight truncate">{activeChamp.name}</h1>
                 <p className="text-sm sm:text-base text-zinc-300 capitalize">{activeChamp.title}</p>
               </div>
@@ -1540,6 +1582,79 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                       .replace(/[ \t]{2,}/g, ' ')
                                   : activeAbility.desc}
                               </p>
+                              {(() => {
+                                const desc = activeAbility.desc || '';
+                                const sentences = splitAbilitySentences(desc);
+                                const tags = abilityTags(desc);
+                                const terms = detectAbilityTerms(desc);
+                                const hints = abilityHints(desc, activeAbility.key);
+                                return (
+                                  <div className="space-y-3 pt-2">
+                                    {tags.length > 0 && (
+                                      <div className="flex flex-wrap gap-1.5">
+                                        {tags.map((tag) => (
+                                          <span
+                                            key={tag.id}
+                                            className="px-2 py-0.5 rounded-full text-[10px] font-bold border"
+                                            style={{ borderColor: `${accent}66`, color: accentText, backgroundColor: `${accent}14` }}
+                                          >
+                                            {lang === 'en' ? tag.en : tag.ar}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    )}
+                                    {sentences.length > 1 && (
+                                      <div>
+                                        <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
+                                          {lang === 'en' ? 'In short' : 'ببساطة'}
+                                        </div>
+                                        <ul
+                                          className="text-xs leading-relaxed space-y-1 list-disc ms-4"
+                                          style={{ color: 'var(--text-secondary)' }}
+                                        >
+                                          {sentences.slice(0, 8).map((s, i) => (
+                                            <li key={i}>{s}</li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    )}
+                                    {terms.length > 0 && (
+                                      <div>
+                                        <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
+                                          {lang === 'en'
+                                            ? `Terms in this ability (${terms.length})`
+                                            : `مصطلحات في المهارة (${terms.length})`}
+                                        </div>
+                                        <ul className="text-xs leading-relaxed space-y-1" style={{ color: 'var(--text-secondary)' }}>
+                                          {terms.map((term) => (
+                                            <li key={term.id}>
+                                              <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                                                {abilityTermLabel(term, lang)}:
+                                              </span>{' '}
+                                              {abilityTermExplain(term, lang)}
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    )}
+                                    {hints.length > 0 && (
+                                      <div>
+                                        <div className="text-xs font-extrabold mb-1" style={{ color: accentText }}>
+                                          {lang === 'en' ? 'How to use it' : 'تستخدمها في إيه؟'}
+                                        </div>
+                                        <ul
+                                          className="text-xs leading-relaxed space-y-1 list-disc ms-4"
+                                          style={{ color: 'var(--text-secondary)' }}
+                                        >
+                                          {hints.map((h, i) => (
+                                            <li key={i}>{lang === 'en' ? h.en : h.ar}</li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })()}
                             </div>
                           )}
                         </>
