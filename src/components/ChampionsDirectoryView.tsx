@@ -200,6 +200,34 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?:
   );
 };
 
+// Shared "terms explained" block for ability text and champion tips: detects
+// the jargon that actually appears and explains it in plain Arabic.
+const TermExplanations: React.FC<{ text: string; lang: Lang; accentText: string }> = ({
+  text,
+  lang,
+  accentText,
+}) => {
+  const terms = detectAbilityTerms(text);
+  if (!terms.length) return null;
+  return (
+    <div className="rounded-lg border px-3 py-2" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div className="text-[11px] font-extrabold mb-1" style={{ color: accentText }}>
+        {lang === 'en' ? `Terms explained (${terms.length})` : `مصطلحات مشروحة (${terms.length})`}
+      </div>
+      <ul className="text-[11px] leading-relaxed space-y-0.5" style={{ color: 'var(--text-secondary)' }}>
+        {terms.map((term) => (
+          <li key={term.id}>
+            <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
+              {abilityTermLabel(term, lang)}:
+            </span>{' '}
+            {abilityTermExplain(term, lang)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 const formatBuildTabLabel = (raw: string, champId: string, idx: number, lang: Lang): string => {
   let clean = raw
     .replace(new RegExp(`^${champId}\\s*[—\\-–:]\\s*`, 'i'), '')
@@ -1949,11 +1977,21 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>{lang !== 'en' ? `نصايح اللعب بـ ${activeChamp.name}` : `Playing As ${activeChamp.name}`}</span>
                           </h3>
-                          <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                            {allyTips.slice(0, 3).map((tip, i) => (
-                              <li key={i}>• {simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang)}</li>
-                            ))}
-                          </ul>
+                          {(() => {
+                            const shown = allyTips
+                              .slice(0, 3)
+                              .map((tip) => simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang));
+                            return (
+                              <>
+                                <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                  {shown.map((tip, i) => (
+                                    <li key={i}>• {tip}</li>
+                                  ))}
+                                </ul>
+                                <TermExplanations text={shown.join(' ')} lang={lang} accentText={accentText} />
+                              </>
+                            );
+                          })()}
                         </div>
                       )}
                       {enemyTips.length > 0 && (
@@ -1967,19 +2005,21 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. Q/W/E/R أزرار المهارات في لول بي سي، و1/2/3/4 في وايلد ريفت.
                             </p>
                           ) : null}
-                          <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                            {enemyTips.slice(0, customVsTips?.length ? 6 : 3).map((tip, i) => (
-                              <li key={i}>• {simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang)}</li>
-                            ))}
-                          </ul>
-                          {customVsTips?.length ? (
-                            <details className="text-[11px] rounded-lg border px-3 py-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                              <summary className="font-bold cursor-pointer">مصطلحات الشرح</summary>
-                              <p className="mt-1.5 leading-relaxed">
-                                CC = تثبيت أو تحكم في الحركة • Anti-Heal = تقليل الشفاء • AOE = ضرر في مساحة • Untargetable = ما ينفعش تستهدفه مؤقتاً • Burst = ضرر مفاجئ كبير • Kite = تضرب وتتحرك.
-                              </p>
-                            </details>
-                          ) : null}
+                          {(() => {
+                            const shown = enemyTips
+                              .slice(0, customVsTips?.length ? 6 : 3)
+                              .map((tip) => simplifyChampionTip(game === 'wild-rift' ? toWildRiftTerms(tip) : tip, lang));
+                            return (
+                              <>
+                                <ul className="space-y-1.5 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                  {shown.map((tip, i) => (
+                                    <li key={i}>• {tip}</li>
+                                  ))}
+                                </ul>
+                                <TermExplanations text={shown.join(' ')} lang={lang} accentText={accentText} />
+                              </>
+                            );
+                          })()}
                         </div>
                       )}
                     </div>
