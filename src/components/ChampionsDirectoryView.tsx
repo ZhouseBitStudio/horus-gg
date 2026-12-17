@@ -34,7 +34,7 @@ import {
 } from '../data/patchHistoryData';
 import { WILD_RIFT_PROFILES } from '../data/wildRiftAbilities';
 import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList, getWildRiftCombos } from '../data/wildRiftItems';
-import { getAllRunesCatalog, getRuneDesc, getRuneIcon, getRuneNameAr, getRuneTreeInfo } from '../data/runeIcons';
+import { getRuneDesc, getRuneIcon, getRuneNameAr, getRuneTreeInfo } from '../data/runeIcons';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
@@ -64,6 +64,7 @@ import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTournamentsIcon } from './HorusNavIcons';
 import { DragScrollRow } from './DragScrollRow';
 import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
+import { RuneTreeBrowser } from './RuneTreeBrowser';
 import {
   abilityHints,
   abilityTags,
@@ -663,7 +664,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     }
     return 'all';
   });
-  const [runeTreeFilter, setRuneTreeFilter] = useState<'all' | 'precision' | 'domination' | 'sorcery' | 'resolve' | 'inspiration'>('all');
   const [runeSearch, setRuneSearch] = useState('');
   const [tricksFilter, setTricksFilter] = useState<'all' | 'mechanics' | 'macro' | 'pc' | 'champions'>('all');
   const [tricksDiffFilter, setTricksDiffFilter] = useState<'all' | 'basic' | 'intermediate' | 'pro'>('all');
@@ -3408,7 +3408,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 <img loading="lazy" decoding="async"
                                   src={src}
                                   alt={item.name}
-                                  className="w-8 h-8 rounded-lg border border-[#0284c7]/30 hover:border-[#0284c7] cursor-help"
+                                  className="w-9 h-9 rounded-lg border border-[#0284c7]/30 hover:border-[#0284c7] cursor-help"
                                 />
                               </ItemTooltip>
                             ) : null;
@@ -3500,7 +3500,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             className="flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer hover:border-[#0284c7]"
                             style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                           >
-                            {getItemIcon(it.itemId) && <img loading="lazy" decoding="async" src={getItemIcon(it.itemId)!} alt={it.name} className="w-7 h-7 rounded-lg" />}
+                            {getItemIcon(it.itemId) && <img loading="lazy" decoding="async" src={getItemIcon(it.itemId)!} alt={it.name} className="w-9 h-9 rounded-lg" />}
                             <span className="text-xs font-bold">{lang !== 'en' ? it.nameAr : it.name}</span>
                           </button>
                         </ItemTooltip>
@@ -3669,6 +3669,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {group.list.map((r) => {
                       const icon = getRuneIcon(r.name);
+                      const desc = getRuneDesc(r.name, lang);
                       return (
                         <div key={r.name} className="riot-card p-3.5 space-y-2.5" title={runeLabel(r.name)}>
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -3693,6 +3694,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               </div>
                             </div>
                           </div>
+                          {desc && (
+                            <p className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                              {desc}
+                            </p>
+                          )}
                           <div className="flex flex-wrap gap-1">
                             {r.champions.slice(0, 7).map((id) => (
                               <span
@@ -3723,177 +3729,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             </div>
           );
         }
-        const allRunes = getAllRunesCatalog();
-        const trees: Array<{ id: typeof runeTreeFilter; ar: string; en: string; color: string; icon?: string }> = [
-          { id: 'all', ar: `الكل (${allRunes.length})`, en: `All (${allRunes.length})`, color: accentText },
-          { id: 'precision', ar: 'الدقة', en: 'Precision', color: '#8f7139', icon: '/runes/trees/precision.png' },
-          { id: 'domination', ar: 'الهيمنة', en: 'Domination', color: '#ef4444', icon: '/runes/trees/domination.png' },
-          { id: 'sorcery', ar: 'السحر', en: 'Sorcery', color: '#60a5fa', icon: '/runes/trees/sorcery.png' },
-          { id: 'resolve', ar: 'العزيمة', en: 'Resolve', color: '#34d399', icon: '/runes/trees/resolve.png' },
-          { id: 'inspiration', ar: 'الإلهام', en: 'Inspiration', color: '#0284c7', icon: '/runes/trees/inspiration.png' },
-        ];
-        const qNorm = runeSearch.trim().toLowerCase();
-        const filteredRunes = allRunes.filter((r) => {
-          if (runeTreeFilter !== 'all' && r.tree.id !== runeTreeFilter) return false;
-          if (!qNorm) return true;
-          return (
-            matchesSearch(r.nameEn, runeSearch) ||
-            matchesSearch(r.nameAr, runeSearch) ||
-            matchesSearch(r.descAr, runeSearch) ||
-            matchesSearch(r.descEn, runeSearch)
-          );
-        });
-        const keystones = filteredRunes.filter((r) => r.isKeystone);
-        const subRunes = filteredRunes.filter((r) => !r.isKeystone);
-
-        return (
-          <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 className="text-lg sm:text-xl font-black" style={{ color: accentText }}>
-                  {lang !== 'en' ? 'موسوعة الرونز والشرح الكامل' : 'Runes Encyclopedia & Explanations'}
-                </h2>
-                <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en'
-                    ? 'شرح كل الرونز الأساسية والفرعية مصنفة حسب كل شجرة رونز'
-                    : 'Every Keystone and sub-rune organized by Rune Path with full effects'}
-                </p>
-              </div>
-              <div className="relative w-full sm:w-64">
-                <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3" style={{ color: 'var(--text-secondary)' }} />
-                <input
-                  type="text"
-                  value={runeSearch}
-                  onChange={(e) => setRuneSearch(e.target.value)}
-                  aria-label={lang !== 'en' ? 'ابحث باسم الرونة أو تأثيرها' : 'Search runes by name or effect'}
-                  placeholder={lang !== 'en' ? 'ابحث باسم الرونة أو تأثيرها...' : 'Search runes...'}
-                  className="w-full ps-9 pe-3 py-2 rounded-xl border text-xs font-medium"
-                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-                />
-              </div>
-            </div>
-
-            {/* Tree Filters */}
-            <DragScrollRow className="flex items-center gap-4 sm:gap-5 border-b w-full" style={{ borderColor: 'var(--border-subtle)' }}>
-              {trees.map((tr) => {
-                const active = runeTreeFilter === tr.id;
-                return (
-                  <button
-                    key={tr.id}
-                    type="button"
-                    onClick={() => setRuneTreeFilter(tr.id)}
-                    className="pb-2 inline-flex items-center gap-1.5 text-xs font-extrabold whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
-                    style={{
-                      borderColor: active ? tr.color : 'transparent',
-                      color: active ? tr.color : 'var(--text-secondary)',
-                    }}
-                  >
-                    {tr.icon && <img src={tr.icon} alt="" className="w-4 h-4 object-contain shrink-0" />}
-                    <span>{lang !== 'en' ? tr.ar : tr.en}</span>
-                  </button>
-                );
-              })}
-            </DragScrollRow>
-
-            {/* Keystones Group */}
-            {keystones.length > 0 && (
-              <section className="space-y-3">
-                <div className="text-xs font-black uppercase tracking-wider" style={{ color: 'var(--gold-text)' }}>
-                  {lang !== 'en' ? `الرونز الأساسية (Keystones) (${keystones.length})` : `Keystones (${keystones.length})`}
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  {keystones.map((r) => (
-                    <article
-                      key={r.key}
-                      className="rounded-2xl border p-4 space-y-2.5 flex flex-col justify-between"
-                      style={{
-                        background: `radial-gradient(ellipse at 0% 0%, ${r.tree.color}16 0%, var(--bg-surface) 65%)`,
-                        borderColor: `${r.tree.color}45`,
-                      }}
-                    >
-                      <div className="flex items-start gap-3">
-                        <span
-                          className="w-12 h-12 horus-icon-hex p-[2px] shrink-0 flex items-center justify-center"
-                          style={{
-                            background: `linear-gradient(135deg, ${r.tree.color}, #ffffff55, ${r.tree.color})`,
-                          }}
-                        >
-                          <img loading="lazy" decoding="async" src={r.icon} alt={lang !== 'en' ? r.nameAr || r.nameEn : r.nameEn} className="w-full h-full horus-icon-hex object-cover" style={{ backgroundColor: 'var(--bg-muted)' }} />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-md"
-                              style={{ backgroundColor: `${r.tree.color}1a`, color: r.tree.color }}
-                            >
-                              <img src={r.tree.icon} alt="" className="w-3 h-3 object-contain" />
-                              {lang !== 'en' ? r.tree.nameAr : r.tree.nameEn}
-                            </span>
-                            <span className="text-[10px] font-bold" style={{ color: 'var(--gold-text)' }}>
-                              {lang !== 'en' ? 'رون أساسي' : 'Keystone'}
-                            </span>
-                          </div>
-                          <h3 className="text-sm font-black mt-1" style={{ color: 'var(--text-primary)' }}>
-                            {lang !== 'en' ? r.nameAr : r.nameEn}
-                          </h3>
-                        </div>
-                      </div>
-                      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                        {(lang !== 'en' ? r.descAr : r.descEn) || r.descEn || r.descAr}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Sub-Runes Group */}
-            {subRunes.length > 0 && (
-              <section className="space-y-3">
-                <div className="text-xs font-black uppercase tracking-wider" style={{ color: accentText }}>
-                  {lang !== 'en' ? `الرونز الفرعية (${subRunes.length})` : `Secondary & Minor Runes (${subRunes.length})`}
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {subRunes.map((r) => (
-                    <article
-                      key={r.key}
-                      className="rounded-xl border p-3.5 space-y-2"
-                      style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className="w-9 h-9 horus-icon-hex p-[1.5px] shrink-0 flex items-center justify-center"
-                          style={{ backgroundColor: `${r.tree.color}99` }}
-                        >
-                          <img
-                            loading="lazy"
-                            decoding="async"
-                            src={r.icon}
-                            alt={lang !== 'en' ? r.nameAr || r.nameEn : r.nameEn}
-                            className="w-full h-full horus-icon-hex object-cover"
-                            style={{ backgroundColor: 'var(--bg-muted)' }}
-                          />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <h3 className="text-xs sm:text-sm font-extrabold truncate" style={{ color: 'var(--text-primary)' }}>
-                            {lang !== 'en' ? r.nameAr : r.nameEn}
-                          </h3>
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold" style={{ color: r.tree.color }}>
-                            <img src={r.tree.icon} alt="" className="w-3 h-3 object-contain" />
-                            {lang !== 'en' ? r.tree.nameAr : r.tree.nameEn}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                        {(lang !== 'en' ? r.descAr : r.descEn) || r.descEn || r.descAr}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-        );
+        return <RuneTreeBrowser lang={lang} accent={accent} accentText={accentText} />;
       })()}
 
       {/* TAB 3B: SUMMONER SPELLS ENCYCLOPEDIA */}

@@ -1163,9 +1163,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 height={40}
                                 src={node.iconUrl}
                                 alt={node.name}
-                                className={`${
-                                  depth === 0 ? 'w-10 h-10' : depth === 1 ? 'w-8 h-8' : 'w-7 h-7'
-                                } rounded-lg shrink-0 object-cover`}
+                                className="w-10 h-10 rounded-lg shrink-0 object-cover"
                               />
                             )}
                             <span className="min-w-0 flex-1">

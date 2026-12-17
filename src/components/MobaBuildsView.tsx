@@ -328,7 +328,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           className="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0a0f1a] border border-white/10 text-slate-200"
                         >
                           {getItemIcon(sit.itemId) && (
-                            <img loading="lazy" decoding="async" src={getItemIcon(sit.itemId)!} alt={sit.name} className="w-4 h-4" />
+                            <img loading="lazy" decoding="async" src={getItemIcon(sit.itemId)!} alt={sit.name} className="w-6 h-6 rounded" />
                           )}
                           <span>{lang !== 'en' ? sit.nameAr : sit.name}</span>
                         </span>
