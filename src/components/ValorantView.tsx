@@ -383,7 +383,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               className="horus-btn-chamfer inline-flex items-center gap-1.5 px-3.5 py-2 cursor-pointer"
               style={{
                 backgroundColor: 'rgba(255, 70, 85, 0.14)',
-                color: '#9b1c28',
+                color: 'var(--game-val-text)',
                 border: '1px solid rgba(255, 70, 85, 0.38)',
               }}
             >
@@ -432,8 +432,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 }}
                 className="pb-2.5 text-xs font-extrabold tracking-wide flex items-center gap-1.5 whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
                 style={{
-                  borderColor: active ? '#9b1c28' : 'transparent',
-                  color: active ? '#9b1c28' : 'var(--text-secondary)',
+                  borderColor: active ? 'var(--game-val-text)' : 'transparent',
+                  color: active ? 'var(--game-val-text)' : 'var(--text-secondary)',
                 }}
               >
                 {tab.icon}
@@ -486,8 +486,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 onChange={(e) => setLocalValSearch(e.target.value)}
                 aria-label={lang !== 'en' ? 'ابحث عن عميل بالاسم' : 'Search agents by name'}
                 placeholder={lang !== 'en' ? 'ابحث عن عميل بالاسم...' : 'Search agent by name...'}
-                className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none bg-white/[0.04] text-white"
-                style={{ borderColor: 'var(--border-subtle)' }}
+                className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none"
+                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', borderColor: 'var(--border-subtle)' }}
               />
             </div>
 
@@ -509,11 +509,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <button
                 key={r}
                 onClick={() => setRoleFilter(r)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
+                className="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-all hover:opacity-90"
+                style={
                   roleFilter === r
-                    ? 'bg-[#9b1c28] text-white'
-                    : 'bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
-                }`}
+                    ? { backgroundColor: '#9b1c28', color: '#ffffff' }
+                    : { backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }
+                }
               >
                 {r === 'all' ? (lang !== 'en' ? 'الكل' : 'All') : lang !== 'en' ? VAL_ROLE_AR[r] || r : r}
               </button>
@@ -522,7 +523,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
           {loadingAgents ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-400">
-              <Loader2 className="w-7 h-7 animate-spin text-[#9b1c28]" />
+              <Loader2 className="w-7 h-7 animate-spin text-[var(--game-val-text)]" />
               <span className="text-sm">
                 {lang !== 'en' ? 'جاري تحميل جميع عملاء فالورانت...' : 'Loading all Valorant agents...'}
               </span>
@@ -621,7 +622,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         <div className="space-y-4">
           {loadingExtra && weapons.length === 0 ? (
             <div className="py-16 flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              <Loader2 className="w-5 h-5 animate-spin text-[#9b1c28]" />
+              <Loader2 className="w-5 h-5 animate-spin text-[var(--game-val-text)]" />
               <span>{lang !== 'en' ? 'جاري تحميل الأسلحة...' : 'Loading weapons...'}</span>
             </div>
           ) : activeWeapon ? (
@@ -651,7 +652,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       <BackIcon className="w-4 h-4" />
                       <span>{lang !== 'en' ? 'العودة لكل الأسلحة' : 'Back to All Weapons'}</span>
                     </button>
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[#9b1c28]">
+                    <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
                       {activeWeapon.shopData?.cost ? `${activeWeapon.shopData.cost} Credits` : lang !== 'en' ? 'مجاني' : 'Free'}
                     </span>
                   </div>
@@ -669,7 +670,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       )}
                       <div className="flex-1 w-full space-y-4">
                         <div>
-                          <span className="text-[11px] font-extrabold uppercase text-[#9b1c28]">
+                          <span className="text-[11px] font-extrabold uppercase text-[var(--game-val-text)]">
                             {activeWeapon.shopData?.categoryText || activeWeapon.category.replace('EEquippableCategory::', '')}
                           </span>
                           <h2 className="text-2xl sm:text-3xl font-black">{activeWeapon.displayName}</h2>
@@ -723,13 +724,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                           {activeWeapon.weaponStats.damageRanges.map((dr, idx) => (
                             <div key={idx} className="p-3.5 rounded-xl space-y-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                              <div className="text-xs font-black text-[#9b1c28]">
+                              <div className="text-xs font-black text-[var(--game-val-text)]">
                                 {dr.rangeStartMeters}m – {dr.rangeEndMeters}m
                               </div>
                               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                                 <div>
                                   <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'الرأس' : 'Head'}</div>
-                                  <div className="font-black text-[#9b1c28]">{Math.round(dr.headDamage)}</div>
+                                  <div className="font-black text-[var(--game-val-text)]">{Math.round(dr.headDamage)}</div>
                                 </div>
                                 <div>
                                   <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'الجسم' : 'Body'}</div>
@@ -752,7 +753,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="riot-card p-6 space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <Layers className="w-5 h-5 text-[#9b1c28]" />
+                          <Layers className="w-5 h-5 text-[var(--game-val-text)]" />
                           <h3 className="text-base sm:text-lg font-black">
                             {lang !== 'en' ? `السكينات ومستويات الترقية (${skins.length})` : `Skins & Upgrades (${skins.length})`}
                           </h3>
@@ -846,7 +847,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                             href={lv.streamedVideo}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="px-3 py-1 rounded-full bg-[#9b1c28]/15 text-[#9b1c28] font-extrabold text-[11px] inline-flex items-center gap-1"
+                                            className="px-3 py-1 rounded-full bg-[#9b1c28]/15 text-[var(--game-val-text)] font-extrabold text-[11px] inline-flex items-center gap-1"
                                           >
                                             <Play className="w-3 h-3 fill-current" />
                                             <span>{lang !== 'en' ? 'معاينة' : 'Preview'}</span>
@@ -919,7 +920,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                             {w.shopData?.categoryText || w.category.replace('EEquippableCategory::', '')}
                           </div>
                         </div>
-                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[#9b1c28]">
+                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
                           {w.shopData?.cost ? `${w.shopData.cost} Credits` : lang !== 'en' ? 'مجاني' : 'Free'}
                         </span>
                       </div>
@@ -948,12 +949,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                             <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
                               {lang !== 'en' ? 'ضرر الرأس' : 'Head DMG'}
                             </div>
-                            <div className="font-black text-[#9b1c28]">{firstRange ? Math.round(firstRange.headDamage) : '-'}</div>
+                            <div className="font-black text-[var(--game-val-text)]">{firstRange ? Math.round(firstRange.headDamage) : '-'}</div>
                           </div>
                         </div>
                       )}
 
-                      <div className="text-[11px] font-extrabold text-[#9b1c28]">
+                      <div className="text-[11px] font-extrabold text-[var(--game-val-text)]">
                         {lang !== 'en'
                           ? `عرض السكينات والترقيات (${w.skins?.length || 0}) ←`
                           : `View Skins & Upgrades (${w.skins?.length || 0}) →`}
@@ -980,7 +981,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div>
                       <div className="font-black text-lg text-white">{m.displayName}</div>
                       {m.tacticalDescription && (
-                        <div className="text-xs font-bold text-[#c93845]">{m.tacticalDescription}</div>
+                        <div className="text-xs font-bold text-[var(--game-val-text)]">{m.tacticalDescription}</div>
                       )}
                     </div>
                     {m.coordinates && (
@@ -1017,24 +1018,30 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             <div key={t.id} className="riot-card p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[#9b1c28]/15 text-xs font-bold text-[#c93845]">
+                  <span className="px-3 py-1 rounded-full bg-[#9b1c28]/15 text-xs font-bold text-[var(--game-val-text)]">
                     {lang !== 'en' ? t.categoryAr : t.categoryEn}
                   </span>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? t.difficulty : t.difficultyEn}
                   </span>
                 </div>
-                <h3 className="text-base font-extrabold text-white">{lang !== 'en' ? t.titleAr : t.titleEn}</h3>
-                <ol className="space-y-2 text-xs sm:text-sm text-slate-300">
+                <h2 className="text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? t.titleAr : t.titleEn}</h2>
+                <ol className="space-y-2 text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
                   {(lang !== 'en' ? t.stepsAr : t.stepsEn).map((st, idx) => (
                     <li key={idx} className="flex gap-2.5">
-                      <span className="font-display font-bold text-[#9b1c28]">0{idx + 1}</span>
+                      <span className="font-display font-bold text-[var(--game-val-text)]">0{idx + 1}</span>
                       <span>{st}</span>
                     </li>
                   ))}
                 </ol>
               </div>
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 text-xs text-emerald-300">
+              <div
+                className="p-3.5 rounded-xl text-xs"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, var(--emerald-text) 12%, transparent)',
+                  color: 'var(--emerald-text)',
+                }}
+              >
                 <span className="font-bold">{lang !== 'en' ? 'تريكة المحترفين: ' : 'Pro Tip: '}</span>
                 {lang !== 'en' ? t.proNoteAr : t.proNoteEn}
               </div>
@@ -1050,9 +1057,9 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             <div key={ch.id} className="riot-card p-6 flex flex-col justify-between space-y-4">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs text-[#c93845] font-bold">{ch.player} • {ch.region}</div>
-                  <h3 className="text-base font-extrabold text-white mt-0.5">{ch.name}</h3>
-                  <p className="text-xs text-slate-400 mt-1">{lang !== 'en' ? ch.notesAr : ch.notesEn}</p>
+                  <div className="text-xs text-[var(--game-val-text)] font-bold">{ch.player} • {ch.region}</div>
+                  <h2 className="text-base font-extrabold mt-0.5" style={{ color: 'var(--text-primary)' }}>{ch.name}</h2>
+                  <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? ch.notesAr : ch.notesEn}</p>
                 </div>
 
                 <div className="w-16 h-16 rounded-xl bg-[#182234] flex items-center justify-center shrink-0">
@@ -1095,7 +1102,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             <div key={p.id} className="riot-card p-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#9b1c28]/20 text-[#c93845]">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#9b1c28]/20 text-[var(--game-val-text)]">
                     {p.patch}
                   </span>
                   <span className="text-sm font-bold text-white">
@@ -1386,6 +1393,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                     title={isEn ? videos.ar.titleEn : videos.ar.titleAr}
                     badgeText={isEn ? 'Arabic Guide' : 'شرح عربي'}
                     accentColor="#9b1c28"
+                    accentTextColor="var(--game-val-text)"
                     lang={lang}
                   />
                 )}
@@ -1396,6 +1404,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                     title={isEn ? videos.en.titleEn : videos.en.titleAr}
                     badgeText={isEn ? 'English Pro Guide' : 'شرح احترافي إنجليزي'}
                     accentColor="#0ac8b9"
+                    accentTextColor="var(--game-wr-text)"
                     lang={lang}
                   />
                 )}
@@ -1403,7 +1412,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
             )}
             <div
               className="p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              style={{ backgroundColor: 'var(--bg-muted)' }}
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)' }}
             >
               <span className="text-[11px] sm:text-xs font-bold text-slate-300">
                 {isEn ? 'More guides on YouTube' : 'المزيد من الشروحات على يوتيوب'}

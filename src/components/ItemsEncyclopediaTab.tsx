@@ -16,23 +16,23 @@ import { BrandMark } from './GameBrandIcon';
 // Values are coloured the way the game's own tooltips colour them: one colour
 // per stat or damage type, so a stat block reads at a glance.
 const STAT_COLORS: Array<[RegExp, string]> = [
-  [/القوى السحرية|قوة المهارات|ability power|\bap\b/i, '#c084fc'],
-  [/اختراق السحر|magic pen/i, '#a78bfa'],
-  [/مقاومة السحر|مقاومة سحر|magic resist/i, '#0284c7'],
-  [/ضرر الهجوم|ضرر هجوم|attack damage|\bad\b/i, '#fb923c'],
-  [/اختراق الدروع|اختراق دروع|فتك|armor pen|lethality/i, '#f97316'],
-  [/سرعة الهجوم|attack speed/i, '#fbbf24'],
-  [/الضربة الحرجة|ضربة حرجة|crit/i, '#f87171'],
-  [/الصحة|صحة|health|\bhp\b/i, '#4ade80'],
-  [/استعادة المانا|استعادة مانا|mana regen/i, '#7dd3fc'],
-  [/المانا|مانا|mana/i, '#60a5fa'],
-  [/الدروع|دروع|armor/i, '#facc15'],
-  [/تسريع المهارات|تسارع|ability haste/i, '#2dd4bf'],
-  [/سرعة الحركة|move(?:ment)? speed/i, '#a3e635'],
-  [/سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, '#fb7185'],
-  [/الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, '#94a3b8'],
-  [/علاج|درع|heal|shield/i, '#34d399'],
-  [/ذهب|gold/i, '#fcd34d'],
+  [/القوى السحرية|قوة المهارات|ability power|\bap\b/i, 'var(--stat-ap)'],
+  [/اختراق السحر|magic pen/i, 'var(--stat-mpen)'],
+  [/مقاومة السحر|مقاومة سحر|magic resist/i, 'var(--stat-mr)'],
+  [/ضرر الهجوم|ضرر هجوم|attack damage|\bad\b/i, 'var(--stat-ad)'],
+  [/اختراق الدروع|اختراق دروع|فتك|armor pen|lethality/i, 'var(--stat-arpen)'],
+  [/سرعة الهجوم|attack speed/i, 'var(--stat-as)'],
+  [/الضربة الحرجة|ضربة حرجة|crit/i, 'var(--stat-crit)'],
+  [/الصحة|صحة|health|\bhp\b/i, 'var(--stat-hp)'],
+  [/استعادة المانا|استعادة مانا|mana regen/i, 'var(--stat-manaregen)'],
+  [/المانا|مانا|mana/i, 'var(--stat-mana)'],
+  [/الدروع|دروع|armor/i, 'var(--stat-armor)'],
+  [/تسريع المهارات|تسارع|ability haste/i, 'var(--stat-haste)'],
+  [/سرعة الحركة|move(?:ment)? speed/i, 'var(--stat-ms)'],
+  [/سرقة الحياة|الامتصاص الشامل|life ?steal|omnivamp/i, 'var(--stat-lifesteal)'],
+  [/الصلابة|مقاومة الإبطاء|tenacity|slow resist/i, 'var(--stat-tenacity)'],
+  [/علاج|درع|heal|shield/i, 'var(--stat-heal)'],
+  [/ذهب|gold/i, 'var(--stat-gold)'],
 ];
 
 function statColor(label: string): string {
@@ -100,9 +100,9 @@ export function splitPassiveSections(text: string): Array<{ name: string; text: 
 
 // Colour the numbers in a passive by what they describe, like the game does.
 const DAMAGE_COLORS: Record<'phys' | 'magic' | 'true', string> = {
-  phys: '#fb923c',
-  magic: '#c084fc',
-  true: '#f8fafc',
+  phys: 'var(--stat-ad)',
+  magic: 'var(--stat-ap)',
+  true: 'var(--stat-true)',
 };
 
 function damageTypeOf(word: string): 'phys' | 'magic' | 'true' | null {
@@ -125,14 +125,14 @@ function RichText({ text }: { text: string }) {
     if (m[1]) {
       const near = lastType && m.index - lastTypeIndex <= 90 ? lastType : null;
       const before = text.slice(Math.max(0, m.index - 70), m.index);
-      let color = near ? DAMAGE_COLORS[near] : '#e2e8f0';
+      let color = near ? DAMAGE_COLORS[near] : 'var(--stat-default)';
       if (!near) {
         if (/القوى السحرية|قوة المهارات|سحري/.test(before)) color = DAMAGE_COLORS.magic;
         else if (/ضرر الهجوم|ضرر هجوم|فيزيائي/.test(before)) color = DAMAGE_COLORS.phys;
-        else if (/علاج|يعالج|تعالج|معاودة/.test(before)) color = '#4ade80';
-        else if (/درع|تدريع|الدروع/.test(before)) color = '#93c5fd';
-        else if (/ذهب/.test(before)) color = '#fcd34d';
-        else if (/ثانية|ثواني/.test(before)) color = '#94a3b8';
+        else if (/علاج|يعالج|تعالج|معاودة/.test(before)) color = 'var(--stat-hp)';
+        else if (/درع|تدريع|الدروع/.test(before)) color = 'var(--stat-shield)';
+        else if (/ذهب/.test(before)) color = 'var(--stat-gold)';
+        else if (/ثانية|ثواني/.test(before)) color = 'var(--stat-tenacity)';
       }
       nodes.push(
         <span key={key++} dir="ltr" className="font-bold tabular-nums inline-block" style={{ color }}>
@@ -425,11 +425,11 @@ function getItemCardStyle(it: UnifiedItem, lang: Lang) {
     : 'tank';
 
   const tagMap = {
-    ad: { labelAr: 'Physical • هجوم', labelEn: 'Physical • AD', color: '#fb923c' },
-    ap: { labelAr: 'Magic • سحر', labelEn: 'Magic • AP', color: '#c084fc' },
-    tank: { labelAr: 'Defense • دفاع', labelEn: 'Defense • Tank', color: '#4ade80' },
-    support: { labelAr: 'Support • دعم', labelEn: 'Support • Utility', color: '#0284c7' },
-    boots: { labelAr: 'Boots • أحذية', labelEn: 'Boots • Speed', color: '#94a3b8' },
+    ad: { labelAr: 'Physical • هجوم', labelEn: 'Physical • AD', color: 'var(--stat-ad)' },
+    ap: { labelAr: 'Magic • سحر', labelEn: 'Magic • AP', color: 'var(--stat-ap)' },
+    tank: { labelAr: 'Defense • دفاع', labelEn: 'Defense • Tank', color: 'var(--stat-hp)' },
+    support: { labelAr: 'Support • دعم', labelEn: 'Support • Utility', color: 'var(--stat-mr)' },
+    boots: { labelAr: 'Boots • أحذية', labelEn: 'Boots • Speed', color: 'var(--stat-tenacity)' },
   };
   const badge = tagMap[cat];
   const coloredStats = it.stats.slice(0, 3).map((st) => {
@@ -467,6 +467,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   initialItemKey,
   onNavigateItem,
 }) => {
+  // `accent` is tuned for filled buttons/borders; text needs the lighter
+  // theme-aware game token so it stays readable on dark and light surfaces.
+  const accentText = game === 'lol-pc' ? 'var(--game-lol)' : 'var(--game-wr)';
   const [itemCatFilter, setItemCatFilter] = useState<string>('all');
   const [localItemSearch, setLocalItemSearch] = useState<string>('');
   const [itemSort, setItemSort] = useState<'gold-desc' | 'gold-asc' | 'az' | 'za'>('gold-desc');
@@ -778,7 +781,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <button
               onClick={goAllItems}
               className="px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer"
-              style={{ backgroundColor: accent, color: '#010a13' }}
+              style={{ backgroundColor: accent, color: game === 'lol-pc' ? '#ffffff' : '#030406' }}
             >
               {lang !== 'en' ? 'عرض كل الأدوات' : 'View All Items'}
             </button>
@@ -805,7 +808,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           <button
             onClick={goAllItems}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors hover:opacity-90"
-            style={{ backgroundColor: 'var(--bg-muted)', color: accent }}
+            style={{ backgroundColor: 'var(--bg-muted)', color: accentText }}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
             <span>
@@ -841,7 +844,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider"
-                  style={{ backgroundColor: `${accent}1f`, color: accent }}
+                  style={{ backgroundColor: `${accent}1f`, color: accentText }}
                 >
                   {lang !== 'en'
                     ? game === 'wild-rift' ? 'أداة وايلد ريفت' : 'أداة لول بي سي'
@@ -972,7 +975,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     style={idx > 0 ? { borderColor: 'var(--border-subtle)' } : undefined}
                   >
                     {section.name && (
-                      <div className="text-[13px] font-black mb-1.5" style={{ color: accent }}>
+                      <div className="text-[13px] font-black mb-1.5" style={{ color: accentText }}>
                         {section.name}
                       </div>
                     )}
@@ -991,7 +994,10 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               className="p-4 sm:p-5 rounded-2xl space-y-4"
               style={{ backgroundColor: 'var(--bg-muted)' }}
             >
-              <div className="text-xs font-extrabold uppercase flex items-center gap-1.5" style={{ color: accent }}>
+              <div
+                className="text-xs font-extrabold uppercase flex items-center gap-1.5"
+                style={{ color: game === 'lol-pc' ? 'var(--brand-gold)' : 'var(--game-wr)' }}
+              >
                 <GitBranch className="w-4 h-4" />
                 <span>{lang !== 'en' ? 'المكونات والتطويرات' : 'Components & Upgrades'}</span>
               </div>
@@ -1015,7 +1021,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                           {up.iconUrl && <img loading="lazy" decoding="async" src={up.iconUrl} alt={up.name} className="w-8 h-8 rounded-lg" />}
                           <div className="text-start">
                             <div className="text-xs font-bold leading-tight">{up.nameAr || up.name}</div>
-                            <div className="text-[10px] font-bold text-amber-400">
+                            <div className="text-[10px] font-bold text-[var(--amber-text)]">
                               {up.gold} {lang !== 'en' ? 'ذهب' : 'g'}
                               {up.stats[0] ? ` • ${up.stats[0]}` : ''}
                             </div>
@@ -1065,7 +1071,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             <bdi dir="auto" className="text-[10px] sm:text-[11px] font-bold max-w-[68px] sm:max-w-[100px] leading-tight text-center">
                               {node.nameAr || node.name}
                             </bdi>
-                            <span className="text-[10px] font-extrabold text-amber-400">
+                            <span className="text-[10px] font-extrabold text-[var(--amber-text)]">
                               {node.gold} {lang !== 'en' ? 'ذهب' : 'g'}
                             </span>
                             {node.stats[0] && (
@@ -1146,7 +1152,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 {node.nameAr || node.name}
                               </bdi>
                               <span
-                                className={`block font-extrabold text-amber-400 ${
+                                className={`block font-extrabold text-[var(--amber-text)] ${
                                   depth === 0 ? 'text-[11px]' : 'text-[10px]'
                                 }`}
                               >
@@ -1210,7 +1216,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                       ? `${inspectedComponent.nameAr} • ${inspectedComponent.name}`
                                       : inspectedComponent.name}
                                   </div>
-                                  <div className="text-[11px] font-bold text-amber-400">
+                                  <div className="text-[11px] font-bold text-[var(--amber-text)]">
                                     {inspectedComponent.gold} {lang !== 'en' ? 'ذهب' : 'Gold'}
                                   </div>
                                 </div>
@@ -1285,7 +1291,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               target="_blank"
               rel="noreferrer"
               className="flex-1 py-3 px-5 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
-              style={{ backgroundColor: accent, color: '#010a13' }}
+              style={{ backgroundColor: accent, color: game === 'lol-pc' ? '#ffffff' : '#030406' }}
             >
               <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
               <span>{lang !== 'en' ? 'فيديو شرح الأداة بالعربي' : 'Arabic Item Guide'}</span>
@@ -1362,7 +1368,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
                 backgroundColor: viewMode === 'grid' ? 'var(--bg-elevated)' : 'transparent',
-                color: viewMode === 'grid' ? accent : 'var(--text-secondary)',
+                color: viewMode === 'grid' ? accentText : 'var(--text-secondary)',
               }}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -1375,7 +1381,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
               className="h-8 px-2.5 rounded-md flex items-center justify-center cursor-pointer transition-colors"
               style={{
                 backgroundColor: viewMode === 'list' ? 'var(--bg-elevated)' : 'transparent',
-                color: viewMode === 'list' ? accent : 'var(--text-secondary)',
+                color: viewMode === 'list' ? accentText : 'var(--text-secondary)',
               }}
             >
               <List className="w-4 h-4" />
@@ -1418,7 +1424,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 className="pb-2 text-xs font-extrabold cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[var(--text-primary)]"
                 style={{
                   borderColor: active ? accent : 'transparent',
-                  color: active ? accent : 'var(--text-secondary)',
+                  color: active ? accentText : 'var(--text-secondary)',
                 }}
               >
                 {lang !== 'en' ? cat.ar : cat.en}

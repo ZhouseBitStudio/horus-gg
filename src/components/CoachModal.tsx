@@ -1197,7 +1197,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                   ...(m.role === 'user'
                     ? {
                         backgroundColor: 'var(--brand-gold)',
-                        color: '#090c11',
+                        color: 'var(--on-brand)',
                         fontWeight: 600,
                       }
                     : {
@@ -1341,7 +1341,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           disabled={loading || !input.trim()}
           aria-label={lang === 'ar' ? 'إرسال' : 'Send'}
           className="h-9 px-3 rounded-md font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer disabled:opacity-45"
-          style={{ backgroundColor: 'var(--brand-gold)', color: '#090c11' }}
+          style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
         >
           <Send className="w-3.5 h-3.5" />
         </button>

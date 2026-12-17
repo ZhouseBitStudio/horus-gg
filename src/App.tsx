@@ -987,7 +987,7 @@ export function App() {
 
         {activeSection === 'not-found' && (
           <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-5">
-            <div className="text-6xl font-display font-black text-[#f59e0b]">404</div>
+            <div className="text-6xl font-display font-black text-[var(--amber-text)]">404</div>
             <h1 className="font-black">
               {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page Not Found'}
             </h1>
@@ -1145,8 +1145,8 @@ export function App() {
                     }}
                     className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
-                      backgroundColor: itemsGame === 'wild-rift' ? '#0284c7' : 'transparent',
-                      color: itemsGame === 'wild-rift' ? '#030406' : 'var(--text-secondary)',
+                      backgroundColor: itemsGame === 'wild-rift' ? (theme === 'light' ? 'var(--game-wr)' : '#0284c7') : 'transparent',
+                      color: itemsGame === 'wild-rift' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
                     }}
                   >
                     Wild Rift
@@ -1159,8 +1159,8 @@ export function App() {
                     }}
                     className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
-                      backgroundColor: itemsGame === 'lol-pc' ? '#8f7139' : 'transparent',
-                      color: itemsGame === 'lol-pc' ? '#030406' : 'var(--text-secondary)',
+                      backgroundColor: itemsGame === 'lol-pc' ? (theme === 'light' ? 'var(--game-lol)' : '#8f7139') : 'transparent',
+                      color: itemsGame === 'lol-pc' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
                     }}
                   >
                     LoL PC
@@ -1344,7 +1344,7 @@ export function App() {
               <div className="flex items-center gap-2 justify-start">
                 <img src={BRAND_MARK} alt="HORUS GG" width={24} height={24} draggable={false} className="w-6 h-6 shrink-0 object-contain select-none" />
                 <div dir="ltr" className="font-display font-black text-base tracking-wider leading-none" style={{ color: 'var(--text-primary)' }}>
-                  HORUS <span className="text-[#f59e0b]">GG</span>
+                  HORUS <span className="text-[var(--amber-text)]">GG</span>
                 </div>
               </div>
               <p className="leading-relaxed">
@@ -1364,16 +1364,16 @@ export function App() {
                 <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#cdae6e] transition-colors">
                   {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
                 </a>
-                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[#f59e0b] transition-colors">
+                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'الأدوات' : 'Items'}
                 </a>
                 <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors">
                   {lang !== 'en' ? 'فالورانت' : 'VALORANT'}
                 </a>
-                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[#f59e0b] transition-colors">
+                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'البطولات' : 'Tournaments'}
                 </a>
-                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[#f59e0b] transition-colors">
+                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
                 </a>
               </div>
@@ -1383,13 +1383,13 @@ export function App() {
                 {lang !== 'en' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[#f59e0b] transition-colors">
+                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'عن الموقع' : 'About'}
                 </a>
-                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[#f59e0b] transition-colors">
+                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
                 </a>
-                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[#f59e0b] transition-colors">
+                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </a>
                 <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">

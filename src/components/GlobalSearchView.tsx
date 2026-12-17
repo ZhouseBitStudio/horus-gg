@@ -192,8 +192,8 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     labelEn: string;
     icon: React.ReactNode;
   }[] = [
-    { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[#f59e0b]" /> },
-    { key: 'agents', labelAr: 'عملاء فالورانت', labelEn: 'VALORANT Agents', icon: <Crosshair className="w-4 h-4 text-[#9b1c28]" /> },
+    { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[var(--amber-text)]" /> },
+    { key: 'agents', labelAr: 'عملاء فالورانت', labelEn: 'VALORANT Agents', icon: <Crosshair className="w-4 h-4 text-[var(--game-val-text)]" /> },
     { key: 'items', labelAr: 'الأدوات', labelEn: 'Items', icon: <Package className="w-4 h-4 text-amber-400" /> },
     { key: 'creators', labelAr: 'صناع المحتوى', labelEn: 'Content Creators', icon: <Tv className="w-4 h-4 text-emerald-400" /> },
     { key: 'teams', labelAr: 'الفرق', labelEn: 'Teams', icon: <Users className="w-4 h-4 text-violet-400" /> },
@@ -222,7 +222,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
 
       <div className="riot-panel p-4 sm:p-5 space-y-4">
         <h1 className="text-xl sm:text-2xl font-black flex items-center gap-2.5">
-          <Search className="w-5 h-5 text-[#f59e0b]" />
+          <Search className="w-5 h-5 text-[var(--amber-text)]" />
           <span>{lang !== 'en' ? 'نتائج البحث الشامل' : 'Global Search Results'}</span>
         </h1>
         <div className="relative">

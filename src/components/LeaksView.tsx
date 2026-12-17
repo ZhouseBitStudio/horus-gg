@@ -50,9 +50,9 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   };
 
   const statusLabel = {
-    CONFIRMED: { ar: 'مؤكد رسمياً', en: 'Confirmed', color: '#34d399' },
-    DATAMINED: { ar: 'تسريب ملفات', en: 'Datamined', color: '#f59e0b' },
-    RUMOR: { ar: 'إشاعة قوية', en: 'Rumor', color: '#a78bfa' },
+    CONFIRMED: { ar: 'مؤكد رسمياً', en: 'Confirmed', color: 'var(--emerald-text)' },
+    DATAMINED: { ar: 'تسريب ملفات', en: 'Datamined', color: 'var(--amber-text)' },
+    RUMOR: { ar: 'إشاعة قوية', en: 'Rumor', color: 'var(--stat-mpen)' },
   };
 
   return (
@@ -84,7 +84,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
             <button
               key={g.id}
               onClick={() => setGameFilter(g.id as typeof gameFilter)}
-              className="pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer border-b-2 transition-colors"
+              className="pb-1.5 min-h-[40px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer border-b-2 transition-colors"
               style={{
                 borderColor: gameFilter === g.id ? 'var(--text-primary)' : 'transparent',
                 color: gameFilter === g.id ? 'var(--text-primary)' : 'var(--text-secondary)',

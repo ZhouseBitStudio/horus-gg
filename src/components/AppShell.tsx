@@ -268,12 +268,15 @@ export const AppShell: React.FC<AppShellProps> = ({
   }, []);
 
   React.useEffect(() => {
-    if (!showSupportModal && !mobileMenuOpen) return;
+    if (!showSupportModal && !mobileMenuOpen && !showAuthModal) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (showSupportModal) {
           setShowSupportModal(false);
           supportBtnRef.current?.focus();
+        }
+        if (showAuthModal) {
+          setShowAuthModal(false);
         }
         if (mobileMenuOpen) {
           setMobileMenuOpen(false);
@@ -282,7 +285,18 @@ export const AppShell: React.FC<AppShellProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showSupportModal, mobileMenuOpen]);
+  }, [showSupportModal, mobileMenuOpen, showAuthModal]);
+
+  // The drawer and auth/support sheets cover the page; stop the page behind
+  // them from scrolling on touch while they are open.
+  React.useEffect(() => {
+    if (!mobileMenuOpen && !showAuthModal && !showSupportModal) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileMenuOpen, showAuthModal, showSupportModal]);
 
   const supportPhone = '01005130715';
 
@@ -343,7 +357,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       const c = getGameColors(id, theme);
       return { bg: c.accent, text: c.activeText };
     }
-    return theme === 'light' ? { bg: '#8a6d32', text: '#ffffff' } : { bg: '#cdae6e', text: '#090c11' };
+    return theme === 'light' ? { bg: '#8a6d32', text: '#ffffff' } : { bg: '#cdae6e', text: 'var(--on-brand)' };
   };
 
   const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
@@ -1148,7 +1162,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   className="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer shrink-0 transition-colors"
                   style={{
                     backgroundColor: authUser ? 'rgba(34, 197, 94, 0.16)' : 'var(--brand-gold)',
-                    color: authUser ? '#4ade80' : '#090c11',
+                    color: authUser ? 'var(--emerald-text)' : 'var(--on-brand)',
                   }}
                 >
                   {authUser ? (lang !== 'en' ? 'إدارة' : 'Manage') : (lang !== 'en' ? 'دخول / تسجيل' : 'Sign In')}
@@ -1173,7 +1187,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   className="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer shrink-0 transition-colors"
                   style={{
                     backgroundColor: !fabHidden ? 'var(--brand-gold)' : 'var(--bg-muted)',
-                    color: !fabHidden ? '#090c11' : 'var(--text-secondary)',
+                    color: !fabHidden ? 'var(--on-brand)' : 'var(--text-secondary)',
                   }}
                 >
                   {!fabHidden ? (lang !== 'en' ? 'ظاهرة' : 'Visible') : (lang !== 'en' ? 'مخفية' : 'Hidden')}
@@ -1250,7 +1264,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     className="px-3 py-2 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                     style={{
                       backgroundColor: settingsNotifyOn ? 'var(--brand-gold)' : 'var(--bg-muted)',
-                      color: settingsNotifyOn ? '#090c11' : 'var(--text-secondary)',
+                      color: settingsNotifyOn ? 'var(--on-brand)' : 'var(--text-secondary)',
                     }}
                   >
                     {settingsNotifyOn ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
@@ -1473,7 +1487,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     className="py-2 rounded-lg text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: authMode === 'login' ? 'var(--brand-gold)' : 'transparent',
-                      color: authMode === 'login' ? '#090c11' : 'var(--text-secondary)',
+                      color: authMode === 'login' ? 'var(--on-brand)' : 'var(--text-secondary)',
                     }}
                   >
                     {lang !== 'en' ? 'تسجيل الدخول' : 'Sign In'}
@@ -1484,7 +1498,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     className="py-2 rounded-lg text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: authMode === 'register' ? 'var(--brand-gold)' : 'transparent',
-                      color: authMode === 'register' ? '#090c11' : 'var(--text-secondary)',
+                      color: authMode === 'register' ? 'var(--on-brand)' : 'var(--text-secondary)',
                     }}
                   >
                     {lang !== 'en' ? 'حساب جديد' : 'Create Account'}
@@ -1555,7 +1569,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   type="submit"
                   disabled={authBusy}
                   className="w-full py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition-opacity disabled:opacity-60"
-                  style={{ backgroundColor: 'var(--brand-gold)', color: '#090c11' }}
+                  style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
                 >
                   {authBusy
                     ? (lang !== 'en' ? 'جاري التنفيذ...' : 'Please wait...')

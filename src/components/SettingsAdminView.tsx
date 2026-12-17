@@ -173,7 +173,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                 type="button"
                 onClick={onOpenAuth}
                 className="px-4 py-2 rounded-lg text-xs font-extrabold cursor-pointer shrink-0"
-                style={{ backgroundColor: 'var(--brand-gold)', color: '#090c11' }}
+                style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
               >
                 {isAr ? 'تسجيل الدخول' : 'Sign In'}
               </button>
@@ -229,7 +229,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               className="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer"
               style={{
                 backgroundColor: !fabHidden ? 'var(--brand-gold)' : 'var(--bg-muted)',
-                color: !fabHidden ? '#090c11' : 'var(--text-secondary)',
+                color: !fabHidden ? 'var(--on-brand)' : 'var(--text-secondary)',
               }}
             >
               {!fabHidden ? (isAr ? 'ظاهرة' : 'Visible') : (isAr ? 'مخفية' : 'Hidden')}
@@ -286,7 +286,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               className="px-3.5 py-2 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
               style={{
                 backgroundColor: notifyOn ? 'var(--brand-gold)' : 'var(--bg-muted)',
-                color: notifyOn ? '#090c11' : 'var(--text-secondary)',
+                color: notifyOn ? 'var(--on-brand)' : 'var(--text-secondary)',
               }}
             >
               {notifyOn ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
@@ -318,7 +318,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               type="button"
               onClick={() => setAdminExpanded((v) => !v)}
               className="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer"
-              style={{ backgroundColor: adminExpanded ? 'var(--bg-base)' : 'var(--brand-gold)', color: adminExpanded ? 'var(--text-primary)' : '#090c11' }}
+              style={{ backgroundColor: adminExpanded ? 'var(--bg-base)' : 'var(--brand-gold)', color: adminExpanded ? 'var(--text-primary)' : 'var(--on-brand)' }}
             >
               {adminExpanded ? (isAr ? 'إخفاء' : 'Hide') : (isAr ? 'فتح الإدارة' : 'Open Admin')}
             </button>
@@ -338,7 +338,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                     className="px-3.5 py-2 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
                     style={{
                       backgroundColor: adminTab === t.id ? 'var(--brand-gold)' : 'var(--bg-base)',
-                      color: adminTab === t.id ? '#090c11' : 'var(--text-secondary)',
+                      color: adminTab === t.id ? 'var(--on-brand)' : 'var(--text-secondary)',
                     }}
                   >
                     {t.icon}
@@ -516,7 +516,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                 <input value={cTiktok} onChange={(e) => setCTiktok(e.target.value)} placeholder="TikTok URL" dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
                 <input value={cFacebook} onChange={(e) => setCFacebook(e.target.value)} placeholder="Facebook URL" dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
                 <input value={cBio} onChange={(e) => setCBio(e.target.value)} placeholder={isAr ? 'نبذة مختصرة' : 'Short bio'} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <button type="submit" disabled={adminBusy} className="sm:col-span-2 lg:col-span-3 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer" style={{ backgroundColor: 'var(--brand-gold)', color: '#090c11' }}>
+                <button type="submit" disabled={adminBusy} className="sm:col-span-2 lg:col-span-3 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer" style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}>
                   {isAr ? 'إضافة الستريمر للموقع' : 'Publish Streamer to Site'}
                 </button>
               </form>

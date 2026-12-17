@@ -19,8 +19,41 @@
   --game-lol: #c8aa6b;
   --game-val: #d92638;
   --game-wr: #10c5b5;
+  /* Text-safe variants of the game accents (AA on dark surfaces). */
+  --game-lol-text: #d6b877;
+  --game-val-text: #ff6b78;
+  --game-wr-text: #38bdf8;
   --live: #d92638;
   --on-live: #ffffff;
+  /* Text color on filled gold/brand buttons. */
+  --on-brand: #090c11;
+  /* Text-safe accents used on themed surfaces (light theme darkens them). */
+  --amber-text: #f59e0b;
+  --gold-text: #cdae6e;
+  --emerald-text: #34d399;
+  --green-text: #4ade80;
+  --red-text: #f87171;
+  /* Item tooltip stat/damage colors. */
+  --stat-ap: #c084fc;
+  --stat-mpen: #a78bfa;
+  --stat-mr: #0284c7;
+  --stat-ad: #fb923c;
+  --stat-arpen: #f97316;
+  --stat-as: #fbbf24;
+  --stat-crit: #f87171;
+  --stat-hp: #4ade80;
+  --stat-manaregen: #7dd3fc;
+  --stat-mana: #60a5fa;
+  --stat-armor: #facc15;
+  --stat-haste: #2dd4bf;
+  --stat-ms: #a3e635;
+  --stat-lifesteal: #fb7185;
+  --stat-tenacity: #94a3b8;
+  --stat-heal: #34d399;
+  --stat-gold: #fcd34d;
+  --stat-true: #f8fafc;
+  --stat-default: #e2e8f0;
+  --stat-shield: #93c5fd;
   --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -72,8 +105,37 @@
   --game-lol: #8a5000;
   --game-val: #b42332;
   --game-wr: #006c80;
+  --game-lol-text: #8a5000;
+  --game-val-text: #8f1926;
+  --game-wr-text: #075985;
   --live: #b42332;
   --on-live: #ffffff;
+  --on-brand: #ffffff;
+  --amber-text: #92400e;
+  --gold-text: #8a5000;
+  --emerald-text: #047857;
+  --green-text: #15803d;
+  --red-text: #b91c1c;
+  --stat-ap: #7e22ce;
+  --stat-mpen: #6d28d9;
+  --stat-mr: #0369a1;
+  --stat-ad: #b45309;
+  --stat-arpen: #c2410c;
+  --stat-as: #a16207;
+  --stat-crit: #b91c1c;
+  --stat-hp: #15803d;
+  --stat-manaregen: #0369a1;
+  --stat-mana: #1d4ed8;
+  --stat-armor: #a16207;
+  --stat-haste: #0f766e;
+  --stat-ms: #4d7c0f;
+  --stat-lifesteal: #be123c;
+  --stat-tenacity: #475569;
+  --stat-heal: #047857;
+  --stat-gold: #a16207;
+  --stat-true: #0f172a;
+  --stat-default: #334155;
+  --stat-shield: #1d4ed8;
   --panel-shadow: none;
 }
 
@@ -202,6 +264,16 @@ h3, h4 {
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
   border-radius: 6px;
+}
+
+/* Compact horizontal tab/filter strips stay comfortable to tap on phones. */
+@media (max-width: 639px) {
+  [data-horus-drag-row] button,
+  [data-horus-drag-row] a[href] {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 .app-bottom-nav {

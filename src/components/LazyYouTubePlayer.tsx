@@ -7,6 +7,8 @@ interface LazyYouTubePlayerProps {
   title: string;
   badgeText: string;
   accentColor?: string;
+  /** Theme-aware text color for the badge; falls back to accentColor. */
+  accentTextColor?: string;
   lang: Lang;
 }
 
@@ -42,6 +44,20 @@ function formatTime(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
 }
 
+// Pick black or white label text for a filled button so the accent always
+// keeps a readable contrast (e.g. dark Valorant red needs white text).
+function readableTextOn(hex: string): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return '#010a13';
+  const n = parseInt(m[1], 16);
+  const channel = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const lum = 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
+  return lum > 0.18 ? '#010a13' : '#ffffff';
+}
+
 function loadYouTubeIframeAPI(): Promise<void> {
   if (window.YT?.Player) return Promise.resolve();
 
@@ -72,6 +88,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
   title,
   badgeText,
   accentColor = '#0284c7',
+  accentTextColor,
   lang,
 }) => {
   const storageKey = `horus_yt_pos_${videoId}`;
@@ -161,17 +178,24 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
       style={{
         backgroundColor: 'var(--bg-muted)',
         borderColor: 'var(--border-subtle)',
+        color: 'var(--text-primary)',
       }}
     >
       <div className="flex items-center gap-2 flex-wrap justify-center">
         <span
           className="px-3 py-1 rounded-full text-[11px] font-extrabold"
-          style={{ backgroundColor: `${accentColor}20`, color: accentColor }}
+          style={{ backgroundColor: `${accentColor}20`, color: accentTextColor || accentColor }}
         >
           {badgeText}
         </span>
         {savedSeconds > 0 && (
-          <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">
+          <span
+            className="px-2.5 py-1 rounded-full text-[11px] font-bold"
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--emerald-text) 15%, transparent)',
+              color: 'var(--emerald-text)',
+            }}
+          >
             {lang !== 'en'
               ? `متوقف عند ${formatTime(savedSeconds)}`
               : `Paused at ${formatTime(savedSeconds)}`}
@@ -191,7 +215,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
             setLoaded(true);
           }}
           className="px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer shadow-md hover:scale-105 transition-transform"
-          style={{ backgroundColor: accentColor, color: '#010a13' }}
+          style={{ backgroundColor: accentColor, color: readableTextOn(accentColor) }}
         >
           <Play className="w-4 h-4 fill-current" />
           <span>
