@@ -2385,7 +2385,7 @@ const CSP_POLICY = [
   "img-src 'self' data: https://ddragon.leagueoflegends.com https://media.valorant-api.com https://valorant-api.com https://owcdn.net https://cmsassets.rgpub.io https://game.gtimg.cn https://static-cdn.jtvnw.net https://static.lolesports.com https://am-a.akamaihd.net https://i.ytimg.com https://yt3.googleusercontent.com https://wildrift.leagueoflegends.com https://cdn.sanity.io https://cdn.grid.gg https://cdn.pandascore.co https://files.kick.com",
   "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
   // Official champion ability previews stream from Riot's CDN.
-  "media-src 'self' https://d28xe8vt774jo5.cloudfront.net",
+  "media-src 'self' https://lol.dyn.riotcdn.net",
   "connect-src 'self' https://ddragon.leagueoflegends.com https://valorant-api.com https://cloudflareinsights.com",
   "frame-ancestors 'none'",
   "form-action 'self'",

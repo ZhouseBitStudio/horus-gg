@@ -76,9 +76,10 @@ interface AbilityMeta {
 }
 
 // Riot publishes an ability preview clip per champion ability on its CDN, the
-// same clips the official champion page plays. We only link them (never
-// download): https://d28xe8vt774jo5.cloudfront.net/champion-abilities/
-const ABILITY_VIDEO_BASE = 'https://d28xe8vt774jo5.cloudfront.net/champion-abilities';
+// same clips the official champion page plays. We only link/stream them (never
+// download). This is the CDN the current official champion pages use; it also
+// carries the newest champions (e.g. Locke).
+const ABILITY_VIDEO_BASE = 'https://lol.dyn.riotcdn.net/x/videos/champion-abilities';
 
 function officialAbilityVideo(championKey: string, slot: string): string | undefined {
   const key = String(championKey || '').trim();
