@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "b48f77ad267bffc7d948821f42dd94698bb0d8b3",
+  "generatedFromCommit": "1d4e574f4e94dda7d2485c6014568fe7348b8641",
   "counts": {
     "dataFiles": 33,
     "tournaments": 70,
@@ -26,7 +26,7 @@
     "smokeRoutes": 19,
     "publicFiles": 725,
     "publicImages": 719,
-    "dataExternalLinks": 2018
+    "dataExternalLinks": 2161
   },
   "exports": {
     "tournamentsData": {
@@ -130,7 +130,7 @@
     "src/data/valorantData.ts": "1d70344bc9ec8ed52d8631569a447863d8fdd69e0e5f23da3addc3fb2396f037",
     "src/data/videoGuidesData.ts": "d38b2e194d6fd0d82c1d46efe79a00d9a0ee8615889fdbed44d323afccf40b75",
     "src/data/wildRiftAbilities.ts": "17a98548fd1eab7753fe748ec10e64cbb00708c172a7e33d58e44d528e13b1aa",
-    "src/data/wildRiftAbilityVideos.ts": "94696001c6de41fcbb3999b28aaf57feba74b795b16ea9a08a703444a93d40c6",
+    "src/data/wildRiftAbilityVideos.ts": "6a51754970ce445e411cfaba115a52a51f591af7802ae21d14ff1cc5c806acfc",
     "src/data/wildRiftAllItems.ts": "61b69a391c0d9c2e35cd46515148e4e823f99c99ca7fcb3f7b34bba4feedf683",
     "src/data/wildRiftImages.ts": "4d7142c3644d4045329352c1558f77b0722e2a7ace7e20b4ddb81f390370c786",
     "src/data/wildRiftItems.ts": "9d834bc2111b46c3dd1f16c0f41472bb9a36a46413fe7429422353096717e008",

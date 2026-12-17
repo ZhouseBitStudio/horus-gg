@@ -92,7 +92,12 @@ function officialAbilityVideo(championKey: string, slot: string): string | undef
 // Some champions have no clip for a given slot (the CDN answers 403), so the
 // button is only shown after the video metadata actually loads. The clip is
 // streamed from Riot's CDN into an inline player; nothing is downloaded here.
-const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string }> = ({ url, lang, color }) => {
+const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string; request?: number }> = ({
+  url,
+  lang,
+  color,
+  request = 0,
+}) => {
   const [available, setAvailable] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -121,6 +126,12 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string }> = ({ ur
       if (video) video.src = '';
     };
   }, [url]);
+  // Clicking the ability icon bumps `request`: open the player as soon as the
+  // clip is known to exist. Closing it by hand is respected (the effect only
+  // reruns when the request or availability changes).
+  useEffect(() => {
+    if (request > 0 && available) setOpen(true);
+  }, [request, available]);
   if (!available) return null;
   return (
     <div className="space-y-2">
@@ -629,6 +640,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   // Without this, the previous champion's selected slot carried over.
   useEffect(() => {
     setSelectedAbilityIdx(0);
+    setVideoRequest(0);
   }, [activeChamp?.id]);
   const scrollBeforeChampRef = useRef<number>(0);
   const prevActiveChampRef = useRef<DDragonChampionSummary | null>(activeChamp);
@@ -722,6 +734,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     };
   }, [activeChamp, selectedSkinNum, game]);
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
+  // Bumped when the visitor clicks an ability icon: the preview video opens and
+  // starts by itself instead of waiting for a second click on "فيديو رسمي".
+  const [videoRequest, setVideoRequest] = useState<number>(0);
   const [expandedPrimaryRunes, setExpandedPrimaryRunes] = useState<boolean>(false);
   const [expandedSecondaryRunes, setExpandedSecondaryRunes] = useState<boolean>(false);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore'>('kit');
@@ -1464,7 +1479,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               return (
                                 <button
                                   key={ab.key}
-                                  onClick={() => setSelectedAbilityIdx(idx)}
+                                  onClick={() => {
+                                    setSelectedAbilityIdx(idx);
+                                    setVideoRequest((n) => n + 1);
+                                  }}
                                   className={`relative p-1 rounded-xl transition-all cursor-pointer ${
                                     active ? 'scale-105 ring-2' : 'opacity-65 hover:opacity-100'
                                   }`}
@@ -1502,7 +1520,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 </div>
                               </div>
                               {activeAbility.videoUrl && (
-                                <AbilityVideo url={activeAbility.videoUrl} lang={lang} color={accentText} />
+                                <AbilityVideo url={activeAbility.videoUrl} lang={lang} color={accentText} request={videoRequest} />
                               )}
                               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                                 {lang !== 'en'
