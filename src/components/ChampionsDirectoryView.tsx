@@ -36,6 +36,7 @@ import { WILD_RIFT_PROFILES } from '../data/wildRiftAbilities';
 import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList, getWildRiftCombos } from '../data/wildRiftItems';
 import { getAllRunesCatalog, getRuneDesc, getRuneIcon, getRuneNameAr, getRuneTreeInfo } from '../data/runeIcons';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
+import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import { getChampionTricks } from '../data/championTricksData';
 import { getChampionLoreProfile } from '../data/championLoreData';
@@ -96,20 +97,28 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string }> = ({ ur
   const [open, setOpen] = useState(false);
   useEffect(() => {
     let alive = true;
+    let attempt = 0;
+    let video: HTMLVideoElement | null = null;
     setAvailable(false);
     setOpen(false);
-    const video = document.createElement('video');
-    video.preload = 'metadata';
-    video.onloadedmetadata = () => {
-      if (alive) setAvailable(true);
+    // A slow CDN response once hid a clip that exists, so retry once on error.
+    const tryLoad = () => {
+      if (!alive) return;
+      video = document.createElement('video');
+      video.preload = 'metadata';
+      video.onloadedmetadata = () => {
+        if (alive) setAvailable(true);
+      };
+      video.onerror = () => {
+        if (!alive) return;
+        if (++attempt < 2) window.setTimeout(tryLoad, 1500);
+      };
+      video.src = url;
     };
-    video.onerror = () => {
-      if (alive) setAvailable(false);
-    };
-    video.src = url;
+    tryLoad();
     return () => {
       alive = false;
-      video.src = '';
+      if (video) video.src = '';
     };
   }, [url]);
   if (!available) return null;
@@ -256,7 +265,8 @@ function buildAbilitiesForChamp(
       icon: wrSkillBySlot.get('P')?.icon || getDDragonPassiveIcon(version, detail.passive.image.full),
       cd: 'Passive',
       cost: '',
-      videoUrl: game === 'lol-pc' ? officialAbilityVideo(detail.key, 'P') : undefined,
+      videoUrl:
+        game === 'lol-pc' ? officialAbilityVideo(detail.key, 'P') : getWildRiftAbilityVideo(champId, 'P'),
     },
     ...detail.spells.map((sp, i) => {
       // Wild Rift numbers its kit 1 / 2 / 3 / 4, never "Ult".
@@ -275,8 +285,12 @@ function buildAbilitiesForChamp(
         // never present them as Wild Rift numbers.
         cd: wrSk ? '' : `${sp.cooldownBurn}s`,
         cost: wrSk || sp.costBurn === '0' ? '' : sp.costBurn,
-        // Wild Rift abilities differ from the PC kit, so only link PC videos.
-        videoUrl: game === 'lol-pc' ? officialAbilityVideo(detail.key, ['Q', 'W', 'E', 'R'][i]) : undefined,
+        // Wild Rift has its own kit and its own preview clips, so each game uses
+        // its own source.
+        videoUrl:
+          game === 'lol-pc'
+            ? officialAbilityVideo(detail.key, ['Q', 'W', 'E', 'R'][i])
+            : getWildRiftAbilityVideo(champId, slotKey),
       };
     }),
   ];
@@ -611,6 +625,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return null;
   });
   const [champReturnTab, setChampReturnTab] = useState<'all' | 'builds'>('all');
+  // Every champion page opens on the passive, like the official client page.
+  // Without this, the previous champion's selected slot carried over.
+  useEffect(() => {
+    setSelectedAbilityIdx(0);
+  }, [activeChamp?.id]);
   const scrollBeforeChampRef = useRef<number>(0);
   const prevActiveChampRef = useRef<DDragonChampionSummary | null>(activeChamp);
 
