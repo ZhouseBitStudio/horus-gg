@@ -3,6 +3,8 @@ export interface RuneterraRegionMeta {
   nameAr: string;
   nameEn: string;
   color: string;
+  /** Official region splash art from the League of Legends Universe site. */
+  imageUrl?: string;
   descAr: string;
   descEn: string;
 }
@@ -10,6 +12,7 @@ export interface RuneterraRegionMeta {
 export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   ionia: {
     id: 'ionia',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/bltcea170f820e544c5/60ee0e19a471a34acb2c1f66/ionia-01.jpg',
     nameAr: 'أيونيا (Ionia)',
     nameEn: 'Ionia',
     color: '#ec4899',
@@ -18,6 +21,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   demacia: {
     id: 'demacia',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/bltd170f10ccce6ba7e/614cc12077d06a0c9835f862/demacia_splash.jpeg',
     nameAr: 'ديماسيا (Demacia)',
     nameEn: 'Demacia',
     color: '#facc15',
@@ -26,6 +30,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   noxus: {
     id: 'noxus',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt9d0c487b98ba6b42/60ee0ffb975ffd4ff25ec2f5/noxus_splash.jpg',
     nameAr: 'نوكسوس (Noxus)',
     nameEn: 'Noxus',
     color: '#ef4444',
@@ -34,6 +39,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   freljord: {
     id: 'freljord',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/bltc15ba510f02e7e45/60ee0d9185b042284396138b/freljord_splash.jpg',
     nameAr: 'فريليورد (Freljord)',
     nameEn: 'Freljord',
     color: '#0284c7',
@@ -42,6 +48,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   piltover: {
     id: 'piltover',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt5c307209ccbe2470/60ee10d06610ed4d42bc222e/piltover_splash.jpg',
     nameAr: 'بيلتوفر (Piltover)',
     nameEn: 'Piltover',
     color: '#fbbf24',
@@ -50,6 +57,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   zaun: {
     id: 'zaun',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt3d038a51072c6d5a/614cc18164c8007a9bdec0e2/zaun_splash.jpeg',
     nameAr: 'زون (Zaun)',
     nameEn: 'Zaun',
     color: '#10b981',
@@ -58,6 +66,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   shurima: {
     id: 'shurima',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt5924e500520eabd9/60ee11fb94d70a1ef3123825/shurima_splash.jpg',
     nameAr: 'شوريما (Shurima)',
     nameEn: 'Shurima',
     color: '#d97706',
@@ -66,6 +75,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   void: {
     id: 'void',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt4754fc6a91233824/60ee139d5397524ead38918f/void-an-unknowable-power.jpg',
     nameAr: 'الفراغ (The Void)',
     nameEn: 'The Void',
     color: '#a855f7',
@@ -74,6 +84,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   shadowisles: {
     id: 'shadowisles',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/bltd9cec6dc7ca0fc48/60ee11d22f7fa122fd574a11/shadow-isles_splash.jpg',
     nameAr: 'جزر الظلال (Shadow Isles)',
     nameEn: 'Shadow Isles',
     color: '#14b8a6',
@@ -82,6 +93,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   bilgewater: {
     id: 'bilgewater',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt8efd86a20a7fc6ca/60ee0bd126ed9249f5484b8c/bilgewater_splash.jpg',
     nameAr: 'بيلج ووتر (Bilgewater)',
     nameEn: 'Bilgewater',
     color: '#f97316',
@@ -90,6 +102,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   targon: {
     id: 'targon',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt1ab39bfee4a3057d/60ee0f894fba2021cde587f6/mount-targon_splash.jpg',
     nameAr: 'جبل تارغون (Mount Targon)',
     nameEn: 'Mount Targon',
     color: '#818cf8',
@@ -98,6 +111,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   ixtal: {
     id: 'ixtal',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt9a01601bbdff5c4a/60ee0e385fbfcb5e848229a5/ixtal_splash.jpg',
     nameAr: 'إيكستال (Ixtal)',
     nameEn: 'Ixtal',
     color: '#22c55e',
@@ -106,6 +120,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   bandle: {
     id: 'bandle',
+    imageUrl: 'https://images.contentstack.io/v3/assets/blt187521ff0727be24/blt57ea8bb74f8733f3/60ee0b95bc44fe5b48ba2a02/bandle-city_splash.jpg',
     nameAr: 'باندل سيتي (Bandle City)',
     nameEn: 'Bandle City',
     color: '#f472b6',

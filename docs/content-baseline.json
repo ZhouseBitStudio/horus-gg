@@ -1,7 +1,7 @@
 {
-  "generatedFromCommit": "1d4e574f4e94dda7d2485c6014568fe7348b8641",
+  "generatedFromCommit": "8833be9a6e70bc6efc0211cbe402555ac3a9ff3d",
   "counts": {
-    "dataFiles": 33,
+    "dataFiles": 34,
     "tournaments": 70,
     "championsLoL": 173,
     "championsWildRift": 143,
@@ -26,7 +26,7 @@
     "smokeRoutes": 19,
     "publicFiles": 725,
     "publicImages": 719,
-    "dataExternalLinks": 2161
+    "dataExternalLinks": 2174
   },
   "exports": {
     "tournamentsData": {
@@ -106,7 +106,7 @@
     "src/data/buildsData.ts": "c66046a6c1a326ebb9d0840a4fe41894363d6a96ec52786d1a35d0bbfb005a34",
     "src/data/cdn.ts": "c044df4f997ea06594fc01487868f86a8793ae145d301f53e1d1389aac5709b1",
     "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
-    "src/data/championLoreData.ts": "965559b04fd5a267b2c2a23f1dcf406143811070d66a72e40539ffd9547fbada",
+    "src/data/championLoreData.ts": "b3fc924e413d0d225b5ab97a41c28511de2e78ce89e5819cbd3e2518d68df5d7",
     "src/data/championStatsData.ts": "3e4c1e55152f07e966eeb441086a647337d22ea7488143c62c731c5f934f4bdd",
     "src/data/championTricksData.ts": "dfd79109bee80e5cf59553e01de4d74157dc4e4cc6c1d4f1774b499d567806ea",
     "src/data/championTricksExtra.ts": "8f5e1f400db26d24673b948fa656ab8f975a6cba6e6c9dafd671f5c4fe4dda97",
@@ -122,6 +122,7 @@
     "src/data/lolPcControlTricks.ts": "e6f08c42ea18616c48c537f45e60739a83b142672fb3a44eecad33964f6d6639",
     "src/data/patchHistoryData.ts": "44fbc44b8f685aa52b7287180557f2d2258e25f9a2f37ec0a4ef308e8b8ae709",
     "src/data/runeIcons.ts": "82d21e0da49c21138b66a4b28cf10411e199364b53b43e5e9c32b88bee24845b",
+    "src/data/runeterraTimeline.ts": "c8ef49cc69dbe1f7d3b6e0e7d55973d9195a936b2b87ca7223378f165628d8d7",
     "src/data/spellsData.ts": "3f110b735aa42e2b971c2b5ad064269001f68a4b591baa4bc5987b3b3236a040",
     "src/data/teamAccents.ts": "7359dd76fdf3ed088c95f210e73d7bcda6a6d1fd096fc41e7840016f96b95566",
     "src/data/teamCrests.ts": "66870fd84b2571b370f5f1bd55a6501dc925c82e21fa89b3c4f051b78d6cb69a",

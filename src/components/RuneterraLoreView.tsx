@@ -1,14 +1,16 @@
-import React, { useMemo, useState } from 'react';
-import { BookOpen, ChevronDown, Compass, Globe2, MapPin, Sparkles, Swords, Users } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BookOpen, ChevronDown, Compass, Globe2, Loader2, MapPin, Sparkles, Swords, Users } from 'lucide-react';
 import { getChampIcon, getChampSplash } from '../data/cdn';
 import { RUNETERRA_REGIONS, getChampionLoreProfile } from '../data/championLoreData';
+import { RUNETERRA_TIMELINE } from '../data/runeterraTimeline';
 import { CHAMPION_LORE_VIDEOS } from '../data/videoGuidesData';
-import type { DDragonChampionSummary } from '../services/riotApi';
+import { fetchChampionDetail, type DDragonChampionSummary } from '../services/riotApi';
 import type { Lang } from '../types';
 
 interface RuneterraLoreViewProps {
   lang: Lang;
   allChampions: DDragonChampionSummary[];
+  liveVersion: string;
 }
 
 // Approximate positions on a stylized map of Runeterra. The map is a visual
@@ -46,82 +48,17 @@ const REGION_ORDER = [
   'runeterra',
 ];
 
-// Broad strokes of the Runeterra story, from the earliest known ages to the
-// present day. Kept short and plain so a beginner can follow the arc.
-const TIMELINE: { eraAr: string; eraEn: string; titleAr: string; titleEn: string; textAr: string; textEn: string }[] = [
-  {
-    eraAr: 'ما قبل التاريخ',
-    eraEn: 'Prehistory',
-    titleAr: 'عصر هيليا والأبراج',
-    titleEn: 'The Age of Helia',
-    textAr: 'كانت رونتيرا بتتحكم من خلال أبراج المعرفة، وأقواها هيليا. انهيارها ساب وراه قوى سحرية هائلة اتوزعت على العالم.',
-    textEn: 'Runeterra was once guided by great knowledge towers, chief among them Helia. Its fall scattered immense magical power across the world.',
-  },
-  {
-    eraAr: 'قديمًا',
-    eraEn: 'Ancient era',
-    titleAr: 'إمبراطورية شوريما',
-    titleEn: 'The Shuriman Empire',
-    textAr: 'شوريما بقت إمبراطورية عظيمة بفضل قرص الشمس اللي رفع محاربين للسماء كـ Ascended (صاعدين). خيانة زيراث لـ أزير حرقت الإمبراطورية ودفنتها في الرمال.',
-    textEn: 'Shurima rose as a great empire through the Sun Disc, which Ascended its warriors. Xerath\'s betrayal of Azir burned the empire into the sands.',
-  },
-  {
-    eraAr: 'قديمًا',
-    eraEn: 'Ancient era',
-    titleAr: 'الداركين وحروبهم',
-    titleEn: 'The Darkin Wars',
-    textAr: 'محاربون صاعدون اتلوثوا بالفراغ وحربوا العالم. اتسجنوا في أسلحة سحرية، ومنهم Aatrox و Rhaast (Kayn) و Varus.',
-    textEn: 'Ascended warriors corrupted by the Void warred on the world and were sealed inside living weapons: Aatrox, Rhaast (Kayn), Varus and more.',
-  },
-  {
-    eraAr: 'قديمًا',
-    eraEn: 'Ancient era',
-    titleAr: 'إيكاثيا تفتح الفراغ',
-    titleEn: 'Icathia Opens the Void',
-    textAr: 'إيكاثيا استخدمت سحر الفراغ ضد شوريما، فاتفتحت بوابات الـ Void اللي لسه بتهدد العالم، وده أصل Kassadin و Kai\'Sa و Malzahar.',
-    textEn: 'Icathia unleashed the Void against Shurima, opening rifts that still threaten the world and shaping Kassadin, Kai\'Sa and Malzahar.',
-  },
-  {
-    eraAr: 'بعد سقوط الأبراج',
-    eraEn: 'After the towers',
-    titleAr: 'حروب الرون (Rune Wars)',
-    titleEn: 'The Rune Wars',
-    textAr: 'الصراع على رونات سحرية قوية كاد يدمّر رونتيرا. بعدها ظهرت مملكة ديماسيا الحصينة وإمبراطورية نوكسوس الطموحة.',
-    textEn: 'Wars over powerful World Runes nearly destroyed Runeterra, and afterwards fortified Demacia and expansionist Noxus rose.',
-  },
-  {
-    eraAr: 'قريب',
-    eraEn: 'Recent history',
-    titleAr: 'كارثة الروينيشن (The Ruination)',
-    titleEn: 'The Ruination',
-    textAr: 'الملك Viego حاول يرجع زوجته Isolde للحياة، فانفجر الضباب الأسود اللي حوّل جزر بليس إلى جزر الظلال.',
-    textEn: 'King Viego tried to resurrect Isolde, unleashing the Black Mist that turned the Blessed Isles into the Shadow Isles.',
-  },
-  {
-    eraAr: 'قريب',
-    eraEn: 'Recent history',
-    titleAr: 'نهضة بيلتوفر وزون',
-    titleEn: 'The Rise of Piltover & Zaun',
-    textAr: 'التقدم الصناعي والـ Hextech بنى مدينة بيلتوفر فوق، وزون تحت الأرض، وده اللي جاب Jinx و Vi و Jayce و Viktor.',
-    textEn: 'Industry and Hextech built Piltover above and Zaun below, the world of Jinx, Vi, Jayce and Viktor.',
-  },
-  {
-    eraAr: 'الحاضر',
-    eraEn: 'Present day',
-    titleAr: 'صراع النفوذ',
-    titleEn: 'A World of Conflict',
-    textAr: 'دلوقتي العالم منقسم بين قوى كبرى: ديماسيا، نوكسوس، أيونيا، شوريما، والفراغ اللي بيترصد. وكل بطل ليه حكايته جوه الصراع ده.',
-    textEn: 'Today the world stands between great powers - Demacia, Noxus, Ionia, Shurima - and the watching Void, with every champion part of the struggle.',
-  },
-];
-
 const shortRegionName = (nameAr: string): string => nameAr.replace(/\s*\([^)]*\)\s*$/, '').trim();
 
-export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allChampions }) => {
+export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allChampions, liveVersion }) => {
   const ar = lang !== 'en';
   const [activeRegion, setActiveRegion] = useState<string>('ionia');
   const [activeChampId, setActiveChampId] = useState<string | null>(null);
   const [openEra, setOpenEra] = useState<number>(0);
+  // Full official champion biography, fetched from Riot's Data Dragon when a
+  // champion is opened, and cached per language so switching is instant.
+  const loreCache = useRef<Record<string, string>>({});
+  const [fullLore, setFullLore] = useState<{ id: string; loading: boolean; text?: string } | null>(null);
 
   // Group every champion by its lore region (the same mapping the champion
   // pages use, so the story stays consistent across the site).
@@ -151,6 +88,30 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     const found = allChampions.find((c) => c.id.toLowerCase() === id.toLowerCase());
     return found ? found.name : id;
   };
+
+  useEffect(() => {
+    if (!activeChampId) {
+      setFullLore(null);
+      return;
+    }
+    const cacheKey = `${lang}:${activeChampId}`;
+    const cached = loreCache.current[cacheKey];
+    if (cached) {
+      setFullLore({ id: activeChampId, loading: false, text: cached });
+      return;
+    }
+    let alive = true;
+    setFullLore({ id: activeChampId, loading: true });
+    fetchChampionDetail(liveVersion, activeChampId, lang).then((detail) => {
+      if (!alive) return;
+      const text = detail?.lore || '';
+      if (text) loreCache.current[cacheKey] = text;
+      setFullLore({ id: activeChampId, loading: false, text });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [activeChampId, lang, liveVersion]);
 
   return (
     <div className="page-wrap py-8 sm:py-10 page-stack">
@@ -292,6 +253,27 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {ar ? activeProfile.summaryAr : activeProfile.summaryEn}
               </p>
+              {fullLore && fullLore.id === activeChamp.id && (
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-black" style={{ color: 'var(--brand-gold)' }}>
+                    {ar ? 'القصة الكاملة من Riot' : 'Full lore from Riot'}
+                  </div>
+                  {fullLore.loading ? (
+                    <div className="flex items-center gap-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                      {ar ? 'جاري تحميل القصة...' : 'Loading the story...'}
+                    </div>
+                  ) : fullLore.text ? (
+                    <div className="max-h-64 overflow-y-auto rounded-lg border p-2.5 text-[11px] leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                      {fullLore.text}
+                    </div>
+                  ) : (
+                    <p className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      {ar ? 'تعذّر تحميل القصة دلوقتي، جرّب تاني.' : 'Could not load the story right now, try again.'}
+                    </p>
+                  )}
+                </div>
+              )}
               {(activeProfile.allies.length > 0 || activeProfile.rivals.length > 0) && (
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -351,6 +333,60 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
         </section>
       )}
 
+      {/* Worlds gallery: official Riot region art */}
+      <section className="space-y-3">
+        <div className="flex items-center gap-2">
+          <Globe2 className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
+          <h2 className="text-lg font-black">{ar ? 'صور العوالم' : 'Worlds Gallery'}</h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {REGION_ORDER.filter((key) => RUNETERRA_REGIONS[key]?.imageUrl).map((key) => {
+            const meta = RUNETERRA_REGIONS[key];
+            const count = championsByRegion[key]?.length || 0;
+            const active = key === activeRegion;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setActiveRegion(key);
+                  setActiveChampId(null);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="group relative h-36 sm:h-44 rounded-2xl overflow-hidden border text-start cursor-pointer"
+                style={{ borderColor: active ? meta.color : 'var(--border-subtle)' }}
+              >
+                <img
+                  src={meta.imageUrl}
+                  alt={ar ? shortRegionName(meta.nameAr) : meta.nameEn}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+                />
+                <span
+                  className="absolute inset-0"
+                  style={{ background: 'linear-gradient(180deg, transparent 25%, rgba(5,8,13,0.92) 100%)' }}
+                />
+                <span className="absolute inset-x-0 bottom-0 p-3 flex items-end justify-between gap-2">
+                  <span className="min-w-0">
+                    <span className="block text-sm font-black text-white truncate">
+                      {ar ? shortRegionName(meta.nameAr) : meta.nameEn}
+                    </span>
+                    <span className="block text-[10px] font-bold" style={{ color: meta.color }}>
+                      {ar ? `${count} بطل` : `${count} champions`}
+                    </span>
+                  </span>
+                  {active && <Sparkles className="w-4 h-4 shrink-0" style={{ color: meta.color }} />}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+          {ar ? 'صور المناطق الرسمية من موقع Universe الرسمي بتاع Riot Games.' : 'Official region art from Riot Games’ Universe site.'}
+        </p>
+      </section>
+
       {/* Timeline */}
       <section className="riot-panel p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
@@ -358,10 +394,11 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           <h2 className="text-lg font-black">{ar ? 'الخط الزمني للقصة' : 'The Story Timeline'}</h2>
         </div>
         <div className="space-y-2">
-          {TIMELINE.map((ev, i) => {
+          {RUNETERRA_TIMELINE.map((ev, i) => {
             const open = openEra === i;
+            const details = ar ? ev.detailsAr : ev.detailsEn;
             return (
-              <div key={i} className="rounded-xl border overflow-hidden" style={{ borderColor: open ? 'var(--border-strong)' : 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+              <div key={ev.id} className="rounded-xl border overflow-hidden" style={{ borderColor: open ? 'var(--border-strong)' : 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
                 <button type="button" onClick={() => setOpenEra(open ? -1 : i)} aria-expanded={open} className="w-full flex items-center justify-between gap-3 px-4 py-3 text-start cursor-pointer">
                   <span className="flex items-center gap-2.5 min-w-0">
                     <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: 'var(--brand-gold)' }} />
@@ -373,9 +410,18 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
                 </button>
                 {open && (
-                  <p className="px-4 pb-3 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    {ar ? ev.textAr : ev.textEn}
-                  </p>
+                  <div className="px-4 pb-3 space-y-2">
+                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {ar ? ev.textAr : ev.textEn}
+                    </p>
+                    {details.length > 0 && (
+                      <ul className="text-[11px] leading-relaxed space-y-1 list-disc ms-4" style={{ color: 'var(--text-secondary)' }}>
+                        {details.map((d, idx) => (
+                          <li key={idx}>{d}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 )}
               </div>
             );

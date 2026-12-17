@@ -1208,7 +1208,7 @@ export function App() {
         )}
 
         {activeSection === 'leaks' && <LeaksView lang={lang} />}
-        {activeSection === 'lore' && <RuneterraLoreView lang={lang} allChampions={allChampions} />}
+        {activeSection === 'lore' && <RuneterraLoreView lang={lang} allChampions={allChampions} liveVersion={liveVersion} />}
         {activeSection === 'settings' && (
           <SettingsAdminView
             lang={lang}
