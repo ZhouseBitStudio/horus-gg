@@ -818,7 +818,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}
           >
             <div className="relative h-48 sm:h-64">
-              <LoreImage src={getChampSplash(activeChamp.id)} alt={activeChamp.name} className="absolute inset-0 w-full h-full object-cover object-[50%_18%]" fallback={activeChamp.name.slice(0, 1)} />
+              <LoreImage src={getChampSplash(activeChamp.id)} alt={activeChamp.name} className="absolute inset-0 w-full h-full object-cover object-[50%_24%] sm:object-[50%_34%] lg:object-[50%_46%]" fallback={activeChamp.name.slice(0, 1)} />
               <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,8,13,0.1) 0%, rgba(5,8,13,0.55) 55%, var(--bg-surface) 100%)' }} />
               <button
                 type="button"
