@@ -1364,7 +1364,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           <img loading="lazy" decoding="async"
             src={getDDragonSplash(activeChamp.id, selectedSkinNum)}
             alt={activeChamp.name}
-            className="absolute inset-0 w-full h-full object-cover object-[60%_20%] transition-all duration-500"
+            className="absolute inset-0 w-full h-full object-cover object-[60%_24%] sm:object-[60%_32%] lg:object-[60%_42%] transition-all duration-500"
           />
           <div
             className="absolute inset-0"
