@@ -97,7 +97,7 @@ const RegionEmblem: React.FC<{
     <span
       className={`${dims} shrink-0 rounded-full overflow-hidden flex items-center justify-center border-2`}
       style={{
-        borderColor: selected ? color : 'var(--border-strong)',
+        borderColor: selected ? 'rgba(205,174,110,0.95)' : 'var(--border-strong)',
         backgroundColor: 'var(--bg-surface)',
         boxShadow: selected ? `0 0 0 3px ${color}33` : undefined,
       }}
@@ -453,7 +453,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           <div
             className="relative -mx-3 sm:mx-auto w-[calc(100%+1.5rem)] sm:w-full max-w-[820px] aspect-square rounded-none sm:rounded-2xl overflow-hidden border select-none"
             style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#0b1720', cursor: mapZoom > 1 ? (isMapDragging ? 'grabbing' : 'grab') : 'default', touchAction: mapZoom > 1 ? 'none' : 'pan-y' }}
-            onWheel={(event) => { event.preventDefault(); zoomMap(event.deltaY < 0 ? 0.2 : -0.2); }}
             onDoubleClick={(event) => { if (!(event.target instanceof HTMLElement) || !event.target.closest('button')) zoomMap(mapZoom > 1 ? -2 : 1); }}
             onPointerDown={handleMapPointerDown}
             onPointerMove={handleMapPointerMove}
@@ -497,7 +496,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     <span
                       className={`relative rounded-full transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110 ${active ? 'scale-110' : ''}`}
                       style={{
-                        boxShadow: active ? `0 0 0 2px #fff, 0 0 0 4px ${meta.color}` : `0 2px 10px rgba(0,0,0,0.65)`,
+                        boxShadow: active ? `0 0 0 2px rgba(205,174,110,0.95), 0 0 18px 2px rgba(205,174,110,0.45)` : `0 2px 10px rgba(0,0,0,0.65)`,
                         borderRadius: '9999px',
                       }}
                     >
@@ -507,8 +506,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <span
                     className="mt-1 px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-black whitespace-nowrap pointer-events-none"
                     style={{
-                      backgroundColor: active ? meta.color : 'rgba(5,8,13,0.85)',
-                      color: active ? '#fff' : '#fff',
+                      backgroundColor: active ? 'rgba(205,174,110,0.95)' : 'rgba(5,8,13,0.85)',
+                      color: active ? '#0b0f14' : '#fff',
                       boxShadow: '0 2px 8px rgba(0,0,0,0.45)',
                     }}
                   >
@@ -659,15 +658,18 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               {world.gallery.length > 0 && (
                 <article className="riot-panel mx-auto w-full max-w-4xl p-4 sm:p-5 space-y-4">
                   <h3 className="text-lg sm:text-xl font-black flex items-center gap-2"><ImageIcon className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />{ar ? `معرض ${regionLabel(activeRegion)}` : `${region.nameEn} gallery`}</h3>
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                    {world.gallery.slice(0, showAllGallery ? world.gallery.length : 4).map((img, i) => (
-                      <button key={`${img.src}-${i}`} type="button" onClick={() => setLightbox(img)} aria-label={ar ? `مشهد ${i + 1} من ${regionLabel(activeRegion)}` : `Scene ${i + 1} from ${region.nameEn}`} className="group rounded-xl border overflow-hidden text-start cursor-pointer" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-                        <span className="block relative aspect-video overflow-hidden"><LoreImage src={img.src} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" /></span>
-                        <span className="block p-2.5 text-[11px] font-extrabold" style={{ color: 'var(--text-primary)' }}>{ar ? `مشهد ${i + 1} من ${regionLabel(activeRegion)}` : `Scene ${i + 1} · ${region.nameEn}`}</span>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+                    {world.gallery.slice(0, showAllGallery ? world.gallery.length : 6).map((img, i) => (
+                      <button key={`${img.src}-${i}`} type="button" onClick={() => setLightbox(img)} aria-label={ar ? `مشهد ${i + 1} من ${regionLabel(activeRegion)}` : `Scene ${i + 1} from ${region.nameEn}`} className="group relative aspect-video rounded-xl border overflow-hidden cursor-pointer" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                        <LoreImage src={img.src} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between gap-2 p-2" style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(5,8,13,0.88))' }}>
+                          <span className="text-[10px] font-extrabold text-white">{ar ? `مشهد ${i + 1}` : `Scene ${i + 1}`}</span>
+                          <span className="w-6 h-6 rounded-lg grid place-items-center shrink-0" style={{ backgroundColor: 'rgba(205,174,110,0.92)', color: '#0b0f14' }}><ZoomIn className="w-3.5 h-3.5" /></span>
+                        </span>
                       </button>
                     ))}
                   </div>
-                  {world.gallery.length > 4 && (
+                  {world.gallery.length > 6 && (
                     <button type="button" onClick={() => setShowAllGallery((shown) => !shown)} aria-expanded={showAllGallery} className="inline-flex min-h-10 items-center gap-2 rounded-xl border px-3.5 text-xs font-extrabold cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)', backgroundColor: 'var(--bg-muted)' }}>
                       {showAllGallery ? (ar ? 'عرض صور أقل' : 'Show fewer') : (ar ? `عرض كل الصور (${world.gallery.length})` : `Show all images (${world.gallery.length})`)}
                       <ChevronDown className={`w-4 h-4 transition-transform ${showAllGallery ? 'rotate-180' : ''}`} />
