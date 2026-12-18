@@ -147,7 +147,7 @@ const RuneIconBubble: React.FC<{ rune: RuneItem; size: 'sm' | 'md' | 'lg' }> = (
           decoding="async"
           src={rune.icon}
           alt=""
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain p-0.5"
           style={{ backgroundColor: 'var(--bg-muted)' }}
         />
       ) : (
