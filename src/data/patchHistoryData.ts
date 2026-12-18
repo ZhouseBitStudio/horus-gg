@@ -1,5 +1,5 @@
 import { WILD_RIFT_IMAGES } from './wildRiftImages';
-import { CHAMPION_DATA_META, LOL_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
+import { LOL_CHAMPION_DATA, type LiveChampionData } from './championLiveData';
 
 // Exact official Wild Rift champion slugs pulled from wildrift.leagueoflegends.com/en-us/champions/
 export const WILD_RIFT_OFFICIAL_SLUGS = new Set<string>([
@@ -90,6 +90,45 @@ export interface ValorantReleaseMeta {
 
 export const PATCH_TIMELINE: PatchEvent[] = [
   {
+    id: 'wr-8-0',
+    game: 'wild-rift',
+    patch: '8.0',
+    sourceUrl: 'https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-8-0-treasure-mall-launch/',
+    date: 'ديسمبر 2026',
+    seasonAr: 'موسم وايلد 8.0',
+    seasonEn: 'Wild Rift 8.0',
+    headlineAr: 'تحديث 8.0: إطلاق «سوق الكنوز» ونظام جوائز جديد مع مظهر نادر مجاني كل شهر',
+    headlineEn: 'Patch 8.0: Treasure Mall launch, a new reward track, and a free Rare skin every month',
+    addedAr: [
+      '«سوق الكنوز» بيجمع الأنشطة اليومية والمهام الأسبوعية والجوائز الشهرية في مكان واحد بدل ما تكون متفرقة على أنظمة مختلفة.',
+      'مسار جوائز شهري جديد بيمنح مظهر نادر (Rare) مجاني في نهايته، مع جوائز محطات بارزة طول الطريق.',
+      'عملة جديدة اسمها «عملة الحظ» (Fortune Coin) تتكسب من الأنشطة وصناديق البراميل وتُصرف في متجر الاستلام.',
+      'صناديق براميل فيها العملة الجديدة، وممكن تحتوي كمان عناصر تجميلية قديمة أو ألوان للمظهر الشهري.',
+      'متجر استلام محدّث باختيارات أكتر مرونة ومحتوى بيتجدد مع الوقت.',
+      'المظاهر الشهرية السابقة هتتاح للاستبدال من المتجر في وقت لاحق لو حد فاته شهر.',
+    ],
+    addedEn: [
+      'Treasure Mall brings daily activities, weekly missions and monthly rewards into one place instead of separate systems.',
+      'A new monthly reward track with a free Rare skin at the end and milestone rewards along the way.',
+      'Fortune Coin, a new currency earned from activities and barrel chests and spent in the redemption shop.',
+      'Barrel chests contain the new currency and may also include past cosmetics or chromas for the monthly skin.',
+      'A refreshed redemption shop with more flexible choices and rotating content.',
+      'Previously featured monthly skins will be redeemable from the shop later on.',
+    ],
+    removedOrChangedAr: [
+      '«الأساطير المجموعة» بياخد تصميم جديد ونظام جوائز أبسط وأوضح.',
+      'الجوائز غير المستلمة من النظام القديم هتتحول تلقائياً حسب قواعده الأصلية، والجواهر المبهرة هتفضل متاحة مؤقتاً وتتحول تلقائياً لعملات الحظ في يوليو 2027.',
+      'العملة الجديدة ليها صلاحية، والنظام بيصرف الأقرب للانتهاء الأول، وفيه تنبيهات قبل ما يتمسح أي رصيد متبقي.',
+      'التفاصيل النهائية للتحويل وعروض المتجر هتتنشر في معلومات التحديث.',
+    ],
+    removedOrChangedEn: [
+      'Collected Legends gets a new look and a simpler rewards system.',
+      'Unclaimed rewards from the old system are auto-claimed and converted under its original rules; Wondrous Gems stay usable for a limited time and convert to Fortune Coins in July 2027.',
+      'The new currency expires, the system spends the closest-to-expiry balance first, and reminders are sent before any remaining balance is cleared.',
+      'Final conversion details and shop offerings will be shared in the patch notes.',
+    ],
+  },
+  {
     id: 'lol-26-24',
     game: 'lol-pc',
     patch: '26.24',
@@ -97,7 +136,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     date: 'ديسمبر 2026',
     seasonAr: 'الموسم 16',
     seasonEn: 'Season 16',
-    headlineAr: 'آخر تحديث لعام 2026: تغييرات الأبطال والعناصر ونمط Mayhem',
+    headlineAr: 'آخر تحديث لعام 2026: تغييرات الأبطال والأدوات ونمط Mayhem',
     headlineEn: 'Final 2026 patch: champion, item, and Mayhem updates',
     addedAr: [
       'تغييرات توازن شملت Akshan وBriar وDarius وEkko وKai\'Sa وKennen وLeona وNeeko وNocturne وRumble وRyze وShaco وVayne وWukong وXayah وZiggs.',
@@ -118,7 +157,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     date: 'ديسمبر 2026',
     seasonAr: 'وايلد ريفت 7.3',
     seasonEn: 'Wild Rift 7.3',
-    headlineAr: 'توازن الأبطال والعناصر وتعديل تعويذة الانتقال الآني',
+    headlineAr: 'توازن الأبطال والأدوات وتعديل تعويذة الانتقال الآني',
     headlineEn: 'Champion and item balance; Teleport adjustment',
     addedAr: [
       'تعديلات توازن على Tryndamere وFizz وViego وLulu وTristana وYunara وNasus وHwei وVladimir وNocturne وRek\'Sai.',
@@ -137,9 +176,9 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     patch: '13.11',
     sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/',
     date: 'ديسمبر 2026',
-    seasonAr: 'Episode 13 · Act 6',
+    seasonAr: 'الحلقة 13 · الفصل 6',
     seasonEn: 'Episode 13 · Act 6',
-    headlineAr: 'تعزيز Warden وتحديثات الوكلاء ومتطلبات أمان اللعب التنافسي',
+    headlineAr: 'تعزيز Warden وتحديثات العملاء ومتطلبات أمان اللعب التنافسي',
     headlineEn: 'Warden buff, Agent fixes, and competitive security requirements',
     addedAr: [
       'زاد معدل إطلاق Warden من 6.5 إلى 7 طلقات في الثانية، وارتفع اختراق الجدران من متوسط إلى عالٍ.',
@@ -163,14 +202,14 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     headlineAr: 'تعديلات Vayne وIrelia وGaren وتخفيف قوة Smolder والرماة',
     headlineEn: 'Vayne, Irelia, and Garen buffs; Smolder and marksman adjustments',
     addedAr: [
-      'تغييرات توازن على Vayne وIrelia وGaren وAurora وSmolder وSylas، مع تحديثات لعناصر الرماة والرونز.',
-      'إضافات موسمية لأبطال Bard وIrelia في نمط AAA ARAM.',
+      'تغييرات توازن على Vayne وIrelia وGaren وAurora وSmolder وSylas، مع تحديثات لأدوات الرماة والرونز.',
+      'إضافات موسمية لأبطال Bard وIrelia في نمط ARAM.',
     ],
     addedEn: [
       'Balance changes for Vayne, Irelia, Garen, Aurora, Smolder, and Sylas, with marksman item and rune updates.',
       'Seasonal Bard and Irelia changes in AAA ARAM.',
     ],
-    removedOrChangedAr: ['خفضت التعديلات سرعة هجوم Berserker\'s Greaves وGunmetal Greaves وArdent Censer وبعض العناصر الأخرى.'],
+    removedOrChangedAr: ['خفضت التعديلات سرعة هجوم Berserker\'s Greaves وGunmetal Greaves وArdent Censer وبعض الأدوات الأخرى.'],
     removedOrChangedEn: ['Attack speed was reduced on Berserker\'s Greaves, Gunmetal Greaves, Ardent Censer, and other marksman items.'],
   },
   {
@@ -191,7 +230,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
       'Balance changes for Annie, Azir, Ezreal, Galio, Gnar, and others, plus Mayhem and Arena updates.',
       'Team Voice testing began in North America and Oceania, and the Winter Rift returned.',
     ],
-    removedOrChangedAr: ['تغييرات متعددة على الأبطال والعناصر في Arena وARAM: Mayhem.'],
+    removedOrChangedAr: ['تغييرات متعددة على الأبطال والأدوات في Arena وARAM: Mayhem.'],
     removedOrChangedEn: ['Multiple champion and item changes in Arena and ARAM: Mayhem.'],
   },
   {
@@ -199,13 +238,13 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     game: 'lol-pc',
     patch: 'Patch 14.23',
     date: 'نوفمبر 2024',
-    seasonAr: 'الموسم 14 (Split 3)',
+    seasonAr: 'الموسم 14 (المرحلة 3)',
     seasonEn: 'Season 14 (Split 3)',
-    headlineAr: 'تعديلات شاملة على Ambessa وتوازن الأيتمز القتالية',
+    headlineAr: 'تعديلات شاملة على Ambessa وتوازن الأدوات القتالية',
     headlineEn: 'Ambessa balance follow-up & Yun Tal Wildarrows tuning',
-    addedAr: ['تحسينات توازن لـ Ambessa (البطلة الأحدث)', 'تعديل أيتم Yun Tal Wildarrows للـ Crit ADCs'],
+    addedAr: ['تحسينات توازن لـ Ambessa (البطلة الأحدث)', 'تعديل أداة Yun Tal Wildarrows للرماة (Crit ADCs)'],
     addedEn: ['Ambessa post-launch tuning', 'Yun Tal Wildarrows Crit adjustments'],
-    removedOrChangedAr: ['نيرف خفيف لـ Smolder في الليت جيم', 'تقليل دمج الـ Bounty Gold المبكر'],
+    removedOrChangedAr: ['إضعاف بسيط لـ Smolder في المراحل المتأخرة', 'تقليل دمج الـ Bounty Gold المبكر'],
     removedOrChangedEn: ['Smolder late-game scaling nerf', 'Early bounty gold adjustment'],
   },
   {
@@ -219,7 +258,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     headlineEn: 'New Champion Ambessa Medarda & Bridge of Progress ARAM',
     addedAr: ['إضافة Ambessa (Fighter / Top) مستوحاة من Arcane', 'تحديث ماب ARAM الجديد (Bridge of Progress)'],
     addedEn: ['Added Ambessa (Top/Fighter)', 'Bridge of Progress ARAM map'],
-    removedOrChangedAr: ['إزالة بعض تعارضات الـ Dash مع الحيطان في الأنظمة القديمة', 'تعديل Warwick & Singed'],
+    removedOrChangedAr: ['إصلاح بعض تعارضات الاندفاع (Dash) مع الجدران في الأنظمة القديمة', 'تعديل Warwick & Singed'],
     removedOrChangedEn: ['Warwick QoL adjustments', 'Barrier & Smite clarity updates'],
   },
   {
@@ -229,11 +268,11 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     date: 'Jul 2024',
     seasonAr: 'الموسم 14 (Anima Squad)',
     seasonEn: 'Season 14 (Summer Event)',
-    headlineAr: 'إضافة البطلة الجديدة Aurora + مود Swarm التعاوني',
+    headlineAr: 'إضافة البطلة الجديدة Aurora + نمط Swarm التعاوني',
     headlineEn: 'New Champion Aurora & Swarm PvE Mode',
-    addedAr: ['إضافة Aurora (Mage / Top-Mid)', 'إطلاق مود Swarm PvE المؤقت'],
+    addedAr: ['إضافة Aurora (Mage / Top-Mid)', 'إطلاق نمط Swarm PvE المؤقت'],
     addedEn: ['Added Aurora (Vastaya Mage)', 'Launched Swarm PvE mode'],
-    removedOrChangedAr: ['إزالة مود Arena مؤقتاً بعد نهاية الحدث', 'إعادة ضبط قوة Warmog\'s Armor'],
+    removedOrChangedAr: ['إزالة نمط Arena مؤقتًا بعد نهاية الحدث', 'إعادة ضبط قوة Warmog\'s Armor'],
     removedOrChangedEn: ['Arena seasonal rotation', 'Warmog\'s Armor HP threshold nerf'],
   },
   {
@@ -247,7 +286,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     headlineEn: 'Map Overhaul, Voidgrubs & Removal of Mythic Items',
     addedAr: ['إضافة وحوش Voidgrubs في البارون بيت', 'تغيير شكل خريطة Summoner\'s Rift بالكامل', 'إضافة بطل Smolder (في 14.3)'],
     addedEn: ['Added Voidgrubs & Voidmites', 'Summoner\'s Rift terrain overhaul', 'Smolder released in 14.3'],
-    removedOrChangedAr: ['إزالة نظام الـ Mythic Items بالكامل', 'إزالة أيتمز زي Galeforce و Goredrinker و Duskblade', 'إزالة Stopwatch'],
+    removedOrChangedAr: ['إزالة نظام الـ Mythic Items بالكامل', 'إزالة أدوات زي Galeforce و Goredrinker و Duskblade', 'إزالة Stopwatch'],
     removedOrChangedEn: ['Removed Mythic Item tier completely', 'Removed Galeforce, Goredrinker, Duskblade, Stopwatch'],
   },
   {
@@ -259,9 +298,9 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     seasonEn: 'Wild Rift 2026 Season',
     headlineAr: 'إضافة Hwei و Sylas و Rek\'Sai لـ وايلد ريفت',
     headlineEn: 'Hwei, Sylas & Rek\'Sai join Wild Rift',
-    addedAr: ['إضافة Hwei (Patch 7.3 - Sep 2026)', 'إضافة Sylas (Patch 7.3f - Nov 2026)', 'إضافة Rek\'Sai (Patch 7.3g - Dec 2026)'],
+    addedAr: ['إضافة Hwei (التحديث 7.3 — سبتمبر 2026)', 'إضافة Sylas (التحديث 7.3f — نوفمبر 2026)', 'إضافة Rek\'Sai (التحديث 7.3g — نوفمبر 2026)'],
     addedEn: ['Added Hwei (7.3)', 'Added Sylas (7.3f)', 'Added Rek\'Sai (7.3g)'],
-    removedOrChangedAr: ['تعديلات توازن في الـ Jungle و Mid Lane'],
+    removedOrChangedAr: ['تعديلات توازن في الغابة (Jungle) والمسار الأوسط (Mid Lane)'],
     removedOrChangedEn: ['Jungle & Mid lane balance adjustments'],
   },
   {
@@ -275,7 +314,7 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     headlineEn: 'Mel, K\'Sante, Smolder, Cho\'Gath & Exclusive Norra',
     addedAr: ['إضافة Norra (بطلة حصرية لوايلد ريفت)', 'إضافة Smolder و Mel (7.0D) و K\'Sante (7.1)', 'إضافة Taliyah و Skarner و Yunara و Cho\'Gath (7.2b)'],
     addedEn: ['Added Norra (WR Exclusive)', 'Added Smolder, Mel (7.0D) & K\'Sante (7.1)', 'Added Taliyah, Skarner, Yunara & Cho\'Gath'],
-    removedOrChangedAr: ['تغييرات في نظام الـ Tank Items والـ Crit'],
+    removedOrChangedAr: ['تغييرات في نظام أدوات التانك (Tank Items) والضربات الحرجة (Crit)'],
     removedOrChangedEn: ['Tank & Crit itemization updates'],
   },
   {
@@ -287,9 +326,9 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     seasonEn: 'Wild Rift 2025 Season',
     headlineAr: 'وصول Aurora و Nidalee و Rell و Kog\'Maw و Vel\'Koz',
     headlineEn: 'Aurora, Nidalee, Rell, Kog\'Maw & Vel\'Koz arrive',
-    addedAr: ['إضافة Aurora في باتش 6.2 (Jul 17, 2025)', 'إضافة Bard و Vel\'Koz و Nidalee (6.3) و Rell و Kog\'Maw (6.3e)'],
+    addedAr: ['إضافة Aurora في التحديث 6.2 (17 يوليو 2025)', 'إضافة Bard و Vel\'Koz و Nidalee (6.3) و Rell و Kog\'Maw (6.3e)'],
     addedEn: ['Added Aurora (Patch 6.2, Jul 2025)', 'Added Bard, Vel\'Koz, Nidalee (6.3), Rell & Kog\'Maw'],
-    removedOrChangedAr: ['تعديلات شاملة على أبطال الـ Mage و الـ Enchanters'],
+    removedOrChangedAr: ['تعديلات شاملة على أبطال السحرة (Mages) والداعمين المسحورين (Enchanters)'],
     removedOrChangedEn: ['Mage & Enchanter balance pass'],
   },
   {
@@ -299,11 +338,11 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     date: 'Oct–Dec 2024',
     seasonAr: 'الموسم 15 (وايلد ريفت)',
     seasonEn: 'Wild Rift Patch 5.3',
-    headlineAr: 'وصول Ambessa و Heimerdinger لـ وايلد ريفت + ريورك Viktor',
+    headlineAr: 'وصول Ambessa و Heimerdinger لـ وايلد ريفت + إعادة تصميم Viktor',
     headlineEn: 'Ambessa & Heimerdinger arrive + Viktor Rework',
-    addedAr: ['إضافة Heimerdinger (5.3a)', 'إضافة Ambessa في وايلد ريفت (5.3b)', 'ريورك كامل لـ Viktor (5.3c)'],
+    addedAr: ['إضافة Heimerdinger (5.3a)', 'إضافة Ambessa في وايلد ريفت (5.3b)', 'إعادة تصميم كاملة لـ Viktor (5.3c)'],
     addedEn: ['Added Heimerdinger', 'Added Ambessa to Wild Rift', 'Viktor VGU Rework'],
-    removedOrChangedAr: ['إزالة بعض التعديلات المؤقتة لـ Hexgates بعد حدث Arcane', 'تعديل أيتمز الـ Lethality'],
+    removedOrChangedAr: ['إزالة بعض التعديلات المؤقتة لـ Hexgates بعد حدث Arcane', 'تعديل أدوات الـ Lethality'],
     removedOrChangedEn: ['Arcane event temporary Hexgates adjusted', 'Lethality item balance pass'],
   },
   {
@@ -315,9 +354,9 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     seasonEn: 'Wild Rift Patch 5.2',
     headlineAr: 'إضافة Mordekaiser و Lissandra و Milio + نظام T-Hex',
     headlineEn: 'Mordekaiser, Lissandra & Milio + HexTech Rift',
-    addedAr: ['إضافة Lissandra (Mid Mage)', 'إضافة Mordekaiser (Baron Juggernaut)', 'إضافة Milio (Enchanter Support)'],
+    addedAr: ['إضافة Lissandra (ساحر ميد / Mid Mage)', 'إضافة Mordekaiser (مقاتل بارون / Baron Juggernaut)', 'إضافة Milio (داعم مسحور / Enchanter Support)'],
     addedEn: ['Added Lissandra, Mordekaiser & Milio', 'T-Hex & HexTech Rift mechanics'],
-    removedOrChangedAr: ['تعديل مدة الـ Elder Dragon و Baron Nashor', 'إزالة بعض أيتمز السبورت القديمة'],
+    removedOrChangedAr: ['تعديل مدة التنين الأكبر (Elder Dragon) والبارون (Baron Nashor)', 'إزالة بعض أدوات الدعم القديمة'],
     removedOrChangedEn: ['Baron & Elder pacing updates', 'Old support quest item adjustments'],
   },
   {
@@ -326,13 +365,13 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     patch: '13.09',
     sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1309/',
     date: 'أكتوبر 2026',
-    seasonAr: 'Episode 13 · Act 6',
+    seasonAr: 'الحلقة 13 · الفصل 6',
     seasonEn: 'Episode 13 · Act 6',
     headlineAr: 'إطلاق Hush وتحديثات العملاء وتحسينات سلاح Warden',
     headlineEn: 'Hush release, Agent updates, and Warden handling improvements',
     addedAr: ['انضم Hush كـ Duelist جديد بقدرات تحريك الخصوم وتعليقهم مؤقتًا.'],
     addedEn: ['Hush joined as a new Duelist with abilities that displace and suspend enemies.'],
-    removedOrChangedAr: ['انخفضت زيادة سرعة Clove من Pick-me-Up من 15% إلى 10%، واتعدلت مكافآت قتلها أثناء تفعيل الألت.'],
+    removedOrChangedAr: ['انخفضت زيادة سرعة Clove من قدرة Pick-me-Up من 15% إلى 10%، واتعدلت مكافآت القتل أثناء تفعيل الألتيميت.'],
     removedOrChangedEn: ['Clove Pick-me-Up bonus movement speed fell from 15% to 10%; kill rewards during her ultimate were updated.'],
   },
   {
@@ -341,9 +380,9 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     patch: '13.00',
     sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-00/',
     date: 'يونيو 2026',
-    seasonAr: 'Episode 13 · Act 4',
+    seasonAr: 'الحلقة 13 · الفصل 4',
     seasonEn: 'Episode 13 · Act 4',
-    headlineAr: 'تعزيز Veto وتحديثات عملاء وتدوير خريطة Summit',
+    headlineAr: 'تعزيز Veto وتحديثات العملاء وتدوير خريطة Summit',
     headlineEn: 'Veto buffs, Agent updates, and Summit enters the competitive map pool',
     addedAr: ['دخلت خريطة Summit إلى التدوير التنافسي، وأضيف نمط Retake لفترة محدودة.'],
     addedEn: ['Summit entered the competitive map rotation, and the limited-time Retake mode launched.'],
@@ -355,13 +394,13 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     game: 'valorant',
     patch: 'Patch 9.04 – 9.10',
     date: 'Aug–Nov 2024',
-    seasonAr: 'Episode 9 (Collision)',
+    seasonAr: 'الحلقة 9 (Collision)',
     seasonEn: 'Episode 9 (Acts 1–3)',
-    headlineAr: 'إضافة الإيجنت Vyse + خريطة Abyss + تعديلات Sentinel',
+    headlineAr: 'إضافة العميلة Vyse + خريطة Abyss + تعديلات الحارس (Sentinel)',
     headlineEn: 'New Sentinel Vyse, Abyss Map & Cypher/Sage Balance',
-    addedAr: ['إضافة الإيجنت الجديد Vyse (Sentinel)', 'إضافة خريطة Abyss (بدون حوائط خارجية - ممكن تقع!)'],
+    addedAr: ['إضافة العميلة الجديدة Vyse (حارس / Sentinel)', 'إضافة خريطة Abyss (بدون حوائط خارجية - ممكن تقع!)'],
     addedEn: ['Added Vyse (Sentinel)', 'Added Abyss map with death drops'],
-    removedOrChangedAr: ['إخراج خريطة Breeze و Icebox من Competitive Pool مؤقتاً', 'تعديل الـ Regen Shield الجديد', 'نيرف Cypher Tripwire'],
+    removedOrChangedAr: ['إخراج خريطة Breeze و Icebox من Competitive Pool مؤقتاً', 'تعديل الـ Regen Shield الجديد', 'إضعاف Cypher Tripwire'],
     removedOrChangedEn: ['Breeze & Icebox rotated out of Competitive pool', 'Added Regen Shield', 'Cypher tripwire nerf'],
   },
   {
@@ -369,11 +408,11 @@ export const PATCH_TIMELINE: PatchEvent[] = [
     game: 'valorant',
     patch: 'Patch 8.05',
     date: 'Mar 2024',
-    seasonAr: 'Episode 8 (Defiance)',
+    seasonAr: 'الحلقة 8 (Defiance)',
     seasonEn: 'Episode 8 Act 2',
-    headlineAr: 'إضافة الإيجنت Clove (Controller) بقدرة الإحياء بعد الموت',
+    headlineAr: 'إضافة العميلة Clove (متحكم / Controller) بقدرة الإحياء بعد الموت',
     headlineEn: 'New Controller Clove with post-death smokes & self-revive',
-    addedAr: ['إضافة Clove (Controller هجومي)', 'إمكانية رمي Smokes حتى بعد الموت'],
+    addedAr: ['إضافة Clove (متحكم هجومي / Controller)', 'إمكانية رمي الدخان (Smokes) حتى بعد الموت'],
     addedEn: ['Added Clove (Aggressive Controller)', 'Post-death smoke placement'],
     removedOrChangedAr: ['إعادة ضبط سعر الـ Outlaw و تعديلات Haven'],
     removedOrChangedEn: ['Haven map rotation & Outlaw pricing'],
@@ -386,7 +425,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     lolReleasePatch: '26.13',
     inWildRift: false,
     recentPatchStatus: 'NEW',
-    recentPatchNoteAr: 'أحدث بطل في LoL PC (نزل في يونيو 2026 — باتش 26.13).',
+    recentPatchNoteAr: 'أحدث بطل في LoL PC (نزل في يونيو 2026 — التحديث 26.13).',
     recentPatchNoteEn: 'Newest LoL PC champion (released Jun 24, 2026 in Patch 26.13).',
   },
   Yunara: {
@@ -396,7 +435,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '7.2',
     inWildRift: true,
     recentPatchStatus: undefined,
-    recentPatchNoteAr: 'نزلت LoL PC في يوليو 2025 ووايلد ريفت في باتش 7.2 (يوليو 2026).',
+    recentPatchNoteAr: 'نزلت LoL PC في يوليو 2025 ووايلد ريفت في التحديث 7.2 (يوليو 2026).',
     recentPatchNoteEn: 'Released in LoL PC (Jul 2025) and Wild Rift Patch 7.2 (Jul 9, 2026).',
   },
   Milio: {
@@ -431,7 +470,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '6.2',
     inWildRift: true,
     recentPatchStatus: 'BUFF',
-    recentPatchNoteAr: 'متاحة في وايلد ريفت منذ باتش 6.2 (يوليو 2025) وممتازة في الميد والتوب.',
+    recentPatchNoteAr: 'متاحة في وايلد ريفت منذ التحديث 6.2 (يوليو 2025) وممتازة في الميد والتوب.',
     recentPatchNoteEn: 'Available in Wild Rift since Patch 6.2 (Jul 2025); strong Mid/Top flex.',
   },
   Naafiri: {
@@ -449,7 +488,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '7.0',
     inWildRift: true,
     recentPatchStatus: 'NERF',
-    recentPatchNoteAr: 'نزل وايلد ريفت في 2026، ونيرف خفيف على الـ Stacks في الليت جيم.',
+    recentPatchNoteAr: 'نزل وايلد ريفت في 2026، وإضعاف بسيط للـ Stacks في المراحل المتأخرة.',
     recentPatchNoteEn: 'Joined Wild Rift in 2026; late-game Q execute scaling adjusted.',
   },
   Hwei: {
@@ -459,7 +498,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '7.3',
     inWildRift: true,
     recentPatchStatus: undefined,
-    recentPatchNoteAr: 'نزل وايلد ريفت في باتش 7.3 (سبتمبر 2026) بـ 10 مهارات مختلفة!',
+    recentPatchNoteAr: 'نزل وايلد ريفت في التحديث 7.3 (سبتمبر 2026) بـ 10 مهارات مختلفة!',
     recentPatchNoteEn: 'Joined Wild Rift in Patch 7.3 (Sep 2026) with 10 abilities.',
   },
   Mel: {
@@ -469,7 +508,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '7.0D',
     inWildRift: true,
     recentPatchStatus: undefined,
-    recentPatchNoteAr: 'نزلت وايلد ريفت في باتش 7.0D (مارس 2026).',
+    recentPatchNoteAr: 'نزلت وايلد ريفت في التحديث 7.0D (مارس 2026).',
     recentPatchNoteEn: 'Released in Wild Rift Patch 7.0D (Mar 2026).',
   },
   KSante: {
@@ -533,7 +572,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '1.0',
     inWildRift: true,
     recentPatchStatus: 'ADJUST',
-    recentPatchNoteAr: 'دايماً في الميتا مع تعديلات أيتمز الـ Crit (Yun Tal / IE).',
+    recentPatchNoteAr: 'دايماً في الميتا مع تعديلات أدوات الضربة الحرجة (Yun Tal / IE).',
     recentPatchNoteEn: 'Benefits heavily from Crit itemization updates.',
   },
   Jinx: {
@@ -583,7 +622,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '5.1',
     inWildRift: true,
     recentPatchStatus: 'BUFF',
-    recentPatchNoteAr: 'نزل وايلد ريفت في باتش 5.1 وبقى من أخطر أبطال الجانجل.',
+    recentPatchNoteAr: 'نزل وايلد ريفت في التحديث 5.1 وبقى من أخطر أبطال الجانجل.',
     recentPatchNoteEn: 'Joined Wild Rift in Patch 5.1; reset monster in both games.',
   },
   Heimerdinger: {
@@ -593,7 +632,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '5.3a',
     inWildRift: true,
     recentPatchStatus: 'NEW',
-    recentPatchNoteAr: 'نزل أخيراً في وايلد ريفت باتش 5.3a بالتزامن مع Arcane S2!',
+    recentPatchNoteAr: 'نزل أخيراً في وايلد ريفت التحديث 5.3a بالتزامن مع Arcane S2!',
     recentPatchNoteEn: 'Newly added to Wild Rift in Patch 5.3a.',
   },
   Mordekaiser: {
@@ -603,7 +642,7 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '5.2',
     inWildRift: true,
     recentPatchStatus: 'BUFF',
-    recentPatchNoteAr: 'انضم لوايلد ريفت في باتش 5.2 وبقى صعب جداً في الـ 1v1.',
+    recentPatchNoteAr: 'انضم لوايلد ريفت في التحديث 5.2 وبقى صعب جداً في الـ 1v1.',
     recentPatchNoteEn: 'Added to Wild Rift in Patch 5.2.',
   },
   Viktor: {
@@ -638,6 +677,48 @@ export const CHAMPION_HISTORY_META: Record<string, ChampionReleaseMeta> = {
     wrReleasePatch: '2.4',
     inWildRift: true,
   },
+  Garen: { lolReleaseDate: 'Apr 27, 2010', lolReleasePatch: '1.0.0.83', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Ashe: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Ezreal: { lolReleaseDate: 'Mar 16, 2010', lolReleasePatch: '1.0.0.79', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Zed: { lolReleaseDate: 'Nov 13, 2012', lolReleasePatch: '1.0.0.151', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Akali: { lolReleaseDate: 'May 11, 2010', lolReleasePatch: '1.0.0.85', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0a', inWildRift: true },
+  Varus: { lolReleaseDate: 'May 8, 2012', lolReleasePatch: '1.0.0.139', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Malphite: { lolReleaseDate: 'Sep 2, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Orianna: { lolReleaseDate: 'Jun 1, 2011', lolReleasePatch: '1.0.0.119', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Fiora: { lolReleaseDate: 'Feb 29, 2012', lolReleasePatch: '1.0.0.135', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Jax: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Vayne: { lolReleaseDate: 'May 10, 2011', lolReleasePatch: '1.0.0.118', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Ziggs: { lolReleaseDate: 'Feb 1, 2012', lolReleasePatch: '1.0.0.133', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Nasus: { lolReleaseDate: 'Oct 1, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Blitzcrank: { lolReleaseDate: 'Sep 2, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Fizz: { lolReleaseDate: 'Nov 15, 2011', lolReleasePatch: '1.0.0.129', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Soraka: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Draven: { lolReleaseDate: 'Jun 6, 2012', lolReleasePatch: '1.0.0.141', wrReleaseDate: 'Dec 2020', wrReleasePatch: '1.1', inWildRift: true },
+  Teemo: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Jan 2021', wrReleasePatch: '2.0', inWildRift: true },
+  Lulu: { lolReleaseDate: 'Mar 20, 2012', lolReleasePatch: '1.0.0.136', wrReleaseDate: 'Jan 2021', wrReleasePatch: '2.0', inWildRift: true },
+  Katarina: { lolReleaseDate: 'Sep 19, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Mar 2021', wrReleasePatch: '2.1a', inWildRift: true },
+  Leona: { lolReleaseDate: 'Jul 13, 2011', lolReleasePatch: '1.0.0.121', wrReleaseDate: 'Mar 2021', wrReleasePatch: '2.1b', inWildRift: true },
+  Diana: { lolReleaseDate: 'Aug 7, 2012', lolReleasePatch: '1.0.0.144', wrReleaseDate: 'Mar 2021', wrReleasePatch: '2.1b', inWildRift: true },
+  Galio: { lolReleaseDate: 'Aug 10, 2010', lolReleasePatch: '1.0.0.98', wrReleaseDate: 'Apr 2021', wrReleasePatch: '2.2', inWildRift: true },
+  Rammus: { lolReleaseDate: 'Jul 10, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Apr 2021', wrReleasePatch: '2.2a', inWildRift: true },
+  Renekton: { lolReleaseDate: 'Jan 18, 2011', lolReleasePatch: '1.0.0.109', wrReleaseDate: 'May 2021', wrReleasePatch: '2.2b', inWildRift: true },
+  Irelia: { lolReleaseDate: 'Nov 16, 2010', lolReleasePatch: '1.0.0.105', wrReleaseDate: 'Jun 2021', wrReleasePatch: '2.3', inWildRift: true },
+  Riven: { lolReleaseDate: 'Sep 14, 2011', lolReleasePatch: '1.0.0.125', wrReleaseDate: 'Jun 2021', wrReleasePatch: '2.3', inWildRift: true },
+  Lucian: { lolReleaseDate: 'Aug 22, 2013', lolReleasePatch: '3.10a', wrReleaseDate: 'Jul 2021', wrReleasePatch: '2.3c', inWildRift: true },
+  Braum: { lolReleaseDate: 'May 12, 2014', lolReleasePatch: '4.7', wrReleaseDate: 'Oct 2020', wrReleasePatch: '1.0', inWildRift: true },
+  Veigar: { lolReleaseDate: 'Jul 24, 2009', lolReleasePatch: 'Beta', wrReleaseDate: 'Oct 2021', wrReleasePatch: '2.5', inWildRift: true },
+  Caitlyn: { lolReleaseDate: 'Jan 4, 2011', lolReleasePatch: '1.0.0.108', wrReleaseDate: 'Oct 2021', wrReleasePatch: '2.5', inWildRift: true },
+  Morgana: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Dec 2021', wrReleasePatch: '2.6', inWildRift: true },
+  Kayle: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Dec 2021', wrReleasePatch: '2.6', inWildRift: true },
+  Sett: { lolReleaseDate: 'Jan 14, 2020', lolReleasePatch: '10.1', wrReleaseDate: 'Jan 2022', wrReleasePatch: '3.0', inWildRift: true },
+  Karma: { lolReleaseDate: 'Feb 1, 2011', lolReleasePatch: '1.0.0.110', wrReleaseDate: 'Mar 2022', wrReleasePatch: '3.1', inWildRift: true },
+  Nautilus: { lolReleaseDate: 'Feb 14, 2012', lolReleasePatch: '1.0.0.134', wrReleaseDate: 'Jun 2022', wrReleasePatch: '3.2b', inWildRift: true },
+  Samira: { lolReleaseDate: 'Sep 21, 2020', lolReleasePatch: '10.19', wrReleaseDate: 'Aug 2022', wrReleasePatch: '3.3b', inWildRift: true },
+  Yone: { lolReleaseDate: 'Aug 6, 2020', lolReleasePatch: '10.16', wrReleaseDate: 'Sep 2022', wrReleasePatch: '3.4', inWildRift: true },
+  Gwen: { lolReleaseDate: 'Apr 15, 2021', lolReleasePatch: '11.8', wrReleaseDate: 'Sep 2022', wrReleasePatch: '3.4', inWildRift: true },
+  Swain: { lolReleaseDate: 'Oct 5, 2010', lolReleasePatch: '1.0.0.102', wrReleaseDate: 'May 2023', wrReleasePatch: '4.2', inWildRift: true },
+  Sivir: { lolReleaseDate: 'Feb 21, 2009', lolReleasePatch: 'Alpha', wrReleaseDate: 'Nov 2023', wrReleasePatch: '4.4b', inWildRift: true },
+  Syndra: { lolReleaseDate: 'Sep 13, 2012', lolReleasePatch: '1.0.0.146', wrReleaseDate: 'Jan 2024', wrReleasePatch: '5.0', inWildRift: true },
 };
 
 export const VALORANT_HISTORY_META: Record<string, ValorantReleaseMeta> = {
@@ -646,13 +727,13 @@ export const VALORANT_HISTORY_META: Record<string, ValorantReleaseMeta> = {
     releaseDate: 'Oct 27, 2026',
     sourceUrl: 'https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1309/',
     recentPatchStatus: 'NEW',
-    recentPatchNoteAr: 'أحدث Agent في VALORANT؛ Duelist بقدرات سحب الخصوم والتحكم في مواقعهم.',
+    recentPatchNoteAr: 'أحدث عملاء VALORANT؛ مبارز (Duelist) بقدرات سحب الخصوم والتحكم في مواقعهم.',
     recentPatchNoteEn: 'Newest VALORANT Agent; a Duelist who displaces and suspends enemies.',
   },
   Vyse: {
     releaseEpisode: 'Episode 9 Act 2 (Patch 9.04)',
     releaseDate: 'Aug 2024',
-    recentPatchNoteAr: 'Sentinel تتحكم في المساحات بأدوات معدنية وفلاش وقدرة تمنع الخصوم من استخدام أسلحتهم.',
+    recentPatchNoteAr: 'حارسة (Sentinel) تتحكم في المساحات بأدوات معدنية وفلاش وقدرة تمنع الخصوم من استخدام أسلحتهم.',
     recentPatchNoteEn: 'Sentinel who controls space with metal utility and can disarm enemies with her ultimate.',
   },
   Veto: {
@@ -694,7 +775,7 @@ export const VALORANT_HISTORY_META: Record<string, ValorantReleaseMeta> = {
     releaseEpisode: 'Beta / Launch (Patch 1.0)',
     releaseDate: 'Jun 2020',
     recentPatchStatus: 'NERF',
-    recentPatchNoteAr: 'نيرف على عدد الـ Snake Bite (بقى 1 بدل 2) ومدة الـ Smoke.',
+    recentPatchNoteAr: 'إضعاف عدد الـ Snake Bite (بقى 1 بدل 2) ومدة الـ Smoke.',
     recentPatchNoteEn: 'Snake Bite charges reduced to 1; still core on Icebox & Breeze.',
   },
   Omen: {
@@ -715,20 +796,186 @@ export interface MultiBuildPreset {
   summaryAr: string;
   summaryEn: string;
   keystone: string;
+  runes?: string[];
+  startingItems?: { id: string; name: string; nameAr: string }[];
+  skillPriority?: string;
   items: { id: string; name: string; nameAr: string; noteAr: string; noteEn: string }[];
   spells: string[];
   boots?: { id: string; name: string; nameAr: string };
+  bootEnchant?: { id: string; name: string; nameAr: string };
+}
+
+function buildLolArchetypePreset(
+  mode: 'offensive' | 'defensive',
+  id: string,
+  live: LiveChampionData,
+  tags: string[]
+): MultiBuildPreset {
+  const baseSeen = new Set<string>();
+  const baseCore = (live.items || [])
+    .filter((it) => {
+      if (!it?.id || baseSeen.has(it.id)) return false;
+      baseSeen.add(it.id);
+      return true;
+    })
+    .slice(0, 5)
+    .map((it) => ({ ...it }));
+  const baseIds = new Set(baseCore.map((it) => it.id));
+
+  const isMage = tags.includes('Mage') || baseIds.has('3089') || baseIds.has('6655') || baseIds.has('3118') || baseIds.has('4645');
+  const isEnchanter = tags.includes('Support') && !tags.includes('Tank') && !isMage;
+  const isTank = tags.includes('Tank') && !tags.includes('Fighter') && !tags.includes('Assassin');
+  const isMarksman = tags.includes('Marksman') || baseIds.has('3031') || baseIds.has('6672');
+  const isAssassin = tags.includes('Assassin') && !isMage;
+
+  const offensivePool: { id: string; name: string }[] = isEnchanter
+    ? [
+        { id: '4005', name: 'Imperial Mandate' },
+        { id: '3504', name: 'Ardent Censer' },
+        { id: '6616', name: 'Staff of Flowing Water' },
+        { id: '3089', name: "Rabadon's Deathcap" },
+      ]
+    : isMage
+    ? [
+        { id: '3089', name: "Rabadon's Deathcap" },
+        { id: '4645', name: 'Shadowflame' },
+        { id: '4646', name: 'Stormsurge' },
+        { id: '3135', name: 'Void Staff' },
+        { id: '3100', name: 'Lich Bane' },
+      ]
+    : isMarksman
+    ? [
+        { id: '3031', name: 'Infinity Edge' },
+        { id: '6676', name: 'The Collector' },
+        { id: '3036', name: "Lord Dominik's Regards" },
+        { id: '6672', name: 'Kraken Slayer' },
+        { id: '3094', name: 'Rapid Firecannon' },
+      ]
+    : isAssassin
+    ? [
+        { id: '6697', name: 'Hubris' },
+        { id: '6701', name: 'Opportunity' },
+        { id: '3142', name: "Youmuu's Ghostblade" },
+        { id: '6694', name: "Serylda's Grudge" },
+        { id: '6692', name: 'Eclipse' },
+      ]
+    : isTank
+    ? [
+        { id: '3084', name: 'Heartsteel' },
+        { id: '3068', name: 'Sunfire Aegis' },
+        { id: '3748', name: 'Titanic Hydra' },
+        { id: '6653', name: "Liandry's Torment" },
+      ]
+    : [
+        { id: '6692', name: 'Eclipse' },
+        { id: '6610', name: 'Sundered Sky' },
+        { id: '3078', name: 'Trinity Force' },
+        { id: '3161', name: 'Spear of Shojin' },
+        { id: '3153', name: 'Blade of the Ruined King' },
+      ];
+
+  const defensivePool: { id: string; name: string }[] = isEnchanter
+    ? [
+        { id: '3190', name: 'Locket of the Iron Solari' },
+        { id: '3222', name: "Mikael's Blessing" },
+        { id: '3107', name: 'Redemption' },
+        { id: '3157', name: "Zhonya's Hourglass" },
+      ]
+    : isMage
+    ? [
+        { id: '3157', name: "Zhonya's Hourglass" },
+        { id: '3102', name: "Banshee's Veil" },
+        { id: '6657', name: 'Rod of Ages' },
+        { id: '3165', name: 'Morellonomicon' },
+      ]
+    : isTank
+    ? [
+        { id: '6665', name: "Jak'Sho, The Protean" },
+        { id: '3143', name: "Randuin's Omen" },
+        { id: '3110', name: 'Frozen Heart' },
+        { id: '3075', name: 'Thornmail' },
+        { id: '2504', name: 'Kaenic Rookern' },
+      ]
+    : isMarksman
+    ? [
+        { id: '6673', name: 'Immortal Shieldbow' },
+        { id: '3026', name: 'Guardian Angel' },
+        { id: '3072', name: 'Bloodthirster' },
+        { id: '3033', name: 'Mortal Reminder' },
+      ]
+    : [
+        { id: '3053', name: "Sterak's Gage" },
+        { id: '6333', name: "Death's Dance" },
+        { id: '3156', name: 'Maw of Malmortius' },
+        { id: '3065', name: 'Spirit Visage' },
+        { id: '3026', name: 'Guardian Angel' },
+      ];
+
+  const pool = mode === 'offensive' ? offensivePool : defensivePool;
+  const picks = pool.filter((cand) => !baseIds.has(cand.id));
+  const items = baseCore.map((it) => ({ ...it }));
+  let pickIdx = 0;
+  for (const slotIdx of [4, 3, 2]) {
+    if (pickIdx >= 2 || pickIdx >= picks.length) break;
+    if (slotIdx < items.length) {
+      items[slotIdx] = picks[pickIdx++];
+    }
+  }
+
+  const boot =
+    mode === 'offensive'
+      ? isMage
+        ? { id: '3020', name: "Sorcerer's Shoes", nameAr: "Sorcerer's Shoes" }
+        : isMarksman
+        ? { id: '3006', name: "Berserker's Greaves", nameAr: "Berserker's Greaves" }
+        : { id: '3158', name: 'Ionian Boots of Lucidity', nameAr: 'Ionian Boots of Lucidity' }
+      : live.boots?.id === '3047'
+      ? { id: '3111', name: "Mercury's Treads", nameAr: "Mercury's Treads" }
+      : { id: '3047', name: 'Plated Steelcaps', nameAr: 'Plated Steelcaps' };
+
+  const baseRunes = [...(live.runes || [])];
+  if (mode === 'defensive' && baseRunes.length >= 5) {
+    baseRunes[baseRunes.length - 1] = 'Bone Plating';
+  } else if (mode === 'offensive' && baseRunes.length >= 5) {
+    baseRunes[baseRunes.length - 1] = isMage ? 'Scorch' : 'Sudden Impact';
+  }
+
+  return {
+    id: `${id.toLowerCase()}-lol-${mode}`,
+    labelAr: mode === 'offensive' ? 'بيلد هجومي' : 'بيلد دفاعي',
+    labelEn: mode === 'offensive' ? 'Offensive' : 'Defensive',
+    summaryAr: '',
+    summaryEn: '',
+    keystone: live.keystone || '—',
+    runes: baseRunes,
+    startingItems: [],
+    skillPriority: live.skillPriority,
+    items: items.map((it, idx) => ({
+      id: it.id,
+      name: it.name,
+      nameAr: it.name,
+      noteAr: `ترتيب العنصر ${idx + 1}`,
+      noteEn: `Item slot ${idx + 1}`,
+    })),
+    spells: live.spells,
+    boots: live.boots === null ? undefined : boot,
+  };
 }
 
 function liveToPreset(
   live: LiveChampionData,
   id: string,
   game: 'lol-pc' | 'wild-rift',
-  alternative?: NonNullable<LiveChampionData['alternativeItems']>[number],
 ): MultiBuildPreset {
-  const meta = game === 'wild-rift' ? CHAMPION_DATA_META.wildRift : CHAMPION_DATA_META.lol;
-  const sourceItems = live.items.map((it) => ({ ...it }));
-  if (alternative && sourceItems[alternative.slot]) sourceItems[alternative.slot] = alternative.item;
+  const baseSeen = new Set<string>();
+  const sourceItems = live.items
+    .filter((it) => {
+      if (!it?.id || baseSeen.has(it.id)) return false;
+      baseSeen.add(it.id);
+      return true;
+    })
+    .slice(0, 5)
+    .map((it) => ({ ...it }));
   const items = sourceItems.map((it, idx) => ({
     id: it.id,
     name: it.name,
@@ -736,36 +983,38 @@ function liveToPreset(
     noteAr: `ترتيب العنصر ${idx + 1}`,
     noteEn: `Item slot ${idx + 1}`,
   }));
-  const labelAr = alternative ? `${id} — بديل: ${alternative.item.name}` : `${id} — الأكثر شيوعًا`;
-  const labelEn = alternative ? `${id} — alternative: ${alternative.item.name}` : `${id} — most common`;
-  const summaryEn = game === 'wild-rift'
-    ? `${live.keystone ? live.keystone + ' · ' : ''}Wild Rift · patch ${meta.patch}`
-    : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? live.winRate.toFixed(1) + '% win rate in ' + meta.bracket + ' on patch ' + meta.patch : meta.source + ' patch ' + meta.patch}` +
-      (alternative ? ` · alternative item ${alternative.slot + 1}` : '.');
-  const summaryAr = game === 'wild-rift'
-    ? `${live.keystone ? live.keystone + ' · ' : ''}وايلد ريفت · باتش ${meta.patch}`
-    : `${live.keystone ? live.keystone + ' · ' : ''}${live.winRate ? 'نسبة فوز ' + live.winRate.toFixed(1) + '% في ' + meta.bracket + ' على باتش ' + meta.patch : meta.source + ' باتش ' + meta.patch}` +
-      (alternative ? ` · العنصر البديل ${alternative.slot + 1}` : '.');
   return {
-    id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-${alternative ? `alternative-${alternative.slot}-${alternative.item.id}` : 'standard'}`,
-    labelAr,
-    labelEn,
-    summaryAr,
-    summaryEn,
+    id: `${id.toLowerCase()}-${game === 'wild-rift' ? 'wr' : 'lol'}-standard`,
+    labelAr: 'الأساسي',
+    labelEn: 'Core',
+    summaryAr: '',
+    summaryEn: '',
     keystone: live.keystone || '—',
+    runes: live.runes,
+    startingItems: [],
+    skillPriority: live.skillPriority,
     items,
     spells: live.spells,
     boots: live.boots ? { id: live.boots.id, name: live.boots.name, nameAr: live.boots.name } : undefined,
+    bootEnchant: live.bootEnchant
+      ? { id: live.bootEnchant.id, name: live.bootEnchant.name, nameAr: live.bootEnchant.nameAr || live.bootEnchant.name }
+      : undefined,
   };
+}
+
+export function getLolCombos(champId: string): string[][] {
+  return LOL_CHAMPION_DATA[champId.trim()]?.combos || [];
 }
 
 export function getChampionBuildsList(tags: string[], champId = ''): MultiBuildPreset[] {
   const id = champId.trim();
   const live = LOL_CHAMPION_DATA[id];
   if (live && live.items.length) {
-    const alternatives = (live.alternativeItems || []).slice(0, 3);
-    return [liveToPreset(live, id, 'lol-pc'),
-      ...alternatives.map((alternative) => liveToPreset(live, id, 'lol-pc', alternative))];
+    return [
+      liveToPreset(live, id, 'lol-pc'),
+      buildLolArchetypePreset('offensive', id, live, tags),
+      buildLolArchetypePreset('defensive', id, live, tags),
+    ];
   }
   const primary = tags[0] || 'Fighter';
 
@@ -890,7 +1139,7 @@ export function getChampionBuildsList(tags: string[], champId = ''): MultiBuildP
         summaryEn: '100% Crit scaling with attack speed and sustain for skirmishes.',
         keystone: 'Lethal Tempo / Conqueror',
         items: [
-          { id: '3153', name: 'Blade of the Ruined King', nameAr: 'نصل الملك المحطَم', noteAr: 'أول أيتم ممتاز للتريدات واللايف ستيل.', noteEn: 'Early sustain + %HP on-hit.' },
+          { id: '3153', name: 'Blade of the Ruined King', nameAr: 'نصل الملك المحطَم', noteAr: 'أول أداة ممتازة للتريدات واللايف ستيل.', noteEn: 'Early sustain + %HP on-hit.' },
           { id: '3046', name: 'Phantom Dancer', nameAr: 'الراقص الشبح', noteAr: 'سرعة هجوم وكريت وحركة.', noteEn: 'Attack speed + Crit + ghosting.' },
           { id: '3031', name: 'Infinity Edge', nameAr: 'السيف الأبدي', noteAr: 'مضاعفة ضرر الكريت.', noteEn: 'Massive Crit damage spike.' },
           { id: '6673', name: 'Immortal Shieldbow', nameAr: 'القوس المدرع الخالد', noteAr: 'شيلد يحميك من الانفجار.', noteEn: 'Lifeline shield vs burst.' },

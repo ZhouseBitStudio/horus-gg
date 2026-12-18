@@ -39,6 +39,69 @@ export const CHAMPION_VIDEOS: Record<string, BilingualVideoGuide> = {
     ar: { videoId: 'lDegU4qGqjw', titleAr: 'شرح Kai\'Sa كامل بالعربي', titleEn: 'Kai\'Sa Arabic Guide' },
     en: { videoId: 'yLNMZt3FvFo', titleAr: 'فيديو Spotlight الرسمي لـ Kai\'Sa', titleEn: 'Kai\'Sa Official Champion Spotlight' },
   },
+  Fiora: {
+    ar: { videoId: 'HECTGTOasC4', titleAr: 'شرح Fiora ملكة الـ 1v1 كامل بالعربي', titleEn: 'Fiora Arabic Full Guide' },
+  },
+  Thresh: {
+    ar: { videoId: 'vOpgRZBLuew', titleAr: 'شرح Thresh الحارس المظلم كامل بالعربي', titleEn: 'Thresh Arabic Full Guide' },
+  },
+  Orianna: {
+    ar: { videoId: 'dXwJ20ih2yY', titleAr: 'شرح Orianna سيدة الآلة كامل بالعربي', titleEn: 'Orianna Arabic Full Guide' },
+  },
+  Morgana: {
+    ar: { videoId: '_X_9TxvtJig', titleAr: 'شرح Morgana الساحرة المظلمة بالعربي', titleEn: 'Morgana Arabic Full Guide' },
+  },
+  MasterYi: {
+    ar: { videoId: 'UDm5ng9srhk', titleAr: 'شرح Master Yi كامل بالعربي', titleEn: 'Master Yi Arabic Full Guide' },
+  },
+  Akali: {
+    ar: { videoId: 'lizE4gVpTXw', titleAr: 'شرح Akali القاتلة الخفية بالعربي', titleEn: 'Akali Arabic Full Guide' },
+  },
+  Irelia: {
+    ar: { videoId: 'Wx7O1R6ZT6o', titleAr: 'شرح Irelia كامل بالعربي', titleEn: 'Irelia Arabic Full Guide' },
+  },
+  Katarina: {
+    ar: { videoId: 'silwKgLFUuY', titleAr: 'شرح Katarina كامل بالعربي', titleEn: 'Katarina Arabic Full Guide' },
+  },
+  Viego: {
+    ar: { videoId: 'ZNMY8RGJTpA', titleAr: 'شرح Viego ملك الخراب بالعربي', titleEn: 'Viego Arabic Full Guide' },
+  },
+  Yone: {
+    ar: { videoId: '-9agGDY3_Co', titleAr: 'شرح Yone مقاتل الرياح بالعربي', titleEn: 'Yone Arabic Full Guide' },
+  },
+  Samira: {
+    ar: { videoId: 'lfa7R4ON5dk', titleAr: 'شرح Samira كامل بالعربي', titleEn: 'Samira Arabic Full Guide' },
+  },
+  Lissandra: {
+    ar: { videoId: 'VIJoBE6PZ98', titleAr: 'شرح Lissandra ملكة الجليد بالعربي', titleEn: 'Lissandra Arabic Full Guide' },
+  },
+  Aatrox: {
+    ar: { videoId: '7oY0qJs3aaM', titleAr: 'شرح Aatrox المحارب الشيطاني بالعربي', titleEn: 'Aatrox Arabic Full Guide' },
+  },
+  Ezreal: {
+    ar: { videoId: 'GCZ8nV6v1hM', titleAr: 'شرح Ezreal الرامي الماهر بالعربي', titleEn: 'Ezreal Arabic Full Guide' },
+  },
+  Caitlyn: {
+    ar: { videoId: 'x5dcOd1rvUE', titleAr: 'شرح Caitlyn كامل بالعربي', titleEn: 'Caitlyn Arabic Full Guide' },
+  },
+  Sylas: {
+    ar: { videoId: 'U1DbAueCfFM', titleAr: 'شرح Sylas سارق القدرات بالعربي', titleEn: 'Sylas Arabic Full Guide' },
+  },
+  Blitzcrank: {
+    ar: { videoId: 'UGM2aFUKtAw', titleAr: 'شرح Blitzcrank كامل بالعربي', titleEn: 'Blitzcrank Arabic Full Guide' },
+  },
+  Nautilus: {
+    ar: { videoId: 'iPd15K24YVM', titleAr: 'شرح Nautilus حاكم الأعماق بالعربي', titleEn: 'Nautilus Arabic Full Guide' },
+  },
+  Sett: {
+    ar: { videoId: 'klCYlesMji4', titleAr: 'شرح Sett زعيم الحلبة بالعربي', titleEn: 'Sett Arabic Full Guide' },
+  },
+  Gwen: {
+    ar: { videoId: 'BvN4bP8Anrg', titleAr: 'شرح Gwen كامل بالعربي', titleEn: 'Gwen Arabic Full Guide' },
+  },
+  Brand: {
+    ar: { videoId: 'D3fiZ-73J7Y', titleAr: 'شرح Brand كامل بالعربي', titleEn: 'Brand Arabic Full Guide' },
+  },
 };
 
 export interface LoreVideoLink {
@@ -47,7 +110,7 @@ export interface LoreVideoLink {
   labelEn: string;
   url: string;
   channel: string;
-  lang: 'ar' | 'en';
+  lang: 'ar' | 'en' | 'eg';
 }
 
 export const CHAMPION_LORE_VIDEOS: Record<string, LoreVideoLink[]> = {

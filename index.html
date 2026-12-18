@@ -7,7 +7,8 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
-    <meta name="theme-color" content="#0d1017" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#090c11" />
     <meta name="description" content="HORUS GG — منصة الإيسبورتس والألعاب لبيلدات وأبطال Wild Rift و LoL PC و Valorant والبطولات وصناع المحتوى" />
     <meta property="og:title" content="HORUS GG | حورس GG — منصة الإيسبورتس والألعاب" />
     <meta property="og:description" content="بيلدات، أدوات، أبطال، تسريبات، بطولات وصناع محتوى Wild Rift و LoL PC و Valorant" />
@@ -21,19 +22,20 @@
     <meta name="twitter:image" content="https://horus-gg.horusgg.workers.dev/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin />
+    <link rel="preconnect" href="https://valorant-api.com" crossorigin />
     <link
       rel="preload"
       as="image"
-      href="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Varus_0.jpg"
+      href="/hero/varus-hero.webp"
       fetchpriority="high"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
     />
   </head>
   <body class="antialiased selection:bg-[#fabc4d]/30 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "827f632efbff4173b58d1378d8943290"}'></script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

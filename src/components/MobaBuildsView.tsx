@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Bookmark, Check, Flame, ShieldAlert, Sparkles, Swords } from 'lucide-react';
+import { Check, Flame, ShieldAlert, Sparkles, Swords } from 'lucide-react';
 import { getChampIcon, getChampSplash, getItemIcon, getSpellIcon } from '../data/cdn';
+import { getRuneNameAr } from '../data/runeIcons';
 import type { Lang, MobaBuild, MobaLane, TrickEntry } from '../types';
 
 interface MobaBuildsViewProps {
@@ -21,19 +22,19 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
   tricks,
   selectedBuildId,
   onSelectBuild,
-  savedIds,
-  onToggleSave,
+  savedIds: _savedIds,
+  onToggleSave: _onToggleSave,
 }) => {
   const [lane, setLane] = useState<MobaLane>('all');
   const [subTab, setSubTab] = useState<'builds' | 'tricks'>('builds');
 
-  const accent = game === 'wild-rift' ? '#00c8ff' : '#c89b3c';
+  const accent = game === 'wild-rift' ? '#0284c7' : '#8c661c';
   const gameTitle =
     game === 'wild-rift'
-      ? lang === 'ar'
+      ? lang !== 'en'
         ? 'بيلدات وايلد ريفت (Wild Rift)'
         : 'Wild Rift Meta Builds'
-      : lang === 'ar'
+      : lang !== 'en'
       ? 'بيلدات وتريكات لول بي سي (LoL PC)'
       : 'League of Legends PC Builds & Tricks';
 
@@ -65,7 +66,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             <h1 className="text-xl sm:text-2xl font-extrabold text-white">{gameTitle}</h1>
           </div>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            {lang === 'ar'
+            {lang !== 'en'
               ? 'جدول الميتا + ترتيب المهارات + مسار الأدوات + نصائح'
               : 'Meta tier list, skill order matrix, item paths, and matchup tips'}
           </p>
@@ -80,7 +81,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             }`}
           >
             <Swords className="w-4 h-4" style={{ color: accent }} />
-            <span>{lang === 'ar' ? `البيلدات (${builds.length})` : `Builds (${builds.length})`}</span>
+            <span>{lang !== 'en' ? `التجهيزات (${builds.length})` : `Builds (${builds.length})`}</span>
           </button>
           <button
             onClick={() => setSubTab('tricks')}
@@ -89,7 +90,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             }`}
           >
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>{lang === 'ar' ? `تريكات وميكانيكس (${gameTricks.length})` : `Tricks (${gameTricks.length})`}</span>
+            <span>{lang !== 'en' ? `تريكات وميكانيكس (${gameTricks.length})` : `Tricks (${gameTricks.length})`}</span>
           </button>
         </div>
       </div>
@@ -111,7 +112,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                   }`}
                   style={active ? { borderColor: accent, color: accent } : undefined}
                 >
-                  {lang === 'ar' ? l.labelAr : l.labelEn}
+                  {lang !== 'en' ? l.labelAr : l.labelEn}
                 </button>
               );
             })}
@@ -122,21 +123,20 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             {/* Table */}
             <div className="xl:col-span-5 esports-panel overflow-hidden">
               <div className="grid grid-cols-12 px-3 py-2.5 bg-[#111827] border-b border-white/10 text-[11px] font-bold text-slate-400 uppercase">
-                <div className="col-span-5">{lang === 'ar' ? 'البطل' : 'Champion'}</div>
+                <div className="col-span-5">{lang !== 'en' ? 'البطل' : 'Champion'}</div>
                 <div className="col-span-2 text-center">Tier</div>
-                <div className="col-span-3 text-center">{lang === 'ar' ? 'الأدوات' : 'Core'}</div>
+                <div className="col-span-3 text-center">{lang !== 'en' ? 'الأدوات' : 'Core'}</div>
                 <div className="col-span-2 text-end">WR%</div>
               </div>
 
               <div className="divide-y divide-white/5 max-h-[680px] overflow-y-auto">
                 {filteredBuilds.length === 0 ? (
                   <div className="p-8 text-center text-sm text-slate-400">
-                    {lang === 'ar' ? 'مفيش بيلدات مطابقة للبحث في الدور ده.' : 'No builds found for this filter.'}
+                    {lang !== 'en' ? 'مفيش بيلدات مطابقة للبحث في الدور ده.' : 'No builds found for this filter.'}
                   </div>
                 ) : (
                   filteredBuilds.map((b) => {
                     const isSelected = activeBuild?.id === b.id;
-                    const isSaved = savedIds.includes(b.id);
                     return (
                       <div
                         key={b.id}
@@ -179,7 +179,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                                 key={idx}
                                 src={src}
                                 alt={item.name}
-                                title={lang === 'ar' ? item.nameAr : item.name}
+                                title={lang !== 'en' ? item.nameAr : item.name}
                                 className="w-6 h-6 border border-white/15 bg-[#080b12]"
                               />
                             ) : (
@@ -192,17 +192,6 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
 
                         <div className="col-span-2 flex items-center justify-end gap-2">
                           <span className="text-xs font-display font-bold text-emerald-400">{b.winRate}</span>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onToggleSave(b.id);
-                            }}
-                            className={`p-1 hover:text-white cursor-pointer ${
-                              isSaved ? 'text-[#c89b3c]' : 'text-slate-500'
-                            }`}
-                          >
-                            <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
-                          </button>
                         </div>
                       </div>
                     );
@@ -241,7 +230,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           </span>
                         </div>
                         <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                          {lang === 'ar' ? activeBuild.titleAr : activeBuild.titleEn}
+                          {lang !== 'en' ? activeBuild.titleAr : activeBuild.titleEn}
                         </p>
                       </div>
                     </div>
@@ -257,17 +246,6 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           />
                         </div>
                       ))}
-                      <button
-                        onClick={() => onToggleSave(activeBuild.id)}
-                        className={`px-3 py-2 border text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
-                          savedIds.includes(activeBuild.id)
-                            ? 'bg-[#c89b3c]/20 border-[#c89b3c] text-[#c89b3c]'
-                            : 'bg-[#080b12]/80 border-white/20 text-white hover:border-white/40'
-                        }`}
-                      >
-                        <Bookmark className="w-3.5 h-3.5" fill={savedIds.includes(activeBuild.id) ? 'currentColor' : 'none'} />
-                        <span>{savedIds.includes(activeBuild.id) ? (lang === 'ar' ? 'محفوظ' : 'Saved') : lang === 'ar' ? 'حفظ' : 'Save'}</span>
-                      </button>
                     </div>
                   </div>
                 </div>
@@ -277,21 +255,21 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                   {/* Meta Stats Strip */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                     <div className="p-2.5 bg-[#0a0f1a] border border-white/10">
-                      <div className="text-[11px] text-slate-400">{lang === 'ar' ? 'نسبة الفوز' : 'Win Rate'}</div>
+                      <div className="text-[11px] text-slate-400">{lang !== 'en' ? 'نسبة الفوز' : 'Win Rate'}</div>
                       <div className="text-base font-display font-bold text-emerald-400">{activeBuild.winRate}</div>
                     </div>
                     <div className="p-2.5 bg-[#0a0f1a] border border-white/10">
-                      <div className="text-[11px] text-slate-400">{lang === 'ar' ? 'نسبة الاختيار' : 'Pick Rate'}</div>
+                      <div className="text-[11px] text-slate-400">{lang !== 'en' ? 'نسبة الاختيار' : 'Pick Rate'}</div>
                       <div className="text-base font-display font-bold text-white">{activeBuild.pickRate}</div>
                     </div>
                     <div className="p-2.5 bg-[#0a0f1a] border border-white/10">
-                      <div className="text-[11px] text-slate-400">{lang === 'ar' ? 'الصعوبة' : 'Difficulty'}</div>
+                      <div className="text-[11px] text-slate-400">{lang !== 'en' ? 'الصعوبة' : 'Difficulty'}</div>
                       <div className="text-sm font-bold text-amber-300">
-                        {lang === 'ar' ? activeBuild.difficulty : activeBuild.difficultyEn}
+                        {lang !== 'en' ? activeBuild.difficulty : activeBuild.difficultyEn}
                       </div>
                     </div>
                     <div className="p-2.5 bg-[#0a0f1a] border border-white/10">
-                      <div className="text-[11px] text-slate-400">{lang === 'ar' ? 'تطوير المهارات' : 'Skill Priority'}</div>
+                      <div className="text-[11px] text-slate-400">{lang !== 'en' ? 'تطوير المهارات' : 'Skill Priority'}</div>
                       <div className="text-sm font-display font-bold text-white">
                         {activeBuild.skillPriority.join(' > ')}
                       </div>
@@ -301,7 +279,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                   {/* Items Path */}
                   <div className="space-y-3">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      {lang === 'ar' ? 'مسار الأدوات والأحذية' : 'Item Build Path'}
+                      {lang !== 'en' ? 'مسار الأدوات والأحذية' : 'Item Build Path'}
                     </h3>
                     <div className="flex flex-wrap items-center gap-2.5 p-3 bg-[#0a0f1a] border border-white/10">
                       {activeBuild.coreItems.map((item, i) => {
@@ -317,7 +295,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                                 />
                               )}
                               <span className="text-[10px] text-slate-300 mt-1 leading-tight">
-                                {lang === 'ar' ? item.nameAr : item.name}
+                                {lang !== 'en' ? item.nameAr : item.name}
                               </span>
                             </div>
                             {i < activeBuild.coreItems.length - 1 && (
@@ -332,27 +310,27 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           <img loading="lazy" decoding="async"
                             src={getItemIcon(activeBuild.boots.itemId)!}
                             alt={activeBuild.boots.name}
-                            className="w-10 h-10 border border-[#00c8ff]/40 bg-[#080b12]"
+                            className="w-10 h-10 border border-[#0284c7]/40 bg-[#080b12]"
                           />
                         )}
-                        <span className="text-[10px] text-[#00c8ff] mt-1 leading-tight">
-                          {lang === 'ar' ? activeBuild.boots.nameAr : activeBuild.boots.name}
+                        <span className="text-[10px] text-[#0284c7] mt-1 leading-tight">
+                          {lang !== 'en' ? activeBuild.boots.nameAr : activeBuild.boots.name}
                         </span>
                       </div>
                     </div>
 
                     {/* Situational */}
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="text-slate-400">{lang === 'ar' ? 'أدوات حسب الموقف:' : 'Situational:'}</span>
+                      <span className="text-slate-400">{lang !== 'en' ? 'أدوات حسب الموقف:' : 'Situational:'}</span>
                       {activeBuild.situationalItems.map((sit, i) => (
                         <span
                           key={i}
                           className="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0a0f1a] border border-white/10 text-slate-200"
                         >
                           {getItemIcon(sit.itemId) && (
-                            <img loading="lazy" decoding="async" src={getItemIcon(sit.itemId)!} alt={sit.name} className="w-4 h-4" />
+                            <img loading="lazy" decoding="async" src={getItemIcon(sit.itemId)!} alt={sit.name} className="w-6 h-6 rounded" />
                           )}
-                          <span>{lang === 'ar' ? sit.nameAr : sit.name}</span>
+                          <span>{lang !== 'en' ? sit.nameAr : sit.name}</span>
                         </span>
                       ))}
                     </div>
@@ -361,22 +339,27 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                   {/* Runes & Matchups */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 bg-[#0a0f1a] border border-white/10 space-y-2.5">
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#c89b3c]">
-                        {lang === 'ar' ? 'الرونز (Runes)' : 'Runes Setup'}
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#8c661c]">
+                        {lang !== 'en' ? 'الرونز (Runes)' : 'Runes Setup'}
                       </div>
                       <div className="text-sm font-bold text-white">
-                        Keystone: <span className="text-[#c89b3c]">{activeBuild.runes.keystone}</span>
-                        {lang === 'ar' && <span className="text-xs text-slate-400 ms-1.5">({activeBuild.runes.keystoneAr})</span>}
+                        {lang !== 'en' ? 'رون أساسي: ' : 'Keystone: '}
+                        <span className="text-[#8c661c]">
+                          {lang !== 'en' ? getRuneNameAr(activeBuild.runes.keystone) : activeBuild.runes.keystone}
+                        </span>
+                        {lang !== 'en' && activeBuild.runes.keystoneAr && (
+                          <span className="text-xs text-slate-400 ms-1.5">({activeBuild.runes.keystoneAr})</span>
+                        )}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {activeBuild.runes.primaryRunes.map((r) => (
                           <span key={r} className="px-2 py-0.5 text-[11px] bg-white/5 border border-white/10 text-slate-200">
-                            {r}
+                            {lang !== 'en' ? getRuneNameAr(r) : r}
                           </span>
                         ))}
                         {activeBuild.runes.secondaryRunes.map((r) => (
                           <span key={r} className="px-2 py-0.5 text-[11px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
-                            {r}
+                            {lang !== 'en' ? getRuneNameAr(r) : r}
                           </span>
                         ))}
                       </div>
@@ -385,15 +368,15 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                     <div className="p-4 bg-[#0a0f1a] border border-white/10 space-y-2.5">
                       <div className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                         <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
-                        <span>{lang === 'ar' ? 'المواجهات (Matchups)' : 'Matchups'}</span>
+                        <span>{lang !== 'en' ? 'المواجهات (Matchups)' : 'Matchups'}</span>
                       </div>
                       <div className="text-xs space-y-1.5">
                         <div>
-                          <span className="text-rose-400 font-semibold">{lang === 'ar' ? 'صعب ضد: ' : 'Counters: '}</span>
+                          <span className="text-rose-400 font-semibold">{lang !== 'en' ? 'صعب ضد: ' : 'Counters: '}</span>
                           <span className="text-slate-200">{activeBuild.counters.join(' • ')}</span>
                         </div>
                         <div>
-                          <span className="text-emerald-400 font-semibold">{lang === 'ar' ? 'قوي ضد: ' : 'Strong vs: '}</span>
+                          <span className="text-emerald-400 font-semibold">{lang !== 'en' ? 'قوي ضد: ' : 'Strong vs: '}</span>
                           <span className="text-slate-200">{activeBuild.strongAgainst.join(' • ')}</span>
                         </div>
                       </div>
@@ -403,7 +386,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                   {/* Skill Level Order Matrix */}
                   <div className="space-y-2">
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                      {lang === 'ar' ? 'ترتيب المهارات حسب الليفل' : 'Skill Level Order'}
+                      {lang !== 'en' ? 'ترتيب المهارات حسب الليفل' : 'Skill Level Order'}
                     </div>
                     <div className="overflow-x-auto bg-[#0a0f1a] border border-white/10 p-2.5">
                       <div className="flex gap-1 min-w-max">
@@ -413,9 +396,9 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                             <span
                               className={`w-6 h-6 flex items-center justify-center text-[11px] font-display font-bold border ${
                                 sk === 'R'
-                                  ? 'bg-[#c89b3c]/25 border-[#c89b3c] text-[#c89b3c]'
+                                  ? 'bg-[#8c661c]/25 border-[#8c661c] text-[#8c661c]'
                                   : sk === activeBuild.skillPriority[0]
-                                  ? 'bg-[#00c8ff]/20 border-[#00c8ff]/50 text-[#00c8ff]'
+                                  ? 'bg-[#0284c7]/20 border-[#0284c7]/50 text-[#0284c7]'
                                   : 'bg-white/5 border-white/10 text-slate-300'
                               }`}
                             >
@@ -432,16 +415,16 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
                         <Flame className="w-3.5 h-3.5" style={{ color: accent }} />
-                        {lang === 'ar' ? 'نصايح وتريكات البطل' : 'Pro Tips & Tricks'}
+                        {lang !== 'en' ? 'نصايح وتريكات البطل' : 'Pro Tips & Tricks'}
                       </span>
                       {activeBuild.creatorCredit && (
                         <span className="text-[11px] text-slate-400">
-                          {lang === 'ar' ? `ترشيح: ${activeBuild.creatorCredit}` : `Pick by: ${activeBuild.creatorCredit}`}
+                          {lang !== 'en' ? `ترشيح: ${activeBuild.creatorCredit}` : `Pick by: ${activeBuild.creatorCredit}`}
                         </span>
                       )}
                     </div>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300">
-                      {(lang === 'ar' ? activeBuild.tipsAr : activeBuild.tipsEn).map((tip, i) => (
+                      {(lang !== 'en' ? activeBuild.tipsAr : activeBuild.tipsEn).map((tip, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                           <span>{tip}</span>
@@ -461,20 +444,20 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             <div key={t.id} className="esports-panel p-5 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] px-2 py-0.5 bg-white/5 border border-white/10 text-[#c89b3c] font-bold">
+                  <span className="text-[11px] px-2 py-0.5 bg-white/5 border border-white/10 text-[#8c661c] font-bold">
                     {t.subject}
                   </span>
                   <span className="text-[11px] text-slate-400">
-                    {lang === 'ar' ? `${t.categoryAr} • ${t.difficulty}` : `${t.categoryEn} • ${t.difficultyEn}`}
+                    {lang !== 'en' ? `${t.categoryAr} • ${t.difficulty}` : `${t.categoryEn} • ${t.difficultyEn}`}
                   </span>
                 </div>
                 <h3 className="text-base font-bold text-white">
-                  {lang === 'ar' ? t.titleAr : t.titleEn}
+                  {lang !== 'en' ? t.titleAr : t.titleEn}
                 </h3>
                 <ol className="space-y-2 text-xs sm:text-sm text-slate-300">
-                  {(lang === 'ar' ? t.stepsAr : t.stepsEn).map((st, idx) => (
+                  {(lang !== 'en' ? t.stepsAr : t.stepsEn).map((st, idx) => (
                     <li key={idx} className="flex gap-2">
-                      <span className="font-display font-bold text-[#c89b3c]">0{idx + 1}</span>
+                      <span className="font-display font-bold text-[#8c661c]">0{idx + 1}</span>
                       <span>{st}</span>
                     </li>
                   ))}
@@ -482,8 +465,8 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
               </div>
 
               <div className="p-3 bg-[#0a0f1a] border border-white/10 text-xs text-emerald-300">
-                <span className="font-bold">{lang === 'ar' ? 'ملحوظة احترافية: ' : 'Pro Note: '}</span>
-                {lang === 'ar' ? t.proNoteAr : t.proNoteEn}
+                <span className="font-bold">{lang !== 'en' ? 'ملحوظة احترافية: ' : 'Pro Note: '}</span>
+                {lang !== 'en' ? t.proNoteAr : t.proNoteEn}
               </div>
             </div>
           ))}

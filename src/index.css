@@ -2,25 +2,59 @@
 
 :root,
 [data-theme='dark'] {
-  --bg-base: #0d1017;
-  --bg-surface: #141821;
-  --bg-elevated: #1a1f2a;
-  --bg-muted: #222836;
-  --text-primary: #e6e9f2;
-  --text-secondary: #9ca3b5;
-  --border-subtle: #262d3d;
-  --border-strong: #41495b;
-  --tooltip-bg: #141821;
-  --header-bg: #0d1017;
-  --brand-gold: #fabc4d;
-  --accent-blue: #79b8fe;
-  --gold: #fabc4d;
-  --price-gold: #fabc4d;
-  --game-lol: #c89b3c;
+  --bg-base: #090c11;
+  --bg-surface: #111318;
+  --bg-elevated: #171a20;
+  --bg-muted: #1f232b;
+  --text-primary: #edeae2;
+  --text-secondary: #a1a4ad;
+  --border-subtle: #252830;
+  --border-strong: #464954;
+  --tooltip-bg: #111318;
+  --header-bg: #090c11;
+  --brand-gold: #cdae6e;
+  --accent-blue: #10c5b5;
+  --gold: #cdae6e;
+  --price-gold: #cdae6e;
+  --game-lol: #c8aa6b;
   --game-val: #d92638;
-  --game-wr: #00b8d9;
+  --game-wr: #10c5b5;
+  /* Text-safe variants of the game accents (AA on dark surfaces). */
+  --game-lol-text: #d6b877;
+  --game-val-text: #ff6b78;
+  --game-wr-text: #38bdf8;
   --live: #d92638;
   --on-live: #ffffff;
+  /* Text color on filled gold/brand buttons. */
+  --on-brand: #090c11;
+  /* Text-safe accents used on themed surfaces (light theme darkens them). */
+  --amber-text: #f59e0b;
+  --amber-hover: #fbbf24;
+  --gold-text: #cdae6e;
+  --emerald-text: #34d399;
+  --green-text: #4ade80;
+  --red-text: #f87171;
+  /* Item tooltip stat/damage colors. */
+  --stat-ap: #c084fc;
+  --stat-mpen: #a78bfa;
+  --stat-mr: #0284c7;
+  --stat-ad: #fb923c;
+  --stat-arpen: #f97316;
+  --stat-as: #fbbf24;
+  --stat-crit: #f87171;
+  --stat-hp: #4ade80;
+  --stat-manaregen: #7dd3fc;
+  --stat-mana: #60a5fa;
+  --stat-armor: #facc15;
+  --stat-haste: #2dd4bf;
+  --stat-ms: #a3e635;
+  --stat-lifesteal: #fb7185;
+  --stat-tenacity: #94a3b8;
+  --stat-heal: #34d399;
+  --stat-gold: #fcd34d;
+  --stat-true: #f8fafc;
+  --stat-default: #e2e8f0;
+  --stat-shield: #93c5fd;
   --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -72,8 +106,38 @@
   --game-lol: #8a5000;
   --game-val: #b42332;
   --game-wr: #006c80;
+  --game-lol-text: #8a5000;
+  --game-val-text: #8f1926;
+  --game-wr-text: #075985;
   --live: #b42332;
   --on-live: #ffffff;
+  --on-brand: #ffffff;
+  --amber-text: #92400e;
+  --amber-hover: #b45309;
+  --gold-text: #8a5000;
+  --emerald-text: #047857;
+  --green-text: #15803d;
+  --red-text: #b91c1c;
+  --stat-ap: #7e22ce;
+  --stat-mpen: #6d28d9;
+  --stat-mr: #0369a1;
+  --stat-ad: #b45309;
+  --stat-arpen: #c2410c;
+  --stat-as: #a16207;
+  --stat-crit: #b91c1c;
+  --stat-hp: #15803d;
+  --stat-manaregen: #0369a1;
+  --stat-mana: #1d4ed8;
+  --stat-armor: #a16207;
+  --stat-haste: #0f766e;
+  --stat-ms: #4d7c0f;
+  --stat-lifesteal: #be123c;
+  --stat-tenacity: #475569;
+  --stat-heal: #047857;
+  --stat-gold: #a16207;
+  --stat-true: #0f172a;
+  --stat-default: #334155;
+  --stat-shield: #1d4ed8;
   --panel-shadow: none;
 }
 
@@ -139,24 +203,83 @@ h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
+.riot-panel,
+.rounded-2xl.border:not([role="dialog"]),
+.rounded-xl.border:not([role="dialog"]),
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: 14px !important;
+}
+
+.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
+.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
+.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
+
 .riot-panel {
+  position: relative;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: var(--r-lg);
   box-shadow: none;
 }
 
+.riot-panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 18px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(205, 174, 110, 0.55), rgba(16, 197, 181, 0.4), transparent);
+  pointer-events: none;
+}
+
 .riot-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: none;
   border-radius: var(--r-md);
   box-shadow: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .riot-panel,
 .riot-card {
   box-shadow: none !important;
+}
+
+/* Unified Pro Esports geometry: crisp 4px buttons, 6px cards & icon frames */
+.horus-btn-chamfer,
+.horus-btn-angled,
+.horus-btn-soft {
+  border-radius: 4px;
+  transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+}
+.horus-btn-chamfer:hover,
+.horus-btn-angled:hover,
+.horus-btn-soft:hover {
+  transform: translateY(-1px);
+}
+
+.horus-btn-tab {
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.horus-icon-hex,
+.horus-icon-oct,
+.horus-icon-bevel {
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+/* Compact horizontal tab/filter strips stay comfortable to tap on phones. */
+@media (max-width: 639px) {
+  [data-horus-drag-row] button,
+  [data-horus-drag-row] a[href] {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 .app-bottom-nav {
@@ -204,6 +327,66 @@ h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@keyframes horusAiFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(200, 155, 60, 0.42);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(200, 155, 60, 0);
+  }
+}
+
+@keyframes horusEyePulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.45));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+  }
+}
+
+.horus-ai-fab {
+  animation: horusAiFloat 2.8s ease-in-out infinite;
+}
+
+.horus-ai-eye {
+  animation: horusEyePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes horusNotifDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes horusNotifOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+}
+
+.horus-notif-popup {
+  animation: horusNotifDrop 0.4s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+}
+
+.horus-notif-popup--out {
+  animation: horusNotifOut 0.36s cubic-bezier(0.55, 0, 1, 0.45) forwards;
 }
 
 .riot-card:hover {
@@ -310,6 +493,16 @@ h3, h4 {
   outline: 2px solid var(--brand-gold);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Keyboard users get a visible ring everywhere, not just in the footer. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 2px;
 }
 
 /* Gold used for prices and numeric labels: amber-400 reads at about 1.6:1 on a
@@ -462,3 +655,141 @@ h3, h4 {
 [dir='rtl'] #root h4 {
   line-height: 1.5;
 }
+
+/* Low-end / legacy mobile GPU performance: disable heavy backdrop blurs on small
+   viewports and skip off-screen panel painting while keeping identical visuals. */
+@media (max-width: 767px) {
+  .backdrop-blur-xl,
+  .backdrop-blur-lg,
+  .backdrop-blur-md,
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+.riot-panel,
+.rounded-2xl.border:not([role="dialog"]),
+.rounded-xl.border:not([role="dialog"]),
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: 14px !important;
+}
+
+.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
+.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
+.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
+
+.riot-panel {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+@keyframes horusDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes horusEyeOpen {
+  0% {
+    transform: scaleY(0.18) scaleX(0.92);
+    opacity: 0.5;
+  }
+  60% {
+    transform: scaleY(1.08) scaleX(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-horus-dropdown {
+  animation: horusDropdownIn 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.horus-ai-eye {
+  animation: horusEyeOpen 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+
+
+
+@keyframes horusSidebarInRtl {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes horusSidebarInLtr {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[dir="rtl"] .animate-horus-sidebar {
+  animation: horusSidebarInRtl 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[dir="ltr"] .animate-horus-sidebar {
+  animation: horusSidebarInLtr 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes horusImgFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+main img {
+  animation: horusImgFadeIn 220ms ease-out both;
+}
+
+.riot-panel,
+.rounded-2xl.border:not([role="dialog"]),
+.rounded-xl.border:not([role="dialog"]),
+.rounded-lg.border:not([role="dialog"]) {
+  border-radius: 14px !important;
+}
+
+.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
+.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
+.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
+
+.riot-panel {
+  border-radius: 2px !important;
+  background-image: linear-gradient(
+    155deg,
+    rgba(22, 30, 46, 0.92) 0%,
+    rgba(11, 14, 22, 0.96) 55%,
+    rgba(17, 24, 39, 0.94) 100%
+  );
+  border-color: rgba(205, 174, 110, 0.22);
+  border-top: 2px solid rgba(205, 174, 110, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Opt-out for content cards that read better rounded (rune browser, galleries). */
+.keep-round .rounded-xl.border:not([role="dialog"]),
+.keep-round .rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
+.keep-round .rounded-2xl.border:not([role="dialog"]) { border-radius: 14px !important; }

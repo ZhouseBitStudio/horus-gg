@@ -1,0 +1,147 @@
+# HORUS GG — Complete Site Knowledge
+
+- **Platform**: HORUS GG | حورس GG (https://horus-gg.horusgg.workers.dev)
+- **Type**: 100% Free Egyptian Esports & Coaching Platform (Wild Rift, LoL PC, VALORANT)
+- **Support / Contact**: Vodafone Cash `01092427971` · WhatsApp https://wa.me/201092427971
+
+## Counts
+- **pages**: 16
+- **championTricks**: 175
+- **wrChampionStats**: 137
+- **wildRiftItems**: 207
+- **creatorsAndTeams**: 95
+- **tournaments**: 70
+- **proTricks**: 72
+- **valorantTricks**: 6
+- **crosshairPresets**: 4
+- **glossaryTerms**: 43
+- **patches**: 19
+- **runes**: 83
+- **summonerSpells**: 9
+
+## Site Pages & Routes
+- **الرئيسية** (Home): `#/home`
+- **أبطال وايلد ريفت وبيلداتهم** (Wild Rift Champions & Builds): `#/wild-rift/all`
+- **الحيل والنصائح (Wild Rift)** (Wild Rift Pro Tricks): `#/wild-rift/tricks`
+- **أبطال LoL PC وبيلداتهم** (LoL PC Champions & Builds): `#/lol-pc/all`
+- **الحيل والنصائح (LoL PC)** (LoL PC Pro Tricks): `#/lol-pc/tricks`
+- **فالورانت (العملاء، التريكات، التصويب)** (VALORANT Hub): `#/valorant`
+- **موسوعة أدوات وايلد ريفت** (Wild Rift Items): `#/items/wild-rift`
+- **موسوعة أدوات LoL PC** (LoL PC Items): `#/items/lol-pc`
+- **شجرة الرونز** (Runes Tree): `#/runes`
+- **المباريات المباشرة والقادمة والنتائج** (Esports Matches): `#/esports/matches`
+- **الفرق المصرية والعالمية** (Esports Teams): `#/esports/teams`
+- **البطولات** (Tournaments): `#/esports/tournaments`
+- **صناع المحتوى والستريمرز Live** (Creators & Live Streamers): `#/streamers`
+- **التحديثات والباتشات** (Patches & Updates): `#/patches`
+- **قاموس المصطلحات** (Esports Glossary): `#/glossary`
+- **التسريبات** (Leaks & Rumors): `#/leaks`
+
+## Egyptian & Pro Teams
+- **أنوبيس جيمنج (Anubis Gaming)** (مصر 🇪🇬) — أبطال الدوري العربي Arabian League 2026 (Spring & Summer) وأحد أعمدة الرياضات الإلكترونية في مصر والشرق الأوسط. (`#/esports/teams/lol-pc`)
+- **القناة الرسمية (LoL Arabia)** (MENA 🏆) — القناة الرسمية لبطولات Arabian League وفعاليات ليج أوف ليجيندز في المنطقة العربية. (`#/esports/teams/lol-pc`)
+- **فالورانت أرابيا الرسمية** (MENA 🏆) — البثوث الرسمية لبطولات VCT MENA Challengers وResilience. (`#/esports/teams/valorant`)
+- **تيم رعد (Team RA'AD)** (مصر 🇪🇬) — من أعرق فرق الرياضات الإلكترونية المصرية في الدوري العربي وفالورانت مينا. (`#/esports/teams/lol-pc`)
+- **جيكاي إيسبورتس (Geekay)** (الإمارات / MENA 🇦🇪) — أبطال الدوري العربي 2024-2025 وممثلي المنطقة في بطولات EMEA Masters. (`#/esports/teams/lol-pc`)
+- **تيم فالكونز (Team Falcons)** (السعودية / MENA 🇸🇦) — أبطال VCL MENA Resilience 2024 وأحد أكبر منظمات الرياضات الإلكترونية في العالم. (`#/esports/teams/valorant`)
+- **تويستد مايندز (Twisted Minds)** (السعودية / MENA 🇸🇦) — أبطال فالورانت مينا 2025 ومنافس قوي في الدوري العربي لـ LoL. (`#/esports/teams/valorant`)
+- **نيجما جالاكسي (Nigma Galaxy)** (MENA 🌍) — أبطال Arabian League 2024 Spring وأحد أبرز فرق الشرق الأوسط. (`#/esports/teams/lol-pc`)
+- **وايلد ريفت إيسبورتس الرسمية** (Global 🏆) — القناة الرسمية لبطولات وبثوث وايلد ريفت العالمية والاحترافية. (`#/esports/teams/wild-rift`)
+- **لوس راتونيس (Los Ratones)** (Europe 🏆) — الفريق الأسطوري في الرياضات الإلكترونية بقيادة المدرب Caedrel وتشكيلة Thebausffs و Velja و Nemesis و Crownie و Rekkles. (`#/esports/teams/lol-pc`)
+- **T1** (كوريا الجنوبية 🇰🇷) — القناة الرسمية لمنظمة T1 الكورية في League of Legends و VALORANT. (`#/esports/teams/lol-pc`)
+- **جين جي (Gen.G)** (كوريا الجنوبية 🇰🇷) — منظمة Gen.G الكورية العالمية في League of Legends و VALORANT. (`#/esports/teams/lol-pc`)
+- **جي تو إيسبورتس (G2)** (ألمانيا 🇩🇪) — أحد أنجح الفرق الأوروبية في League of Legends و VALORANT. (`#/esports/teams/lol-pc`)
+- **فناتيك (Fnatic)** (المملكة المتحدة 🇬🇧) — منظمة Fnatic البريطانية العريقة في League of Legends و VALORANT. (`#/esports/teams/lol-pc`)
+- **بيليبيلي جيمنج (BLG)** (الصين 🇨🇳) — فريق Bilibili Gaming الصيني بطل العالم في LoL PC 2026 ومنافس VCT China. (`#/esports/teams/lol-pc`)
+- **كارمين كورب (KC)** (فرنسا 🇫🇷) — منظمة Karmine Corp الفرنسية صاحبة أكبر قاعدة جماهيرية في أوروبا. (`#/esports/teams/lol-pc`)
+- **هانوا لايف (HLE)** (كوريا الجنوبية 🇰🇷) — فريق Hanwha Life Esports الكوري المنافس في دوري LCK. (`#/esports/teams/lol-pc`)
+- **تيم ليكويد (Team Liquid)** (هولندا / أمريكا 🇳🇱🇺🇸) — منظمة Team Liquid العالمية في League of Legends و VALORANT. (`#/esports/teams/lol-pc`)
+- **سينتينيلز (Sentinels)** (الولايات المتحدة 🇺🇸) — أشهر فريق فالورانت في الأمريكتين وبطل Masters مرتين. (`#/esports/teams/valorant`)
+- **لاود (LOUD)** (البرازيل 🇧🇷) — منظمة LOUD البرازيلية بطلة العالم في VALORANT ومنافسة CBLOL/LTA. (`#/esports/teams/valorant`)
+- **بيبر ريكس (PRX)** (سنغافورة 🇸🇬) — فريق Paper Rex السنغافوري صاحب أسلوب اللعب الهجومي في VCT Pacific. (`#/esports/teams/valorant`)
+- **كيوم دركس (KIWOOM DRX)** (كوريا الجنوبية 🇰🇷) — منظمة كورية تُعرف الآن باسم KIWOOM DRX (سابقًا DRX)، بطلة العالم LoL 2022 ومنافسة VCT Pacific. (`#/esports/teams/valorant`)
+- **إن آر جي (NRG)** (الولايات المتحدة 🇺🇸) — منظمة NRG الأمريكية بطلة العالم في فالورانت 2025 في باريس. (`#/esports/teams/valorant`)
+- **تيم هيريتيكس (Heretics)** (إسبانيا 🇪🇸) — منظمة Team Heretics الإسبانية المنافسة في VCT EMEA و LEC. (`#/esports/teams/valorant`)
+- **نوفا إيسبورتس (Nova)** (الصين / هونغ كونغ 🇨🇳) — فريق Nova Esports بطل العالم في وايلد ريفت (Icons 2022) ومنافس VCT China. (`#/esports/teams/wild-rift`)
+- **3BL Esports** (MENA) — فريق في الدوري العربي 2026 (Summer) — منطقة الشرق الأوسط وشمال أفريقيا. (`#/esports/teams/lol-pc`)
+- **BAAM Esports** (MENA) — فريق في الدوري العربي 2026 (Summer) — منطقة الشرق الأوسط وشمال أفريقيا. (`#/esports/teams/lol-pc`)
+- **Disruptors** (MENA) — فريق في الدوري العربي 2026 (Summer) — منطقة الشرق الأوسط وشمال أفريقيا. (`#/esports/teams/lol-pc`)
+- **One More Esports** (MENA) — فريق في الدوري العربي 2026 (Summer) — منطقة الشرق الأوسط وشمال أفريقيا. (`#/esports/teams/lol-pc`)
+- **JSK Esports** (MENA) — فريق في الدوري العربي 2026 (Summer) — منطقة الشرق الأوسط وشمال أفريقيا. (`#/esports/teams/lol-pc`)
+- **GnG Amazigh** (MENA) — فريق في الدوري العربي 2026 (Summer) — منطقة الشرق الأوسط وشمال أفريقيا. (`#/esports/teams/lol-pc`)
+- **Pyramid IV Esports** (MENA) — فريق في الدوري العربي 2026 (Summer) — منطقة الشرق الأوسط وشمال أفريقيا. (`#/esports/teams/lol-pc`)
+
+## Featured Creators & Streamers
+- **عبده فوج (AbdoF0G)** (مصر 🇪🇬) — شريك رسمي لـ Riot Games MEA، صانع محتوى ومعلق ومحلل في Wild Rift وLeague of Legends ومنظم بطولات مجتمعية. (`#/streamers/wild-rift/creator-abdof0g`)
+- **فارس جيمنج (FaresGaming500)** (مصر 🇪🇬) — شريك رسمي لـ Riot Games وجانجلر محترف في League of Legends (Viego / Shaco) — شروحات، أوت بلايز، وبثوث حية. (`#/streamers/lol-pc/creator-faresgaming`)
+- **مستر زرعة (Mr Zar3a)** (مصر 🇪🇬) — صانع محتوى وستريمر مصري شهير في League of Legends — تحديات رانك، مونتاج كوميدي، وبثوث يومية. (`#/streamers/lol-pc/creator-mrzar3a`)
+- **دادي عدلي (Daddy Adly)** (مصر 🇪🇬) — صانع محتوى وستريمر مصري للعبة League of Legends على يوتيوب وتويتش. (`#/streamers/lol-pc/creator-daddyadly`)
+- **زعبولات (Za3bolat)** (مصر 🇪🇬) — محتوى جيمنج باللهجة المصرية — شروحات الأبطال والرولات، تحليل الباتشات، وشروحات للمبتدئين في League of Legends و Wild Rift، مع لقطات وضحك من GTA وألعاب الموبايل. (`#/streamers/lol-pc/creator-za3bolat`)
+- **ليج أوف شاهين (League of Shaheen)** (مصر 🇪🇬) — صفحة يديرها حسين شاهين — أخبار وقصص وتقارير إيسبورتس بالعربي بتركيز على League of Legends، من مشهد اللعبة في مصر والمنطقة. (`#/streamers/lol-pc/creator-leagueofshaheen`)
+- **شيكو (SHEKOttv)** (عالمي 🌍) — ستريمر وصانع محتوى إنجليزي للعبة League of Legends — كليبات جيم بلاي، لقطات رانك عالية، وبثوث مستمرة على تويتش كشريك للعبة. (`#/streamers/lol-pc/creator-shekottv`)
+- **أحمد بانا (BanaPlayzz)** (العالم العربي 🌍) — صانع محتوى ومعلّق إيسبورتس (أحمد بانا) — شرح الآيتمز والباتشات والشخصيات وقصصها في League of Legends و Wild Rift، مع تحليل وتعليق على البطولات وأخبار الجيمنج. (`#/streamers/lol-pc/creator-banaplayzz`)
+- **ميروكسي (Meroxi)** (مصر 🇪🇬) — ستريمر فالورانت مصري معروف بلقطات Cypher الاحترافية وبثوث الرانك على تويتش ويوتيوب. (`#/streamers/valorant/creator-meroxi`)
+- **جو / ويب ماستر (xWeebMaster)** (مصر 🇪🇬) — ستريمر فالورانت مصري معروف بلعب Sova والبثوث التفاعلية مع المجتمع المصري. (`#/streamers/valorant/creator-xweebmaster`)
+- **شادوزا (Shadowza)** (مصر 🇪🇬) — ستريمر فالورانت مصري على تويتش ويوتيوب معروف بلعب الـ Controllers مثل Brimstone. (`#/streamers/valorant/creator-shadowza`)
+- **أراب لول — مدرسة الزنيق (Arab Lol)** (العالم العربي 🌍) — من أشهر قنوات الشرح العربية لأبطال لول ووايلد ريفت وسلسلة مدرسة الزنيق التعليمية. (`#/streamers/lol-pc/creator-arablol`)
+- **يوميات ليق العرب (Arab LoL Highlights)** (العالم العربي 🌍) — أشهر قناة يوتيوب تجمع يومياً أفضل لقطات وكليبات صناع محتوى League of Legends العرب على تويتش وكيك. (`#/streamers/lol-pc/creator-arablolhighlights`)
+- **سايلنت داش (Silent_dash1)** (العالم العربي 🌍) — ستريمر League of Legends عربي نشط على تويتش. (`#/streamers/lol-pc/creator-silentdash`)
+- **آي فيرليس (iFearless72)** (العالم العربي 🌍) — ستريمر League of Legends عربي على تويتش. (`#/streamers/lol-pc/creator-ifearless72`)
+- **إيتاركوس (Etarcos_)** (العالم العربي 🌍) — ستريمر League of Legends عربي على تويتش يشارك في لقطات مجتمع لول العرب. (`#/streamers/lol-pc/creator-etarcos`)
+- **سنو (Snow AR)** (مصر / العالم العربي 🇪🇬) — من أشهر صناع محتوى League of Legends العرب — بثوث يومية وميمز ومحتوى ترفيهي وتنافسي. (`#/streamers/lol-pc/creator-snow-ar`)
+- **ماجد (maged_lol)** (مصر 🇪🇬) — لاعب التوب لين المحترف في Anubis Gaming وبثوث هاي إيلو وشروحات Solo Queue. (`#/streamers/lol-pc/creator-maged`)
+- **ريتد (RateD)** (مصر 🇪🇬) — جانجلر مصري محترف سابق في Anubis Gaming و RA'AD وبطل Intel Arabian Cup. (`#/streamers/lol-pc/creator-rated`)
+- **هيل ديمون (HellDemon_lol)** (مصر / العالم العربي 🇪🇬) — صانع محتوى وستريمر League of Legends معروف بلعب Vel'Koz ومقاطع لول أرابيا. (`#/streamers/lol-pc/creator-helldemon`)
+- **ميجو (Megooii)** (العالم العربي 🌍) — من أبرز صناع محتوى فالورانت العرب على تويتش ويوتيوب — لقطات ريدينت وتصويب احترافي. (`#/streamers/valorant/creator-megooii`)
+- **أودو (OUDO)** (العالم العربي 🌍) — أدلة شاملة (Guides) لأبطال وايلد ريفت واحتراف الماكرو والـ Lanes على الموبايل. (`#/streamers/wild-rift/creator-oudo`)
+- **شديدو (Shededoo)** (العالم العربي 🌍) — يركز على فالورانت، تحديات الرانك، ومحتوى المجتمع العربي على يوتيوب وتويتش. (`#/streamers/valorant/creator-shededoo`)
+- **تيمون (TemoonX)** (العالم العربي 🌍) — فيديوهات ومقاطع ترفيهية وتنافسية للعبة فالورانت ولقطات الرانك الجماعي. (`#/streamers/valorant/creator-temoonx`)
+- **ألفي (1000E)** (العالم العربي 🌍) — فعاليات وتحديات ترفيهية ومحتوى مميز لمجتمع ليج أوف ليجيندز العربي. (`#/streamers/lol-pc/creator-1000e`)
+- **جوسر (Zoser)** (العالم العربي 🌍) — يركز على ليج أوف ليجيندز بي سي ويقدم لقطات وتجارب لعب بمستويات متقدمة. (`#/streamers/lol-pc/creator-zoser`)
+- **رايزو (Raiizow)** (MENA 🏆) — أحد أبرز المعلقين والمحللين في بطولات Riot العربية الرسمية (Arabian League / VCT MENA). (`#/streamers/lol-pc/creator-raiizow`)
+- **عمر أمينز (Omar AminZ)** (مصر 🇪🇬) — من أشهر صناع محتوى فالورانت في مصر — بثوث رانك يومية ولعب تنافسي على تويتش. (`#/streamers/valorant/creator-omaraminz`)
+- **تونة (Tuna)** (مصر 🇪🇬) — ستريمر فالورانت مصري نشط على تويتش يقدم رانكات عالية ولقطات يومية. (`#/streamers/valorant/creator-tunavalo`)
+- **إيجي فالو (EgyValo)** (مصر 🇪🇬) — أكبر قناة تجمع أفضل لقطات وكليبات صناع محتوى فالورانت المصريين على تويتش. (`#/streamers/valorant/creator-egyvalo`)
+- **سبايزيرا (SpYzera)** (السعودية 🇸🇦) — لاعب فالورانت محترف وبطل VCL MENA مع Team Falcons وبثوث رانك عالية. (`#/streamers/valorant/creator-spyzera`)
+- **طارق (Tarik)** (الولايات المتحدة 🇺🇸) — أشهر ستريمر فالورانت في العالم — بثوث حية يومية وWatch Parties لجميع بطولات VCT. (`#/streamers/valorant/creator-tarik`)
+- **تينز (TenZ)** (كندا 🇨🇦) — أسطورة فالورانت ولاعب Sentinels السابق — بثوث رانك، إعدادات، ونصائح Aim. (`#/streamers/valorant/creator-tenz`)
+- **إف إن إس (FNS)** (كندا 🇨🇦) — أحد أشهر القادة (IGL) في تاريخ فالورانت وبثوث تحليل وWatch Parties لبطولات VCT. (`#/streamers/valorant/creator-fns`)
+- **بوستر (Boaster)** (بريطانيا 🇬🇧) — قائد فريق Fnatic في دوري VCT EMEA — بثوث تكتيكية وتعليمية على تويتش. (`#/streamers/valorant/creator-boaster`)
+- **ساسي (Sacy)** (البرازيل 🇧🇷) — بطل العالم في فالورانت ولاعب Sentinels و LOUD السابق — بثوث رانك ومنافسات. (`#/streamers/valorant/creator-sacy`)
+- **كايداي (Kyedae)** (كندا 🇨🇦) — من أشهر صناع محتوى فالورانت عالمياً على تويتش ويوتيوب. (`#/streamers/valorant/creator-kyedae`)
+- **جي سكيلز (JSkillz_lol)** (العالم العربي 🌍) — من أكثر صناع محتوى League of Legends العرب مشاهدة على تويتش ببثوث يومية. (`#/streamers/lol-pc/creator-jskillz`)
+- **داتوراز (Datturaz)** (العالم العربي 🌍) — ستريمر League of Legends عربي معروف ببثوثه على تويتش وكيك. (`#/streamers/lol-pc/creator-datturaz`)
+- **رين (Rin_AD)** (العالم العربي 🌍) — ستريمر عربي متخصص في دور الـ ADC وبثوث الرانك على تويتش. (`#/streamers/lol-pc/creator-rinad`)
+- **كايدريل (Caedrel)** (بريطانيا 🇬🇧) — أكبر محلل ومقدم Watch Parties لبطولات Worlds و LCK و LPL و LEC على تويتش. (`#/streamers/lol-pc/creator-caedrel`)
+- **ستوارت (iTzSTU4RT)** (بريطانيا 🇬🇧) — أشهر معلق ومحلل وصانع محتوى وايلد ريفت — شروحات تحديثات، Tier Lists، وبيلدات كل باتش. (`#/streamers/wild-rift/creator-itzstu4rt`)
+- **بروكن سبورت (Broken Support)** (Global 🌍) — أشهر قناة متخصصة في دور الـ Support في وايلد ريفت بشروحات بيلدات ونصائح دقيقة. (`#/streamers/wild-rift/creator-brokensupport`)
+- **تالان (TalanWR)** (الولايات المتحدة 🇺🇸) — صانع محتوى Sovereign في وايلد ريفت يقدم شروحات تفصيلية للأبطال والماكرو. (`#/streamers/wild-rift/creator-talanwr`)
+- **دارك بريكر (Darkbreaker)** (ألمانيا 🇩🇪) — لاعب Challenger في وايلد ريفت يقدم بيلدات وتجارب أبطال Baron Lane والجانجل. (`#/streamers/wild-rift/creator-darkbreaker`)
+- **ذا باوس (Thebausffs)** (السويد 🇸🇪) — من أشهر صناع محتوى لول في العالم — مبتكر أسلوب Bausen's Law بـ Sion و Gragas ولاعب التوب في فريق Los Ratones بطل NLC و EMEA Masters. (`#/streamers/lol-pc/creator-thebausffs`)
+- **تايلر 1 (Tyler1)** (الولايات المتحدة 🇺🇸) — أشهر ستريمر ليج أوف ليجيندز في أمريكا — وصل Challenger في جميع الأدوار الخمسة (Top, Jungle, Mid, ADC, Support). (`#/streamers/lol-pc/creator-tyler1`)
+- **أجورين (Agurin)** (ألمانيا 🇩🇪) — من أقوى لاعبي الجانجل في العالم — وصل المركز الأول في سيرفر أوروبا وكوريا (Elise / Kha'Zix / Shyvana / Jarvan IV). (`#/streamers/lol-pc/creator-agurin`)
+- **ناتي نات (NattyNatt)** (السويد 🇸🇪) — لاعب Challenger أوروبي متخصص في Rengar وMundo وجانجل السولو كيو بمستوى عالٍ. (`#/streamers/lol-pc/creator-nattynattlol`)
+- **سبير شوت (Spear Shot)** (بريطانيا 🇬🇧) — أشهر لاعب Pantheon في العالم على سيرفر أوروبا (Challenger) — أسلوب لعب هجومي ومحتوى كوميدي مميز. (`#/streamers/lol-pc/creator-spearshot`)
+- **همز (Humzh)** (الولايات المتحدة 🇺🇸) — ستريمر ولاعب ADC في مستوى Challenger — متخصص في Draven واللعب الهجومي في البوت لين. (`#/streamers/lol-pc/creator-humzh`)
+- **سكراب نوب (ScrubNoob)** (الولايات المتحدة 🇺🇸) — من أشهر لاعبي Rengar في أمريكا بمستوى Challenger — كومبوهات One-Shot وحيل الأدغال. (`#/streamers/lol-pc/creator-scrubnoob`)
+- **فانتازم (Phantasm)** (بريطانيا 🇬🇧) — أفضل لاعب Akshan Mid في سيرفر أوروبا (Challenger) — زوايا الـ Swing وتدوير الميد لين. (`#/streamers/lol-pc/creator-phantasm247`)
+- **ديتديرت (detderT)** (أوروبا 🌍) — ستريمر ولاعب High-Elo في League of Legends على منصة Twitch — بثوث رانك وتنافس يومي. (`#/streamers/lol-pc/creator-detdert`)
+- **نيميسيس (Nemesis)** (سلوفينيا 🇸🇮) — لاعب الميد لين السابق في Fnatic و Gen.G Creator ولاعب Los Ratones — شروحات ميد لين وميكانيكس. (`#/streamers/lol-pc/creator-nemesis`)
+- **ريكلس (Rekkles)** (السويد 🇸🇪) — أسطورة أوروبا ولاعب T1 Esports Academy السابق وسبورت فريق Los Ratones. (`#/streamers/lol-pc/creator-rekkles`)
+- **دروتوت (Drututt)** (بولندا 🇵🇱) — ستريمر EUW Challenger الشهير بلعب Camille و Akshan و Samira Top والوصول للـ Challenger بكل الأدوار. (`#/streamers/lol-pc/creator-drututt`)
+- **ألويس (AloisNL)** (هولندا 🇳🇱) — من أفضل صناع المحتوى التعليميين في لول (Fundamentals) ولاعب Riven Challenger. (`#/streamers/lol-pc/creator-aloisnl`)
+- **أزاب (Azzapp)** (إيطاليا 🇮🇹) — أشهر لاعب Vel'Koz في العالم (EUW/KR Challenger) وصانع محتوى تحفيزي ضد الـ FF. (`#/streamers/lol-pc/creator-azzapp`)
+- **كيشا (KeshaEUW)** (هولندا 🇳🇱) — أشهر ستريمر Nunu & Willump في العالم ببثوث عالية الطاقة ولقطات كوميدية. (`#/streamers/lol-pc/creator-keshaeuw`)
+- **T1 Faker** (كوريا الجنوبية 🇰🇷) — أسطورة League of Legends الأولى — قناة Faker الرسمية لبثوث الـ SoloQ واللقطات الاحترافية. (`#/streamers/lol-pc/creator-kr-faker`)
+- **Chovy** (كوريا الجنوبية 🇰🇷) — نجم الميد لين في Gen.G وبطل LCK — بثوث ومباريات هاي إيلو من السيرفر الكوري. (`#/streamers/lol-pc/creator-kr-chovy`)
+- **ShowMaker** (كوريا الجنوبية 🇰🇷) — بطل العالم السابق ونجم Dplus KIA — بثوث كورية احترافية في الميد لين. (`#/streamers/lol-pc/creator-kr-showmaker`)
+
+## Latest Patches
+- **lol-pc 26.24**: آخر تحديث لعام 2026: تغييرات الأبطال والعناصر ونمط Mayhem
+- **wild-rift 7.3h**: توازن الأبطال والعناصر وتعديل تعويذة الانتقال الآني
+- **valorant 13.11**: تعزيز Warden وتحديثات الوكلاء ومتطلبات أمان اللعب التنافسي
+- **wild-rift 7.3g**: تعديلات Vayne وIrelia وGaren وتخفيف قوة Smolder والرماة
+- **lol-pc 26.23**: عودة خريطة الشتاء وإضافات Mayhem وتحديثات توازن الأبطال
+- **lol-pc Patch 14.23**: تعديلات شاملة على Ambessa وتوازن الأيتمز القتالية
+- **lol-pc Patch 14.22**: إضافة البطلة الجديدة Ambessa Medarda + تغييرات ARAM
+- **lol-pc Patch 14.14**: إضافة البطلة الجديدة Aurora + مود Swarm التعاوني

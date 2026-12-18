@@ -3,6 +3,15 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
+// Load web fonts asynchronously so the initial render is never blocked on slow networks.
+if (typeof document !== 'undefined') {
+  const fontLink = document.createElement('link');
+  fontLink.rel = 'stylesheet';
+  fontLink.href =
+    'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap';
+  document.head.appendChild(fontLink);
+}
+
 function tryReloadOnStaleChunk() {
   try {
     const lastReload = Number(sessionStorage.getItem('horus_chunk_reload') || '0');

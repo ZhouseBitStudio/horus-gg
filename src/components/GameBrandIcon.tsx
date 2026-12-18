@@ -43,6 +43,12 @@ export const BrandMark: React.FC<{ brand: BrandMarkName; className?: string }> =
   if (brand === 'website') {
     return <svg {...common}><circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.8"/><path d="M3.5 12h17M12 3c2.2 2.4 3.2 5.4 3.2 9s-1 6.6-3.2 9c-2.2-2.4-3.2-5.4-3.2-9S9.8 5.4 12 3Z" stroke={color} strokeWidth="1.5"/></svg>;
   }
-  if (brand === 'kick') return <svg {...common}><text x="2" y="18" fill={color} fontSize="13" fontWeight="900">K</text></svg>;
+  if (brand === 'kick') {
+    return (
+      <svg {...common}>
+        <path fill={color} d="M3 2h6v5h3V4h3V2h6v6h-3v3h-3v2h3v3h3v6h-6v-2h-3v-3H9v5H3V2z" />
+      </svg>
+    );
+  }
   return <svg {...common}><path fill={color} d="M12 1.5 21 6v12l-9 4.5L3 18V6z" opacity=".18"/><circle cx="12" cy="12" r="6.5" stroke={color} strokeWidth="1.7"/></svg>;
 };

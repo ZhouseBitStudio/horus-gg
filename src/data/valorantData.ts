@@ -293,6 +293,253 @@ export const VALORANT_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'في الـ Clutch 1v1، صوت وقعة واحدة ممكن يكشف مكانك ويضيع الراوند.',
     proNoteEn: 'A single fall-audio cue gives away your position in 1v1 clutches.'
+  },
+  {
+    id: 'val-trick-deadzone',
+    game: 'valorant',
+    titleAr: 'تريكة الـ Deadzoning (الضرب الدقيق أثناء تغيير الاتجاه)',
+    titleEn: 'Deadzone Counter-Strafing & Timing',
+    categoryAr: 'حركة وتصويب',
+    categoryEn: 'Aim & Movement',
+    subject: 'All Agents',
+    difficulty: 'احترافي',
+    difficultyEn: 'Pro',
+    stepsAr: [
+      'تحرك بـ A أو D وعند اللحظة التي تلمس فيها الزر العكسي (تصل سرعتك لصفر لجزء من الثانية)، أطلق طلقة أو طلقتين من Vandal ثم أكمل الحركة.',
+      'هذه التقنية تجعل هدفك متحركاً دائماً في أعين الخصم بينما رصاصتك تخرج بدقة 100%.'
+    ],
+    stepsEn: [
+      'Strafe left or right and fire a 1–2 bullet burst at the exact zero-velocity moment when reversing direction.',
+      'You remain an elusive moving target while maintaining 100% first-shot accuracy.'
+    ],
+    proNoteAr: 'تدرّب عليها في الـ Range على البوتات مع تشغيل Shooting Error Graph لتضبط التوقيت.',
+    proNoteEn: 'Practice in the Range with the Shooting Error Graph enabled to master zero-velocity timing.'
+  },
+  {
+    id: 'val-trick-slicing-pie',
+    game: 'valorant',
+    titleAr: 'تقطيع الزوايا (Slicing the Pie) بدل الدخول المكشوف',
+    titleEn: 'Slicing the Pie & Angle Isolation',
+    categoryAr: 'تموضع وتكتيك',
+    categoryEn: 'Positioning',
+    subject: 'All Agents',
+    difficulty: 'أساسي',
+    difficultyEn: 'Basic',
+    stepsAr: [
+      'بدل ما تخرج بـ W أمام 3 زوايا في نفس الوقت، تحرك بـ A أو D ببطء وافحص كل زاوية لوحدها (1v1).',
+      'احرص على أن تكون بعيداً عن الحائط الذي تنظر منه؛ اللاعب الأبعد عن الزاوية يرى الخصم أولاً (Angle Advantage).'
+    ],
+    stepsEn: [
+      'Clear sites angle-by-angle using A/D strafes so you only ever expose yourself to one 1v1 at a time.',
+      'Hug the far wall when peeking—geometry gives the player farther from the corner earlier vision.'
+    ],
+    proNoteAr: 'المسافة من الحائط تمنحك رؤية أسرع بجزء من الثانية قد يحسم كل مواجهة.',
+    proNoteEn: 'Distance from cover grants crucial milliseconds of peeker angle advantage.'
+  },
+  {
+    id: 'val-trick-spike-timing',
+    game: 'valorant',
+    titleAr: 'قراءة وقت الـ Spike (الـ 7 ثوانٍ والـ 4 ثوانٍ الذهبية)',
+    titleEn: 'Spike Defuse Timing & Half-Tap Mindgames',
+    categoryAr: 'كلتش ووعي خريطة',
+    categoryEn: 'Clutch & Macro',
+    subject: 'All Agents',
+    difficulty: 'متوسط',
+    difficultyEn: 'Intermediate',
+    stepsAr: [
+      'الـ Spike يأخذ 45 ثانية للانفجار، و7 ثوانٍ للـ Defuse الكامل (3.5 ثانية للنصف).',
+      'عند سماع تسارع صوت النبض للمرة الثانية (آخر 10 ثوانٍ) ومعك أقل من 7 ثوانٍ، ابدأ بـ Tap سريع لإجبار المهاجم على الظهور أو اخطف النصف فوراً.'
+    ],
+    stepsEn: [
+      'The Spike takes 45s to detonate and 7s to full-defuse (3.5s to stick half).',
+      'Use the 10-second and 5-second beep speed-ups to decide whether to fake-tap or commit to half.'
+    ],
+    proNoteAr: 'لا تجعل خطوة واحدة تفصلك عن الـ Defuse؛ إذا ثبتت على النصف ثم قتلت الخصم، يكفيك 3.5 ثانية فقط.',
+    proNoteEn: 'Sticking half before taking the duel means you only need 3.5s left on the clock afterward.'
+  },
+  {
+    id: 'val-trick-shoulder-peek',
+    game: 'valorant',
+    titleAr: 'البصّة من الكتف (Shoulder Peek) لجمع المعلومات بدون موت',
+    titleEn: 'Shoulder Peek & Jiggle Peek for Free Info',
+    categoryAr: 'حركة ومعلومات',
+    categoryEn: 'Movement & Info',
+    subject: 'All Agents',
+    difficulty: 'متوسط',
+    difficultyEn: 'Intermediate',
+    stepsAr: [
+      'قف على مسافة خطوة من الزاوية، واطلع بجزء صغير من كتفك لمدة قصيرة جداً من غير ما تطلق، وبعدين ارجع ورا الحيطة.',
+      'لو الخصم ضرب، عرفت مكانه ونوع سلاحه؛ ولو ما ضربش، يا إما الزاوية فاضية يا إما هو مستني.',
+      'استخدم نفس البصّة بحركة Jiggle سريعة قبل الـ Wide Swing عشان تشتت تصويبه وتعرف مين واقف فين.'
+    ],
+    stepsEn: [
+      'Stand one step from the corner, expose only a sliver of your shoulder for a moment without shooting, then reset behind cover.',
+      'A shot tells you the enemy position and weapon; silence tells you the angle is empty or they are holding.',
+      'Jiggle the same angle with a changing rhythm before a wide swing to break their crosshair placement.'
+    ],
+    proNoteAr: 'البصّة دي معلومات مجانية؛ ما تكررهاش بنفس التوقيت مرتين ورا بعض.',
+    proNoteEn: 'Vary the rhythm every time. A repeated jiggle timing gets you pre-fired.'
+  },
+  {
+    id: 'val-trick-trade',
+    game: 'valorant',
+    titleAr: 'التبادل (Trade) والمسافة الصح بينك وبين زميلك',
+    titleEn: 'Trade / Refrag Spacing',
+    categoryAr: 'تيم بلاي',
+    categoryEn: 'Teamplay',
+    subject: 'All Agents',
+    difficulty: 'احترافي',
+    difficultyEn: 'Pro',
+    stepsAr: [
+      'امشي مع زميلك بمسافة قصيرة (خطوتين لثلاث) عشان لو مات تقدر تاخد اللي قتله في أقل من ثانية.',
+      'ما تدخلوش الاتنين من نفس المكان؛ واحد يفتح الزاوية والتاني يجي من زاوية مختلفة عشان يضمن الـ Refrag.',
+      'بعد التبادل ارجع لموقع آمن وأعد التموضع، مش تجري على القتلة اللي بعده.'
+    ],
+    stepsEn: [
+      'Move with a teammate two or three steps behind you so his killer is instantly tradeable.',
+      'Do not both enter from the same spot: one clears the angle while the other holds a different angle for the refrag.',
+      'After the trade, reset to a safe position instead of chasing the next kill.'
+    ],
+    proNoteAr: 'التبادل بيحوّل خسارة 1v1 لكسب 1v1، واللي بيعرف يتبادل بيكسب المابات.',
+    proNoteEn: 'Trading turns a lost duel into a won duel. It is the cheapest advantage in Valorant.'
+  },
+  {
+    id: 'val-trick-off-angle',
+    game: 'valorant',
+    titleAr: 'الزاوية غير المتوقعة (Off-Angle) وتغييرها بعد أول ضربة',
+    titleEn: 'Off-Angle Holding & Reposition After First Shot',
+    categoryAr: 'تموضع',
+    categoryEn: 'Positioning',
+    subject: 'All Agents',
+    difficulty: 'احترافي',
+    difficultyEn: 'Pro',
+    stepsAr: [
+      'اقف في مكان مش الزاوية المعتادة اللي كل الناس بتبص عليها، لكن بشرط يكون ليك مسار هروب أو تغطية.',
+      'اضرب طلقة أو طلقتين وبعدين اتحرك فوراً؛ الخصم غالباً هيبص على مكانك القديم.',
+      'ما تعيدش نفس الـ Off-Angle مرتين؛ بعد أول قتلة الخصم هيحفظها.'
+    ],
+    stepsEn: [
+      'Hold an unusual angle that still gives you cover or an escape path.',
+      'Take one or two shots, then reposition immediately: the enemy will pre-aim your old spot.',
+      'Never reuse the same off-angle twice: it is a one-time card.'
+    ],
+    proNoteAr: 'الـ Off-Angle مش مكان غريب وخلاص؛ لازم يكون عنده تغطية ومسار هروب.',
+    proNoteEn: 'An off-angle without cover is just a free kill for the enemy team.'
+  },
+  {
+    id: 'val-trick-post-plant',
+    game: 'valorant',
+    titleAr: 'الكراسباير بعد الزرع (Post-Plant) واللعب على الوقت',
+    titleEn: 'Post-Plant Crossfire & Time Play',
+    categoryAr: 'ماكرو وكلتش',
+    categoryEn: 'Macro & Clutch',
+    subject: 'All Agents',
+    difficulty: 'احترافي',
+    difficultyEn: 'Pro',
+    stepsAr: [
+      'بعد الزرع مش لازم تقتل؛ انت كسبت الوقت. العب زوايا متقاطعة بحيث أي Defuse يتعرض لنار من اتنين اتجاهات.',
+      'راقب صوت الـ Defuse: النصف بياخد 3.5 ثانية، فاستخدم الصوت عشان توقّت البصّة بدل ما تبص عشوائي.',
+      'لو الخصم عنده وقت كتير، ابعد عن السبايك وخليك في زاوية أمان؛ القرب الزيادة بيخسرك الكلاتش.'
+    ],
+    stepsEn: [
+      'After the plant, killing is optional: you already own the clock. Hold crossfires so any defuse takes fire from two directions.',
+      'Listen to the defuse sound instead of peeking on a guess: half-defuse takes 3.5s.',
+      'With plenty of time left, hold a safe angle away from the spike instead of hugging it.'
+    ],
+    proNoteAr: 'احسب الوقت: لو فاضل 7 ثواني والخصم مش ظاهر، الـ Tap ممكن يخلّص بدل ما تتفاجئ.',
+    proNoteEn: 'Do the math: with 7s left and no enemy shown, a tap can finish it before you get surprised.'
+  },
+  {
+    id: 'val-trick-flash-protocol',
+    game: 'valorant',
+    titleAr: 'بروتوكول الفلاش: فلاش لزميلك مش لنفسك',
+    titleEn: 'Flash Protocol: Pop-Flash for Your Entry',
+    categoryAr: 'أدوات وتيم بلاي',
+    categoryEn: 'Utility & Teamplay',
+    subject: 'All Agents',
+    difficulty: 'متوسط',
+    difficultyEn: 'Intermediate',
+    stepsAr: [
+      'لو معاك Initiator، الفلاش بيتعمل قبل ما الـ Duelist يدخل، ويتفجر فوق الحيطة أو فوق راس الخصم عشان ما يبقاش عنده وقت يغمض عينه.',
+      'الـ Duelist يقول "فلاش" قبلها ويدخل بعد الانفجار مباشرة، مش قبلها.',
+      'ما تعملش Dry Peek بعد الفلاش؛ الخصم اللي اتنحى ممكن يكون رجع لمكانه تاني.'
+    ],
+    stepsEn: [
+      'Pop-flash over a wall or above the enemy head so they have no time to turn away, then the duelist enters on the pop.',
+      'Call the flash before throwing it and enter right after it pops, not before.',
+      'Do not dry-peek after the flash: a blinded enemy may already have repositioned.'
+    ],
+    proNoteAr: 'فلاش واحد متوقت صح أنفع من 3 فلاشات عشوائية.',
+    proNoteEn: 'One well-timed pop-flash beats three random flashes.'
+  },
+  {
+    id: 'val-trick-retake',
+    game: 'valorant',
+    titleAr: 'الرتيك المنظم: جمّع الأدوات وادخلوا مع بعض',
+    titleEn: 'Organized Retake: Utility First, Enter Together',
+    categoryAr: 'تكتيك فريقي',
+    categoryEn: 'Team Strategy',
+    subject: 'All Agents',
+    difficulty: 'احترافي',
+    difficultyEn: 'Pro',
+    stepsAr: [
+      'قبل الرتيك حدد مواقع الخصم من المعلومات والأصوات، ومتحاولش تدخل لوحدك.',
+      'استخدم الأدوات (سموك، مولوتوف، فلاش) مرة واحدة وفي نفس التوقيت؛ والدخول يكون من أكتر من اتجاه بعد الانفجار.',
+      'بعد ما تكسب السايت ثبّت الزوايا قبل الـ Defuse؛ مفيش حد يفكّ وانت لسه بتبص على الزوايا.'
+    ],
+    stepsEn: [
+      'Locate the defenders from info and sound before the retake, and never enter alone.',
+      'Layer smokes, molly and flashes together, then enter from multiple directions right after the pop.',
+      'After winning the site, clear the remaining angles before defusing: someone must cover the defuse.'
+    ],
+    proNoteAr: 'الرتيك اللي بيدخل واحد ورا التاني غالباً بيخسر؛ 3 مع بعض أحسن من 5 على أجزاء.',
+    proNoteEn: 'Trickling in loses retakes. Three together beats five one by one.'
+  },
+  {
+    id: 'val-trick-wallbang',
+    game: 'valorant',
+    titleAr: 'الولبانج المضبوط بدل الرصاص العشوائي',
+    titleEn: 'Wallbang Fundamentals: Only With Info',
+    categoryAr: 'أساسيات الخريطة',
+    categoryEn: 'Map Fundamentals',
+    subject: 'All Agents',
+    difficulty: 'متوسط',
+    difficultyEn: 'Intermediate',
+    stepsAr: [
+      'اضرب في الحيطة بس لما يكون عندك معلومة (صوت، رايكون، أو ضربة سابقة) وانت متأكد إن الخصم قريب من وش الحيطة.',
+      'اختبر الحيطة في الرينج أو في الخريطة اللي بتلعبها؛ مش كل حيطة بتعدي رصاص.',
+      'اطلق Bursts قصيرة وانت بتحرك بين النقط عشان تقلل استهلاك المخزن وتعرف تصيب.'
+    ],
+    stepsEn: [
+      'Only wallbang when you have info (sound, recon, or a previous hit) and the enemy is close to the thin side.',
+      'Test walls in the Range or custom games: not every wall is penetrable.',
+      'Fire short bursts while moving between spots to keep your magazine and your accuracy.'
+    ],
+    proNoteAr: 'ما تصرفش المخزن كله على وولبانج بدون معلومة؛ الرصاص اللي ضاع ممكن يكون هو اللي كان هيكسبك الجولة.',
+    proNoteEn: 'Do not dump a full magazine through a wall without info: those are the bullets you need for the real fight.'
+  },
+  {
+    id: 'val-trick-plant',
+    game: 'valorant',
+    titleAr: 'الزرع السريع والوهمي (Fast / Fake Plant)',
+    titleEn: 'Fast Plant vs Fake Plant',
+    categoryAr: 'ماكرو',
+    categoryEn: 'Macro',
+    subject: 'All Agents',
+    difficulty: 'متوسط',
+    difficultyEn: 'Intermediate',
+    stepsAr: [
+      'الزرع السريع في مكان مكشوف بيحوّل الـ 45 ثانية لضغط فوري، لكنه خطر لو الخصم قريب.',
+      'لو الوقت معاك، اعمل صوت الزرع ثم اخرج (Fake Plant) عشان تجبر الخصم على رتيك متسرع.',
+      'اختار مكان الزرع بحيث يكون مرئي بالعافية من موقعك الآمن، مش مكشوف للخصم من غير ما تتحرك.'
+    ],
+    stepsEn: [
+      'A fast plant turns the clock into instant pressure, but it is dangerous when an enemy is close.',
+      'When you have time, start the plant sound then leave (fake plant) to force an early, rushed retake.',
+      'Pick a plant spot you can barely see from your safe angle, not one that exposes you.'
+    ],
+    proNoteAr: 'سبايك مزروع في مكان وحش أحسن من زرعة سريعة في مكان ميت.',
+    proNoteEn: 'A bad plant spot is worse than a slow plant. Plant where you can still play the post-plant.'
   }
 ];
 
@@ -308,7 +555,7 @@ export const CROSSHAIR_PRESETS: CrosshairPreset[] = [
     innerLength: 4,
     innerThickness: 2,
     innerOffset: 2,
-    notesAr: 'أشهر كروس هير للـ Duelists والـ Headshots الدقيقة.',
+    notesAr: 'أشهر كروس هير للمبارزين وللتصويب الدقيق على الرأس.',
     notesEn: 'Crisp cyan cross ideal for crisp headshots and Jett/Reyna entries.'
   },
   {
@@ -336,7 +583,7 @@ export const CROSSHAIR_PRESETS: CrosshairPreset[] = [
     innerLength: 2,
     innerThickness: 2,
     innerOffset: 0,
-    notesAr: 'نقطة صافية بتجبر عينك تركز على الراس فقط من مسافات بعيدة.',
+    notesAr: 'نقطة صافية بتجبر عينك تركز على الرأس فقط من مسافات بعيدة.',
     notesEn: 'Pure center dot that forces disciplined micro-adjustments.'
   },
   {

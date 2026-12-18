@@ -1,0 +1,54 @@
+{
+  "source": "Riot Data Dragon 16.24.1 ar_AE runesReforged",
+  "buildRuneReplacements": {
+    "lol-ahri": {
+      "Eyeball Collector": "Sixth Sense"
+    }
+  },
+  "buildShards": {
+    "lol-jinx": ["Attack Speed", "Adaptive Force", "Scaling Health"],
+    "lol-ahri": ["Attack Speed", "Adaptive Force", "Scaling Health"],
+    "lol-aatrox": ["Adaptive Force", "Adaptive Force", "Scaling Health"],
+    "lol-viego": ["Attack Speed", "Adaptive Force", "Scaling Health"],
+    "lol-thresh": ["Ability Haste", "Adaptive Force", "Health"]
+  },
+  "defaultShardsByRole": {
+    "Marksman": ["attackSpeed", "adaptiveForce", "scalingHealth"],
+    "Mage": ["adaptiveForce", "adaptiveForce", "scalingHealth"],
+    "Assassin": ["adaptiveForce", "adaptiveForce", "health"],
+    "Tank": ["abilityHaste", "adaptiveForce", "health"],
+    "Support": ["abilityHaste", "adaptiveForce", "health"],
+    "Fighter": ["adaptiveForce", "adaptiveForce", "scalingHealth"]
+  },
+  "shardLabels": [
+    {"key": "attack", "ar": "هجوم", "en": "Offense"},
+    {"key": "flex", "ar": "مرونة", "en": "Flex"},
+    {"key": "defense", "ar": "دفاع", "en": "Defense"}
+  ],
+  "shardChoices": {
+    "attackSpeed": {"ar": "سرعة الهجوم", "en": "Attack Speed"},
+    "adaptiveForce": {"ar": "قوة متكيفة", "en": "Adaptive Force"},
+    "abilityHaste": {"ar": "تسريع المهارة", "en": "Ability Haste"},
+    "scalingHealth": {"ar": "صحة بتزيد مع المستوى", "en": "Scaling Health"},
+    "health": {"ar": "الصحة", "en": "Health"},
+    "tenacity": {"ar": "مقاومة الإعاقة", "en": "Tenacity"},
+    "moveSpeed": {"ar": "سرعة الحركة", "en": "Move Speed"}
+  },
+  "shardAliases": {
+    "attack speed": "attackSpeed",
+    "adaptive force": "adaptiveForce",
+    "ability haste": "abilityHaste",
+    "scaling health": "scalingHealth",
+    "health": "health",
+    "tenacity": "tenacity",
+    "move speed": "moveSpeed"
+  },
+  "subRuneCount": {
+    "zero": "مفيش رونات فرعية",
+    "one": "رونة فرعية",
+    "two": "رونتين فرعيتين",
+    "few": "{count} رونات فرعية",
+    "many": "{count} رونة فرعية",
+    "en": "{count} sub-runes"
+  }
+}

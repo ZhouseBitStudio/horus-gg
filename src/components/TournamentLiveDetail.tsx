@@ -220,7 +220,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
     return (
       <div className="text-[11px] flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
         <Radio className="w-3.5 h-3.5" />
-        <span>{lang === 'ar' ? 'جارٍ التحميل من المصدر...' : 'Loading from the source...'}</span>
+        <span>{lang !== 'en' ? 'جارٍ التحميل من المصدر...' : 'Loading from the source...'}</span>
       </div>
     );
   }
@@ -229,7 +229,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
     if (liveDetailEndpointMissing()) return null;
     return (
       <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-        {lang === 'ar'
+        {lang !== 'en'
           ? 'المصدر الحي مش راجع بيانات للنسخة دي دلوقتي، فالمعروض تحت من الداتا الموثقة.'
           : 'The live source returned nothing for this edition right now, so the curated data below stands.'}
       </div>
@@ -248,14 +248,14 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
               style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}
             >
               {feedItem.status === 'ongoing'
-                ? lang === 'ar'
+                ? lang !== 'en'
                   ? 'جارية'
                   : 'Ongoing'
                 : feedItem.status === 'upcoming'
-                  ? lang === 'ar'
+                  ? lang !== 'en'
                     ? 'قادمة'
                     : 'Upcoming'
-                  : lang === 'ar'
+                  : lang !== 'en'
                     ? 'منتهية'
                     : 'Completed'}
             </span>
@@ -269,7 +269,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
             className="text-[11px] inline-flex items-center gap-1"
             style={{ color: 'var(--text-secondary)' }}
           >
-            <span>{lang === 'ar' ? 'المصدر' : 'Source'}</span>
+            <span>{lang !== 'en' ? 'المصدر' : 'Source'}</span>
             <ExternalLink className="w-3 h-3" />
           </a>
         )}
@@ -277,7 +277,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
 
       {liveTitle && (
         <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-          {lang === 'ar' ? 'النسخة على المصدر: ' : 'Edition at source: '}
+          {lang !== 'en' ? 'النسخة على المصدر: ' : 'Edition at source: '}
           <bdi dir="ltr" className="font-semibold" style={{ color: 'var(--text-primary)' }}>
             {liveTitle}
           </bdi>
@@ -288,8 +288,8 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
         {prize && (
           <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
             <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar' ? 'مجموع الجوائز' : 'Prize pool'}
-              {!prizeIsLive && <span> ({lang === 'ar' ? 'موثّق' : 'curated'})</span>}
+              {lang !== 'en' ? 'مجموع الجوائز' : 'Prize pool'}
+              {!prizeIsLive && <span> ({lang !== 'en' ? 'موثّق' : 'curated'})</span>}
             </div>
             <div className="text-xs font-black text-amber-400 mt-0.5">
               <bdi dir="ltr">{prize}</bdi>
@@ -300,7 +300,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
           <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
             <div className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
               <Users className="w-3 h-3" />
-              <span>{lang === 'ar' ? 'الفرق' : 'Teams'}</span>
+              <span>{lang !== 'en' ? 'الفرق' : 'Teams'}</span>
             </div>
             <div className="text-xs font-black mt-0.5 tabular-nums">{teamCount}</div>
           </div>
@@ -309,10 +309,10 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
           <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
             <div className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
               <Globe2 className="w-3 h-3" />
-              <span>{lang === 'ar' ? 'المنطقة' : 'Region'}</span>
+              <span>{lang !== 'en' ? 'المنطقة' : 'Region'}</span>
             </div>
             <div className="text-xs font-black mt-0.5 uppercase">
-              {lang === 'ar' ? <span>{regionAr(region)}</span> : <bdi dir="ltr">{region}</bdi>}
+              {lang !== 'en' ? <span>{regionAr(region)}</span> : <bdi dir="ltr">{region}</bdi>}
             </div>
           </div>
         )}
@@ -320,7 +320,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
           <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
             <div className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
               <Calendar className="w-3 h-3" />
-              <span>{lang === 'ar' ? 'التواريخ' : 'Dates'}</span>
+              <span>{lang !== 'en' ? 'التواريخ' : 'Dates'}</span>
             </div>
             <div className="text-xs font-black mt-0.5 tabular-nums whitespace-nowrap">
               <bdi dir="ltr">{dateLabel}</bdi>
@@ -349,13 +349,13 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
                   <span className="tabular-nums">
                     {section.standings.length > 0 && (
                       <>
-                        {section.standings.length} {lang === 'ar' ? 'فريق' : 'teams'}
+                        {section.standings.length} {lang !== 'en' ? 'فريق' : 'teams'}
                         {section.matches.length > 0 ? ' · ' : ''}
                       </>
                     )}
                     {section.matches.length > 0 && (
                       <>
-                        {section.matches.length} {lang === 'ar' ? 'مباراة' : 'matches'}
+                        {section.matches.length} {lang !== 'en' ? 'مباراة' : 'matches'}
                       </>
                     )}
                   </span>
@@ -370,7 +370,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
                 )}
                 {hidden > 0 && (
                   <div className="px-4 py-2 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                    {lang === 'ar' ? `+${hidden} مباراة كمان في المصدر` : `+${hidden} more matches at the source`}
+                    {lang !== 'en' ? `+${hidden} مباراة كمان في المصدر` : `+${hidden} more matches at the source`}
                   </div>
                 )}
               </div>
@@ -382,7 +382,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
       {!hasStandings && detail.teams.length > 0 && (
         <div className="space-y-1.5">
           <div className="text-[11px] font-extrabold" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar' ? 'الفرق المشاركة' : 'Participating teams'}
+            {lang !== 'en' ? 'الفرق المشاركة' : 'Participating teams'}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {detail.teams.map((team) => (

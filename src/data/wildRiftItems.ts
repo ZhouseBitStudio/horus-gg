@@ -1,5 +1,6 @@
 import type { MultiBuildPreset } from './patchHistoryData';
-import { CHAMPION_DATA_META, WR_CHAMPION_DATA } from './championLiveData';
+import { WR_CHAMPION_DATA } from './championLiveData';
+import { WILD_RIFT_ALL_ITEMS } from './wildRiftAllItems';
 
 export interface WildRiftItemMeta {
   id: string; // DDragon icon ID where shared, or fallback icon
@@ -315,29 +316,365 @@ export const WILD_RIFT_ITEMS_DB: Record<string, WildRiftItemMeta> = {
   },
 };
 
+export const WR_ITEM_AR_NAMES: Record<string, string> = {
+  'abyssal-mask': 'قناع الهاوية (Abyssal Mask)',
+  'amaranths-twinguard': 'حارس أمارانث المزدوج',
+  'archangels-staff': 'عصا رئيس الملائكة',
+  'ardent-censer': 'المبخرة المتوهجة (Ardent Censer)',
+  'armored-advance': 'التقدم المدرع — ترقية حذاء الدروع (Armored Advance)',
+  'armorcrusher-boots': 'أحذية محطم الدروع — ترقية الديناميكية (Armorcrusher Boots)',
+  'bandleglass-mirror': 'مرآة باندلجلاس (Bandleglass Mirror)',
+  'banshees-veil': 'حجاب بانشي (Banshee\'s Veil)',
+  'berserkers-greaves': 'أحذية الهائج (سرعة هجوم)',
+  'black-cleaver': 'الساطور الأسود (Black Cleaver)',
+  'black-mist-scythe': 'منجل الضباب الأسود — أداة دعم (Black Mist Scythe)',
+  'blackfire-torch': 'شعلة النار السوداء (Blackfire Torch)',
+  'blade-of-the-ruined-king': 'نصل الملك المحطم (BotRK)',
+  'bloodletters-curse': 'لعنة قارئ الدماء',
+  'bloodthirster': 'متعطش الدماء (Bloodthirster)',
+  'boots-of-dynamism': 'أحذية الديناميكية (اختراق دروع)',
+  'boots-of-mana': 'أحذية المانا (اختراق سحري)',
+  'bulwark-of-the-mountain': 'درع الجبل — أداة دعم (Bulwark of the Mountain)',
+  'chainlaced-crushers': 'محطمات السلاسل — ترقية ميركوري (Chainlaced Crushers)',
+  'chempunk-chainsword': 'منشار كيمبانك (مضاد هيل AD)',
+  'cosmic-drive': 'الدفع الكوني (Cosmic Drive)',
+  'crimson-lucidity': 'صفاء قرمزي — ترقية أيونيا (Crimson Lucidity)',
+  'cryptbloom': 'زهرة القبو (Cryptbloom)',
+  'dawnshroud': 'كفن الفجر (Dawnshroud)',
+  'dead-mans-plate': 'درع الرجل الميت',
+  'deaths-dance': 'رقصة الموت (Death\'s Dance)',
+  'diadem-of-songs': 'إكليل الأغاني',
+  'divine-sunderer': 'المقسم الإلهي (Divine Sunderer)',
+  'dusk-and-dawn': 'الغسق والفجر (Dusk and Dawn)',
+  'duskblade-of-draktharr': 'نصل الغسق (Duskblade)',
+  'echoes-of-helia': 'أصداء هيليا',
+  'eclipse': 'الكسوف (Eclipse)',
+  'edge-of-night': 'حافة الليل (Edge of Night)',
+  'essence-reaver': 'ناهب الجوهر (Essence Reaver)',
+  'experimental-hexplate': 'صفيحة الهيكس التجريبية',
+  'fiendhunter-bolts': 'أسهم صياد الشياطين',
+  'fimbulwinter': 'شتاء فيمبول (Fimbulwinter)',
+  'force-of-nature': 'قوة الطبيعة (Force of Nature)',
+  'frozen-heart': 'القلب المتجمد (Frozen Heart)',
+  'galeforce': 'قوة العاصفة (Galeforce)',
+  'gargoyle-stoneplate': 'درع الغرغول (Gargoyle Stoneplate)',
+  'gluttonous-greaves': 'أحذية الشره (Omnivamp)',
+  'goredrinker': 'شارب الدماء (Goredrinker)',
+  'guardian-angel': 'الملاك الحارس (Guardian Angel)',
+  'guinsoos-rageblade': 'نصل الغضب غوينسو',
+  'gunmetal-greaves': 'أحذية فولاذ المدفع — ترقية الهائج (Gunmetal Greaves)',
+  'harmonic-echo': 'الصدى المتناغم (Harmonic Echo)',
+  'heartsteel': 'قلب الفولاذ (Heartsteel)',
+  'hexoptics-c44': 'عدسات هيكس C44',
+  'hextech-rocketbelt': 'حزام الصاروخ (Hextech Rocketbelt)',
+  'hollow-radiance': 'الإشعاع الأجوف',
+  'horizon-focus': 'تركيز الأفق (Horizon Focus)',
+  'hullbreaker': 'محطم الهياكل (Hullbreaker)',
+  'iceborn-gauntlet': 'قفاز الجليد المولود',
+  'immortal-shieldbow': 'قوس الدرع الخالد',
+  'immortal-treads': 'خطى الخلود — ترقية الشره (Immortal Treads)',
+  'imperial-mandate': 'التفويض الإمبراطوري',
+  'infinity-edge': 'نصل اللانهاية (Infinity Edge)',
+  'infinity-orb': 'كرة اللانهاية (Infinity Orb)',
+  'ionian-boots-of-lucidity': 'أحذية أيونيا للصفاء (CDR)',
+  'kaenic-rookern': 'روكيرن كاينيك (ضد السحر)',
+  'knights-vow': 'عهد الفارس (Knight\'s Vow)',
+  'kraken-slayer': 'قاتل الكراكن (Kraken Slayer)',
+  'liandrys-torment': 'عذاب لياندري (Liandry\'s)',
+  'lich-bane': 'آفة الليتش (Lich Bane)',
+  'locket-of-the-iron-solari': 'قلادة سولاري الحديدية (Locket)',
+  'lord-dominiks-regard': 'تحية اللورد دومينيك',
+  'ludens-echo': 'صدى لودين (Luden\'s Echo)',
+  'malignance': 'الخبث السحري (Malignance)',
+  'mantle-of-the-twelfth-hour': 'عباءة الساعة الثانية عشرة',
+  'manamune': 'ماناميون (Manamune)',
+  'maw-of-malmortius': 'فم مالمورتيوس',
+  'mejais-soulstealer': 'سارق أرواح ميجاي',
+  'mercurys-treads': 'أحذية ميركوري (Tenacity + MR)',
+  'mercurial-scimitar': 'النصل الزئبقي (Mercurial Scimitar)',
+  'mikaels-blessing': 'بركة ميكايل (Mikael\'s)',
+  'morellonomicon': 'موريلونوميكون (مضاد هيل AP)',
+  'mortal-reminder': 'التذكير القاتل (مضاد هيل AD)',
+  'muramana': 'مورامانا (Muramana)',
+  'nashors-tooth': 'ناب ناشور (Nashor\'s Tooth)',
+  'navori-quickblades': 'شفرات نافوري السريعة',
+  'oceanids-trident': 'رمح المحيط (مضاد دروع AP)',
+  'overlords-bloodmail': 'درع الدم للزعيم',
+  'phantom-dancer': 'راقص الشبح (Phantom Dancer)',
+  'pickaxe': 'المعول (Pickaxe)',
+  'plated-steelcaps': 'أحذية فولاذية مصفحة (ضد AD)',
+  'quicksilver-sash': 'وشاح الزئبق (Quicksilver Sash)',
+  'rabadons-deathcap': 'قبعة الموت رابادون',
+  'radiant-virtue': 'الفضيلة المشعة (Radiant Virtue)',
+  'randuins-omen': 'نذير راندوين (ضد الكريت)',
+  'rapid-firecannon': 'مدفع النيران السريعة',
+  'redemption': 'الفداء (Redemption)',
+  'riftmaker': 'صانع الصدوع (Riftmaker)',
+  'rod-of-ages': 'عصا العصور (Rod of Ages)',
+  'runaans-hurricane': 'إعصار رونان (Runaan\'s)',
+  'rylais-crystal-scepter': 'صولجان ريلاي البلوري',
+  'seraphs-embrace': 'عناق سيراف (Seraph\'s)',
+  'serpents-fang': 'ناب الثعبان (مضاد شيلد AD)',
+  'seryldas-grudge': 'ضغينة سيريلدا (اختراق + إبطاء)',
+  'shurelyas-battlesong': 'نشيد معركة شوريليا',
+  'spear-of-shojin': 'رمح شوجين (Spear of Shojin)',
+  'spellslingers-shoes': 'أحذية قاذف التعويذات — ترقية المانا (Spellslinger\'s)',
+  'staff-of-flowing-waters': 'عصا المياه الجارية',
+  'statikk-shiv': 'خنجر ستاتيك (Statikk Shiv)',
+  'steraks-gage': 'مقياس ستيراك (Sterak\'s Gage)',
+  'stormrazor': 'نصل العاصفة (Stormrazor)',
+  'stormsurge': 'اندفاع العاصفة (Stormsurge)',
+  'stridebreaker': 'كاسر الخطى (Stridebreaker)',
+  'sundered-sky': 'السماء الممزقة (Sundered Sky)',
+  'sunfire-aegis': 'درع نار الشمس (Sunfire)',
+  'terminus': 'تيرمينوس (اختراق مزدوج)',
+  'the-collector': 'الجامع (The Collector)',
+  'thornmail': 'درع الأشواك (مضاد هيل تانك)',
+  'titanic-hydra': 'الهيدرا العملاقة',
+  'trinity-force': 'قوة الثالوث (Trinity Force)',
+  'unending-despair': 'اليأس الأبدي (Unending Despair)',
+  'void-staff': 'عصا الفراغ (Void Staff)',
+  'warmogs-armor': 'درع وارموغ (Warmog\'s)',
+  'whispering-circlet': 'دائرة الهمس (Whispering Circlet)',
+  'winters-approach': 'اقتراب الشتاء (Winter\'s Approach)',
+  'wits-end': 'نهاية الذكاء (Wit\'s End)',
+  'yordle-trap': 'فخ اليوردل (Yordle Trap)',
+  'youmuus-ghostblade': 'نصل شبح يومو (Youmuu\'s)',
+  'yun-tal-wildarrows': 'سهام يون تال البرية',
+  'zekes-convergence': 'تجمع زيك (Zeke\'s)',
+  'zhonyas-hourglass': 'ساعة زونيا الرملية (Zhonya\'s Hourglass)',
+};
+
+for (const wrItem of WILD_RIFT_ALL_ITEMS) {
+  if (!WILD_RIFT_ITEMS_DB[wrItem.id]) {
+    WILD_RIFT_ITEMS_DB[wrItem.id] = {
+      id: wrItem.id,
+      name: wrItem.name,
+      nameAr: WR_ITEM_AR_NAMES[wrItem.id] || wrItem.name,
+      gold: wrItem.gold || 0,
+      statsAr: wrItem.stats || [],
+      statsEn: wrItem.stats || [],
+      passiveAr: wrItem.passive || wrItem.shortDescription || '',
+      passiveEn: wrItem.passive || wrItem.shortDescription || '',
+    };
+  }
+}
+
+const WR_BOOT_UPGRADE_MAP: Record<string, { id: string; name: string; nameAr: string }> = {
+  'boots-of-mana': { id: 'spellslingers-shoes', name: "Spellslinger's Shoes", nameAr: WR_ITEM_AR_NAMES['spellslingers-shoes'] },
+  'ionian-boots-of-lucidity': { id: 'crimson-lucidity', name: 'Crimson Lucidity', nameAr: WR_ITEM_AR_NAMES['crimson-lucidity'] },
+  'berserkers-greaves': { id: 'gunmetal-greaves', name: 'Gunmetal Greaves', nameAr: WR_ITEM_AR_NAMES['gunmetal-greaves'] },
+  'plated-steelcaps': { id: 'armored-advance', name: 'Armored Advance', nameAr: WR_ITEM_AR_NAMES['armored-advance'] },
+  'mercurys-treads': { id: 'chainlaced-crushers', name: 'Chainlaced Crushers', nameAr: WR_ITEM_AR_NAMES['chainlaced-crushers'] },
+  'gluttonous-greaves': { id: 'immortal-treads', name: 'Immortal Treads', nameAr: WR_ITEM_AR_NAMES['immortal-treads'] },
+  'boots-of-dynamism': { id: 'armorcrusher-boots', name: 'Armorcrusher Boots', nameAr: WR_ITEM_AR_NAMES['armorcrusher-boots'] },
+};
+
+function buildWrArchetypePreset(
+  mode: 'offensive' | 'defensive',
+  id: string,
+  live: (typeof WR_CHAMPION_DATA)[string],
+  tags: string[]
+): MultiBuildPreset {
+  const baseCore = (live.items || []).slice(0, 5);
+  const baseIds = new Set(baseCore.map((it) => it.id));
+  const isMage = tags.includes('Mage') || baseIds.has('rabadons-deathcap') || baseIds.has('ludens-echo') || baseIds.has('malignance') || baseIds.has('lich-bane');
+  const isEnchanter = tags.includes('Support') && !tags.includes('Tank') && !isMage;
+  const isTank = tags.includes('Tank') && !tags.includes('Fighter') && !tags.includes('Assassin');
+  const isMarksman = tags.includes('Marksman') || baseIds.has('infinity-edge') || baseIds.has('guinsoos-rageblade');
+  const isAssassin = tags.includes('Assassin') && !isMage;
+
+  const offensivePool: { id: string; name: string }[] = isEnchanter
+    ? [
+        { id: 'imperial-mandate', name: 'Imperial Mandate' },
+        { id: 'ardent-censer', name: 'Ardent Censer' },
+        { id: 'staff-of-flowing-waters', name: 'Staff of Flowing Water' },
+        { id: 'rabadons-deathcap', name: "Rabadon's Deathcap" },
+      ]
+    : isMage
+    ? [
+        { id: 'rabadons-deathcap', name: "Rabadon's Deathcap" },
+        { id: 'infinity-orb', name: 'Infinity Orb' },
+        { id: 'stormsurge', name: 'Stormsurge' },
+        { id: 'void-staff', name: 'Void Staff' },
+        { id: 'lich-bane', name: 'Lich Bane' },
+      ]
+    : isMarksman
+    ? [
+        { id: 'infinity-edge', name: 'Infinity Edge' },
+        { id: 'the-collector', name: 'The Collector' },
+        { id: 'yun-tal-wildarrows', name: 'Yun Tal Wildarrows' },
+        { id: 'lord-dominiks-regard', name: "Lord Dominik's Regard" },
+        { id: 'rapid-firecannon', name: 'Rapid Firecannon' },
+      ]
+    : isAssassin
+    ? [
+        { id: 'youmuus-ghostblade', name: "Youmuu's Ghostblade" },
+        { id: 'the-collector', name: 'The Collector' },
+        { id: 'seryldas-grudge', name: "Serylda's Grudge" },
+        { id: 'duskblade-of-draktharr', name: 'Duskblade of Draktharr' },
+        { id: 'eclipse', name: 'Eclipse' },
+      ]
+    : isTank
+    ? [
+        { id: 'heartsteel', name: 'Heartsteel' },
+        { id: 'sunfire-aegis', name: 'Sunfire Aegis' },
+        { id: 'titanic-hydra', name: 'Titanic Hydra' },
+        { id: 'liandrys-torment', name: "Liandry's Torment" },
+      ]
+    : [
+        { id: 'eclipse', name: 'Eclipse' },
+        { id: 'trinity-force', name: 'Trinity Force' },
+        { id: 'sundered-sky', name: 'Sundered Sky' },
+        { id: 'spear-of-shojin', name: 'Spear of Shojin' },
+        { id: 'blade-of-the-ruined-king', name: 'Blade of the Ruined King' },
+      ];
+
+  const defensivePool: { id: string; name: string }[] = isEnchanter
+    ? [
+        { id: 'mikaels-blessing', name: "Mikael's Blessing" },
+        { id: 'locket-of-the-iron-solari', name: 'Locket of the Iron Solari' },
+        { id: 'warmogs-armor', name: "Warmog's Armor" },
+        { id: 'zhonyas-hourglass', name: "Zhonya's Hourglass" },
+      ]
+    : isMage
+    ? [
+        { id: 'zhonyas-hourglass', name: "Zhonya's Hourglass" },
+        { id: 'banshees-veil', name: "Banshee's Veil" },
+        { id: 'rod-of-ages', name: 'Rod of Ages' },
+        { id: 'morellonomicon', name: 'Morellonomicon' },
+      ]
+    : isTank
+    ? [
+        { id: 'amaranths-twinguard', name: "Amaranth's Twinguard" },
+        { id: 'kaenic-rookern', name: 'Kaenic Rookern' },
+        { id: 'randuins-omen', name: "Randuin's Omen" },
+        { id: 'frozen-heart', name: 'Frozen Heart' },
+        { id: 'thornmail', name: 'Thornmail' },
+      ]
+    : isMarksman
+    ? [
+        { id: 'immortal-shieldbow', name: 'Immortal Shieldbow' },
+        { id: 'guardian-angel', name: 'Guardian Angel' },
+        { id: 'bloodthirster', name: 'Bloodthirster' },
+        { id: 'mortal-reminder', name: 'Mortal Reminder' },
+      ]
+    : [
+        { id: 'steraks-gage', name: "Sterak's Gage" },
+        { id: 'deaths-dance', name: "Death's Dance" },
+        { id: 'maw-of-malmortius', name: 'Maw of Malmortius' },
+        { id: 'amaranths-twinguard', name: "Amaranth's Twinguard" },
+        { id: 'guardian-angel', name: 'Guardian Angel' },
+      ];
+
+  const pool = mode === 'offensive' ? offensivePool : defensivePool;
+  const picks = pool.filter((cand) => !baseIds.has(cand.id));
+  const items = baseCore.map((it) => ({ ...it }));
+  let pickIdx = 0;
+  for (const slotIdx of [4, 3, 2]) {
+    if (pickIdx >= 2 || pickIdx >= picks.length) break;
+    if (slotIdx < items.length) {
+      items[slotIdx] = picks[pickIdx++];
+    }
+  }
+
+  const boot =
+    mode === 'offensive'
+      ? isMage || isEnchanter
+        ? { id: 'boots-of-mana', name: 'Boots of Mana', nameAr: WR_ITEM_AR_NAMES['boots-of-mana'] }
+        : isMarksman
+        ? { id: 'berserkers-greaves', name: "Berserker's Greaves", nameAr: WR_ITEM_AR_NAMES['berserkers-greaves'] }
+        : { id: 'ionian-boots-of-lucidity', name: 'Ionian Boots of Lucidity', nameAr: WR_ITEM_AR_NAMES['ionian-boots-of-lucidity'] }
+      : live.boots?.id === 'plated-steelcaps'
+      ? { id: 'mercurys-treads', name: "Mercury's Treads", nameAr: WR_ITEM_AR_NAMES['mercurys-treads'] }
+      : { id: 'plated-steelcaps', name: 'Plated Steelcaps', nameAr: WR_ITEM_AR_NAMES['plated-steelcaps'] };
+
+  const bootEnchant = WR_BOOT_UPGRADE_MAP[boot.id] || {
+    id: 'spellslingers-shoes',
+    name: "Spellslinger's Shoes",
+    nameAr: WR_ITEM_AR_NAMES['spellslingers-shoes'],
+  };
+
+  const baseRunes = [...(live.runes || [])];
+  if (mode === 'defensive' && baseRunes.length >= 4) {
+    baseRunes[baseRunes.length - 1] = 'Bone Plating';
+  } else if (mode === 'offensive' && baseRunes.length >= 4) {
+    baseRunes[baseRunes.length - 1] = isMage ? 'Scorch' : 'Sudden Impact';
+  }
+
+  return {
+    id: `wr-${id.toLowerCase()}-${mode}`,
+    labelAr: mode === 'offensive' ? 'بيلد هجومي' : 'بيلد دفاعي',
+    labelEn: mode === 'offensive' ? 'Offensive' : 'Defensive',
+    summaryAr: '',
+    summaryEn: '',
+    keystone: live.keystone || '—',
+    runes: baseRunes,
+    startingItems: [],
+    skillPriority: live.skillPriority,
+    items: items.map((it, idx) => ({
+      id: it.id,
+      name: it.name,
+      nameAr: WR_ITEM_AR_NAMES[it.id] || WILD_RIFT_ITEMS_DB[it.id]?.nameAr || it.name,
+      noteAr: `ترتيب العنصر ${idx + 1}`,
+      noteEn: `Item slot ${idx + 1}`,
+    })),
+    spells: live.spells,
+    boots: boot,
+    bootEnchant,
+  };
+}
+
 export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildPreset[] {
   const id = champId.trim();
   const live = WR_CHAMPION_DATA[id];
   if (live && live.items.length) {
-    const meta = CHAMPION_DATA_META.wildRift;
+    const seenIds = new Set<string>();
+    const cleanCore = live.items
+      .filter((it) => {
+        if (!it?.id || seenIds.has(it.id)) return false;
+        seenIds.add(it.id);
+        return true;
+      })
+      .slice(0, 5);
+
+    const mappedUpgrade = (live.boots?.id && WR_BOOT_UPGRADE_MAP[live.boots.id]) || undefined;
+    const primaryEnchant = live.bootEnchant
+      ? {
+          id: live.bootEnchant.id,
+          name: live.bootEnchant.name,
+          nameAr: live.bootEnchant.nameAr || WR_ITEM_AR_NAMES[live.bootEnchant.id] || live.bootEnchant.name,
+        }
+      : mappedUpgrade || { id: 'spellslingers-shoes', name: "Spellslinger's Shoes", nameAr: WR_ITEM_AR_NAMES['spellslingers-shoes'] };
+
+    const primaryPreset: MultiBuildPreset = {
+      id: `wr-${id.toLowerCase()}-live`,
+      labelAr: 'الأساسي',
+      labelEn: 'Core',
+      summaryAr: '',
+      summaryEn: '',
+      keystone: live.keystone || '—',
+      runes: live.runes,
+      startingItems: [],
+      skillPriority: live.skillPriority,
+      items: cleanCore.map((it, idx) => ({
+        id: it.id,
+        name: it.name,
+        nameAr: WR_ITEM_AR_NAMES[it.id] || WILD_RIFT_ITEMS_DB[it.id]?.nameAr || it.name,
+        noteAr: `ترتيب العنصر ${idx + 1}`,
+        noteEn: `Item slot ${idx + 1}`,
+      })),
+      spells: live.spells,
+      boots: live.boots
+        ? { id: live.boots.id, name: live.boots.name, nameAr: WR_ITEM_AR_NAMES[live.boots.id] || live.boots.name }
+        : undefined,
+      bootEnchant: primaryEnchant,
+    };
+
     return [
-      {
-        id: `wr-${id.toLowerCase()}-live`,
-        labelAr: `${id} — الأساسي`,
-        labelEn: `${id} — standard`,
-        summaryAr: `${live.keystone ? live.keystone + ' · ' : ''}وايلد ريفت · باتش ${meta.patch}`,
-        summaryEn: `${live.keystone ? live.keystone + ' · ' : ''}Wild Rift · patch ${meta.patch}`,
-        keystone: live.keystone || '—',
-        items: live.items.map((it, idx) => ({
-          id: it.id,
-          name: it.name,
-          nameAr: it.name,
-          noteAr: `ترتيب العنصر ${idx + 1}`,
-          noteEn: `Item slot ${idx + 1}`,
-        })),
-        spells: live.spells,
-        boots: live.boots ? { id: live.boots.id, name: live.boots.name, nameAr: live.boots.name } : undefined,
-      },
+      primaryPreset,
+      buildWrArchetypePreset('offensive', id, { ...live, items: cleanCore }, tags),
+      buildWrArchetypePreset('defensive', id, { ...live, items: cleanCore }, tags),
     ];
   }
   const primary = tags[0] || 'Fighter';
@@ -636,7 +973,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
         summaryEn: 'Standard Wild Rift Dragon Lane Crit carry build.',
         keystone: 'Lethal Tempo',
         items: [
-          { id: '3095', name: 'Stormrazor', nameAr: 'السيف العاصف', noteAr: 'أول أيتم في وايلد ريفت للتريدات.', noteEn: 'Strong early lane poke.' },
+          { id: '3095', name: 'Stormrazor', nameAr: 'السيف العاصف', noteAr: 'أول أداة في وايلد ريفت للتريدات.', noteEn: 'Strong early lane poke.' },
           { id: '3085', name: "Runaan's Hurricane", nameAr: 'رونانز (إعصار رونان)', noteAr: 'ضرب أهداف متعددة.', noteEn: 'Multi-target teamfight bolts.' },
           { id: '3031', name: 'Infinity Edge', nameAr: 'السيف الأبدي', noteAr: 'مضاعفة ضرر الكريت.', noteEn: 'Crit damage spike.' },
           { id: '3072', name: 'Bloodthirster', nameAr: 'المتعطش للدماء', noteAr: 'لايف ستيل وقوة الهجوم.', noteEn: 'Lifesteal + AD.' },
@@ -699,7 +1036,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
       summaryEn: 'Balanced Wild Rift fighter build with Spellblade/Cleaver & survivability.',
       keystone: 'Conqueror',
       items: [
-        { id: '3078', name: 'Trinity Force', nameAr: 'قوة الثالوث', noteAr: 'أقوى أيتم فايتر في وايلد ريفت.', noteEn: 'All-in-one Fighter core.' },
+        { id: '3078', name: 'Trinity Force', nameAr: 'قوة الثالوث', noteAr: 'أقوى أداة للمقاتلين (Fighters) في وايلد ريفت.', noteEn: 'All-in-one Fighter core.' },
         { id: '3071', name: 'Black Cleaver', nameAr: 'الساطور الأسود', noteAr: 'تكسير دروع + الصحة.', noteEn: 'Armor shred + health.' },
         { id: '3053', name: "Sterak's Gage", nameAr: 'ستيراكس (مقياس ستيراك)', noteAr: 'شيلد ضخم في التيم فايت.', noteEn: 'Lifeline shield.' },
         { id: '6333', name: "Death's Dance", nameAr: 'ديثس دانس (رقصة الموت)', noteAr: 'صمود وشفاء مع الكيلات.', noteEn: 'Damage stagger + heal.' },

@@ -1,0 +1,18 @@
+{
+  "name": "HORUS GG",
+  "short_name": "HORUS GG",
+  "description": "منصة الإيسبورتس والألعاب لبيلدات وأبطال Wild Rift و LoL PC و Valorant والبطولات وصناع المحتوى",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090c11",
+  "theme_color": "#090c11",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

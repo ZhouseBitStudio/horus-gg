@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Sparkles, Swords, X } from 'lucide-react';
+import { getRouteParts, navigateRoute, replaceRoute } from '../utils/navigation';
+import { patchDateLabel, patchLabel } from '../utils/i18n';
+import { ArrowLeft, ArrowRight, BookOpen, Calendar, Check, Copy, Crosshair, History, Layers, Lightbulb, Loader2, Map as MapIcon, MapPin, Play, Search, Shield, Swords } from 'lucide-react';
 import { PATCH_TIMELINE, VALORANT_HISTORY_META } from '../data/patchHistoryData';
 import { VALORANT_VIDEOS } from '../data/videoGuidesData';
 import {
@@ -13,6 +15,8 @@ import type { CrosshairPreset, Lang, TrickEntry, ValorantSetup } from '../types'
 import { LazyYouTubePlayer } from './LazyYouTubePlayer';
 import { SortDropdown } from './SortDropdown';
 import { BrandMark } from './GameBrandIcon';
+import { HorusCreatorsIcon, HorusTournamentsIcon } from './HorusNavIcons';
+import { DragScrollRow } from './DragScrollRow';
 
 interface ValorantViewProps {
   lang: Lang;
@@ -31,6 +35,109 @@ const VAL_ROLE_AR: Record<string, string> = {
   Sentinel: '\u062d\u0627\u0631\u0633',
 };
 
+// Clean up the few weapon categories the ar-AE API localizes awkwardly.
+const WEAPON_CATEGORY_AR: Record<string, string> = {
+  'بنادق الشوتغن': 'بنادق رش (شوتغن)',
+  'مسدسات رشاشة': 'رشاشات (SMG)',
+  Melee: '',
+};
+
+function weaponCategoryLabel(w: ValorantApiWeapon, lang: Lang): string {
+  const raw = (w.shopData?.categoryText || w.category.replace('EEquippableCategory::', '')).trim();
+  if (lang === 'en') return raw;
+  return WEAPON_CATEGORY_AR[raw] ?? raw;
+}
+
+function weaponDisplayName(w: ValorantApiWeapon, lang: Lang): string {
+  if (lang !== 'en' && w.displayName === 'Melee') return 'سلاح يدوي';
+  return w.displayName;
+}
+
+function releaseEpisodeLabel(episode: string, lang: Lang): string {
+  if (lang === 'en') return episode;
+  return episode
+    .replace(/^Episode (\d+) Act (\d+)/, 'الحلقة $1، الفصل $2')
+    .replace(/^Season (\d+) Act (\d+)/, 'موسم $1، الفصل $2')
+    .replace(/^Beta \/ Launch/, 'النسخة التجريبية / الإطلاق')
+    .replace(/\(Patch ([^)]+)\)/, '(تحديث $1)');
+}
+
+function mapDisplayName(name: string, lang: Lang): string {
+  if (lang === 'en') return name;
+  return name === 'هايفن' ? 'هافن' : name;
+}
+
+// valorant-api returns localized display names, while the curated history,
+// video guides and loadouts are keyed by the English agent name. Keep a stable
+// UUID -> English-name map so those lookups (and "newest" sorting) work in
+// Arabic too. Unknown future agents simply fall back to their localized name.
+const AGENT_ENGLISH_NAME_BY_UUID: Record<string, string> = {
+  '41fb69c1-4189-7b37-f117-bcaf1e96f1bf': 'Astra',
+  '5f8d3a7f-467b-97f3-062c-13acf203c006': 'Breach',
+  '9f0d8ba9-4140-b941-57d3-a7ad57c6b417': 'Brimstone',
+  '22697a3d-45bf-8dd7-4fec-84a9e28c69d7': 'Chamber',
+  '1dbf2edd-4729-0984-3115-daa5eed44993': 'Clove',
+  '117ed9e3-49f3-6512-3ccf-0cada7e3823b': 'Cypher',
+  'cc8b64c8-4b25-4ff9-6e7f-37b4da43d235': 'Deadlock',
+  'dade69b4-4f5a-8528-247b-219e5a1facd6': 'Fade',
+  'e370fa57-4757-3604-3648-499e1f642d3f': 'Gekko',
+  '95b78ed7-4637-86d9-7e41-71ba8c293152': 'Harbor',
+  'ddd5a15c-4fbe-42fa-3789-11a55ca5ee04': 'Hush',
+  '0e38b510-41a8-5780-5e8f-568b2a4f2d6c': 'Iso',
+  'add6443a-41bd-e414-f6ad-e58d267f4e95': 'Jett',
+  '601dbbe7-43ce-be57-2a40-4abd24953621': 'KAY/O',
+  '1e58de9c-4950-5125-93e9-a0aee9f98746': 'Killjoy',
+  '7c8a4701-4de6-9355-b254-e09bc2a34b72': 'Miks',
+  'bb2a4828-46eb-8cd1-e765-15848195d751': 'Neon',
+  '8e253930-4c05-31dd-1b6c-968525494517': 'Omen',
+  'eb93336a-449b-9c1b-0a54-a891f7921d69': 'Phoenix',
+  'f94c3b30-42be-e959-889c-5aa313dba261': 'Raze',
+  'a3bfb853-43b2-7238-a4f1-ad90e9e46bcc': 'Reyna',
+  '569fdd95-4d10-43ab-ca70-79becc718b46': 'Sage',
+  '6f2a04ca-43e0-be17-7f36-b3908627744d': 'Skye',
+  '320b2a48-4d9b-a075-30f1-1f93a9b638fa': 'Sova',
+  'b444168c-4e35-8076-db47-ef9bf368f384': 'Tejo',
+  '92eeef5d-43b5-1d4a-8d03-b3927a09034b': 'Veto',
+  '707eab51-4836-f488-046a-cda6bf494859': 'Viper',
+  'efba5359-4016-a1e5-7626-b1ae76895940': 'Vyse',
+  'df1cb487-4902-002e-5c17-d28e83e78588': 'Waylay',
+  '7f94d92c-4234-0a36-9646-3a87eb8b5c89': 'Yoru',
+};
+
+function agentEnglishName(agent: ValorantApiAgent): string {
+  return AGENT_ENGLISH_NAME_BY_UUID[agent.uuid] || agent.displayName;
+}
+
+const ABILITY_SLOT_META: Record<string, { ar: string; en: string; key?: string }> = {
+  Ability1: { ar: 'القدرة الأولى', en: 'Ability 1', key: 'C' },
+  Ability2: { ar: 'القدرة الثانية', en: 'Ability 2', key: 'Q' },
+  Grenade: { ar: 'القدرة المميزة', en: 'Signature', key: 'E' },
+  Ultimate: { ar: 'القدرة القاضية', en: 'Ultimate', key: 'X' },
+  Passive: { ar: 'قدرة سلبية', en: 'Passive' },
+};
+
+function abilitySlotInfo(slot: string, lang: Lang): { label: string; key?: string } {
+  const meta = ABILITY_SLOT_META[slot];
+  if (!meta) return { label: slot };
+  return { label: lang === 'en' ? meta.en : meta.ar, key: meta.key };
+}
+
+function abilityParagraphs(description: string): string[] {
+  return description
+    .replace(/<[^>]+>/g, '')
+    .replace(/\r/g, '')
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+const RELEASE_STATUS_META: Record<string, { ar: string; en: string; className: string }> = {
+  NEW: { ar: 'جديد', en: 'NEW', className: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25' },
+  BUFF: { ar: 'تعزيز', en: 'BUFF', className: 'bg-sky-500/15 text-sky-300 border-sky-400/25' },
+  NERF: { ar: 'تضعيف', en: 'NERF', className: 'bg-rose-500/15 text-rose-300 border-rose-400/25' },
+  ADJUST: { ar: 'تعديل', en: 'ADJUST', className: 'bg-amber-500/15 text-amber-300 border-amber-400/25' },
+};
+
 function safeDecodeSegment(value: string): string {
   try {
     return decodeURIComponent(value);
@@ -38,6 +145,21 @@ function safeDecodeSegment(value: string): string {
     return value;
   }
 }
+
+// Every agent gets a stable, readable URL: /valorant/agents/jett, /kay-o ...
+const agentSlug = (agent: ValorantApiAgent): string =>
+  agentEnglishName(agent)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const findAgentByRouteSlug = (agents: ValorantApiAgent[], rawSlug: string): ValorantApiAgent | undefined => {
+  const slug = rawSlug.trim().toLowerCase();
+  if (!slug) return undefined;
+  return agents.find(
+    (a) => a.uuid.toLowerCase() === slug || agentSlug(a) === slug || a.displayName.toLowerCase() === slug
+  );
+};
 
 export const ValorantView: React.FC<ValorantViewProps> = ({
   lang,
@@ -49,7 +171,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   searchQuery,
 }) => {
   const [subTab, setSubTab] = useState<'agents' | 'weapons' | 'maps' | 'tricks' | 'crosshairs' | 'patches'>(() => {
-    const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const parts = getRouteParts();
     const tab = parts[1];
     if (tab === 'agents' || tab === 'weapons' || tab === 'maps' || tab === 'tricks' || tab === 'crosshairs' || tab === 'patches') {
       return tab;
@@ -60,6 +182,55 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const [localValSearch, setLocalValSearch] = useState<string>('');
   const [agentSort, setAgentSort] = useState<'newest' | 'az' | 'role'>('newest');
   const [activeAgent, setActiveAgent] = useState<ValorantApiAgent | null>(null);
+  const [agentRouteSlug, setAgentRouteSlug] = useState<string>(() => {
+    const parts = getRouteParts();
+    return parts[0] === 'valorant' && parts[1] === 'agents' && parts[2] ? safeDecodeSegment(parts[2]) : '';
+  });
+  const scrollBeforeAgentRef = React.useRef<number>(0);
+  const prevActiveAgentRef = React.useRef<ValorantApiAgent | null>(activeAgent);
+
+  const openAgent = (agent: ValorantApiAgent) => {
+    scrollBeforeAgentRef.current = window.scrollY;
+    setAgentRouteSlug(agentSlug(agent));
+    setActiveAgent(agent);
+    navigateRoute(`/valorant/agents/${agentSlug(agent)}`);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const closeAgent = () => {
+    setActiveAgent(null);
+    setAgentRouteSlug('');
+    navigateRoute('/valorant/agents');
+  };
+
+  // Keep the list's scroll position when coming back from an agent page.
+  React.useLayoutEffect(() => {
+    const prev = prevActiveAgentRef.current;
+    prevActiveAgentRef.current = activeAgent;
+    if (prev && !activeAgent && scrollBeforeAgentRef.current > 0) {
+      const targetY = scrollBeforeAgentRef.current;
+      window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      });
+    }
+  }, [activeAgent]);
+
+  // Direct links (/valorant/agents/jett) resolve once the agent list loads.
+  React.useEffect(() => {
+    if (!agentRouteSlug || allAgents.length === 0) return;
+    const found = findAgentByRouteSlug(allAgents, agentRouteSlug);
+    if (found) setActiveAgent(found);
+  }, [allAgents, agentRouteSlug]);
+
+  React.useEffect(() => {
+    if (!activeAgent) return;
+    const previous = document.title;
+    document.title = `${activeAgent.displayName} — VALORANT | HORUS GG`;
+    return () => {
+      document.title = previous;
+    };
+  }, [activeAgent]);
 
   React.useEffect(() => {
     if (activeAgent) {
@@ -68,6 +239,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         new CustomEvent('horus-backdrop-change', {
           detail: {
             img,
+            glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.28), transparent 68%)',
           },
         })
       );
@@ -78,7 +250,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       window.dispatchEvent(new CustomEvent('horus-backdrop-change', { detail: { img: null } }));
     };
   }, [activeAgent]);
-  const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
   const [weapons, setWeapons] = useState<ValorantApiWeapon[]>([]);
   const [activeWeapon, setActiveWeapon] = useState<ValorantApiWeapon | null>(null);
   const [selectedSkinIdx, setSelectedSkinIdx] = useState<number>(0);
@@ -87,42 +258,73 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const [maps, setMaps] = useState<ValorantApiMap[]>([]);
   const [loadingExtra, setLoadingExtra] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const scrollBeforeWeaponRef = React.useRef<number>(0);
+  const prevActiveWeaponRef = React.useRef<ValorantApiWeapon | null>(activeWeapon);
 
   const openWeapon = (weapon: ValorantApiWeapon) => {
+    scrollBeforeWeaponRef.current = window.scrollY;
     setActiveWeapon(weapon);
     setSelectedSkinIdx(0);
     setSelectedChromaIdx(0);
     setSkinSearch('');
-    window.history.pushState(null, '', `#/valorant/weapons/${encodeURIComponent(weapon.displayName)}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.history.pushState(null, '', `/valorant/weapons/${encodeURIComponent(weapon.displayName)}`);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const closeWeapon = () => {
     setActiveWeapon(null);
-    window.history.pushState(null, '', '#/valorant/weapons');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.history.pushState(null, '', '/valorant/weapons');
   };
+
+  React.useLayoutEffect(() => {
+    const prev = prevActiveWeaponRef.current;
+    prevActiveWeaponRef.current = activeWeapon;
+    if (prev && !activeWeapon && scrollBeforeWeaponRef.current > 0) {
+      const targetY = scrollBeforeWeaponRef.current;
+      window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      });
+    }
+  }, [activeWeapon]);
 
   React.useEffect(() => {
     if (weapons.length === 0) return;
-    const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const parts = getRouteParts();
     if (parts[0] === 'valorant' && parts[1] === 'weapons' && parts[2]) {
       const slug = safeDecodeSegment(parts[2]).toLowerCase();
-      const found = weapons.find((w) => w.displayName.toLowerCase() === slug || w.uuid.toLowerCase() === slug);
+      const found = weapons.find(
+        (w) =>
+          w.displayName.toLowerCase() === slug ||
+          (w.displayNameEn || '').toLowerCase() === slug ||
+          w.uuid.toLowerCase() === slug
+      );
       if (found) setActiveWeapon(found);
     }
   }, [weapons]);
 
   React.useEffect(() => {
     const onPop = () => {
-      const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      const parts = getRouteParts();
       if (parts[0] !== 'valorant') return;
       if (parts[1] === 'weapons' && parts[2]) {
         const slug = safeDecodeSegment(parts[2]).toLowerCase();
-        const found = weapons.find((w) => w.displayName.toLowerCase() === slug || w.uuid.toLowerCase() === slug);
+        const found = weapons.find(
+          (w) =>
+            w.displayName.toLowerCase() === slug ||
+            (w.displayNameEn || '').toLowerCase() === slug ||
+            w.uuid.toLowerCase() === slug
+        );
         setActiveWeapon(found || null);
+      } else if (parts[1] === 'agents' && parts[2]) {
+        const slug = safeDecodeSegment(parts[2]);
+        setAgentRouteSlug(slug);
+        setActiveAgent(findAgentByRouteSlug(allAgents, slug) || null);
+        setSubTab('agents');
       } else {
         setActiveWeapon(null);
+        setActiveAgent(null);
+        setAgentRouteSlug('');
         if (parts[1] === 'agents' || parts[1] === 'weapons' || parts[1] === 'maps' || parts[1] === 'tricks' || parts[1] === 'crosshairs' || parts[1] === 'patches') {
           setSubTab(parts[1]);
         }
@@ -130,14 +332,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, [weapons]);
+  }, [weapons, allAgents]);
 
   React.useEffect(() => {
-    const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const parts = getRouteParts();
     if (parts[0] === 'valorant' && parts[1] === 'weapons' && parts[2]) return;
-    const nextHash = `#/valorant/${subTab}`;
-    if (window.location.hash !== nextHash) {
-      window.history.replaceState(null, '', nextHash);
+    if (parts[0] === 'valorant' && parts[1] === 'agents' && parts[2]) return;
+    const nextPath = `/valorant/${subTab}`;
+    if (window.location.pathname !== nextPath) {
+      replaceRoute(nextPath);
     }
   }, [subTab]);
 
@@ -164,16 +367,17 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
   const filteredAgents = useMemo(() => {
     const list = allAgents.filter((a) => {
-      if (q && !a.displayName.toLowerCase().includes(q)) return false;
-      const roleTarget = lang === 'ar' ? VAL_ROLE_AR[roleFilter] || roleFilter : roleFilter;
+      const english = agentEnglishName(a);
+      if (q && !a.displayName.toLowerCase().includes(q) && !english.toLowerCase().includes(q)) return false;
+      const roleTarget = lang !== 'en' ? VAL_ROLE_AR[roleFilter] || roleFilter : roleFilter;
       if (roleFilter !== 'all' && a.role?.displayName !== roleTarget) return false;
       return true;
     });
     return [...list].sort((a, b) => {
       if (agentSort === 'az') return a.displayName.localeCompare(b.displayName);
       if (agentSort === 'role') return (a.role?.displayName || '').localeCompare(b.role?.displayName || '');
-      const metaA = VALORANT_HISTORY_META[a.displayName]?.releaseDate;
-      const metaB = VALORANT_HISTORY_META[b.displayName]?.releaseDate;
+      const metaA = VALORANT_HISTORY_META[agentEnglishName(a)]?.releaseDate;
+      const metaB = VALORANT_HISTORY_META[agentEnglishName(b)]?.releaseDate;
       const apiA = a.releaseDate && !a.releaseDate.startsWith('1970') ? Date.parse(a.releaseDate) : 0;
       const apiB = b.releaseDate && !b.releaseDate.startsWith('1970') ? Date.parse(b.releaseDate) : 0;
       const tsA = (metaA ? Date.parse(metaA) : 0) || (Number.isNaN(apiA) ? 0 : apiA);
@@ -195,85 +399,128 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     }
   };
 
-  const matchedSetup = activeAgent
-    ? curatedSetups.find((s) => s.agent.toLowerCase() === activeAgent.displayName.toLowerCase())
-    : undefined;
-
   return (
     <div className="page-wrap py-8 sm:py-10 page-stack">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="flex flex-col gap-4">
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="font-black">
-              {lang === 'ar'
+              {lang !== 'en'
                 ? 'فالورانت — العملاء، الأسلحة، الخرائط، ومؤشرات التصويب'
                 : 'Valorant — Agents, Weapons, Maps & Crosshairs'}
             </h1>
           </div>
           <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar'
+            {lang !== 'en'
               ? 'العملاء، القدرات، الأسلحة، الخرائط، وإعدادات التصويب.'
               : 'Agents, abilities, weapons, maps, and pro crosshair setups.'}
           </p>
-          <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs sm:text-sm font-extrabold">
+          <div className="flex flex-wrap items-center gap-2.5 mt-3 text-xs font-extrabold">
             <button
               type="button"
               onClick={() => {
-                window.location.hash = '#/esports/tournaments/valorant';
+                navigateRoute('/esports/tournaments/valorant');
               }}
-              className="hover:underline cursor-pointer transition-colors text-[#ff4655]"
+              className="horus-btn-chamfer inline-flex items-center gap-1.5 px-3.5 py-2 cursor-pointer"
+              style={{
+                backgroundColor: 'rgba(255, 70, 85, 0.14)',
+                color: 'var(--game-val-text)',
+                border: '1px solid rgba(255, 70, 85, 0.38)',
+              }}
             >
-              {lang === 'ar' ? 'بطولات وفرق VALORANT ←' : 'VALORANT Esports →'}
+              <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
+              <span>{lang !== 'en' ? 'بطولات وفرق VALORANT' : 'VALORANT Esports'}</span>
             </button>
-            <span style={{ color: 'var(--border-subtle)' }}>|</span>
             <button
               type="button"
               onClick={() => {
-                window.location.hash = '#/streamers/valorant';
+                navigateRoute('/streamers/valorant');
               }}
-              className="hover:underline cursor-pointer transition-colors"
-              style={{ color: 'var(--text-primary)' }}
+              className="horus-btn-angled inline-flex items-center gap-1.5 px-3.5 py-2 cursor-pointer border"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+              }}
             >
-              {lang === 'ar' ? 'صناع محتوى VALORANT ←' : 'VALORANT Creators →'}
+              <HorusCreatorsIcon className="w-4 h-4 shrink-0" />
+              <span>{lang !== 'en' ? 'صناع محتوى VALORANT' : 'VALORANT Creators'}</span>
             </button>
           </div>
         </div>
 
-        <div
-          className="grid grid-cols-2 sm:grid-cols-3 gap-1 p-1.5 rounded-2xl border self-start w-full max-w-md"
-          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+        <DragScrollRow
+          className="flex items-center gap-4 sm:gap-5 border-b w-full"
+          style={{ borderColor: 'var(--border-subtle)' }}
         >
           {[
-            { id: 'agents', ar: `العملاء (${allAgents.length})`, en: `Agents (${allAgents.length})`, icon: <BookOpen className="w-3.5 h-3.5" /> },
-            { id: 'weapons', ar: `الأسلحة (${weapons.length})`, en: `Weapons (${weapons.length})`, icon: <Swords className="w-3.5 h-3.5" /> },
-            { id: 'maps', ar: `الخرائط (${maps.length})`, en: `Maps (${maps.length})`, icon: <MapIcon className="w-3.5 h-3.5" /> },
-            { id: 'tricks', ar: `الحيل (${tricks.length})`, en: `Tricks (${tricks.length})`, icon: <Sparkles className="w-3.5 h-3.5" /> },
-            { id: 'crosshairs', ar: `التصويب (${crosshairs.length})`, en: `Crosshairs (${crosshairs.length})`, icon: <Crosshair className="w-3.5 h-3.5" /> },
-            { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5" /> },
+            { id: 'agents', ar: `العملاء (${allAgents.length})`, en: `Agents (${allAgents.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+            // Counts appear once the lazy lists have loaded; "(0)" would read as
+            // "no weapons/maps" while the request is still in flight.
+            { id: 'weapons', ar: weapons.length ? `الأسلحة (${weapons.length})` : 'الأسلحة', en: weapons.length ? `Weapons (${weapons.length})` : 'Weapons', icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'maps', ar: maps.length ? `الخرائط (${maps.length})` : 'الخرائط', en: maps.length ? `Maps (${maps.length})` : 'Maps', icon: <MapIcon className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'tricks', ar: `الحيل (${tricks.length})`, en: `Tricks (${tricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'crosshairs', ar: `التصويب (${crosshairs.length})`, en: `Crosshairs (${crosshairs.length})`, icon: <Crosshair className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5 shrink-0" /> },
           ].map((tab) => {
             const active = subTab === tab.id;
             return (
               <button
                 key={tab.id}
-                onClick={() => setSubTab(tab.id as typeof subTab)}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-all"
+                onClick={() => {
+                  setActiveAgent(null);
+                  setAgentRouteSlug('');
+                  setSubTab(tab.id as typeof subTab);
+                  navigateRoute(`/valorant/${tab.id}`);
+                }}
+                className="pb-2.5 text-xs font-extrabold tracking-wide flex items-center gap-1.5 whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
                 style={{
-                  backgroundColor: active ? '#ff4655' : 'transparent',
-                  color: active ? '#ffffff' : 'var(--text-secondary)',
+                  borderColor: active ? 'var(--game-val-text)' : 'transparent',
+                  color: active ? 'var(--game-val-text)' : 'var(--text-secondary)',
                 }}
               >
                 {tab.icon}
-                <span>{lang === 'ar' ? tab.ar : tab.en}</span>
+                <span>{lang !== 'en' ? tab.ar : tab.en}</span>
               </button>
             );
           })}
-        </div>
+        </DragScrollRow>
       </div>
 
       {/* ALL AGENTS */}
       {subTab === 'agents' && (
         <div className="space-y-5">
+          {activeAgent ? (
+            <AgentDetail
+              key={activeAgent.uuid}
+              agent={activeAgent}
+              lang={lang}
+              curatedSetups={curatedSetups}
+              onBack={closeAgent}
+            />
+          ) : agentRouteSlug && !loadingAgents && allAgents.length > 0 ? (
+            <div
+              className="py-16 px-4 rounded-2xl border border-dashed flex flex-col items-center justify-center gap-3 text-center"
+              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+            >
+              <Search className="w-7 h-7" style={{ color: 'var(--text-secondary)' }} />
+              <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                {lang !== 'en' ? 'العميل مش موجود' : 'Agent not found'}
+              </div>
+              <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en' ? 'الرابط قد يكون قديم أو الاسم غلط.' : 'The link may be old or the name is wrong.'}
+              </p>
+              <button
+                type="button"
+                onClick={closeAgent}
+                className="mt-1 px-4 py-2 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+              >
+                {lang !== 'en' ? 'كل العملاء' : 'All agents'}
+              </button>
+            </div>
+          ) : (
+            <>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 text-slate-400 pointer-events-none" />
@@ -281,60 +528,100 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 type="text"
                 value={localValSearch}
                 onChange={(e) => setLocalValSearch(e.target.value)}
-                placeholder={lang === 'ar' ? 'ابحث عن عميل بالاسم...' : 'Search agent by name...'}
-                className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none bg-white/[0.04] text-white"
-                style={{ borderColor: 'var(--border-subtle)' }}
+                aria-label={lang !== 'en' ? 'ابحث عن عميل بالاسم' : 'Search agents by name'}
+                placeholder={lang !== 'en' ? 'ابحث عن عميل بالاسم...' : 'Search agent by name...'}
+                className="w-full h-9 ps-10 pe-3 rounded-md border text-[13px] outline-none"
+                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', borderColor: 'var(--border-subtle)' }}
               />
             </div>
 
             <SortDropdown
               value={agentSort}
               onChange={setAgentSort}
-              label={lang === 'ar' ? 'ترتيب حسب:' : 'Sort by:'}
-              accent="#ff4655"
+              label={lang !== 'en' ? 'ترتيب حسب:' : 'Sort by:'}
+              accent="#9b1c28"
               options={[
-                { value: 'newest', label: lang === 'ar' ? 'الأحدث إصداراً' : 'Newest Release' },
-                { value: 'az', label: lang === 'ar' ? 'الاسم (A - Z)' : 'Name (A - Z)' },
-                { value: 'role', label: lang === 'ar' ? 'حسب الدور' : 'By Role' },
+                { value: 'newest', label: lang !== 'en' ? 'الأحدث إصداراً' : 'Newest Release' },
+                { value: 'az', label: lang !== 'en' ? 'الاسم (A - Z)' : 'Name (A - Z)' },
+                { value: 'role', label: lang !== 'en' ? 'حسب الدور' : 'By Role' },
               ]}
             />
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <DragScrollRow className="flex items-center gap-2 pb-1">
             {roles.map((r) => (
               <button
                 key={r}
                 onClick={() => setRoleFilter(r)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
+                className="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-all hover:opacity-90"
+                style={
                   roleFilter === r
-                    ? 'bg-[#ff4655] text-white'
-                    : 'bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
-                }`}
+                    ? { backgroundColor: '#9b1c28', color: '#ffffff' }
+                    : { backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }
+                }
               >
-                {r === 'all' ? (lang === 'ar' ? 'الكل' : 'All') : lang === 'ar' ? VAL_ROLE_AR[r] || r : r}
+                {r === 'all' ? (lang !== 'en' ? 'الكل' : 'All') : lang !== 'en' ? VAL_ROLE_AR[r] || r : r}
               </button>
             ))}
-          </div>
+          </DragScrollRow>
 
           {loadingAgents ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-400">
-              <Loader2 className="w-7 h-7 animate-spin text-[#ff4655]" />
+              <Loader2 className="w-7 h-7 animate-spin text-[var(--game-val-text)]" />
               <span className="text-sm">
-                {lang === 'ar' ? 'جاري تحميل جميع عملاء فالورانت...' : 'Loading all Valorant agents...'}
+                {lang !== 'en' ? 'جاري تحميل جميع عملاء فالورانت...' : 'Loading all Valorant agents...'}
               </span>
+            </div>
+          ) : filteredAgents.length === 0 ? (
+            <div className="py-16 px-4 rounded-2xl border border-dashed flex flex-col items-center justify-center gap-3 text-center" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+              <Search className="w-7 h-7" style={{ color: 'var(--text-secondary)' }} />
+              <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                {allAgents.length === 0
+                  ? lang !== 'en' ? 'تعذر تحميل قائمة العملاء حالياً' : 'Could not load the agents list right now'
+                  : lang !== 'en' ? 'مفيش عملاء مطابقين لبحثك' : 'No agents match your search'}
+              </div>
+              <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
+                {allAgents.length === 0
+                  ? lang !== 'en' ? 'تأكد من اتصالك بالإنترنت ثم حدّث الصفحة.' : 'Check your connection and refresh the page.'
+                  : lang !== 'en' ? 'جرّب اسم عميل آخر أو غيّر فلتر الدور.' : 'Try another agent name or change the role filter.'}
+              </p>
+              {allAgents.length === 0 ? (
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="mt-1 px-4 py-2 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+                >
+                  {lang !== 'en' ? 'إعادة المحاولة' : 'Retry'}
+                </button>
+              ) : (
+                (localValSearch || roleFilter !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLocalValSearch('');
+                      setRoleFilter('all');
+                    }}
+                    className="mt-1 px-4 py-2 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+                  >
+                    {lang !== 'en' ? 'مسح البحث والفلاتر' : 'Clear search & filters'}
+                  </button>
+                )
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {filteredAgents.map((agent) => {
-                const meta = VALORANT_HISTORY_META[agent.displayName];
+                const meta = VALORANT_HISTORY_META[agentEnglishName(agent)];
                 return (
-                  <button
+                  <a
                     key={agent.uuid}
-                    onClick={() => {
-                      setSelectedAbilityIdx(0);
-                      setActiveAgent(agent);
+                    href={`/valorant/agents/${agentSlug(agent)}`}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      openAgent(agent);
                     }}
-                    className="group relative rounded-lg overflow-hidden bg-[#0e1420] text-start transition-colors cursor-pointer aspect-[3/4]"
+                    className="group relative rounded-2xl overflow-hidden bg-[#0e1420] text-start transition-all cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl hover:-translate-y-1"
                   >
                     <img
                       src={`/agents/${agent.uuid}.webp`}
@@ -351,7 +638,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070a10] via-[#070a10]/25 to-transparent" />
 
                     <div className="absolute top-0 inset-x-0 z-10 p-2.5 flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded-full bg-black/60 text-[10px] font-semibold text-slate-200">
+                      <span className="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold text-slate-200">
                         {agent.role?.displayName}
                       </span>
                     </div>
@@ -361,13 +648,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="font-extrabold text-base text-white break-words">{agent.displayName}</div>
                       </div>
                       {meta?.releaseEpisode && (
-                        <div className="text-[10px] text-slate-400 mt-0.5">{meta.releaseEpisode}</div>
+                        <div className="text-[10px] text-slate-400 mt-0.5">{releaseEpisodeLabel(meta.releaseEpisode, lang)}</div>
                       )}
                     </div>
-                  </button>
+                  </a>
                 );
               })}
             </div>
+          )}
+            </>
           )}
         </div>
       )}
@@ -377,12 +666,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         <div className="space-y-4">
           {loadingExtra && weapons.length === 0 ? (
             <div className="py-16 flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              <Loader2 className="w-5 h-5 animate-spin text-[#ff4655]" />
-              <span>{lang === 'ar' ? 'جاري تحميل الأسلحة...' : 'Loading weapons...'}</span>
+              <Loader2 className="w-5 h-5 animate-spin text-[var(--game-val-text)]" />
+              <span>{lang !== 'en' ? 'جاري تحميل الأسلحة...' : 'Loading weapons...'}</span>
             </div>
           ) : activeWeapon ? (
             (() => {
-              const BackIcon = lang === 'ar' ? ArrowRight : ArrowLeft;
+              const BackIcon = lang !== 'en' ? ArrowRight : ArrowLeft;
               const skins = (activeWeapon.skins || []).filter(
                 (s) =>
                   !s.displayName.toLowerCase().includes('random favorite') &&
@@ -405,10 +694,14 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
                     >
                       <BackIcon className="w-4 h-4" />
-                      <span>{lang === 'ar' ? 'العودة لكل الأسلحة' : 'Back to All Weapons'}</span>
+                      <span>{lang !== 'en' ? 'العودة لكل الأسلحة' : 'Back to All Weapons'}</span>
                     </button>
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#ff4655]/15 text-[#ff4655]">
-                      {activeWeapon.shopData?.cost ? `${activeWeapon.shopData.cost} Credits` : lang === 'ar' ? 'مجاني' : 'Free'}
+                    <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
+                      {activeWeapon.shopData?.cost
+                        ? `${activeWeapon.shopData.cost} ${lang !== 'en' ? 'كريدت' : 'Credits'}`
+                        : lang !== 'en'
+                        ? 'مجاني'
+                        : 'Free'}
                     </span>
                   </div>
 
@@ -425,41 +718,43 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       )}
                       <div className="flex-1 w-full space-y-4">
                         <div>
-                          <span className="text-[11px] font-extrabold uppercase text-[#ff4655]">
-                            {activeWeapon.shopData?.categoryText || activeWeapon.category.replace('EEquippableCategory::', '')}
-                          </span>
-                          <h2 className="text-2xl sm:text-3xl font-black">{activeWeapon.displayName}</h2>
+                          {weaponCategoryLabel(activeWeapon, lang) && (
+                            <span className="text-[11px] font-extrabold uppercase text-[var(--game-val-text)]">
+                              {weaponCategoryLabel(activeWeapon, lang)}
+                            </span>
+                          )}
+                          <h2 className="text-2xl sm:text-3xl font-black">{weaponDisplayName(activeWeapon, lang)}</h2>
                         </div>
 
                         {activeWeapon.weaponStats && (
                           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-center text-xs">
                             <div className="p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                               <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                {lang === 'ar' ? 'معدل النار' : 'Fire Rate'}
+                                {lang !== 'en' ? 'معدل النار' : 'Fire Rate'}
                               </div>
                               <div className="font-black text-sm mt-0.5">{activeWeapon.weaponStats.fireRate}/s</div>
                             </div>
                             <div className="p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                               <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                {lang === 'ar' ? 'المخزن' : 'Magazine'}
+                                {lang !== 'en' ? 'المخزن' : 'Magazine'}
                               </div>
                               <div className="font-black text-sm mt-0.5">{activeWeapon.weaponStats.magazineSize}</div>
                             </div>
                             <div className="p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                               <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                {lang === 'ar' ? 'إعادة التلقيم' : 'Reload'}
+                                {lang !== 'en' ? 'إعادة التلقيم' : 'Reload'}
                               </div>
                               <div className="font-black text-sm mt-0.5">{activeWeapon.weaponStats.reloadTimeSeconds}s</div>
                             </div>
                             <div className="p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                               <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                {lang === 'ar' ? 'اختراق الجدار' : 'Penetration'}
+                                {lang !== 'en' ? 'اختراق الجدار' : 'Penetration'}
                               </div>
-                              <div className="font-black text-sm mt-0.5">{lang === 'ar' ? wallPenAr || '-' : wallPen || '-'}</div>
+                              <div className="font-black text-sm mt-0.5">{lang !== 'en' ? wallPenAr || '-' : wallPen || '-'}</div>
                             </div>
                             <div className="p-3 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                               <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                {lang === 'ar' ? 'سرعة السحب' : 'Equip'}
+                                {lang !== 'en' ? 'سرعة السحب' : 'Equip'}
                               </div>
                               <div className="font-black text-sm mt-0.5">
                                 {activeWeapon.weaponStats.equipTimeSeconds ? `${activeWeapon.weaponStats.equipTimeSeconds}s` : '-'}
@@ -474,25 +769,25 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     {activeWeapon.weaponStats?.damageRanges && activeWeapon.weaponStats.damageRanges.length > 0 && (
                       <div className="space-y-2.5 pt-2">
                         <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-                          {lang === 'ar' ? 'جدول الضرر حسب المسافة' : 'Damage Ranges'}
+                          {lang !== 'en' ? 'جدول الضرر حسب المسافة' : 'Damage Ranges'}
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                           {activeWeapon.weaponStats.damageRanges.map((dr, idx) => (
                             <div key={idx} className="p-3.5 rounded-xl space-y-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                              <div className="text-xs font-black text-[#ff4655]">
+                              <div className="text-xs font-black text-[var(--game-val-text)]">
                                 {dr.rangeStartMeters}m – {dr.rangeEndMeters}m
                               </div>
                               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                                 <div>
-                                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'الرأس' : 'Head'}</div>
-                                  <div className="font-black text-[#ff4655]">{Math.round(dr.headDamage)}</div>
+                                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'الرأس' : 'Head'}</div>
+                                  <div className="font-black text-[var(--game-val-text)]">{Math.round(dr.headDamage)}</div>
                                 </div>
                                 <div>
-                                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'الجسم' : 'Body'}</div>
+                                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'الجسم' : 'Body'}</div>
                                   <div className="font-black">{Math.round(dr.bodyDamage)}</div>
                                 </div>
                                 <div>
-                                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'الأرجل' : 'Leg'}</div>
+                                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'الأرجل' : 'Leg'}</div>
                                   <div className="font-black">{Math.round(dr.legDamage)}</div>
                                 </div>
                               </div>
@@ -508,9 +803,9 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="riot-card p-6 space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <Layers className="w-5 h-5 text-[#ff4655]" />
+                          <Layers className="w-5 h-5 text-[var(--game-val-text)]" />
                           <h3 className="text-base sm:text-lg font-black">
-                            {lang === 'ar' ? `السكينات ومستويات الترقية (${skins.length})` : `Skins & Upgrades (${skins.length})`}
+                            {lang !== 'en' ? `السكينات ومستويات الترقية (${skins.length})` : `Skins & Upgrades (${skins.length})`}
                           </h3>
                         </div>
                         <div className="relative w-full sm:w-64">
@@ -523,7 +818,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                               setSelectedSkinIdx(0);
                               setSelectedChromaIdx(0);
                             }}
-                            placeholder={lang === 'ar' ? 'ابحث عن سكين...' : 'Search skins...'}
+                            placeholder={lang !== 'en' ? 'ابحث عن سكين...' : 'Search skins...'}
                             className="w-full py-2 ps-9 pe-3 rounded-full text-xs outline-none"
                             style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                           />
@@ -548,7 +843,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                             {chromas.length > 1 && (
                               <div className="space-y-2">
                                 <div className="text-xs font-extrabold" style={{ color: 'var(--text-secondary)' }}>
-                                  {lang === 'ar' ? 'الألوان (Chromas)' : 'Chromas'}
+                                  {lang !== 'en' ? 'الألوان (Chromas)' : 'Chromas'}
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                   {chromas.map((ch, idx) => (
@@ -557,7 +852,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                       onClick={() => setSelectedChromaIdx(idx)}
                                       className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors"
                                       style={{
-                                        backgroundColor: selectedChromaIdx === idx ? '#38bdf8' : 'var(--bg-muted)',
+                                        backgroundColor: selectedChromaIdx === idx ? 'var(--brand-gold)' : 'var(--bg-muted)',
                                         color: selectedChromaIdx === idx ? '#ffffff' : 'var(--text-primary)',
                                       }}
                                     >
@@ -573,7 +868,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                             {levels.length > 0 && (
                               <div className="space-y-2">
                                 <div className="text-xs font-extrabold" style={{ color: 'var(--text-secondary)' }}>
-                                  {lang === 'ar' ? 'مستويات الترقية (Upgrades)' : 'Upgrade Levels'}
+                                  {lang !== 'en' ? 'مستويات الترقية (Upgrades)' : 'Upgrade Levels'}
                                 </div>
                                 <div className="space-y-2">
                                   {levels.map((lv, idx) => {
@@ -585,7 +880,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                         style={{ backgroundColor: 'var(--bg-muted)' }}
                                       >
                                         <div className="flex items-center gap-2.5">
-                                          <span className="w-6 h-6 rounded-full bg-[#38bdf8]/20 text-[#38bdf8] font-black flex items-center justify-center text-[11px]">
+                                          <span className="w-6 h-6 rounded-full bg-[var(--brand-gold)]/20 text-[var(--brand-gold)] font-black flex items-center justify-center text-[11px]">
                                             {idx + 1}
                                           </span>
                                           <div>
@@ -602,10 +897,10 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                             href={lv.streamedVideo}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="px-3 py-1 rounded-full bg-[#ff4655]/15 text-[#ff4655] font-extrabold text-[11px] inline-flex items-center gap-1"
+                                            className="px-3 py-1 rounded-full bg-[#9b1c28]/15 text-[var(--game-val-text)] font-extrabold text-[11px] inline-flex items-center gap-1"
                                           >
                                             <Play className="w-3 h-3 fill-current" />
-                                            <span>{lang === 'ar' ? 'معاينة' : 'Preview'}</span>
+                                            <span>{lang !== 'en' ? 'معاينة' : 'Preview'}</span>
                                           </a>
                                         )}
                                       </div>
@@ -641,8 +936,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                 <div className="min-w-0 flex-1">
                                   <div className="text-xs font-extrabold break-words leading-tight">{sk.displayName}</div>
                                   <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                    {(sk.levels?.length || 1)} {lang === 'ar' ? 'مستويات' : 'Levels'} • {(sk.chromas?.length || 1)}{' '}
-                                    {lang === 'ar' ? 'ألوان' : 'Chromas'}
+                                    {(sk.levels?.length || 1)} {lang !== 'en' ? 'مستويات' : 'Levels'} • {(sk.chromas?.length || 1)}{' '}
+                                    {lang !== 'en' ? 'ألوان' : 'Chromas'}
                                   </div>
                                 </div>
                               </button>
@@ -658,7 +953,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {weapons
-                .filter((w) => !q || w.displayName.toLowerCase().includes(q))
+                .filter(
+                  (w) =>
+                    !q ||
+                    w.displayName.toLowerCase().includes(q) ||
+                    (w.displayNameEn || '').toLowerCase().includes(q)
+                )
                 .sort((a, b) => (b.shopData?.cost || 0) - (a.shopData?.cost || 0))
                 .map((w) => {
                   const firstRange = w.weaponStats?.damageRanges?.[0];
@@ -666,17 +966,21 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <button
                       key={w.uuid}
                       onClick={() => openWeapon(w)}
-                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-colors"
+                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-transform hover:-translate-y-0.5"
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <div>
-                          <div className="font-black text-base leading-5 line-clamp-2 min-h-10">{w.displayName}</div>
+                          <div className="font-black text-base leading-5 line-clamp-2 min-h-10">{weaponDisplayName(w, lang)}</div>
                           <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                            {w.shopData?.categoryText || w.category.replace('EEquippableCategory::', '')}
+                            {weaponCategoryLabel(w, lang)}
                           </div>
                         </div>
-                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#ff4655]/15 text-[#ff4655]">
-                          {w.shopData?.cost ? `${w.shopData.cost} Credits` : lang === 'ar' ? 'مجاني' : 'Free'}
+                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
+                          {w.shopData?.cost
+                            ? `${w.shopData.cost} ${lang !== 'en' ? 'كريدت' : 'Credits'}`
+                            : lang !== 'en'
+                            ? 'مجاني'
+                            : 'Free'}
                         </span>
                       </div>
 
@@ -690,27 +994,27 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                         <div className="grid grid-cols-3 gap-2 text-center text-xs w-full">
                           <div className="p-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                             <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                              {lang === 'ar' ? 'معدل النار' : 'Fire Rate'}
+                              {lang !== 'en' ? 'معدل النار' : 'Fire Rate'}
                             </div>
                             <div className="font-black">{w.weaponStats.fireRate}</div>
                           </div>
                           <div className="p-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                             <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                              {lang === 'ar' ? 'المخزن' : 'Mag'}
+                              {lang !== 'en' ? 'المخزن' : 'Mag'}
                             </div>
                             <div className="font-black">{w.weaponStats.magazineSize}</div>
                           </div>
                           <div className="p-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
                             <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                              {lang === 'ar' ? 'ضرر الرأس' : 'Head DMG'}
+                              {lang !== 'en' ? 'ضرر الرأس' : 'Head DMG'}
                             </div>
-                            <div className="font-black text-[#ff4655]">{firstRange ? Math.round(firstRange.headDamage) : '-'}</div>
+                            <div className="font-black text-[var(--game-val-text)]">{firstRange ? Math.round(firstRange.headDamage) : '-'}</div>
                           </div>
                         </div>
                       )}
 
-                      <div className="text-[11px] font-extrabold text-[#ff4655]">
-                        {lang === 'ar'
+                      <div className="text-[11px] font-extrabold text-[var(--game-val-text)]">
+                        {lang !== 'en'
                           ? `عرض السكينات والترقيات (${w.skins?.length || 0}) ←`
                           : `View Skins & Upgrades (${w.skins?.length || 0}) →`}
                       </div>
@@ -726,7 +1030,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       {subTab === 'maps' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {maps
-            .filter((m) => !q || m.displayName.toLowerCase().includes(q))
+            .filter((m, i, arr) => arr.findIndex((x) => x.displayName === m.displayName) === i)
+            .filter(
+              (m) =>
+                !q ||
+                m.displayName.toLowerCase().includes(q) ||
+                (m.displayNameEn || '').toLowerCase().includes(q)
+            )
             .map((m) => (
               <div key={m.uuid} className="riot-card overflow-hidden flex flex-col justify-between">
                 <div className="relative h-44 overflow-hidden">
@@ -734,13 +1044,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090b0f] via-transparent to-transparent" />
                   <div className="absolute bottom-3 start-4 end-4 flex items-end justify-between">
                     <div>
-                      <div className="font-black text-lg text-white">{m.displayName}</div>
+                      <div className="font-black text-lg text-white">{mapDisplayName(m.displayName, lang)}</div>
                       {m.tacticalDescription && (
-                        <div className="text-xs font-bold text-[#ff6b77]">{m.tacticalDescription}</div>
+                        <div className="text-xs font-bold text-[var(--game-val-text)]">{m.tacticalDescription}</div>
                       )}
                     </div>
-                    {m.coordinates && (
-                      <span className="text-[10px] font-mono text-zinc-300 bg-black/50 px-2 py-0.5 rounded-full">
+                    {/* The Arabic API returns localized placeholder coordinates
+                        ("45°26'BF'N"), so only show them while the UI is English. */}
+                    {m.coordinates && lang === 'en' && (
+                      <span dir="ltr" className="text-[10px] font-mono text-zinc-300 bg-black/50 px-2 py-0.5 rounded-full">
                         {m.coordinates}
                       </span>
                     )}
@@ -773,26 +1085,32 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             <div key={t.id} className="riot-card p-6 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[#ff4655]/15 text-xs font-bold text-[#ff6b77]">
-                    {lang === 'ar' ? t.categoryAr : t.categoryEn}
+                  <span className="px-3 py-1 rounded-full bg-[#9b1c28]/15 text-xs font-bold text-[var(--game-val-text)]">
+                    {lang !== 'en' ? t.categoryAr : t.categoryEn}
                   </span>
-                  <span className="text-xs text-slate-400">
-                    {lang === 'ar' ? t.difficulty : t.difficultyEn}
+                  <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en' ? t.difficulty : t.difficultyEn}
                   </span>
                 </div>
-                <h3 className="text-base font-extrabold text-white">{lang === 'ar' ? t.titleAr : t.titleEn}</h3>
-                <ol className="space-y-2 text-xs sm:text-sm text-slate-300">
-                  {(lang === 'ar' ? t.stepsAr : t.stepsEn).map((st, idx) => (
+                <h2 className="text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? t.titleAr : t.titleEn}</h2>
+                <ol className="space-y-2 text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {(lang !== 'en' ? t.stepsAr : t.stepsEn).map((st, idx) => (
                     <li key={idx} className="flex gap-2.5">
-                      <span className="font-display font-bold text-[#ff4655]">0{idx + 1}</span>
+                      <span className="font-display font-bold text-[var(--game-val-text)]">0{idx + 1}</span>
                       <span>{st}</span>
                     </li>
                   ))}
                 </ol>
               </div>
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 text-xs text-emerald-300">
-                <span className="font-bold">{lang === 'ar' ? 'تريكة المحترفين: ' : 'Pro Tip: '}</span>
-                {lang === 'ar' ? t.proNoteAr : t.proNoteEn}
+              <div
+                className="p-3.5 rounded-xl text-xs"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, var(--emerald-text) 12%, transparent)',
+                  color: 'var(--emerald-text)',
+                }}
+              >
+                <span className="font-bold">{lang !== 'en' ? 'تريكة المحترفين: ' : 'Pro Tip: '}</span>
+                {lang !== 'en' ? t.proNoteAr : t.proNoteEn}
               </div>
             </div>
           ))}
@@ -806,9 +1124,9 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             <div key={ch.id} className="riot-card p-6 flex flex-col justify-between space-y-4">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs text-[#ff6b77] font-bold">{ch.player} • {ch.region}</div>
-                  <h3 className="text-base font-extrabold text-white mt-0.5">{ch.name}</h3>
-                  <p className="text-xs text-slate-400 mt-1">{lang === 'ar' ? ch.notesAr : ch.notesEn}</p>
+                  <div className="text-xs text-[var(--game-val-text)] font-bold">{ch.player} • {ch.region}</div>
+                  <h2 className="text-base font-extrabold mt-0.5" style={{ color: 'var(--text-primary)' }}>{ch.name}</h2>
+                  <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? ch.notesAr : ch.notesEn}</p>
                 </div>
 
                 <div className="w-16 h-16 rounded-xl bg-[#182234] flex items-center justify-center shrink-0">
@@ -833,10 +1151,10 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 </code>
                 <button
                   onClick={() => handleCopy(ch.id, ch.code)}
-                  className="px-4 py-2.5 rounded-xl bg-[#ff4655] hover:bg-[#e03846] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#9b1c28] hover:bg-[#7f1520] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   {copiedId === ch.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedId === ch.id ? (lang === 'ar' ? 'اتنسخ!' : 'Copied!') : lang === 'ar' ? 'نسخ الكود' : 'Copy'}</span>
+                  <span>{copiedId === ch.id ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الكود' : 'Copy'}</span>
                 </button>
               </div>
             </div>
@@ -851,29 +1169,29 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             <div key={p.id} className="riot-card p-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#ff4655]/20 text-[#ff6b77]">
-                    {p.patch}
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#9b1c28]/20 text-[var(--game-val-text)]">
+                    {patchLabel(p.patch)}
                   </span>
                   <span className="text-sm font-bold text-white">
-                    {lang === 'ar' ? p.seasonAr : p.seasonEn}
+                    {lang !== 'en' ? p.seasonAr : p.seasonEn}
                   </span>
                 </div>
                 <span className="text-xs text-slate-400 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
-                  {p.date}
+                  {patchDateLabel(p.date, lang)}
                 </span>
               </div>
-              <h3 className="text-base font-bold text-slate-100">{lang === 'ar' ? p.headlineAr : p.headlineEn}</h3>
+              <h3 className="text-base font-bold text-slate-100">{lang !== 'en' ? p.headlineAr : p.headlineEn}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
                 <div className="p-3.5 rounded-xl bg-emerald-500/[0.06] space-y-1.5">
-                  <div className="text-emerald-400 font-bold">{lang === 'ar' ? '+ إضافات:' : '+ Added:'}</div>
-                  {(lang === 'ar' ? p.addedAr : p.addedEn).map((item, i) => (
+                  <div className="text-emerald-400 font-bold">{lang !== 'en' ? '+ إضافات:' : '+ Added:'}</div>
+                  {(lang !== 'en' ? p.addedAr : p.addedEn).map((item, i) => (
                     <div key={i} className="text-slate-300">• {item}</div>
                   ))}
                 </div>
                 <div className="p-3.5 rounded-xl bg-rose-500/[0.06] space-y-1.5">
-                  <div className="text-rose-400 font-bold">{lang === 'ar' ? '- تغييرات / إزالة:' : '- Removed / Changed:'}</div>
-                  {(lang === 'ar' ? p.removedOrChangedAr : p.removedOrChangedEn).map((item, i) => (
+                  <div className="text-rose-400 font-bold">{lang !== 'en' ? '- تغييرات / إزالة:' : '- Removed / Changed:'}</div>
+                  {(lang !== 'en' ? p.removedOrChangedAr : p.removedOrChangedEn).map((item, i) => (
                     <div key={i} className="text-slate-300">• {item}</div>
                   ))}
                 </div>
@@ -883,220 +1201,312 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         </div>
       )}
 
-      {/* FULL AGENT MODAL */}
-      {activeAgent && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-          onClick={() => setActiveAgent(null)}
-        >
-          <div
-            className="w-full max-w-4xl bg-[#0b101b] border border-white/10 rounded-lg overflow-hidden my-auto max-h-[90vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
+    </div>
+  );
+};
+
+interface AgentDetailProps {
+  agent: ValorantApiAgent;
+  lang: Lang;
+  curatedSetups: ValorantSetup[];
+  onBack: () => void;
+}
+
+const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, onBack }) => {
+  const [selectedAbilityIdx, setSelectedAbilityIdx] = useState(0);
+  const [portraitSrc, setPortraitSrc] = useState(agent.fullPortrait || agent.displayIcon || '');
+  const isEn = lang === 'en';
+  const canonicalName = agentEnglishName(agent);
+  const meta = VALORANT_HISTORY_META[canonicalName];
+  const videos = VALORANT_VIDEOS[canonicalName];
+  const matchedSetup = curatedSetups.find((s) => s.agent.toLowerCase() === canonicalName.toLowerCase());
+  const abilities = agent.abilities || [];
+  const currentAbility = abilities[selectedAbilityIdx] || abilities[0];
+  const currentSlot = currentAbility ? abilitySlotInfo(currentAbility.slot, lang) : null;
+  const roleLabel = agent.role
+    ? isEn
+      ? agent.role.displayName
+      : VAL_ROLE_AR[agent.role.displayName] || agent.role.displayName
+    : '';
+  const releaseStatus = meta?.recentPatchStatus ? RELEASE_STATUS_META[meta.recentPatchStatus] : undefined;
+  const sideFade = isEn
+    ? 'linear-gradient(to right, #0b101b 0%, rgba(11,16,27,0.88) 25%, rgba(11,16,27,0.35) 45%, rgba(11,16,27,0) 66%)'
+    : 'linear-gradient(to left, #0b101b 0%, rgba(11,16,27,0.88) 25%, rgba(11,16,27,0.35) 45%, rgba(11,16,27,0) 66%)';
+
+  return (
+    <section
+      aria-labelledby="valorant-agent-title"
+      className="animate-dropdown-in relative flex flex-col w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] text-white shadow-2xl"
+    >
+        {/* Header. The extra mobile height keeps the back button clear of the
+            role badge: at h-44 they overlapped by ~11px on a 390px screen. */}
+        <div className="relative h-52 sm:h-60 shrink-0 overflow-hidden bg-[#0e1420]">
+          {portraitSrc && (
+            <img
+              src={portraitSrc}
+              alt={agent.displayName}
+              loading="eager"
+              decoding="async"
+              onError={() => {
+                if (agent.displayIcon && portraitSrc !== agent.displayIcon) setPortraitSrc(agent.displayIcon);
+                else setPortraitSrc('');
+              }}
+              className="pointer-events-none select-none absolute bottom-0 end-0 h-full w-auto max-w-[58%] sm:max-w-[48%] object-contain object-bottom opacity-95 drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+            />
+          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b101b] via-[#0b101b]/35 to-transparent" />
+          <div className="pointer-events-none absolute inset-0" style={{ background: sideFade }} />
+
+          <a
+            href="/valorant/agents"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onBack();
+            }}
+            aria-label={isEn ? 'Back to all agents' : 'رجوع لكل العملاء'}
+            className="absolute top-3 start-3 z-20 inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3.5 text-white backdrop-blur-md transition-colors hover:bg-black/80 cursor-pointer"
           >
-            <div className="relative h-56 shrink-0 bg-[#0e1420] overflow-hidden flex items-end p-6">
-              <img loading="lazy" decoding="async"
-                src={activeAgent.fullPortrait || activeAgent.displayIcon}
-                alt={activeAgent.displayName}
-                className="absolute end-4 top-0 h-full object-contain opacity-90"
-              />
-              <button
-                onClick={() => setActiveAgent(null)}
-                className="absolute top-4 end-4 z-20 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="relative z-10 max-w-lg space-y-1">
-                <span className="px-3 py-1 rounded-full bg-[#ff4655]/25 text-[#ff6b77] text-xs font-bold">
-                  {activeAgent.role?.displayName}
+            <ArrowLeft className={`h-4 w-4 ${isEn ? '' : 'rotate-180'}`} />
+            <span className="text-xs font-extrabold">{isEn ? 'All agents' : 'كل العملاء'}</span>
+          </a>
+
+          <div className="relative z-10 flex h-full flex-col justify-end p-5 pt-20 sm:p-6 sm:pt-16 pe-[46%] sm:pe-[36%]">
+            <div className="flex flex-wrap items-center gap-2">
+              {roleLabel && (
+                <span className="px-3 py-1 rounded-full bg-[#9b1c28]/30 text-[#ff9aa3] text-[11px] sm:text-xs font-extrabold">
+                  {roleLabel}
                 </span>
-                <h2 className="text-3xl font-black text-white">{activeAgent.displayName}</h2>
-                {VALORANT_HISTORY_META[activeAgent.displayName] && (
-                  <div className="text-xs text-slate-300">
-                    {VALORANT_HISTORY_META[activeAgent.displayName].releaseEpisode} •{' '}
-                    {VALORANT_HISTORY_META[activeAgent.displayName].releaseDate}
-                  </div>
-                )}
-              </div>
+              )}
+              {releaseStatus && (
+                <span className={`px-2.5 py-1 rounded-full border text-[10px] sm:text-[11px] font-extrabold ${releaseStatus.className}`}>
+                  {isEn ? releaseStatus.en : releaseStatus.ar}
+                </span>
+              )}
             </div>
-
-            <div className="p-6 space-y-6 overflow-y-auto">
-              {/* Lore */}
-              <div className="space-y-2">
-                <h3 className="text-sm font-extrabold text-white">
-                  {lang === 'ar' ? 'قصة الإيجنت (Lore)' : 'Agent Biography'}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed bg-white/[0.03] p-4 rounded-xl">
-                  {activeAgent.description}
-                </p>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${activeAgent.displayName} فالورانت`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
-                  >
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang === 'ar' ? `بحث: قصة ${activeAgent.displayName} بالعربي` : 'Search Arabic Lore'}</span>
-                  </a>
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${activeAgent.displayName} valorant lore story`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
-                  >
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang === 'ar' ? `بحث: ${activeAgent.displayName} Lore EN` : 'Search English Lore'}</span>
-                  </a>
-                </div>
+            <h2 id="valorant-agent-title" className="mt-2 text-xl sm:text-4xl font-black leading-tight text-white break-words">
+              {agent.displayName}
+            </h2>
+            {meta && (
+              <div className="mt-1.5 text-[11px] sm:text-xs text-slate-300 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2 gap-y-0.5">
+                <span>{releaseEpisodeLabel(meta.releaseEpisode, lang)}</span>
+                <span className="hidden sm:inline text-slate-500">•</span>
+                <span>{meta.releaseDate}</span>
               </div>
+            )}
+          </div>
+        </div>
 
-              {/* Video Guide Section (Zero-preload until clicked, Arabic & English) */}
-              <div className="space-y-4">
-                <div className="p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                  <div className="text-xs font-extrabold text-[#ff6b77] flex items-center gap-1.5">
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang === 'ar' ? `فيديوهات شرح ${activeAgent.displayName}` : `${activeAgent.displayName} Video Guides`}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${activeAgent.displayName} فالورانت`)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1.5"
+        {/* Content */}
+        <div className="px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+          {/* Abilities first: gameplay info is what visitors open an agent for */}
+          {abilities.length > 0 && (
+            <section className="space-y-3">
+              <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                <Shield className="w-4 h-4 text-[#ff9aa3]" />
+                <span>{isEn ? 'Abilities Breakdown' : 'شرح القدرات بالتفصيل'}</span>
+              </h3>
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                {abilities.map((ab, idx) => {
+                  const active = currentAbility === ab;
+                  const slotInfo = abilitySlotInfo(ab.slot, lang);
+                  return (
+                    <button
+                      key={`${ab.slot}-${idx}`}
+                      type="button"
+                      onClick={() => setSelectedAbilityIdx(idx)}
+                      aria-pressed={active}
+                      className={`min-h-[52px] p-2.5 rounded-xl border flex items-center gap-2.5 text-start cursor-pointer transition-all ${
+                        active
+                          ? 'border-[#c93845] bg-[#9b1c28]/20'
+                          : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.08]'
+                      }`}
                     >
-                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                      <span>{lang === 'ar' ? 'بحث يوتيوب عربي' : 'YouTube AR'}</span>
-                    </a>
-                    <a
-                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${activeAgent.displayName} valorant pro guide lineups`)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold inline-flex items-center gap-1.5"
-                    >
-                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                      <span>{lang === 'ar' ? 'بحث يوتيوب إنجليزي' : 'YouTube EN'}</span>
-                    </a>
-                  </div>
-                </div>
-
-                {VALORANT_VIDEOS[activeAgent.displayName] && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {VALORANT_VIDEOS[activeAgent.displayName].ar && (
-                      <LazyYouTubePlayer
-                        key={`${activeAgent.uuid}-ar`}
-                        videoId={VALORANT_VIDEOS[activeAgent.displayName].ar!.videoId}
-                        title={
-                          lang === 'ar'
-                            ? VALORANT_VIDEOS[activeAgent.displayName].ar!.titleAr
-                            : VALORANT_VIDEOS[activeAgent.displayName].ar!.titleEn
-                        }
-                        badgeText={lang === 'ar' ? 'شرح عربي' : 'Arabic Guide'}
-                        accentColor="#ff4655"
-                        lang={lang}
-                      />
-                    )}
-                    {VALORANT_VIDEOS[activeAgent.displayName].en && (
-                      <LazyYouTubePlayer
-                        key={`${activeAgent.uuid}-en`}
-                        videoId={VALORANT_VIDEOS[activeAgent.displayName].en!.videoId}
-                        title={
-                          lang === 'ar'
-                            ? VALORANT_VIDEOS[activeAgent.displayName].en!.titleAr
-                            : VALORANT_VIDEOS[activeAgent.displayName].en!.titleEn
-                        }
-                        badgeText="English Pro Guide"
-                        accentColor="#0ac8b9"
-                        lang={lang}
-                      />
-                    )}
-                  </div>
-                )}
+                      {ab.displayIcon ? (
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={ab.displayIcon}
+                          alt=""
+                          className="w-8 h-8 shrink-0 object-contain"
+                        />
+                      ) : (
+                        <span className="w-8 h-8 shrink-0 rounded-lg bg-white/[0.06] inline-flex items-center justify-center text-slate-400">
+                          <Shield className="w-4 h-4" />
+                        </span>
+                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-bold text-slate-400 leading-tight">{slotInfo.label}</span>
+                        <span className="block text-xs font-extrabold text-white truncate">{ab.displayName}</span>
+                      </span>
+                      {slotInfo.key && (
+                        <kbd className="hidden sm:inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-md border border-white/15 bg-black/30 text-[10px] font-extrabold text-slate-300">
+                          {slotInfo.key}
+                        </kbd>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
-
-              {/* Abilities — Interactive Showcase */}
-              {(() => {
-                const activeAbilities = activeAgent.abilities.filter((ab) => ab.slot !== 'Passive');
-                const currentAb = activeAbilities[selectedAbilityIdx] || activeAbilities[0];
-                return (
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                      <Shield className="w-4 h-4 text-[#ff6b77]" />
-                      <span>{lang === 'ar' ? 'شرح القدرات بالتفصيل (Abilities)' : 'Detailed Abilities Breakdown'}</span>
-                    </h3>
-                    <div className="flex flex-wrap gap-2.5">
-                      {activeAbilities.map((ab, idx) => {
-                        const active = selectedAbilityIdx === idx;
-                        return (
-                          <button
-                            key={ab.slot}
-                            type="button"
-                            onClick={() => setSelectedAbilityIdx(idx)}
-                            className={`p-2.5 rounded-xl border flex items-center gap-2 cursor-pointer transition-all ${
-                              active ? 'border-[#ff4655] bg-[#ff4655]/15' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.08]'
-                            }`}
-                          >
-                            {ab.displayIcon && <img loading="lazy" decoding="async" src={ab.displayIcon} alt={ab.displayName} className="w-7 h-7" />}
-                            <span className="text-xs font-bold text-white">{ab.displayName}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {currentAb && (
-                      <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                        <div className="text-xs sm:text-sm font-extrabold text-[#ff6b77]">
-                          {currentAb.slot} — {currentAb.displayName}
-                        </div>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                          {currentAb.description.replace(/<[^>]+>/g, '')}
-                        </p>
-                      </div>
+              {currentAbility && currentSlot && (
+                <div className="p-4 rounded-xl bg-white/[0.04] space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {currentSlot.key && (
+                      <kbd className="inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-md border border-[#c93845]/50 bg-[#9b1c28]/25 text-[11px] font-extrabold text-[#ffb3ba]">
+                        {currentSlot.key}
+                      </kbd>
                     )}
-                  </div>
-                );
-              })()}
-
-              {/* Curated Loadout & Lineups if available */}
-              {matchedSetup && (
-                <div className="space-y-4 pt-2 border-t border-white/[0.08]">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#ff4655]" />
-                    <span>{lang === 'ar' ? 'التسليح واللاين أبس' : 'Loadout & Lineups'}</span>
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-white/[0.03]">
-                      <div className="text-slate-400">Pistol</div>
-                      <div className="font-bold text-white mt-1">{matchedSetup.weaponLoadout.pistol}</div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-white/[0.03]">
-                      <div className="text-slate-400">Eco</div>
-                      <div className="font-bold text-amber-300 mt-1">{matchedSetup.weaponLoadout.eco}</div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-white/[0.03]">
-                      <div className="text-slate-400">Full Buy</div>
-                      <div className="font-bold text-emerald-400 mt-1">{matchedSetup.weaponLoadout.fullBuy}</div>
-                    </div>
+                    <span className="text-[11px] font-extrabold text-slate-400">{currentSlot.label}</span>
+                    <span className="text-slate-600">•</span>
+                    <span className="text-xs sm:text-sm font-extrabold text-[#ff9aa3]">{currentAbility.displayName}</span>
                   </div>
                   <div className="space-y-2">
-                    {matchedSetup.lineups.map((ln, idx) => (
-                      <div key={idx} className="p-3.5 rounded-xl bg-white/[0.03]">
-                        <div className="text-xs font-bold text-[#ff6b77] mb-1">
-                          {ln.map} • {ln.site} ({ln.side})
-                        </div>
-                        <div className="text-sm font-bold text-white">
-                          {lang === 'ar' ? ln.titleAr : ln.titleEn}
-                        </div>
-                        <p className="text-xs text-slate-300 mt-1">
-                          {lang === 'ar' ? ln.descriptionAr : ln.descriptionEn}
-                        </p>
-                      </div>
+                    {abilityParagraphs(currentAbility.description).map((paragraph, idx) => (
+                      <p key={idx} dir="auto" className="text-xs sm:text-sm text-slate-200 leading-7">
+                        {paragraph}
+                      </p>
                     ))}
                   </div>
                 </div>
               )}
+            </section>
+          )}
+
+          {/* Curated Loadout & Lineups */}
+          {matchedSetup && (
+            <section className="space-y-3 pt-4 border-t border-white/[0.08]">
+              <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#ff9aa3]" />
+                <span>{isEn ? 'Loadout & Lineups' : 'التسليح واللاين أبس'}</span>
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-white/[0.03]">
+                  <div className="text-slate-400">{isEn ? 'Pistol' : 'مسدس'}</div>
+                  <div className="font-bold text-white mt-1">{matchedSetup.weaponLoadout.pistol}</div>
+                </div>
+                <div className="p-3 rounded-xl bg-white/[0.03]">
+                  <div className="text-slate-400">{isEn ? 'Eco' : 'إيكو'}</div>
+                  <div className="font-bold text-amber-300 mt-1">{matchedSetup.weaponLoadout.eco}</div>
+                </div>
+                <div className="p-3 rounded-xl bg-white/[0.03]">
+                  <div className="text-slate-400">{isEn ? 'Full Buy' : 'فُل باي'}</div>
+                  <div className="font-bold text-emerald-400 mt-1">{matchedSetup.weaponLoadout.fullBuy}</div>
+                </div>
+              </div>
+              <div className="space-y-2">
+                {matchedSetup.lineups.map((ln, idx) => (
+                  <div key={idx} className="p-3.5 rounded-xl bg-white/[0.03]">
+                    <div className="text-xs font-bold text-[#ff9aa3] mb-1">
+                      {ln.map} • {ln.site} ({ln.side})
+                    </div>
+                    <div className="text-sm font-bold text-white">
+                      {isEn ? ln.titleEn : ln.titleAr}
+                    </div>
+                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                      {isEn ? ln.descriptionEn : ln.descriptionAr}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Biography */}
+          <section className="space-y-2.5 pt-4 border-t border-white/[0.08]">
+            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+              <span className="inline-block h-4 w-1 rounded-full bg-[#c93845]" />
+              <span>{isEn ? 'Agent Biography' : 'قصة العميل'}</span>
+            </h3>
+            <p
+              dir="auto"
+              className="text-[13px] sm:text-sm text-slate-300 leading-7 bg-white/[0.03] p-4 rounded-xl"
+            >
+              {agent.description}
+            </p>
+            <div className="flex flex-wrap gap-2 pt-0.5">
+              <a
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${agent.displayName} فالورانت`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
+              >
+                <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                <span>{isEn ? 'Search Arabic Lore' : `بحث: قصة ${agent.displayName} بالعربي`}</span>
+              </a>
+              <a
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${agent.displayName} valorant lore story`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
+              >
+                <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                <span>{isEn ? 'Search English Lore' : `بحث: ${agent.displayName} Lore EN`}</span>
+              </a>
             </div>
-          </div>
+          </section>
+
+          {/* Video Guides (zero-preload until clicked) */}
+          <section className="space-y-3 pt-4 border-t border-white/[0.08]">
+            <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+              <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+              <span>{isEn ? `${agent.displayName} Video Guides` : `فيديوهات شرح ${agent.displayName}`}</span>
+            </h3>
+            {videos && (videos.ar || videos.en) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {videos.ar && (
+                  <LazyYouTubePlayer
+                    key={`${agent.uuid}-ar`}
+                    videoId={videos.ar.videoId}
+                    title={isEn ? videos.ar.titleEn : videos.ar.titleAr}
+                    badgeText={isEn ? 'Arabic Guide' : 'شرح عربي'}
+                    accentColor="#9b1c28"
+                    accentTextColor="var(--game-val-text)"
+                    lang={lang}
+                  />
+                )}
+                {videos.en && (
+                  <LazyYouTubePlayer
+                    key={`${agent.uuid}-en`}
+                    videoId={videos.en.videoId}
+                    title={isEn ? videos.en.titleEn : videos.en.titleAr}
+                    badgeText={isEn ? 'English Pro Guide' : 'شرح احترافي إنجليزي'}
+                    accentColor="#0ac8b9"
+                    accentTextColor="var(--game-wr-text)"
+                    lang={lang}
+                  />
+                )}
+              </div>
+            )}
+            <div
+              className="p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)' }}
+            >
+              <span className="text-[11px] sm:text-xs font-bold text-slate-300">
+                {isEn ? 'More guides on YouTube' : 'المزيد من الشروحات على يوتيوب'}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${agent.displayName} فالورانت`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                  <span>{isEn ? 'YouTube AR' : 'بحث يوتيوب عربي'}</span>
+                </a>
+                <a
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${agent.displayName} valorant pro guide lineups`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                  <span>{isEn ? 'YouTube EN' : 'بحث يوتيوب إنجليزي'}</span>
+                </a>
+              </div>
+            </div>
+          </section>
         </div>
-      )}
-    </div>
+    </section>
   );
 };

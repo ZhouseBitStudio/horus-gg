@@ -40,7 +40,7 @@ const ROUTES = [
   ['streamers', '#/streamers', 'صناع المحتوى'],
   ['leaks', '#/esports/leaks', 'التسريبات'],
   ['glossary', '#/glossary', 'المصطلحات'],
-  ['lol-pc-spells', '#/lol-pc/spells', 'السبيلز'],
+  ['lol-pc-spells', '#/lol-pc/spells', 'التعاويذ'],
   ['wild-rift', '#/wild-rift/all', 'وايلد ريفت'],
   ['valorant', '#/valorant', 'فالورانت'],
   ['items-lol-pc', '#/items/lol-pc', 'الأدوات'],
@@ -52,6 +52,19 @@ const ROUTES = [
   ['streamers-valorant', '#/streamers/valorant', 'صناع المحتوى'],
   ['champion-detail', '#/lol-pc/all/Ahri', 'Ahri'],
   ['item-detail', '#/items/lol-pc/3031', 'السيف الأبدي'],
+  ['lore-ionia', '/lore/ionia', 'عالم / منطقة أيونيا'],
+  ['lore-demacia', '/lore/demacia', 'عالم / منطقة ديماسيا'],
+  ['lore-noxus', '/lore/noxus', 'عالم / منطقة نوكسوس'],
+  ['lore-freljord', '/lore/freljord', 'عالم / منطقة فريليورد'],
+  ['lore-piltover', '/lore/piltover', 'عالم / منطقة بيلتوفر'],
+  ['lore-zaun', '/lore/zaun', 'عالم / منطقة زون'],
+  ['lore-shurima', '/lore/shurima', 'عالم / منطقة شوريما'],
+  ['lore-targon', '/lore/targon', 'عالم / منطقة جبل تارغون'],
+  ['lore-ixtal', '/lore/ixtal', 'عالم / منطقة إيكستال'],
+  ['lore-bilgewater', '/lore/bilgewater', 'عالم / منطقة بيلج ووتر'],
+  ['lore-shadowisles', '/lore/shadowisles', 'عالم / منطقة جزر الظلال'],
+  ['lore-void', '/lore/void', 'عالم / منطقة الفراغ'],
+  ['lore-bandle', '/lore/bandle', 'عالم / منطقة خارج الخريطة المادية'],
 ];
 const selectedRoutes = new Set((process.env.SMOKE_ROUTE || '').split(',').map((name) => name.trim()).filter(Boolean));
 const routesToRun = selectedRoutes.size
@@ -110,7 +123,8 @@ const port = baseUrl ? 0 : server.address().port;
 let failed = 0;
 
 for (const [name, hash, marker] of routesToRun) {
-  const url = baseUrl ? `${baseUrl}/${hash}` : `http://127.0.0.1:${port}/${hash}`;
+  const routePath = hash.startsWith('/') ? hash : `/${hash}`;
+  const url = baseUrl ? `${baseUrl}${routePath}` : `http://127.0.0.1:${port}${routePath}`;
   let html = '';
   try {
     html = await load(url);

@@ -88,7 +88,7 @@ export const LEAKS_DATA: LeakItem[] = [
     status: 'CONFIRMED',
     etaAr: 'متاح / آخر الموسم',
     etaEn: 'Late 2026',
-    titleAr: 'البطل Locke (The Ashen Exorcist) وتوقف الأبطال المؤقت لأجل League Next',
+    titleAr: 'البطل Locke (The Ashen Exorcist) ووقف إطلاق الأبطال الجدد مؤقتًا لأجل League Next',
     titleEn: 'Locke (Ashen Exorcist) & Champion Pipeline Shift',
     summaryAr:
       'كان Locke هو البطل الجديد الوحيد في 2026 (التحديث 26.13) بعد تحويل معظم فرق التطوير للعمل على تحديث League Next الضخم في 2027.',

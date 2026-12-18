@@ -7,16 +7,21 @@ export type NavSection =
   | 'items'
   | 'valorant'
   | 'leaks'
+  | 'lore'
   | 'glossary'
   | 'player'
   | 'esports'
   | 'teams'
   | 'matches'
+  | 'news'
+  | 'standings'
+  | 'match-detail'
   | 'streamers'
   | 'search'
   | 'about'
   | 'contact'
   | 'privacy'
+  | 'settings'
   | 'not-found';
 
 export type MobaLane = 'all' | 'top' | 'jungle' | 'mid' | 'adc' | 'support';
@@ -83,6 +88,7 @@ export interface TrickEntry {
   proNoteAr: string;
   proNoteEn: string;
   creatorCredit?: string;
+  champNotes?: Record<string, { ar: string; en: string }>;
 }
 
 export type ValorantRole = 'all' | 'Duelist' | 'Initiator' | 'Controller' | 'Sentinel';

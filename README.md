@@ -10,6 +10,19 @@ npm run dev
 npm run build
 ```
 
+## Content maintenance
+
+```sh
+npm run check:content    # verify protected data/public content against docs/content-baseline.json
+npm run baseline:content # refresh the baseline after a reviewed content change
+npm run audit:champions  # per-champion data completeness report (add --verbose for details)
+npm run audit:content    # integrity check: duplicate ids, bad champion keys, broken urls/text
+```
+
+`check:content` is part of CI. Only refresh the baseline after reviewing what changed.
+The champion audit is a report, not a gate: it lists missing enrichments (Wild Rift
+ability profiles, videos, curated lore summaries...) so they can be filled deliberately.
+
 ## API keys and deployment
 
 Never put credentials in source code, Vite variables, browser storage, GitHub, or a backup archive. Production credentials belong in Cloudflare Worker secrets.

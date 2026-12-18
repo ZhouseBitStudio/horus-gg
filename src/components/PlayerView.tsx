@@ -25,12 +25,12 @@ type PlayerFacts = {
 type Fixture = { id: string; team1: string; team2: string; timeLabel: string; event: string };
 
 const playerHash = (name: string, team: string, game: string) =>
-  `#/player?game=${encodeURIComponent(game)}&team=${encodeURIComponent(team)}&name=${encodeURIComponent(name)}`;
+  `/player?game=${encodeURIComponent(game)}&team=${encodeURIComponent(team)}&name=${encodeURIComponent(name)}`;
 
 const teamProfileHash = (name: string, game: string) => {
   const clean = (name || '').trim();
-  if (!clean) return '#/esports/teams';
-  return `#/esports/teams/${game}/profile/${encodeURIComponent(clean.toLowerCase().replace(/\s+/g, '-'))}?n=${encodeURIComponent(clean)}`;
+  if (!clean) return '/esports/teams';
+  return `/esports/teams/${game}/profile/${encodeURIComponent(clean.toLowerCase().replace(/\s+/g, '-'))}?n=${encodeURIComponent(clean)}`;
 };
 
 const GAME_LABEL: Record<string, { ar: string; en: string }> = {
@@ -44,8 +44,11 @@ const norm = (v: string) => (v || '').trim().toLowerCase();
 // صفحة اللاعب: الصورة والاسم والفريق، وتحتها كل اللي عندنا فعلاً عن الفريق —
 // زمايله في التشكيلة، مبارياته الجاية، وألقابه. أي حاجة مش عندنا مش بتظهر.
 export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
-  const ar = lang === 'ar';
-  const params = useMemo(() => new URLSearchParams(window.location.hash.split('?')[1] || ''), []);
+  const ar = lang !== 'en';
+  const params = useMemo(() => {
+    const hashQuery = window.location.hash.includes('?') ? window.location.hash.split('?')[1] : '';
+    return new URLSearchParams(hashQuery || window.location.search || '');
+  }, []);
   const game = (params.get('game') || 'lol-pc') as PlayerFacts['game'];
   const team = params.get('team') || '';
   const name = params.get('name') || '';
@@ -58,6 +61,13 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
     let active = true;
 
     const load = async () => {
+      // A bare /player visit has no team/name: don't call the API with an
+      // empty name (it answered 400 and logged a console error).
+      if (!team.trim() || !name.trim()) {
+        setFacts(null);
+        setLoading(false);
+        return;
+      }
       if (game === 'valorant') {
         const roster = valorantRosterFor(team);
         const found = roster?.players.find((p) => norm(p.player) === norm(name));
@@ -161,7 +171,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
             ? 'الصفحة دي بتفتح من صفحة الفريق، واللاعب اللي طلبته مش في التشكيلة الحالية.'
             : 'This page opens from a team page, and that player is not in the current roster.'}
         </p>
-        <a href="#/esports/teams" className="text-sm font-bold" style={{ color: 'var(--accent-blue)' }}>
+        <a href="/esports/teams" className="text-sm font-bold" style={{ color: 'var(--accent-blue)' }}>
           {ar ? 'تصفح الفرق' : 'Browse teams'}
         </a>
       </div>
@@ -238,7 +248,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
               <a
                 key={mate}
                 href={playerHash(mate, facts.team, facts.game)}
-                className="rounded-full border px-4 py-2 text-[13px] font-bold transition-colors hover:border-[#38bdf8]"
+                className="rounded-full border px-4 py-2 text-[13px] font-bold transition-colors hover:border-[#0284c7]"
                 style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               >
                 {mate}

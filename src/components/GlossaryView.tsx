@@ -10,7 +10,7 @@ interface GlossaryViewProps {
 // خانة المصطلحات: كل مصطلح في سطر، الاسم الإنجليزي زي ما الناس بتكتبه، والشرح
 // العربي تحته. البحث بيشتغل عربي وإنجليزي.
 export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
-  const ar = lang === 'ar';
+  const ar = lang !== 'en';
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'all' | GlossaryCategory>('all');
 
@@ -106,18 +106,18 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                     <bdi dir="ltr" className="font-display text-base font-bold" style={{ color: 'var(--text-primary)' }}>
                       {t.term}
                     </bdi>
-                    {t.ar && (
+                    {ar && t.ar && (
                       <span className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>
                         {t.ar}
                       </span>
                     )}
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                    {t.short}
+                    {ar ? t.short : t.shortEn}
                   </p>
-                  {t.detail && (
+                  {(ar ? t.detail : t.detailEn) && (
                     <p className="mt-1 text-[13px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      {t.detail}
+                      {ar ? t.detail : t.detailEn}
                     </p>
                   )}
                 </article>

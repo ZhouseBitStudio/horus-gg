@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Coins, X } from 'lucide-react';
 import { getItemIcon } from '../data/cdn';
 import type { WildRiftItemMeta } from '../data/wildRiftItems';
@@ -15,6 +16,8 @@ interface ItemTooltipProps {
   wrItemData?: WildRiftItemMeta;
   customNoteAr?: string;
   customNoteEn?: string;
+  customIconSrc?: string;
+  categoryLabel?: string;
   lang: Lang;
   children: React.ReactNode;
 }
@@ -92,6 +95,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   wrItemData,
   customNoteAr,
   customNoteEn,
+  customIconSrc,
+  categoryLabel,
   lang,
   children,
 }) => {
@@ -99,14 +104,15 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const [pinned, setPinned] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ left: number; below: boolean } | null>(null);
+  const [pos, setPos] = useState<{ left: number; top: number; below: boolean } | null>(null);
 
   useEffect(() => {
     if (!pinned) return;
     const handleOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setPinned(false);
-      }
+      const target = e.target as Node;
+      if (containerRef.current?.contains(target)) return;
+      if (tooltipRef.current?.contains(target)) return;
+      setPinned(false);
     };
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
@@ -114,24 +120,39 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
 
   const open = hovered || pinned;
 
-  // Keep the tooltip inside the viewport: clamp horizontally and flip below when
-  // there is not enough room above the trigger.
+  // The tooltip is portaled to <body> and positioned fixed, so a card with
+  // overflow-hidden can never clip it. Clamp to the viewport and flip below
+  // when there is not enough room above the trigger.
   useLayoutEffect(() => {
     if (!open) {
       setPos(null);
       return;
     }
-    const el = tooltipRef.current;
-    const c = containerRef.current;
-    if (!el || !c) return;
-    const cr = c.getBoundingClientRect();
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    const vw = window.innerWidth;
-    const desired = cr.left + cr.width / 2 - w / 2;
-    const clamped = Math.max(8, Math.min(desired, vw - 8 - w));
-    const below = cr.top < h + 16;
-    setPos({ left: Math.round(clamped - cr.left), below });
+    const measure = () => {
+      const el = tooltipRef.current;
+      const c = containerRef.current;
+      if (!el || !c) return;
+      const cr = c.getBoundingClientRect();
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const left = Math.max(8, Math.min(cr.left + cr.width / 2 - w / 2, vw - 8 - w));
+      let below = cr.top < h + 16;
+      let top = below ? cr.bottom + 10 : cr.top - h - 10;
+      if (below && top + h > vh - 8) {
+        below = false;
+        top = cr.top - h - 10;
+      }
+      setPos({ left: Math.round(left), top: Math.round(Math.max(8, top)), below });
+    };
+    measure();
+    window.addEventListener('scroll', measure, true);
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('scroll', measure, true);
+      window.removeEventListener('resize', measure);
+    };
   }, [open, lang, pinned]);
 
   const isWR = game === 'wild-rift' && Boolean(wrItemData);
@@ -140,7 +161,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
 
   const parsedDDragon = itemData?.description ? parseDDragonStats(itemData.description) : { stats: [], body: '' };
   const arOverride =
-    lang === 'ar' && itemId
+    lang !== 'en' && itemId
       ? game === 'wild-rift'
         ? WR_ITEMS_AR[itemId]
         : LOL_ITEMS_AR[itemId]
@@ -149,7 +170,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const statsList = arOverride
     ? arOverride.statsAr
     : isWR
-      ? lang === 'ar'
+      ? lang !== 'en'
         ? wrItemData!.statsAr
         : wrItemData!.statsEn
       : parsedDDragon.stats;
@@ -157,20 +178,20 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   const passiveText = arOverride
     ? arOverride.descAr
     : isWR
-      ? lang === 'ar'
+      ? lang !== 'en'
         ? wrItemData!.passiveAr
         : wrItemData!.passiveEn
       : parsedDDragon.body || itemData?.plaintext || '';
 
-  const note = lang === 'ar' ? customNoteAr : customNoteEn;
-  const iconSrc = getItemIcon(itemId);
+  const note = lang !== 'en' ? customNoteAr : customNoteEn;
+  const iconSrc = customIconSrc || getItemIcon(itemId);
 
   const displayTitle =
-    lang === 'ar'
+    (lang !== 'en'
       ? [nameAr, officialName && officialName !== nameAr ? officialName : null]
           .filter(Boolean)
           .join(' • ')
-      : officialName || name;
+      : officialName || name) || name;
 
   return (
     <div
@@ -183,22 +204,23 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
         {children}
       </div>
 
-      {open && (
-        <div
-          ref={tooltipRef}
-          role="tooltip"
-          className={`absolute z-[80] ${pos?.below ? 'top-full mt-2.5' : 'bottom-full mb-2.5'} w-72 sm:w-80 max-w-[calc(100vw-16px)] p-4 rounded-md border space-y-2.5 ${
-            pinned ? 'pointer-events-auto' : 'pointer-events-none'
-          }`}
-          style={{
-            left: pos ? pos.left : 0,
-            right: 'auto',
-            visibility: pos ? 'visible' : 'hidden',
-            backgroundColor: 'var(--tooltip-bg)',
-            borderColor: 'var(--border-strong)',
-            color: 'var(--text-primary)',
-          }}
-        >
+      {open &&
+        createPortal(
+          <div
+            ref={tooltipRef}
+            role="tooltip"
+            className={`fixed z-[999] w-72 sm:w-80 max-w-[calc(100vw-16px)] p-4 rounded-2xl shadow-2xl border space-y-2.5 ${
+              pinned ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+            style={{
+              left: pos ? pos.left : 0,
+              top: pos ? pos.top : 0,
+              visibility: pos ? 'visible' : 'hidden',
+              backgroundColor: 'var(--tooltip-bg)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--text-primary)',
+            }}
+          >
           {/* Header */}
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -210,9 +232,9 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
                 <div className="flex items-center gap-2 mt-0.5">
                   <span
                     className="text-[10px] font-bold uppercase"
-                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#38bdf8' }}
+                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#0284c7' }}
                   >
-                    {lang === 'ar' ? (game === 'wild-rift' ? 'أداة Wild Rift' : 'أداة LoL PC') : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
+                    {categoryLabel || (lang !== 'en' ? 'أداة' : 'Item')}
                   </span>
                   {gold ? (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">
@@ -269,8 +291,9 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
               <DamageText text={passiveText} />
             </p>
           )}
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
