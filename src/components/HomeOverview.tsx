@@ -2,13 +2,12 @@ import { navigateRoute } from '../utils/navigation';
 import { matchesSearch } from '../utils/searchMatch';
 import React, { useMemo } from 'react';
 import { BrandMark } from './GameBrandIcon';
-import { HorusCreatorsIcon, HorusTeamsIcon } from './HorusNavIcons';
+import { HorusCreatorsIcon } from './HorusNavIcons';
 import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
 import {
   CalendarDays,
   ExternalLink,
   GitBranch,
-  Globe2,
   Search,
   Trophy,
   X,
@@ -462,7 +461,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 onNavigate('esports');
               }}
               className="min-h-[40px] inline-flex items-center hover:underline"
-              style={{ color: 'var(--brand-gold)' }}
+              style={{ color: 'var(--text-secondary)' }}
             >
               <span>{lang !== 'en' ? 'البطولات' : 'Tournaments'}</span>
             </a>
@@ -473,7 +472,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 onNavigate('teams');
               }}
               className="min-h-[40px] inline-flex items-center hover:underline"
-              style={{ color: 'var(--accent-blue)' }}
+              style={{ color: 'var(--text-secondary)' }}
             >
               <span>{lang !== 'en' ? 'فرق لول' : 'LoL Teams'}</span>
             </a>
@@ -790,8 +789,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             {/* The section action sits with its heading, not pinned to the far
                 edge of the page: at this width the two ends read as unrelated. */}
             <div className="flex items-center justify-start gap-3 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-                <HorusTeamsIcon className="w-5 h-5" />
+              <h2 className="text-lg sm:text-xl font-black">
                 <span>{lang !== 'en' ? 'أبرز الفرق' : 'Featured Teams'}</span>
               </h2>
               <a
@@ -938,8 +936,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <div className="space-y-5 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-                  <Globe2 className="w-5 h-5 text-[var(--amber-text)]" />
+                <h2 className="text-lg sm:text-xl font-black">
                   <span>{lang !== 'en' ? 'البطولات العالمية (القادمة والسابقة)' : 'Global Tournaments (Upcoming & Past)'}</span>
                 </h2>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
