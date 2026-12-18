@@ -2401,7 +2401,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               return (
                                 <ItemTooltip key={runeName} game={game} name={runeName} nameAr={getWrRuneNameAr(runeName)} customNoteAr={getWrRuneDesc(runeName, 'ar')} customNoteEn={getWrRuneDesc(runeName, 'en')} customIconSrc={icon} categoryLabel={lang !== 'en' ? 'رونة وايلد ريفت' : 'Wild Rift Rune'} lang={lang}>
                                   <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25" style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}>
-                                    <span aria-hidden className="absolute -start-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color, boxShadow: `0 0 8px ${color}` }} />
                                     {icon && <span className="w-8 h-8 horus-icon-hex p-[1.5px] shrink-0 flex items-center justify-center" style={{ backgroundColor: `${color}99` }}><img loading="lazy" decoding="async" src={icon} alt="" className="w-full h-full horus-icon-hex object-cover" style={{ backgroundColor: 'var(--bg-surface)' }} /></span>}
                                     <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? getWrRuneNameAr(runeName) : runeName}</span>
                                   </div>
@@ -2447,7 +2446,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         </ItemTooltip>
                       )}
 
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
                         {renderPathCard(primaryPath, selectedPrimary, 'primary')}
                         {renderPathCard(secondaryPath, selectedSecondary, 'secondary')}
                         {!primaryPath && currentRunes.length > 0 && (
@@ -2662,7 +2661,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                             <span
                                               aria-hidden
                                               className="absolute -start-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full"
-                                              style={{ backgroundColor: pColor, boxShadow: `0 0 8px ${pColor}` }}
+                                              style={{ backgroundColor: pColor }}
                                             />
                                             {rIcon && (
                                               <span
@@ -2801,7 +2800,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                             <span
                                               aria-hidden
                                               className="absolute -start-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full"
-                                              style={{ backgroundColor: sColor, boxShadow: `0 0 8px ${sColor}` }}
+                                              style={{ backgroundColor: sColor }}
                                             />
                                             {rIcon && (
                                               <span
