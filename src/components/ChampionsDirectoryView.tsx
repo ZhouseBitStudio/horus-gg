@@ -43,6 +43,7 @@ import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import { getChampionTricks } from '../data/championTricksData';
 import { getChampionLoreProfile } from '../data/championLoreData';
+import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
 import { getArchiveChampionStory } from '../data/runeterraArchive';
 import { CHAMPION_VS_TIPS } from '../data/championVsTips';
 import {
@@ -2963,6 +2964,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           {champViewTab === 'lore' && (() => {
             const loreProfile = getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name);
             const archiveStory = getArchiveChampionStory(activeChamp.id, activeChamp.name);
+            const championStory = CHAMPION_LORE_STORIES[activeChamp.id];
+            const relationshipIds = [...new Set([...loreProfile.allies, ...loreProfile.rivals, ...loreProfile.related])];
             return (
             <div className="space-y-6">
               <section className="riot-panel p-4 sm:p-6 space-y-5">
@@ -2981,16 +2984,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </span>
                 </div>
 
-                {archiveStory && (
-                  <div className="rounded-xl p-4 border space-y-1.5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                    <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? 'نبذة عن حكايته' : 'Story overview'}</h3>
-                    <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? loreProfile.summaryAr : loreProfile.summaryEn}</p>
-                  </div>
-                )}
-
-                {/* Champion lore: use the supplied full Demacia story where available. */}
-                <div className="rounded-xl p-4 border space-y-2.5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                  {lang !== 'en' && archiveStory ? (
+                {lang !== 'en' && archiveStory ? (
+                  <article className="rounded-xl p-4 border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
                     <>
                       <div className="pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                         <h3 className="text-base sm:text-lg font-black" style={{ color: 'var(--text-primary)' }}>{archiveStory.titleAr}</h3>
@@ -3002,30 +2997,61 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         ))}
                       </div>
                     </>
-                  ) : (
-                    <>
-                      <p className="text-xs sm:text-sm font-semibold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                        {lang !== 'en' ? loreProfile.summaryAr : loreProfile.summaryEn}
+                  </article>
+                ) : championStory ? (
+                  <article className="rounded-xl p-4 sm:p-5 border space-y-5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: `${loreProfile.region.color}66` }}>
+                    <h3 className="text-base sm:text-lg font-black flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+                      <BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
+                      {lang !== 'en' ? `حكاية ${activeChamp.name}` : `${activeChamp.name}’s story`}
+                    </h3>
+                    {(['opening', 'turningPoint', 'present'] as const).map((part, index) => {
+                      const copy = championStory[`${part}${lang === 'en' ? 'En' : 'Ar'}`];
+                      const labelsAr = ['البداية', 'اللحظة الفاصلة', 'حكايته الآن'];
+                      const labelsEn = ['Where it begins', 'The turning point', 'Where the story stands'];
+                      return (
+                        <section key={part} className="space-y-2">
+                          <h4 className="text-xs font-black" style={{ color: loreProfile.region.color }}>{lang !== 'en' ? labelsAr[index] : labelsEn[index]}</h4>
+                          {copy.split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => (
+                            <p key={paragraphIndex} className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
+                          ))}
+                        </section>
+                      );
+                    })}
+                  </article>
+                ) : (
+                  <div className="rounded-xl p-4 border space-y-2.5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
+                    <p className="text-xs sm:text-sm font-semibold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? loreProfile.summaryAr : loreProfile.summaryEn}
+                    </p>
+                    {loadingDetail ? (
+                      <div className="py-3 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>{lang !== 'en' ? 'جاري تحميل القصة...' : 'Loading lore...'}</span>
+                      </div>
+                    ) : (
+                      <p className="text-xs sm:text-sm leading-loose pt-2 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                        {champDetail?.lore || activeChamp.blurb}
                       </p>
-                      {loadingDetail ? (
-                        <div className="py-3 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>{lang !== 'en' ? 'جاري تحميل القصة...' : 'Loading lore...'}</span>
-                        </div>
-                      ) : (
-                        <p className="text-xs sm:text-sm leading-loose pt-2 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                          {champDetail?.lore || activeChamp.blurb}
-                        </p>
-                      )}
-                    </>
-                  )}
-                </div>
+                    )}
+                  </div>
+                )}
 
                 {loreProfile.relationshipsAr && (
                   <article className="rounded-xl p-4 border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
                     <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? 'روابطه في الحكاية' : 'Story relationships'}</h3>
                     <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? loreProfile.relationshipsAr : loreProfile.relationshipsEn}</p>
-                    {(loreProfile.allies.length > 0 || loreProfile.rivals.length > 0) && <div className="flex flex-wrap gap-2">{[...new Set([...loreProfile.allies, ...loreProfile.rivals])].map((cid) => <button key={cid} type="button" onClick={() => openChampById(cid)} className="px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>{formatChampionId(cid)}</button>)}</div>}
+                    {relationshipIds.length > 0 && <div className="flex flex-wrap gap-2">{relationshipIds.map((cid) => {
+                      const linkedChampion = allChampions.find((champion) => champion.id.toLowerCase() === cid.toLowerCase());
+                      return (
+                        <button key={cid} type="button" onClick={() => openChampById(cid)} aria-label={lang !== 'en' ? `افتح قصة ${linkedChampion?.name || formatChampionId(cid)}` : `Open ${linkedChampion?.name || formatChampionId(cid)}’s story`} className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
+                          <span className="relative grid w-5 h-5 shrink-0 place-items-center overflow-hidden rounded-full text-[9px] font-black" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
+                            {(linkedChampion?.name || formatChampionId(cid)).slice(0, 1)}
+                            <img src={getChampIcon(cid)} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} className="absolute inset-0 h-full w-full rounded-full object-cover" />
+                          </span>
+                          <span>{linkedChampion?.name || formatChampionId(cid)}</span>
+                        </button>
+                      );
+                    })}</div>}
                   </article>
                 )}
 

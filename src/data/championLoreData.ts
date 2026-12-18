@@ -191,7 +191,7 @@ const CHAMP_REGION_MAP: Record<string, string> = {
   Tristana: 'bandle', Veigar: 'bandle', Yuumi: 'bandle',
 };
 
-const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; summaryAr: string; summaryEn: string; relationshipsAr?: string; relationshipsEn?: string }> = {
+const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; related?: string[]; summaryAr: string; summaryEn: string; relationshipsAr?: string; relationshipsEn?: string }> = {
   RekSai: {
     allies: [],
     rivals: ['Taliyah', 'Kaisa'],
@@ -211,6 +211,7 @@ const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; su
   Yasuo: {
     allies: ['Ahri', 'Taliyah', 'Yone'],
     rivals: [],
+    related: ['Riven'],
     summaryAr: 'سياف الرياح الذي اتُهم ظلماً بقتل معلمه، وبعد رحلة طويلة من التكفير يسعى الآن لحماية الضعفاء مع Yone.',
     summaryEn: 'Wandering Ionian swordsman cleared of his master\'s murder, now walking a path of atonement.',
     relationshipsAr: 'يوني أخوه الأكبر؛ قاتله ياسوو بعدما ظنّه قاتل المعلم سوما، ثم تركه يوني حيًا حين التقيا مجددًا بعد عودته من عالم الأرواح. تاليّة تلميذته في تشكيل الرياح والحجر، أما آري فصارت رفيقته في رحلة بعيدة عن أيونيا. ريفن ليست عدوة ياسوو: هي من قتلت سوما دون قصد، واعترفت بالحقيقة وطلبت الصفح.',
@@ -219,18 +220,65 @@ const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; su
   Yone: {
     allies: ['Yasuo'],
     rivals: [],
+    related: ['Lillia'],
     summaryAr: 'عاد من عالم الأرواح حاملاً سيف الـ Azakana ليطارد الشياطين التي تتغذى على مشاعر البشر.',
     summaryEn: 'Returned from the spirit realm wielding an Azakana blade to hunt parasitic demons.',
-    relationshipsAr: 'ياسوو أخو يوني الأصغر. قاتله يوني بعد مقتل المعلم سوما، ثم عاد من عالم الأرواح وتركه حيًا بعدما عرف أن ياسوو لم يقتله عمدًا. خلافهما عائلي مؤلم، لكنه ليس عداوة مستمرة؛ يوني الآن يطارد الأزاكانا وياسوو يمضي في طريقه.',
-    relationshipsEn: 'Yasuo is Yone’s younger brother. Yone hunted him after Master Souma’s death, then returned from the spirit realm and spared him after learning Yasuo had not killed Souma deliberately. Their bond is a painful family conflict, not an ongoing feud; Yone now hunts azakana while Yasuo follows his own path.',
+    relationshipsAr: 'ياسوو أخو يوني الأصغر. طارده يوني بعد مقتل المعلم سوما، ثم قاتله ومات على يده؛ وبعد عودته من عالم الأرواح، التقيا مجددًا وواجها أزاكانا معًا، فاختار يوني أن يترك أخاه يمضي. ليليا روح أحلام أيونية يطمئنها يوني ويقف إلى جانبها حين يقترب خطر الأزاكانا. الرابط بينهما حماية وثقة، لا خصومة.',
+    relationshipsEn: 'Yasuo is Yone’s younger brother. Yone pursued him after Master Souma’s death and died by his hand; after returning from the spirit realm, they met again and faced an azakana together, and Yone let his brother go. Lillia is an Ionian dream spirit whom Yone reassures and stands beside when azakana threaten. Their bond is protective, not hostile.',
   },
   Zed: {
     allies: ['Kayn'],
-    rivals: ['Shen', 'Jhin'],
+    rivals: ['Jhin'],
+    related: ['Shen', 'Akali', 'Kennen'],
     summaryAr: 'قائد تنظيم الظلال الذي تخلى عن تقاليد الكينكو لحماية أيونيا بالقوة المحرمة.',
     summaryEn: 'Master of the Order of Shadow who embraced forbidden shadow magic to defend Ionia.',
-    relationshipsAr: 'زيد أنقذ كاين من ساحة مجزرة نوكسية ودرّبه ليكون سلاحًا لتنظيم الظل؛ كاين بدوره يطمح إلى تجاوز أستاذه وقيادة التنظيم. شين صديق طفولته وأخوه بالتربية، لكنهما افترقا حين اختار زيد سحر الظلال ورفض شين التخلي عن طريق الكينكو. جين كان القاتل المعروف بالشيطان الذهبي الذي أسره زيد وشين، ثم عاد خطره ليطارد أيونيا.',
-    relationshipsEn: 'Zed found Kayn after a Noxian massacre and trained him as a weapon for the Order of Shadow; Kayn now hopes to surpass his master and lead it. Shen was Zed’s childhood friend and brother in all but blood, but their paths split when Zed embraced shadow magic and Shen stayed with the Kinkou. Jhin, the Golden Demon, was captured by Zed and Shen, and his threat later returned to haunt Ionia.',
+    relationshipsAr: 'زيد أنقذ كاين من ساحة مجزرة نوكسية ودرّبه ليكون سلاحًا لتنظيم الظل؛ كاين بدوره يطمح إلى تجاوز أستاذه وقيادة التنظيم. شين صديق طفولته وأخوه بالتربية، لكنهما افترقا حين اختار زيد سحر الظلال ورفض شين التخلي عن طريق الكينكو. بعد انقلاب زيد، هربت أكالي مع أمها وشين وكينن إلى الجبال؛ درّب كينن أكالي منذ طفولتها، ثم تركت هي الكينكو لاحقًا لتدافع عن أيونيا بطريقتها. أما جين، فهو القاتل المعروف بالشيطان الذهبي الذي أسره زيد وشين، ثم عاد خطره ليطارد أيونيا.',
+    relationshipsEn: 'Zed found Kayn after a Noxian massacre and trained him as a weapon for the Order of Shadow; Kayn hopes to surpass his master and lead it. Shen was Zed’s childhood friend and brother in all but blood, but their paths split when Zed embraced shadow magic and Shen stayed with the Kinkou. After Zed’s coup, Akali fled to the mountains with her mother, Shen, and Kennen. Kennen had trained Akali since childhood; she later left the Kinkou to defend Ionia her own way. Jhin, the Golden Demon, was captured by Zed and Shen, then returned to haunt Ionia.',
+  },
+  Hwei: {
+    allies: [],
+    rivals: [],
+    related: ['Jhin', 'Shen', 'Zed'],
+    summaryAr: 'رسام أيوني يحوّل مشاعره إلى سحر لوني، ويطارد إجابة عن المأساة التي دمّرت معبد كويهين.',
+    summaryEn: 'An Ionian painter who turns emotion into color magic and seeks answers to the tragedy that destroyed Koyehn Temple.',
+    relationshipsAr: 'جين هو الرابط المباشر والأشد ألمًا: أقام في معبد كويهين، اقترب من هوي فنيًا، ثم دمّر المعبد وقتل معلميه وغادر، فصار هوي يتعقبه طالبًا تفسيرًا ومواجهة. شين وزيد شخصيتان محوريتان في صراعات أيونيا والكينكو وتنظيم الظل، لكن القصة المنشورة لا تثبت لقاءً مباشرًا بينهما وبين هوي حتى الآن؛ لذلك يظهران كروابط للعالم لا كصديقين أو خصمين شخصيين.',
+    relationshipsEn: 'Jhin is Hwei’s direct and most painful connection: he stayed at Koyehn Temple, drew close to Hwei through art, then destroyed the temple, killed its masters, and left. Hwei now follows him, seeking an answer and a confrontation. Shen and Zed are central figures in Ionia’s conflicts and the Kinkou and Order of Shadow, but the published story does not establish a direct meeting with Hwei; they are world connections, not personal friends or enemies.',
+  },
+  Nautilus: {
+    allies: [],
+    rivals: [],
+    related: ['Fizz', 'Illaoi', 'Nami', 'TahmKench'],
+    summaryAr: 'غواص إنقاذ خانه قبطانه وابتلعه ظلام البحر، فعاد عملاقًا يطالب السفن بنذر البحر.',
+    summaryEn: 'A salvage diver betrayed by his captain and swallowed by the deep, returned as a giant who demands the sea’s tithe.',
+    relationshipsAr: 'قبل تحوله، كان ناوتيلوس يغوص لاستعادة الكنوز ويطلب من القبطان رمي قطعة نقدية للبحر قبل الإبحار. القبطان الجديد وعده بالنذر ثم قطع السلسلة وتركه يغرق؛ لذلك صار يلاحق السفن التي تتجاهل حق البحر. فيز يستفزه ويسخر منه، وناوتيلوس يكرهه؛ أما إيلاوي ونَامي وتَم كِنش فتربطهم به حكايات البحر أو قائمة الشخصيات المرتبطة رسميًا، من دون قصة منشورة تؤكد أنهم رفاقه.',
+    relationshipsEn: 'Before his transformation, Nautilus salvaged treasure and asked each captain to offer a coin to the sea before sailing. A new captain promised the tithe, then cut the chain and left him to drown; Nautilus now hunts ships that ignore the sea’s due. Fizz mocks and provokes him, and Nautilus hates him. Illaoi, Nami, and Tahm Kench share sea-related lore or appear among Riot’s related characters, but no published story establishes them as his companions.',
+  },
+  Annie: {
+    allies: [],
+    rivals: [],
+    related: ['Leblanc', 'Mordekaiser'],
+    summaryAr: 'طفلة نوكسية تحمل سحرًا ناريًا هائلًا، وتتمسك بدبها تيبرز بعد أن فقدت بيتها وأسرتها.',
+    summaryEn: 'A Noxian child with immense fire magic who clings to Tibbers after losing her home and family.',
+    relationshipsAr: 'تيبرز لعبة أمولين، أم آني، وفي داخله تايباولك؛ كيان ناري ارتبط بأمولين عبر معهد رافنبْلوم التابع لجماعة الوردة السوداء. ليبلانك والوردة السوداء مرتبطتان بهذا الماضي، بينما كان موردكايزر سيد تايباولك قبل أسره؛ آني لم تقابل أيًا منهما بنفسها. غريغوري أبوها، وليانا زوجته الثانية، وديزي ابنتها. أما اختفاء أمولين، فلا نعرف له نهاية مؤكدة.',
+    relationshipsEn: 'Tibbers was made by Annie’s mother, Amoline, and contains Tybaulk, a fire entity bound to Amoline during her time at Ravenbloom Conservatory. LeBlanc and the Black Rose are connected to that history; Mordekaiser once commanded Tybaulk, though Annie has never met either champion. Gregori is her father; Leanna was his second wife, and Daisy was Leanna’s daughter. Amoline’s disappearance has no confirmed resolution.',
+  },
+  Renata: {
+    allies: [],
+    rivals: [],
+    related: ['Camille', 'Ekko', 'Viktor', 'Zeri'],
+    summaryAr: 'بارونة كيمياء بنت إمبراطوريتها على المال والنفوذ والوعود التي تربط زون بمصالحها.',
+    summaryEn: 'A chem-baron who built an empire of money, influence, and promises that make Zaun indebted to her.',
+    relationshipsAr: 'كاميلا مرتبطة بأكبر سؤال يطارد ريناتا: من المسؤول عن موت والديها؟ ريناتا تواجهها بإشارة مباشرة إلى مقتل كيميائيين قبل عقود، لكن المسؤولية لا تُحسم في قصتها. إيكو وزيري ينقذان والدي إيكو من رجال ريناتا، لذلك يقفان في مواجهة نفوذ مصانعها. أما فيكتور، فتقول ريناتا إن أموالها ساهمت في صعوده؛ رابطهما مبني على النفوذ والمصلحة، لا على صداقة.',
+    relationshipsEn: 'Camille is tied to the question Renata cannot let go: who was responsible for her parents’ deaths? Renata confronts her with a direct reference to two alchemists murdered decades earlier, but her story does not settle Camille’s responsibility. Ekko and Zeri rescue Ekko’s parents from Renata’s men, putting them against her factory influence. Renata tells Viktor that her money helped make him; their connection is about leverage and interest, not friendship.',
+  },
+  Lillia: {
+    allies: [],
+    rivals: [],
+    related: ['Ivern', 'Yone'],
+    summaryAr: 'روح أحلام وُلدت من شجرة سحرية في أيونيا، تسافر لتعيد الأحلام إلى أصحابها وتحافظ على حياة أمها الشجرة.',
+    summaryEn: 'A dream spirit born from a magical Ionian tree, traveling to return dreams and keep her mother tree alive.',
+    relationshipsAr: 'إيفرن ساعد في رعاية شجرة الأحلام التي خرجت منها ليليا، ولذلك هو أقرب إلى جدّها الروحي. يوني يطمئنها ويحميها من الأزاكانا؛ جمعتهما رغبة في حماية الأرواح من الكيانات التي تتغذى على الخوف.',
+    relationshipsEn: 'Ivern helped nurture the Dreaming Tree from which Lillia was born, making him a grandfather-like figure. Yone reassures and protects her from azakana; both seek to shield spirits and people from entities that feed on fear.',
   },
   Jinx: {
     allies: [],
@@ -267,6 +315,7 @@ const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; su
   Viego: {
     allies: [],
     rivals: ['Lucian', 'Senna', 'Gwen', 'Akshan'],
+    related: ['Hecarim', 'Thresh'],
     summaryAr: 'الملك المدمّر الذي تسبب هوسه بإحياء زوجته Isolde في إطلاق الضباب الأسود وكارثة الـ Ruination.',
     summaryEn: 'The Ruined King whose obsession with resurrecting Isolde unleashed the Black Mist.',
     relationshipsAr: 'إيزولد زوجة فييغو ومحور هوسه؛ محاولته إعادتها من الموت فجّرت كارثة الخراب. هِيكاريم وثريش لم يكونا حليفين بريئين: خدم هِيكاريم جيش الملك ثم خانه، واستغل ثريش فاجعة الجزر ومشاعر فييغو لمصلحته. لوسيان وسينا وغوين واجهوه خلال عودة الضباب الأسود، وكل منهم ارتبطت حكايته مباشرة بنتائج الخراب.',
@@ -275,6 +324,7 @@ const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; su
   Aatrox: {
     allies: [],
     rivals: ['Pantheon', 'Tryndamere'],
+    related: ['Naafiri', 'Varus'],
     summaryAr: 'من أقدم الـ Darkin؛ محارب صاعد سقط في الجنون ويحاول تدمير العالم بحثاً عن نهايته.',
     summaryEn: 'Fallen Shuriman Ascended trapped in a cursed blade, seeking oblivion through war.',
     relationshipsAr: 'بانثيون هو خصمه الأشد ارتباطًا بقصته: حين قتل أترُكس مضيفه أرتو، صار أترُكس يواجه إرادة بانثيون السماوية التي رفضت أن تنطفئ. تريدامير ناجٍ من هجمات أترُكس، ويطارده الداركن بسبب مقاومته غير الطبيعية. نافعيري وفاروس من الداركن مثل أترُكس، لكن الأصل المشترك لا يجعلهم حلفاء؛ لكل منهم إرادته وهدفه.',
@@ -323,6 +373,7 @@ export function getChampionLoreProfile(champId: string, tags: string[], champNam
     // region is not evidence that two champions are allies or rivals.
     allies: conn?.allies || [],
     rivals: conn?.rivals || [],
+    related: conn?.related || [],
     summaryAr:
       conn?.summaryAr ||
       `${champName} شخصية لها أثر في حكايات رونتيرا، وتتشابك قراراته مع مصائر أبطال وأحداث كثيرة.`,
