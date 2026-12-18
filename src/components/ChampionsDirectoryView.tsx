@@ -780,9 +780,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [selectedAbilityIdx, setSelectedAbilityIdx] = useState<number>(0);
   const [expandedPrimaryRunes, setExpandedPrimaryRunes] = useState<boolean>(false);
   const [expandedSecondaryRunes, setExpandedSecondaryRunes] = useState<boolean>(false);
+  const [expandedWildRiftRuneTree, setExpandedWildRiftRuneTree] = useState<boolean>(false);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore'>('kit');
   const [champDetail, setChampDetail] = useState<DDragonChampionDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
+
+  useEffect(() => {
+    setExpandedPrimaryRunes(false);
+    setExpandedSecondaryRunes(false);
+    setExpandedWildRiftRuneTree(false);
+  }, [activeChamp?.id, game, selectedBuildIdx]);
 
   const accent = game === 'lol-pc' ? '#8f7139' : '#0284c7';
   // Readable text tone for headings/labels (accent itself is tuned for fills).
@@ -2427,15 +2434,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
                   return (
                     <section className="p-3.5 sm:p-5 rounded-2xl border space-y-4 overflow-visible relative z-20" style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                        <h2 className="text-sm sm:text-base font-black flex items-center gap-2" style={{ color: accentText }}>
-                          <Sparkles className="w-4 h-4" />
-                          <span>{lang !== 'en' ? 'شجرة رونز وايلد ريفت' : 'Wild Rift Rune Tree'}</span>
-                        </h2>
-                        <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                          {lang !== 'en' ? 'المفتاح، المسار الأساسي، والمسار الثانوي' : 'Keystone, primary path, and secondary path'}
-                        </span>
-                      </div>
+                      <button type="button" onClick={() => setExpandedWildRiftRuneTree((open) => !open)} aria-expanded={expandedWildRiftRuneTree} className="w-full flex items-center justify-between gap-2 pb-2.5 border-b text-start cursor-pointer" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <span className="text-sm sm:text-base font-black flex items-center gap-2" style={{ color: accentText }}><Sparkles className="w-4 h-4" /><span>{lang !== 'en' ? 'شجرة رونز وايلد ريفت' : 'Wild Rift Rune Tree'}</span></span>
+                        <span className="inline-flex items-center gap-1 text-xs font-bold" style={{ color: accentText }}>{lang !== 'en' ? (expandedWildRiftRuneTree ? 'إخفاء' : 'عرض') : (expandedWildRiftRuneTree ? 'Hide' : 'Show')}<ChevronDown className={expandedWildRiftRuneTree ? 'w-4 h-4 rotate-180' : 'w-4 h-4'} /></span>
+                      </button>
 
                       {currentBuild.keystone && (
                         <ItemTooltip
@@ -2458,7 +2460,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         </ItemTooltip>
                       )}
 
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                      {expandedWildRiftRuneTree ? <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                         {renderPathCard(primaryPath, selectedPrimary, 'primary')}
                         {renderPathCard(secondaryPath, selectedSecondary, 'secondary')}
                         {!primaryPath && currentRunes.length > 0 && (
@@ -2466,7 +2468,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             {currentRunes.map((rune) => <span key={rune} className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-bold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>{getWrRuneIcon(rune) && <img src={getWrRuneIcon(rune)} alt="" className="w-4 h-4 object-contain" />}{lang !== 'en' ? getWrRuneNameAr(rune) : rune}</span>)}
                           </div>
                         )}
-                      </div>
+                      </div> : <div className="flex flex-wrap gap-2">{[...selectedPrimary, ...selectedSecondary].map((rune) => <span key={rune} className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] font-bold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}>{getWrRuneIcon(rune) && <img src={getWrRuneIcon(rune)} alt="" className="w-4 h-4 object-contain" />}{lang !== 'en' ? getWrRuneNameAr(rune) : rune}</span>)}</div>}
                     </section>
                   );
                 })() : (() => {
