@@ -5,10 +5,12 @@ import { BrandMark } from './GameBrandIcon';
 import { HorusCreatorsIcon, HorusTeamsIcon } from './HorusNavIcons';
 import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
 import {
+  CalendarDays,
   ExternalLink,
   GitBranch,
   Globe2,
   Search,
+  Trophy,
   X,
 } from 'lucide-react';
 // Match labels use the Cairo time zone (whose UTC offset changes seasonally).
@@ -593,7 +595,36 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               })}
             </div>
           ) : (
-            <p className="py-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'مفيش مباريات مباشرة أو قادمة مسجلة دلوقتي.' : 'No live or upcoming matches on record right now.'}</p>
+            <div
+              className="rounded-2xl border px-4 py-7 sm:py-9 text-center space-y-3.5"
+              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+            >
+              <span
+                className="mx-auto w-12 h-12 rounded-2xl grid place-items-center"
+                style={{ backgroundColor: 'rgba(205,174,110,0.12)', color: 'var(--amber-text)' }}
+              >
+                <CalendarDays className="w-6 h-6" />
+              </span>
+              <div className="space-y-1">
+                <div className="text-sm sm:text-base font-black">
+                  {lang !== 'en' ? 'مفيش مباريات دلوقتي' : 'No matches right now'}
+                </div>
+                <p className="text-xs max-w-md mx-auto" style={{ color: 'var(--text-secondary)' }}>
+                  {lang !== 'en'
+                    ? 'مفيش مباريات مباشرة أو قادمة مسجلة. أول ما تتنشر هتظهر هنا تلقائياً.'
+                    : 'No live or upcoming matches on record. They appear here automatically once scheduled.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('esports')}
+                className="inline-flex items-center gap-2 min-h-10 px-4 rounded-full text-xs font-extrabold cursor-pointer hover:opacity-90"
+                style={{ backgroundColor: 'var(--amber-text)', color: '#0b0f14' }}
+              >
+                <Trophy className="w-4 h-4" />
+                {lang !== 'en' ? 'تصفح البطولات' : 'Browse tournaments'}
+              </button>
+            </div>
           )}
         </section>
         )}
