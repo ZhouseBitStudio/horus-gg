@@ -293,17 +293,14 @@ export function getChampionLoreProfile(champId: string, tags: string[], champNam
 
   const primaryRoleEn = tags.join(' / ') || 'Fighter';
 
-  const fallbackAllies = Object.entries(CHAMP_REGION_MAP)
-    .filter(([cid, rk]) => rk === regionKey && cid.toLowerCase() !== cleanId.toLowerCase())
-    .slice(0, 3)
-    .map(([cid]) => cid);
-
   return {
     region,
     primaryRoleAr,
     primaryRoleEn,
-    allies: conn?.allies || fallbackAllies.slice(0, 2),
-    rivals: conn?.rivals || fallbackAllies.slice(2, 3),
+    // Only show relationships explicitly recorded in the lore dataset. Shared
+    // region is not evidence that two champions are allies or rivals.
+    allies: conn?.allies || [],
+    rivals: conn?.rivals || [],
     summaryAr:
       conn?.summaryAr ||
       `${champName} شخصية لها أثر في حكايات رونتيرا، وتتشابك قراراته مع مصائر أبطال وأحداث كثيرة.`,
