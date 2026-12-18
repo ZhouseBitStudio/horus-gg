@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { getChampIcon, getItemIcon, getSpellIcon } from '../data/cdn';
 import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups, getLiveChampionData } from '../data/championStatsData';
+import { findWildRiftBaseStats, getWildRiftBaseStats, type WildRiftChampionBaseStats } from '../data/wildRiftBaseStats';
 import {
   CHAMPION_HISTORY_META,
   PATCH_TIMELINE,
@@ -652,6 +653,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [localChampSearch, setLocalChampSearch] = useState<string>('');
   const [champSort, setChampSort] = useState<'newest' | 'winrate' | 'az' | 'za' | 'difficulty' | 'attack'>('newest');
   const [liveStatsMap, setLiveStatsMap] = useState<Record<string, ChampionLiveStat>>(WR_CHAMPION_STATS);
+  const [wildRiftBaseStats, setWildRiftBaseStats] = useState<Record<string, WildRiftChampionBaseStats>>({});
   const [activeChamp, setActiveChamp] = useState<DDragonChampionSummary | null>(() => {
     const parts = getRouteParts();
     const champSlug = parts[2];
@@ -708,6 +710,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     return () => {
       mounted = false;
     };
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    getWildRiftBaseStats()
+      .then((stats) => { if (mounted) setWildRiftBaseStats(stats); })
+      .catch(() => { if (mounted) setWildRiftBaseStats({}); });
+    return () => { mounted = false; };
   }, []);
   const openItemInItemsPage = (itemName: string, itemId?: string) => {
     const slug = game === 'lol-pc' && itemId ? itemId : itemName;
@@ -1340,6 +1350,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
     const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
+    const wildRiftChampionBaseStat = game === 'wild-rift' ? findWildRiftBaseStats(wildRiftBaseStats, activeChamp.id) : undefined;
     const matchups = getChampionMatchups(activeChamp.id, activeChamp.tags, game, liveStatsMap);
     const allyTips = champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips;
     // Our own simple Arabic bullets come first; Riot's tips (localized) are the
@@ -1495,6 +1506,26 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       </div>
                     ))}
                   </div>
+                </div>
+              )}
+              {wildRiftChampionBaseStat && game === 'wild-rift' && (
+                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
+                  <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
+                    {[
+                      { ar: 'الصحة', en: 'Health', v: wildRiftChampionBaseStat.hp[0], col: '#34d399' },
+                      { ar: 'المانا', en: 'Mana', v: wildRiftChampionBaseStat.mana?.[0] ?? '—', col: '#60a5fa' },
+                      { ar: 'الهجوم', en: 'AD', v: wildRiftChampionBaseStat.ad[0], col: '#f87171' },
+                      { ar: 'الدرع', en: 'Armor', v: wildRiftChampionBaseStat.armor[0], col: '#fbbf24' },
+                      { ar: 'مقاومة السحر', en: 'MR', v: wildRiftChampionBaseStat.mr[0], col: '#c084fc' },
+                      { ar: 'السرعة', en: 'Speed', v: wildRiftChampionBaseStat.ms, col: '#e2e8f0' },
+                    ].map((row) => (
+                      <div key={row.en} className="min-w-0">
+                        <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? row.ar : row.en}</div>
+                        <div className="font-display text-xs sm:text-[13px] font-black tabular-nums" style={{ color: row.col }}>{row.v}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-2 pt-2 border-t border-white/10 text-[9px] text-center text-zinc-500">{lang !== 'en' ? 'إحصاءات Wild Rift الأساسية · المستوى 1 · الصين' : 'Wild Rift base stats · Level 1 · China'}</div>
                 </div>
               )}
             </div>
