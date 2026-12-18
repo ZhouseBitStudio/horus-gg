@@ -78,7 +78,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     facts: [
       { labelAr: 'الحكم', valueAr: 'ملكية وراثية وعائلات نبيلة', labelEn: 'Government', valueEn: 'Monarchy and noble houses' },
       { labelAr: 'البيئة', valueAr: 'سهول وغابات وجبال غنية بالمعادن', labelEn: 'Environment', valueEn: 'Farmland, forests and mineral mountains' },
-      { labelAr: 'مصدر القوة', valueAr: 'جيش منظم + حجر Petricite', labelEn: 'Source of power', valueEn: 'Disciplined army and petricite' },
+      { labelAr: 'مصدر القوة', valueAr: 'جيش منظم + حجر بيتريكيت', labelEn: 'Source of power', valueEn: 'Disciplined army and petricite' },
       { labelAr: 'الوضع الحالي', valueAr: 'أزمة خلافة وتوتر بين السحرة والقانون', labelEn: 'Current situation', valueEn: 'Succession crisis and mage unrest' },
     ],
     places: [
@@ -152,21 +152,21 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     map: { x: 56.2, y: 50.2 },
     taglineAr: 'مدينة التقدم: الاختراع هنا بيغيّر العالم... وبيدفع تمنه',
     taglineEn: 'The City of Progress: invention changes the world here — at a price.',
-    summaryAr: `بيلتوفر مدينة متقدمة على جروف عالية فوق مدينة زون، ومكانتها مش جاية من جيشها قد ما جاية من التجارة والعلوم. هي مركز الفنون والصناعة في فالوران، وأقوى سلاح فيها هو الـ Hextech: تقنية بتمزج السحر بالآلة وتخلي الاختراعات الخيالية حقيقة.
+    summaryAr: `بيلتوفر مدينة متقدمة على جروف عالية فوق مدينة زون، ومكانتها مش جاية من جيشها قد ما جاية من التجارة والعلوم. هي مركز الفنون والصناعة في فالوران، وأقوى سلاح فيها هو الـ هيكستك: تقنية بتمزج السحر بالآلة وتخلي الاختراعات الخيالية حقيقة.
 
 المدينة بتجذب العقول اللامعة من كل حتة في العالم، والعائلات التجارية بتصرف ثروات على الأبحاث والأبراج والمشاريع الغريبة. أي حد عنده فكرة عبقرية ممكن يبقى ثري بين ليلة وضحاها. بس فيه ناحية تانية: الازدهار ده مبني على مدينة تحت الأرض هي زون، وكل ما بيلتوفر تعلو أكتر، الفرق بين اللي فوق واللي تحت بيكبر.
 
-الوضع الحالي: بيلتوفر في أحسن أيامها، بس توترها مع زون واختراعات الـ Hextech اللي خرجت عن السيطرة بيهددوا الاستقرار.`,
+الوضع الحالي: بيلتوفر في أحسن أيامها، بس توترها مع زون واختراعات الـ هيكستك اللي خرجت عن السيطرة بيهددوا الاستقرار.`,
     summaryEn:
       'Piltover is a wealthy, progressive city-state on the cliffs above Zaun. Its influence comes from trade, craftsmanship and Hextech — magic fused with machinery — rather than military might. The city’s merchant houses and academy chase the next breakthrough, while the undercity below pays much of the cost.',
     facts: [
       { labelAr: 'الحكم', valueAr: 'مجلس من العائلات التجارية', labelEn: 'Government', valueEn: 'Council of merchant houses' },
       { labelAr: 'البيئة', valueAr: 'مدينة على الجروف بموانئ وبوابات بحرية', labelEn: 'Environment', valueEn: 'Cliffside city with sea-gates and harbours' },
-      { labelAr: 'مصدر القوة', valueAr: 'الـ Hextech والعلوم والتجارة', labelEn: 'Source of power', valueEn: 'Hextech, science and commerce' },
+      { labelAr: 'مصدر القوة', valueAr: 'الـ هيكستك والعلوم والتجارة', labelEn: 'Source of power', valueEn: 'هيكستك, science and commerce' },
       { labelAr: 'الوضع الحالي', valueAr: 'انفجار اختراعات وتوتر مع زون', labelEn: 'Current situation', valueEn: 'Tech boom and rising tension with Zaun' },
     ],
     places: [
-      { nameAr: 'أكاديمية بيلتوفر', nameEn: 'The Academy', descAr: 'قلب العلم في المدينة، ومنها خرجت أعظم اختراعات الـ Hextech.', descEn: 'The beating heart of Piltover science and Hextech research.' },
+      { nameAr: 'أكاديمية بيلتوفر', nameEn: 'The Academy', descAr: 'قلب العلم في المدينة، ومنها خرجت أعظم اختراعات الـ هيكستك.', descEn: 'The beating heart of Piltover science and هيكستك research.' },
       { nameAr: 'بوابات البحر', nameEn: 'The Sun Gates', descAr: 'بوابات ضخمة بتتحكم في حركة السفن والتجارة الداخلة للمدينة.', descEn: 'Colossal sea-gates controlling the trade fleets entering the city.' },
       { nameAr: 'قصر ميداردا', nameEn: 'House Medarda Estate', descAr: 'بيت من أقوى العائلات النبيلة وأكثرها نفوذًا في السياسة.', descEn: 'The estate of one of Piltover’s most powerful and political houses.' },
     ],
@@ -182,7 +182,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     taglineEn: 'Beneath the city — where the smoke breeds genius and opportunity.',
     summaryAr: `زون مدينة صناعية كبيرة في الوديان والأنفاق تحت بيلتوفر. زمان كانت المدينة والمدينة اللي فوقها حتة واحدة، لكن دلوقتي بقوا مجتمعين منفصلين بس مرتبطين: بيلتوفر بتاخد الثروة، وزون بتاخد المخلفات والصناعة والأنشطة اللي ممنوعة فوق.
 
-الحياة في زون صعبة: دخان سام، مياه ملوثة، وأنابيب صداها مالي المكان. بس في نفس الوقت، الناس هناك vibrant جدًا وذكاءهم حاد. الـ Chemtech — تقنية كيميائية خطيرة — بتخلي أي حد يقدر يعدّل جسمه أو يبني سلاح أو يخترع حاجة مفيدة. السوق السوداء بتوفر أي حاجة، والعصابات وأباطرة الكيماويات بيسيطروا على الأحياء.
+الحياة في زون صعبة: دخان سام، مياه ملوثة، وأنابيب صداها مالي المكان. بس في نفس الوقت، الناس هناك vibrant جدًا وذكاءهم حاد. الـ كيمتك — تقنية كيميائية خطيرة — بتخلي أي حد يقدر يعدّل جسمه أو يبني سلاح أو يخترع حاجة مفيدة. السوق السوداء بتوفر أي حاجة، والعصابات وأباطرة الكيماويات بيسيطروا على الأحياء.
 
 الوضع الحالي: زون مش هادئة أبدًا؛ فيها صراع دائم على النفوذ، وتجارب علمية ممكن تنقذ أو تدمر.`,
     summaryEn:
@@ -190,13 +190,13 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     facts: [
       { labelAr: 'الحكم', valueAr: 'أباطرة الكيماويات والعصابات', labelEn: 'Government', valueEn: 'Chem-barons and gangs' },
       { labelAr: 'البيئة', valueAr: 'وديان وصناعات ودخان وأنابيب', labelEn: 'Environment', valueEn: 'Canyons, industry, smog and pipework' },
-      { labelAr: 'مصدر القوة', valueAr: 'الـ Chemtech والسوق السوداء', labelEn: 'Source of power', valueEn: 'Chemtech and the black market' },
+      { labelAr: 'مصدر القوة', valueAr: 'الـ كيمتك والسوق السوداء', labelEn: 'Source of power', valueEn: 'كيمتك and the black market' },
       { labelAr: 'الوضع الحالي', valueAr: 'فوضى منظمة وتجارب خطيرة', labelEn: 'Current situation', valueEn: 'Organised chaos and dangerous experiments' },
     ],
     places: [
       { nameAr: 'الوادي العميق', nameEn: 'The Sump', descAr: 'أعمق وأخطر أجزاء زون، حيث تتراكم المخلفات السامة.', descEn: 'The deepest, most toxic level of the undercity.' },
       { nameAr: 'السوق الأسود', nameEn: 'The Black Market', descAr: 'أي حاجة ممكن تتشرى هنا... لو معاك التمن.', descEn: 'Almost anything can be bought here — if you can pay.' },
-      { nameAr: 'مصانع الكيمو', nameEn: 'Chemtech Refineries', descAr: 'قلب اقتصاد زون وموطن أخطر تجاربها.', descEn: 'The engines of Zaun’s economy and its most dangerous experiments.' },
+      { nameAr: 'مصانع الكيمو', nameEn: 'كيمتك Refineries', descAr: 'قلب اقتصاد زون وموطن أخطر تجاربها.', descEn: 'The engines of Zaun’s economy and its most dangerous experiments.' },
     ],
     startChampions: ['Jinx', 'Ekko', 'Viktor', 'Warwick'],
     startReasonAr: 'جينكس بتمثل الفوضى، وإيكو الأمل، وفيكتور الطموح، ووارويك ضحية التجارب.',
@@ -294,7 +294,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     taglineEn: 'A lawless port — and a fresh start for anyone running from something.',
     summaryAr: `بيلج ووتر مدينة ميناء في أرخبيل «اللهب الأزرق»، ومفيش فيها حكومة رسمية ولا قوانين تجارة. هنا هتلاقي صيادي وحوش البحر، وعصابات الموانئ، ومهربين من كل حتة في العالم. أي حد هربان من دين أو محاكمة أو ماضي وحش يقدر يبدأ من جديد... بشرط ما يسألش حد عن ماضيه.
 
-المدينة خطيرة جدًا: كل يوم ممكن تلاقي مسافر غافل طافي في الميناء وجيبه فاضي. بس في نفس الوقت مليانة فرص: الذهب بيشتري أي حاجة، من تقنيات Hextech ممنوعة لحد حماية أقوى رؤساء العصابات. الثقافة هناك خليط من كل بلاد رونتيرا، والأساطير البحرية جزء من الحياة اليومية.
+المدينة خطيرة جدًا: كل يوم ممكن تلاقي مسافر غافل طافي في الميناء وجيبه فاضي. بس في نفس الوقت مليانة فرص: الذهب بيشتري أي حاجة، من تقنيات هيكستك ممنوعة لحد حماية أقوى رؤساء العصابات. الثقافة هناك خليط من كل بلاد رونتيرا، والأساطير البحرية جزء من الحياة اليومية.
 
 الوضع الحالي: بعد إزاحة آخر «ريفر كينج»، القباطنة الكبار بيفاوضوا على شكل الحكم الجديد، والمدينة في مرحلة انتقالية.`,
     summaryEn:
@@ -320,7 +320,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     map: { x: 15.8, y: 64.2 },
     taglineAr: 'جنة اتحولت لكابوس... والضباب الأسود لسه بيتوسع',
     taglineEn: 'A paradise turned nightmare — and the Black Mist keeps spreading.',
-    summaryAr: `جزر الظلال كانت زمان اسمها «الجزر المباركة»، حضارة نبيلة ومتنورة مشهورة بالعلم والشفاء. من أكتر من ألف سنة، الملك فيجو حاول يرجع زوجته إيزولدي للحياة بأي طريقة، وده أطلق كارثة سحرية اسمها «الروينيشن» (The Ruination) خلطت عالم المادة بعالم الأرواح ودمّرت كل حاجة في لحظة.
+    summaryAr: `جزر الظلال كانت زمان اسمها «الجزر المباركة»، حضارة نبيلة ومتنورة مشهورة بالعلم والشفاء. من أكتر من ألف سنة، الملك فيجو حاول يرجع زوجته إيزولدي للحياة بأي طريقة، وده أطلق كارثة سحرية اسمها «الروينيشن» (الروينا) خلطت عالم المادة بعالم الأرواح ودمّرت كل حاجة في لحظة.
 
 من ساعتها، الضباب الأسود بيغطي الجزر بشكل دائم، وبيشفط حياة أي إنسان يدخلها. اللي بيموت جوا الضباب بيفضل محبوس كروح تايهة للأبد. والأسوأ إن قوة الضباب بتزيد كل سنة، والأرواح القوية بقت تقدر تخرج للعالم كله في هجمات معروفة باسم «الحصاد» (The Harrowing).
 
@@ -335,7 +335,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     ],
     places: [
       { nameAr: 'أطلال هاليا', nameEn: 'Ruins of Helia', descAr: 'بقايا عاصمة الجزر المباركة القديمة.', descEn: 'The remnants of the Blessed Isles’ ancient capital.' },
-      { nameAr: 'قلعة فيجو', nameEn: 'Viego’s Palace', descAr: 'المكان اللي بدأت منه الكارثة وفضل شاهد عليها.', descEn: 'Where the Ruination began and where its wounds still fester.' },
+      { nameAr: 'قلعة فيجو', nameEn: 'فيغو’s Palace', descAr: 'المكان اللي بدأت منه الكارثة وفضل شاهد عليها.', descEn: 'Where the Ruination began and where its wounds still fester.' },
       { nameAr: 'شواطئ الضباب', nameEn: 'The Mistbound Shore', descAr: 'السواحل اللي بيوصل ليها الضباب الأسود ويخطف الأحياء.', descEn: 'The shores where the Black Mist reaches for the living.' },
     ],
     startChampions: ['Thresh', 'Yorick', 'Kalista', 'Hecarim'],

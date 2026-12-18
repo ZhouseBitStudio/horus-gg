@@ -56,7 +56,7 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     eraEn: 'Ancient era',
     titleAr: 'إيكاثيا تفتح الفراغ',
     titleEn: 'Icathia Opens the Void',
-    textAr: 'إيكاثيا استخدمت سحر الفراغ ضد شوريما، فاتفتحت بوابات الـ Void اللي لسه بتهدد العالم، وده أصل Kassadin و Kai\'Sa و Malzahar.',
+    textAr: 'إيكاثيا استخدمت سحر الفراغ ضد شوريما، فاتفتحت بوابات الـ Void اللي لسه بتهدد العالم، وده أصل كاسادين و Kai\'Sa و مالزاهار.',
     textEn: 'Icathia unleashed the Void against Shurima, opening rifts that still threaten the world and shaping Kassadin, Kai\'Sa and Malzahar.',
     detailsAr: [
       'إيكاثيا كانت دولة تابعة لشوريما وتمردت عليها، فاستعانت بقوى مش مسيطر عليها.',
@@ -73,11 +73,11 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     eraEn: 'Ancient era',
     titleAr: 'الداركين وحروبهم',
     titleEn: 'The Darkin Wars',
-    textAr: 'محاربون صاعدون اتلوثوا بالفراغ وحربوا العالم. اتسجنوا في أسلحة سحرية، ومنهم Aatrox و Rhaast (Kayn) و Varus.',
+    textAr: 'محاربون صاعدون اتلوثوا بالفراغ وحربوا العالم. اتسجنوا في أسلحة سحرية، ومنهم أتروكس و رهاست (كاين) و فاروس.',
     textEn: 'Ascended warriors corrupted by the Void warred on the world and were sealed inside living weapons: Aatrox, Rhaast (Kayn), Varus and more.',
     detailsAr: [
       'بعد حروب الفراغ اتشوه الصاعدون وبقوا الداركين، وحربوا ضد بعض وضد البشر.',
-      'اتسجنوا في أسلحتهم بسحر الدم؛ وناس زي Kayn بتصارع الضحية اللي جواه.',
+      'اتسجنوا في أسلحتهم بسحر الدم؛ وناس زي كاين بتصارع الضحية اللي جواه.',
     ],
     detailsEn: [
       'After the Void wars, the corrupted Ascended became the Darkin and turned on each other and on mortals.',
@@ -94,7 +94,7 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     textEn: 'Wars over powerful World Runes nearly destroyed Runeterra, and afterwards fortified Demacia and expansionist Noxus rose.',
     detailsAr: [
       'الرونات كانت قطع سحر خام قادرة على دمار هائل، والصراع عليها دمر مدن كاملة.',
-      'هروب البشر من دمار السحر هو اللي أسّس ديماسيا بعد كده على أرض فيها حجر Petricite.',
+      'هروب البشر من دمار السحر هو اللي أسّس ديماسيا بعد كده على أرض فيها حجر بيتريكيت.',
     ],
     detailsEn: [
       'World Runes were raw magic capable of immense destruction, and fighting over them ruined whole cities.',
@@ -107,11 +107,11 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     eraEn: 'After the Rune Wars',
     titleAr: 'تأسيس ديماسيا',
     titleEn: 'The Founding of Demacia',
-    textAr: 'ديماسيا اتأسست ملجأ من السحر، على حجر Petricite اللي بيمتص الطاقة السحرية. دلوقتي بتمر بأزمة بسبب تناقضاتها الداخلية.',
+    textAr: 'ديماسيا اتأسست ملجأ من السحر، على حجر بيتريكيت اللي بيمتص الطاقة السحرية. دلوقتي بتمر بأزمة بسبب تناقضاتها الداخلية.',
     textEn: 'Demacia was founded as a refuge from magic, built on Petricite that dampens it. Today it is in turmoil over its own contradictions.',
     detailsAr: [
-      'Petricite حجر أبيض بيضعف السحر، واتبنى منه سور المدينة والأسلحة المضادة للسحرة.',
-      'المملكة بتحارب السحر ومع ذلك فيها سحرة زي Lux و Sylas، وده أصل أكبر صراع داخلها.',
+      'بيتريكيت حجر أبيض بيضعف السحر، واتبنى منه سور المدينة والأسلحة المضادة للسحرة.',
+      'المملكة بتحارب السحر ومع ذلك فيها سحرة زي لوكس و سيلاس، وده أصل أكبر صراع داخلها.',
     ],
     detailsEn: [
       'Petricite is a white stone that dampens magic, used for the capital’s walls and anti-mage gear.',
@@ -122,12 +122,12 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     id: 'ruination',
     eraAr: 'قريب',
     eraEn: 'Recent history',
-    titleAr: 'كارثة الروينيشن (The Ruination)',
+    titleAr: 'كارثة الروينيشن (الروينا)',
     titleEn: 'The Ruination',
-    textAr: 'الملك Viego حاول يرجع زوجته Isolde للحياة، فانفجر الضباب الأسود اللي حوّل جزر بليس إلى جزر الظلال.',
+    textAr: 'الملك فيغو حاول يرجع زوجته إيزولد للحياة، فانفجر الضباب الأسود اللي حوّل جزر بليس إلى جزر الظلال.',
     textEn: 'King Viego tried to resurrect Isolde, unleashing the Black Mist that turned the Blessed Isles into the Shadow Isles.',
     detailsAr: [
-      'Viego كان ملك كامافور، وجزر بليس الحليفة كانت مركز المعرفة والعلاج بعد هيليا.',
+      'فيغو كان ملك كامافور، وجزر بليس الحليفة كانت مركز المعرفة والعلاج بعد هيليا.',
       'الضباب الأسود بياخد أرواح الأحياء ويحوّلهم لأرواح تايهة، وساكني جزر الظلال بقوا بين عالمين.',
     ],
     detailsEn: [
@@ -141,7 +141,7 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     eraEn: 'Recent history',
     titleAr: 'نهضة بيلتوفر وزون',
     titleEn: 'The Rise of Piltover & Zaun',
-    textAr: 'التقدم الصناعي والـ Hextech بنى مدينة بيلتوفر فوق، وزون تحت الأرض، وده اللي جاب Jinx و Vi و Jayce و Viktor.',
+    textAr: 'التقدم الصناعي والـ هيكستك بنى مدينة بيلتوفر فوق، وزون تحت الأرض، وده اللي جاب جينكس و في و جايس و فيكتور.',
     textEn: 'Industry and Hextech built Piltover above and Zaun below, the world of Jinx, Vi, Jayce and Viktor.',
     detailsAr: [
       'مدينة بيلتوفر فوق الجروف، ومدينة زون في الوديان تحتها، وكل واحدة بتعتمد على التانية بشكل غريب.',
@@ -158,7 +158,7 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     eraEn: 'Recent history',
     titleAr: 'نوكسوس والصعود الإمبراطوري',
     titleEn: 'The Rise of Noxus',
-    textAr: 'قبائل Noxii القديمة سيطرت على مدينة عظيمة وحوّلتها لإمبراطورية بتقدّس القوة، وكل واحد فيها يقدر يوصل لو أثبت جدارته.',
+    textAr: 'قبائل نوكسي القديمة سيطرت على مدينة عظيمة وحوّلتها لإمبراطورية بتقدّس القوة، وكل واحد فيها يقدر يوصل لو أثبت جدارته.',
     textEn: 'The old Noxii tribes seized a great city and forged an empire that prizes strength, where anyone can rise by proving themselves.',
     detailsAr: [
       'الإمبراطورية شعارها القوة مش الأصل؛ ده اللي بيخليها تجذب مواهب من كل مكان.',
@@ -178,7 +178,7 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
     textAr: 'نوكسوس هجمت على أيونيا، «الأراضي الأولى» اللي بتحكمها موازنة الروح والمادة. أيونيا صمدت بثمن كبير، وبعدها انقسمت بين العزلة والعسكرة.',
     textEn: 'Noxus invaded Ionia, the First Lands where spirit and matter balance. Ionia survived at great cost, then split between isolationists and militarists.',
     detailsAr: [
-      'الحرب خلّقت أبطال زي Irelia و Yasuo و Zed، وكل واحد فيهم اختلف رد فعله عن التاني.',
+      'الحرب خلّقت أبطال زي إيريليا و ياسو و زيد، وكل واحد فيهم اختلف رد فعله عن التاني.',
       'بعد الحرب انقسمت أيونيا بين ناس عايزة تعود للسلام وناس عايزة ترد بقوة على نوكسوس.',
     ],
     detailsEn: [

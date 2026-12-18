@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "30addebea45def9085529ba203957dc0ae16da48",
+  "generatedFromCommit": "245d88bdca6d827385883390be691f990d493b3f",
   "counts": {
     "dataFiles": 43,
     "tournaments": 74,
@@ -140,8 +140,8 @@
     "src/data/runeIcons.ts": "00ef64b6c85ef1754a98575b907a53b25e59de6385e48d01e72bce2e570e59ba",
     "src/data/runeterraArchive.ts": "a558d88e6b087345d1ca730977dfa98e97bf0c94ef3a32685b225f5361a07d43",
     "src/data/runeterraRegionCopy.ts": "2ca41d7e906740881244dbe2201453c69f2204391bb6c63849601fd2f308db50",
-    "src/data/runeterraRegionDetails.ts": "2d4308f5ee6dea3f639489d68cb71635cb2cbaf917fad9acc5b0c85dc6c15e2e",
-    "src/data/runeterraTimeline.ts": "c8ef49cc69dbe1f7d3b6e0e7d55973d9195a936b2b87ca7223378f165628d8d7",
+    "src/data/runeterraRegionDetails.ts": "42ea9e8001f3515b5a487749bfe240023ee912c180c8087364012f5903948f68",
+    "src/data/runeterraTimeline.ts": "9a2a7e8ab121bf2d893ee336b5a95600adf4d93baa1128cd9e70ec49b2f8f3a0",
     "src/data/runeterraWorldData.ts": "76960fe1b641c7ebe93ebc6d24d55074237d13f2d6d7894c3fc855714bf57147",
     "src/data/spellsData.ts": "3f110b735aa42e2b971c2b5ad064269001f68a4b591baa4bc5987b3b3236a040",
     "src/data/teamAccents.ts": "7359dd76fdf3ed088c95f210e73d7bcda6a6d1fd096fc41e7840016f96b95566",
