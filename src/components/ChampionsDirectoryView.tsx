@@ -41,6 +41,7 @@ import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import { getChampionTricks } from '../data/championTricksData';
 import { getChampionLoreProfile } from '../data/championLoreData';
+import { DEMACIA_CHAMPION_STORIES } from '../data/demaciaLoreStories';
 import { CHAMPION_VS_TIPS } from '../data/championVsTips';
 import {
   type DDragonChampionDetail,
@@ -2910,20 +2911,36 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 </div>
 
-                {/* Arabic Lore Summary + Full Official Bio */}
+                {/* Champion lore: use the supplied full Demacia story where available. */}
                 <div className="rounded-xl p-4 border space-y-2.5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                  <p className="text-xs sm:text-sm font-semibold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-                    {lang !== 'en' ? loreProfile.summaryAr : loreProfile.summaryEn}
-                  </p>
-                  {loadingDetail ? (
-                    <div className="py-3 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>{lang !== 'en' ? 'جاري تحميل القصة...' : 'Loading lore...'}</span>
-                    </div>
+                  {lang !== 'en' && DEMACIA_CHAMPION_STORIES[activeChamp.id] ? (
+                    <>
+                      <div className="pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <h3 className="text-base sm:text-lg font-black" style={{ color: 'var(--text-primary)' }}>{DEMACIA_CHAMPION_STORIES[activeChamp.id].titleAr}</h3>
+                        <p className="text-xs font-bold mt-1" style={{ color: 'var(--brand-gold)' }}>{DEMACIA_CHAMPION_STORIES[activeChamp.id].epithetAr}</p>
+                      </div>
+                      <div className="space-y-4">
+                        {DEMACIA_CHAMPION_STORIES[activeChamp.id].paragraphsAr.map((paragraph, index) => (
+                          <p key={index} className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </>
                   ) : (
-                    <p className="text-xs sm:text-sm leading-loose pt-2 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                      {champDetail?.lore || activeChamp.blurb}
-                    </p>
+                    <>
+                      <p className="text-xs sm:text-sm font-semibold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                        {lang !== 'en' ? loreProfile.summaryAr : loreProfile.summaryEn}
+                      </p>
+                      {loadingDetail ? (
+                        <div className="py-3 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>{lang !== 'en' ? 'جاري تحميل القصة...' : 'Loading lore...'}</span>
+                        </div>
+                      ) : (
+                        <p className="text-xs sm:text-sm leading-loose pt-2 border-t" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                          {champDetail?.lore || activeChamp.blurb}
+                        </p>
+                      )}
+                    </>
                   )}
                 </div>
 

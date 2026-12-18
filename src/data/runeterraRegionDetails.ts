@@ -1,3 +1,5 @@
+import { DEMACIA_REGION_STORY_AR } from './demaciaLoreStories';
+
 /**
  * Hand-written, beginner-friendly region guides for the Lore page.
  * Facts follow Riot's official Universe region pages; the wording here is our
@@ -70,11 +72,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     map: { x: 33, y: 46 },
     taglineAr: 'مملكة الشرف والعدل... اللي بتخاف من السحر',
     taglineEn: 'A kingdom of honour and justice — that fears magic.',
-    summaryAr: `ديماسيا اتأسست بعد حروب الرون كملجأ للناس اللي عايزة تهرب من السحر. المدينة الكبرى اتبنت على حجر أبيض اسمه «بيتريكيت» (Petricite) بيمتص الطاقة السحرية، وده خلّى المملكة حصن منيع ضد أي ساحر. أهلها بيقدّسوا الشرف والعدل والواجب، وجيشهم من أقوى الجيوش في رونتيرا.
-
-بس فيه تناقض كبير جوا المملكة: هي بتتكلم عن العدل والحرية، وفي نفس الوقت بتراقب السحرة وبتجبرهم يخفوا حقيقتهم. لوكس من أشهر الأمثلة: بنت عائلة نبيلة وبتخفي إنها ساحرة. وبعد ما سيلاس هرب من السجن، بقى واضح إن القانون نفسه هو اللي بيولّد الخوف والغضب.
-
-الوضع الحالي: بعد موت الملك جارفان الثالث، ابنه الأمير جارفان الرابع لسه ما استلمش العرش رسميًا، والعائلات النبيلة مش متحمسة. مع صعود حركة الـ Mageseekers، المملكة واقفة على حافة صراع داخلي.`,
+    summaryAr: DEMACIA_REGION_STORY_AR,
     summaryEn:
       'Founded after the Rune Wars as a refuge from sorcery, Demacia is built on petricite, a white stone that dampens magic. It prizes justice, honour and duty, yet treats mages with suspicion. After King Jarvan III’s death, the succession of Prince Jarvan IV is unresolved and the kingdom is divided over its anti-magic laws.',
     facts: [

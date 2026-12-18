@@ -28,6 +28,7 @@ import { RUNETERRA_TIMELINE } from '../data/runeterraTimeline';
 import { RUNETERRA_WORLD, type WorldGalleryImage } from '../data/runeterraWorldData';
 import { RUNETERRA_REGION_COPY } from '../data/runeterraRegionCopy';
 import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
+import { DEMACIA_CHAMPION_STORIES } from '../data/demaciaLoreStories';
 import { CHAMPION_LORE_VIDEOS } from '../data/videoGuidesData';
 import type { DDragonChampionSummary } from '../services/riotApi';
 import { navigateRoute } from '../utils/navigation';
@@ -1009,7 +1010,17 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 {ar ? activeProfile.summaryAr : activeProfile.summaryEn}
               </p>
 
-              {CHAMPION_LORE_STORIES[activeChamp.id] ? (
+              {ar && DEMACIA_CHAMPION_STORIES[activeChamp.id] ? (
+                <article className="rounded-2xl border p-4 sm:p-5 space-y-4" style={{ borderColor: `${activeProfile.region.color}66`, backgroundColor: 'var(--bg-muted)' }}>
+                  <div className="pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h4 className="text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{DEMACIA_CHAMPION_STORIES[activeChamp.id].titleAr}</h4>
+                    <p className="text-xs font-bold mt-1" style={{ color: 'var(--brand-gold)' }}>{DEMACIA_CHAMPION_STORIES[activeChamp.id].epithetAr}</p>
+                  </div>
+                  {DEMACIA_CHAMPION_STORIES[activeChamp.id].paragraphsAr.map((paragraph, index) => (
+                    <p key={index} className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
+                  ))}
+                </article>
+              ) : CHAMPION_LORE_STORIES[activeChamp.id] ? (
                 <article className="rounded-2xl border p-4 sm:p-5 space-y-4" style={{ borderColor: `${activeProfile.region.color}66`, backgroundColor: 'var(--bg-muted)' }}>
                   <h4 className="text-base font-black flex items-center gap-2"><BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />{ar ? `حكاية ${activeChamp.name}` : `${activeChamp.name}’s story`}</h4>
                   {(['opening', 'turningPoint', 'present'] as const).map((part, index) => {
