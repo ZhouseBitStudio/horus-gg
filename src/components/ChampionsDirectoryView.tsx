@@ -793,7 +793,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
     setExpandedWildRiftSecondary(false);
   }, [activeChamp?.id, game, selectedBuildIdx]);
 
-  const accent = game === 'lol-pc' ? '#8f7139' : '#0284c7';
+  const accent = game === 'lol-pc' ? '#8c661c' : '#0284c7';
   // Readable text tone for headings/labels (accent itself is tuned for fills).
   const accentText = game === 'lol-pc' ? 'var(--game-lol-text)' : 'var(--game-wr-text)';
   const BackIcon = lang !== 'en' ? ArrowRight : ArrowLeft;
@@ -1513,7 +1513,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       { ar: 'الصحة', en: 'Health', v: champDetail.stats.hp, col: '#34d399' },
                       { ar: 'المانا', en: 'Mana', v: champDetail.stats.mp, col: '#60a5fa' },
                       { ar: 'الهجوم', en: 'AD', v: champDetail.stats.attackdamage, col: '#f87171' },
-                      { ar: 'الدرع', en: 'Armor', v: champDetail.stats.armor, col: '#fbbf24' },
+                      { ar: 'الدرع', en: 'Armor', v: champDetail.stats.armor, col: 'var(--amber-hover)' },
                       { ar: 'السرعة', en: 'Speed', v: champDetail.stats.movespeed, col: '#e2e8f0' },
                       { ar: 'المدى', en: 'Range', v: champDetail.stats.attackrange, col: '#c084fc' },
                     ].map((row) => (
@@ -1534,7 +1534,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       { ar: 'الصحة', en: 'Health', v: wildRiftChampionBaseStat.hp[0], col: '#34d399' },
                       { ar: 'المانا', en: 'Mana', v: wildRiftChampionBaseStat.mana?.[0] ?? '—', col: '#60a5fa' },
                       { ar: 'الهجوم', en: 'AD', v: wildRiftChampionBaseStat.ad[0], col: '#f87171' },
-                      { ar: 'الدرع', en: 'Armor', v: wildRiftChampionBaseStat.armor[0], col: '#fbbf24' },
+                      { ar: 'الدرع', en: 'Armor', v: wildRiftChampionBaseStat.armor[0], col: 'var(--amber-hover)' },
                       { ar: 'مقاومة السحر', en: 'MR', v: wildRiftChampionBaseStat.mr[0], col: '#c084fc' },
                       { ar: 'السرعة', en: 'Speed', v: wildRiftChampionBaseStat.ms, col: '#e2e8f0' },
                     ].map((row) => (
@@ -1595,7 +1595,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       { key: 'attack', ar: 'هجوم', en: 'Attack', color: '#f87171' },
                       { key: 'magic', ar: 'سحر', en: 'Magic', color: '#60a5fa' },
                       { key: 'defense', ar: 'دفاع', en: 'Defense', color: '#34d399' },
-                      { key: 'difficulty', ar: 'صعوبة', en: 'Difficulty', color: '#fbbf24' },
+                      { key: 'difficulty', ar: 'صعوبة', en: 'Difficulty', color: 'var(--amber-hover)' },
                     ].map((stat) => (
                       <div key={stat.key} className="min-w-0 rounded-xl px-3 py-2.5" style={{ backgroundColor: 'var(--bg-muted)' }}>
                         <div className="flex items-center justify-between gap-2 mb-2">

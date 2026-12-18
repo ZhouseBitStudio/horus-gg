@@ -29,6 +29,7 @@
   --on-brand: #090c11;
   /* Text-safe accents used on themed surfaces (light theme darkens them). */
   --amber-text: #f59e0b;
+  --amber-hover: #fbbf24;
   --gold-text: #cdae6e;
   --emerald-text: #34d399;
   --green-text: #4ade80;
@@ -112,6 +113,7 @@
   --on-live: #ffffff;
   --on-brand: #ffffff;
   --amber-text: #92400e;
+  --amber-hover: #b45309;
   --gold-text: #8a5000;
   --emerald-text: #047857;
   --green-text: #15803d;

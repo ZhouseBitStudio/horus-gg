@@ -13,8 +13,8 @@ export const HorusBrandLogo: React.FC<IconProps> = ({ className = 'w-8 h-8' }) =
         <stop offset="100%" stopColor="#0284c7" />
       </linearGradient>
       <linearGradient id="horusSolarGrad" x1="12" y1="10" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#fbbf24" />
-        <stop offset="100%" stopColor="#f59e0b" />
+        <stop offset="0%" stopColor="var(--amber-hover)" />
+        <stop offset="100%" stopColor="var(--amber-text)" />
       </linearGradient>
     </defs>
     {/* Octagonal Shield Base */}

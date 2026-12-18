@@ -1079,7 +1079,7 @@ export function App() {
                   e.preventDefault();
                   handleSelectSection('home');
                 }}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
               >
                 {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
               </a>
@@ -1143,7 +1143,7 @@ export function App() {
                     href="https://wa.me/201005130715"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#f59e0b] text-[#0b0e14] font-extrabold text-sm"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] text-[#0b0e14] font-extrabold text-sm"
                   >
                     {lang !== 'en' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
                   </a>
@@ -1233,7 +1233,7 @@ export function App() {
                     }}
                     className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
-                      backgroundColor: itemsGame === 'lol-pc' ? (theme === 'light' ? 'var(--game-lol)' : '#8f7139') : 'transparent',
+                      backgroundColor: itemsGame === 'lol-pc' ? (theme === 'light' ? 'var(--game-lol)' : '#8c661c') : 'transparent',
                       color: itemsGame === 'lol-pc' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
                     }}
                   >
@@ -1250,7 +1250,7 @@ export function App() {
               liveVersion={liveVersion}
               allItems={allItems}
               searchQuery={searchQuery}
-              accent={itemsGame === 'wild-rift' ? '#0284c7' : '#8f7139'}
+              accent={itemsGame === 'wild-rift' ? '#0284c7' : '#8c661c'}
               resetNonce={navResetNonce}
               initialItemKey={itemSlug}
               onNavigateItem={(slug) => {
@@ -1484,7 +1484,7 @@ export function App() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-              className="px-4 py-2 min-h-[38px] rounded-lg bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
+              className="px-4 py-2 min-h-[38px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
             >
               {lang !== 'en' ? 'ادعم المنصة' : 'Support HORUS GG'}
             </button>

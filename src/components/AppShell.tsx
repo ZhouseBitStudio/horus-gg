@@ -1096,7 +1096,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedPhone ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedPhone ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الرقم' : 'Copy'}</span>
@@ -1109,7 +1109,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               href={`https://wa.me/2${supportPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 min-h-[44px] rounded-lg bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>

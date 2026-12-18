@@ -394,7 +394,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                     <a
                       key={item.id}
                       href={item.href}
-                      className="riot-card p-3.5 min-h-[56px] flex items-center gap-3 text-start hover:border-[#f59e0b]/50 transition-colors"
+                      className="riot-card p-3.5 min-h-[56px] flex items-center gap-3 text-start hover:border-[var(--amber-text)]/50 transition-colors"
                     >
                       {item.image ? (
                         <img src={item.image} alt={item.title} className="w-10 h-10 rounded-lg object-cover shrink-0" />

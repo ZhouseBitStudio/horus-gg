@@ -1874,7 +1874,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     border: '1px solid rgba(245,158,11,0.32)',
                   }}
                 >
-                  <Trophy className="absolute -top-3 -end-3 w-20 h-20 pointer-events-none" style={{ color: '#f59e0b', opacity: 0.12 }} />
+                  <Trophy className="absolute -top-3 -end-3 w-20 h-20 pointer-events-none" style={{ color: 'var(--amber-text)', opacity: 0.12 }} />
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex min-h-7 items-center rounded-full px-2.5 text-[11px] font-black tabular-nums" style={{ color: 'var(--brand-gold)', backgroundColor: 'rgba(245,158,11,0.12)' }}>
                       {t.year}
@@ -2059,7 +2059,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 value={tournamentSort}
                 onChange={setTournamentSort}
                 label={lang !== 'en' ? 'ترتيب حسب:' : 'Sort by:'}
-                accent={streamersShowAll ? '#a67c28' : gameFilter === 'lol-pc' ? '#8f7139' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7'}
+                accent={streamersShowAll ? '#a67c28' : gameFilter === 'lol-pc' ? '#8c661c' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7'}
                 options={[
                   { value: 'newest', label: lang !== 'en' ? 'الأحدث' : 'Newest' },
                   { value: 'oldest', label: lang !== 'en' ? 'الأقدم' : 'Oldest' },
@@ -2072,7 +2072,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 value={streamerSort}
                 onChange={setStreamerSort}
                 label={lang !== 'en' ? 'ترتيب حسب:' : 'Sort by:'}
-                accent={streamersShowAll ? '#a67c28' : gameFilter === 'lol-pc' ? '#8f7139' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7'}
+                accent={streamersShowAll ? '#a67c28' : gameFilter === 'lol-pc' ? '#8c661c' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7'}
                 options={[
                   { value: 'az', label: lang !== 'en' ? 'أ - ي' : 'A - Z' },
                   { value: 'featured', label: lang !== 'en' ? 'الأشهر' : 'Popular' },
@@ -2091,7 +2091,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             onClick={() => setStreamersShowAll(true)}
             className="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
             style={{
-              backgroundColor: streamersShowAll ? '#f59e0b' : 'var(--bg-surface)',
+              backgroundColor: streamersShowAll ? 'var(--amber-text)' : 'var(--bg-surface)',
               color: streamersShowAll ? '#0b0e14' : 'var(--text-primary)',
             }}
           >
@@ -2110,7 +2110,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               style={{
                 backgroundColor: notifyEnabled ? 'rgba(245, 158, 11, 0.16)' : 'var(--bg-surface)',
                 color: notifyEnabled ? 'var(--amber-text)' : 'var(--text-secondary)',
-                borderColor: notifyEnabled ? '#f59e0b' : 'var(--border-subtle)',
+                borderColor: notifyEnabled ? 'var(--amber-text)' : 'var(--border-subtle)',
               }}
             >
               {notifyEnabled ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
@@ -2237,7 +2237,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         const activeGame: 'lol-pc' | 'valorant' | 'wild-rift' = gameFilter;
         const gameColor = streamersShowAll
           ? 'var(--brand-gold)'
-          : activeGame === 'lol-pc' ? '#8f7139' : activeGame === 'valorant' ? '#9b1c28' : '#0284c7';
+          : activeGame === 'lol-pc' ? '#8c661c' : activeGame === 'valorant' ? '#9b1c28' : '#0284c7';
 
         const matchingEditions = streamersShowAll
           ? filteredTournaments
@@ -2498,7 +2498,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       )}
                       <button
                         onClick={() => openTeamOrCreator(activeTournament.winner, crestUrlForTeam(activeTournament.winner) || activeTournament.winnerLogo)}
-                        className="px-4 py-2 rounded-full bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
+                        className="px-4 py-2 rounded-full bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
                       >
                         {lang !== 'en' ? 'صفحة الفريق ←' : 'Team Profile →'}
                       </button>
@@ -2893,7 +2893,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               if (ranked.length === 0) return null;
               const gameColor = streamersShowAll
                 ? 'var(--brand-gold)'
-                : gameFilter === 'lol-pc' ? '#8f7139' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7';
+                : gameFilter === 'lol-pc' ? '#8c661c' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7';
 
               return (
                 <div className="riot-panel overflow-hidden mt-6">
@@ -2960,7 +2960,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                                   setMainTab('tournaments');
                                   selectTournament(ed.id);
                                 }}
-                                className="px-2 py-0.5 min-h-[32px] inline-flex items-center rounded-md text-[10px] font-semibold border transition-colors hover:border-[#f59e0b]/50 cursor-pointer"
+                                className="px-2 py-0.5 min-h-[32px] inline-flex items-center rounded-md text-[10px] font-semibold border transition-colors hover:border-[var(--amber-text)]/50 cursor-pointer"
                                 style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                               >
                                 {(() => {
@@ -3160,7 +3160,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             key={t.id}
                             type="button"
                             onClick={() => setMatchSubTab(t.id)}
-                            className="min-h-[36px] px-3.5 rounded-full border text-xs font-bold cursor-pointer transition-colors hover:border-[#f59e0b]/60"
+                            className="min-h-[36px] px-3.5 rounded-full border text-xs font-bold cursor-pointer transition-colors hover:border-[var(--amber-text)]/60"
                             style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                           >
                             {t.label} ({t.count})
@@ -3355,7 +3355,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         href={calUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-full py-2.5 px-4 rounded-full border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[#f59e0b] transition-colors"
+                        className="w-full py-2.5 px-4 rounded-full border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 hover:border-[var(--amber-text)] transition-colors"
                         style={{ borderColor: 'var(--border-subtle)', color: 'var(--brand-gold)' }}
                       >
                         <Calendar className="w-4 h-4" />
@@ -3523,7 +3523,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     aria-pressed={isFavCreator}
                     className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
                   >
-                    <Heart className={`w-4 h-4 ${isFavCreator ? 'text-[var(--amber-text)] fill-[#f59e0b]' : 'text-slate-400'}`} />
+                    <Heart className={`w-4 h-4 ${isFavCreator ? 'text-[var(--amber-text)] fill-[var(--amber-text)]' : 'text-slate-400'}`} />
                   </button>
                 )}
               </div>
@@ -3544,7 +3544,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               key: 'lol-pc' as const,
               titleAr: 'صناع محتوى LoL PC',
               titleEn: 'League of Legends PC Creators',
-              color: '#8f7139',
+              color: '#8c661c',
               items: filteredCreators.filter((c) => c.games.includes('lol-pc') && (!liveOnly || isCreatorLive(c))),
             },
             {
@@ -3653,7 +3653,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   if (!res.ok) { if (res.reason === 'denied') setShowDeniedPopup(true); else if (res.messageAr || res.messageEn) setNotifyFeedback(lang !== 'en' ? (res.messageAr || '') : (res.messageEn || '')); }
                   setNotifyPromptCreator(null);
                 }}
-                className="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Bell className="w-4 h-4" />
                 <span>{lang !== 'en' ? 'أيوة، نبهني' : 'Yes, notify me'}</span>
@@ -3729,7 +3729,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     setShowDeniedPopup(false);
                   }
                 }}
-                className="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] cursor-pointer"
+                className="flex-1 px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-extrabold bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] cursor-pointer"
               >
                 {lang !== 'en' ? 'سمحت، فعّل الآن 🔔' : 'I Allowed, Activate 🔔'}
               </button>

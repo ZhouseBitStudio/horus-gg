@@ -357,7 +357,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     <a
                       key={s.id}
                       href={s.href}
-                      className="horus-btn-angled px-3 py-1.5 min-h-[36px] text-xs font-bold inline-flex items-center gap-1.5 bg-[#f59e0b]/15 text-[var(--amber-text)] hover:bg-[#f59e0b]/25"
+                      className="horus-btn-angled px-3 py-1.5 min-h-[36px] text-xs font-bold inline-flex items-center gap-1.5 bg-[var(--amber-text)]/15 text-[var(--amber-text)] hover:bg-[var(--amber-text)]/25"
                     >
                       <span>{s.title}</span>
                     </a>
@@ -365,7 +365,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   {onSubmitSearch && (
                     <button
                       type="submit"
-                      className="horus-btn-chamfer px-4 py-1.5 min-h-[36px] text-xs font-extrabold bg-[#f59e0b] text-[#0b0e14] cursor-pointer"
+                      className="horus-btn-chamfer px-4 py-1.5 min-h-[36px] text-xs font-extrabold bg-[var(--amber-text)] text-[#0b0e14] cursor-pointer"
                     >
                       {lang !== 'en' ? 'عرض كل النتائج' : 'All Results'}
                     </button>
@@ -416,7 +416,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   onClick={() => onNavigate('matches')}
                   className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#f59e0b]" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--amber-text)]" />
                   <span style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'قادمة' : 'Upcoming'}
                   </span>
@@ -476,7 +476,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         <section className="space-y-3" aria-label={lang !== 'en' ? 'المباريات المباشرة والقادمة' : 'Live and upcoming matches'}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
+              <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[var(--amber-text)]'}`} />
               {spotlightMode === 'live'
                 ? t3(lang, 'مباريات مباشرة الآن', 'ماتشات شغالة دلوقتي', 'Live right now')
                 : spotlightMode === 'results'
@@ -1234,7 +1234,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 className="horus-btn-chamfer w-full py-2.5 px-4 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2"
-                style={{ backgroundColor: '#f59e0b', color: '#0b0e14' }}
+                style={{ backgroundColor: 'var(--amber-text)', color: '#0b0e14' }}
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>{lang !== 'en' ? 'صفحة المباراة الرسمية' : 'Official Match Page'}</span>

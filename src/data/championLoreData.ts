@@ -53,7 +53,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
     imageUrl: '/lore/regions/piltover-hero.webp',
     nameAr: 'بيلتوفر (Piltover)',
     nameEn: 'Piltover',
-    color: '#fbbf24',
+    color: 'var(--amber-hover)',
     descAr: 'مدينة التقدم والاختراعات وتقنية الـ Hextech.',
     descEn: 'The City of Progress powered by Hextech innovation.',
   },
