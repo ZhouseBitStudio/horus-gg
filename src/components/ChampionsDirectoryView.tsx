@@ -768,6 +768,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   // Readable text tone for headings/labels (accent itself is tuned for fills).
   const accentText = game === 'lol-pc' ? 'var(--game-lol-text)' : 'var(--game-wr-text)';
   const BackIcon = lang !== 'en' ? ArrowRight : ArrowLeft;
+  const activeChampionLoreProfile = activeChamp
+    ? getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name)
+    : null;
 
   // Restore active champion from hash once allChampions loads
   useEffect(() => {
@@ -1514,6 +1517,34 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           {/* TAB 1: ABILITIES, BUILDS & MATCHUPS */}
           {champViewTab === 'kit' && (
             <>
+              {activeChampionLoreProfile && (
+                <section className="riot-panel p-4 sm:p-5 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-4 items-center">
+                  <div className="space-y-2">
+                    <div className="text-[10px] font-black" style={{ color: accentText }}>{lang !== 'en' ? 'هوية البطل' : 'Champion profile'}</div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-black border" style={{ borderColor: `${activeChampionLoreProfile.region.color}66`, color: activeChampionLoreProfile.region.color, backgroundColor: `${activeChampionLoreProfile.region.color}12` }}>
+                        {lang !== 'en' ? activeChampionLoreProfile.region.nameAr : activeChampionLoreProfile.region.nameEn}
+                      </span>
+                      <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                        {lang !== 'en' ? activeChampionLoreProfile.primaryRoleAr : activeChampionLoreProfile.primaryRoleEn}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                    {[
+                      { key: 'attack', ar: 'هجوم', en: 'Attack', color: '#f87171' },
+                      { key: 'magic', ar: 'سحر', en: 'Magic', color: '#60a5fa' },
+                      { key: 'defense', ar: 'دفاع', en: 'Defense', color: '#34d399' },
+                      { key: 'difficulty', ar: 'صعوبة', en: 'Difficulty', color: '#fbbf24' },
+                    ].map((stat) => (
+                      <div key={stat.key} className="min-w-12 text-center rounded-xl px-2.5 py-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
+                        <div className="text-[9px] font-bold" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? stat.ar : stat.en}</div>
+                        <div className="text-sm font-black tabular-nums" style={{ color: stat.color }}>{activeChamp.info[stat.key as keyof typeof activeChamp.info]}/10</div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left 7 Cols: Interactive Abilities + Combos right beneath */}
                 <div className="lg:col-span-7 space-y-6">
@@ -2848,18 +2879,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                     {lang !== 'en' ? `شرح مهارات ${activeChamp.name}` : `${activeChamp.name} Ability Guides`}
                   </h2>
-                  {(game === 'wild-rift' || !CHAMPION_VIDEOS[activeChamp.id]) && (
-                    <a
-                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${activeChamp.name} ${game === 'wild-rift' ? 'وايلد ريفت' : 'ليج اوف ليجيندز'}`)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-2 min-h-10 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
-                      style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                    >
-                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                      {lang !== 'en' ? 'ابحث عن شرح فيديو' : 'Search video guides'}
-                    </a>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { label: lang !== 'en' ? 'بحث عن شرح عربي' : 'Search Arabic guides', query: `شرح ${activeChamp.name} ${game === 'wild-rift' ? 'وايلد ريفت' : 'ليج اوف ليجيندز'}` },
+                      { label: lang !== 'en' ? 'بحث عن شرح إنجليزي' : 'Search English guides', query: `${activeChamp.name} ${game === 'wild-rift' ? 'Wild Rift' : 'League of Legends'} champion guide` },
+                    ].map((search) => (
+                      <a key={search.label} href={`https://www.youtube.com/results?search_query=${encodeURIComponent(search.query)}`} target="_blank" rel="noreferrer" className="px-3.5 py-2 min-h-10 rounded-full text-xs font-bold inline-flex items-center gap-1.5" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>
+                        <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />{search.label}
+                      </a>
+                    ))}
+                  </div>
                 </div>
                 {game !== 'wild-rift' && CHAMPION_VIDEOS[activeChamp.id] && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -3009,28 +3038,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   {lang !== 'en' ? 'استكشف العالم' : 'Explore the world'}
                 </button>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${activeChamp.name} ليج اوف ليجيندز`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
-                    style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                  >
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang !== 'en' ? `بحث: قصة ${activeChamp.name} بالعربي` : 'Search Arabic Lore'}</span>
-                  </a>
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${activeChamp.id} lore story league of legends`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
-                    style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                  >
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>{lang !== 'en' ? `بحث: ${activeChamp.id} Lore EN` : `Search ${activeChamp.id} Lore EN`}</span>
-                  </a>
-                </div>
               </section>
 
             </div>

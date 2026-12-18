@@ -28,7 +28,6 @@ import { RUNETERRA_WORLD, type WorldGalleryImage } from '../data/runeterraWorldD
 import { RUNETERRA_REGION_COPY } from '../data/runeterraRegionCopy';
 import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
 import { getArchiveChampionStories, getArchiveChampionStory, loreNamesMatch, normalizeLoreName, RUNETERRA_ARCHIVE_REGIONS } from '../data/runeterraArchive';
-import { CHAMPION_LORE_VIDEOS } from '../data/videoGuidesData';
 import type { DDragonChampionSummary } from '../services/riotApi';
 import { navigateRoute } from '../utils/navigation';
 import type { Lang } from '../types';
@@ -166,7 +165,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   const activeProfile = activeChamp
     ? getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name)
     : null;
-  const activeVideos = activeChamp ? CHAMPION_LORE_VIDEOS[activeChamp.id] || [] : [];
   const activeArchiveStory = activeChamp ? getArchiveChampionStory(activeChamp.id, activeChamp.name) : undefined;
   const archiveStoriesForSearch = useMemo(() => {
     const query = normalizeLoreName(storyQuery.trim());
@@ -835,9 +833,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 <LoreImage src={getChampIcon(activeChamp.id)} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 object-cover shrink-0" style={{ borderColor: `${activeProfile.region.color}cc` }} fallback={activeChamp.name.slice(0, 1)} />
                 <div className="min-w-0">
                   <h3 className="text-2xl sm:text-3xl font-black leading-tight">{activeChamp.name}</h3>
-                  <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                    {ar ? activeProfile.primaryRoleAr : activeProfile.primaryRoleEn}
-                  </div>
                 </div>
               </div>
             </div>
@@ -873,13 +868,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     );
                   })}
                 </article>
-              ) : (
-                <article className="rounded-2xl border p-4 sm:p-5 space-y-2" style={{ borderColor: `${activeProfile.region.color}66`, backgroundColor: 'var(--bg-muted)' }}>
-                  <h4 className="text-base font-black flex items-center gap-2"><BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />{ar ? `حكاية ${activeChamp.name} في ${shortRegionName(activeProfile.region.nameAr)}` : `${activeChamp.name} in ${activeProfile.region.nameEn}`}</h4>
-                  <p className="text-sm leading-8 whitespace-pre-line" style={{ color: 'var(--text-primary)' }}>{ar ? RUNETERRA_REGION_DETAILS[activeProfile.region.id]?.summaryAr : RUNETERRA_REGION_DETAILS[activeProfile.region.id]?.summaryEn}</p>
-                  <p className="text-xs leading-7" style={{ color: 'var(--text-secondary)' }}>{ar ? 'الملخص يعرّف بالبطل، والسياق هنا يشرح الصراع الأكبر في موطنه. اختار حليفًا أو خصمًا عشان تتبع خيطًا تانيًا.' : 'The profile introduces the champion; this context explains the wider conflict in their home. Choose an ally or rival to follow another thread.'}</p>
-                </article>
-              )}
+              ) : null}
 
               {activeProfile.allies.length > 0 && (
                 <div className="space-y-1.5">
@@ -920,29 +909,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                         <LoreImage src={getChampIcon(id)} alt="" className="w-5 h-5 rounded-full object-cover" fallback={champName(id).slice(0, 1)} />
                         {champName(id)}
                       </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeVideos.length > 0 && (
-                <div className="space-y-1.5">
-                  <div className="text-[10px] font-black" style={{ color: 'var(--brand-gold)' }}>
-                    {ar ? 'فيديوهات القصة' : 'Lore videos'}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeVideos.slice(0, 4).map((v, i) => (
-                      <a
-                        key={v.videoId}
-                        href={v.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border"
-                        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                      >
-                        <Play className="w-3 h-3" style={{ color: 'var(--brand-gold)' }} />
-                        {ar ? `فيديو ${i + 1}` : `Lore clip ${i + 1}`}
-                      </a>
                     ))}
                   </div>
                 </div>

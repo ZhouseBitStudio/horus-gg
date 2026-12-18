@@ -306,9 +306,9 @@ export function getChampionLoreProfile(champId: string, tags: string[], champNam
     rivals: conn?.rivals || fallbackAllies.slice(2, 3),
     summaryAr:
       conn?.summaryAr ||
-      `${champName} أحد أبطال ${region.nameAr}؛ يعتمد في أسلوب قتاله على دور ${primaryRoleAr} ضمن صراعات رونتيرا.`,
+      `${champName} شخصية لها أثر في حكايات رونتيرا، وتتشابك قراراته مع مصائر أبطال وأحداث كثيرة.`,
     summaryEn:
       conn?.summaryEn ||
-      `${champName} hails from ${region.nameEn}, fighting as a ${primaryRoleEn} across the conflicts of Runeterra.`,
+      `${champName} is part of Runeterra’s stories, where their choices cross the paths of many champions and events.`,
   };
 }
