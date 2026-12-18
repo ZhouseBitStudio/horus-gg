@@ -3617,13 +3617,41 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
                   {/* Runes, Spells & Skill Order */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
                         {lang !== 'en' ? 'الرونز الأساسية:' : 'Primary Runes:'}
                       </div>
-                      <div className="text-xs font-black text-[#0284c7]">{lang !== 'en' ? getRuneNameAr(selectedBuildCard.runes.keystone) : selectedBuildCard.runes.keystone}</div>
-                      <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                        {selectedBuildCard.runes.primaryRunes.join(' • ')}
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {[selectedBuildCard.runes.keystone, ...selectedBuildCard.runes.primaryRunes].map((runeName, idx) => {
+                          const icon = getRuneIcon(runeName);
+                          const label = lang !== 'en' ? getRuneNameAr(runeName) : runeName;
+                          return (
+                            <span
+                              key={`${runeName}-${idx}`}
+                              title={label}
+                              className="inline-flex items-center gap-1.5 rounded-lg border"
+                              style={{
+                                padding: idx === 0 ? '6px 8px' : '4px 6px',
+                                borderColor: idx === 0 ? 'rgba(205,174,110,0.55)' : 'var(--border-subtle)',
+                                backgroundColor: 'var(--bg-surface)',
+                              }}
+                            >
+                              {icon ? (
+                                <img
+                                  loading="lazy"
+                                  decoding="async"
+                                  src={icon}
+                                  alt=""
+                                  className={idx === 0 ? 'w-6 h-6' : 'w-5 h-5'}
+                                  style={{ borderRadius: 6 }}
+                                />
+                              ) : null}
+                              <span className={`font-bold ${idx === 0 ? 'text-[11px]' : 'text-[10px]'}`} style={{ color: 'var(--text-primary)' }}>
+                                {label}
+                              </span>
+                            </span>
+                          );
+                        })}
                       </div>
                     </div>
                     <div className="space-y-1.5">
