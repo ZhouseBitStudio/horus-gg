@@ -24,7 +24,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { getChampIcon, getItemIcon, getSpellIcon } from '../data/cdn';
-import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups } from '../data/championStatsData';
+import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups, getLiveChampionData } from '../data/championStatsData';
 import {
   CHAMPION_HISTORY_META,
   PATCH_TIMELINE,
@@ -1339,6 +1339,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
     const activeAbility = abilitiesList[selectedAbilityIdx] || abilitiesList[0];
     const champStat = game === 'wild-rift' ? liveStatsMap[activeChamp.id] : undefined;
+    const pcChampionStat = game === 'lol-pc' ? getLiveChampionData(activeChamp.id, 'lol-pc') : undefined;
     const matchups = getChampionMatchups(activeChamp.id, activeChamp.tags, game, liveStatsMap);
     const allyTips = champDetail?.allytips?.length ? champDetail.allytips : getFallbackTips(activeChamp, lang).allytips;
     // Our own simple Arabic bullets come first; Riot's tips (localized) are the
@@ -1459,9 +1460,23 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               )}
 
-              {/* Base stats come from the LoL PC data file; Wild Rift has its
-                  own numbers, so never show the PC values on a Wild Rift page. */}
-              {champDetail && game !== 'wild-rift' && (
+              {pcChampionStat?.winRate != null && (
+                <div className="w-full sm:w-auto grid grid-cols-2 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
+                  <div className="min-w-0">
+                    <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز — PC' : 'Win Rate — PC'}</div>
+                    <div className={`text-sm sm:text-base font-black tabular-nums ${pcChampionStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>{pcChampionStat.winRate.toFixed(1)}%</div>
+                  </div>
+                  <div className="border-s border-white/10 px-1.5 min-w-0">
+                    <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'التصنيف' : 'Tier'}</div>
+                    <div className="text-sm sm:text-base font-black tabular-nums text-white">{pcChampionStat.tier || '—'}</div>
+                  </div>
+                </div>
+              )}
+
+              {/* Raw base stats are LoL PC values. Keep them labeled and avoid
+                  presenting them as Wild Rift stats; both games get their own
+                  win-rate panel above. */}
+              {champDetail && game === 'lol-pc' && (
                 <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
                     {[
@@ -2974,6 +2989,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </>
                   )}
                 </div>
+
+                {loreProfile.relationshipsAr && (
+                  <article className="rounded-xl p-4 border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? 'روابطه في الحكاية' : 'Story relationships'}</h3>
+                    <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? loreProfile.relationshipsAr : loreProfile.relationshipsEn}</p>
+                    {(loreProfile.allies.length > 0 || loreProfile.rivals.length > 0) && <div className="flex flex-wrap gap-2">{[...new Set([...loreProfile.allies, ...loreProfile.rivals])].map((cid) => <button key={cid} type="button" onClick={() => openChampById(cid)} className="px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>{formatChampionId(cid)}</button>)}</div>}
+                  </article>
+                )}
 
                 {(CHAMPION_LORE_VIDEOS[activeChamp.id] || []).length > 0 && (
                   <div className="pt-4 border-t grid grid-cols-1 md:grid-cols-2 gap-5" style={{ borderColor: 'var(--border-subtle)' }}>

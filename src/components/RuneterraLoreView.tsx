@@ -866,6 +866,18 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 </article>
               ) : null}
 
+              {activeProfile.relationshipsAr && (
+                <article className="rounded-2xl border p-4 sm:p-5 space-y-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                  <h4 className="text-sm font-black" style={{ color: 'var(--brand-gold)' }}>{ar ? 'روابطه في الحكاية' : 'Story relationships'}</h4>
+                  <p className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{ar ? activeProfile.relationshipsAr : activeProfile.relationshipsEn}</p>
+                  {[...new Set([...activeProfile.allies, ...activeProfile.rivals])].length > 0 && <div className="flex flex-wrap gap-2">{[...new Set([...activeProfile.allies, ...activeProfile.rivals])].map((id) => {
+                    const linkedChampion = allChampions.find((champion) => champion.id.toLowerCase() === id.toLowerCase());
+                    if (!linkedChampion) return null;
+                    return <button key={id} type="button" onClick={() => openChampionStory(linkedChampion.id)} className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}><LoreImage src={getChampIcon(linkedChampion.id)} alt="" className="w-5 h-5 rounded-full object-cover" fallback={linkedChampion.name.slice(0, 1)} />{linkedChampion.name}</button>;
+                  })}</div>}
+                </article>
+              )}
+
               <div className="flex flex-wrap gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                 <button
                   type="button"
