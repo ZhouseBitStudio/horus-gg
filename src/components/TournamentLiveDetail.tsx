@@ -49,7 +49,7 @@ function MatchRow({ match, gameColor }: { match: LiveMatchRow; gameColor: string
   // Each score sits in its own element so it stays beside its own team under RTL:
   // DOM order team1, score1, dash, score2, team2 flips to team1 on the right.
   return (
-    <div className="px-4 py-2 min-h-[40px] flex items-center gap-2">
+    <div className="px-4 py-2.5 min-h-[44px] flex items-center gap-2">
       <div className="flex-1 min-w-0 text-end">
         <bdi
           dir="ltr"
@@ -76,7 +76,7 @@ function MatchRow({ match, gameColor }: { match: LiveMatchRow; gameColor: string
           </span>
         )}
         {match.date && (
-          <div className="text-[10px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+          <div className="text-[11px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
             <bdi dir="ltr">{match.date}</bdi>
           </div>
         )}
@@ -94,20 +94,25 @@ function MatchRow({ match, gameColor }: { match: LiveMatchRow; gameColor: string
   );
 }
 
-function StandingsRows({ rows, gameColor }: { rows: LiveStandingRow[]; gameColor: string }) {
+function StandingsRows({ rows, gameColor, lang }: { rows: LiveStandingRow[]; gameColor: string; lang: Lang }) {
   return (
     <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div className="px-4 py-2 grid grid-cols-[28px_1fr_56px] items-center gap-2 text-[11px] font-bold" style={{ color: 'var(--text-secondary)', backgroundColor: 'var(--bg-elevated)' }}>
+        <span>#</span>
+        <span>{lang !== 'en' ? 'الفريق' : 'Team'}</span>
+        <span className="text-end">{lang !== 'en' ? 'فوز–خسارة' : 'W–L'}</span>
+      </div>
       {rows.map((row) => (
         <div
           key={`${row.rank}-${row.name}`}
-          className="px-4 py-1.5 grid grid-cols-[24px_1fr_52px] items-center gap-2"
+          className="px-4 py-2 min-h-[40px] grid grid-cols-[28px_1fr_56px] items-center gap-2"
         >
           <span className="text-[11px] font-bold tabular-nums" style={{ color: row.rank === 1 ? gameColor : 'var(--text-secondary)' }}>
             {row.rank}
           </span>
           <span className="flex items-center gap-2 min-w-0">
             {row.logo && (
-              <img src={row.logo} alt="" loading="lazy" decoding="async" className="w-4 h-4 rounded object-cover shrink-0" />
+              <img src={row.logo} alt="" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.display = 'none'; }} className="w-5 h-5 rounded-sm object-contain shrink-0" />
             )}
             <bdi dir="ltr" className="text-xs font-semibold truncate">
               {row.name}
@@ -209,18 +214,34 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
   const region = feedItem?.region && feedItem.region !== 'un' ? feedItem.region : detail?.region;
   const startDate = detail?.startDate;
   const endDate = detail?.endDate;
-  const dateLabel = startDate && endDate ? `${startDate} → ${endDate}` : startDate || feedItem?.dates;
+  const fmtDate = (value?: string) => {
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    return new Intl.DateTimeFormat(lang !== 'en' ? 'ar-EG-u-nu-latn' : 'en-GB', {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+    }).format(new Date(`${value}T12:00:00Z`));
+  };
+  const dateLabel = startDate && endDate ? `${fmtDate(startDate)} – ${fmtDate(endDate)}` : fmtDate(startDate) || feedItem?.dates;
   const teamCount = detail?.teamCount || curatedTeamCount || 0;
   const sourceUrl = detail?.sourceUrl || feedItem?.url;
   const sourceLabel = detail?.sourceLabel || (descriptor.source === 'lolesports' ? 'Riot Esports' : 'VLR.gg');
+  // A feed can keep calling an edition "upcoming" after its end date. The
+  // dates win: past the end, it is finished whatever the feed says.
+  const todayCairo = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  const feedStatus = feedItem?.status && endDate && endDate < todayCairo && feedItem.status !== 'completed'
+    ? 'completed'
+    : feedItem?.status;
 
   if (status === 'idle') return null;
 
   if (status === 'loading') {
     return (
-      <div className="text-[11px] flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
-        <Radio className="w-3.5 h-3.5" />
-        <span>{lang !== 'en' ? 'جارٍ التحميل من المصدر...' : 'Loading from the source...'}</span>
+      <div className="space-y-2" role="status" aria-label={lang !== 'en' ? 'جارٍ تحميل الترتيب والنتائج' : 'Loading standings and results'}>
+        <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+          {lang !== 'en' ? 'بنحمّل الترتيب والنتائج من المصدر…' : 'Loading standings and results from the source…'}
+        </p>
+        {[0, 1, 2, 3].map((row) => (
+          <div key={row} className="h-10 rounded-md border" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-elevated)' }} aria-hidden />
+        ))}
       </div>
     );
   }
@@ -228,10 +249,10 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
   if (status === 'empty' || !detail) {
     if (liveDetailEndpointMissing()) return null;
     return (
-      <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+      <div className="rounded-md border px-4 py-3 text-[13px] leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
         {lang !== 'en'
-          ? 'المصدر الحي مش راجع بيانات للنسخة دي دلوقتي، فالمعروض تحت من الداتا الموثقة.'
-          : 'The live source returned nothing for this edition right now, so the curated data below stands.'}
+          ? 'المصدر مش راجع ترتيب ولا نتائج للنسخة دي دلوقتي. اللي تحت هو المسجل عندنا وموثق، وهنحدّثه أول ما المصدر يرد.'
+          : 'The source returned no standings or results for this edition right now. What follows is our verified record, and it updates as soon as the source responds.'}
       </div>
     );
   }
@@ -239,19 +260,19 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-extrabold flex items-center gap-1.5" style={{ color: gameColor }}>
+        <div className="text-xs font-semibold flex items-center gap-1.5" style={{ color: gameColor }}>
           <Radio className="w-3.5 h-3.5" />
           <span style={{ color: 'var(--text-secondary)' }}>{sourceLabel}</span>
-          {feedItem?.status && (
+          {feedStatus && (
             <span
-              className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+              className="hg-chip"
               style={{ backgroundColor: 'var(--bg-muted)', color: gameColor }}
             >
-              {feedItem.status === 'ongoing'
+              {feedStatus === 'ongoing'
                 ? lang !== 'en'
                   ? 'جارية'
                   : 'Ongoing'
-                : feedItem.status === 'upcoming'
+                : feedStatus === 'upcoming'
                   ? lang !== 'en'
                     ? 'قادمة'
                     : 'Upcoming'
@@ -266,10 +287,10 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
             href={sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-[11px] inline-flex items-center gap-1"
+            className="min-h-[40px] text-[11px] inline-flex items-center gap-1"
             style={{ color: 'var(--text-secondary)' }}
           >
-            <span>{lang !== 'en' ? 'المصدر' : 'Source'}</span>
+            <span>{lang !== 'en' ? 'شوف المصدر' : 'View source'}</span>
             <ExternalLink className="w-3 h-3" />
           </a>
         )}
@@ -286,43 +307,43 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {prize && (
-          <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
-            <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+          <div className="px-3 py-2.5 rounded-md border" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}>
+            <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en' ? 'مجموع الجوائز' : 'Prize pool'}
               {!prizeIsLive && <span> ({lang !== 'en' ? 'موثّق' : 'curated'})</span>}
             </div>
-            <div className="text-xs font-black text-amber-400 mt-0.5">
+            <div className="text-xs font-bold mt-0.5 tabular-nums" style={{ color: 'var(--brand-gold)' }}>
               <bdi dir="ltr">{prize}</bdi>
             </div>
           </div>
         )}
         {teamCount > 0 && (
-          <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
-            <div className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
+          <div className="px-3 py-2.5 rounded-md border" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}>
+            <div className="text-[11px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
               <Users className="w-3 h-3" />
               <span>{lang !== 'en' ? 'الفرق' : 'Teams'}</span>
             </div>
-            <div className="text-xs font-black mt-0.5 tabular-nums">{teamCount}</div>
+            <div className="text-xs font-bold mt-0.5 tabular-nums">{teamCount}</div>
           </div>
         )}
         {region && (
-          <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
-            <div className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
+          <div className="px-3 py-2.5 rounded-md border" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}>
+            <div className="text-[11px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
               <Globe2 className="w-3 h-3" />
               <span>{lang !== 'en' ? 'المنطقة' : 'Region'}</span>
             </div>
-            <div className="text-xs font-black mt-0.5 uppercase">
+            <div className="text-xs font-bold mt-0.5">
               {lang !== 'en' ? <span>{regionAr(region)}</span> : <bdi dir="ltr">{region}</bdi>}
             </div>
           </div>
         )}
         {dateLabel && (
-          <div className="px-3 py-2 rounded-xl" style={{ backgroundColor: 'var(--bg-muted)' }}>
-            <div className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
+          <div className="px-3 py-2.5 rounded-md border" style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-subtle)' }}>
+            <div className="text-[11px] font-bold flex items-center gap-1" style={{ color: 'var(--text-secondary)' }}>
               <Calendar className="w-3 h-3" />
               <span>{lang !== 'en' ? 'التواريخ' : 'Dates'}</span>
             </div>
-            <div className="text-xs font-black mt-0.5 tabular-nums whitespace-nowrap">
+            <div className="text-xs font-bold mt-0.5 tabular-nums leading-snug">
               <bdi dir="ltr">{dateLabel}</bdi>
             </div>
           </div>
@@ -331,7 +352,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
 
       {stages.map((stage) => (
         <div key={stage.name || 'stage'} className="space-y-2">
-          <div className="text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
+          <div className="text-[11px] font-semibold uppercase flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
             <Trophy className="w-3 h-3" />
             <bdi dir="ltr">{stage.name || '—'}</bdi>
           </div>
@@ -340,7 +361,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
             const shown = section.matches.slice(0, MAX_MATCH_ROWS);
             const hidden = section.matches.length - shown.length;
             return (
-              <div key={`${stage.name}-${section.name}`} className="riot-panel overflow-hidden">
+              <div key={`${stage.name}-${section.name}`} className="hg-card overflow-hidden">
                 <div
                   className="px-4 py-2 text-[11px] font-bold flex items-center justify-between gap-2 border-b"
                   style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
@@ -360,7 +381,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
                     )}
                   </span>
                 </div>
-                {section.standings.length > 0 && <StandingsRows rows={section.standings} gameColor={gameColor} />}
+                {section.standings.length > 0 && <StandingsRows rows={section.standings} gameColor={gameColor} lang={lang} />}
                 {shown.length > 0 && (
                   <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                     {shown.map((match) => (
@@ -369,7 +390,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
                   </div>
                 )}
                 {hidden > 0 && (
-                  <div className="px-4 py-2 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+                  <div className="px-4 py-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? `+${hidden} مباراة كمان في المصدر` : `+${hidden} more matches at the source`}
                   </div>
                 )}
@@ -381,18 +402,17 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
 
       {!hasStandings && detail.teams.length > 0 && (
         <div className="space-y-1.5">
-          <div className="text-[11px] font-extrabold" style={{ color: 'var(--text-secondary)' }}>
+          <div className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en' ? 'الفرق المشاركة' : 'Participating teams'}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {detail.teams.map((team) => (
               <span
                 key={team.name}
-                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[11px] font-semibold"
-                style={{ backgroundColor: 'var(--bg-muted)' }}
-              >
+                className="hg-chip"
+                >
                 {team.logo && (
-                  <img src={team.logo} alt="" loading="lazy" decoding="async" className="w-4 h-4 rounded object-cover" />
+                  <img src={team.logo} alt="" loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.display = 'none'; }} className="w-5 h-5 rounded-sm object-contain" />
                 )}
                 <bdi dir="ltr">{team.name}</bdi>
               </span>

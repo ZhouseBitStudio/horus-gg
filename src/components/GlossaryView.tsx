@@ -43,7 +43,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div
-          className="flex flex-1 items-center gap-2 rounded-lg border px-3 py-2"
+          className="flex flex-1 items-center gap-2 rounded-md border px-3 min-h-[48px]"
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
         >
           <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
@@ -60,7 +60,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
               type="button"
               onClick={() => setQuery('')}
               aria-label={ar ? 'مسح البحث' : 'Clear search'}
-              className="shrink-0 cursor-pointer"
+              className="shrink-0 cursor-pointer min-w-[40px] min-h-[40px] grid place-items-center -me-2"
               style={{ color: 'var(--text-secondary)' }}
             >
               <X className="w-4 h-4" />
@@ -75,12 +75,8 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className="cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
-                style={{
-                  borderColor: active ? 'var(--accent-blue)' : 'var(--border-subtle)',
-                  color: active ? 'var(--accent-blue)' : 'var(--text-secondary)',
-                  backgroundColor: active ? 'rgba(56, 189, 248, 0.10)' : 'transparent',
-                }}
+                aria-pressed={active}
+                className="hg-chip min-h-[40px] px-3.5 text-[13px] cursor-pointer"
               >
                 {ar ? c.ar : c.en}
               </button>
@@ -90,16 +86,21 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
       </div>
 
       {grouped.length === 0 ? (
-        <p className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {ar ? 'مفيش مصطلح بالاسم ده. جرّب كلمة أقصر.' : 'No term matches that. Try a shorter word.'}
-        </p>
+        <div className="py-12 text-center space-y-3">
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {ar ? 'مفيش مصطلح بالاسم ده. جرّب كلمة أقصر أو امسح البحث وشوف الكل.' : 'No term matches that. Try a shorter word, or clear the search to see everything.'}
+          </p>
+          <button type="button" onClick={() => { setQuery(''); setCategory('all'); }} className="hg-btn-quiet cursor-pointer">
+            {ar ? 'عرض كل المصطلحات' : 'Show all terms'}
+          </button>
+        </div>
       ) : (
         grouped.map((group) => (
           <section key={group.id}>
             <div className="section-head">
               <h2 className="section-head__title">{ar ? group.ar : group.en}</h2>
             </div>
-            <div className="divide-y rounded-lg border" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="hg-card divide-y overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
               {group.terms.map((t) => (
                 <article key={t.id} id={t.id} className="px-4 py-4 sm:px-5">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -129,8 +130,8 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
 
       <p className="text-[12px]" style={{ color: 'var(--text-secondary)' }}>
         {ar
-          ? `${GLOSSARY.length} مصطلح. لو فيه كلمة شفتها ومش موجودة، ابعتلنا وهي هتتضاف.`
-          : `${GLOSSARY.length} terms. If you meet a word that is not here, send it in and it gets added.`}
+          ? `${GLOSSARY.length} مصطلح مشروح بالعربي، والبحث بيشتغل بالعربي والإنجليزي.`
+          : `${GLOSSARY.length} terms explained, searchable in Arabic and English.`}
       </p>
     </div>
   );

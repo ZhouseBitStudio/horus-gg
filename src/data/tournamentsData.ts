@@ -472,10 +472,16 @@ const TOURNAMENTS_DATA_BASE: TournamentRecord[] = [
     winner: 'Nova Esports',
     runnerUp: 'J Team',
     score: '4 - 0',
-    notesAr: 'تُوّج Nova Esports بأول لقب عالمي في تاريخ Wild Rift بعد الفوز على J Team.',
+    notesAr: 'تُوّج Nova Esports بأول لقب عالمي في تاريخ Wild Rift بعد الفوز على J Team بنتيجة 4-0، وحصلت التشكيلة على سكنات Nova الخاصة.',
     notesEn: 'Nova Esports won the inaugural Wild Rift world championship, defeating J Team 4–0.',
-    roster: [],
-    participatingTeams: ['Nova Esports', 'J Team'],
+    roster: [
+      { ign: 'Y1ze', realName: 'Zhou Yang', role: 'Baron (Top)', country: '🇨🇳' },
+      { ign: 'Long', realName: 'An Xulong', role: 'Jungle', country: '🇨🇳' },
+      { ign: 'Nian', realName: 'Zeng Ronggui', role: 'Mid', country: '🇨🇳' },
+      { ign: 'Remaker', realName: 'Ma Zhengyue', role: 'Dragon (Bot)', country: '🇨🇳', mvp: true },
+      { ign: 'Yami', realName: 'Zeng Qing', role: 'Support', country: '🇨🇳' },
+    ],
+    participatingTeams: ['Nova Esports', 'J Team', 'FPX', 'KT Rolster', 'Team Queso', 'Flash Wolves'],
     officialSourceUrl: 'https://wildrift.leagueoflegends.com/en-us/news/esports/nova-esports-have-been-crowned-the-first-wild-rift-world-champions/',
     sourceLabel: 'Riot Games',
   },
@@ -956,34 +962,23 @@ const TOURNAMENTS_DATA_BASE: TournamentRecord[] = [
     ],
   },
   {
-    id: 'wr-icons-2022',
+    // Horizon Cup 2021 was previously folded into a combined record that
+    // duplicated the Icons 2022 result above. Only the facts that record
+    // itself stated are kept here; score and runner-up were not recorded.
+    id: 'wr-horizon-cup-2021',
     game: 'wild-rift',
     scope: 'global',
-    nameAr: 'بطولة العالم وايلد ريفت (Icons Global Championship & Horizon Cup)',
-    nameEn: 'Wild Rift Icons Global Championship & Horizon Cup',
-    year: '2021–2022',
+    nameAr: 'بطولة Horizon Cup 2021',
+    nameEn: 'Wild Rift Horizon Cup 2021',
+    year: '2021',
     location: 'Singapore',
-    prizePool: '$2,000,000',
-    teamsCount: 24,
-    winner: 'Nova Esports',
-    runnerUp: 'J Team',
-    score: '4 - 0',
-    notesAr: 'أول بطولتين عالميتين رسميتين لوايلد ريفت في سنغافورة؛ توج Nova Esports ببطولة Icons 2022 بنتيجة 4-0 أمام J Team، وحصلت التشكيلة على سكنات Nova الخاصة.',
-    notesEn: 'Nova Esports won Icons 2022 (4-0 vs J Team) in Singapore; Da Kun Gaming won Horizon Cup 2021.',
-    roster: [
-      { ign: 'Y1ze', realName: 'Zhou Yang', role: 'Baron (Top)', country: '🇨🇳' },
-      { ign: 'Long', realName: 'An Xulong', role: 'Jungle', country: '🇨🇳' },
-      { ign: 'Nian', realName: 'Zeng Ronggui', role: 'Mid', country: '🇨🇳' },
-      { ign: 'Remaker', realName: 'Ma Zhengyue', role: 'Dragon (Bot)', country: '🇨🇳', mvp: true },
-      { ign: 'Yami', realName: 'Zeng Qing', role: 'Support', country: '🇨🇳' },
-    ],
-    participatingTeams: ['Nova Esports', 'J Team', 'FPX', 'KT Rolster', 'Team Queso', 'Flash Wolves'],
-    officialSourceUrl: 'https://liquipedia.net/wildrift/Icons_Global_Championship/2022',
+    winner: 'Da Kun Gaming',
+    notesAr: 'فاز Da Kun Gaming ببطولة Horizon Cup 2021 في سنغافورة، أول بطولة عالمية رسمية لوايلد ريفت.',
+    notesEn: 'Da Kun Gaming won Horizon Cup 2021 in Singapore.',
+    roster: [],
+    participatingTeams: ['Da Kun Gaming'],
+    officialSourceUrl: 'https://liquipedia.net/wildrift/Horizon_Cup/2021',
     sourceLabel: 'Liquipedia',
-    broadcastChannels: [
-      { label: 'YouTube (@wildriftesports)', url: 'https://www.youtube.com/@wildriftesports' },
-      { label: 'Twitch (wildrift)', url: 'https://www.twitch.tv/wildrift' },
-    ],
   },
 
   // ================= LOL PC: MAJOR REGIONAL LEAGUES =================
@@ -1278,9 +1273,14 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
 export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENTS_DATA): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
+  const editionKeys = new Set<string>();
   for (const t of records) {
     if (ids.has(t.id)) errors.push(`${t.id}: duplicate tournament id`);
     ids.add(t.id);
+    if (t.editionKey) {
+      if (editionKeys.has(t.editionKey)) errors.push(`${t.id}: duplicate editionKey ${t.editionKey}`);
+      editionKeys.add(t.editionKey);
+    }
     if (t.windowStart && t.windowEnd && t.windowStart > t.windowEnd) {
       errors.push(`${t.id}: windowStart is after windowEnd`);
     }
@@ -1306,7 +1306,11 @@ export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENT
       if (winners.some((winner) => !championTeams.has(winner))) errors.push(`${t.id}: championTitleCounts does not cover every winner`);
     }
     if (t.matches && t.matches.length > 0) {
+      const matchKeys = new Set<string>();
       for (const m of t.matches) {
+        const matchKey = `${m.date}|${m.team1}|${m.team2}|${m.score1 ?? ''}|${m.score2 ?? ''}`;
+        if (matchKeys.has(matchKey)) errors.push(`${t.id}/${m.id}: duplicate match result`);
+        matchKeys.add(matchKey);
         if (!participants.has(normalizeTeam(m.team1))) {
           errors.push(`${t.id}/${m.id}: team1 "${m.team1}" is not in participatingTeams`);
         }
