@@ -440,9 +440,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
             >
               {tree.icon ? (
                 <img src={tree.icon} alt="" className="w-4 h-4 object-contain" />
-              ) : (
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: tree.color }} />
-              )}
+              ) : null}
               {ar ? tree.nameAr : tree.nameEn} ({count})
             </button>
           );
@@ -505,10 +503,9 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                   {group.slots.map((slot) => (
                     <div key={slot.labelEn} className="space-y-2">
                       <div
-                        className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider"
+                        className="text-[10px] font-black uppercase tracking-wider"
                         style={{ color: 'var(--text-secondary)' }}
                       >
-                        <span className="w-4 h-[2px] rounded-full shrink-0" style={{ backgroundColor: 'rgba(205,174,110,0.8)' }} />
                         {ar ? slot.labelAr : slot.labelEn}
                       </div>
                       {slot.items[0]?.isKeystone ? (
