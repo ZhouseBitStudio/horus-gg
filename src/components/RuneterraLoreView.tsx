@@ -168,7 +168,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     : null;
   const activeVideos = activeChamp ? CHAMPION_LORE_VIDEOS[activeChamp.id] || [] : [];
   const activeArchiveStory = activeChamp ? getArchiveChampionStory(activeChamp.id, activeChamp.name) : undefined;
-  const archiveStoriesForRegion = getArchiveChampionStories(activeRegion);
   const archiveStoriesForSearch = useMemo(() => {
     const query = normalizeLoreName(storyQuery.trim());
     if (query.length < 2) return [];
@@ -185,10 +184,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       return [id, ...display].some((value) => normalizeLoreName(value).includes(query));
     }).slice(0, 4);
   }, [storyQuery]);
-  const regionStoryChampions = useMemo(() => archiveStoriesForRegion.map((story) => {
-    return { story, champion: allChampions.find((champion) => loreNamesMatch(story.id, champion.id, champion.name)) };
-  }).filter((item): item is { story: (typeof archiveStoriesForRegion)[number]; champion: DDragonChampionSummary } => Boolean(item.champion)), [archiveStoriesForRegion, allChampions]);
-
   const champName = (id: string): string => {
     const found = allChampions.find((c) => c.id.toLowerCase() === id.toLowerCase());
     return found ? found.name : id;
@@ -577,8 +572,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     <Users className="w-3.5 h-3.5" style={{ color: region.color }} />
                     {!allChampions.length
                       ? (ar ? 'جارٍ تحميل الأبطال…' : 'Loading champions…')
-                      : (regionStoryChampions.length || regionChamps.length)
-                      ? champCountLabel(ar, regionStoryChampions.length || regionChamps.length)
+                      : regionChamps.length
+                      ? champCountLabel(ar, regionChamps.length)
                       : (ar ? 'بدون أبطال بعد' : 'No champions yet')}
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black text-white" style={{ backgroundColor: 'rgba(5,8,13,0.62)', border: '1px solid rgba(255,255,255,0.2)' }}>
@@ -661,20 +656,22 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           </div>
 
           {/* All region champions */}
-          {(regionStoryChampions.length > 0 || regionChamps.length > 0) && (
+          {regionChamps.length > 0 && (
             <article id="all-champions" className="riot-panel p-5 sm:p-6 space-y-4 scroll-mt-24">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <h3 className="text-lg sm:text-xl font-black flex items-center gap-2">
                   <Users className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
                   {ar ? `كل أبطال ${regionLabel(activeRegion)}` : `All champions of ${region.nameEn}`}
-                  <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>({regionStoryChampions.length || regionChamps.length})</span>
+                  <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>({regionChamps.length})</span>
                 </h3>
                 <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
                   {ar ? 'اختار أي بطل عشان تفتح حكايته كاملة هنا.' : 'Choose a champion to open their full story here.'}
                 </span>
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-2.5">
-                {(regionStoryChampions.length ? regionStoryChampions : regionChamps.map((champion) => ({ champion, story: undefined }))).map(({ champion: c, story }) => (
+                {regionChamps.map((c) => {
+                  const story = getArchiveChampionStory(c.id, c.name);
+                  return (
                   <button
                     key={c.id}
                     type="button"
@@ -692,7 +689,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                       {story ? story.titleAr : ar ? getChampionLoreProfile(c.id, c.tags || [], c.name).summaryAr : getChampionLoreProfile(c.id, c.tags || [], c.name).summaryEn}
                     </span>
                   </button>
-                ))}
+                  );
+                })}
               </div>
             </article>
           )}
