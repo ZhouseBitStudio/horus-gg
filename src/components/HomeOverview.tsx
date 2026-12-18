@@ -251,7 +251,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   return (
     <div className="pb-12 space-y-10 sm:space-y-12">
       {/* 1. Grand Cinematic Varus Hero */}
-      <section className="relative min-h-[300px] sm:min-h-[420px] flex items-end overflow-hidden">
+      <section className="relative min-h-[260px] sm:min-h-[360px] flex items-end overflow-hidden">
         <img
           loading="eager"
           decoding="async"
@@ -287,18 +287,25 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           }}
         />
 
-        <div className="relative z-10 page-wrap py-10 sm:py-14 space-y-5">
-          <div className={`space-y-1.5 max-w-2xl ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
-            <h1 dir="ltr" className="font-display text-3xl sm:text-5xl font-black tracking-wider uppercase leading-none text-white inline-flex items-baseline gap-2">
-              <span>HORUS</span>
-              <span style={{ color: 'var(--brand-gold)' }}>GG</span>
+        <div className="relative z-10 page-wrap py-8 sm:py-12 space-y-4">
+          <div className={`space-y-2 max-w-2xl ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
+            <div className="eyebrow-label" style={{ color: 'var(--brand-gold)' }}>
+              HORUS GG
+            </div>
+            <h1 className="font-display text-2xl sm:text-4xl font-black leading-tight text-white">
+              {t3(
+                lang,
+                'أبطالك، أدواتك، وبطولاتك في مكان واحد',
+                'أبطالك، أدواتك، وبطولاتك في مكان واحد',
+                'Your champions, items and leagues in one place'
+              )}
             </h1>
             <p className="text-xs sm:text-sm font-medium leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {t3(
                 lang,
-                'منصة الرياضات الإلكترونية للأبطال والأدوات وبطولات Riot',
-                'منصة الرياضات الإلكترونية للأبطال والأدوات وبطولات Riot',
-                'Esports Hub for Champions, Items & Riot Leagues'
+                'أبطال وأدوات وتجهيزات وبطولات وصنّاع محتوى لوايلد ريفت ولول بي سي وفالورانت',
+                'أبطال وأدوات وتجهيزات وبطولات وصنّاع محتوى لوايلد ريفت ولول بي سي وفالورانت',
+                'Champions, items, builds, leagues and creators for Wild Rift, LoL PC and VALORANT'
               )}
             </p>
           </div>
@@ -483,7 +490,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   ? t3(lang, 'نتائج النهارده', 'نتايج النهارده', "Today's results")
                   : t3(lang, 'المباريات القادمة', 'الماتشات الجاية', 'Upcoming matches')}
             </h2>
-            <button type="button" onClick={() => onNavigate('matches')} className="min-h-[44px] px-1 inline-flex items-center text-xs sm:text-sm font-bold text-[var(--amber-text)] hover:underline cursor-pointer">
+            <button type="button" onClick={() => onNavigate('matches')} className="min-h-[44px] px-1 inline-flex items-center text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer">
               {t3(lang, 'كل المباريات', 'كل الماتشات', 'All matches')}
             </button>
           </div>
@@ -595,32 +602,29 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
           ) : (
             <div
-              className="rounded-2xl border px-4 py-7 sm:py-9 text-center space-y-3.5"
+              className="rounded-md border px-4 py-3 flex flex-wrap items-center justify-between gap-3"
               style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
             >
-              <span
-                className="mx-auto w-12 h-12 rounded-2xl grid place-items-center"
-                style={{ backgroundColor: 'rgba(205,174,110,0.12)', color: 'var(--amber-text)' }}
-              >
-                <CalendarDays className="w-6 h-6" />
-              </span>
-              <div className="space-y-1">
-                <div className="text-sm sm:text-base font-black">
-                  {lang !== 'en' ? 'مفيش مباريات دلوقتي' : 'No matches right now'}
+              <div className="flex min-w-0 items-center gap-2.5">
+                <CalendarDays className="w-4 h-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
+                <div className="min-w-0">
+                  <div className="text-sm font-bold">
+                    {lang !== 'en' ? 'مفيش مباريات دلوقتي' : 'No matches right now'}
+                  </div>
+                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en'
+                      ? 'مفيش مباريات مباشرة أو قادمة مسجلة. أول ما تتنشر هتظهر هنا تلقائياً.'
+                      : 'No live or upcoming matches on record. They appear here automatically once scheduled.'}
+                  </p>
                 </div>
-                <p className="text-xs max-w-md mx-auto" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en'
-                    ? 'مفيش مباريات مباشرة أو قادمة مسجلة. أول ما تتنشر هتظهر هنا تلقائياً.'
-                    : 'No live or upcoming matches on record. They appear here automatically once scheduled.'}
-                </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('esports')}
-                className="inline-flex items-center gap-2 min-h-10 px-4 rounded-full text-xs font-extrabold cursor-pointer hover:opacity-90"
-                style={{ backgroundColor: 'var(--amber-text)', color: '#0b0f14' }}
+                className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-md border text-xs font-bold cursor-pointer transition-colors hover:bg-white/5"
+                style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               >
-                <Trophy className="w-4 h-4" />
+                <Trophy className="w-3.5 h-3.5" />
                 {lang !== 'en' ? 'تصفح البطولات' : 'Browse tournaments'}
               </button>
             </div>
@@ -631,7 +635,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-[20px] font-bold">
+              <h2 className="text-lg sm:text-xl font-black">
                 {lang !== 'en' ? 'اختر لعبتك' : 'Choose Your Game'}
               </h2>
               <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
@@ -786,7 +790,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             {/* The section action sits with its heading, not pinned to the far
                 edge of the page: at this width the two ends read as unrelated. */}
             <div className="flex items-center justify-start gap-3 flex-wrap">
-              <h2 className="text-[20px] font-bold flex items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
                 <HorusTeamsIcon className="w-5 h-5" />
                 <span>{lang !== 'en' ? 'أبرز الفرق' : 'Featured Teams'}</span>
               </h2>
@@ -796,8 +800,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   e.preventDefault();
                   onNavigate('teams');
                 }}
-                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-semibold hover:underline cursor-pointer shrink-0"
-                style={{ color: 'var(--accent-blue)' }}
+                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer shrink-0"
               >
                 {lang !== 'en' ? 'كل الفرق' : 'All Teams'}
               </a>
@@ -935,7 +938,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <div className="space-y-5 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-base sm:text-lg font-black flex items-center gap-2">
+                <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
                   <Globe2 className="w-5 h-5 text-[var(--amber-text)]" />
                   <span>{lang !== 'en' ? 'البطولات العالمية (القادمة والسابقة)' : 'Global Tournaments (Upcoming & Past)'}</span>
                 </h2>
@@ -976,7 +979,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     e.preventDefault();
                     onNavigate('esports');
                   }}
-                  className="min-h-[44px] inline-flex items-center text-xs font-bold text-[var(--amber-text)] hover:underline cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer"
                 >
                   {lang !== 'en' ? 'كل البطولات' : 'All'}
                 </a>
