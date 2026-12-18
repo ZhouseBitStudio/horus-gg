@@ -399,10 +399,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
                 >
                   <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <span style={{ color: liveCount > 0 ? '#f87171' : 'var(--text-secondary)' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'مباشر' : 'Live'}
                   </span>
-                  <span className="font-display font-black tabular-nums" style={{ color: '#f87171' }}>
+                  <span className="font-display font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
                     {liveCount}
                   </span>
                 </button>
@@ -434,6 +434,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   onClick={() => onNavigate('matches')}
                   className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
                 >
+                  <span className="w-2 h-2 rounded-full bg-white/25" />
                   <span style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'نتائج' : 'Results'}
                   </span>
