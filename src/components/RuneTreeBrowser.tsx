@@ -519,7 +519,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                 onClick={() => setSelectedKey(r.key)}
                                 aria-pressed={selected}
                                 title={ar ? r.nameAr : r.nameEn}
-                                className="flex flex-col items-center text-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-colors"
+                                className="flex flex-col items-center text-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all hover:-translate-y-0.5"
                                 style={{
                                   borderColor: selected ? tree.color : 'var(--border-subtle)',
                                   background: selected

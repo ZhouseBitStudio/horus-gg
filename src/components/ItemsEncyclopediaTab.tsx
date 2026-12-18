@@ -1035,7 +1035,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         <button
                           key={`${up.id}-${idx}`}
                           onClick={() => openItem(up)}
-                          className="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-colors"
+                          className="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-transform hover:-translate-y-0.5"
                           style={{ backgroundColor: 'var(--bg-surface)' }}
                         >
                           {up.iconUrl && <img loading="lazy" decoding="async" src={up.iconUrl} alt={up.name} className="w-8 h-8 rounded-lg" />}
@@ -1072,7 +1072,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 : undefined
                             }
                             className={`flex flex-col items-center gap-1 p-1.5 sm:p-2.5 rounded-xl transition-all ${
-                              node.id !== selectedItem.id ? 'cursor-pointer' : 'cursor-default'
+                              node.id !== selectedItem.id ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'
                             }`}
                             style={{
                               backgroundColor:
@@ -1133,7 +1133,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             className={`relative w-full flex items-center gap-2.5 rounded-xl px-2 ${
                               depth === 0 ? 'py-2.5' : 'py-1.5'
                             } text-start transition-colors ${
-                              node.id !== selectedItem.id ? 'cursor-pointer' : 'cursor-default'
+                              node.id !== selectedItem.id ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'
                             }`}
                             style={{ backgroundColor: isActive ? `${accent}22` : 'var(--bg-surface)' }}
                           >
@@ -1477,7 +1477,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     openItem(it, false);
                   }}
                   aria-label={lang !== 'en' && it.nameAr ? `${it.nameAr} (${it.name})` : it.name}
-                  className="cv-auto w-full aspect-square rounded-lg border overflow-hidden cursor-pointer transition-colors hover:shadow-lg"
+                  className="cv-auto w-full aspect-square rounded-lg border overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
                   {iconSrc ? (

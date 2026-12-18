@@ -620,7 +620,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       e.preventDefault();
                       openAgent(agent);
                     }}
-                    className="group relative rounded-lg overflow-hidden bg-[#0e1420] text-start transition-colors cursor-pointer aspect-[3/4]"
+                    className="group relative rounded-lg overflow-hidden bg-[#0e1420] text-start transition-transform duration-200 hover:-translate-y-1 cursor-pointer aspect-[3/4]"
                   >
                     <img
                       src={`/agents/${agent.uuid}.webp`}
@@ -965,7 +965,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <button
                       key={w.uuid}
                       onClick={() => openWeapon(w)}
-                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-colors"
+                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-transform hover:-translate-y-0.5"
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <div>

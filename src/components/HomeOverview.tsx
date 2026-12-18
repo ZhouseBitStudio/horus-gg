@@ -704,7 +704,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   }}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 transition-opacity duration-300"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
                 <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">

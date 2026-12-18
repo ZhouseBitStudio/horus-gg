@@ -1633,7 +1633,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       href={p.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="relative px-5 py-3 rounded-lg text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-colors hover:brightness-110 border border-transparent"
+                      className="relative px-5 py-3 rounded-lg text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all hover:brightness-110 hover:-translate-y-0.5 border border-transparent"
                       style={getPlatformButtonStyle(p.platform, isPlatformLive, hasAnyLive && !isPlatformLive)}
                     >
                       {getPlatformIcon(p.platform)}
@@ -2322,7 +2322,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     return (
                       <div
                         key={series.key}
-                        className="group relative flex min-h-[208px] min-w-0 flex-col overflow-hidden rounded-lg p-4 sm:p-5 transition-colors"
+                        className="group relative flex min-h-[208px] min-w-0 flex-col overflow-hidden rounded-lg p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5"
                         style={{
                           background: isSelected
                             ? `linear-gradient(145deg, ${gameColor}22, var(--bg-surface) 62%)`
@@ -2750,7 +2750,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   return (
                   <div
                     key={team.id}
-                    className="group relative h-full min-h-[224px] overflow-hidden rounded-lg p-4 sm:p-5 flex flex-col gap-3"
+                    className="group relative h-full min-h-[224px] overflow-hidden rounded-lg p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
                     style={{
                       background: 'linear-gradient(158deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.012) 58%, rgba(245,158,11,0.055) 100%)',
                       boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 32px -24px rgba(0,0,0,0.9)',

@@ -3264,9 +3264,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       {/* TAB 1: RIOT UNIVERSE POSTER GRID */}
       {subTab === 'all' && (
         <div className="space-y-5">
-          {/* League Client Style Search + Sort + Role Filters */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="relative flex-1 max-w-md">
+          {/* One toolbar: search, role filters and sort share a single row. */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 border-b pb-2" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="relative w-full sm:w-56 md:w-64 shrink-0">
               <Search
                 className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"
                 style={{ color: 'var(--text-secondary)' }}
@@ -3281,6 +3281,28 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
               />
             </div>
+
+            <DragScrollRow
+              className="flex items-center gap-2 min-w-0 flex-1 order-3 sm:order-none w-full sm:w-auto"
+            >
+              {roles.map((r) => {
+                const active = roleFilter === r.id;
+                return (
+                  <button
+                    key={r.id}
+                    onClick={() => setRoleFilter(r.id)}
+                    className="px-3 py-1.5 rounded-md text-xs font-bold whitespace-nowrap cursor-pointer border transition-colors"
+                    style={{
+                      borderColor: active ? accent : 'var(--border-subtle)',
+                      backgroundColor: active ? `color-mix(in srgb, ${accent} 14%, transparent)` : 'transparent',
+                      color: active ? accentText : 'var(--text-secondary)',
+                    }}
+                  >
+                    {lang !== 'en' ? r.labelAr : r.labelEn}
+                  </button>
+                );
+              })}
+            </DragScrollRow>
 
             <SortDropdown
               value={champSort}
@@ -3299,28 +3321,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               ]}
             />
           </div>
-
-          <DragScrollRow
-            className="flex items-center gap-4 sm:gap-5 border-b"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            {roles.map((r) => {
-              const active = roleFilter === r.id;
-              return (
-                <button
-                  key={r.id}
-                  onClick={() => setRoleFilter(r.id)}
-                  className="pb-2 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
-                  style={{
-                    borderColor: active ? accent : 'transparent',
-                    color: active ? accentText : 'var(--text-secondary)',
-                  }}
-                >
-                  {lang !== 'en' ? r.labelAr : r.labelEn}
-                </button>
-              );
-            })}
-          </DragScrollRow>
 
           {loadingChampions ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3" style={{ color: 'var(--text-secondary)' }}>
