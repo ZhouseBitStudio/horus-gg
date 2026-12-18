@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "88a09dbb5cf6d5c146db326f8d3e4904b775a2eb",
+  "generatedFromCommit": "eb93c62ee955b33cba04f243aefacee2e084054d",
   "counts": {
     "dataFiles": 43,
     "tournaments": 74,
@@ -119,7 +119,7 @@
     "src/data/buildsData.ts": "1df6fdba9bc14eef4a09b28b0297661e76a00aadc30f507b963df99c8db0c40c",
     "src/data/cdn.ts": "c044df4f997ea06594fc01487868f86a8793ae145d301f53e1d1389aac5709b1",
     "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
-    "src/data/championLoreData.ts": "cddba52b1481b0f7bbf0108d69b1c9c14c5e238bb8ec0aed95d4a466e3b02196",
+    "src/data/championLoreData.ts": "23dbbf4fde80af93c49d1819c721b15ee6a5218a0c503fff8af41a072f04627a",
     "src/data/championLoreStories.ts": "02783b5fb06bb82f5b1956238af49a2deb0153ffd833443986380c7ed3e0f731",
     "src/data/championRelatedCharacters.ts": "a5b22855edeaa80ace5e36edd203b0e18c517a8ce9f8e6659cc9f56345350ce6",
     "src/data/championStatsData.ts": "3e4c1e55152f07e966eeb441086a647337d22ea7488143c62c731c5f934f4bdd",
@@ -138,7 +138,7 @@
     "src/data/lolRunesData.ts": "9fa7983b7c2435e43335779045a9ac9e0ce8db30fd9b71a19da132a5a126eae9",
     "src/data/patchHistoryData.ts": "44fbc44b8f685aa52b7287180557f2d2258e25f9a2f37ec0a4ef308e8b8ae709",
     "src/data/runeIcons.ts": "00ef64b6c85ef1754a98575b907a53b25e59de6385e48d01e72bce2e570e59ba",
-    "src/data/runeterraArchive.ts": "461a54aeb079187f48fc528caed8d3d89190e3f7b592331d7aba20b2aea6db3c",
+    "src/data/runeterraArchive.ts": "a558d88e6b087345d1ca730977dfa98e97bf0c94ef3a32685b225f5361a07d43",
     "src/data/runeterraRegionCopy.ts": "2ca41d7e906740881244dbe2201453c69f2204391bb6c63849601fd2f308db50",
     "src/data/runeterraRegionDetails.ts": "2d4308f5ee6dea3f639489d68cb71635cb2cbaf917fad9acc5b0c85dc6c15e2e",
     "src/data/runeterraTimeline.ts": "c8ef49cc69dbe1f7d3b6e0e7d55973d9195a936b2b87ca7223378f165628d8d7",
