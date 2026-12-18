@@ -2393,48 +2393,31 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             <ChevronDown className={expanded ? 'w-4 h-4 rotate-180 transition-transform' : 'w-4 h-4 transition-transform'} style={{ color }} />
                           </span>
                         </button>
-                        {expanded ? <div className="space-y-2.5">
-                          {path.slots.map((slot, slotIndex) => {
-                            const chosen = selectedRunes.find((runeName) => slot.runes.some((candidate) => wrRuneMatchKey(candidate) === wrRuneMatchKey(runeName)));
-                            return (
-                              <div key={`${path.id}-${slotIndex}`} className="rounded-xl border p-2.5 space-y-2" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(10,14,22,0.28)' }}>
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="text-[10px] font-black" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? slot.labelAr : slot.labelEn}</span>
-                                  {chosen && <span className="text-[9px] font-bold" style={{ color }}>{lang !== 'en' ? 'مختارة' : 'Selected'}</span>}
-                                </div>
-                                <div className={`grid gap-1.5 ${slot.runes.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}>
-                                  {slot.runes.map((runeName) => {
-                                    const icon = getWrRuneIcon(runeName);
-                                    const isSelected = selectedRunes.some((rune) => wrRuneMatchKey(rune) === wrRuneMatchKey(runeName));
-                                    return (
-                                      <ItemTooltip
-                                        key={runeName}
-                                        game={game}
-                                        name={runeName}
-                                        nameAr={getWrRuneNameAr(runeName)}
-                                        customNoteAr={getWrRuneDesc(runeName, 'ar')}
-                                        customNoteEn={getWrRuneDesc(runeName, 'en')}
-                                        customIconSrc={icon}
-                                        categoryLabel={lang !== 'en' ? 'رونة وايلد ريفت' : 'Wild Rift Rune'}
-                                        lang={lang}
-                                      >
-                                        <div
-                                          className={`min-w-0 min-h-[68px] rounded-lg border flex flex-col items-center justify-center gap-1 p-1 text-center transition-colors ${isSelected ? 'ring-1' : 'opacity-55'}`}
-                                          style={{ borderColor: isSelected ? `${color}aa` : 'var(--border-subtle)', backgroundColor: isSelected ? `${color}1a` : 'var(--bg-surface)', ...(isSelected ? { '--tw-ring-color': `${color}88` } as React.CSSProperties : {}) }}
-                                        >
-                                          {icon ? <img loading="lazy" decoding="async" src={icon} alt="" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" /> : <span className="w-7 h-7 rounded-full border" style={{ borderColor: 'var(--border-subtle)' }} />}
-                                          <span className="w-full text-[9px] sm:text-[10px] leading-tight font-bold line-clamp-2" style={{ color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
-                                            {lang !== 'en' ? getWrRuneNameAr(runeName) : runeName}
-                                          </span>
-                                        </div>
-                                      </ItemTooltip>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div> : <div className="flex flex-wrap gap-1.5">{selectedRunes.map((rune) => <span key={rune} className="rounded-full border px-2 py-1 text-[10px] font-bold" style={{ borderColor: `${color}66`, color: 'var(--text-primary)' }}>{lang !== 'en' ? getWrRuneNameAr(rune) : rune}</span>)}</div>}
+                        {expanded ? (
+                          <div className="relative ps-5 space-y-2.5 pt-1">
+                            <span aria-hidden className="absolute top-3 bottom-3 start-2 w-0.5 rounded-full" style={{ background: `linear-gradient(180deg, ${color}88, ${color}22)` }} />
+                            {selectedRunes.map((runeName) => {
+                              const icon = getWrRuneIcon(runeName);
+                              return (
+                                <ItemTooltip key={runeName} game={game} name={runeName} nameAr={getWrRuneNameAr(runeName)} customNoteAr={getWrRuneDesc(runeName, 'ar')} customNoteEn={getWrRuneDesc(runeName, 'en')} customIconSrc={icon} categoryLabel={lang !== 'en' ? 'رونة وايلد ريفت' : 'Wild Rift Rune'} lang={lang}>
+                                  <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25" style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}>
+                                    <span aria-hidden className="absolute -start-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color, boxShadow: `0 0 8px ${color}` }} />
+                                    {icon && <span className="w-8 h-8 horus-icon-hex p-[1.5px] shrink-0 flex items-center justify-center" style={{ backgroundColor: `${color}99` }}><img loading="lazy" decoding="async" src={icon} alt="" className="w-full h-full horus-icon-hex object-cover" style={{ backgroundColor: 'var(--bg-surface)' }} /></span>}
+                                    <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? getWrRuneNameAr(runeName) : runeName}</span>
+                                  </div>
+                                </ItemTooltip>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1.5 ps-1">
+                            {selectedRunes.map((rune) => {
+                              const icon = getWrRuneIcon(rune);
+                              return icon ? <img key={rune} src={icon} alt={lang !== 'en' ? getWrRuneNameAr(rune) : rune} title={lang !== 'en' ? getWrRuneNameAr(rune) : rune} className="w-6 h-6 rounded-full object-cover border" style={{ borderColor: color, backgroundColor: 'var(--bg-surface)' }} /> : null;
+                            })}
+                            <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{getSubRuneCountLabel(selectedRunes.length, lang)}</span>
+                          </div>
+                        )}
                       </div>
                     );
                   };
