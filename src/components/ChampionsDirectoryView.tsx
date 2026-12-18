@@ -1,5 +1,6 @@
 import { getRouteParts, navigateRoute } from '../utils/navigation';
 import { matchesSearch } from '../utils/searchMatch';
+import { readableTextOn } from '../utils/contrast';
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { SortDropdown } from './SortDropdown';
 import {
@@ -1420,7 +1421,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 type="button"
                 onClick={() => setChampViewTab('lore')}
                 className="horus-btn-chamfer px-4 py-2 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
-                style={{ backgroundColor: accent, color: '#000000' }}
+                style={{ backgroundColor: accent, color: readableTextOn(accent) }}
               >
                 <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                 <span>{lang !== 'en' ? 'فيديو الشرح' : 'Video Guide'}</span>
@@ -2142,7 +2143,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               className="horus-btn-chamfer px-3 py-1.5 text-[11px] font-extrabold cursor-pointer"
                               style={{
                                 backgroundColor: active ? accent : 'var(--bg-muted)',
-                                color: active ? '#000000' : 'var(--text-secondary)',
+                                color: active ? readableTextOn(accent) : 'var(--text-secondary)',
                               }}
                             >
                               {formatBuildTabLabel(lang !== 'en' ? opt.labelAr : opt.labelEn, activeChamp.id, idx, lang)}
@@ -3006,10 +3007,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 {game !== 'wild-rift' && CHAMPION_VIDEOS[activeChamp.id] && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {CHAMPION_VIDEOS[activeChamp.id].ar && (
-                      <LazyYouTubePlayer key={`${activeChamp.id}-ar`} videoId={CHAMPION_VIDEOS[activeChamp.id].ar!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].ar!.titleAr : CHAMPION_VIDEOS[activeChamp.id].ar!.titleEn} badgeText={lang !== 'en' ? 'شرح عربي' : 'Arabic guide'} accentColor={accent} lang={lang} />
+                      <LazyYouTubePlayer key={`${activeChamp.id}-ar`} videoId={CHAMPION_VIDEOS[activeChamp.id].ar!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].ar!.titleAr : CHAMPION_VIDEOS[activeChamp.id].ar!.titleEn} badgeText={lang !== 'en' ? 'شرح عربي' : 'Arabic guide'} accentColor={accent} accentTextColor={accentText} lang={lang} />
                     )}
                     {CHAMPION_VIDEOS[activeChamp.id].en && (
-                      <LazyYouTubePlayer key={`${activeChamp.id}-en`} videoId={CHAMPION_VIDEOS[activeChamp.id].en!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].en!.titleAr : CHAMPION_VIDEOS[activeChamp.id].en!.titleEn} badgeText={lang !== 'en' ? 'شرح إنجليزي' : 'English guide'} accentColor="#0284c7" lang={lang} />
+                      <LazyYouTubePlayer key={`${activeChamp.id}-en`} videoId={CHAMPION_VIDEOS[activeChamp.id].en!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].en!.titleAr : CHAMPION_VIDEOS[activeChamp.id].en!.titleEn} badgeText={lang !== 'en' ? 'شرح إنجليزي' : 'English guide'} accentColor="#0284c7" accentTextColor="var(--game-wr-text)" lang={lang} />
                     )}
                   </div>
                 )}

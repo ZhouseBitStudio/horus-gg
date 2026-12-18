@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
 import type { Lang } from '../types';
+import { readableTextOn } from '../utils/contrast';
 
 interface LazyYouTubePlayerProps {
   videoId: string;
@@ -46,18 +47,6 @@ function formatTime(sec: number): string {
 
 // Pick black or white label text for a filled button so the accent always
 // keeps a readable contrast (e.g. dark Valorant red needs white text).
-function readableTextOn(hex: string): string {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return '#010a13';
-  const n = parseInt(m[1], 16);
-  const channel = (c: number) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  };
-  const lum = 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
-  return lum > 0.18 ? '#010a13' : '#ffffff';
-}
-
 function loadYouTubeIframeAPI(): Promise<void> {
   if (window.YT?.Player) return Promise.resolve();
 
