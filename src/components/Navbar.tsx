@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       id: 'wild-rift',
       labelAr: 'وايلد ريفت',
       labelEn: 'Wild Rift',
-      activeClass: 'bg-[#0379a1]/15 text-[#0379a1] ring-1 ring-[#0379a1]/30',
+      activeClass: 'bg-[#0284c7]/15 text-[#0284c7] ring-1 ring-[#0284c7]/30',
       icon: <BrandMark brand="wild-rift" className="w-4 h-4" />,
     },
     {
@@ -87,13 +87,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => onSelectSection('home')}
           className="flex items-center gap-3 text-start shrink-0 group cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0379a1] via-[#8c661c] to-[#9b1c28] p-[1.5px] shadow-lg shadow-black/40">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0284c7] via-[#8c661c] to-[#9b1c28] p-[1.5px] shadow-lg shadow-black/40">
             <div className="w-full h-full rounded-[10px] bg-[#070a10] flex items-center justify-center font-display font-bold text-sm text-white">
               RV
             </div>
           </div>
           <div className="leading-tight hidden sm:block">
-            <div className="font-display font-bold text-base tracking-wide text-white group-hover:text-[#0379a1] transition-colors">
+            <div className="font-display font-bold text-base tracking-wide text-white group-hover:text-[#0284c7] transition-colors">
               RIFT & VAL <span className="text-[#9b1c28]">PRO</span>
             </div>
             <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
@@ -138,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   ? 'ابحث عن بطل، عميل، أداة، أو بطولة...'
                   : 'Search champion, agent, item, or tournament...'
               }
-              className="w-full bg-[#0e1420]/90 border border-white/[0.08] focus:border-[#0379a1]/60 rounded-full text-xs sm:text-sm text-white placeholder:text-slate-500 py-2 ps-10 pe-4 outline-none transition-colors"
+              className="w-full bg-[#0e1420]/90 border border-white/[0.08] focus:border-[#0284c7]/60 rounded-full text-xs sm:text-sm text-white placeholder:text-slate-500 py-2 ps-10 pe-4 outline-none transition-colors"
             />
           </div>
 
@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onToggleLang}
             className="px-3 py-2 rounded-full bg-[#0e1420]/90 border border-white/[0.08] hover:border-white/20 text-xs font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#0379a1]" />
+            <Globe className="w-3.5 h-3.5 text-[#0284c7]" />
             <span>{lang !== 'en' ? 'EN' : 'عربي'}</span>
           </button>
         </div>

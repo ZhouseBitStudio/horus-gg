@@ -28,7 +28,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
   const [lane, setLane] = useState<MobaLane>('all');
   const [subTab, setSubTab] = useState<'builds' | 'tricks'>('builds');
 
-  const accent = game === 'wild-rift' ? '#0379a1' : '#8c661c';
+  const accent = game === 'wild-rift' ? '#0284c7' : '#8c661c';
   const gameTitle =
     game === 'wild-rift'
       ? lang !== 'en'
@@ -310,10 +310,10 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                           <img loading="lazy" decoding="async"
                             src={getItemIcon(activeBuild.boots.itemId)!}
                             alt={activeBuild.boots.name}
-                            className="w-10 h-10 border border-[#0379a1]/40 bg-[#080b12]"
+                            className="w-10 h-10 border border-[#0284c7]/40 bg-[#080b12]"
                           />
                         )}
-                        <span className="text-[10px] text-[#0379a1] mt-1 leading-tight">
+                        <span className="text-[10px] text-[#0284c7] mt-1 leading-tight">
                           {lang !== 'en' ? activeBuild.boots.nameAr : activeBuild.boots.name}
                         </span>
                       </div>
@@ -398,7 +398,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                                 sk === 'R'
                                   ? 'bg-[#8c661c]/25 border-[#8c661c] text-[#8c661c]'
                                   : sk === activeBuild.skillPriority[0]
-                                  ? 'bg-[#0379a1]/20 border-[#0379a1]/50 text-[#0379a1]'
+                                  ? 'bg-[#0284c7]/20 border-[#0284c7]/50 text-[#0284c7]'
                                   : 'bg-white/5 border-white/10 text-slate-300'
                               }`}
                             >
