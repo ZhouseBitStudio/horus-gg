@@ -804,7 +804,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       {/* ───────────────────────── CHAMPION LORE DIALOG ───────────────────────── */}
       {activeChamp && activeProfile && (
         <div
-          className="fixed inset-0 z-[70] overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center"
+          className="fixed inset-0 z-[70] overflow-y-auto overscroll-contain p-3 sm:p-6 flex items-start justify-center"
           style={{ backgroundColor: 'rgba(3,6,12,0.84)' }}
           role="dialog"
           aria-modal="true"
