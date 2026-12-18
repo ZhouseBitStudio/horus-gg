@@ -772,6 +772,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [expandedPrimaryRunes, setExpandedPrimaryRunes] = useState<boolean>(false);
   const [expandedSecondaryRunes, setExpandedSecondaryRunes] = useState<boolean>(false);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore'>('kit');
+  const [expandedRelationshipsFor, setExpandedRelationshipsFor] = useState<string | null>(null);
   const [champDetail, setChampDetail] = useState<DDragonChampionDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
@@ -2965,7 +2966,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             const loreProfile = getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name);
             const archiveStory = getArchiveChampionStory(activeChamp.id, activeChamp.name);
             const championStory = CHAMPION_LORE_STORIES[activeChamp.id];
-            const relationshipIds = [...new Set([...loreProfile.allies, ...loreProfile.rivals, ...loreProfile.related])];
+            const relationshipIds = [...new Set([...loreProfile.allies, ...loreProfile.rivals, ...loreProfile.related])]
+              .filter((cid) => allChampions.some((champion) => champion.id.toLowerCase() === cid.toLowerCase()));
+            const expandedRelationships = expandedRelationshipsFor === activeChamp.id;
+            const visibleRelationshipIds = expandedRelationships ? relationshipIds : relationshipIds.slice(0, 6);
             const relationshipCopy = lang !== 'en' ? loreProfile.relationshipsAr : loreProfile.relationshipsEn;
             const hasRelationshipSection = relationshipIds.length > 0 || Boolean(loreProfile.relationshipsAr || loreProfile.relationshipsEn);
             return (
@@ -3042,7 +3046,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   <article className="rounded-xl p-4 border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
                     <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? (relationshipCopy ? 'روابطه في الحكاية' : 'شخصيات مرتبطة بالقصة') : (relationshipCopy ? 'Story relationships' : 'Champions connected to this story')}</h3>
                     {relationshipCopy && <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{relationshipCopy}</p>}
-                    {relationshipIds.length > 0 && <div className="flex flex-wrap gap-2">{relationshipIds.map((cid) => {
+                    {visibleRelationshipIds.length > 0 && <div className="flex flex-wrap gap-2">{visibleRelationshipIds.map((cid) => {
                       const linkedChampion = allChampions.find((champion) => champion.id.toLowerCase() === cid.toLowerCase());
                       return (
                         <button key={cid} type="button" onClick={() => openChampById(cid)} aria-label={lang !== 'en' ? `افتح قصة ${linkedChampion?.name || formatChampionId(cid)}` : `Open ${linkedChampion?.name || formatChampionId(cid)}’s story`} className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
@@ -3054,6 +3058,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         </button>
                       );
                     })}</div>}
+                    {relationshipIds.length > 6 && <button type="button" onClick={() => setExpandedRelationshipsFor(expandedRelationships ? null : activeChamp.id)} aria-expanded={expandedRelationships} className="min-h-9 rounded-lg px-2.5 text-xs font-bold cursor-pointer hover:opacity-80" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? (expandedRelationships ? 'عرض أقل' : `عرض كل الشخصيات (${relationshipIds.length})`) : (expandedRelationships ? 'Show less' : `Show all champions (${relationshipIds.length})`)}</button>}
                   </article>
                 )}
 

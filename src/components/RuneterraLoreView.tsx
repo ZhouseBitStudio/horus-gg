@@ -135,6 +135,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   const [openEra, setOpenEra] = useState<number>(0);
   const [lightbox, setLightbox] = useState<WorldGalleryImage | null>(null);
   const [showAllGallery, setShowAllGallery] = useState(false);
+  const [expandedRelationshipsFor, setExpandedRelationshipsFor] = useState<string | null>(null);
   const [storyQuery, setStoryQuery] = useState('');
   const [mapZoom, setMapZoom] = useState(1);
   const [mapPan, setMapPan] = useState({ x: 0, y: 0 });
@@ -166,6 +167,16 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   const activeProfile = activeChamp
     ? getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name)
     : null;
+  const activeRelationshipIds = activeProfile
+    ? [...new Set([...activeProfile.allies, ...activeProfile.rivals, ...activeProfile.related])]
+        .filter((id) => allChampions.some((champion) => champion.id.toLowerCase() === id.toLowerCase()))
+    : [];
+  const activeRelationshipsExpanded = activeChamp ? expandedRelationshipsFor === activeChamp.id : false;
+  const visibleActiveRelationshipIds = activeRelationshipsExpanded ? activeRelationshipIds : activeRelationshipIds.slice(0, 6);
+  const activeRelationshipCopy = activeProfile
+    ? (ar ? activeProfile.relationshipsAr : activeProfile.relationshipsEn)
+    : '';
+  const hasActiveRelationshipSection = activeRelationshipIds.length > 0 || Boolean(activeProfile?.relationshipsAr || activeProfile?.relationshipsEn);
   const activeArchiveStory = activeChamp ? getArchiveChampionStory(activeChamp.id, activeChamp.name) : undefined;
   const archiveStoriesForSearch = useMemo(() => {
     const query = normalizeLoreName(storyQuery.trim());
@@ -879,15 +890,16 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 </article>
               ) : null}
 
-              {activeProfile.relationshipsAr && (
+              {hasActiveRelationshipSection && (
                 <article className="rounded-2xl border p-4 sm:p-5 space-y-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-                  <h4 className="text-sm font-black" style={{ color: 'var(--brand-gold)' }}>{ar ? 'روابطه في الحكاية' : 'Story relationships'}</h4>
-                  <p className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{ar ? activeProfile.relationshipsAr : activeProfile.relationshipsEn}</p>
-                  {[...new Set([...activeProfile.allies, ...activeProfile.rivals, ...activeProfile.related])].length > 0 && <div className="flex flex-wrap gap-2">{[...new Set([...activeProfile.allies, ...activeProfile.rivals, ...activeProfile.related])].map((id) => {
+                  <h4 className="text-sm font-black" style={{ color: 'var(--brand-gold)' }}>{ar ? (activeRelationshipCopy ? 'روابطه في الحكاية' : 'شخصيات مرتبطة بالقصة') : (activeRelationshipCopy ? 'Story relationships' : 'Champions connected to this story')}</h4>
+                  {activeRelationshipCopy && <p className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{activeRelationshipCopy}</p>}
+                  {visibleActiveRelationshipIds.length > 0 && <div className="flex flex-wrap gap-2">{visibleActiveRelationshipIds.map((id) => {
                     const linkedChampion = allChampions.find((champion) => champion.id.toLowerCase() === id.toLowerCase());
                     if (!linkedChampion) return null;
                     return <button key={id} type="button" onClick={() => openChampionStory(linkedChampion.id)} className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}><LoreImage src={getChampIcon(linkedChampion.id)} alt="" className="w-5 h-5 rounded-full object-cover" fallback={linkedChampion.name.slice(0, 1)} />{linkedChampion.name}</button>;
                   })}</div>}
+                  {activeRelationshipIds.length > 6 && <button type="button" onClick={() => setExpandedRelationshipsFor(activeRelationshipsExpanded ? null : activeChamp.id)} aria-expanded={activeRelationshipsExpanded} className="min-h-9 rounded-lg px-2.5 text-xs font-bold cursor-pointer hover:opacity-80" style={{ color: 'var(--brand-gold)' }}>{ar ? (activeRelationshipsExpanded ? 'عرض أقل' : `عرض كل الشخصيات (${activeRelationshipIds.length})`) : (activeRelationshipsExpanded ? 'Show less' : `Show all champions (${activeRelationshipIds.length})`)}</button>}
                 </article>
               )}
 

@@ -1,3 +1,5 @@
+import { CHAMPION_RELATED_CHARACTERS } from './championRelatedCharacters';
+
 export interface RuneterraRegionMeta {
   id: string;
   nameAr: string;
@@ -373,7 +375,7 @@ export function getChampionLoreProfile(champId: string, tags: string[], champNam
     // region is not evidence that two champions are allies or rivals.
     allies: conn?.allies || [],
     rivals: conn?.rivals || [],
-    related: conn?.related || [],
+    related: [...new Set([...(conn?.related || []), ...(CHAMPION_RELATED_CHARACTERS[cleanId] || [])])],
     summaryAr:
       conn?.summaryAr ||
       `${champName} شخصية لها أثر في حكايات رونتيرا، وتتشابك قراراته مع مصائر أبطال وأحداث كثيرة.`,
