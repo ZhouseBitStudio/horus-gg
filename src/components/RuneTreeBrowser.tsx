@@ -453,7 +453,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
         <div className="space-y-4 min-w-0">
           {/* Mobile / tablet detail panel (desktop shows it in the sticky aside) */}
           {activeRune && (
-            <div className="lg:hidden">
+            <div className="lg:hidden sticky top-2 z-20 pb-1" style={{ backgroundColor: 'var(--bg-base)' }}>
               <RuneDetail rune={activeRune} ar={ar} game={game} champName={champName} accentText={accentText} />
             </div>
           )}
