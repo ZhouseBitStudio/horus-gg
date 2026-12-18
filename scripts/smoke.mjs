@@ -52,6 +52,19 @@ const ROUTES = [
   ['streamers-valorant', '#/streamers/valorant', 'صناع المحتوى'],
   ['champion-detail', '#/lol-pc/all/Ahri', 'Ahri'],
   ['item-detail', '#/items/lol-pc/3031', 'السيف الأبدي'],
+  ['lore-ionia', '/lore/ionia', 'غزو نوكسوس ترك أثرًا عميقًا.'],
+  ['lore-demacia', '/lore/demacia', 'انكشاف أسرار السحر'],
+  ['lore-noxus', '/lore/noxus', 'المكانة تُكتسب بالقدرة والإنجاز'],
+  ['lore-freljord', '/lore/freljord', 'فريليورد أرض شمالية قاسية'],
+  ['lore-piltover', '/lore/piltover', 'بيلتوفر مدينة تجارية مرتفعة'],
+  ['lore-zaun', '/lore/zaun', 'زاون مدينة كثيفة تحت بيلتوفر'],
+  ['lore-shurima', '/lore/shurima', 'شوريما صحراء واسعة'],
+  ['lore-targon', '/lore/targon', 'جبل تارجون أعلى قمم رونتيرا'],
+  ['lore-ixtal', '/lore/ixtal', 'إيكتال حضارة قديمة'],
+  ['lore-bilgewater', '/lore/bilgewater', 'بيلجووتر ميناء وجزر قاسية'],
+  ['lore-shadowisles', '/lore/shadowisles', 'جزر الظل أرض يكسوها ضباب قاتل'],
+  ['lore-void', '/lore/void', 'الفراغ قوة من خارج رونتيرا'],
+  ['lore-bandle', '/lore/bandle', 'باندل مدينة يوردل سحرية'],
 ];
 const selectedRoutes = new Set((process.env.SMOKE_ROUTE || '').split(',').map((name) => name.trim()).filter(Boolean));
 const routesToRun = selectedRoutes.size
@@ -110,7 +123,8 @@ const port = baseUrl ? 0 : server.address().port;
 let failed = 0;
 
 for (const [name, hash, marker] of routesToRun) {
-  const url = baseUrl ? `${baseUrl}/${hash}` : `http://127.0.0.1:${port}/${hash}`;
+  const routePath = hash.startsWith('/') ? hash : `/${hash}`;
+  const url = baseUrl ? `${baseUrl}${routePath}` : `http://127.0.0.1:${port}${routePath}`;
   let html = '';
   try {
     html = await load(url);
