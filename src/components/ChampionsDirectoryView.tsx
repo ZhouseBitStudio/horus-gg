@@ -8,6 +8,7 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
+  Compass,
   ExternalLink,
   Gem,
   History,
@@ -1488,7 +1489,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             {(
               [
                 { id: 'kit', ar: 'المهارات والبيلد والمواجهات', en: 'Abilities, Builds & Matchups' },
-                { id: 'lore', ar: 'القصة وفيديوهات الشرح', en: 'Lore & Video Guides' },
+                { id: 'lore', ar: 'القصة', en: 'Lore' },
               ] as const
             ).map((tab) => {
               const active = champViewTab === tab.id;
@@ -2841,14 +2842,52 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </section>
                 );
               })()}
+              <section id="champ-video-section" className="riot-panel p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-base font-black flex items-center gap-2" style={{ color: accentText }}>
+                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                    {lang !== 'en' ? `شرح مهارات ${activeChamp.name}` : `${activeChamp.name} Ability Guides`}
+                  </h2>
+                  {(game === 'wild-rift' || !CHAMPION_VIDEOS[activeChamp.id]) && (
+                    <a
+                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${activeChamp.name} ${game === 'wild-rift' ? 'وايلد ريفت' : 'ليج اوف ليجيندز'}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3.5 py-2 min-h-10 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
+                      style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+                    >
+                      <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
+                      {lang !== 'en' ? 'ابحث عن شرح فيديو' : 'Search video guides'}
+                    </a>
+                  )}
+                </div>
+                {game !== 'wild-rift' && CHAMPION_VIDEOS[activeChamp.id] && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {CHAMPION_VIDEOS[activeChamp.id].ar && (
+                      <LazyYouTubePlayer key={`${activeChamp.id}-ar`} videoId={CHAMPION_VIDEOS[activeChamp.id].ar!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].ar!.titleAr : CHAMPION_VIDEOS[activeChamp.id].ar!.titleEn} badgeText={lang !== 'en' ? 'شرح عربي' : 'Arabic guide'} accentColor={accent} lang={lang} />
+                    )}
+                    {CHAMPION_VIDEOS[activeChamp.id].en && (
+                      <LazyYouTubePlayer key={`${activeChamp.id}-en`} videoId={CHAMPION_VIDEOS[activeChamp.id].en!.videoId} title={lang !== 'en' ? CHAMPION_VIDEOS[activeChamp.id].en!.titleAr : CHAMPION_VIDEOS[activeChamp.id].en!.titleEn} badgeText={lang !== 'en' ? 'شرح إنجليزي' : 'English guide'} accentColor="#0284c7" lang={lang} />
+                    )}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => navigateRoute(`/lore/${getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name).region.id}`)}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl text-sm font-black cursor-pointer transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: 'var(--brand-gold)', color: '#0b0d12' }}
+                >
+                  <Compass className="w-4 h-4" />
+                  {lang !== 'en' ? 'استكشف عالم البطل' : 'Explore this champion’s world'}
+                </button>
+              </section>
             </>
           )}
 
-          {/* TAB 2: LORE & VIDEO GUIDES */}
+          {/* TAB 2: CHAMPION LORE */}
           {champViewTab === 'lore' && (() => {
             const loreProfile = getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name);
             const archiveStory = getArchiveChampionStory(activeChamp.id, activeChamp.name);
-            const rColor = loreProfile.region.color;
             return (
             <div className="space-y-6">
               <section className="riot-panel p-4 sm:p-6 space-y-5">
@@ -2860,54 +2899,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </h2>
                     <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                       {activeChamp.title}
-                    </div>
-                  </div>
-                  <span
-                    className="px-3 py-1 rounded-full text-xs font-extrabold border"
-                    style={{ borderColor: `${rColor}55`, color: rColor, backgroundColor: `${rColor}14` }}
-                  >
-                    {lang !== 'en' ? loreProfile.region.nameAr : loreProfile.region.nameEn}
-                  </span>
-                </div>
-
-                {/* Region & Combat Identity Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="rounded-xl p-3.5 border space-y-1.5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: `${rColor}35` }}>
-                    <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: rColor }}>
-                      {lang !== 'en' ? 'الموطن والمنطقة' : 'Region & Faction'}
-                    </div>
-                    <div className="text-xs sm:text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
-                      {lang !== 'en' ? loreProfile.region.nameAr : loreProfile.region.nameEn}
-                    </div>
-                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                      {lang !== 'en' ? loreProfile.region.descAr : loreProfile.region.descEn}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl p-3.5 border space-y-2" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                    <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: accentText }}>
-                      {lang !== 'en' ? 'الهوية القتالية' : 'Combat Identity'}
-                    </div>
-                    <div className="text-xs font-extrabold" style={{ color: 'var(--text-primary)' }}>
-                      {lang !== 'en' ? loreProfile.primaryRoleAr : loreProfile.primaryRoleEn}
-                    </div>
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[10px]">
-                      {[
-                        { label: lang !== 'en' ? 'الهجوم' : 'Attack', val: activeChamp.info.attack, col: '#f87171' },
-                        { label: lang !== 'en' ? 'السحر' : 'Magic', val: activeChamp.info.magic, col: '#60a5fa' },
-                        { label: lang !== 'en' ? 'الدفاع' : 'Defense', val: activeChamp.info.defense, col: '#34d399' },
-                        { label: lang !== 'en' ? 'الصعوبة' : 'Difficulty', val: activeChamp.info.difficulty, col: '#fbbf24' },
-                      ].map((bar) => (
-                        <div key={bar.label} className="space-y-0.5">
-                          <div className="flex justify-between" style={{ color: 'var(--text-secondary)' }}>
-                            <span>{bar.label}</span>
-                            <span className="tabular-nums font-bold">{bar.val}/10</span>
-                          </div>
-                          <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)' }}>
-                            <div className="h-full rounded-full" style={{ width: `${Math.min(100, bar.val * 10)}%`, backgroundColor: bar.col }} />
-                          </div>
-                        </div>
-                      ))}
                     </div>
                   </div>
                 </div>
@@ -2951,7 +2942,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     {loreProfile.allies.length > 0 && (
                       <div className="rounded-xl p-3 border space-y-2" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
                         <div className="text-[11px] font-extrabold text-emerald-400">
-                          {lang !== 'en' ? 'حلفاء / نفس المنطقة' : 'Allies & Kin'}
+                          {lang !== 'en' ? 'حلفاء' : 'Allies'}
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {loreProfile.allies.map((cid) => (
@@ -3008,6 +2999,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 )}
 
+                <button
+                  type="button"
+                  onClick={() => navigateRoute(`/lore/${loreProfile.region.id}`)}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-xl text-sm font-black cursor-pointer transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: 'var(--brand-gold)', color: '#0b0d12' }}
+                >
+                  <Compass className="w-4 h-4" />
+                  {lang !== 'en' ? 'استكشف العالم' : 'Explore the world'}
+                </button>
+
                 <div className="flex flex-wrap gap-2 pt-2">
                   <a
                     href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${activeChamp.name} ليج اوف ليجيندز`)}`}
@@ -3032,79 +3033,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               </section>
 
-              <section id="champ-video-section" className="riot-panel p-6 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <h2 className="text-base font-black flex items-center gap-2" style={{ color: accentText }}>
-                    <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                    <span>
-                      {lang !== 'en'
-                        ? `فيديوهات شرح ${activeChamp.name}`
-                        : `${activeChamp.name} Video Guides`}
-                    </span>
-                  </h2>
-                  {(game === 'wild-rift' || !CHAMPION_VIDEOS[activeChamp.id]) && (
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <a
-                        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
-                          `شرح ${activeChamp.name} ${game === 'wild-rift' ? 'وايلد ريفت' : 'ليج اوف ليجيندز'}`
-                        )}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5"
-                        style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                      >
-                        <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                        <span>{lang !== 'en' ? 'بحث يوتيوب عربي' : 'YouTube AR'}</span>
-                      </a>
-                      <a
-                        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
-                          `${activeChamp.name} ${game === 'wild-rift' ? 'Wild Rift' : 'LoL'} spotlight guide`
-                        )}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5"
-                        style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                      >
-                        <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-                        <span>{lang !== 'en' ? 'بحث يوتيوب إنجليزي' : 'YouTube EN'}</span>
-                      </a>
-                    </div>
-                  )}
-                </div>
-
-                {game !== 'wild-rift' && CHAMPION_VIDEOS[activeChamp.id] && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {CHAMPION_VIDEOS[activeChamp.id].ar && (
-                      <LazyYouTubePlayer
-                        key={`${activeChamp.id}-ar`}
-                        videoId={CHAMPION_VIDEOS[activeChamp.id].ar!.videoId}
-                        title={
-                          lang !== 'en'
-                            ? CHAMPION_VIDEOS[activeChamp.id].ar!.titleAr
-                            : CHAMPION_VIDEOS[activeChamp.id].ar!.titleEn
-                        }
-                        badgeText={lang !== 'en' ? 'شرح عربي' : 'Arabic Guide'}
-                        accentColor={accent}
-                        lang={lang}
-                      />
-                    )}
-                    {CHAMPION_VIDEOS[activeChamp.id].en && (
-                      <LazyYouTubePlayer
-                        key={`${activeChamp.id}-en`}
-                        videoId={CHAMPION_VIDEOS[activeChamp.id].en!.videoId}
-                        title={
-                          lang !== 'en'
-                            ? CHAMPION_VIDEOS[activeChamp.id].en!.titleAr
-                            : CHAMPION_VIDEOS[activeChamp.id].en!.titleEn
-                        }
-                        badgeText="English Spotlight"
-                        accentColor="#0284c7"
-                        lang={lang}
-                      />
-                    )}
-                  </div>
-                )}
-              </section>
             </div>
             );
           })()}

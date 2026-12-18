@@ -1162,10 +1162,8 @@ export function App() {
                       : 'HORUS GG is an independent platform not affiliated with, endorsed, or sponsored by Riot Games or GRID.'}
                   </p>
                   <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? 'إشعارات الجهات الخارجية' : 'Third-party notices'}</h3>
-                    <p dir="ltr">HORUS GG was created under Riot Games&apos; &quot;Legal Jibber Jabber&quot; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
-                    <p dir="ltr">HORUS GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
-                    <p dir="ltr">HORUS GG and any product on it are not endorsed or sponsored by Riot Games or GRID.</p>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? 'إخلاء المسؤولية' : 'Disclaimer'}</h3>
+                    <p>{lang !== 'en' ? 'أُنشئ HORUS GG وفق سياسة «Legal Jibber Jabber» الخاصة بـRiot Games باستخدام أصول تملكها Riot Games. Riot Games لا تؤيد هذا المشروع ولا ترعاه.' : 'The title of your Project was created under Riot Games\' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.'}</p>
                   </div>
                 </div>
               )}

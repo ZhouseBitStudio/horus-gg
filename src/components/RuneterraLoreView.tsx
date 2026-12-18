@@ -4,10 +4,8 @@ import {
   ChevronDown,
   Clock,
   Compass,
-  Copy,
   Crown,
   ExternalLink,
-  Globe2,
   Image as ImageIcon,
   MapPin,
   Play,
@@ -29,7 +27,7 @@ import { RUNETERRA_TIMELINE } from '../data/runeterraTimeline';
 import { RUNETERRA_WORLD, type WorldGalleryImage } from '../data/runeterraWorldData';
 import { RUNETERRA_REGION_COPY } from '../data/runeterraRegionCopy';
 import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
-import { getArchiveChampionStories, getArchiveChampionStory, loreNamesMatch, normalizeLoreName, RUNETERRA_ARCHIVE_REGIONS, RUNETERRA_STORY_THREADS } from '../data/runeterraArchive';
+import { getArchiveChampionStories, getArchiveChampionStory, loreNamesMatch, normalizeLoreName, RUNETERRA_ARCHIVE_REGIONS } from '../data/runeterraArchive';
 import { CHAMPION_LORE_VIDEOS } from '../data/videoGuidesData';
 import type { DDragonChampionSummary } from '../services/riotApi';
 import { navigateRoute } from '../utils/navigation';
@@ -79,7 +77,7 @@ const champCountLabel = (ar: boolean, n: number): string => {
   return `${n} بطل`;
 };
 
-const FACT_ICONS = [Crown, Globe2, Zap, Shield];
+const FACT_ICONS = [Crown, Compass, Zap, Shield];
 
 const RegionEmblem: React.FC<{
   id: string;
@@ -137,7 +135,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   });
   const [openEra, setOpenEra] = useState<number>(0);
   const [lightbox, setLightbox] = useState<WorldGalleryImage | null>(null);
-  const [linkCopied, setLinkCopied] = useState(false);
   const [storyQuery, setStoryQuery] = useState('');
   const [mapZoom, setMapZoom] = useState(1);
   const [mapPan, setMapPan] = useState({ x: 0, y: 0 });
@@ -287,13 +284,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const startChamps = useMemo(() => {
-    if (!detail) return [];
-    return detail.startChampions
-      .map((id) => allChampions.find((c) => c.id.toLowerCase() === id.toLowerCase()))
-      .filter((c): c is DDragonChampionSummary => Boolean(c));
-  }, [detail, allChampions]);
-
   // Close dialogs on Escape and lock background scrolling while one is open.
   const dialogOpen = Boolean(activeChampId || lightbox);
   useEffect(() => {
@@ -341,13 +331,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   }, [dialogOpen]);
 
   const storyCopy = RUNETERRA_REGION_COPY[activeRegion];
-  const storySections = storyCopy
-    ? [
-        { id: 'place', titleAr: 'المكان', titleEn: 'The place', copy: storyCopy.place },
-        { id: 'people', titleAr: 'الناس', titleEn: 'The people', copy: storyCopy.people },
-        { id: 'wound', titleAr: 'الجرح', titleEn: 'The wound', copy: storyCopy.wound },
-      ]
-    : [];
   const nextRegionId = WORLD_ORDER[(WORLD_ORDER.indexOf(activeRegion) + 1) % WORLD_ORDER.length];
   const nextRegion = RUNETERRA_REGIONS[nextRegionId];
   const mediaItems = world
@@ -419,78 +402,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
         </div>
       </header>
 
-      {/* ───────────────────────── WORLD PICKER ───────────────────────── */}
-      <section className="order-2 space-y-3" aria-labelledby="worlds-heading">
-        <div className="flex items-end justify-between gap-3 flex-wrap">
-          <div>
-            <h2 id="worlds-heading" className="text-xl sm:text-2xl font-black flex items-center gap-2">
-              <Globe2 className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
-              {ar ? 'اختار عالمك' : 'Choose your world'}
-            </h2>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>
-              {ar ? 'دوس على أي عالم عشان تفتح حكايته وأبطاله وصوره كاملة.' : 'Tap any world to open its story, champions and full gallery.'}
-            </p>
-          </div>
-          <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-            {ar ? 'اسحب يمين وشمال على الموبايل ←' : 'Swipe on mobile →'}
-          </span>
-        </div>
-        <div className="-mx-1 px-1 flex gap-2.5 overflow-x-auto pb-2 snap-x lg:grid lg:grid-cols-5 xl:grid-cols-7 lg:overflow-visible lg:pb-0">
-          {WORLD_ORDER.map((key) => {
-            const meta = RUNETERRA_REGIONS[key];
-            const w = RUNETERRA_WORLD[key];
-            const d = RUNETERRA_REGION_DETAILS[key];
-            if (!meta || !w || !d) return null;
-            const count = getArchiveChampionStories(key).length || championsByRegion[key]?.length || 0;
-            const active = key === activeRegion;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => selectRegion(key, true)}
-                aria-pressed={active}
-                className="group relative w-[150px] lg:w-auto shrink-0 snap-start aspect-[4/5] lg:aspect-[3/4] rounded-2xl overflow-hidden border text-start cursor-pointer transition-all hover:-translate-y-0.5"
-                style={{
-                  borderColor: active ? meta.color : 'var(--border-subtle)',
-                  boxShadow: active ? `0 0 0 1px ${meta.color}, 0 14px 32px -20px ${meta.color}` : 'none',
-                }}
-              >
-                <LoreImage src={w.hero} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" fallback={shortRegionName(meta.nameAr).slice(0, 1)} />
-                <span
-                  className="absolute inset-0"
-                  style={{ background: 'linear-gradient(180deg, rgba(5,8,13,0.05) 0%, rgba(5,8,13,0.35) 45%, rgba(5,8,13,0.96) 100%)' }}
-                />
-                <span className="absolute top-2 start-2 flex items-center gap-1.5">
-                  <RegionEmblem id={key} detail={d} color={meta.color} size="sm" selected={active} />
-                  {active && (
-                    <span
-                      className="px-1.5 py-0.5 rounded-full text-[8px] font-black text-white"
-                      style={{ backgroundColor: 'rgba(5,8,13,0.82)', border: `1px solid ${meta.color}` }}
-                    >
-                      {ar ? 'مختار' : 'Selected'}
-                    </span>
-                  )}
-                </span>
-                <span className="absolute inset-x-0 bottom-0 p-2.5 space-y-0.5">
-                  <span className="block text-sm font-black text-white leading-tight drop-shadow">
-                    {ar ? shortRegionName(meta.nameAr) : meta.nameEn}
-                  </span>
-                  <span className="block text-[10px] font-bold text-white/70 truncate" dir="ltr">
-                    {meta.nameEn}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-black text-white/85 pt-0.5">
-                    <Users className="w-3 h-3" style={{ color: meta.color }} />
-                    {count ? champCountLabel(ar, count) : allChampions.length ? (ar ? 'لا يوجد أبطال' : 'No champions') : (ar ? 'جارٍ التحميل…' : 'Loading…')}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
       {/* ───────────────────────── OFFICIAL MAP + SELECTED SUMMARY ───────────────────────── */}
-      <section id="world-map" className="order-1 grid grid-cols-1 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] gap-5 scroll-mt-24">
+      <section id="world-map" className="order-1 scroll-mt-24">
         <div className="riot-panel p-3 sm:p-4 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div>
@@ -499,7 +412,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 {ar ? 'خريطة رونتيرا' : 'Map of Runeterra'}
               </h2>
               <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                {ar ? 'اختار منطقة. كبّر الخريطة بعجلة الماوس أو بالضغطتين، واسحبها بعد التكبير.' : 'Choose a region. Zoom with the mouse wheel or double-click, then drag to explore.'}
+                {ar ? 'اختار المنطقة من العلامات، وكبّر الخريطة واسحبها عند الحاجة.' : 'Choose a region from its marker. Zoom and drag the map as needed.'}
               </p>
             </div>
             <span
@@ -512,8 +425,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           </div>
 
           <div
-            className="relative -mx-3 sm:mx-auto w-[calc(100%+1.5rem)] sm:w-full max-w-[820px] aspect-square rounded-none sm:rounded-2xl overflow-hidden border touch-none select-none"
-            style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#0b1720', cursor: mapZoom > 1 ? (isMapDragging ? 'grabbing' : 'grab') : 'default' }}
+            className="relative -mx-3 sm:mx-auto w-[calc(100%+1.5rem)] sm:w-full max-w-[820px] aspect-square rounded-none sm:rounded-2xl overflow-hidden border select-none"
+            style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#0b1720', cursor: mapZoom > 1 ? (isMapDragging ? 'grabbing' : 'grab') : 'default', touchAction: mapZoom > 1 ? 'none' : 'pan-y' }}
             onWheel={(event) => { event.preventDefault(); zoomMap(event.deltaY < 0 ? 0.2 : -0.2); }}
             onDoubleClick={(event) => { if (!(event.target instanceof HTMLElement) || !event.target.closest('button')) zoomMap(mapZoom > 1 ? -2 : 1); }}
             onPointerDown={handleMapPointerDown}
@@ -603,62 +516,10 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
 
           <div className="text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             <MapPin className="w-3 h-3 inline me-1" style={{ color: 'var(--brand-gold)' }} />
-            {ar ? 'اختار أي علامة لفتح المنطقة، أو استخدم قائمة المناطق أسفل الخريطة.' : 'Select any marker or use the region list below the map.'}
+            {ar ? 'اضغط على علامة لفتح المنطقة.' : 'Select a marker to open its region.'}
           </div>
         </div>
 
-        {/* Selected region summary */}
-        <div
-          className="riot-panel p-5 space-y-4 min-w-0 self-start xl:sticky xl:top-24"
-          style={{ borderTop: `4px solid ${region.color}` }}
-        >
-          <div className="flex items-start gap-3">
-            <RegionEmblem id={activeRegion} detail={detail} color={region.color} size="lg" selected />
-            <div className="min-w-0 space-y-1">
-              <div className="text-[10px] font-black uppercase tracking-wider" style={{ color: 'var(--brand-gold)' }}>
-                {ar ? 'المنطقة المختارة' : 'Selected region'}
-              </div>
-              <h3 className="text-2xl font-black leading-tight">{ar ? region.nameAr : region.nameEn}</h3>
-              <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }} dir="ltr">
-                {region.nameEn}
-              </div>
-            </div>
-          </div>
-          {detail && (
-            <p className="text-sm font-bold leading-relaxed" style={{ color: 'var(--text-primary)' }}>
-              {ar ? storyCopy?.place.ar : storyCopy?.place.en}
-            </p>
-          )}
-          <button type="button" onClick={() => { void navigator.clipboard?.writeText(window.location.href).then(() => { setLinkCopied(true); window.setTimeout(() => setLinkCopied(false), 1800); }).catch(() => {}); }} className="inline-flex items-center gap-2 min-h-10 px-3 rounded-xl border text-xs font-bold cursor-pointer" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-            <Copy className="w-3.5 h-3.5" />{linkCopied ? (ar ? 'تم نسخ الرابط' : 'Link copied') : (ar ? 'انسخ رابط المنطقة' : 'Copy region link')}
-          </button>
-          <button
-            type="button"
-            onClick={() => selectRegion(activeRegion, true)}
-            className="w-full min-h-[44px] rounded-xl border text-sm font-black cursor-pointer transition-colors hover:opacity-90 inline-flex items-center justify-center gap-2"
-            style={{ borderColor: `${region.color}99`, backgroundColor: `${region.color}1f`, color: 'var(--text-primary)' }}
-          >
-            <BookOpen className="w-4 h-4" />
-            {ar ? `افتح تفاصيل ${regionLabel(activeRegion)} كاملة` : `Open the full ${regionLabel(activeRegion)} page`}
-          </button>
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {WORLD_ORDER.filter((k) => k !== activeRegion).slice(0, 6).map((k) => {
-              const m = RUNETERRA_REGIONS[k];
-              if (!m) return null;
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => selectRegion(k, true)}
-                  className="px-2.5 py-1 rounded-full text-[10px] font-bold border cursor-pointer transition-colors hover:opacity-80"
-                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
-                >
-                  {regionLabel(k)}
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </section>
 
       {/* ───────────────────────── REGION DETAIL ───────────────────────── */}
@@ -756,8 +617,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             })}
           </div>
 
-          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_330px] gap-5 items-start">
-            <div className="space-y-5 min-w-0">
+          <div className="space-y-5 min-w-0">
               <article className="riot-panel p-5 sm:p-6 space-y-5" style={{ borderTop: `3px solid ${region.color}` }}>
                 <h3 className="text-lg sm:text-xl font-black flex items-center gap-2">
                   <BookOpen className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
@@ -767,20 +627,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   {(ar ? detail.summaryAr : detail.summaryEn).split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
                     <p key={index} className="text-sm sm:text-base leading-8 whitespace-pre-line" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
                   ))}
-                </div>
-                <div className="pt-4 border-t space-y-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <h4 className="text-sm sm:text-base font-black" style={{ color: 'var(--brand-gold)' }}>{ar ? 'اقرأ المنطقة من ثلاث زوايا' : 'Read the region from three angles'}</h4>
-                <div className="space-y-3">
-                  {storySections.map((section, i) => (
-                    <section key={section.id} className="rounded-2xl border p-4 sm:p-5 flex gap-3 sm:gap-4" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-                      <span className="w-8 h-8 rounded-full text-sm font-black grid place-items-center shrink-0" style={{ backgroundColor: `${region.color}22`, color: region.color }}>{i + 1}</span>
-                      <div className="space-y-2 min-w-0">
-                        <h4 className="text-base font-black">{ar ? section.titleAr : section.titleEn}</h4>
-                        <p className="text-sm sm:text-base leading-8 whitespace-pre-line" style={{ color: 'var(--text-primary)' }}>{ar ? section.copy.ar : section.copy.en}</p>
-                      </div>
-                    </section>
-                  ))}
-                </div>
                 </div>
               </article>
 
@@ -812,77 +658,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   </div>
                 </article>
               )}
-            </div>
-
-            {/* Sticky aside */}
-            <div className="space-y-4 xl:sticky xl:top-24">
-              {startChamps.length > 0 && (
-                <div className="riot-panel p-4 space-y-3">
-                  <div>
-                    <h3 className="text-base font-black flex items-center gap-2">
-                      <Sparkles className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
-                      {ar ? 'ابدأ القصة من هنا' : 'Start the story here'}
-                    </h3>
-                    <p className="text-[11px] leading-relaxed mt-1" style={{ color: 'var(--text-secondary)' }}>
-                      {ar ? detail.startReasonAr : detail.startReasonEn}
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {startChamps.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => openChampionStory(c.id)}
-                        className="group relative aspect-[4/5] rounded-xl overflow-hidden border text-start cursor-pointer transition-all hover:-translate-y-0.5"
-                        style={{ borderColor: 'var(--border-subtle)' }}
-                      >
-                          <LoreImage src={getChampSplash(c.id)} alt="" className="absolute inset-0 w-full h-full object-cover object-[50%_18%] transition-transform duration-500 group-hover:scale-110" fallback={c.name.slice(0, 1)} />
-                        <span className="absolute inset-0" style={{ background: 'linear-gradient(180deg, transparent 35%, rgba(5,8,13,0.92) 100%)' }} />
-                        <span className="absolute inset-x-0 bottom-0 p-2 flex items-center gap-1.5">
-                          <LoreImage src={getChampIcon(c.id)} alt="" className="w-6 h-6 rounded-md border object-cover shrink-0" style={{ borderColor: `${region.color}cc` }} fallback={c.name.slice(0, 1)} />
-                          <span className="text-[11px] font-black text-white leading-tight truncate">{c.name}</span>
-                        </span>
-                        <span className="absolute top-1.5 end-1.5 w-6 h-6 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: `${region.color}cc` }}>
-                          <BookOpen className="w-3 h-3" />
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                  <p className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                    {ar ? 'اختار بطل عشان تعرف دوره وصلته بالمنطقة.' : 'Choose a champion to see their role and connection to this region.'}
-                  </p>
-                </div>
-              )}
-
-              <div className="riot-panel p-4 space-y-3">
-                <h3 className="text-base font-black flex items-center gap-2">
-                  <Compass className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
-                  {ar ? 'تنقل سريع' : 'Quick navigation'}
-                </h3>
-                <div className="space-y-1.5">
-                  {[
-                    { id: 'world-map', labelAr: 'الخريطة', labelEn: 'Map', icon: <Compass className="w-3.5 h-3.5" /> },
-                    { id: 'region-detail', labelAr: `تفاصيل ${regionLabel(activeRegion)}`, labelEn: `${regionLabel(activeRegion)} details`, icon: <BookOpen className="w-3.5 h-3.5" /> },
-                    { id: 'all-champions', labelAr: 'كل أبطال المنطقة', labelEn: 'All region champions', icon: <Users className="w-3.5 h-3.5" /> },
-                    { id: 'independent-stories', labelAr: 'المستقلون', labelEn: 'Independent champions', icon: <Sparkles className="w-3.5 h-3.5" /> },
-                    { id: 'story-threads', labelAr: 'خيوط القصص', labelEn: 'Story connections', icon: <Swords className="w-3.5 h-3.5" /> },
-                    { id: 'timeline', labelAr: 'الخط الزمني للقصة', labelEn: 'Story timeline', icon: <Clock className="w-3.5 h-3.5" /> },
-                  ].map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => scrollToId(item.id)}
-                      className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[40px] rounded-lg border text-xs font-bold cursor-pointer transition-colors hover:opacity-85"
-                      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-                    >
-                      <span style={{ color: 'var(--brand-gold)' }}>{item.icon}</span>
-                      {ar ? item.labelAr : item.labelEn}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-            </div>
           </div>
 
           {/* All region champions */}
@@ -908,9 +683,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     style={{ borderColor: activeChampId === c.id ? region.color : 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
                   >
                     <span className="relative w-full aspect-square rounded-xl overflow-hidden">
-                      <LoreImage src={getChampSplash(c.id)} alt="" className="absolute inset-0 w-full h-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-110" fallback={c.name.slice(0, 1)} />
-                      <span className="absolute inset-x-0 bottom-0 h-1/2" style={{ background: 'linear-gradient(180deg, transparent, rgba(5,8,13,0.78))' }} />
-                      <LoreImage src={getChampIcon(c.id)} alt="" className="absolute bottom-1.5 start-1.5 w-7 h-7 rounded-lg border-2 object-cover" style={{ borderColor: `${region.color}cc` }} fallback={c.name.slice(0, 1)} />
+                      <LoreImage src={getChampIcon(c.id)} alt={c.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" fallback={c.name.slice(0, 1)} />
                     </span>
                     <span className="text-[11px] font-extrabold leading-tight text-center line-clamp-1 w-full" style={{ color: 'var(--text-primary)' }}>
                       {c.name}
@@ -947,36 +720,11 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             {getArchiveChampionStories('runeterrans').map((story) => {
               const champ = allChampions.find((item) => loreNamesMatch(story.id, item.id, item.name));
               if (!champ) return null;
-              return <button key={story.id} type="button" onClick={() => openChampionStory(champ.id)} className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer hover:-translate-y-0.5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}><span className="relative w-full aspect-square rounded-xl overflow-hidden"><LoreImage src={getChampSplash(champ.id)} alt="" className="absolute inset-0 w-full h-full object-cover object-[50%_20%]" fallback={champ.name.slice(0, 1)} /><span className="absolute inset-x-0 bottom-0 h-1/2" style={{ background: 'linear-gradient(180deg, transparent, rgba(5,8,13,.8))' }} /></span><span className="text-[11px] font-black text-center">{story.nameAr}</span><span className="text-[9px] text-center line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{story.titleAr}</span></button>;
+              return <button key={story.id} type="button" onClick={() => openChampionStory(champ.id)} className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer hover:-translate-y-0.5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}><span className="relative w-full aspect-square rounded-xl overflow-hidden"><LoreImage src={getChampIcon(champ.id)} alt={champ.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" fallback={champ.name.slice(0, 1)} /></span><span className="text-[11px] font-black text-center">{story.nameAr}</span><span className="text-[9px] text-center line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{story.titleAr}</span></button>;
             })}
           </div>
         </section>
       )}
-
-      <section id="story-threads" className="order-5 riot-panel p-5 sm:p-6 space-y-4 scroll-mt-24">
-        <div>
-          <h2 className="text-lg sm:text-xl font-black flex items-center gap-2"><Swords className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />{ar ? 'خيوط بتربط الحكايات' : 'How the stories connect'}</h2>
-          <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{ar ? 'اختار مسارًا، وبعدها افتح أي بطل جواه عشان تكمّل الحكاية من زاوية تانية.' : 'Choose a thread, then open any champion in it to follow the story from another angle.'}</p>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          {RUNETERRA_STORY_THREADS.map((thread) => (
-            <article key={thread.id} className="rounded-2xl border p-4 space-y-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-              <div>
-                <h3 className="text-sm sm:text-base font-black" style={{ color: 'var(--text-primary)' }}>{ar ? thread.titleAr : thread.titleEn}</h3>
-                <p className="text-xs leading-6 mt-1" style={{ color: 'var(--text-secondary)' }}>{ar ? thread.descriptionAr : thread.descriptionEn}</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {thread.championIds.map((id) => {
-                  const champ = allChampions.find((item) => loreNamesMatch(id, item.id, item.name));
-                  if (!champ) return null;
-                  const story = getArchiveChampionStory(champ.id, champ.name);
-                  return <button key={id} type="button" onClick={() => openChampionStory(champ.id)} className="inline-flex items-center gap-1.5 ps-1 pe-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}><LoreImage src={getChampIcon(champ.id)} alt="" className="w-5 h-5 rounded-full object-cover" fallback={champ.name.slice(0, 1)} />{ar ? story?.nameAr || champ.name : champ.name}</button>;
-                })}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       {/* ───────────────────────── TIMELINE ───────────────────────── */}
       <section id="timeline" className="order-6 riot-panel p-5 sm:p-6 space-y-5 scroll-mt-24">
@@ -1088,11 +836,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end gap-3">
                 <LoreImage src={getChampIcon(activeChamp.id)} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 object-cover shrink-0" style={{ borderColor: `${activeProfile.region.color}cc` }} fallback={activeChamp.name.slice(0, 1)} />
                 <div className="min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-black border text-white" style={{ borderColor: `${activeProfile.region.color}aa`, backgroundColor: 'rgba(5,8,13,0.6)' }}>
-                    <MapPin className="w-2.5 h-2.5" style={{ color: activeProfile.region.color }} />
-                    {ar ? shortRegionName(activeProfile.region.nameAr) : activeProfile.region.nameEn}
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-black leading-tight mt-1">{activeChamp.name}</h3>
+                  <h3 className="text-2xl sm:text-3xl font-black leading-tight">{activeChamp.name}</h3>
                   <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
                     {ar ? activeProfile.primaryRoleAr : activeProfile.primaryRoleEn}
                   </div>
@@ -1256,12 +1000,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           </figure>
         </div>
       )}
-      <footer className="text-[10px] flex flex-wrap items-center gap-x-2 gap-y-1 pt-2" style={{ color: 'var(--text-secondary)' }}>
-        <span>{ar ? 'المصادر:' : 'Sources:'}</span>
-        <a href="https://universe.leagueoflegends.com/en_US/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">League of Legends Universe</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://map.leagueoflegends.com/en_US/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Runeterra Map</a>
-      </footer>
     </div>
   );
 };
