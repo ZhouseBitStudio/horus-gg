@@ -1518,28 +1518,28 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           {champViewTab === 'kit' && (
             <>
               {activeChampionLoreProfile && (
-                <section className="riot-panel p-4 sm:p-5 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-4 items-center">
-                  <div className="space-y-2">
-                    <div className="text-[10px] font-black" style={{ color: accentText }}>{lang !== 'en' ? 'هوية البطل' : 'Champion profile'}</div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-black border" style={{ borderColor: `${activeChampionLoreProfile.region.color}66`, color: activeChampionLoreProfile.region.color, backgroundColor: `${activeChampionLoreProfile.region.color}12` }}>
-                        {lang !== 'en' ? activeChampionLoreProfile.region.nameAr : activeChampionLoreProfile.region.nameEn}
-                      </span>
-                      <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-                        {lang !== 'en' ? activeChampionLoreProfile.primaryRoleAr : activeChampionLoreProfile.primaryRoleEn}
-                      </span>
-                    </div>
+                <section className="riot-panel p-4 sm:p-5 space-y-4">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div className="text-[10px] font-black" style={{ color: accentText }}>{lang !== 'en' ? 'أسلوب القتال' : 'Combat style'}</div>
+                    <span className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                      {lang !== 'en' ? activeChampionLoreProfile.primaryRoleAr : activeChampionLoreProfile.primaryRoleEn}
+                    </span>
                   </div>
-                  <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
                       { key: 'attack', ar: 'هجوم', en: 'Attack', color: '#f87171' },
                       { key: 'magic', ar: 'سحر', en: 'Magic', color: '#60a5fa' },
                       { key: 'defense', ar: 'دفاع', en: 'Defense', color: '#34d399' },
                       { key: 'difficulty', ar: 'صعوبة', en: 'Difficulty', color: '#fbbf24' },
                     ].map((stat) => (
-                      <div key={stat.key} className="min-w-12 text-center rounded-xl px-2.5 py-2" style={{ backgroundColor: 'var(--bg-muted)' }}>
-                        <div className="text-[9px] font-bold" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? stat.ar : stat.en}</div>
-                        <div className="text-sm font-black tabular-nums" style={{ color: stat.color }}>{activeChamp.info[stat.key as keyof typeof activeChamp.info]}/10</div>
+                      <div key={stat.key} className="min-w-0 rounded-xl px-3 py-2.5" style={{ backgroundColor: 'var(--bg-muted)' }}>
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? stat.ar : stat.en}</span>
+                          <span className="text-xs font-black tabular-nums" style={{ color: stat.color }}>{activeChamp.info[stat.key as keyof typeof activeChamp.info]}/10</span>
+                        </div>
+                        <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                          <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.max(0, Math.min(100, activeChamp.info[stat.key as keyof typeof activeChamp.info] * 10))}%`, backgroundColor: stat.color }} />
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -2930,6 +2930,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       {activeChamp.title}
                     </div>
                   </div>
+                  <span className="px-3 py-1 rounded-full text-xs font-extrabold border" style={{ borderColor: `${loreProfile.region.color}55`, color: loreProfile.region.color, backgroundColor: `${loreProfile.region.color}14` }}>
+                    {lang !== 'en' ? loreProfile.region.nameAr : loreProfile.region.nameEn}
+                  </span>
                 </div>
 
                 {/* Champion lore: use the supplied full Demacia story where available. */}
