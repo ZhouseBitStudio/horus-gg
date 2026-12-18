@@ -376,9 +376,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
         <p className="text-sm sm:text-base leading-relaxed max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
           {ar ? 'اختار مكان على الخريطة، واكتشف حكايته وأبطاله، وبعدها كمّل للمنطقة اللي بعدها.' : 'Choose a place on the map to meet its people, discover its story and follow the path onward.'}
         </p>
-        <button type="button" onClick={() => scrollToId('world-map')} className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl text-sm font-black cursor-pointer" style={{ backgroundColor: 'var(--brand-gold)', color: '#0b0d12' }}>
-          <Compass className="w-4 h-4" />{ar ? 'ابدأ من الخريطة' : 'Start from the map'}
-        </button>
         <div className="relative w-full max-w-2xl pt-1">
           <label className="relative block">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
@@ -426,6 +423,9 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             </div>
           )}
         </div>
+        <button type="button" onClick={() => scrollToId('world-map')} className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline cursor-pointer" style={{ color: 'var(--brand-gold)' }}>
+          <Compass className="w-3.5 h-3.5" />{ar ? 'أو انزل للخريطة مباشرة' : 'Or jump to the map'}
+        </button>
       </header>
 
       {/* ───────────────────────── OFFICIAL MAP + SELECTED SUMMARY ───────────────────────── */}
