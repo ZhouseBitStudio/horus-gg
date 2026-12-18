@@ -1,12 +1,12 @@
 {
-  "generatedFromCommit": "b13ccb6d46e8f521226bdf98b62b9fa1bbfcf38a",
+  "generatedFromCommit": "88a09dbb5cf6d5c146db326f8d3e4904b775a2eb",
   "counts": {
-    "dataFiles": 38,
-    "tournaments": 70,
+    "dataFiles": 43,
+    "tournaments": 74,
     "championsLoL": 173,
     "championsWildRift": 143,
     "builds": 11,
-    "proTricks": 111,
+    "proTricks": 102,
     "creators": 96,
     "glossaryTerms": 43,
     "glossaryCategories": 6,
@@ -23,18 +23,18 @@
     "valorantHistoryEntries": 10,
     "curatedValorantTeamRosters": 23,
     "curatedTeamCrests": 29,
-    "smokeRoutes": 19,
+    "smokeRoutes": 32,
     "publicFiles": 876,
     "publicImages": 870,
-    "dataExternalLinks": 2186
+    "dataExternalLinks": 1473
   },
   "exports": {
     "tournamentsData": {
-      "TOURNAMENTS_DATA": 70
+      "TOURNAMENTS_DATA": 74
     },
     "buildsData": {
       "MOBA_BUILDS": 11,
-      "PRO_TRICKS": 111
+      "PRO_TRICKS": 102
     },
     "creatorsData": {
       "INITIAL_CREATORS": 96
@@ -100,13 +100,28 @@
     "valorant-champions-detail",
     "streamers-valorant",
     "champion-detail",
-    "item-detail"
+    "item-detail",
+    "lore-ionia",
+    "lore-demacia",
+    "lore-noxus",
+    "lore-freljord",
+    "lore-piltover",
+    "lore-zaun",
+    "lore-shurima",
+    "lore-targon",
+    "lore-ixtal",
+    "lore-bilgewater",
+    "lore-shadowisles",
+    "lore-void",
+    "lore-bandle"
   ],
   "dataFiles": {
-    "src/data/buildsData.ts": "c66046a6c1a326ebb9d0840a4fe41894363d6a96ec52786d1a35d0bbfb005a34",
+    "src/data/buildsData.ts": "1df6fdba9bc14eef4a09b28b0297661e76a00aadc30f507b963df99c8db0c40c",
     "src/data/cdn.ts": "c044df4f997ea06594fc01487868f86a8793ae145d301f53e1d1389aac5709b1",
     "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
-    "src/data/championLoreData.ts": "f090d990766ca5b5872f4de2ee18d168bb8e8d4f5184082b51fb7ba6eb8e3417",
+    "src/data/championLoreData.ts": "cddba52b1481b0f7bbf0108d69b1c9c14c5e238bb8ec0aed95d4a466e3b02196",
+    "src/data/championLoreStories.ts": "02783b5fb06bb82f5b1956238af49a2deb0153ffd833443986380c7ed3e0f731",
+    "src/data/championRelatedCharacters.ts": "a5b22855edeaa80ace5e36edd203b0e18c517a8ce9f8e6659cc9f56345350ce6",
     "src/data/championStatsData.ts": "3e4c1e55152f07e966eeb441086a647337d22ea7488143c62c731c5f934f4bdd",
     "src/data/championTricksData.ts": "dfd79109bee80e5cf59553e01de4d74157dc4e4cc6c1d4f1774b499d567806ea",
     "src/data/championTricksExtra.ts": "8f5e1f400db26d24673b948fa656ab8f975a6cba6e6c9dafd671f5c4fe4dda97",
@@ -119,23 +134,26 @@
     "src/data/itemDescriptionsAr.ts": "188ec2ba0f99a0427ff4d05830db0bf0c1731c75980492b0ca6e66b2b398e71a",
     "src/data/itemProTips.ts": "e06a4f2c43fc7b1ab2078bcbee77a7efb3b34f74103e1166eb28dfab6a58ced1",
     "src/data/leaksData.ts": "ecc71d9e12ffc430ed5153451f73d12fbcf9eac15bb1fbf2e43e6282eb32d601",
-    "src/data/lolPcControlTricks.ts": "e6f08c42ea18616c48c537f45e60739a83b142672fb3a44eecad33964f6d6639",
+    "src/data/lolPcControlTricks.ts": "6231c5426343ae419fd2f4bc228e51931a5365d4d79a197b2d19482671fc1228",
     "src/data/lolRunesData.ts": "9fa7983b7c2435e43335779045a9ac9e0ce8db30fd9b71a19da132a5a126eae9",
     "src/data/patchHistoryData.ts": "44fbc44b8f685aa52b7287180557f2d2258e25f9a2f37ec0a4ef308e8b8ae709",
-    "src/data/runeIcons.ts": "82d21e0da49c21138b66a4b28cf10411e199364b53b43e5e9c32b88bee24845b",
-    "src/data/runeterraRegionDetails.ts": "5a70a5b9297909133dcbb12425ac8572c24f9e8beee7f339795b3f13a38803ad",
+    "src/data/runeIcons.ts": "00ef64b6c85ef1754a98575b907a53b25e59de6385e48d01e72bce2e570e59ba",
+    "src/data/runeterraArchive.ts": "461a54aeb079187f48fc528caed8d3d89190e3f7b592331d7aba20b2aea6db3c",
+    "src/data/runeterraRegionCopy.ts": "2ca41d7e906740881244dbe2201453c69f2204391bb6c63849601fd2f308db50",
+    "src/data/runeterraRegionDetails.ts": "2d4308f5ee6dea3f639489d68cb71635cb2cbaf917fad9acc5b0c85dc6c15e2e",
     "src/data/runeterraTimeline.ts": "c8ef49cc69dbe1f7d3b6e0e7d55973d9195a936b2b87ca7223378f165628d8d7",
     "src/data/runeterraWorldData.ts": "76960fe1b641c7ebe93ebc6d24d55074237d13f2d6d7894c3fc855714bf57147",
     "src/data/spellsData.ts": "3f110b735aa42e2b971c2b5ad064269001f68a4b591baa4bc5987b3b3236a040",
     "src/data/teamAccents.ts": "7359dd76fdf3ed088c95f210e73d7bcda6a6d1fd096fc41e7840016f96b95566",
     "src/data/teamCrests.ts": "66870fd84b2571b370f5f1bd55a6501dc925c82e21fa89b3c4f051b78d6cb69a",
     "src/data/tournamentApiMap.ts": "ebd45816661d585956a2d6e45320df8c4c59a4af347e0d582edf119227c568a5",
-    "src/data/tournamentsData.ts": "bd30d777129538fe3f76643177db27f3849b498c429cdced44f046adc0828d52",
+    "src/data/tournamentsData.ts": "b518e36ee5edaa3c06033e8ccf1e6d9f877d72ebbba2f31940f20eaed9cc1039",
     "src/data/valorantData.ts": "1d70344bc9ec8ed52d8631569a447863d8fdd69e0e5f23da3addc3fb2396f037",
     "src/data/videoGuidesData.ts": "d38b2e194d6fd0d82c1d46efe79a00d9a0ee8615889fdbed44d323afccf40b75",
     "src/data/wildRiftAbilities.ts": "17a98548fd1eab7753fe748ec10e64cbb00708c172a7e33d58e44d528e13b1aa",
-    "src/data/wildRiftAbilityVideos.ts": "6a51754970ce445e411cfaba115a52a51f591af7802ae21d14ff1cc5c806acfc",
+    "src/data/wildRiftAbilityVideos.ts": "60e28ab7ac4152635281a0e889b0d3fa9825ada7051472784d12b8c8e948ecc8",
     "src/data/wildRiftAllItems.ts": "61b69a391c0d9c2e35cd46515148e4e823f99c99ca7fcb3f7b34bba4feedf683",
+    "src/data/wildRiftBaseStats.ts": "8c50c8b6ab9d2d8bab01b3044c6bb04c9fa8aa690d77433b64dc2b00905fa3eb",
     "src/data/wildRiftImages.ts": "4d7142c3644d4045329352c1558f77b0722e2a7ace7e20b4ddb81f390370c786",
     "src/data/wildRiftItems.ts": "9d834bc2111b46c3dd1f16c0f41472bb9a36a46413fe7429422353096717e008",
     "src/data/wildRiftItemsPart1.ts": "45230c9415156e6994ce262043efe354d22da2feb6b6bf86e401265d90846cdc",
