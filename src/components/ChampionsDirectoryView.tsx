@@ -52,6 +52,8 @@ import { getChampionTricks } from '../data/championTricksData';
 import { getChampionLoreProfile } from '../data/championLoreData';
 import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
 import { getArchiveChampionStory } from '../data/runeterraArchive';
+import { StoryRelationshipCards } from './StoryRelationshipCards';
+import { getStoryRelationshipEntries } from '../utils/storyRelationshipEntries';
 import { CHAMPION_VS_TIPS } from '../data/championVsTips';
 import {
   type DDragonChampionDetail,
@@ -3056,12 +3058,33 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             const loreProfile = getChampionLoreProfile(activeChamp.id, activeChamp.tags || [], activeChamp.name);
             const archiveStory = getArchiveChampionStory(activeChamp.id, activeChamp.name);
             const championStory = CHAMPION_LORE_STORIES[activeChamp.id];
-            const relationshipIds = [...new Set([...loreProfile.allies, ...loreProfile.rivals, ...loreProfile.related])]
-              .filter((cid) => allChampions.some((champion) => champion.id.toLowerCase() === cid.toLowerCase()));
-            const expandedRelationships = expandedRelationshipsFor === activeChamp.id;
-            const visibleRelationshipIds = expandedRelationships ? relationshipIds : relationshipIds.slice(0, 6);
             const relationshipCopy = lang !== 'en' ? loreProfile.relationshipsAr : loreProfile.relationshipsEn;
-            const hasRelationshipSection = relationshipIds.length > 0 || Boolean(loreProfile.relationshipsAr || loreProfile.relationshipsEn);
+            const authoredStoryText = championStory
+              ? [
+                  lang === 'en' ? championStory.openingEn : championStory.openingAr,
+                  lang === 'en' ? championStory.turningPointEn : championStory.turningPointAr,
+                  lang === 'en' ? championStory.presentEn : championStory.presentAr,
+                ]
+              : lang !== 'en'
+                ? archiveStory?.paragraphsAr || []
+                : [];
+            const relationshipCandidates = [...new Set([...loreProfile.allies, ...loreProfile.rivals, ...loreProfile.related])]
+              .flatMap((id) => {
+                const champion = allChampions.find((item) => item.id.toLowerCase() === id.toLowerCase());
+                if (!champion) return [];
+                return [{
+                  id: champion.id,
+                  name: champion.name,
+                  nameAr: getArchiveChampionStory(champion.id, champion.name)?.nameAr,
+                }];
+              });
+            const relationshipEntries = getStoryRelationshipEntries(
+              relationshipCandidates.map((champion) => champion.id),
+              relationshipCandidates,
+              [relationshipCopy, ...authoredStoryText]
+            );
+            const expandedRelationships = expandedRelationshipsFor === activeChamp.id;
+            const hasRelationshipSection = relationshipEntries.length > 0;
             return (
             <div className="space-y-6">
               <section className="riot-panel p-4 sm:p-6 space-y-5">
@@ -3133,23 +3156,14 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 )}
 
                 {hasRelationshipSection && (
-                  <article className="rounded-xl p-4 border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                    <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? (relationshipCopy ? 'روابطه في الحكاية' : 'شخصيات مرتبطة بالقصة') : (relationshipCopy ? 'Story relationships' : 'Champions connected to this story')}</h3>
-                    {relationshipCopy && <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{relationshipCopy}</p>}
-                    {visibleRelationshipIds.length > 0 && <div className="flex flex-wrap gap-2">{visibleRelationshipIds.map((cid) => {
-                      const linkedChampion = allChampions.find((champion) => champion.id.toLowerCase() === cid.toLowerCase());
-                      return (
-                        <button key={cid} type="button" onClick={() => openChampById(cid)} aria-label={lang !== 'en' ? `افتح قصة ${linkedChampion?.name || formatChampionId(cid)}` : `Open ${linkedChampion?.name || formatChampionId(cid)}’s story`} className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
-                          <span className="relative grid w-5 h-5 shrink-0 place-items-center overflow-hidden rounded-full text-[9px] font-black" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
-                            {(linkedChampion?.name || formatChampionId(cid)).slice(0, 1)}
-                            <img src={getChampIcon(cid)} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} className="absolute inset-0 h-full w-full rounded-full object-cover" />
-                          </span>
-                          <span>{linkedChampion?.name || formatChampionId(cid)}</span>
-                        </button>
-                      );
-                    })}</div>}
-                    {relationshipIds.length > 6 && <button type="button" onClick={() => setExpandedRelationshipsFor(expandedRelationships ? null : activeChamp.id)} aria-expanded={expandedRelationships} className="min-h-9 rounded-lg px-2.5 text-xs font-bold cursor-pointer hover:opacity-80" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? (expandedRelationships ? 'عرض أقل' : `عرض كل الشخصيات (${relationshipIds.length})`) : (expandedRelationships ? 'Show less' : `Show all champions (${relationshipIds.length})`)}</button>}
-                  </article>
+                  <StoryRelationshipCards
+                    entries={relationshipEntries}
+                    lang={lang === 'en' ? 'en' : 'ar'}
+                    expanded={expandedRelationships}
+                    onToggle={() => setExpandedRelationshipsFor(expandedRelationships ? null : activeChamp.id)}
+                    onOpen={openChampById}
+                    accentColor={loreProfile.region.color}
+                  />
                 )}
 
                 {(CHAMPION_LORE_VIDEOS[activeChamp.id] || []).length > 0 && (
