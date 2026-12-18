@@ -2966,6 +2966,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             const archiveStory = getArchiveChampionStory(activeChamp.id, activeChamp.name);
             const championStory = CHAMPION_LORE_STORIES[activeChamp.id];
             const relationshipIds = [...new Set([...loreProfile.allies, ...loreProfile.rivals, ...loreProfile.related])];
+            const relationshipCopy = lang !== 'en' ? loreProfile.relationshipsAr : loreProfile.relationshipsEn;
+            const hasRelationshipSection = relationshipIds.length > 0 || Boolean(loreProfile.relationshipsAr || loreProfile.relationshipsEn);
             return (
             <div className="space-y-6">
               <section className="riot-panel p-4 sm:p-6 space-y-5">
@@ -3036,10 +3038,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 )}
 
-                {loreProfile.relationshipsAr && (
+                {hasRelationshipSection && (
                   <article className="rounded-xl p-4 border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                    <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? 'روابطه في الحكاية' : 'Story relationships'}</h3>
-                    <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? loreProfile.relationshipsAr : loreProfile.relationshipsEn}</p>
+                    <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? (relationshipCopy ? 'روابطه في الحكاية' : 'شخصيات مرتبطة بالقصة') : (relationshipCopy ? 'Story relationships' : 'Champions connected to this story')}</h3>
+                    {relationshipCopy && <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{relationshipCopy}</p>}
                     {relationshipIds.length > 0 && <div className="flex flex-wrap gap-2">{relationshipIds.map((cid) => {
                       const linkedChampion = allChampions.find((champion) => champion.id.toLowerCase() === cid.toLowerCase());
                       return (
