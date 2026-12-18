@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "eb93c62ee955b33cba04f243aefacee2e084054d",
+  "generatedFromCommit": "30addebea45def9085529ba203957dc0ae16da48",
   "counts": {
     "dataFiles": 43,
     "tournaments": 74,
@@ -119,7 +119,7 @@
     "src/data/buildsData.ts": "1df6fdba9bc14eef4a09b28b0297661e76a00aadc30f507b963df99c8db0c40c",
     "src/data/cdn.ts": "c044df4f997ea06594fc01487868f86a8793ae145d301f53e1d1389aac5709b1",
     "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
-    "src/data/championLoreData.ts": "23dbbf4fde80af93c49d1819c721b15ee6a5218a0c503fff8af41a072f04627a",
+    "src/data/championLoreData.ts": "bf6cbc2128c2d584172925615f1d030346b75e7a08ebbbaa69119ff5105ca977",
     "src/data/championLoreStories.ts": "02783b5fb06bb82f5b1956238af49a2deb0153ffd833443986380c7ed3e0f731",
     "src/data/championRelatedCharacters.ts": "a5b22855edeaa80ace5e36edd203b0e18c517a8ce9f8e6659cc9f56345350ce6",
     "src/data/championStatsData.ts": "3e4c1e55152f07e966eeb441086a647337d22ea7488143c62c731c5f934f4bdd",
