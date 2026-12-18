@@ -1,6 +1,13 @@
 {
   "suppressedLolPcControlTrickIds": [
     "trick-pc-mouse-grip",
-    "trick-pc-ergonomics"
+    "trick-pc-windows-mouse",
+    "trick-pc-mouse-sens",
+    "trick-pc-cursor-placement",
+    "trick-pc-click-discipline",
+    "trick-pc-mouse-buttons",
+    "trick-pc-ergonomics",
+    "trick-pc-stutter-step",
+    "trick-pc-bind-amc-leftclick"
   ]
 }
