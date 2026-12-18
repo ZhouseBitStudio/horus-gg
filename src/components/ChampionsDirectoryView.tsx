@@ -781,7 +781,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   const [expandedPrimaryRunes, setExpandedPrimaryRunes] = useState<boolean>(false);
   const [expandedSecondaryRunes, setExpandedSecondaryRunes] = useState<boolean>(false);
   const [champViewTab, setChampViewTab] = useState<'kit' | 'lore'>('kit');
-  const [expandedRelationshipsFor, setExpandedRelationshipsFor] = useState<string | null>(null);
   const [champDetail, setChampDetail] = useState<DDragonChampionDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
@@ -3083,7 +3082,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               relationshipCandidates,
               [relationshipCopy, ...authoredStoryText]
             );
-            const expandedRelationships = expandedRelationshipsFor === activeChamp.id;
             const hasRelationshipSection = relationshipEntries.length > 0;
             return (
             <div className="space-y-6">
@@ -3159,8 +3157,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   <StoryRelationshipCards
                     entries={relationshipEntries}
                     lang={lang === 'en' ? 'en' : 'ar'}
-                    expanded={expandedRelationships}
-                    onToggle={() => setExpandedRelationshipsFor(expandedRelationships ? null : activeChamp.id)}
                     onOpen={openChampById}
                     accentColor={loreProfile.region.color}
                   />

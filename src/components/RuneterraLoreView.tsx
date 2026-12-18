@@ -137,7 +137,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   const [openEra, setOpenEra] = useState<number>(0);
   const [lightbox, setLightbox] = useState<WorldGalleryImage | null>(null);
   const [showAllGallery, setShowAllGallery] = useState(false);
-  const [expandedRelationshipsFor, setExpandedRelationshipsFor] = useState<string | null>(null);
   const [storyQuery, setStoryQuery] = useState('');
   const [mapZoom, setMapZoom] = useState(1);
   const [mapPan, setMapPan] = useState({ x: 0, y: 0 });
@@ -200,7 +199,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     activeRelationshipCandidates,
     [activeRelationshipCopy, ...activeStoryText]
   );
-  const activeRelationshipsExpanded = activeChamp ? expandedRelationshipsFor === activeChamp.id : false;
   const hasActiveRelationshipSection = activeRelationshipEntries.length > 0;
   const archiveStoriesForSearch = useMemo(() => {
     const query = normalizeLoreName(storyQuery.trim());
@@ -918,8 +916,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 <StoryRelationshipCards
                   entries={activeRelationshipEntries}
                   lang={ar ? 'ar' : 'en'}
-                  expanded={activeRelationshipsExpanded}
-                  onToggle={() => setExpandedRelationshipsFor(activeRelationshipsExpanded ? null : activeChamp.id)}
                   onOpen={openChampionStory}
                   accentColor={activeProfile?.region.color}
                 />

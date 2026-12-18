@@ -1,13 +1,10 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
 import { getChampIcon } from '../data/cdn';
 import type { StoryRelationshipEntry } from '../utils/storyRelationshipEntries';
 
 interface StoryRelationshipCardsProps {
   entries: StoryRelationshipEntry[];
   lang: 'ar' | 'en';
-  expanded: boolean;
-  onToggle: () => void;
   onOpen: (championId: string) => void;
   accentColor?: string;
 }
@@ -15,13 +12,11 @@ interface StoryRelationshipCardsProps {
 export const StoryRelationshipCards: React.FC<StoryRelationshipCardsProps> = ({
   entries,
   lang,
-  expanded,
-  onToggle,
   onOpen,
   accentColor = 'var(--brand-gold)',
 }) => {
   if (!entries.length) return null;
-  const visibleEntries = expanded ? entries : entries.slice(0, 6);
+  const visibleEntries = entries.slice(0, 4);
   const arabic = lang !== 'en';
 
   return (
@@ -57,12 +52,6 @@ export const StoryRelationshipCards: React.FC<StoryRelationshipCardsProps> = ({
           </button>
         ))}
       </div>
-      {entries.length > 6 && (
-        <button type="button" onClick={onToggle} aria-expanded={expanded} className="min-h-9 inline-flex items-center gap-1 rounded-lg px-2.5 text-xs font-bold cursor-pointer hover:opacity-80" style={{ color: accentColor }}>
-          {arabic ? (expanded ? 'عرض أقل' : 'شخصيات أخرى (' + (entries.length - 6) + ')') : (expanded ? 'Show less' : 'More characters (' + (entries.length - 6) + ')')}
-          <ChevronDown className={expanded ? 'w-3.5 h-3.5 transition-transform rotate-180' : 'w-3.5 h-3.5 transition-transform'} />
-        </button>
-      )}
     </article>
   );
 };
