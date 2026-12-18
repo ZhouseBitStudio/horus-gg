@@ -711,7 +711,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <div className="flex items-center justify-between">
                     <span
                       className="eyebrow-label uppercase"
-                      style={{ color: g.accent }}
+                      style={{ color: 'rgba(255,255,255,0.55)' }}
                     >
                       {lang !== 'en' ? g.tagAr : g.tag}
                     </span>
