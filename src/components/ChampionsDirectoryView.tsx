@@ -2658,11 +2658,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25"
                                             style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}
                                           >
-                                            <span
-                                              aria-hidden
-                                              className="absolute -start-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full"
-                                              style={{ backgroundColor: pColor }}
-                                            />
                                             {rIcon && (
                                               <span
                                                 className="w-8 h-8 horus-icon-hex p-[1.5px] shrink-0 flex items-center justify-center"
@@ -2797,11 +2792,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25"
                                             style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}
                                           >
-                                            <span
-                                              aria-hidden
-                                              className="absolute -start-4 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full"
-                                              style={{ backgroundColor: sColor }}
-                                            />
                                             {rIcon && (
                                               <span
                                                 className="w-8 h-8 horus-icon-hex p-[1.5px] shrink-0 flex items-center justify-center"
