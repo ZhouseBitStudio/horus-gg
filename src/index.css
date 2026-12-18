@@ -164,10 +164,6 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-[dir='ltr'] body {
-  font-family: 'Inter', Arial, system-ui, sans-serif;
-}
-
 h1, h2 {
   font-weight: 700;
 }
