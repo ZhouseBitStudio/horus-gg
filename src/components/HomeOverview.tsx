@@ -347,7 +347,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
               {q && (searchSuggestions.length > 0 || quickMatches.creators.length > 0 || quickMatches.tournaments.length > 0) && (
                 <div
-                  className="p-3 rounded-2xl backdrop-blur-md border flex flex-wrap items-center gap-2"
+                  className="p-3 rounded-md border flex flex-wrap items-center gap-2"
                   style={{
                     backgroundColor: theme === 'light' ? 'var(--bg-surface)' : 'rgba(9,10,15,0.9)',
                     borderColor: 'var(--border-subtle)',
@@ -416,7 +416,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   onClick={() => onNavigate('matches')}
                   className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[var(--amber-text)]" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--text-secondary)]" />
                   <span style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'قادمة' : 'Upcoming'}
                   </span>
@@ -434,7 +434,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   onClick={() => onNavigate('matches')}
                   className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
                 >
-                  <span className="w-2 h-2 rounded-full bg-white/25" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--text-secondary)] opacity-60" />
                   <span style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'نتائج' : 'Results'}
                   </span>
@@ -476,8 +476,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         {/* Matches are the first content block so live and upcoming games are visible sooner. */}
         <section className="space-y-3" aria-label={lang !== 'en' ? 'المباريات المباشرة والقادمة' : 'Live and upcoming matches'}>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[var(--amber-text)]'}`} />
+            <h2 className="text-lg sm:text-xl font-black">
               {spotlightMode === 'live'
                 ? t3(lang, 'مباريات مباشرة الآن', 'ماتشات شغالة دلوقتي', 'Live right now')
                 : spotlightMode === 'results'
@@ -705,7 +704,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   }}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
+                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 transition-opacity duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
                 <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
@@ -869,7 +868,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <span>{lang !== 'en' ? 'الأدوات' : 'Items'}</span>
                 </span>
               </div>
-              <h3 className="text-base font-bold group-hover:text-[var(--accent-blue)] transition-colors">
+              <h3 className="text-base font-bold">
                 {lang !== 'en' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -904,7 +903,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <span>{lang !== 'en' ? 'صناع المحتوى' : 'Creators'}</span>
                 </span>
               </div>
-              <h3 className="text-base font-semibold group-hover:text-[var(--brand-gold)] transition-colors">
+              <h3 className="text-base font-semibold">
                 {lang !== 'en' ? 'أشهر صناع المحتوى وقنواتهم الرسمية' : 'Top Creators & Official Channels'}
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -1031,7 +1030,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             <span>{statusLabel}</span>
                           </span>
                         </div>
-                        <div className="text-sm sm:text-[15px] font-bold break-words group-hover:text-[var(--amber-text)] transition-colors">
+                        <div className="text-sm sm:text-[15px] font-bold break-words">
                           {t.title}
                         </div>
                       </div>
@@ -1146,11 +1145,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       {/* Match Detail Modal on Home */}
       {selectedMatch && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => setSelectedMatch(null)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl p-6 space-y-5 shadow-2xl"
+            className="w-full max-w-lg rounded-lg p-6 space-y-5"
             style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >

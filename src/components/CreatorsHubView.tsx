@@ -1556,12 +1556,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
         {/* Team / Creator Hero Banner */}
         <section
-          className="relative overflow-hidden rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6"
+          className="relative overflow-hidden rounded-lg p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6"
           style={{
-            background:
-              'radial-gradient(120% 140% at 85% 0%, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.06) 42%, rgba(0,0,0,0) 72%), var(--bg-surface)',
+            background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
           <div className="flex min-w-0 items-center gap-4 sm:gap-5">
@@ -1569,8 +1567,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <img loading="lazy" decoding="async"
                 src={teamProfileLogo}
                 alt={activeProfile.name}
-                className="w-[76px] h-[76px] sm:w-28 sm:h-28 rounded-2xl object-contain shrink-0 p-2"
-                style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.62) 100%)', boxShadow: '0 14px 34px -14px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.12)' }}
+                className="w-[76px] h-[76px] sm:w-28 sm:h-28 rounded-lg object-contain shrink-0 p-2"
+                style={{ backgroundColor: 'var(--bg-elevated)' }}
               />
             ) : (
               <div
@@ -1635,7 +1633,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       href={p.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="relative px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all hover:brightness-110 hover:-translate-y-0.5 shadow-sm border border-transparent"
+                      className="relative px-5 py-3 rounded-lg text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-colors hover:brightness-110 border border-transparent"
                       style={getPlatformButtonStyle(p.platform, isPlatformLive, hasAnyLive && !isPlatformLive)}
                     >
                       {getPlatformIcon(p.platform)}
@@ -2324,7 +2322,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     return (
                       <div
                         key={series.key}
-                        className="group relative flex min-h-[208px] min-w-0 flex-col overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5"
+                        className="group relative flex min-h-[208px] min-w-0 flex-col overflow-hidden rounded-lg p-4 sm:p-5 transition-colors"
                         style={{
                           background: isSelected
                             ? `linear-gradient(145deg, ${gameColor}22, var(--bg-surface) 62%)`
@@ -2752,7 +2750,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   return (
                   <div
                     key={team.id}
-                    className="group relative h-full min-h-[224px] overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
+                    className="group relative h-full min-h-[224px] overflow-hidden rounded-lg p-4 sm:p-5 flex flex-col gap-3"
                     style={{
                       background: 'linear-gradient(158deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.012) 58%, rgba(245,158,11,0.055) 100%)',
                       boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 32px -24px rgba(0,0,0,0.9)',
@@ -2780,11 +2778,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)',
                         }}
                       >
-                        <span
-                          aria-hidden
-                          className="absolute inset-0 rounded-full blur-lg opacity-70"
-                          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.3) 0%, rgba(245,158,11,0) 70%)' }}
-                        />
                         {crest ? (
                           <img
                             src={crest}
@@ -2800,7 +2793,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       </div>
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-bold text-[13px] sm:text-sm leading-5 line-clamp-2 min-w-0 transition-colors group-hover:text-[#f5b942]">
+                          <span className="font-bold text-[13px] sm:text-sm leading-5 line-clamp-2 min-w-0">
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -3193,14 +3186,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {/* Match Detail Modal (1v1 / Team vs Team + Live Stream) */}
             {selectedMatch && (
               <div
-                className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+                className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
                 onClick={() => setSelectedMatch(null)}
               >
                 <div
                   role="dialog"
                   aria-modal="true"
                   aria-label={lang !== 'en' ? 'تفاصيل المباراة' : 'Match details'}
-                  className="w-full max-w-lg rounded-2xl p-6 space-y-5 shadow-2xl border"
+                  className="w-full max-w-lg rounded-lg p-6 space-y-5 border"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -3612,13 +3605,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
       {notifyPromptCreator && (
         <div
-          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4"
           onClick={() => setNotifyPromptCreator(null)}
         >
           <div
             role="dialog"
             aria-modal="true"
-            className="w-full max-w-sm rounded-2xl border p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-sm rounded-lg border p-5 space-y-4"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -3676,13 +3669,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
       {showDeniedPopup && (
         <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
           onClick={() => setShowDeniedPopup(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
-            className="w-full max-w-sm rounded-2xl border p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-sm rounded-lg border p-5 space-y-4"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >

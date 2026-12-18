@@ -1356,7 +1356,7 @@ export function App() {
           {liveToasts.map((toast) => (
             <div
               key={toast.id}
-              className={`horus-notif-popup${toast.closing ? ' horus-notif-popup--out' : ''} pointer-events-auto flex items-center gap-3 p-3 rounded-2xl border shadow-2xl backdrop-blur-md max-w-[360px] w-full`}
+              className={`horus-notif-popup${toast.closing ? ' horus-notif-popup--out' : ''} pointer-events-auto flex items-center gap-3 p-3 rounded-lg border max-w-[360px] w-full`}
               style={{
                 backgroundColor: 'rgba(11, 14, 20, 0.94)',
                 borderColor: toast.color,

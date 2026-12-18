@@ -763,10 +763,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         new CustomEvent('horus-backdrop-change', {
           detail: {
             img: getDDragonSplash(activeChamp.id, selectedSkinNum),
-            glow:
-              game === 'wild-rift'
-                ? 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 130, 246, 0.24), transparent 68%)'
-                : 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.24), transparent 68%)',
           },
         })
       );
@@ -1409,7 +1405,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           <div className="relative z-10 page-wrap pt-5 flex items-center justify-between gap-3">
             <button
               onClick={closeChampion}
-              className="px-4 py-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-4 py-2 rounded-full border border-white/15 bg-black/55 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <BackIcon className="w-4 h-4" />
               <span>
@@ -1442,7 +1438,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     : getDDragonChampSquare(liveVersion, activeChamp.id)
                 }
                 alt={activeChamp.name}
-                className="w-20 h-20 sm:w-24 sm:h-24 horus-icon-bevel shrink-0 object-cover object-top shadow-2xl"
+                className="w-20 h-20 sm:w-24 sm:h-24 horus-icon-bevel shrink-0 object-cover object-top"
                 style={{ border: `2px solid ${accent}` }}
               />
               <div className="space-y-1 min-w-0">
@@ -1472,7 +1468,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             {/* Right Hero Metrics: Live Win/Pick/Ban + Base Stats (Symmetric Mobile-First) */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
               {champStat && (
-                <div className="w-full sm:w-auto grid grid-cols-3 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
+                <div className="w-full sm:w-auto grid grid-cols-3 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز' : 'Win Rate'}</div>
                     <div className={`text-sm sm:text-base font-black tabular-nums ${champStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>
@@ -1491,7 +1487,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               )}
 
               {pcChampionStat?.winRate != null && (
-                <div className="w-full sm:w-auto grid grid-cols-2 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
+                <div className="w-full sm:w-auto grid grid-cols-2 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز — PC' : 'Win Rate — PC'}</div>
                     <div className={`text-sm sm:text-base font-black tabular-nums ${pcChampionStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>{pcChampionStat.winRate.toFixed(1)}%</div>
@@ -1507,7 +1503,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   presenting them as Wild Rift stats; both games get their own
                   win-rate panel above. */}
               {champDetail && game === 'lol-pc' && (
-                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
+                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
                     {[
                       { ar: 'الصحة', en: 'Health', v: champDetail.stats.hp, col: '#34d399' },
@@ -1528,7 +1524,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
               )}
               {wildRiftChampionBaseStat && game === 'wild-rift' && (
-                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
+                <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
                     {[
                       { ar: 'الصحة', en: 'Health', v: wildRiftChampionBaseStat.hp[0], col: '#34d399' },
@@ -1592,18 +1588,18 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
-                      { key: 'attack', ar: 'هجوم', en: 'Attack', color: '#f87171' },
-                      { key: 'magic', ar: 'سحر', en: 'Magic', color: '#60a5fa' },
-                      { key: 'defense', ar: 'دفاع', en: 'Defense', color: '#34d399' },
-                      { key: 'difficulty', ar: 'صعوبة', en: 'Difficulty', color: 'var(--amber-hover)' },
+                      { key: 'attack', ar: 'هجوم', en: 'Attack' },
+                      { key: 'magic', ar: 'سحر', en: 'Magic' },
+                      { key: 'defense', ar: 'دفاع', en: 'Defense' },
+                      { key: 'difficulty', ar: 'صعوبة', en: 'Difficulty' },
                     ].map((stat) => (
                       <div key={stat.key} className="min-w-0 rounded-xl px-3 py-2.5" style={{ backgroundColor: 'var(--bg-muted)' }}>
                         <div className="flex items-center justify-between gap-2 mb-2">
                           <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? stat.ar : stat.en}</span>
-                          <span className="text-xs font-black tabular-nums" style={{ color: stat.color }}>{activeChamp.info[stat.key as keyof typeof activeChamp.info]}/10</span>
+                          <span className="text-xs font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>{activeChamp.info[stat.key as keyof typeof activeChamp.info]}/10</span>
                         </div>
                         <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)' }}>
-                          <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.max(0, Math.min(100, activeChamp.info[stat.key as keyof typeof activeChamp.info] * 10))}%`, backgroundColor: stat.color }} />
+                          <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.max(0, Math.min(100, activeChamp.info[stat.key as keyof typeof activeChamp.info] * 10))}%`, backgroundColor: accent }} />
                         </div>
                       </div>
                     ))}
@@ -2378,7 +2374,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                       <div
                         key={path.id}
                         className="rounded-2xl p-3 sm:p-4 border space-y-3 min-w-0"
-                        style={{ background: `radial-gradient(ellipse at 50% 0%, ${color}1a 0%, var(--bg-muted) 70%)`, borderColor: `${color}55` }}
+                        style={{ background: 'var(--bg-muted)', borderColor: `${color}55` }}
                       >
                         <button type="button" onClick={() => setExpanded((open) => !open)} aria-expanded={expanded} className="w-full flex items-center justify-between gap-2.5 pb-2 border-b text-start cursor-pointer" style={{ borderColor: `${color}33` }}>
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -2508,7 +2504,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <div
                           className="rounded-2xl p-3.5 sm:p-4 border space-y-3"
                           style={{
-                            background: `radial-gradient(ellipse at 50% 0%, ${pColor}1a 0%, var(--bg-muted) 70%)`,
+                            background: 'var(--bg-muted)',
                             borderColor: `${pColor}40`,
                           }}
                         >
@@ -2691,7 +2687,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         <div
                           className="rounded-2xl p-3.5 sm:p-4 border space-y-3"
                           style={{
-                            background: `radial-gradient(ellipse at 50% 0%, ${sColor}1a 0%, var(--bg-muted) 70%)`,
+                            background: 'var(--bg-muted)',
                             borderColor: `${sColor}40`,
                           }}
                         >
@@ -3541,11 +3537,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             {/* Standalone Build Detail Modal */}
             {selectedBuildCard && (
               <div
-                className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+                className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
                 onClick={() => setSelectedBuildCard(null)}
               >
                 <div
-                  className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-5 shadow-2xl border"
+                  className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg p-6 space-y-5 border"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   onClick={(e) => e.stopPropagation()}
                 >

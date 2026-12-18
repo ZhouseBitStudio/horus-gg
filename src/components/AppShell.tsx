@@ -241,14 +241,14 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [openSubGroup, setOpenSubGroup] = useState<'tools' | 'esports' | null>('tools');
   const drawerSearchInputRef = React.useRef<HTMLInputElement | null>(null);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [customBackdrop, setCustomBackdrop] = useState<{ img: string; glow?: string } | null>(null);
+  const [customBackdrop, setCustomBackdrop] = useState<{ img: string } | null>(null);
   const supportBtnRef = React.useRef<HTMLButtonElement | null>(null);
 
   React.useEffect(() => {
     const handleBackdropChange = (e: Event) => {
-      const detail = (e as CustomEvent<{ img?: string | null; glow?: string }>).detail;
+      const detail = (e as CustomEvent<{ img?: string | null }>).detail;
       if (detail?.img) {
-        setCustomBackdrop({ img: detail.img, glow: detail.glow });
+        setCustomBackdrop({ img: detail.img });
       } else {
         setCustomBackdrop(null);
       }
@@ -363,18 +363,15 @@ export const AppShell: React.FC<AppShellProps> = ({
     return theme === 'light' ? { bg: '#8a6d32', text: '#ffffff' } : { bg: '#cdae6e', text: 'var(--on-brand)' };
   };
 
-  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
+  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string }> = {
     'wild-rift': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gwen_0.jpg',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%)',
     },
     'lol-pc': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zaahen_0.jpg',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200, 170, 110, 0.22), transparent 65%)',
     },
     valorant: {
       img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/listviewicon.png',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.22), transparent 65%)',
     },
   };
   const activeBackdrop = customBackdrop || (backdropGame ? GAME_BACKDROPS[backdropGame] : null);
@@ -397,7 +394,6 @@ export const AppShell: React.FC<AppShellProps> = ({
               theme === 'dark' ? 'opacity-[0.06]' : 'opacity-[0.03]'
             }`}
           />
-          {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500 opacity-35" style={{ background: activeBackdrop.glow }} />}
           <div
             className="absolute inset-0"
             style={{
@@ -517,7 +513,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setMoreMenuOpen(false)} />
                   <div
-                    className="animate-horus-dropdown absolute top-full mt-2 end-0 z-50 w-64 rounded-xl p-2 border shadow-2xl space-y-1.5 backdrop-blur-xl"
+                    className="animate-horus-dropdown absolute top-full mt-2 end-0 z-50 w-64 rounded-lg p-2 border space-y-1.5"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     <button
@@ -697,7 +693,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={lang !== 'en' ? 'القائمة الرئيسية والإعدادات' : 'Main Menu & Settings'}
-            className="animate-horus-sidebar w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-e overflow-y-auto shadow-2xl"
+            className="animate-horus-sidebar w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-e overflow-y-auto"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -963,7 +959,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {welcomeBanner && (
         <div
           role="status"
-          className="animate-horus-dropdown fixed top-20 inset-x-4 sm:inset-x-auto sm:end-6 sm:w-[400px] z-[65] rounded-2xl border p-4 shadow-2xl flex items-start gap-3"
+          className="animate-horus-dropdown fixed top-20 inset-x-4 sm:inset-x-auto sm:end-6 sm:w-[400px] z-[65] rounded-lg border p-4 flex items-start gap-3"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--brand-gold)', color: 'var(--text-primary)' }}
         >
           <img src={BRAND_MARK} alt="" width={28} height={28} className="horus-ai-eye w-7 h-7 object-contain shrink-0 mt-0.5" />
@@ -1123,14 +1119,14 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {showSettingsModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => setShowSettingsModal(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label={lang !== 'en' ? 'لوحة التحكم والإعدادات' : 'Control Panel & Settings'}
-            className="w-full max-w-md rounded-2xl border p-5 sm:p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-md rounded-lg border p-5 sm:p-6 space-y-4"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1317,14 +1313,14 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {showAuthModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => setShowAuthModal(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label={lang !== 'en' ? 'حساب حورس والمزامنة' : 'Horus Account & Sync'}
-            className="w-full max-w-md rounded-2xl border p-5 sm:p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-md rounded-lg border p-5 sm:p-6 space-y-4"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >

@@ -209,7 +209,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
           <div
             ref={tooltipRef}
             role="tooltip"
-            className={`fixed z-[999] w-72 sm:w-80 max-w-[calc(100vw-16px)] p-4 rounded-2xl shadow-2xl border space-y-2.5 ${
+            className={`fixed z-[999] w-72 sm:w-80 max-w-[calc(100vw-16px)] p-4 rounded-md border space-y-2.5 ${
               pinned ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
             style={{

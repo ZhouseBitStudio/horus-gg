@@ -239,7 +239,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         new CustomEvent('horus-backdrop-change', {
           detail: {
             img,
-            glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.28), transparent 68%)',
           },
         })
       );
@@ -621,7 +620,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       e.preventDefault();
                       openAgent(agent);
                     }}
-                    className="group relative rounded-2xl overflow-hidden bg-[#0e1420] text-start transition-all cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl hover:-translate-y-1"
+                    className="group relative rounded-lg overflow-hidden bg-[#0e1420] text-start transition-colors cursor-pointer aspect-[3/4]"
                   >
                     <img
                       src={`/agents/${agent.uuid}.webp`}
@@ -638,7 +637,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070a10] via-[#070a10]/25 to-transparent" />
 
                     <div className="absolute top-0 inset-x-0 z-10 p-2.5 flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold text-slate-200">
+                      <span className="px-2 py-0.5 rounded-full bg-black/60 text-[10px] font-semibold text-slate-200">
                         {agent.role?.displayName}
                       </span>
                     </div>
@@ -966,7 +965,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <button
                       key={w.uuid}
                       onClick={() => openWeapon(w)}
-                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-transform hover:-translate-y-0.5"
+                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <div>
@@ -1236,7 +1235,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
   return (
     <section
       aria-labelledby="valorant-agent-title"
-      className="animate-dropdown-in relative flex flex-col w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] text-white shadow-2xl"
+      className="animate-dropdown-in relative flex flex-col w-full overflow-hidden rounded-lg border border-white/10 bg-[#0b101b] text-white"
     >
         {/* Header. The extra mobile height keeps the back button clear of the
             role badge: at h-44 they overlapped by ~11px on a 390px screen. */}
@@ -1265,7 +1264,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
               onBack();
             }}
             aria-label={isEn ? 'Back to all agents' : 'رجوع لكل العملاء'}
-            className="absolute top-3 start-3 z-20 inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3.5 text-white backdrop-blur-md transition-colors hover:bg-black/80 cursor-pointer"
+            className="absolute top-3 start-3 z-20 inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-black/60 px-3.5 text-white transition-colors hover:bg-black/80 cursor-pointer"
           >
             <ArrowLeft className={`h-4 w-4 ${isEn ? '' : 'rotate-180'}`} />
             <span className="text-xs font-extrabold">{isEn ? 'All agents' : 'كل العملاء'}</span>

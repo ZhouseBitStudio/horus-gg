@@ -397,7 +397,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             />
           </label>
           {storyQuery.trim().length >= 2 && (
-            <div className="absolute z-40 top-full inset-x-0 mt-2 rounded-2xl border p-2 shadow-2xl max-h-[55vh] overflow-y-auto" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}>
+            <div className="absolute z-40 top-full inset-x-0 mt-2 rounded-lg border p-2 max-h-[55vh] overflow-y-auto" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}>
               {archiveRegionSearch.map((id) => {
                 const meta = RUNETERRA_REGIONS[id];
                 return (
@@ -715,7 +715,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     key={c.id}
                     type="button"
                     onClick={() => openChampionStory(c.id)}
-                    className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer transition-all hover:-translate-y-0.5"
+                    className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer transition-colors"
                     style={{ borderColor: activeChampId === c.id ? region.color : 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
                   >
                     <span className="relative w-full aspect-square rounded-xl overflow-hidden">
@@ -757,7 +757,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             {getArchiveChampionStories('runeterrans').map((story) => {
               const champ = allChampions.find((item) => loreNamesMatch(story.id, item.id, item.name));
               if (!champ) return null;
-              return <button key={story.id} type="button" onClick={() => openChampionStory(champ.id)} className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer hover:-translate-y-0.5" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}><span className="relative w-full aspect-square rounded-xl overflow-hidden"><LoreImage src={getChampIcon(champ.id)} alt={champ.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" fallback={champ.name.slice(0, 1)} /></span><span className="text-[11px] font-black text-center">{story.nameAr}</span><span className="text-[9px] text-center line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{story.titleAr}</span></button>;
+              return <button key={story.id} type="button" onClick={() => openChampionStory(champ.id)} className="group flex flex-col items-center gap-1.5 p-2 rounded-2xl border cursor-pointer" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}><span className="relative w-full aspect-square rounded-xl overflow-hidden"><LoreImage src={getChampIcon(champ.id)} alt={champ.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" fallback={champ.name.slice(0, 1)} /></span><span className="text-[11px] font-black text-center">{story.nameAr}</span><span className="text-[9px] text-center line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{story.titleAr}</span></button>;
             })}
           </div>
         </section>
