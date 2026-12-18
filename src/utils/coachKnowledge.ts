@@ -9,7 +9,7 @@ import { ITEM_PRO_TIPS } from '../data/itemProTips';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PRO_TRICKS } from '../data/buildsData';
 import { PATCH_TIMELINE, getChampionBuildsList } from '../data/patchHistoryData';
-import { RUNE_AR_NAMES, RUNE_DESCRIPTIONS } from '../data/runeIcons';
+import { RUNE_AR_NAMES, RUNE_DESCRIPTIONS, isCurrentLolRune } from '../data/runeIcons';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { CROSSHAIR_PRESETS, VALORANT_ROSTERS, VALORANT_SETUPS, VALORANT_TRICKS } from '../data/valorantData';
@@ -663,6 +663,7 @@ export function buildCoachContext(
   for (const [key, desc] of Object.entries(RUNE_DESCRIPTIONS)) {
     // RUNE_DESCRIPTIONS is the LoL PC rune set; Wild Rift has its own runes.
     if (game === 'wild-rift') break;
+    if (!isCurrentLolRune(key)) continue;
     const arName = RUNE_AR_NAMES[key] || key;
     if (qNorm.includes(key) || (arName && query.includes(arName.split('(')[0].trim()))) {
       chunks.push(`[Rune: ${arName}] ${lang === 'ar' ? desc.ar : desc.en}`);

@@ -1,0 +1,86 @@
+{
+  "additionalTournaments": [
+    {
+      "id": "lol-pcs-2026-spring",
+      "editionKey": "lol-pc/2026/pcs-spring",
+      "game": "lol-pc", "scope": "regional",
+      "nameAr": "بطولة PCS الربيعية 2026", "nameEn": "PCS 2026 Spring", "year": "2026",
+      "windowStart": "2026-04-27", "windowEnd": "2026-06-03", "finalDate": "2026-06-03",
+      "location": "Taiwan / Hong Kong / Southeast Asia", "teamsCount": 8,
+      "winner": "CTBC Flying Oyster Academy", "runnerUp": "Frank Esports", "score": "3 - 2", "status": "complete",
+      "lastVerified": "2026-12-18",
+      "notesAr": "الفائز CTBC Flying Oyster Academy، فريق الأكاديمية، مش التشكيلة الأساسية CTBC Flying Oyster.",
+      "notesEn": "Champions were CTBC Flying Oyster Academy, the academy roster, not the main CTBC Flying Oyster team.",
+      "roster": [], "participatingTeams": ["CTBC Flying Oyster Academy", "Frank Esports", "SillySilly Gaming", "Shadow Keepers Esports", "WangTing", "GZ Academy", "Viper Night Raider", "Equinox Core"],
+      "matches": [{ "id": "pcs26-spring-final", "stageAr": "النهائي", "stageEn": "Final", "date": "2026-06-03", "team1": "CTBC Flying Oyster Academy", "team2": "Frank Esports", "score1": 3, "score2": 2, "winnerIndex": 1 }],
+      "officialSourceUrl": "https://lolesports.com/fr-FR/results/116243360738404232", "sourceLabel": "Riot Games • LoL Esports"
+    },
+    {
+      "id": "lol-pcs-2026-summer",
+      "editionKey": "lol-pc/2026/pcs-summer",
+      "game": "lol-pc", "scope": "regional",
+      "nameAr": "بطولة PCS الصيفية 2026", "nameEn": "PCS 2026 Summer", "year": "2026",
+      "windowStart": "2026-08-03", "windowEnd": "2026-09-06", "finalDate": "2026-09-06",
+      "location": "Taiwan / Hong Kong / Southeast Asia", "teamsCount": 8,
+      "winner": "CTBC Flying Oyster Academy", "runnerUp": "Frank Esports", "score": "3 - 2", "status": "complete",
+      "lastVerified": "2026-12-18",
+      "notesAr": "الفائز CTBC Flying Oyster Academy، فريق الأكاديمية، مش التشكيلة الأساسية CTBC Flying Oyster.",
+      "notesEn": "Champions were CTBC Flying Oyster Academy, the academy roster, not the main CTBC Flying Oyster team.",
+      "roster": [], "participatingTeams": ["CTBC Flying Oyster Academy", "Frank Esports", "SillySilly Gaming", "Embrace Whatever Happens", "Sponge Gaming", "GZ Academy", "RogerSaMa", "Reignfall"],
+      "matches": [{ "id": "pcs26-summer-final", "stageAr": "النهائي", "stageEn": "Final", "date": "2026-09-06", "team1": "Frank Esports", "team2": "CTBC Flying Oyster Academy", "score1": 2, "score2": 3, "winnerIndex": 2 }],
+      "officialSourceUrl": "https://lolesports.com/en-US/results/115214062553974440/stage/116951349274660142", "sourceLabel": "Riot Games • LoL Esports"
+    },
+    {
+      "id": "lol-vcs-2026-spring",
+      "editionKey": "lol-pc/2026/vcs-spring",
+      "game": "lol-pc", "scope": "regional",
+      "nameAr": "الدوري الفيتنامي الربيعي 2026 (VCS)", "nameEn": "VCS 2026 Spring", "year": "2026",
+      "windowStart": "2026-02-28", "windowEnd": "2026-03-29", "finalDate": "2026-03-29",
+      "location": "Vietnam", "prizePool": "₫250,000,000", "teamsCount": 6,
+      "winner": "MVK Academy", "runnerUp": "Saigon Warriors", "score": "3 - 2", "status": "complete",
+      "lastVerified": "2026-12-18",
+      "notesAr": "MVK Academy كسبت النهائي 3–2. ده فريق الأكاديمية، ومش هو فريق MVK Esports الأساسي.",
+      "notesEn": "MVK Academy won the final 3–2. This was the academy roster, distinct from the MVK Esports main roster.",
+      "roster": [], "participatingTeams": ["MVK Academy", "Saigon Warriors", "Saigon Dino", "9Gaming", "SN CyberCore Esports", "1TAP Dino"],
+      "matches": [{ "id": "vcs26-spring-final", "stageAr": "النهائي", "stageEn": "Final", "date": "2026-03-29", "team1": "MVK Academy", "team2": "Saigon Warriors", "score1": 3, "score2": 2, "winnerIndex": 1 }],
+      "officialSourceUrl": "https://www.youtube.com/watch?v=f6453J4YW7U", "sourceLabel": "VCS Vietnam • official match VOD"
+    },
+    {
+      "id": "lol-msi-2026",
+      "editionKey": "lol-pc/2026/msi",
+      "seriesKey": "lol-pc/msi",
+      "game": "lol-pc",
+      "scope": "global",
+      "nameAr": "بطولة منتصف الموسم (MSI 2026)",
+      "nameEn": "Mid-Season Invitational 2026",
+      "year": "2026",
+      "windowStart": "2026-06-28",
+      "windowEnd": "2026-07-12",
+      "finalDate": "2026-07-12",
+      "location": "Daejeon, South Korea",
+      "prizePool": "$2,000,000",
+      "teamsCount": 11,
+      "winner": "Hanwha Life Esports",
+      "runnerUp": "Bilibili Gaming",
+      "score": "3 - 2",
+      "status": "complete",
+      "lastVerified": "2026-12-18",
+      "notesAr": "هانوها لايف إسبورتس فازت على بيليبيلي جيمينج 3–2 في النهائي، وحقق زيوس جائزة أفضل لاعب في النهائي.",
+      "notesEn": "Hanwha Life Esports defeated Bilibili Gaming 3–2 in the final. Zeus was named Finals MVP.",
+      "roster": [
+        { "ign": "Zeus", "realName": "Choi Woo-je", "role": "Top", "country": "🇰🇷", "mvp": true },
+        { "ign": "Kanavi", "realName": "Seo Jin-hyeok", "role": "Jungle", "country": "🇰🇷" },
+        { "ign": "Zeka", "realName": "Kim Geon-woo", "role": "Mid", "country": "🇰🇷" },
+        { "ign": "Gumayusi", "realName": "Lee Min-hyeong", "role": "Bot", "country": "🇰🇷" },
+        { "ign": "Delight", "realName": "Yoo Hwan-jung", "role": "Support", "country": "🇰🇷" }
+      ],
+      "participatingTeams": ["Hanwha Life Esports", "Bilibili Gaming", "LYON", "G2 Esports", "T1", "Team Secret Whales", "FURIA", "Top Esports", "Team Liquid", "Karmine Corp", "Deep Cross Gaming"],
+      "matches": [
+        { "id": "msi26-final", "stageAr": "النهائي الكبير", "stageEn": "Grand Final", "date": "2026-07-12", "team1": "Bilibili Gaming", "team2": "Hanwha Life Esports", "score1": 2, "score2": 3, "winnerIndex": 2 }
+      ],
+      "officialSourceUrl": "https://www.youtube.com/watch?v=czLxS9zuP8M",
+      "sourceLabel": "LoL Esports official channel",
+      "broadcastChannels": [{ "label": "LoL Esports", "url": "https://www.youtube.com/@lolesports" }]
+    }
+  ]
+}

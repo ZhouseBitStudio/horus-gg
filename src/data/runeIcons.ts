@@ -1,4 +1,7 @@
 // Auto-generated local rune icon map (/public/runes/) for LoL PC & Wild Rift
+import officialLolRuneLocale from './lolRunes16.24.1.ar_AE.json';
+import runeDisplayAndBuildOverrides from './runeDisplayAndBuildOverrides.json';
+
 export const RUNE_ICON_MAP: Record<string, string> = {
   'absolutefocus': '/runes/absolute-focus.png',
   'absorblife': '/runes/absorb-life.png',
@@ -260,6 +263,13 @@ function normRune(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+type OfficialLolRuneLocale = {
+  runes: { nameEn: string; nameAr: string; treeNameEn: string; treeNameAr: string; slotIndex: number }[];
+};
+const officialLolRunes = (officialLolRuneLocale as OfficialLolRuneLocale).runes;
+const officialLolRuneNames = new Map(officialLolRunes.map((rune) => [normRune(rune.nameEn), rune.nameAr]));
+const officialLolTreeNames = new Map(officialLolRunes.map((rune) => [normRune(rune.treeNameEn), rune.treeNameAr]));
+
 export function getRuneIcon(name: string): string | undefined {
   if (!name) return undefined;
   const n = normRune(name);
@@ -274,12 +284,29 @@ export function getRuneIcon(name: string): string | undefined {
 export function getRuneNameAr(name: string): string {
   if (!name) return name;
   const n = normRune(name);
+  const officialName = officialLolRuneNames.get(n);
+  if (officialName) return officialName;
   if (RUNE_AR_NAMES[n]) return RUNE_AR_NAMES[n];
   for (const part of name.split(/[/+|·]/)) {
     const np = normRune(part.trim());
+    const officialPartName = officialLolRuneNames.get(np);
+    if (officialPartName) return officialPartName;
     if (RUNE_AR_NAMES[np]) return RUNE_AR_NAMES[np];
   }
   return name;
+}
+
+export function isCurrentLolRune(name: string): boolean {
+  return officialLolRuneNames.has(normRune(name));
+}
+
+export function getSubRuneCountLabel(count: number, lang: 'ar' | 'en'): string {
+  const copy = runeDisplayAndBuildOverrides.subRuneCount;
+  if (lang === 'en') return copy.en.replace('{count}', String(count));
+  if (count <= 0) return copy.zero;
+  if (count === 1) return `1 ${copy.one}`;
+  if (count === 2) return copy.two;
+  return (count <= 10 ? copy.few : copy.many).replace('{count}', String(count));
 }
 
 export interface RuneTreeMeta {
@@ -291,11 +318,11 @@ export interface RuneTreeMeta {
 }
 
 const RUNE_TREES: Record<RuneTreeMeta['id'], RuneTreeMeta> = {
-  precision: { id: 'precision', nameEn: 'Precision', nameAr: 'الدقة', color: '#8f7139', icon: '/runes/trees/precision.png' },
-  domination: { id: 'domination', nameEn: 'Domination', nameAr: 'الهيمنة', color: '#ef4444', icon: '/runes/trees/domination.png' },
-  sorcery: { id: 'sorcery', nameEn: 'Sorcery', nameAr: 'السحر', color: '#60a5fa', icon: '/runes/trees/sorcery.png' },
-  resolve: { id: 'resolve', nameEn: 'Resolve', nameAr: 'العزيمة', color: '#34d399', icon: '/runes/trees/resolve.png' },
-  inspiration: { id: 'inspiration', nameEn: 'Inspiration', nameAr: 'الإلهام', color: '#0284c7', icon: '/runes/trees/inspiration.png' },
+  precision: { id: 'precision', nameEn: 'Precision', nameAr: officialLolTreeNames.get('precision') || 'الدقة', color: '#8f7139', icon: '/runes/trees/precision.png' },
+  domination: { id: 'domination', nameEn: 'Domination', nameAr: officialLolTreeNames.get('domination') || 'الهيمنة', color: '#ef4444', icon: '/runes/trees/domination.png' },
+  sorcery: { id: 'sorcery', nameEn: 'Sorcery', nameAr: officialLolTreeNames.get('sorcery') || 'السحر', color: '#60a5fa', icon: '/runes/trees/sorcery.png' },
+  resolve: { id: 'resolve', nameEn: 'Resolve', nameAr: officialLolTreeNames.get('resolve') || 'العزيمة', color: '#34d399', icon: '/runes/trees/resolve.png' },
+  inspiration: { id: 'inspiration', nameEn: 'Inspiration', nameAr: officialLolTreeNames.get('inspiration') || 'الإلهام', color: '#0284c7', icon: '/runes/trees/inspiration.png' },
 };
 
 const RUNE_TO_TREE: Record<string, RuneTreeMeta['id']> = {
@@ -422,111 +449,22 @@ export interface RuneCatalogEntry {
   isKeystone: boolean;
 }
 
-const KEYSTONE_KEYS = new Set([
-  'conqueror', 'lethaltempo', 'fleetfootwork', 'presstheattack', 'empowerment',
-  'electrocute', 'darkharvest', 'hailofblades',
-  'summonaery', 'arcanecomet', 'phaserush', 'stormraiderssurge',
-  'graspoftheundying', 'aftershock', 'guardian', 'iceoverlord', 'courageofthecolossus',
-  'glacialaugment', 'firststrike',
-]);
-
-const RUNE_EN_DISPLAY: Record<string, string> = {
-  absolutefocus: 'Absolute Focus',
-  absorblife: 'Absorb Life',
-  aftershock: 'Aftershock',
-  approachvelocity: 'Approach Velocity',
-  arcanecomet: 'Arcane Comet',
-  axiomarcanist: 'Axiom Arcanist',
-  battlezeal: 'Battle Zeal',
-  biscuitdelivery: 'Biscuit Delivery',
-  boneplating: 'Bone Plating',
-  botanist: 'Sweet Tooth / Botanist',
-  brutal: 'Brutal',
-  cashback: 'Cash Back',
-  celerity: 'Celerity',
-  chainassault: 'Chain Assault',
-  cheapshot: 'Cheap Shot',
-  conditioning: 'Conditioning',
-  conqueror: 'Conqueror',
-  cosmicinsight: 'Cosmic Insight',
-  coupdegrace: 'Coup de Grace',
-  courageofthecolossus: 'Courage of the Colossus',
-  cutdown: 'Cut Down',
-  darkharvest: 'Dark Harvest',
-  deathfiretouch: 'Deathfire Touch',
-  deepward: 'Deep Ward',
-  demolish: 'Demolish',
-  electrocute: 'Electrocute',
-  empoweredattack: 'Empowered Attack',
-  empowerment: 'Empowerment',
-  eyeballcollection: 'Eyeball Collection',
-  firststrike: 'First Strike',
-  fleetfootwork: 'Fleet Footwork',
-  fontoflife: 'Font of Life',
-  gatheringstorm: 'Gathering Storm',
-  glacialaugment: 'Glacial Augment',
-  graspoftheundying: 'Grasp of the Undying',
-  grislymementos: 'Grisly Mementos',
-  guardian: 'Guardian',
-  hailofblades: 'Hail of Blades',
-  hextechflashtraption: 'Hextech Flashtraption',
-  hubris: 'Hubris',
-  iceoverlord: 'Ice Overlord',
-  jackofalltrades: 'Jack of All Trades',
-  laststand: 'Last Stand',
-  legendalacrity: 'Legend: Alacrity',
-  legendbloodline: 'Legend: Bloodline',
-  legendhaste: 'Legend: Haste',
-  lethaltempo: 'Lethal Tempo',
-  magicalfootwear: 'Magical Footwear',
-  manaflowband: 'Manaflow Band',
-  nimbuscloak: 'Nimbus Cloak',
-  overgrowth: 'Overgrowth',
-  perseverance: 'Perseverance',
-  phaserush: 'Phase Rush',
-  presenceofmind: 'Presence of Mind',
-  presstheattack: 'Press the Attack',
-  relentlesshunter: 'Relentless Hunter',
-  revitalize: 'Revitalize',
-  scorch: 'Scorch',
-  secondwind: 'Second Wind',
-  shieldbash: 'Shield Bash',
-  sixthsense: 'Sixth Sense',
-  stormraiderssurge: "Stormraider's Surge",
-  suddenimpact: 'Sudden Impact',
-  summonaery: 'Summon Aery',
-  tasteofblood: 'Taste of Blood',
-  transcendence: 'Transcendence',
-  treasurehunter: 'Treasure Hunter',
-  tripletonic: 'Triple Tonic',
-  triumph: 'Triumph',
-  tyrant: 'Tyrant',
-  ultimatehunter: 'Ultimate Hunter',
-  unflinching: 'Unflinching',
-  unshakeable: 'Unshakeable',
-  waterwalking: 'Waterwalking',
-  zombieward: 'Zombie Ward',
-};
-
 export function getAllRunesCatalog(): RuneCatalogEntry[] {
-  const seenIcons = new Set<string>();
-  const out: RuneCatalogEntry[] = [];
-  for (const [key, icon] of Object.entries(RUNE_ICON_MAP)) {
-    if (key === 'aery' || key === 'graspofundying' || key === 'sweettooth') continue;
-    if (seenIcons.has(icon)) continue;
-    seenIcons.add(icon);
-    const tree = getRuneTreeInfo(key) || RUNE_TREES.precision;
+  return officialLolRunes.flatMap((rune) => {
+    const key = normRune(rune.nameEn);
+    const icon = RUNE_ICON_MAP[key];
+    const tree = getRuneTreeInfo(rune.treeNameEn);
+    if (!icon || !tree) return [];
     const desc = RUNE_DESCRIPTIONS[key];
-    out.push({
+    return [{
       key,
-      nameEn: RUNE_EN_DISPLAY[key] || key,
-      nameAr: RUNE_AR_NAMES[key] || RUNE_EN_DISPLAY[key] || key,
+      nameEn: rune.nameEn,
+      nameAr: rune.nameAr,
       descAr: desc?.ar || '',
       descEn: desc?.en || '',
       icon,
       tree,
-      isKeystone: KEYSTONE_KEYS.has(key),
-    });
-  }
-  return out;
+      isKeystone: rune.slotIndex === 0,
+    }];
+  });
 }

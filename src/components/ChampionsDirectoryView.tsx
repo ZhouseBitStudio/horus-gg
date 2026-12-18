@@ -34,7 +34,8 @@ import {
 } from '../data/patchHistoryData';
 import { WILD_RIFT_PROFILES } from '../data/wildRiftAbilities';
 import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList, getWildRiftCombos } from '../data/wildRiftItems';
-import { getRuneDesc, getRuneIcon, getRuneNameAr, getRuneTreeInfo } from '../data/runeIcons';
+import { getRuneDesc, getRuneIcon, getRuneNameAr, getRuneTreeInfo, getSubRuneCountLabel } from '../data/runeIcons';
+import { getChampionStatShards, getStatShardLabel, getStatShardName } from '../data/buildsData';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_LORE_VIDEOS, CHAMPION_VIDEOS } from '../data/videoGuidesData';
@@ -102,18 +103,34 @@ function officialAbilityVideo(championKey: string, slot: string): string | undef
 // Stream Riot's clip directly in the native player. A separate metadata probe
 // can time out or be throttled even when the actual video URL is healthy, which
 // used to hide clips such as Morgana's ultimate altogether.
-const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string }> = ({
+const AbilityVideo: React.FC<{ url: string; abilityKey: string; lang: Lang; color: string }> = ({
   url,
+  abilityKey,
   lang,
   color,
 }) => {
-  const [open, setOpen] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [loadedUrl, setLoadedUrl] = useState('');
+  const [failedUrl, setFailedUrl] = useState('');
+  const [hiddenFor, setHiddenFor] = useState('');
+  const ready = loadedUrl === url;
+  const failed = failedUrl === url;
+  const open = hiddenFor !== abilityKey;
+
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            if (open) {
+              videoRef.current?.pause();
+              setHiddenFor(abilityKey);
+            } else {
+              setHiddenFor('');
+              if (ready) videoRef.current?.play().catch(() => {});
+            }
+          }}
           aria-expanded={open}
           className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-opacity hover:opacity-85 cursor-pointer"
           style={{ borderColor: color, color }}
@@ -128,30 +145,36 @@ const AbilityVideo: React.FC<{ url: string; lang: Lang; color: string }> = ({
             : 'Official video'}
         </button>
       </div>
-      {open && (
-        <video
-          key={url}
-          src={url}
-          controls
-          autoPlay
-          playsInline
-          preload="metadata"
-          dir="ltr"
-          // Muted autoplay is allowed by browsers; visitors can unmute from the
-          // native controls after the clip begins.
-          muted
-          ref={(el) => {
-            if (!el) return;
-            el.muted = true;
-            el.play().catch(() => {
-              el.muted = true;
-              el.play().catch(() => {});
-            });
-          }}
-          className="w-full max-w-2xl rounded-xl border"
-          style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
-        />
+      {!ready && !failed && (
+        <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
+          {lang !== 'en' ? 'جاري تحميل فيديو المهارة…' : 'Loading skill video…'}
+        </p>
       )}
+      {failed && (
+        <p className="text-[11px]" role="status" style={{ color: 'var(--text-secondary)' }}>
+          {lang !== 'en' ? 'الفيديو مش متاح دلوقتي.' : 'This clip is not available right now.'}
+        </p>
+      )}
+      <video
+        ref={videoRef}
+        src={url || undefined}
+        controls
+        autoPlay={ready && open}
+        playsInline
+        preload="metadata"
+        dir="ltr"
+        muted
+        onLoadedMetadata={(event) => {
+          if (!url || event.currentTarget.currentSrc !== new URL(url, window.location.href).href) return;
+          setLoadedUrl(url);
+          if (open) event.currentTarget.play().catch(() => {});
+        }}
+        onError={(event) => {
+          if (url && event.currentTarget.currentSrc === new URL(url, window.location.href).href) setFailedUrl(url);
+        }}
+        className={`${ready && open ? 'block' : 'hidden'} w-full max-w-2xl rounded-xl border`}
+        style={{ borderColor: 'var(--border-subtle)', backgroundColor: '#000' }}
+      />
     </div>
   );
 };
@@ -1231,6 +1254,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             summaryEn: matchedCuratedBuild.tipsEn[0] || matchedCuratedBuild.titleEn,
             keystone: matchedCuratedBuild.runes.keystone,
             runes: [...matchedCuratedBuild.runes.primaryRunes, ...matchedCuratedBuild.runes.secondaryRunes],
+            shards: matchedCuratedBuild.runes.shards,
             items: matchedCuratedBuild.coreItems.map((it) => ({
               id: it.itemId || '',
               name: it.name,
@@ -1272,6 +1296,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       'bootEnchant' in currentBuild && currentBuild.bootEnchant ? currentBuild.bootEnchant : undefined;
     const currentRunes: string[] =
       'runes' in currentBuild && Array.isArray(currentBuild.runes) ? currentBuild.runes : [];
+    const currentShards: string[] =
+      'shards' in currentBuild && Array.isArray(currentBuild.shards)
+        ? currentBuild.shards
+        : game === 'lol-pc'
+          ? getChampionStatShards(activeChamp.tags)
+          : [];
 
     const itemGold = (itemId: string) =>
       game === 'lol-pc' ? allItems[itemId]?.gold?.total || 0 : WILD_RIFT_ITEMS_DB[itemId]?.gold || 0;
@@ -1568,8 +1598,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               </div>
                               {activeAbility.videoUrl && (
                                 <AbilityVideo
-                                  key={`${activeChamp.id}-${activeAbility.key}-${activeAbility.videoUrl}`}
                                   url={activeAbility.videoUrl}
+                                  abilityKey={`${activeChamp.id}-${activeAbility.key}`}
                                   lang={lang}
                                   color={accentText}
                                 />
@@ -2410,9 +2440,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                         : 'Primary Tree'}
                                     </div>
                                     <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                      {lang !== 'en'
-                                        ? `${primaryRunesList.length} رونز فرعية`
-                                        : `${primaryRunesList.length} sub-runes`}
+                                      {getSubRuneCountLabel(primaryRunesList.length, lang)}
                                     </div>
                                   </div>
                                 </div>
@@ -2551,9 +2579,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                         : 'Secondary Tree'}
                                     </div>
                                     <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                      {lang !== 'en'
-                                        ? `${secondaryRunesList.length} رونز فرعية`
-                                        : `${secondaryRunesList.length} sub-runes`}
+                                      {getSubRuneCountLabel(secondaryRunesList.length, lang)}
                                     </div>
                                   </div>
                                 </div>
@@ -2652,6 +2678,24 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </section>
                   );
                 })()}
+                {game === 'lol-pc' && currentShards.length >= 3 && (
+                  <div className="grid grid-cols-3 gap-2.5" aria-label={lang !== 'en' ? 'شظايا الإحصاءات' : 'Stat shards'}>
+                    {currentShards.slice(0, 3).map((shard, index) => (
+                      <div
+                        key={`${index}-${shard}`}
+                        className="min-w-0 rounded-xl border px-2.5 py-2.5 text-center"
+                        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                      >
+                        <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                          {getStatShardLabel(index, lang)}
+                        </div>
+                        <div className="mt-1 text-[11px] sm:text-xs font-extrabold leading-snug" style={{ color: accentText }}>
+                          {getStatShardName(shard, lang)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Champion Specific Pro Tricks (All Champions — LoL PC & Wild Rift) */}

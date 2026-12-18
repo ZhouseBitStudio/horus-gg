@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BRAND_MARK } from './brandMark';
-import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Globe, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText } from 'lucide-react';
+import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Globe, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText, Newspaper, Trophy } from 'lucide-react';
 import { subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 import { loginAccount, registerAccount, type AuthUser, type UserCloudData } from '../utils/authClient';
 const CoachModal = lazy(() =>
@@ -339,6 +339,8 @@ export const AppShell: React.FC<AppShellProps> = ({
     { id: 'glossary', labelAr: 'المصطلحات', labelEn: 'GLOSSARY', icon: <BookOpen className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'leaks', labelAr: 'التسريبات', labelEn: 'LEAKS', icon: <Radio className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'matches', labelAr: 'المباريات', labelEn: 'MATCHES', icon: <HorusMatchesIcon className="w-4 h-4" />, group: 'esports' },
+    { id: 'news', labelAr: 'الأخبار والنتائج', labelEn: 'NEWS & RESULTS', icon: <Newspaper className="w-4 h-4" />, group: 'esports' },
+    { id: 'standings', labelAr: 'ترتيب الدوريات', labelEn: 'STANDINGS', icon: <Trophy className="w-4 h-4" />, group: 'esports' },
     { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <HorusTeamsIcon className="w-4 h-4" />, group: 'esports' },
   ];
   const primaryNavItems = navItems.filter((i) => !i.group);

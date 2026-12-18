@@ -8,7 +8,7 @@ import { matchesSearch } from '../utils/searchMatch';
 
 export interface SearchSuggestion {
   id: string;
-  category: 'champion' | 'agent' | 'item' | 'creator' | 'team' | 'tournament';
+  category: 'champion' | 'agent' | 'item' | 'player' | 'page' | 'creator' | 'team' | 'tournament';
   title: string;
   subtitle: string;
   href: string;
@@ -28,6 +28,16 @@ export function buildGlobalSearchMatches(
   if (!q) return [];
 
   const results: SearchSuggestion[] = [];
+
+  // Exact intent pages should outrank fuzzy creator matches.
+  const queryHasBuildIntent = /\b(build|builds)\b|بيلد|بناء/i.test(q);
+  const queryWithoutBuildIntent = q.replace(/\b(build|builds)\b|بيلد|بناء/gi, ' ').trim();
+  const queryHasWildRiftItemsIntent = /wild\s*rift\s*items|items\s*wild\s*rift|أدوات\s*وايلد\s*ريفت|ايتيمات\s*وايلد/i.test(q);
+  const requestedYear = q.match(/\b(20\d{2})\b/)?.[1];
+
+  if (queryHasWildRiftItemsIntent) {
+    results.push({ id: 'page-wild-rift-items', category: 'page', title: lang !== 'en' ? 'موسوعة أدوات وايلد ريفت' : 'Wild Rift Items Encyclopedia', subtitle: lang !== 'en' ? 'صفحة الأدوات' : 'Items page', href: '/items/wild-rift' });
+  }
 
   // "نصل اللانهاية (Infinity Edge)" must not become "... (Infinity Edge) (Infinity Edge)".
   const bilingualTitle = (arName: string, enName?: string): string => {
@@ -54,6 +64,13 @@ export function buildGlobalSearchMatches(
       href: `/lol-pc/all/${c.id}`,
       image: getDDragonChampSquare('16.24.1', c.id),
     });
+  }
+
+  if (queryHasBuildIntent) {
+    const ahri = allChampions.find((c) => /^(ahri|آري|أهري)$/i.test(c.nameEn || c.name || c.id));
+    if (ahri && matchesSearch('Ahri آري أهري اهري', queryWithoutBuildIntent)) {
+      results.unshift({ id: 'page-ahri-build', category: 'page', title: lang !== 'en' ? 'بيلد آري' : 'Ahri Build', subtitle: lang !== 'en' ? 'بناء البطل LoL PC' : 'LoL PC champion build', href: '/lol-pc/builds/Ahri', image: getDDragonChampSquare('16.24.1', ahri.id) });
+    }
   }
 
   // 2. VALORANT Agents
@@ -141,14 +158,35 @@ export function buildGlobalSearchMatches(
     });
   }
 
+  // Player names come from tournament rosters and take precedence over creator
+  // profiles that happen to use the same handle (for example Faker).
+  const playerMatches = TOURNAMENTS_DATA
+    .filter((t) => !requestedYear || t.year.includes(requestedYear))
+    .flatMap((t) => t.roster.map((player) => ({ t, player })))
+    .filter(({ player }) => matchesSearch(player.ign, rawQuery) || matchesSearch(player.realName || '', rawQuery))
+    .sort((a, b) => Number(b.t.year.match(/20\d{2}/)?.[0] || 0) - Number(a.t.year.match(/20\d{2}/)?.[0] || 0));
+  const seenPlayers = new Set<string>();
+  for (const { t, player } of playerMatches) {
+    const key = player.ign.toLowerCase();
+    if (seenPlayers.has(key)) continue;
+    seenPlayers.add(key);
+    results.push({ id: `player-${key}`, category: 'player', title: player.ign, subtitle: lang !== 'en' ? `لاعب ${t.game === 'lol-pc' ? 'LoL PC' : t.game} • ${t.year}` : `${t.game} player • ${t.year}`, href: `/esports/tournaments/${t.game}/${t.id}` });
+    const rosterTeam = creators.find((c) => c.kind === 'team' && c.games.includes(t.game) && matchesSearch(c.name, t.winner));
+    if (rosterTeam) {
+      results.push({ id: `team-${rosterTeam.id}`, category: 'team', title: lang !== 'en' ? rosterTeam.nameAr || rosterTeam.name : rosterTeam.name, subtitle: lang !== 'en' ? `فريق • ${rosterTeam.handle}` : `Esports Team • ${rosterTeam.handle}`, href: `/esports/tournaments/${t.game}/profile/${encodeURIComponent(rosterTeam.id)}`, image: rosterTeam.avatarUrl });
+    }
+    if (seenPlayers.size >= limitPerGroup) break;
+  }
+
   // 5. Tournaments
   const tourneyMatches = TOURNAMENTS_DATA.filter(
     (t) =>
-      matchesSearch(t.nameAr || '', rawQuery) ||
-      matchesSearch(t.nameEn || '', rawQuery) ||
-      matchesSearch(t.winner || '', rawQuery) ||
-      matchesSearch(t.location || '', rawQuery) ||
-      (t.participatingTeams || []).some((team) => matchesSearch(team, rawQuery))
+      (!requestedYear || t.year.includes(requestedYear)) &&
+      (matchesSearch(t.nameAr || '', rawQuery) ||
+        matchesSearch(t.nameEn || '', rawQuery) ||
+        matchesSearch(t.winner || '', rawQuery) ||
+        matchesSearch(t.location || '', rawQuery) ||
+        (t.participatingTeams || []).some((team) => matchesSearch(team, rawQuery)))
   ).slice(0, limitPerGroup);
   for (const t of tourneyMatches) {
     results.push({
@@ -200,8 +238,10 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
   const grouped = useMemo(() => {
     return {
       champions: results.filter((r) => r.category === 'champion'),
+      pages: results.filter((r) => r.category === 'page'),
       agents: results.filter((r) => r.category === 'agent'),
       items: results.filter((r) => r.category === 'item'),
+      players: results.filter((r) => r.category === 'player'),
       teams: results.filter((r) => r.category === 'team'),
       creators: results.filter((r) => r.category === 'creator'),
       tournaments: results.filter((r) => r.category === 'tournament'),
@@ -215,10 +255,12 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     icon: React.ReactNode;
   }[] = [
     { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[var(--amber-text)]" /> },
+    { key: 'pages', labelAr: 'الصفحات', labelEn: 'Pages', icon: <Search className="w-4 h-4 text-[var(--amber-text)]" /> },
     { key: 'agents', labelAr: 'عملاء فالورانت', labelEn: 'VALORANT Agents', icon: <Crosshair className="w-4 h-4 text-[var(--game-val-text)]" /> },
     { key: 'items', labelAr: 'الأدوات', labelEn: 'Items', icon: <Package className="w-4 h-4 text-amber-400" /> },
-    { key: 'creators', labelAr: 'صناع المحتوى', labelEn: 'Content Creators', icon: <Tv className="w-4 h-4 text-emerald-400" /> },
+    { key: 'players', labelAr: 'اللاعبون', labelEn: 'Players', icon: <Users className="w-4 h-4 text-sky-400" /> },
     { key: 'teams', labelAr: 'الفرق', labelEn: 'Teams', icon: <Users className="w-4 h-4 text-violet-400" /> },
+    { key: 'creators', labelAr: 'صناع المحتوى', labelEn: 'Content Creators', icon: <Tv className="w-4 h-4 text-emerald-400" /> },
     { key: 'tournaments', labelAr: 'البطولات', labelEn: 'Tournaments', icon: <Trophy className="w-4 h-4 text-amber-400" /> },
   ];
 

@@ -1,11 +1,12 @@
 import type { TrickEntry } from '../types';
+import trickContentOverrides from './trickContentOverrides.json';
 
 /**
  * LoL PC mouse control, settings, and practice tricks.
  * Grounded in the in-game Settings options and the LoL Wiki controls reference
  * (Click-to-Move default hotkeys + Settings, retrieved 2026-12-17).
  */
-export const LOL_PC_CONTROL_TRICKS: TrickEntry[] = [
+const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
   // ===================== PC MOUSE CONTROL =====================
   {
     id: 'trick-pc-mouse-grip',
@@ -1030,3 +1031,8 @@ export const LOL_PC_CONTROL_TRICKS: TrickEntry[] = [
     creatorCredit: 'HORUS GG',
   },
 ];
+
+const suppressedLolPcTrickIds = new Set(trickContentOverrides.suppressedLolPcControlTrickIds);
+export const LOL_PC_CONTROL_TRICKS = LOL_PC_CONTROL_TRICKS_SOURCE.filter(
+  (trick) => !suppressedLolPcTrickIds.has(trick.id)
+);

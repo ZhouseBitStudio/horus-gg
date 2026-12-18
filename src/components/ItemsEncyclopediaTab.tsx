@@ -11,7 +11,6 @@ import type { Lang } from '../types';
 import { SortDropdown } from './SortDropdown';
 import { DragScrollRow } from './DragScrollRow';
 import { ItemTooltip } from './ItemTooltip';
-import { BrandMark } from './GameBrandIcon';
 import { matchesSearch } from '../utils/searchMatch';
 
 // --- Item description rendering -------------------------------------------
@@ -1301,33 +1300,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </div>
           </div>
 
-          {/* Video Guide Links */}
-          <div className="pt-2 flex flex-wrap gap-2.5">
-            <a
-              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
-                `شرح ${selectedItem.name} ${game === 'wild-rift' ? 'وايلد ريفت' : 'ليج اوف ليجيندز'}`
-              )}`}
-              target="_blank"
-              rel="noreferrer"
-              className="flex-1 py-3 px-5 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
-              style={{ backgroundColor: accent, color: game === 'lol-pc' ? '#ffffff' : '#030406' }}
-            >
-              <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-              <span>{lang !== 'en' ? 'فيديو شرح الأداة بالعربي' : 'Arabic Item Guide'}</span>
-            </a>
-            <a
-              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
-                `${selectedItem.name} ${game === 'wild-rift' ? 'Wild Rift' : 'LoL'} item guide`
-              )}`}
-              target="_blank"
-              rel="noreferrer"
-              className="py-3 px-5 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5"
-              style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
-            >
-              <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
-              <span>{lang !== 'en' ? 'شرح بالإنجليزية' : 'EN Guide'}</span>
-            </a>
-          </div>
         </div>
       </div>
     );

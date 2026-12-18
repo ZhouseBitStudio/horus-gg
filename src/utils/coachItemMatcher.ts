@@ -3,7 +3,7 @@ import { INITIAL_CREATORS } from '../data/creatorsData';
 import { CURATED_CHAMPION_TRICKS } from '../data/championTricksData';
 import { EXTRA_CHAMPION_TRICKS } from '../data/championTricksExtra';
 import { EXTRA_CHAMPION_TRICKS_2 } from '../data/championTricksExtra2';
-import { getAllRunesCatalog } from '../data/runeIcons';
+import { getAllRunesCatalog, isCurrentLolRune } from '../data/runeIcons';
 import { VALORANT_SETUPS } from '../data/valorantData';
 import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
 
@@ -460,6 +460,7 @@ for (const setup of VALORANT_SETUPS) {
 const RUNE_BY_LOWER = new Map<string, CoachRuneInfo>();
 const RUNE_ENTITY_NAMES: string[] = [];
 for (const r of getAllRunesCatalog()) {
+  if (!isCurrentLolRune(r.nameEn)) continue;
   if (!r.icon || r.nameEn.length < 3) continue;
   const info: CoachRuneInfo = {
     key: r.key,

@@ -17,6 +17,7 @@ export interface TournamentMatchRecord {
   score1?: number;
   score2?: number;
   winnerIndex?: 1 | 2;
+  videoUrl?: string;
 }
 
 export interface TournamentRecord {
@@ -139,7 +140,9 @@ const HISTORICAL_VALORANT_EVENTS: TournamentRecord[] = [
   historicalValorantEvent('2026', 'Masters London', 'Leviatán'),
 ];
 
-export const TOURNAMENTS_DATA: TournamentRecord[] = [
+import tournamentOverrides from './tournamentOverrides.json';
+
+const TOURNAMENTS_DATA_BASE: TournamentRecord[] = [
   ...HISTORICAL_VALORANT_EVENTS,
   {
     id: 'lol-lec-g2-history-through-2025',
@@ -1265,6 +1268,11 @@ export const TOURNAMENTS_DATA: TournamentRecord[] = [
       { label: 'Twitch (valorant_pacific)', url: 'https://www.twitch.tv/valorant_pacific' },
     ],
   },
+];
+
+export const TOURNAMENTS_DATA: TournamentRecord[] = [
+  ...TOURNAMENTS_DATA_BASE,
+  ...(tournamentOverrides.additionalTournaments as TournamentRecord[]),
 ];
 
 export function validateTournamentsData(records: TournamentRecord[] = TOURNAMENTS_DATA): string[] {

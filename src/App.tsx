@@ -60,6 +60,15 @@ const CreatorsHubView = lazy(() =>
 const ItemsEncyclopediaTab = lazy(() =>
   import('./components/ItemsEncyclopediaTab').then((m) => ({ default: m.ItemsEncyclopediaTab }))
 );
+const NewsResultsView = lazy(() =>
+  import('./components/NewsResultsView').then((m) => ({ default: m.NewsResultsView }))
+);
+const LeagueStandingsView = lazy(() =>
+  import('./components/LeagueStandingsView').then((m) => ({ default: m.LeagueStandingsView }))
+);
+const MatchDetailView = lazy(() =>
+  import('./components/MatchDetailView').then((m) => ({ default: m.MatchDetailView }))
+);
 
 function getHashParts(): string[] {
   return getRouteParts();
@@ -78,6 +87,9 @@ const VALID_SECTIONS: NavSection[] = [
   'esports',
   'teams',
   'matches',
+  'news',
+  'standings',
+  'match-detail',
   'streamers',
   'search',
   'about',
@@ -93,6 +105,7 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   const head0 = (parts[0] || '').split('?')[0];
   if (head0 === 'tools') return 'items';
   if (head0 === 'matches') return 'matches';
+  if (head0 === 'match') return 'match-detail';
   if (head0 === 'glossary' || head0 === 'terms') return 'glossary';
   if (head0 === 'player') return 'player';
   // Old links called this page creators; it has always been the streamers page.
@@ -799,6 +812,9 @@ export function App() {
       esports: { ar: 'البطولات | HORUS GG', en: 'Esports Tournaments | HORUS GG' },
       teams: { ar: 'الفرق والمنظمات | HORUS GG', en: 'Esports Teams | HORUS GG' },
       matches: { ar: 'مباريات اليوم والبث المباشر | HORUS GG', en: 'Today Matches & Live Streams | HORUS GG' },
+      news: { ar: 'أخبار ونتائج البطولات | HORUS GG', en: 'Esports News & Results | HORUS GG' },
+      standings: { ar: 'ترتيب الدوريات | HORUS GG', en: 'League Standings | HORUS GG' },
+      'match-detail': { ar: 'تفاصيل المباراة | HORUS GG', en: 'Match Details | HORUS GG' },
       streamers: { ar: 'صناع المحتوى | HORUS GG', en: 'Content Creators | HORUS GG' },
       search: { ar: searchQuery ? `نتائج البحث: ${searchQuery} | HORUS GG` : 'البحث الشامل | HORUS GG', en: searchQuery ? `Search: ${searchQuery} | HORUS GG` : 'Global Search | HORUS GG' },
       about: { ar: 'عن الموقع | HORUS GG', en: 'About | HORUS GG' },
@@ -1285,6 +1301,10 @@ export function App() {
         {activeSection === 'glossary' && <GlossaryView lang={lang} />}
 
         {activeSection === 'player' && <PlayerView lang={lang} />}
+
+        {activeSection === 'news' && <NewsResultsView lang={lang} />}
+        {activeSection === 'standings' && <LeagueStandingsView lang={lang} />}
+        {activeSection === 'match-detail' && <MatchDetailView lang={lang} />}
 
         {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
           <CreatorsHubView

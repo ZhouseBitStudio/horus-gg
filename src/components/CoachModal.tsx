@@ -895,11 +895,13 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         ok?: boolean;
         reply?: string;
       };
-      const replyText =
-        json.reply?.trim() ||
+      const rawReplyText = json.reply?.trim() ||
         (lang === 'ar'
           ? 'حورس مشغول ثانية، جرب تسأل تاني يا بطل!'
           : 'Horus is catching a breath — try asking again!');
+      const replyText = lang === 'ar'
+        ? rawReplyText.replace(/[\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
+        : rawReplyText;
       setMessages((prev) => [
         ...prev,
         {

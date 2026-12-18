@@ -200,6 +200,14 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     if (live.length > 0) {
       return { homeSpotlight: live, spotlightMode: 'live' as const };
     }
+    const todayResults = matchCenter.results.filter((m) => m.isToday).slice(0, 4);
+    if (todayResults.length > 0) {
+      return { homeSpotlight: todayResults, spotlightMode: 'results' as const };
+    }
+    const todayUpcoming = matchCenter.upcoming.filter((m) => m.isToday).slice(0, 4);
+    if (todayUpcoming.length > 0) {
+      return { homeSpotlight: todayUpcoming, spotlightMode: 'upcoming' as const };
+    }
   const nearness = (label?: string) => {
       const t = String(label || '').toLowerCase();
       if (!t) return 2;
@@ -470,7 +478,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
               {spotlightMode === 'live'
                 ? t3(lang, 'مباريات مباشرة الآن', 'ماتشات شغالة دلوقتي', 'Live right now')
-                : t3(lang, 'المباريات القادمة', 'الماتشات الجاية', 'Upcoming matches')}
+                : spotlightMode === 'results'
+                  ? t3(lang, 'نتائج النهارده', 'نتايج النهارده', "Today's results")
+                  : t3(lang, 'المباريات القادمة', 'الماتشات الجاية', 'Upcoming matches')}
             </h2>
             <button type="button" onClick={() => onNavigate('matches')} className="min-h-[44px] px-1 inline-flex items-center text-xs sm:text-sm font-bold text-[var(--amber-text)] hover:underline cursor-pointer">
               {t3(lang, 'كل المباريات', 'كل الماتشات', 'All matches')}

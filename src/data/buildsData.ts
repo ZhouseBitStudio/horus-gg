@@ -1,7 +1,8 @@
 import type { MobaBuild, TrickEntry } from '../types';
 import { LOL_PC_CONTROL_TRICKS } from './lolPcControlTricks';
+import runeDisplayAndBuildOverrides from './runeDisplayAndBuildOverrides.json';
 
-export const MOBA_BUILDS: MobaBuild[] = [
+const MOBA_BUILDS_SOURCE: MobaBuild[] = [
   // ================= WILD RIFT =================
   {
     id: 'wr-lee-sin',
@@ -374,7 +375,6 @@ export const MOBA_BUILDS: MobaBuild[] = [
       primaryRunes: ['Presence of Mind', 'Legend: Bloodline', 'Cut Down'],
       secondaryTree: 'Inspiration',
       secondaryRunes: ['Magical Footwear', 'Biscuit Delivery'],
-      shards: ['Attack Speed', 'Adaptive Force', 'Scaling Health'],
     },
     spells: [
       { name: 'Flash', spellKey: 'SummonerFlash' },
@@ -432,7 +432,6 @@ export const MOBA_BUILDS: MobaBuild[] = [
       primaryRunes: ['Taste of Blood', 'Eyeball Collector', 'Ultimate Hunter'],
       secondaryTree: 'Sorcery',
       secondaryRunes: ['Manaflow Band', 'Transcendence'],
-      shards: ['Attack Speed', 'Adaptive Force', 'Scaling Health'],
     },
     spells: [
       { name: 'Flash', spellKey: 'SummonerFlash' },
@@ -489,7 +488,6 @@ export const MOBA_BUILDS: MobaBuild[] = [
       primaryRunes: ['Triumph', 'Legend: Alacrity', 'Last Stand'],
       secondaryTree: 'Resolve',
       secondaryRunes: ['Bone Plating', 'Revitalize'],
-      shards: ['Adaptive Force', 'Adaptive Force', 'Scaling Health'],
     },
     spells: [
       { name: 'Flash', spellKey: 'SummonerFlash' },
@@ -546,7 +544,6 @@ export const MOBA_BUILDS: MobaBuild[] = [
       primaryRunes: ['Triumph', 'Legend: Alacrity', 'Coup de Grace'],
       secondaryTree: 'Inspiration',
       secondaryRunes: ['Magical Footwear', 'Cosmic Insight'],
-      shards: ['Attack Speed', 'Adaptive Force', 'Scaling Health'],
     },
     spells: [
       { name: 'Smite', spellKey: 'SummonerSmite' },
@@ -602,7 +599,6 @@ export const MOBA_BUILDS: MobaBuild[] = [
       primaryRunes: ['Font of Life', 'Bone Plating', 'Overgrowth'],
       secondaryTree: 'Inspiration',
       secondaryRunes: ['Hextech Flashtraption', 'Biscuit Delivery'],
-      shards: ['Ability Haste', 'Adaptive Force', 'Health'],
     },
     spells: [
       { name: 'Flash', spellKey: 'SummonerFlash' },
@@ -624,6 +620,38 @@ export const MOBA_BUILDS: MobaBuild[] = [
     ]
   }
 ];
+
+export const MOBA_BUILDS: MobaBuild[] = MOBA_BUILDS_SOURCE.map((build) => {
+  const runeReplacements = runeDisplayAndBuildOverrides.buildRuneReplacements[build.id as keyof typeof runeDisplayAndBuildOverrides.buildRuneReplacements];
+  const shards = runeDisplayAndBuildOverrides.buildShards[build.id as keyof typeof runeDisplayAndBuildOverrides.buildShards];
+  if (!runeReplacements && !shards) return build;
+  return {
+    ...build,
+    runes: {
+      ...build.runes,
+      primaryRunes: build.runes.primaryRunes.map((name) => runeReplacements?.[name as keyof typeof runeReplacements] || name),
+      secondaryRunes: build.runes.secondaryRunes.map((name) => runeReplacements?.[name as keyof typeof runeReplacements] || name),
+      ...(shards ? { shards: [...shards] } : {}),
+    },
+  };
+});
+
+export function getChampionStatShards(tags: string[]): string[] {
+  const role = ['Marksman', 'Assassin', 'Mage', 'Tank', 'Support', 'Fighter'].find((candidate) => tags.includes(candidate)) || 'Fighter';
+  return [...runeDisplayAndBuildOverrides.defaultShardsByRole[role as keyof typeof runeDisplayAndBuildOverrides.defaultShardsByRole]];
+}
+
+export function getStatShardLabel(index: number, lang: 'ar' | 'en'): string {
+  const label = runeDisplayAndBuildOverrides.shardLabels[index];
+  return label?.[lang] || '';
+}
+
+export function getStatShardName(name: string, lang: 'ar' | 'en'): string {
+  const aliasKey = name.toLowerCase() as keyof typeof runeDisplayAndBuildOverrides.shardAliases;
+  const choiceKey = runeDisplayAndBuildOverrides.shardAliases[aliasKey];
+  if (!choiceKey) return name;
+  return runeDisplayAndBuildOverrides.shardChoices[choiceKey as keyof typeof runeDisplayAndBuildOverrides.shardChoices][lang];
+}
 
 export const PRO_TRICKS: TrickEntry[] = [
   {

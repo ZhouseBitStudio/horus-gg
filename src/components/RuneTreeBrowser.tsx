@@ -169,7 +169,7 @@ const RuneDetail: React.FC<{
   const keystoneTip =
     game === 'wild-rift'
       ? ar
-        ? 'المفتاح هو أهم رونة في البيلد. تختار مفتاح واحد بس، وبعدها تضيف مسار رئيسي (3 رونز) ومسار ثانوي (رونة واحدة).'
+        ? 'المفتاح هو أهم رونة في البيلد. تختار مفتاح واحد بس، وبعدها تضيف مسار رئيسي فيه 3 رونات فرعية ومسار ثانوي فيه رونة واحدة.'
         : 'The keystone is the core rune of a build. Pick one, then add a primary path (3 runes) and a secondary path (1 rune).'
       : ar
         ? 'المفتاح هو أقوى رونة في المسار؛ بتختار مفتاح واحد بس في البيلد، وهو اللي بيحدد أسلوبك في اللعب.'
@@ -180,7 +180,7 @@ const RuneDetail: React.FC<{
         ? 'الرونز الفرعية بتدعم المفتاح: بتختار رونة واحدة من كل صف في المسار الرئيسي، ورونة واحدة بس من المسار الثانوي.'
         : 'Minor runes support the keystone: pick one rune from each row of the primary path, and one from the secondary path.'
       : ar
-        ? 'الرونز الفرعية بتدعم المفتاح: بتختار رونة من كل صف في المسار الرئيسي (3 رونز)، ورونتين من المسار الثانوي.'
+        ? 'الرونات الفرعية بتدعم المفتاح: بتختار رونة من كل صف في المسار الرئيسي (3 رونات فرعية)، ورونتين فرعيتين من المسار الثانوي.'
         : 'Minor runes support the keystone: pick one from each row of the primary path (3 runes) and two from the secondary path.';
 
   return (
@@ -352,15 +352,15 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
   const subtitle = ar
     ? game === 'wild-rift'
       ? 'المفاتيح (Keystones) لوحدها، وبعدها كل مسار من مسارات وايلد ريفت برونز صفوفه. اضغط على أي رونة تقرأ شرحها.'
-      : 'كل مسار بروناته: المفاتيح في الأول، وبعدها 3 صفوف من الرونز الفرعية. اضغط على أي رونة تقرأ شرحها.'
+      : 'كل مسار بروناته: المفاتيح في الأول، وبعدها 3 صفوف من الرونات الفرعية. اضغط على أي رونة تقرأ شرحها.'
     : game === 'wild-rift'
       ? 'The keystone pool first, then every Wild Rift path with its rune rows. Tap any rune to read its explanation.'
       : 'Each path with its keystones first, then three rows of minor runes. Tap any rune to read its explanation.';
 
   const quickGuide = ar
     ? game === 'wild-rift'
-      ? 'إزاي البيلد بيتكوّن في وايلد ريفت؟ مفتاح واحد (Keystone) + مسار رئيسي فيه 3 رونز فرعية + مسار ثانوي فيه رونة واحدة.'
-      : 'إزاي البيلد بيتكوّن في الكمبيوتر؟ مسار رئيسي فيه مفتاح واحد (Keystone) و3 رونز فرعية + مسار ثانوي فيه رونتين.'
+      ? 'إزاي البيلد بيتكوّن في وايلد ريفت؟ مفتاح واحد (Keystone) + مسار رئيسي فيه 3 رونات فرعية + مسار ثانوي فيه رونة واحدة.'
+      : 'إزاي البيلد بيتكوّن في الكمبيوتر؟ مسار رئيسي فيه مفتاح واحد (Keystone) و3 رونات فرعية + مسار ثانوي فيه رونتين فرعيتين.'
     : game === 'wild-rift'
       ? 'How a Wild Rift build is made: one keystone + a primary path with 3 minor runes + a secondary path with 1 rune.'
       : 'How a PC build is made: a primary path with one keystone and 3 minor runes + a secondary path with 2 runes.';

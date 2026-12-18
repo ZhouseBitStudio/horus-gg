@@ -1,0 +1,626 @@
+{
+  "patch": "16.24.1",
+  "source": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/ar_AE/runesReforged.json",
+  "runes": [
+    {
+      "id": 8112,
+      "nameEn": "Electrocute",
+      "nameAr": "الصعقة الكهربائية",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Domination/Electrocute/Electrocute.png"
+    },
+    {
+      "id": 8128,
+      "nameEn": "Dark Harvest",
+      "nameAr": "حصاد الظلام",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Domination/DarkHarvest/DarkHarvest.png"
+    },
+    {
+      "id": 9923,
+      "nameEn": "Hail of Blades",
+      "nameAr": "وابل النصال",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Domination/HailOfBlades/HailOfBlades.png"
+    },
+    {
+      "id": 8126,
+      "nameEn": "Cheap Shot",
+      "nameAr": "تصرف رخيص",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Domination/CheapShot/CheapShot.png"
+    },
+    {
+      "id": 8139,
+      "nameEn": "Taste of Blood",
+      "nameAr": "مذاق الدم",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Domination/TasteOfBlood/GreenTerror_TasteOfBlood.png"
+    },
+    {
+      "id": 8143,
+      "nameEn": "Sudden Impact",
+      "nameAr": "الصدمة المفاجئة",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Domination/SuddenImpact/SuddenImpact.png"
+    },
+    {
+      "id": 8137,
+      "nameEn": "Sixth Sense",
+      "nameAr": "الحاسة السادسة",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Domination/SixthSense/SixthSense.png"
+    },
+    {
+      "id": 8140,
+      "nameEn": "Grisly Mementos",
+      "nameAr": "تذكارات مروّعة",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Domination/GrislyMementos/GrislyMementos.png"
+    },
+    {
+      "id": 8141,
+      "nameEn": "Deep Ward",
+      "nameAr": "كاشف الأعماق",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Domination/DeepWard/DeepWard.png"
+    },
+    {
+      "id": 8135,
+      "nameEn": "Treasure Hunter",
+      "nameAr": "صياد الكنوز",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Domination/TreasureHunter/TreasureHunter.png"
+    },
+    {
+      "id": 8105,
+      "nameEn": "Relentless Hunter",
+      "nameAr": "الصياد الجبار",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Domination/RelentlessHunter/RelentlessHunter.png"
+    },
+    {
+      "id": 8106,
+      "nameEn": "Ultimate Hunter",
+      "nameAr": "الصياد الخارق",
+      "treeId": 8100,
+      "treeNameEn": "Domination",
+      "treeNameAr": "سيطرة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Domination/UltimateHunter/UltimateHunter.png"
+    },
+    {
+      "id": 8351,
+      "nameEn": "Glacial Augment",
+      "nameAr": "التحسين الجليدي",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Inspiration/GlacialAugment/GlacialAugment.png"
+    },
+    {
+      "id": 8360,
+      "nameEn": "Unsealed Spellbook",
+      "nameAr": "كتاب التعويذات المفتوح",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Inspiration/UnsealedSpellbook/UnsealedSpellbook.png"
+    },
+    {
+      "id": 8369,
+      "nameEn": "First Strike",
+      "nameAr": "الضربة الأولى",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Inspiration/FirstStrike/FirstStrike.png"
+    },
+    {
+      "id": 8306,
+      "nameEn": "Hextech Flashtraption",
+      "nameAr": "جهاز وميض الهيكستيك الغريب",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Inspiration/HextechFlashtraption/HextechFlashtraption.png"
+    },
+    {
+      "id": 8304,
+      "nameEn": "Magical Footwear",
+      "nameAr": "الحذاء السحري",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Inspiration/MagicalFootwear/MagicalFootwear.png"
+    },
+    {
+      "id": 8321,
+      "nameEn": "Cash Back",
+      "nameAr": "استرداد النقود",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Inspiration/CashBack/CashBack2.png"
+    },
+    {
+      "id": 8313,
+      "nameEn": "Triple Tonic",
+      "nameAr": "الترياق الثلاثي",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Inspiration/PerfectTiming/AlchemistCabinet.png"
+    },
+    {
+      "id": 8352,
+      "nameEn": "Time Warp Tonic",
+      "nameAr": "مُنشط التشوه الزمني",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Inspiration/TimeWarpTonic/TimeWarpTonic.png"
+    },
+    {
+      "id": 8345,
+      "nameEn": "Biscuit Delivery",
+      "nameAr": "توصيلة البسكويت",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Inspiration/BiscuitDelivery/BiscuitDelivery.png"
+    },
+    {
+      "id": 8347,
+      "nameEn": "Cosmic Insight",
+      "nameAr": "البصيرة الكونية",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Inspiration/CosmicInsight/CosmicInsight.png"
+    },
+    {
+      "id": 8410,
+      "nameEn": "Approach Velocity",
+      "nameAr": "سرعة الاقتراب",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Resolve/ApproachVelocity/ApproachVelocity.png"
+    },
+    {
+      "id": 8316,
+      "nameEn": "Jack Of All Trades",
+      "nameAr": "متعدد المواهب",
+      "treeId": 8300,
+      "treeNameEn": "Inspiration",
+      "treeNameAr": "إلهام",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Inspiration/JackOfAllTrades/JackofAllTrades2.png"
+    },
+    {
+      "id": 8005,
+      "nameEn": "Press the Attack",
+      "nameAr": "الضغط الهجومي",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Precision/PressTheAttack/PressTheAttack.png"
+    },
+    {
+      "id": 8008,
+      "nameEn": "Lethal Tempo",
+      "nameAr": "الإيقاع الفتاك",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png"
+    },
+    {
+      "id": 8021,
+      "nameEn": "Fleet Footwork",
+      "nameAr": "حركة الأقدام الرشيقة",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Precision/FleetFootwork/FleetFootwork.png"
+    },
+    {
+      "id": 8010,
+      "nameEn": "Conqueror",
+      "nameAr": "الغازي",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Precision/Conqueror/Conqueror.png"
+    },
+    {
+      "id": 9101,
+      "nameEn": "Absorb Life",
+      "nameAr": "امتصاص الحياة",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Precision/AbsorbLife/AbsorbLife.png"
+    },
+    {
+      "id": 9111,
+      "nameEn": "Triumph",
+      "nameAr": "الانتصار",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Precision/Triumph.png"
+    },
+    {
+      "id": 8009,
+      "nameEn": "Presence of Mind",
+      "nameAr": "البداهة الحاضرة",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Precision/PresenceOfMind/PresenceOfMind.png"
+    },
+    {
+      "id": 9104,
+      "nameEn": "Legend: Alacrity",
+      "nameAr": "الأسطورة: الهمة",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Precision/LegendAlacrity/LegendAlacrity.png"
+    },
+    {
+      "id": 9105,
+      "nameEn": "Legend: Haste",
+      "nameAr": "الأسطورة: تسارع",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Precision/LegendHaste/LegendHaste.png"
+    },
+    {
+      "id": 9103,
+      "nameEn": "Legend: Bloodline",
+      "nameAr": "الأسطورة: السلالة",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Precision/LegendBloodline/LegendBloodline.png"
+    },
+    {
+      "id": 8014,
+      "nameEn": "Coup de Grace",
+      "nameAr": "رصاصة الرحمة",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Precision/CoupDeGrace/CoupDeGrace.png"
+    },
+    {
+      "id": 8017,
+      "nameEn": "Cut Down",
+      "nameAr": "القاطع",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Precision/CutDown/CutDown.png"
+    },
+    {
+      "id": 8299,
+      "nameEn": "Last Stand",
+      "nameAr": "الصمود الأخير",
+      "treeId": 8000,
+      "treeNameEn": "Precision",
+      "treeNameAr": "دقة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Sorcery/LastStand/LastStand.png"
+    },
+    {
+      "id": 8437,
+      "nameEn": "Grasp of the Undying",
+      "nameAr": "قبضة الخالدين",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Resolve/GraspOfTheUndying/GraspOfTheUndying.png"
+    },
+    {
+      "id": 8439,
+      "nameEn": "Aftershock",
+      "nameAr": "الصدمة الارتدادية",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Resolve/VeteranAftershock/VeteranAftershock.png"
+    },
+    {
+      "id": 8465,
+      "nameEn": "Guardian",
+      "nameAr": "الحارس",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Resolve/Guardian/Guardian.png"
+    },
+    {
+      "id": 8446,
+      "nameEn": "Demolish",
+      "nameAr": "الهدم",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Resolve/Demolish/Demolish.png"
+    },
+    {
+      "id": 8463,
+      "nameEn": "Font of Life",
+      "nameAr": "بئر الحياة",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Resolve/FontOfLife/FontOfLife.png"
+    },
+    {
+      "id": 8401,
+      "nameEn": "Shield Bash",
+      "nameAr": "ضربة الدرع",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Resolve/MirrorShell/MirrorShell.png"
+    },
+    {
+      "id": 8429,
+      "nameEn": "Conditioning",
+      "nameAr": "التكييف",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Resolve/Conditioning/Conditioning.png"
+    },
+    {
+      "id": 8444,
+      "nameEn": "Second Wind",
+      "nameAr": "النوبة الثانية",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Resolve/SecondWind/SecondWind.png"
+    },
+    {
+      "id": 8473,
+      "nameEn": "Bone Plating",
+      "nameAr": "تصفيح العظام",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Resolve/BonePlating/BonePlating.png"
+    },
+    {
+      "id": 8451,
+      "nameEn": "Overgrowth",
+      "nameAr": "النمو الزائد",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Resolve/Overgrowth/Overgrowth.png"
+    },
+    {
+      "id": 8453,
+      "nameEn": "Revitalize",
+      "nameAr": "تجديد الحيوية",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Resolve/Revitalize/Revitalize.png"
+    },
+    {
+      "id": 8242,
+      "nameEn": "Unflinching",
+      "nameAr": "الراسخ",
+      "treeId": 8400,
+      "treeNameEn": "Resolve",
+      "treeNameAr": "عزم",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Sorcery/Unflinching/Unflinching.png"
+    },
+    {
+      "id": 8214,
+      "nameEn": "Summon Aery",
+      "nameAr": "استدعاء آوري",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Sorcery/SummonAery/SummonAery.png"
+    },
+    {
+      "id": 8229,
+      "nameEn": "Arcane Comet",
+      "nameAr": "المذنب الغامض",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Sorcery/ArcaneComet/ArcaneComet.png"
+    },
+    {
+      "id": 8230,
+      "nameEn": "Stormraider's Surge",
+      "nameAr": "اندفاع مُغير العاصفة",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Sorcery/PhaseRush/StormraidersSurgeRuneIcon2.png"
+    },
+    {
+      "id": 8992,
+      "nameEn": "Deathfire Touch",
+      "nameAr": "لمسة نار الموت",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 0,
+      "icon": "perk-images/Styles/Sorcery/DeathfireTouch/DEATHFIRE_TOUCH_KEYSTONE.png"
+    },
+    {
+      "id": 8224,
+      "nameEn": "Axiom Arcanist",
+      "nameAr": "سحر الأسرار المبدئي",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Sorcery/NullifyingOrb/Axiom_Arcanist.png"
+    },
+    {
+      "id": 8226,
+      "nameEn": "Manaflow Band",
+      "nameAr": "حزام تدفق المانا",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Sorcery/ManaflowBand/ManaflowBand.png"
+    },
+    {
+      "id": 8275,
+      "nameEn": "Nimbus Cloak",
+      "nameAr": "عباءة السحاب القاتم",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 1,
+      "icon": "perk-images/Styles/Sorcery/NimbusCloak/6361.png"
+    },
+    {
+      "id": 8210,
+      "nameEn": "Transcendence",
+      "nameAr": "التسامي",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Sorcery/Transcendence/Transcendence.png"
+    },
+    {
+      "id": 8234,
+      "nameEn": "Celerity",
+      "nameAr": "السرعة",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Sorcery/Celerity/CelerityTemp.png"
+    },
+    {
+      "id": 8233,
+      "nameEn": "Absolute Focus",
+      "nameAr": "التركيز المطلق",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 2,
+      "icon": "perk-images/Styles/Sorcery/AbsoluteFocus/AbsoluteFocus.png"
+    },
+    {
+      "id": 8237,
+      "nameEn": "Scorch",
+      "nameAr": "الإحراق",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Sorcery/Scorch/Scorch.png"
+    },
+    {
+      "id": 8232,
+      "nameEn": "Waterwalking",
+      "nameAr": "السير على الماء",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Sorcery/Waterwalking/Waterwalking.png"
+    },
+    {
+      "id": 8236,
+      "nameEn": "Gathering Storm",
+      "nameAr": "بوادر العاصفة",
+      "treeId": 8200,
+      "treeNameEn": "Sorcery",
+      "treeNameAr": "شعوذة",
+      "slotIndex": 3,
+      "icon": "perk-images/Styles/Sorcery/GatheringStorm/GatheringStorm.png"
+    }
+  ]
+}
