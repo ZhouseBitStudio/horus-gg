@@ -205,8 +205,12 @@ h3, h4 {
 .rounded-2xl.border:not([role="dialog"]),
 .rounded-xl.border:not([role="dialog"]),
 .rounded-lg.border:not([role="dialog"]) {
-  border-radius: 2px !important;
+  border-radius: 14px !important;
 }
+
+.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
+.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
+.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
 
 .riot-panel {
   position: relative;
@@ -680,8 +684,12 @@ button:focus-visible,
 .rounded-2xl.border:not([role="dialog"]),
 .rounded-xl.border:not([role="dialog"]),
 .rounded-lg.border:not([role="dialog"]) {
-  border-radius: 2px !important;
+  border-radius: 14px !important;
 }
+
+.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
+.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
+.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
 
 .riot-panel {
   content-visibility: auto;
@@ -773,8 +781,12 @@ main img {
 .rounded-2xl.border:not([role="dialog"]),
 .rounded-xl.border:not([role="dialog"]),
 .rounded-lg.border:not([role="dialog"]) {
-  border-radius: 2px !important;
+  border-radius: 14px !important;
 }
+
+.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
+.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
+.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
 
 .riot-panel {
   border-radius: 2px !important;
