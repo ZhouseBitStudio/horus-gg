@@ -2466,7 +2466,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   const secondaryTree =
                     secondaryRunesList[0] ? getRuneTreeInfo(secondaryRunesList[0]) : undefined;
                   const pColor = primaryTree?.color || accent;
-                  const sColor = secondaryTree?.color || '#0284c7';
+                  const sColor = secondaryTree?.color || accent;
 
                   return (
                     <section
@@ -3504,7 +3504,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 <img loading="lazy" decoding="async"
                                   src={src}
                                   alt={item.name}
-                                  className="w-9 h-9 rounded-lg border border-[#0284c7]/30 hover:border-[#0284c7] cursor-help"
+                                  className="w-9 h-9 rounded-lg border border-[var(--brand-gold)]/30 hover:border-[var(--brand-gold)] cursor-help"
                                 />
                               </ItemTooltip>
                             ) : null;
@@ -3593,7 +3593,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               setSelectedBuildCard(null);
                               openItemInItemsPage(it.name, it.itemId);
                             }}
-                            className="flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer hover:border-[#0284c7]"
+                            className="flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer hover:border-[var(--brand-gold)]"
                             style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
                           >
                             {getItemIcon(it.itemId) && <img loading="lazy" decoding="async" src={getItemIcon(it.itemId)!} alt={it.name} className="w-9 h-9 rounded-lg" />}
@@ -3779,7 +3779,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           {lang !== 'en' && info ? info.nameAr : sp.name}
                         </div>
                         {game !== 'wild-rift' && (
-                          <span className="text-[11px] leading-5 font-display font-bold text-[#0284c7] whitespace-nowrap shrink-0">
+                          <span className="text-[11px] leading-5 font-display font-bold text-[var(--brand-gold)] whitespace-nowrap shrink-0">
                             {lang !== 'en' ? `التبريد: ${sp.cooldownBurn}ث` : `CD: ${sp.cooldownBurn}s`}
                           </span>
                         )}

@@ -707,7 +707,7 @@ const TournamentRosterEntry: React.FC<{
       <div className="min-w-0 flex-1">
         <div className="font-extrabold text-sm flex items-center gap-1.5 break-words">
           <span>{player.ign}</span>
-          {player.mvp && <Award className="w-3.5 h-3.5 shrink-0 text-[#0284c7]" aria-label="Finals MVP" />}
+          {player.mvp && <Award className="w-3.5 h-3.5 shrink-0 text-[var(--brand-gold)]" aria-label="Finals MVP" />}
         </div>
         <div className="text-[11px] break-words" style={{ color: 'var(--text-secondary)' }}>{player.realName || player.role}</div>
         <div className="text-[10px] font-bold mt-1" style={{ color: gameColor }}>{player.role}</div>
@@ -751,7 +751,7 @@ const TournamentRosterPanel: React.FC<{ tournament: TournamentRecord; gameColor:
   if (tournament.roster.length === 0) return null;
   return (
     <section className="space-y-3">
-      <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[#0284c7]">
+      <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[var(--brand-gold)]">
         <Users className="w-4 h-4" />
         <span>
           {lang !== 'en' ? 'تشكيلة الفريق الفائز' : 'Winning roster'}
@@ -2473,7 +2473,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         <h2 dir={lang !== 'en' ? 'rtl' : 'ltr'} className="break-words text-xl sm:text-2xl font-black leading-snug [overflow-wrap:anywhere]">
                           {tournamentTitleForLanguage(activeTournament, lang)}
                         </h2>
-                        <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0284c7]">
+                        <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[var(--brand-gold)]">
                           <Trophy className="w-4 h-4" />
                           <span>
                             {lang !== 'en' ? `البطل: ${activeTournament.winner}` : `Champion: ${activeTournament.winner}`}
@@ -2673,7 +2673,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 {/* Official Broadcast Channels */}
                 {activeTournament.broadcastChannels && activeTournament.broadcastChannels.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[#0284c7]">
+                    <div className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 text-[var(--brand-gold)]">
                       <Tv className="w-4 h-4" />
                       <span>{lang !== 'en' ? 'القنوات الناقلة للبطولة (البث الرسمي):' : 'Official Broadcast Channels:'}</span>
                     </div>

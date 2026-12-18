@@ -852,7 +852,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                       onClick={() => setSelectedChromaIdx(idx)}
                                       className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors"
                                       style={{
-                                        backgroundColor: selectedChromaIdx === idx ? '#0284c7' : 'var(--bg-muted)',
+                                        backgroundColor: selectedChromaIdx === idx ? 'var(--brand-gold)' : 'var(--bg-muted)',
                                         color: selectedChromaIdx === idx ? '#ffffff' : 'var(--text-primary)',
                                       }}
                                     >
@@ -880,7 +880,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                         style={{ backgroundColor: 'var(--bg-muted)' }}
                                       >
                                         <div className="flex items-center gap-2.5">
-                                          <span className="w-6 h-6 rounded-full bg-[#0284c7]/20 text-[#0284c7] font-black flex items-center justify-center text-[11px]">
+                                          <span className="w-6 h-6 rounded-full bg-[var(--brand-gold)]/20 text-[var(--brand-gold)] font-black flex items-center justify-center text-[11px]">
                                             {idx + 1}
                                           </span>
                                           <div>
