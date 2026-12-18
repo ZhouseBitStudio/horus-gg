@@ -315,8 +315,59 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
       </div>
 
       {!query.trim() ? (
-        <div className="riot-panel p-10 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? 'اكتب كلمة للبحث في الأبطال والعملاء والأدوات والفرق وصناع المحتوى والبطولات.' : 'Type a query to search champions, agents, items, teams, creators, and tournaments.'}
+        <div className="riot-panel p-6 sm:p-8 space-y-5">
+          <div className="text-center space-y-1.5">
+            <div className="text-base font-black">
+              {lang !== 'en' ? 'ابحث في كل حاجة' : 'Search everything'}
+            </div>
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+              {lang !== 'en'
+                ? 'أبطال، عملاء، أدوات، رونات، فرق، صنّاع محتوى، بطولات...'
+                : 'Champions, agents, items, runes, teams, creators, tournaments...'}
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {[
+              { q: 'Ahri', label: 'آهري' },
+              { q: 'Yasuo', label: 'ياسو' },
+              { q: 'Lux', label: 'لوكس' },
+              { q: 'Jinx', label: 'جينكس' },
+              { q: 'Lee Sin', label: 'لي سين' },
+            ].map((s) => (
+              <button
+                key={s.q}
+                type="button"
+                onClick={() => {
+                  onSearchChange(s.q);
+                  window.history.replaceState(null, '', `/search/${encodeURIComponent(s.q)}`);
+                }}
+                className="px-3.5 py-2 min-h-9 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {[
+              { id: 'lol-pc' as NavSection, label: lang !== 'en' ? 'أبطال لول PC' : 'LoL PC champions' },
+              { id: 'wild-rift' as NavSection, label: 'وايلد ريفت' },
+              { id: 'valorant' as NavSection, label: 'فالورانت' },
+              { id: 'items' as NavSection, label: lang !== 'en' ? 'الأدوات' : 'Items' },
+              { id: 'esports' as NavSection, label: lang !== 'en' ? 'البطولات' : 'Esports' },
+              { id: 'streamers' as NavSection, label: lang !== 'en' ? 'صنّاع المحتوى' : 'Creators' },
+            ].map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => onNavigate(s.id)}
+                className="px-3 py-2.5 min-h-10 rounded-xl text-xs font-extrabold border cursor-pointer hover:opacity-80 text-center"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
         </div>
       ) : results.length === 0 ? (
         <div className="riot-panel p-10 text-center space-y-2">
