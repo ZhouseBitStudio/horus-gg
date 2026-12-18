@@ -37,6 +37,13 @@ import {
 import { WILD_RIFT_PROFILES } from '../data/wildRiftAbilities';
 import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList, getWildRiftCombos } from '../data/wildRiftItems';
 import { getRuneDesc, getRuneIcon, getRuneNameAr, getRuneTreeInfo, getSubRuneCountLabel } from '../data/runeIcons';
+import {
+  WILD_RIFT_RUNE_PATHS,
+  getWrRuneDesc,
+  getWrRuneIcon,
+  getWrRuneNameAr,
+  wrRuneMatchKey,
+} from '../data/wildRiftRunesData';
 import { getChampionStatShards, getStatShardLabel, getStatShardName } from '../data/buildsData';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
@@ -2334,51 +2341,134 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
                 {/* Runes: Wild Rift has its own rune set, so it gets a flat
                     list instead of the LoL PC rune tree. */}
-                {game === 'wild-rift' ? (
-                  <section
-                    className="p-3.5 sm:p-5 rounded-2xl border space-y-3"
-                    style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-                  >
-                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                      <h2 className="text-sm sm:text-base font-black flex items-center gap-2" style={{ color: accentText }}>
-                        <Sparkles className="w-4 h-4" />
-                        <span>{lang !== 'en' ? 'رونز وايلد ريفت' : 'Wild Rift Runes'}</span>
-                      </h2>
-                      <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                        {lang !== 'en' ? 'من بيانات وايلد ريفت' : 'From Wild Rift data'}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
+                {game === 'wild-rift' ? (() => {
+                  const getWildRiftPath = (runeName: string) => WILD_RIFT_RUNE_PATHS.find((path) =>
+                    !path.isKeystonePath && path.slots.some((slot) =>
+                      slot.runes.some((candidate) => wrRuneMatchKey(candidate) === wrRuneMatchKey(runeName))
+                    )
+                  );
+                  const runePaths = currentRunes.map((runeName) => ({ runeName, path: getWildRiftPath(runeName) }));
+                  const pathCounts = new Map<string, number>();
+                  runePaths.forEach(({ path }) => {
+                    if (path) pathCounts.set(path.id, (pathCounts.get(path.id) || 0) + 1);
+                  });
+                  const primaryPath = WILD_RIFT_RUNE_PATHS.find((path) => path.id === [...pathCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]);
+                  const secondaryPath = WILD_RIFT_RUNE_PATHS.find((path) =>
+                    !path.isKeystonePath && path.id !== primaryPath?.id && runePaths.some((rune) => rune.path?.id === path.id)
+                  );
+                  const pathRunes = (pathId?: string) => runePaths.filter((rune) => rune.path?.id === pathId).map((rune) => rune.runeName);
+                  const selectedPrimary = pathRunes(primaryPath?.id);
+                  const selectedSecondary = pathRunes(secondaryPath?.id);
+                  const renderPathCard = (path: typeof primaryPath, selectedRunes: string[], kind: 'primary' | 'secondary') => {
+                    if (!path) return null;
+                    const color = path.color;
+                    return (
+                      <div
+                        key={path.id}
+                        className="rounded-2xl p-3 sm:p-4 border space-y-3 min-w-0"
+                        style={{ background: `radial-gradient(ellipse at 50% 0%, ${color}1a 0%, var(--bg-muted) 70%)`, borderColor: `${color}55` }}
+                      >
+                        <div className="flex items-center gap-2.5 pb-2 border-b" style={{ borderColor: `${color}33` }}>
+                          {path.icon && <img src={path.icon} alt="" className="w-8 h-8 object-contain shrink-0" />}
+                          <div className="min-w-0">
+                            <h3 className="text-xs sm:text-sm font-black" style={{ color }}>
+                              {lang !== 'en' ? path.nameAr : path.nameEn}
+                              <span className="ms-1.5 text-[10px] opacity-75">{lang !== 'en' ? (kind === 'primary' ? 'أساسي' : 'ثانوي') : kind}</span>
+                            </h3>
+                            <p className="text-[10px] leading-5" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? path.descAr : path.descEn}</p>
+                          </div>
+                        </div>
+                        <div className="space-y-2.5">
+                          {path.slots.map((slot, slotIndex) => {
+                            const chosen = selectedRunes.find((runeName) => slot.runes.some((candidate) => wrRuneMatchKey(candidate) === wrRuneMatchKey(runeName)));
+                            return (
+                              <div key={`${path.id}-${slotIndex}`} className="rounded-xl border p-2.5 space-y-2" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(10,14,22,0.28)' }}>
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[10px] font-black" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? slot.labelAr : slot.labelEn}</span>
+                                  {chosen && <span className="text-[9px] font-bold" style={{ color }}>{lang !== 'en' ? 'مختارة' : 'Selected'}</span>}
+                                </div>
+                                <div className={`grid gap-1.5 ${slot.runes.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}>
+                                  {slot.runes.map((runeName) => {
+                                    const icon = getWrRuneIcon(runeName);
+                                    const isSelected = selectedRunes.some((rune) => wrRuneMatchKey(rune) === wrRuneMatchKey(runeName));
+                                    return (
+                                      <ItemTooltip
+                                        key={runeName}
+                                        game={game}
+                                        name={runeName}
+                                        nameAr={getWrRuneNameAr(runeName)}
+                                        customNoteAr={getWrRuneDesc(runeName, 'ar')}
+                                        customNoteEn={getWrRuneDesc(runeName, 'en')}
+                                        customIconSrc={icon}
+                                        categoryLabel={lang !== 'en' ? 'رونة وايلد ريفت' : 'Wild Rift Rune'}
+                                        lang={lang}
+                                      >
+                                        <div
+                                          className={`min-w-0 min-h-[68px] rounded-lg border flex flex-col items-center justify-center gap-1 p-1 text-center transition-colors ${isSelected ? 'ring-1' : 'opacity-55'}`}
+                                          style={{ borderColor: isSelected ? `${color}aa` : 'var(--border-subtle)', backgroundColor: isSelected ? `${color}1a` : 'var(--bg-surface)', ...(isSelected ? { '--tw-ring-color': `${color}88` } as React.CSSProperties : {}) }}
+                                        >
+                                          {icon ? <img loading="lazy" decoding="async" src={icon} alt="" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" /> : <span className="w-7 h-7 rounded-full border" style={{ borderColor: 'var(--border-subtle)' }} />}
+                                          <span className="w-full text-[9px] sm:text-[10px] leading-tight font-bold line-clamp-2" style={{ color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
+                                            {lang !== 'en' ? getWrRuneNameAr(runeName) : runeName}
+                                          </span>
+                                        </div>
+                                      </ItemTooltip>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  };
+
+                  return (
+                    <section className="p-3.5 sm:p-5 rounded-2xl border space-y-4 overflow-visible relative z-20" style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <h2 className="text-sm sm:text-base font-black flex items-center gap-2" style={{ color: accentText }}>
+                          <Sparkles className="w-4 h-4" />
+                          <span>{lang !== 'en' ? 'شجرة رونز وايلد ريفت' : 'Wild Rift Rune Tree'}</span>
+                        </h2>
+                        <span className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                          {lang !== 'en' ? 'المفتاح، المسار الأساسي، والمسار الثانوي' : 'Keystone, primary path, and secondary path'}
+                        </span>
+                      </div>
+
                       {currentBuild.keystone && (
-                        <span
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-extrabold"
-                          style={{
-                            borderColor: `${accent}66`,
-                            backgroundColor: `${accent}1a`,
-                            color: 'var(--game-wr)',
-                          }}
+                        <ItemTooltip
+                          game={game}
+                          name={currentBuild.keystone}
+                          nameAr={getWrRuneNameAr(currentBuild.keystone)}
+                          customNoteAr={getWrRuneDesc(currentBuild.keystone, 'ar')}
+                          customNoteEn={getWrRuneDesc(currentBuild.keystone, 'en')}
+                          customIconSrc={getWrRuneIcon(currentBuild.keystone)}
+                          categoryLabel={lang !== 'en' ? 'رونة أساسية (Keystone)' : 'Keystone'}
+                          lang={lang}
                         >
-                          {getRuneIcon(currentBuild.keystone) && (
-                            <img loading="lazy" decoding="async" src={getRuneIcon(currentBuild.keystone)!} alt="" className="w-4 h-4 object-contain" />
-                          )}
-                          {lang !== 'en' ? getRuneNameAr(currentBuild.keystone) || currentBuild.keystone : currentBuild.keystone}
-                        </span>
+                          <div className="flex items-center gap-3 p-3 rounded-xl border" style={{ backgroundColor: 'rgba(10,14,22,0.62)', borderColor: `${accent}88` }}>
+                            {getWrRuneIcon(currentBuild.keystone) && <img loading="lazy" decoding="async" src={getWrRuneIcon(currentBuild.keystone)} alt="" className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />}
+                            <div className="min-w-0">
+                              <div className="text-[10px] font-black uppercase tracking-wide" style={{ color: accent }}>{lang !== 'en' ? 'المفتاح' : 'Keystone'}</div>
+                              <div className="text-xs sm:text-sm font-black" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? getWrRuneNameAr(currentBuild.keystone) : currentBuild.keystone}</div>
+                            </div>
+                          </div>
+                        </ItemTooltip>
                       )}
-                      {currentRunes.map((rune) => (
-                        <span
-                          key={rune}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-[11px] font-bold"
-                          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
-                        >
-                          {getRuneIcon(rune) && (
-                            <img loading="lazy" decoding="async" src={getRuneIcon(rune)!} alt="" className="w-4 h-4 object-contain" />
-                          )}
-                          {lang !== 'en' ? getRuneNameAr(rune) || rune : rune}
-                        </span>
-                      ))}
-                    </div>
-                  </section>
-                ) : (() => {
+
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                        {renderPathCard(primaryPath, selectedPrimary, 'primary')}
+                        {renderPathCard(secondaryPath, selectedSecondary, 'secondary')}
+                        {!primaryPath && currentRunes.length > 0 && (
+                          <div className="lg:col-span-2 flex flex-wrap gap-2">
+                            {currentRunes.map((rune) => <span key={rune} className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-bold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>{getWrRuneIcon(rune) && <img src={getWrRuneIcon(rune)} alt="" className="w-4 h-4 object-contain" />}{lang !== 'en' ? getWrRuneNameAr(rune) : rune}</span>)}
+                          </div>
+                        )}
+                      </div>
+                    </section>
+                  );
+                })() : (() => {
                   const primaryRunesList = currentRunes.slice(0, 3);
                   const secondaryRunesList = currentRunes.slice(3);
                   const primaryTree =
@@ -2990,7 +3080,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </span>
                 </div>
 
-                {lang !== 'en' && archiveStory ? (
+                {lang !== 'en' && archiveStory && !championStory ? (
                   <article className="rounded-xl p-4 border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
                     <>
                       <div className="pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>

@@ -860,7 +860,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{ar ? activeProfile.summaryAr : activeProfile.summaryEn}</p>
               </article>
 
-              {ar && activeArchiveStory ? (
+              {ar && activeArchiveStory && !CHAMPION_LORE_STORIES[activeChamp.id] ? (
                 <article className="rounded-2xl border p-4 sm:p-5 space-y-4" style={{ borderColor: `${activeProfile.region.color}66`, backgroundColor: 'var(--bg-muted)' }}>
                   <div className="pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
                     <h4 className="text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{activeArchiveStory.titleAr}</h4>
