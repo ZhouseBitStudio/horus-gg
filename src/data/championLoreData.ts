@@ -143,6 +143,7 @@ const CHAMP_REGION_MAP: Record<string, string> = {
   Lillia: 'ionia', MasterYi: 'ionia', Sett: 'ionia', Shen: 'ionia', Syndra: 'ionia',
   Varus: 'ionia', MonkeyKing: 'ionia', Xayah: 'ionia', Rakan: 'ionia',
   Yasuo: 'ionia', Yone: 'ionia', Zed: 'ionia', Aurora: 'freljord', Yunara: 'ionia',
+  Locke: 'demacia', Nami: 'runeterra', Zaahen: 'runeterra',
 
   Fiora: 'demacia', Galio: 'demacia', Garen: 'demacia', JarvanIV: 'demacia',
   Kayle: 'demacia', Lucian: 'demacia', Lux: 'demacia', Morgana: 'demacia',

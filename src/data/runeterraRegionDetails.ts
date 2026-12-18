@@ -1,9 +1,9 @@
-import { DEMACIA_REGION_STORY_AR } from './demaciaLoreStories';
+import { RUNETERRA_ARCHIVE_REGIONS } from './runeterraArchive';
 
 /**
- * Hand-written, beginner-friendly region guides for the Lore page.
- * Facts follow Riot's official Universe region pages; the wording here is our
- * own plain-language explanation (Egyptian Arabic + English).
+ * Beginner-friendly region guides for the Lore page.
+ * Region narrative text is authored in Arabic from the supplied lore archive;
+ * concise facts and map positions remain curated site data.
  * Positions are percentages on Riot's official Runeterra map texture.
  */
 export interface RegionFact {
@@ -72,7 +72,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     map: { x: 33, y: 46 },
     taglineAr: 'مملكة الشرف والعدل... اللي بتخاف من السحر',
     taglineEn: 'A kingdom of honour and justice — that fears magic.',
-    summaryAr: DEMACIA_REGION_STORY_AR,
+    summaryAr: '',
     summaryEn:
       'Founded after the Rune Wars as a refuge from sorcery, Demacia is built on petricite, a white stone that dampens magic. It prizes justice, honour and duty, yet treats mages with suspicion. After King Jarvan III’s death, the succession of Prince Jarvan IV is unresolved and the kingdom is divided over its anti-magic laws.',
     facts: [
@@ -396,5 +396,11 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     startReasonEn: 'Teemo is the most famous yordle, Tristana a gunner, Lulu a chaos mage, and Veigar a victim of great cruelty.',
   },
 };
+
+// Prefer the complete, user-provided region narrative for each archive entry.
+for (const [regionId, story] of Object.entries(RUNETERRA_ARCHIVE_REGIONS)) {
+  const detail = RUNETERRA_REGION_DETAILS[regionId];
+  if (detail && story.paragraphsAr.length) detail.summaryAr = story.paragraphsAr.join('\n\n');
+}
 
 export const getRegionDetail = (id: string): RegionDetail | undefined => RUNETERRA_REGION_DETAILS[id];
