@@ -1415,7 +1415,7 @@ export function App() {
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div
-          className="page-wrap py-10 space-y-6 text-xs"
+          className="page-wrap py-8 space-y-6 text-xs"
           style={{ color: 'var(--text-secondary)' }}
         >
           <div className="site-footer__columns grid grid-cols-1 sm:grid-cols-3 gap-6">

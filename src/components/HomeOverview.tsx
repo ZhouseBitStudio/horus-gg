@@ -248,7 +248,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   }, [q, creators]);
 
   return (
-    <div className="pb-12 space-y-10 sm:space-y-12">
+    <div className="pb-10 space-y-8 sm:space-y-10">
       {/* 1. Grand Cinematic Varus Hero */}
       <section className="relative min-h-[260px] sm:min-h-[360px] flex items-end overflow-hidden">
         <img
@@ -385,7 +385,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </div>
       </section>
 
-      <div className="page-wrap space-y-10">
+      <div className="page-wrap space-y-8">
         {/* 1.5. Selected Game & Live Status Ticker (Cardless HLTV/VLR Broadcast Strip) */}
         <section
           className="border-y py-2.5 flex flex-wrap items-center justify-between gap-3"

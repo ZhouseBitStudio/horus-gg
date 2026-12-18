@@ -1514,7 +1514,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         ? activeProfile.avatarUrl
         : crestUrlForTeam(activeProfile.name) || teamMeta.logo || activeProfile.avatarUrl;
     return (
-      <div className="page-wrap pt-12 sm:pt-16 pb-2 sm:pb-3 space-y-10 sm:space-y-12">
+      <div className="page-wrap pt-8 sm:pt-10 pb-2 sm:pb-3 space-y-8 sm:space-y-10">
         {/* Back + Share Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -1913,7 +1913,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   }
 
   return (
-    <div className="page-wrap py-10 space-y-8">
+    <div className="page-wrap py-8 sm:py-10 space-y-8">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         <div className="space-y-1.5">

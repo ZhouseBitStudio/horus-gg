@@ -63,7 +63,7 @@
   /* ---- design system ---- */
   --page-max: 1280px;
   --page-x: 16px;
-  --section-gap: 28px;
+  --section-gap: 24px;
   --card-pad: 16px;
   --row-gap: 12px;
   --r-sm: 4px;
@@ -82,8 +82,8 @@
 @media (min-width: 640px) {
   :root {
     --page-x: 24px;
-    --section-gap: 36px;
-    --card-pad: 20px;
+    --section-gap: 32px;
+    --card-pad: 24px;
     --row-gap: 16px;
   }
 }

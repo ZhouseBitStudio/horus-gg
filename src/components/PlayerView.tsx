@@ -154,7 +154,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
 
   if (loading) {
     return (
-      <div className="page-wrap py-10">
+      <div className="page-wrap py-8 sm:py-10">
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
           {ar ? 'بنجهز الصفحة…' : 'Loading…'}
         </p>
@@ -164,7 +164,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
 
   if (!facts) {
     return (
-      <div className="page-wrap py-10 space-y-3">
+      <div className="page-wrap py-8 sm:py-10 space-y-3">
         <h1 className="text-2xl font-black">{ar ? 'اللاعب مش موجود' : 'Player not found'}</h1>
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
           {ar

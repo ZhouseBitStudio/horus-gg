@@ -37,7 +37,7 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
   }, {});
 
   return (
-    <div className="page-wrap py-8 sm:py-10 space-y-7" dir={rtl ? 'rtl' : 'ltr'}>
+    <div className="page-wrap py-8 sm:py-10 space-y-8" dir={rtl ? 'rtl' : 'ltr'}>
       <a href="/esports/tournaments/all" className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
         <BackIcon className="h-4 w-4" />{rtl ? 'البطولات' : 'Tournaments'}
       </a>
