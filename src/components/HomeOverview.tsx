@@ -473,7 +473,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </section>
 
         {/* Matches are the first content block so live and upcoming games are visible sooner. */}
-        {(!matchesLoaded || homeSpotlight.length > 0) && (
         <section className="space-y-3" aria-label={lang !== 'en' ? 'المباريات المباشرة والقادمة' : 'Live and upcoming matches'}>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
@@ -627,7 +626,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
           )}
         </section>
-        )}
 
         {/* 2. Choose Your Game (3 Game Tiles) */}
         <section className="space-y-4">
