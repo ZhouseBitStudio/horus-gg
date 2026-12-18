@@ -182,11 +182,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       return [id, ...display].some((value) => normalizeLoreName(value).includes(query));
     }).slice(0, 4);
   }, [storyQuery]);
-  const champName = (id: string): string => {
-    const found = allChampions.find((c) => c.id.toLowerCase() === id.toLowerCase());
-    return found ? found.name : id;
-  };
-
   const regionLabel = (id: string): string => {
     const meta = RUNETERRA_REGIONS[id];
     if (!meta) return id;
@@ -838,9 +833,10 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             </div>
 
             <div className="p-4 sm:p-6 space-y-5">
-              {!activeArchiveStory && <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>
-                {ar ? activeProfile.summaryAr : activeProfile.summaryEn}
-              </p>}
+              <article className="rounded-2xl border p-4" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
+                <h4 className="text-xs font-black mb-1.5" style={{ color: 'var(--brand-gold)' }}>{ar ? 'نبذة عن حكايته' : 'Story overview'}</h4>
+                <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{ar ? activeProfile.summaryAr : activeProfile.summaryEn}</p>
+              </article>
 
               {ar && activeArchiveStory ? (
                 <article className="rounded-2xl border p-4 sm:p-5 space-y-4" style={{ borderColor: `${activeProfile.region.color}66`, backgroundColor: 'var(--bg-muted)' }}>
@@ -869,50 +865,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   })}
                 </article>
               ) : null}
-
-              {activeProfile.allies.length > 0 && (
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1 text-[10px] font-black" style={{ color: '#34d399' }}>
-                    <Users className="w-3 h-3" /> {ar ? 'حلفاء' : 'Allies'}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeProfile.allies.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => openChampionStory(id)}
-                        className="inline-flex items-center gap-1.5 ps-1 pe-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer hover:opacity-85"
-                        style={{ borderColor: 'rgba(52,211,153,0.45)', backgroundColor: 'rgba(52,211,153,0.08)', color: 'var(--text-primary)' }}
-                      >
-                        <LoreImage src={getChampIcon(id)} alt="" className="w-5 h-5 rounded-full object-cover" fallback={champName(id).slice(0, 1)} />
-                        {champName(id)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeProfile.rivals.length > 0 && (
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1 text-[10px] font-black" style={{ color: '#fb7185' }}>
-                    <Swords className="w-3 h-3" /> {ar ? 'خصوم' : 'Rivals'}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeProfile.rivals.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => openChampionStory(id)}
-                        className="inline-flex items-center gap-1.5 ps-1 pe-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer hover:opacity-85"
-                        style={{ borderColor: 'rgba(251,113,133,0.45)', backgroundColor: 'rgba(251,113,133,0.08)', color: 'var(--text-primary)' }}
-                      >
-                        <LoreImage src={getChampIcon(id)} alt="" className="w-5 h-5 rounded-full object-cover" fallback={champName(id).slice(0, 1)} />
-                        {champName(id)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
 
               <div className="flex flex-wrap gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                 <button

@@ -2935,6 +2935,13 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </span>
                 </div>
 
+                {archiveStory && (
+                  <div className="rounded-xl p-4 border space-y-1.5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>{lang !== 'en' ? 'نبذة عن حكايته' : 'Story overview'}</h3>
+                    <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? loreProfile.summaryAr : loreProfile.summaryEn}</p>
+                  </div>
+                )}
+
                 {/* Champion lore: use the supplied full Demacia story where available. */}
                 <div className="rounded-xl p-4 border space-y-2.5" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
                   {lang !== 'en' && archiveStory ? (
@@ -2967,54 +2974,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     </>
                   )}
                 </div>
-
-                {/* Allies & Rivals */}
-                {(loreProfile.allies.length > 0 || loreProfile.rivals.length > 0) && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {loreProfile.allies.length > 0 && (
-                      <div className="rounded-xl p-3 border space-y-2" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                        <div className="text-[11px] font-extrabold text-emerald-400">
-                          {lang !== 'en' ? 'حلفاء' : 'Allies'}
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {loreProfile.allies.map((cid) => (
-                            <button
-                              key={cid}
-                              type="button"
-                              onClick={() => openChampById(cid)}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer border hover:opacity-85"
-                              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-                            >
-                              <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-5 h-5 rounded-full" />
-                              <span>{formatChampionId(cid)}</span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {loreProfile.rivals.length > 0 && (
-                      <div className="rounded-xl p-3 border space-y-2" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-                        <div className="text-[11px] font-extrabold text-rose-400">
-                          {lang !== 'en' ? 'خصوم ومواجهات القصة' : 'Lore Rivals'}
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {loreProfile.rivals.map((cid) => (
-                            <button
-                              key={cid}
-                              type="button"
-                              onClick={() => openChampById(cid)}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer border hover:opacity-85"
-                              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
-                            >
-                              <img loading="lazy" decoding="async" src={getChampIcon(cid)} alt={cid} className="w-5 h-5 rounded-full" />
-                              <span>{formatChampionId(cid)}</span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
 
                 {(CHAMPION_LORE_VIDEOS[activeChamp.id] || []).length > 0 && (
                   <div className="pt-4 border-t grid grid-cols-1 md:grid-cols-2 gap-5" style={{ borderColor: 'var(--border-subtle)' }}>
