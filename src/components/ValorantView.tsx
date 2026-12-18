@@ -68,7 +68,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         new CustomEvent('horus-backdrop-change', {
           detail: {
             img,
-            glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.28), transparent 68%)',
           },
         })
       );
@@ -335,7 +334,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       setSelectedAbilityIdx(0);
                       setActiveAgent(agent);
                     }}
-                    className="group relative rounded-2xl overflow-hidden bg-[#0e1420] text-start transition-all cursor-pointer aspect-[3/4] shadow-lg hover:shadow-2xl hover:-translate-y-1"
+                    className="group relative rounded-lg overflow-hidden bg-[#0e1420] text-start transition-colors cursor-pointer aspect-[3/4]"
                   >
                     <img
                       src={`/agents/${agent.uuid}.webp`}
@@ -352,7 +351,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070a10] via-[#070a10]/25 to-transparent" />
 
                     <div className="absolute top-0 inset-x-0 z-10 p-2.5 flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-semibold text-slate-200">
+                      <span className="px-2 py-0.5 rounded-full bg-black/60 text-[10px] font-semibold text-slate-200">
                         {agent.role?.displayName}
                       </span>
                     </div>
@@ -667,7 +666,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     <button
                       key={w.uuid}
                       onClick={() => openWeapon(w)}
-                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-transform hover:-translate-y-0.5"
+                      className="riot-card h-full min-h-[280px] p-5 flex flex-col justify-between gap-4 text-start cursor-pointer transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2 w-full">
                         <div>
@@ -887,14 +886,14 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       {/* FULL AGENT MODAL */}
       {activeAgent && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           onClick={() => setActiveAgent(null)}
         >
           <div
-            className="w-full max-w-4xl bg-[#0b101b] border border-white/10 rounded-2xl overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col"
+            className="w-full max-w-4xl bg-[#0b101b] border border-white/10 rounded-lg overflow-hidden my-auto max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-56 shrink-0 bg-gradient-to-r from-[#ff4655]/20 via-[#0e1420] to-[#0b101b] overflow-hidden flex items-end p-6">
+            <div className="relative h-56 shrink-0 bg-[#0e1420] overflow-hidden flex items-end p-6">
               <img loading="lazy" decoding="async"
                 src={activeAgent.fullPortrait || activeAgent.displayIcon}
                 alt={activeAgent.displayName}

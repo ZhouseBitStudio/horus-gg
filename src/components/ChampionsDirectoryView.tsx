@@ -206,10 +206,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
         new CustomEvent('horus-backdrop-change', {
           detail: {
             img: getDDragonSplash(activeChamp.id, selectedSkinNum),
-            glow:
-              game === 'wild-rift'
-                ? 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59, 130, 246, 0.24), transparent 68%)'
-                : 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.24), transparent 68%)',
           },
         })
       );
@@ -529,7 +525,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           <div className="relative z-10 page-wrap pt-5 flex items-center justify-between gap-3">
             <button
               onClick={closeChampion}
-              className="px-4 py-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-4 py-2 rounded-full border border-white/15 bg-black/55 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <BackIcon className="w-4 h-4" />
               <span>
@@ -542,7 +538,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onToggleSave(activeChamp.id)}
-                className="px-4 py-2 rounded-full border text-xs font-bold flex items-center gap-1.5 cursor-pointer bg-black/55 backdrop-blur-md transition-colors"
+                className="px-4 py-2 rounded-full border text-xs font-bold flex items-center gap-1.5 cursor-pointer bg-black/55 transition-colors"
                 style={{
                   borderColor: savedIds.includes(activeChamp.id) ? accent : 'rgba(255,255,255,0.18)',
                   color: savedIds.includes(activeChamp.id) ? accent : '#f4f4f5',
@@ -569,7 +565,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               <img loading="lazy" decoding="async"
                 src={getDDragonChampSquare(liveVersion, activeChamp.id)}
                 alt={activeChamp.name}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl ring-2 shrink-0 object-cover object-top shadow-2xl"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg ring-2 shrink-0 object-cover object-top"
                 style={{ ['--tw-ring-color' as string]: accent }}
               />
               <div className="space-y-1">
@@ -594,7 +590,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             {/* Right Hero Metrics: Live Win/Pick/Ban + Base Stats */}
             <div className="flex flex-wrap items-center gap-3">
               {champStat && (
-                <div className="flex items-center gap-4 px-4 py-3 rounded-2xl bg-black/55 backdrop-blur-md border border-white/10">
+                <div className="flex items-center gap-4 px-4 py-3 rounded-lg bg-black/55 border border-white/10">
                   <div>
                     <div className="text-[10px] text-zinc-400">{lang === 'ar' ? 'نسبة الفوز' : 'Win Rate'}</div>
                     <div className={`text-base font-black ${champStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>
@@ -615,7 +611,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               )}
 
               {game === 'lol-pc' && champDetail && (
-                <div className="rounded-[5px] bg-black/55 backdrop-blur-md border border-white/10 px-3.5 py-2.5">
+                <div className="rounded-[5px] bg-black/55 border border-white/10 px-3.5 py-2.5">
                   <div className="text-[9px] font-semibold uppercase tracking-[0.2em] text-zinc-400 mb-1.5">
                     {lang === 'ar' ? 'الإحصائيات الأساسية' : 'Base stats'}
                   </div>
@@ -1679,11 +1675,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             {/* Standalone Build Detail Modal */}
             {selectedBuildCard && (
               <div
-                className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+                className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
                 onClick={() => setSelectedBuildCard(null)}
               >
                 <div
-                  className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-5 shadow-2xl border"
+                  className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg p-6 space-y-5 border"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   onClick={(e) => e.stopPropagation()}
                 >

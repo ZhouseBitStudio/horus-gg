@@ -155,7 +155,7 @@ export function SortDropdown<T extends string = string>({
             role="dialog"
             aria-modal="true"
             aria-label={ariaLabel || label || 'Sort by'}
-            className="absolute inset-x-0 bottom-0 rounded-t-2xl border-t shadow-2xl"
+            className="absolute inset-x-0 bottom-0 rounded-t-lg border-t"
             style={{
               backgroundColor: 'var(--bg-elevated)',
               borderColor: 'var(--border-subtle)',

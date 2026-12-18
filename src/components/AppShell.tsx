@@ -47,14 +47,14 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [customBackdrop, setCustomBackdrop] = useState<{ img: string; glow?: string } | null>(null);
+  const [customBackdrop, setCustomBackdrop] = useState<{ img: string } | null>(null);
   const supportBtnRef = React.useRef<HTMLButtonElement | null>(null);
 
   React.useEffect(() => {
     const handleBackdropChange = (e: Event) => {
-      const detail = (e as CustomEvent<{ img?: string | null; glow?: string }>).detail;
+      const detail = (e as CustomEvent<{ img?: string | null }>).detail;
       if (detail?.img) {
-        setCustomBackdrop({ img: detail.img, glow: detail.glow });
+        setCustomBackdrop({ img: detail.img });
       } else {
         setCustomBackdrop(null);
       }
@@ -142,18 +142,15 @@ export const AppShell: React.FC<AppShellProps> = ({
     return theme === 'light' ? { bg: '#d97706', text: '#ffffff' } : { bg: '#f59e0b', text: '#0b0e14' };
   };
 
-  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string; glow: string }> = {
+  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string }> = {
     'wild-rift': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gwen_0.jpg',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 65%)',
     },
     'lol-pc': {
       img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zaahen_0.jpg',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200, 170, 110, 0.22), transparent 65%)',
     },
     valorant: {
       img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/listviewicon.png',
-      glow: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 70, 85, 0.22), transparent 65%)',
     },
   };
   const activeBackdrop = customBackdrop || (backdropGame ? GAME_BACKDROPS[backdropGame] : null);
@@ -176,7 +173,6 @@ export const AppShell: React.FC<AppShellProps> = ({
               theme === 'dark' ? 'opacity-[0.06]' : 'opacity-[0.03]'
             }`}
           />
-          {activeBackdrop.glow && <div className="absolute inset-0 transition-opacity duration-500 opacity-35" style={{ background: activeBackdrop.glow }} />}
           <div
             className="absolute inset-0"
             style={{
@@ -289,7 +285,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setMoreMenuOpen(false)} />
                   <div
-                    className="absolute top-full mt-2 end-0 z-50 w-56 rounded-xl p-1.5 border shadow-2xl space-y-1 backdrop-blur-xl"
+                    className="absolute top-full mt-2 end-0 z-50 w-56 rounded-lg p-1.5 border space-y-1"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     {moreNavItems.map((item) => {
@@ -424,7 +420,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={lang === 'ar' ? 'القائمة والبحث' : 'Menu and Search'}
-            className="w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-s overflow-y-auto shadow-2xl"
+            className="w-80 max-w-[85vw] h-full p-5 flex flex-col justify-between border-s overflow-y-auto"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >

@@ -293,17 +293,7 @@ h3, h4 {
      1440 the old clamp reached 112px on its own. Keep the separation, at a size
      that reads as spacing instead of missing content. */
   margin-top: clamp(2rem, 4vw, 4rem);
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand-gold) 9%, transparent), transparent 58%),
-    var(--bg-base);
-}
-
-.site-footer::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  content: '';
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-gold) 55%, transparent), transparent);
+  background: var(--bg-base);
 }
 
 .site-footer a,
@@ -313,10 +303,6 @@ h3, h4 {
 
 .site-footer__columns > div {
   min-width: 0;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
 }
 
 .site-footer a:focus-visible,

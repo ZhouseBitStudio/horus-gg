@@ -685,7 +685,7 @@ const TournamentRosterEntry: React.FC<{
   const initials = player.ign.trim().slice(0, 2).toUpperCase() || '?';
   return (
     <div className="flex items-center gap-3 min-w-0 rounded-xl p-2.5" style={{ backgroundColor: 'var(--bg-muted)' }}>
-      <div className="w-14 h-[68px] shrink-0 rounded-lg overflow-hidden flex items-center justify-center font-black" style={{ background: `linear-gradient(145deg, ${gameColor}, var(--bg-elevated))`, color: '#fff' }}>
+      <div className="w-14 h-[68px] shrink-0 rounded-lg overflow-hidden flex items-center justify-center font-black" style={{ backgroundColor: 'var(--bg-elevated)', color: gameColor }}>
         {photo && !failed ? (
           <img src={photo} alt={player.ign} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" onError={() => setFailed(true)} />
         ) : initials}
@@ -1384,12 +1384,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
 
         {/* Team / Creator Hero Banner */}
         <section
-          className="relative overflow-hidden rounded-3xl p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6"
+          className="relative overflow-hidden rounded-lg p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6"
           style={{
-            background:
-              'radial-gradient(120% 140% at 85% 0%, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.06) 42%, rgba(0,0,0,0) 72%), var(--bg-surface)',
+            background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
           }}
         >
           <div className="flex min-w-0 items-center gap-4 sm:gap-5">
@@ -1397,13 +1395,13 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               <img loading="lazy" decoding="async"
                 src={teamProfileLogo}
                 alt={activeProfile.name}
-                className="w-[76px] h-[76px] sm:w-28 sm:h-28 rounded-2xl object-contain shrink-0 p-2"
-                style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.62) 100%)', boxShadow: '0 14px 34px -14px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.12)' }}
+                className="w-[76px] h-[76px] sm:w-28 sm:h-28 rounded-lg object-contain shrink-0 p-2"
+                style={{ backgroundColor: 'var(--bg-elevated)' }}
               />
             ) : (
               <div
-                className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center font-display font-black text-2xl sm:text-3xl shrink-0"
-                style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: '#f5b942', boxShadow: 'inset 0 0 0 1px rgba(245,158,11,0.28)' }}
+                className="w-20 h-20 sm:w-28 sm:h-28 rounded-lg flex items-center justify-center font-display font-black text-2xl sm:text-3xl shrink-0"
+                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--brand-gold)' }}
               >
                 {activeProfile.name.slice(0, 2).toUpperCase()}
               </div>
@@ -1457,7 +1455,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 href={p.url}
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-all hover:brightness-110 hover:-translate-y-0.5 shadow-sm"
+                className="px-5 py-3 rounded-lg text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition-colors hover:brightness-110"
                 style={getPlatformButtonStyle(p.platform)}
               >
                 {getPlatformIcon(p.platform)}
@@ -1561,8 +1559,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           data-team-tab="overview"
           className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}
         >
-          <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+          <div className="rounded-lg p-4 space-y-1.5"
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الألعاب' : 'Games'}
             </div>
@@ -1570,24 +1568,24 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           </div>
           {/* A team with no linked channel gets no tile: nothing where there is no data. */}
           {activeProfile.platforms.length > 0 && (
-          <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+          <div className="rounded-lg p-4 space-y-1.5"
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'المنصات الرسمية' : 'Official Channels'}
             </div>
             <div className="font-black text-base">{activeProfile.platforms.length}</div>
           </div>
           )}
-          <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+          <div className="rounded-lg p-4 space-y-1.5"
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'الدولة / الإقليم' : 'Region'}
             </div>
             <div className="font-black text-base">{countryLabel(activeProfile.country, lang) || 'Global'}</div>
           </div>
           {activeProfile.kind !== 'creator' && (
-          <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+          <div className="rounded-lg p-4 space-y-1.5"
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang === 'ar' ? 'ألقاب موثقة في هذه اللعبة' : 'Verified titles in this game'}
             </div>
@@ -1684,11 +1682,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               {teamWins.map((t) => (
                 <div
                   key={t.id}
-                  className="relative min-w-0 min-h-36 overflow-hidden rounded-2xl p-4 sm:p-5"
+                  className="relative min-w-0 min-h-36 overflow-hidden rounded-lg p-4 sm:p-5"
                   style={{
-                    background:
-                      'linear-gradient(135deg, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.03) 58%, rgba(0,0,0,0) 100%), var(--bg-surface)',
-                    border: '1px solid rgba(245,158,11,0.32)',
+                    background: 'var(--bg-surface)',
+                    border: '1px solid var(--border-subtle)',
                   }}
                 >
                   <Trophy className="absolute -top-3 -end-3 w-20 h-20 pointer-events-none" style={{ color: '#f59e0b', opacity: 0.12 }} />
@@ -2081,16 +2078,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     return (
                       <div
                         key={series.key}
-                        className="group relative flex min-h-[208px] min-w-0 flex-col overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5"
+                        className="group relative flex min-h-[208px] min-w-0 flex-col overflow-hidden rounded-lg p-4 sm:p-5 transition-colors"
                         style={{
-                          background: isSelected
-                            ? `linear-gradient(145deg, ${gameColor}22, var(--bg-surface) 62%)`
-                            : 'linear-gradient(145deg, var(--bg-elevated), var(--bg-surface) 72%)',
+                          background: 'var(--bg-surface)',
                           border: `1px solid ${isSelected ? `${gameColor}88` : 'var(--border-subtle)'}`,
-                          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 30px -24px rgba(0,0,0,0.85)',
                         }}
                       >
-                        <span aria-hidden className="absolute inset-x-8 top-0 h-[2px] rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${gameColor}, transparent)` }} />
                         <div className="flex items-start justify-between gap-3">
                           <button type="button" onClick={() => selectTournament(t.id)} aria-pressed={isSelected} className="flex min-w-0 flex-1 items-center gap-3 text-start cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ outlineColor: gameColor }}>
                             {isWorldsSeries ? (
@@ -2506,20 +2499,12 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   return (
                   <div
                     key={team.id}
-                    className="group relative h-full min-h-[224px] overflow-hidden rounded-2xl p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
+                    className="group relative h-full min-h-[224px] overflow-hidden rounded-lg p-4 sm:p-5 flex flex-col gap-3"
                     style={{
-                      background: 'linear-gradient(158deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.012) 58%, rgba(245,158,11,0.055) 100%)',
+                      background: 'var(--bg-surface)',
                       border: '1px solid var(--border-subtle)',
-                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 32px -24px rgba(0,0,0,0.9)',
                     }}
                   >
-                    {/* One gold hairline instead of a frame, so the tile reads as a
-                        surface rather than a box. */}
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-8 top-0 h-[2px] rounded-full"
-                      style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0) 0%, rgba(245,158,11,0.7) 50%, rgba(245,158,11,0) 100%)' }}
-                    />
                     <button
                       type="button"
                       onClick={() => openTeamOrCreator(team.name, crest)}
@@ -2529,17 +2514,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           theme. Every crest sits on the same dark plate, so a white mark
                           reads on both surfaces the way a sponsor wall does. */}
                       <div
-                        className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center p-2"
+                        className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg flex items-center justify-center p-2"
                         style={{
-                          background: 'linear-gradient(160deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.62) 100%)',
-                          boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)',
+                          background: 'var(--bg-elevated)',
                         }}
                       >
-                        <span
-                          aria-hidden
-                          className="absolute inset-0 rounded-full blur-lg opacity-70"
-                          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.3) 0%, rgba(245,158,11,0) 70%)' }}
-                        />
                         {crest ? (
                           <img
                             src={crest}
@@ -2555,7 +2534,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                       </div>
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-bold text-[13px] sm:text-sm leading-5 line-clamp-2 min-h-10 min-w-0 transition-colors group-hover:text-[#f5b942]">
+                          <span className="font-bold text-[13px] sm:text-sm leading-5 line-clamp-2 min-h-10 min-w-0">
                             {team.name}
                           </span>
                           {team.verified && <BadgeCheck className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-blue)' }} />}
@@ -2811,11 +2790,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             {/* Match Detail Modal (1v1 / Team vs Team + Live Stream) */}
             {selectedMatch && (
               <div
-                className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+                className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
                 onClick={() => setSelectedMatch(null)}
               >
                 <div
-                  className="w-full max-w-lg rounded-2xl p-6 space-y-5 shadow-2xl border"
+                  className="w-full max-w-lg rounded-lg p-6 space-y-5 border"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   onClick={(e) => e.stopPropagation()}
                 >

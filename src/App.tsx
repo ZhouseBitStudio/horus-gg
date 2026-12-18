@@ -584,7 +584,6 @@ export function App() {
             lang={lang}
             liveVersion={liveVersion}
             totalChampionsCount={allChampions.length}
-            totalAgentsCount={allAgents.length}
             creators={allCreators}
             onNavigate={handleSelectSection}
             searchQuery={searchQuery}
@@ -908,22 +907,22 @@ export function App() {
                 {lang === 'ar' ? 'الأقسام الرئيسية' : 'Quick Links'}
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
-                <a href="#/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#38bdf8] py-1">
+                <a href="#/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
-                <a href="#/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#c8aa6e] py-1">
+                <a href="#/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'لول بي سي' : 'LoL PC'}
                 </a>
-                <a href="#/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[#f59e0b] py-1">
+                <a href="#/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'الأدوات' : 'Items'}
                 </a>
-                <a href="#/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] py-1">
+                <a href="#/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'فالورانت' : 'VALORANT'}
                 </a>
-                <a href="#/esports/tournaments/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[#f59e0b] py-1">
+                <a href="#/esports/tournaments/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'البطولات' : 'Tournaments'}
                 </a>
-                <a href="#/streamers/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[#f59e0b] py-1">
+                <a href="#/streamers/lol-pc" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'صناع المحتوى' : 'Creators'}
                 </a>
               </div>
@@ -933,40 +932,30 @@ export function App() {
                 {lang === 'ar' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
-                <a href="#/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[#f59e0b] py-1">
+                <a href="#/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'عن الموقع' : 'About'}
                 </a>
-                <a href="#/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[#f59e0b] py-1">
+                <a href="#/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'تواصل معنا' : 'Contact'}
                 </a>
-                <a href="#/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[#f59e0b] py-1">
+                <a href="#/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--text-primary)] hover:underline py-1">
                   {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </a>
-                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#f59e0b] py-1">
+                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[var(--text-primary)] hover:underline py-1">
                   WhatsApp
                 </a>
                 <button
                   type="button"
                   onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-                  className="hover:text-[#f59e0b] py-1 cursor-pointer font-bold"
-                  style={{ color: 'var(--brand-gold)' }}
+                  className="hover:text-[var(--text-primary)] hover:underline py-1 cursor-pointer"
                 >
                   {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
                 </button>
               </div>
             </div>
           </div>
-          <div className="pt-4 border-t space-y-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="pt-4 border-t text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
             <div>HORUS GG © 2026</div>
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-                className="px-5 py-2 min-h-[40px] rounded-md bg-[#f59e0b] hover:bg-[#fbbf24] text-[#0b0e14] text-xs font-bold cursor-pointer transition-colors"
-              >
-                {lang === 'ar' ? 'ادعمنا' : 'Support Us'}
-              </button>
-            </div>
           </div>
         </div>
       </footer>

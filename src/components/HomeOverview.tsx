@@ -102,7 +102,6 @@ interface HomeOverviewProps {
   lang: Lang;
   liveVersion: string;
   totalChampionsCount: number;
-  totalAgentsCount: number;
   creators: CreatorProfile[];
   searchQuery?: string;
   onSearchChange?: (q: string) => void;
@@ -116,7 +115,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   lang,
   liveVersion,
   totalChampionsCount,
-  totalAgentsCount,
   creators,
   searchQuery = '',
   onSearchChange,
@@ -167,9 +165,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         ? liveTournaments.filter((t) => t.status === 'completed')
         : liveTournaments.filter((t) => t.status === 'ongoing' || t.status === 'upcoming');
 
-    // Ensure LoL PC, Wild Rift, and VALORANT are all represented instead of showing 3 VALORANT-only events
+    // Ensure LoL PC and Wild Rift are represented
     const picked: LiveTournamentFeedItem[] = [];
-    const gamesOrder: ('lol-pc' | 'wild-rift' | 'valorant')[] = ['lol-pc', 'wild-rift', 'valorant'];
+    const gamesOrder: ('lol-pc' | 'wild-rift')[] = ['lol-pc', 'wild-rift'];
     for (const g of gamesOrder) {
       const match = pool.find((t) => t.game === g && !picked.some((p) => p.id === t.id));
       if (match) {
@@ -191,7 +189,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         }
       }
     }
-    return picked.slice(0, 3);
+    return picked.slice(0, 2);
   }, [liveTournaments, homeTourneyTab, lang, todayCairo]);
 
   // Home spotlight: live matches when any are live, otherwise the nearest upcoming ones,
@@ -324,7 +322,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
               {q && (searchSuggestions.length > 0 || quickMatches.creators.length > 0 || quickMatches.tournaments.length > 0) && (
                 <div
-                  className="p-3 rounded-2xl backdrop-blur-md border flex flex-wrap items-center gap-2"
+                  className="p-3 rounded-md border flex flex-wrap items-center gap-2"
                   style={{
                     backgroundColor: theme === 'light' ? 'var(--bg-surface)' : 'rgba(9,10,15,0.9)',
                     borderColor: 'var(--border-subtle)',
@@ -438,8 +436,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         {/* Matches are the first content block so live and upcoming games are visible sooner. */}
         <section className="space-y-2" aria-label={lang === 'ar' ? 'المباريات المباشرة والقادمة' : 'Live and upcoming matches'}>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full shrink-0 ${spotlightMode === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#f59e0b]'}`} />
+            <h2 className="text-lg sm:text-xl font-black">
               {spotlightMode === 'live'
                 ? (lang === 'ar' ? 'مباريات مباشرة الآن' : 'Live right now')
                 : (lang === 'ar' ? 'المباريات القادمة' : 'Upcoming matches')}
@@ -492,7 +489,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
         </section>
 
-        {/* 2. Choose Your Game (3 Game Tiles) */}
+        {/* 2. Choose Your Game (2 Game Tiles) */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
@@ -500,12 +497,12 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {lang === 'ar' ? 'اختر لعبتك' : 'Choose Your Game'}
               </h2>
               <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'أبطال، أدوات، وبطولات الألعاب الثلاث' : 'Champions, items & tournaments across 3 titles'}
+                {lang === 'ar' ? 'أبطال، أدوات، وبطولات وايلد ريفت ولول بي سي' : 'Champions, items & tournaments for Wild Rift & LoL PC'}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {
                 id: 'wild-rift' as NavSection,
@@ -530,19 +527,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 accent: getGameColors('lol-pc', theme).accent,
                 tag: 'PC MOBA',
                 tagAr: 'لعبة حاسوب',
-              },
-              {
-                id: 'valorant' as NavSection,
-                brand: 'valorant' as const,
-                titleAr: 'فالورانت',
-                titleEn: 'VALORANT',
-                subAr: `${totalAgentsCount || '26+'} عميل بالقدرات، نقاط الإطلاق، ومؤشرات التصويب`,
-                subEn: `${totalAgentsCount || '26+'} Agents, Lineups & Crosshairs`,
-                img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95.webp',
-                imgFallback: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
-                accent: getGameColors('valorant', theme).accent,
-                tag: 'TACTICAL FPS',
-                tagAr: 'تصويب تكتيكي',
               },
             ].map((g) => (
               <div
@@ -578,7 +562,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     >
                       {lang === 'ar' ? g.tagAr : g.tag}
                     </span>
-                    <ArrowIcon className="w-4 h-4 text-slate-300 group-hover:text-white transition-colors" />
+                    <ArrowIcon className="w-4 h-4 text-slate-300 transition-colors" />
                   </div>
                   <div className="space-y-3">
                     <div>
@@ -886,7 +870,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             <span>{statusLabel}</span>
                           </span>
                         </div>
-                        <div className="text-sm sm:text-[15px] font-bold break-words group-hover:text-[#f59e0b] transition-colors">
+                        <div className="text-sm sm:text-[15px] font-bold break-words">
                           {t.title}
                         </div>
                       </div>
@@ -898,7 +882,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         <div className="flex items-center gap-1.5 min-w-[90px] justify-end">
                           {t.prize && <span className="font-display font-bold text-[#f59e0b]">{t.prize}</span>}
                           {isInternal ? (
-                            <ArrowIcon className="w-3.5 h-3.5 opacity-45 group-hover:opacity-100 group-hover:text-[#f59e0b] transition-colors" />
+                            <ArrowIcon className="w-3.5 h-3.5 opacity-45 group-hover:opacity-100 transition-opacity" />
                           ) : (
                             <ExternalLink className="w-3.5 h-3.5 opacity-45 group-hover:opacity-100 transition-opacity" />
                           )}
@@ -1003,11 +987,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       {/* Match Detail Modal on Home */}
       {selectedMatch && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => setSelectedMatch(null)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl p-6 space-y-5 shadow-2xl"
+            className="w-full max-w-lg rounded-lg p-6 space-y-5"
             style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >

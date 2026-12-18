@@ -861,7 +861,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                         <button
                           key={`${up.id}-${idx}`}
                           onClick={() => openItem(up)}
-                          className="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-transform hover:-translate-y-0.5"
+                          className="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-colors"
                           style={{ backgroundColor: 'var(--bg-surface)' }}
                         >
                           {up.iconUrl && <img loading="lazy" decoding="async" src={up.iconUrl} alt={up.name} className="w-8 h-8 rounded-lg" />}
@@ -898,7 +898,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 : undefined
                             }
                             className={`flex flex-col items-center gap-1 p-1.5 sm:p-2.5 rounded-xl transition-all ${
-                              node.id !== selectedItem.id ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'
+                              node.id !== selectedItem.id ? 'cursor-pointer' : 'cursor-default'
                             }`}
                             style={{
                               backgroundColor:
@@ -1296,7 +1296,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <button
               key={it.id}
               onClick={() => openItem(it, false)}
-              className="cv-auto ui-card group min-h-[104px] sm:min-h-[112px] p-2 sm:p-2.5 flex flex-col items-center text-center gap-1.5 cursor-pointer transition-transform hover:-translate-y-0.5"
+              className="cv-auto ui-card group min-h-[104px] sm:min-h-[112px] p-2 sm:p-2.5 flex flex-col items-center text-center gap-1.5 cursor-pointer transition-colors"
             >
               {(it.iconUrl || getItemIcon(it.id, liveVersion)) && (
                 <img

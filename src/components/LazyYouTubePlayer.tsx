@@ -149,7 +149,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
 
   if (loaded) {
     return (
-      <div className="rounded-2xl overflow-hidden bg-black aspect-video shadow-lg">
+      <div className="rounded-lg overflow-hidden bg-black aspect-video">
         <div ref={playerHostRef} className="w-full h-full" />
       </div>
     );
