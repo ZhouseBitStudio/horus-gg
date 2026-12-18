@@ -788,3 +788,8 @@ main img {
   border-top: 2px solid rgba(205, 174, 110, 0.45);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.35);
 }
+
+/* Opt-out for content cards that read better rounded (rune browser, galleries). */
+.keep-round .rounded-xl.border:not([role="dialog"]),
+.keep-round .rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
+.keep-round .rounded-2xl.border:not([role="dialog"]) { border-radius: 14px !important; }

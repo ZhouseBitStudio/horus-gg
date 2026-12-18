@@ -366,7 +366,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
       : 'How a PC build is made: a primary path with one keystone and 3 minor runes + a secondary path with 2 runes.';
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 keep-round">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-lg sm:text-xl font-black" style={{ color: accentText }}>
@@ -508,7 +508,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                         className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider"
                         style={{ color: 'var(--text-secondary)' }}
                       >
-                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: tree.color }} />
+                        <span className="w-4 h-[2px] rounded-full shrink-0" style={{ backgroundColor: 'rgba(205,174,110,0.8)' }} />
                         {ar ? slot.labelAr : slot.labelEn}
                       </div>
                       {slot.items[0]?.isKeystone ? (
