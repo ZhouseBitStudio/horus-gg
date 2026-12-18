@@ -31,7 +31,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
   return (
     <div className="page-wrap page-stack pb-16">
       <header className="pt-6 sm:pt-8">
-        <h1 className="font-black" style={{ color: 'var(--text-primary)' }}>
+        <h1 style={{ color: 'var(--text-primary)' }}>
           {ar ? 'المصطلحات' : 'Glossary'}
         </h1>
         <p className="mt-2 text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>

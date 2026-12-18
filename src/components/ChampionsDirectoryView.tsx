@@ -1472,7 +1472,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <div className="w-full sm:w-auto grid grid-cols-3 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز' : 'Win Rate'}</div>
-                    <div className={`text-sm sm:text-base font-black tabular-nums ${champStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                    <div className="text-sm sm:text-base font-black tabular-nums text-white">
                       {champStat.winRate.toFixed(1)}%
                     </div>
                   </div>
@@ -1482,7 +1482,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'البان' : 'Ban'}</div>
-                    <div className="text-sm sm:text-base font-black tabular-nums text-rose-400">{champStat.banRate.toFixed(1)}%</div>
+                    <div className="text-sm sm:text-base font-black tabular-nums text-white">{champStat.banRate.toFixed(1)}%</div>
                   </div>
                 </div>
               )}
@@ -1491,7 +1491,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <div className="w-full sm:w-auto grid grid-cols-2 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز — PC' : 'Win Rate — PC'}</div>
-                    <div className={`text-sm sm:text-base font-black tabular-nums ${pcChampionStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>{pcChampionStat.winRate.toFixed(1)}%</div>
+                    <div className="text-sm sm:text-base font-black tabular-nums text-white">{pcChampionStat.winRate.toFixed(1)}%</div>
                   </div>
                   <div className="border-s border-white/10 px-1.5 min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'التصنيف' : 'Tier'}</div>
@@ -1507,16 +1507,16 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <div className="w-full sm:w-auto horus-btn-chamfer bg-black/60 border border-white/10 px-3.5 py-2.5">
                   <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-center">
                     {[
-                      { ar: 'الصحة', en: 'Health', v: champDetail.stats.hp, col: '#34d399' },
-                      { ar: 'المانا', en: 'Mana', v: champDetail.stats.mp, col: '#60a5fa' },
-                      { ar: 'الهجوم', en: 'AD', v: champDetail.stats.attackdamage, col: '#f87171' },
-                      { ar: 'الدرع', en: 'Armor', v: champDetail.stats.armor, col: 'var(--amber-hover)' },
-                      { ar: 'السرعة', en: 'Speed', v: champDetail.stats.movespeed, col: '#e2e8f0' },
-                      { ar: 'المدى', en: 'Range', v: champDetail.stats.attackrange, col: '#c084fc' },
+                      { ar: 'الصحة', en: 'Health', v: champDetail.stats.hp },
+                      { ar: 'المانا', en: 'Mana', v: champDetail.stats.mp },
+                      { ar: 'الهجوم', en: 'AD', v: champDetail.stats.attackdamage },
+                      { ar: 'الدرع', en: 'Armor', v: champDetail.stats.armor },
+                      { ar: 'السرعة', en: 'Speed', v: champDetail.stats.movespeed },
+                      { ar: 'المدى', en: 'Range', v: champDetail.stats.attackrange },
                     ].map((row) => (
                       <div key={row.en} className="min-w-0">
                         <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? row.ar : row.en}</div>
-                        <div className="font-display text-xs sm:text-[13px] font-black tabular-nums" style={{ color: row.col }}>
+                        <div className="font-display text-xs sm:text-[13px] font-black tabular-nums text-white">
                           {row.v}
                         </div>
                       </div>

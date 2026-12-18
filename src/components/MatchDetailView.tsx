@@ -20,7 +20,7 @@ export const MatchDetailView: React.FC<{ lang: Lang }> = ({ lang }) => {
       <a href={`/esports/tournaments/${tournament.game}/${tournament.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}><ArrowRight className="h-4 w-4" />{rtl ? 'صفحة البطولة' : 'Tournament page'}</a>
       <header className="riot-panel p-5 sm:p-7 space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-xs font-bold" style={{ color: 'var(--text-secondary)' }}><span>{rtl ? tournament.nameAr : tournament.nameEn}</span><span className="inline-flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" /><time dateTime={match.date}>{match.date}</time></span></div>
-        <h1 className="text-2xl sm:text-3xl font-black">{rtl ? match.stageAr : match.stageEn}</h1>
+        <h1>{rtl ? match.stageAr : match.stageEn}</h1>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl p-4 sm:p-6 text-center" style={{ background: 'var(--bg-muted)' }}>
           <div className="font-black text-sm sm:text-lg break-words">{match.team1}</div>
           <div className="text-2xl sm:text-4xl font-display font-black tabular-nums" dir="ltr">{match.score1} : {match.score2}</div>

@@ -27,7 +27,7 @@ export const LeagueStandingsView: React.FC<{ lang: Lang }> = ({ lang }) => {
     <main className="page-wrap py-8 sm:py-10 space-y-6" dir={rtl ? 'rtl' : 'ltr'}>
       <header className="riot-panel p-5 sm:p-7">
         <div className="flex items-center gap-3 text-[var(--amber-text)]"><BarChart3 className="h-5 w-5" /><span className="text-xs font-extrabold tracking-widest">LEAGUE TABLES</span></div>
-        <h1 className="mt-3 text-2xl sm:text-3xl font-black">{rtl ? 'ترتيب الدوريات' : 'League Standings'}</h1>
+        <h1 className="mt-3">{rtl ? 'ترتيب الدوريات' : 'League Standings'}</h1>
         <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{rtl ? 'الترتيب والنتائج من بيانات البطولة المنشورة.' : 'Standings and results from the published tournament feed.'}</p>
       </header>
       <nav className="flex gap-2 overflow-x-auto pb-1" aria-label={rtl ? 'اختيار الدوري' : 'Choose a league'}>

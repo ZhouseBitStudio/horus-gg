@@ -285,7 +285,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
       </div>
 
       <div className="riot-panel p-4 sm:p-5 space-y-4">
-        <h1 className="text-xl sm:text-2xl font-black flex items-center gap-2.5">
+        <h1 className="flex items-center gap-2.5">
           <Search className="w-5 h-5 text-[var(--amber-text)]" />
           <span>{lang !== 'en' ? 'نتائج البحث الشامل' : 'Global Search Results'}</span>
         </h1>

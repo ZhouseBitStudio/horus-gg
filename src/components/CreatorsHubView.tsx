@@ -1917,7 +1917,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
         <div className="space-y-1.5">
-          <h1 className="text-[28px] sm:text-[40px] font-bold">
+          <h1>
             {mode === 'streamers'
               ? lang !== 'en'
                 ? 'صناع المحتوى'

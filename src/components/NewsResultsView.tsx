@@ -43,7 +43,7 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
       </a>
       <header className="riot-panel p-5 sm:p-7">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--amber-text)]">HORUS GG • ESPORTS</p>
-        <h1 className="mt-2 text-2xl sm:text-3xl font-black">{rtl ? 'أخبار ونتائج البطولات' : 'Esports News & Results'}</h1>
+        <h1 className="mt-2">{rtl ? 'أخبار ونتائج البطولات' : 'Esports News & Results'}</h1>
         <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{rtl ? 'نتائج موثقة من بيانات البطولات، مرتبة حسب تاريخ المباراة.' : 'Tournament results from the published competition data, grouped by match date.'}</p>
       </header>
       {Object.entries(grouped).map(([date, items]) => (

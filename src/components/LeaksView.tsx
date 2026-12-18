@@ -63,7 +63,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
           <div className="text-[10px] font-semibold uppercase tracking-[0.22em] mb-2" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en' ? 'تسريبات وتحديثات قادمة' : 'Leaks & upcoming'}
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black leading-tight">
+          <h1 className="leading-tight">
             {lang !== 'en' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
           </h1>
           <p className="text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>

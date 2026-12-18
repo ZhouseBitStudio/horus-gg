@@ -783,154 +783,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
         </section>
 
-        {/* 2.5. Prominent Featured Teams (Clean Horizontal Strip Below the 3 Games) */}
-        {teamsList.length > 0 && (
-          <section className="space-y-3.5">
-            {/* The section action sits with its heading, not pinned to the far
-                edge of the page: at this width the two ends read as unrelated. */}
-            <div className="flex items-center justify-start gap-3 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-black">
-                <span>{lang !== 'en' ? 'أبرز الفرق' : 'Featured Teams'}</span>
-              </h2>
-              <a
-                href="/esports/teams"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('teams');
-                }}
-                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer shrink-0"
-              >
-                {lang !== 'en' ? 'كل الفرق' : 'All Teams'}
-              </a>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-              {teamsList.map((tm) => {
-                const mainGame = tm.games[0];
-                const gLabel = mainGame === 'valorant' ? (lang !== 'en' ? 'فالورانت' : 'VALORANT') : mainGame === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : (lang !== 'en' ? 'لول بي سي' : 'LoL PC');
-                return (
-                  <a
-                    key={tm.id}
-                    href={`/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
-                    className="px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 text-start cursor-pointer hover:bg-white/[0.03] transition-colors border-b"
-                    style={{ borderColor: 'var(--border-subtle)' }}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      {(crestUrlForTeam(tm.name) || tm.avatarUrl) && (
-                        <img
-                          loading="lazy"
-                          decoding="async"
-                          width={32}
-                          height={32}
-                          src={crestUrlForTeam(tm.name) || tm.avatarUrl}
-                          alt=""
-                          className="w-8 h-8 rounded-lg object-cover shrink-0"
-                          onError={(e) => {
-                            const img = e.currentTarget;
-                            img.style.display = 'none';
-                            const mono = img.nextElementSibling as HTMLElement | null;
-                            if (mono) mono.style.display = 'flex';
-                          }}
-                        />
-                      )}
-                      <span
-                        className="w-8 h-8 rounded-lg text-xs font-semibold items-center justify-center shrink-0"
-                        style={{
-                          display: (crestUrlForTeam(tm.name) || tm.avatarUrl) ? 'none' : 'flex',
-                          backgroundColor: 'var(--bg-muted)',
-                          color: 'var(--text-primary)',
-                        }}
-                      >
-                        {tm.name.slice(0, 2).toUpperCase()}
-                      </span>
-                      <div className="flex items-center gap-1.5 font-semibold text-sm min-w-0 flex-wrap">
-                        <span className="break-words">{tm.name}</span>
-                      </div>
-                    </div>
-                    <span className="text-[12px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                      {gLabel}
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {/* 3. Open-Canvas Feature Strip (Items & Creators, Borderless Editorial Split) */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-y py-6" style={{ borderColor: 'var(--border-subtle)' }}>
-          <button
-            onClick={() => onNavigate('items')}
-            className="text-start cursor-pointer flex flex-col justify-between gap-4 group transition-opacity hover:opacity-90"
-          >
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
-                  <GitBranch className="w-4 h-4" />
-                  <span>{lang !== 'en' ? 'الأدوات' : 'Items'}</span>
-                </span>
-              </div>
-              <h3 className="text-base font-bold">
-                {lang !== 'en' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en'
-                  ? 'كل أدوات وايلد ريفت ولول بي سي بصفحات مخصصة تعرض الخصائص ومكونات كل أداة.'
-                  : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 flex-wrap">
-              {['3031', '3078', '3089', '3026', '3153', '3071'].map((id) => (
-                <img
-                  key={id}
-                  src={getItemIcon(id, liveVersion)!}
-                  alt=""
-                  loading="lazy"
-                  className="w-9 h-9 rounded-md"
-                />
-              ))}
-            </div>
-          </button>
-
-          <button
-            onClick={() => onNavigate('streamers')}
-            className="text-start cursor-pointer flex flex-col justify-between gap-4 group transition-opacity hover:opacity-90 lg:border-s lg:ps-8"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--brand-gold)' }}>
-                  <HorusCreatorsIcon className="w-4 h-4" />
-                  <span>{lang !== 'en' ? 'صناع المحتوى' : 'Creators'}</span>
-                </span>
-              </div>
-              <h3 className="text-base font-semibold">
-                {lang !== 'en' ? 'أشهر صناع المحتوى وقنواتهم الرسمية' : 'Top Creators & Official Channels'}
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en'
-                  ? 'اكتشف صناع محتوى لول بي سي ووايلد ريفت وفالورانت مع المفضلة والترتيب الأبجدي.'
-                  : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
-              </p>
-            </div>
-
-            <div className="flex items-center -space-x-2 rtl:space-x-reverse">
-              {featuredStreamers.map((c) =>
-                c.avatarUrl ? (
-                  <img
-                    key={c.id}
-                    src={c.avatarUrl}
-                    alt={c.name}
-                    loading="lazy"
-                    className="w-9 h-9 rounded-full object-cover"
-                  />
-                ) : null
-              )}
-            </div>
-          </button>
-        </section>
-
-        {/* Global tournament schedule */}
+        {/* 2.5. Global tournaments */}
         <section className="space-y-8">
           {/* Upcoming & Past Global Tournaments + Official Teams (Open Canvas, No Outer Box) */}
           <div className="space-y-5 pt-2">
@@ -1058,7 +911,155 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </div>
         </section>
 
-        {/* 4. Compact Tabbed Updates & Leaks (Zero Long Scroll) */}
+        {/* 3. Prominent Featured Teams (Clean Horizontal Strip Below the 3 Games) */}
+        {teamsList.length > 0 && (
+          <section className="space-y-3.5">
+            {/* The section action sits with its heading, not pinned to the far
+                edge of the page: at this width the two ends read as unrelated. */}
+            <div className="flex items-center justify-start gap-3 flex-wrap">
+              <h2 className="text-lg sm:text-xl font-black">
+                <span>{lang !== 'en' ? 'أبرز الفرق' : 'Featured Teams'}</span>
+              </h2>
+              <a
+                href="/esports/teams"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('teams');
+                }}
+                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer shrink-0"
+              >
+                {lang !== 'en' ? 'كل الفرق' : 'All Teams'}
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+              {teamsList.map((tm) => {
+                const mainGame = tm.games[0];
+                const gLabel = mainGame === 'valorant' ? (lang !== 'en' ? 'فالورانت' : 'VALORANT') : mainGame === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : (lang !== 'en' ? 'لول بي سي' : 'LoL PC');
+                return (
+                  <a
+                    key={tm.id}
+                    href={`/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
+                    className="px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 text-start cursor-pointer hover:bg-white/[0.03] transition-colors border-b"
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      {(crestUrlForTeam(tm.name) || tm.avatarUrl) && (
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          width={32}
+                          height={32}
+                          src={crestUrlForTeam(tm.name) || tm.avatarUrl}
+                          alt=""
+                          className="w-8 h-8 rounded-lg object-cover shrink-0"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            img.style.display = 'none';
+                            const mono = img.nextElementSibling as HTMLElement | null;
+                            if (mono) mono.style.display = 'flex';
+                          }}
+                        />
+                      )}
+                      <span
+                        className="w-8 h-8 rounded-lg text-xs font-semibold items-center justify-center shrink-0"
+                        style={{
+                          display: (crestUrlForTeam(tm.name) || tm.avatarUrl) ? 'none' : 'flex',
+                          backgroundColor: 'var(--bg-muted)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        {tm.name.slice(0, 2).toUpperCase()}
+                      </span>
+                      <div className="flex items-center gap-1.5 font-semibold text-sm min-w-0 flex-wrap">
+                        <span className="break-words">{tm.name}</span>
+                      </div>
+                    </div>
+                    <span className="text-[12px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                      {gLabel}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* 4. Open-Canvas Feature Strip (Items & Creators, Borderless Editorial Split) */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-y py-6" style={{ borderColor: 'var(--border-subtle)' }}>
+          <button
+            onClick={() => onNavigate('items')}
+            className="text-start cursor-pointer flex flex-col justify-between gap-4 group transition-opacity hover:opacity-90"
+          >
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                  <GitBranch className="w-4 h-4" />
+                  <span>{lang !== 'en' ? 'الأدوات' : 'Items'}</span>
+                </span>
+              </div>
+              <h3 className="text-base font-bold">
+                {lang !== 'en' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en'
+                  ? 'كل أدوات وايلد ريفت ولول بي سي بصفحات مخصصة تعرض الخصائص ومكونات كل أداة.'
+                  : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {['3031', '3078', '3089', '3026', '3153', '3071'].map((id) => (
+                <img
+                  key={id}
+                  src={getItemIcon(id, liveVersion)!}
+                  alt=""
+                  loading="lazy"
+                  className="w-9 h-9 rounded-md"
+                />
+              ))}
+            </div>
+          </button>
+
+          <button
+            onClick={() => onNavigate('streamers')}
+            className="text-start cursor-pointer flex flex-col justify-between gap-4 group transition-opacity hover:opacity-90 lg:border-s lg:ps-8"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--brand-gold)' }}>
+                  <HorusCreatorsIcon className="w-4 h-4" />
+                  <span>{lang !== 'en' ? 'صناع المحتوى' : 'Creators'}</span>
+                </span>
+              </div>
+              <h3 className="text-base font-semibold">
+                {lang !== 'en' ? 'أشهر صناع المحتوى وقنواتهم الرسمية' : 'Top Creators & Official Channels'}
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                {lang !== 'en'
+                  ? 'اكتشف صناع محتوى لول بي سي ووايلد ريفت وفالورانت مع المفضلة والترتيب الأبجدي.'
+                  : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
+              </p>
+            </div>
+
+            <div className="flex items-center -space-x-2 rtl:space-x-reverse">
+              {featuredStreamers.map((c) =>
+                c.avatarUrl ? (
+                  <img
+                    key={c.id}
+                    src={c.avatarUrl}
+                    alt={c.name}
+                    loading="lazy"
+                    className="w-9 h-9 rounded-full object-cover"
+                  />
+                ) : null
+              )}
+            </div>
+          </button>
+        </section>
+
+        {/* Global tournament schedule */}
+        {/* 5. Compact Tabbed Updates & Leaks (Zero Long Scroll) */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="flex items-center gap-5">
