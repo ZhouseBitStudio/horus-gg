@@ -188,13 +188,37 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   // then the nearest upcoming games, then the most recent results. The board
   // always has real content to show.
   const { homeSpotlight, spotlightMode } = useMemo(() => {
-    const live = matchCenter.live.slice(0, 4);
+    // One match per game first, then the rest: the board should never read
+    // as "VALORANT only" just because several VALORANT games are live.
+    const mixGames = (list: EsportsMatchEntry[]) => {
+      const queues = new Map<string, EsportsMatchEntry[]>();
+      for (const m of list) {
+        const key = m.game || 'other';
+        const queue = queues.get(key);
+        if (queue) queue.push(m);
+        else queues.set(key, [m]);
+      }
+      const out: EsportsMatchEntry[] = [];
+      let added = true;
+      while (added) {
+        added = false;
+        for (const queue of queues.values()) {
+          const next = queue.shift();
+          if (next) {
+            out.push(next);
+            added = true;
+          }
+        }
+      }
+      return out;
+    };
+    const live = mixGames(matchCenter.live).slice(0, 4);
     if (live.length > 0) return { homeSpotlight: live, spotlightMode: 'live' as const };
 
-    const todayResults = matchCenter.results.filter((m) => m.isToday).slice(0, 4);
+    const todayResults = mixGames(matchCenter.results.filter((m) => m.isToday)).slice(0, 4);
     if (todayResults.length > 0) return { homeSpotlight: todayResults, spotlightMode: 'results' as const };
 
-    const todayUpcoming = matchCenter.upcoming.filter((m) => m.isToday).slice(0, 4);
+    const todayUpcoming = mixGames(matchCenter.upcoming.filter((m) => m.isToday)).slice(0, 4);
     if (todayUpcoming.length > 0) return { homeSpotlight: todayUpcoming, spotlightMode: 'upcoming' as const };
 
     const nearness = (label?: string) => {
@@ -205,14 +229,14 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       if (/\d+\s*(d|day|days)\b/.test(t)) return 2;
       return 3;
     };
-    const upcoming = matchCenter.upcoming
+    const upcoming = mixGames(matchCenter.upcoming)
       .map((m, i) => ({ m, i, r: nearness(m.timeLabel) }))
       .sort((a, b) => a.r - b.r || a.i - b.i)
       .map((x) => x.m)
       .slice(0, 4);
     if (upcoming.length > 0) return { homeSpotlight: upcoming, spotlightMode: 'upcoming' as const };
 
-    const recentResults = matchCenter.results.slice(0, 4);
+    const recentResults = mixGames(matchCenter.results).slice(0, 4);
     if (recentResults.length > 0) return { homeSpotlight: recentResults, spotlightMode: 'recent' as const };
 
     return { homeSpotlight: [] as EsportsMatchEntry[], spotlightMode: 'empty' as const };
