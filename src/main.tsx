@@ -8,7 +8,7 @@ if (typeof document !== 'undefined') {
   const fontLink = document.createElement('link');
   fontLink.rel = 'stylesheet';
   fontLink.href =
-    'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap';
+    'https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap';
   document.head.appendChild(fontLink);
 }
 

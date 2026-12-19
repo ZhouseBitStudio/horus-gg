@@ -237,7 +237,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
                     {categoryLabel || (lang !== 'en' ? 'أداة' : 'Item')}
                   </span>
                   {gold ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--brand-gold)]">
                       <Coins className="w-3 h-3" />
                       {gold}g
                     </span>

@@ -97,7 +97,7 @@ const RegionEmblem: React.FC<{
     <span
       className={`${dims} shrink-0 rounded-full overflow-hidden flex items-center justify-center border-2`}
       style={{
-        borderColor: selected ? 'rgba(205,174,110,0.95)' : 'var(--border-strong)',
+        borderColor: selected ? '#eeca80' : 'var(--border-strong)',
         backgroundColor: 'var(--bg-surface)',
         boxShadow: selected ? `0 0 0 3px ${color}33` : undefined,
       }}
@@ -367,18 +367,19 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
     : [];
 
   return (
-    <div className="page-wrap flex flex-col py-6 sm:py-10 gap-7 sm:gap-10">
+    <div className="page-wrap flex flex-col pt-8 sm:pt-10 gap-7 sm:gap-10">
       {/* ───────────────────────── HERO ───────────────────────── */}
-      <header className="relative order-0 rounded-[28px] border p-6 sm:p-9 space-y-3" style={{ borderColor: 'var(--border-strong)', background: 'linear-gradient(130deg, var(--bg-surface), var(--bg-muted))' }}>
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-          {ar ? 'رونتيرا عالم تتقاطع فيه الممالك والسحر وأسرار لم تُحل.' : 'Runeterra is a world of kingdoms, magic and mysteries still unsolved.'}
+      <header className="page-head order-0" style={{ paddingBottom: 22 }}>
+        <div className="ed-kicker">{ar ? 'القصة والعوالم' : 'Lore & worlds'}</div>
+        <h1 className="page-head__title">
+          {ar ? 'رونتيرا: عالم تتقاطع فيه الممالك والسحر وأسرار لم تُحل.' : 'Runeterra: a world of kingdoms, magic and mysteries still unsolved.'}
         </h1>
-        <p className="text-sm sm:text-base leading-relaxed max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-          {ar ? 'اختار مكان على الخريطة، واكتشف حكايته وأبطاله، وبعدها كمّل للمنطقة اللي بعدها.' : 'Choose a place on the map to meet its people, discover its story and follow the path onward.'}
+        <p className="page-head__deck">
+          {ar ? 'اختر مكاناً على الخريطة لتكتشف حكايته وأبطاله، ثم تابع الطريق إلى المنطقة التالية.' : 'Choose a place on the map to meet its people, discover its story and follow the path onward.'}
         </p>
-        <div className="relative w-full max-w-2xl pt-1">
+        <div className="relative w-full max-w-[560px]">
           <label className="relative block">
-            <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
+            <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
             <input
               value={storyQuery}
               onChange={(event) => setStoryQuery(event.target.value)}
@@ -390,14 +391,14 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 else if (archiveRegionSearch[0] && archiveRegionSearch[0] !== 'runeterrans') selectRegion(archiveRegionSearch[0], true);
                 else if (archiveRegionSearch[0] === 'runeterrans') scrollToId('independent-stories');
               }}
-              placeholder={ar ? 'دور على منطقة أو بطل أو حكاية…' : 'Search for a region, champion or story…'}
+              placeholder={ar ? 'ابحث عن منطقة أو بطل أو حكاية…' : 'Search for a region, champion or story…'}
               aria-label={ar ? 'ابحث في قصص رونتيرا' : 'Search Runeterra stories'}
-              className="w-full min-h-12 rounded-2xl border ps-10 pe-4 text-sm outline-none focus:ring-2"
-              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
+              className="ed-input ps-10 pe-4"
+              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', height: 48 }}
             />
           </label>
           {storyQuery.trim().length >= 2 && (
-            <div className="absolute z-40 top-full inset-x-0 mt-2 rounded-lg border p-2 max-h-[55vh] overflow-y-auto" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}>
+            <div className="absolute z-40 top-full inset-x-0 mt-2 border p-2 max-h-[55vh] overflow-y-auto" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', borderRadius: 'var(--r-md)' }}>
               {archiveRegionSearch.map((id) => {
                 const meta = RUNETERRA_REGIONS[id];
                 return (
@@ -419,12 +420,12 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   </button>
                 );
               })}
-              {!archiveRegionSearch.length && !archiveStoriesForSearch.some((story) => allChampions.some((champion) => loreNamesMatch(story.id, champion.id, champion.name))) && <p className="p-3 text-xs" style={{ color: 'var(--text-secondary)' }}>{ar ? 'ملقتش نتيجة. جرّب الاسم العربي أو الإنجليزي.' : 'No results. Try the Arabic or English name.'}</p>}
+              {!archiveRegionSearch.length && !archiveStoriesForSearch.some((story) => allChampions.some((champion) => loreNamesMatch(story.id, champion.id, champion.name))) && <p className="p-3 text-xs" style={{ color: 'var(--text-secondary)' }}>{ar ? 'لا توجد نتائج. جرّب الاسم العربي أو الإنجليزي.' : 'No results. Try the Arabic or English name.'}</p>}
             </div>
           )}
         </div>
-        <button type="button" onClick={() => scrollToId('world-map')} className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline cursor-pointer" style={{ color: 'var(--brand-gold)' }}>
-          <Compass className="w-3.5 h-3.5" />{ar ? 'أو انزل للخريطة مباشرة' : 'Or jump to the map'}
+        <button type="button" onClick={() => scrollToId('world-map')} className="arrow-link cursor-pointer self-start">
+          <Compass className="w-3.5 h-3.5" />{ar ? 'أو انتقل إلى الخريطة مباشرة' : 'Or jump to the map'}
         </button>
       </header>
 
@@ -496,7 +497,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                     <span
                       className={`relative rounded-full transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110 ${active ? 'scale-110' : ''}`}
                       style={{
-                        boxShadow: active ? `0 0 0 2px rgba(205,174,110,0.95), 0 0 18px 2px rgba(205,174,110,0.45)` : `0 2px 10px rgba(0,0,0,0.65)`,
+                        boxShadow: active ? `0 0 0 2px #eeca80, 0 0 18px 2px rgba(238,202,128,0.45)` : `0 2px 10px rgba(0,0,0,0.65)`,
                         borderRadius: '9999px',
                       }}
                     >
@@ -506,7 +507,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                   <span
                     className="mt-1 px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-black whitespace-nowrap pointer-events-none"
                     style={{
-                      backgroundColor: active ? 'rgba(205,174,110,0.95)' : 'rgba(5,8,13,0.85)',
+                      backgroundColor: active ? '#eeca80' : 'rgba(5,8,13,0.85)',
                       color: active ? '#0b0f14' : '#fff',
                       boxShadow: '0 2px 8px rgba(0,0,0,0.45)',
                     }}
@@ -664,7 +665,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                         <LoreImage src={img.src} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between gap-2 p-2" style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(5,8,13,0.88))' }}>
                           <span className="text-[10px] font-extrabold text-white">{ar ? `مشهد ${i + 1}` : `Scene ${i + 1}`}</span>
-                          <span className="w-6 h-6 rounded-lg grid place-items-center shrink-0" style={{ backgroundColor: 'rgba(205,174,110,0.92)', color: '#0b0f14' }}><ZoomIn className="w-3.5 h-3.5" /></span>
+                          <span className="w-6 h-6 rounded-lg grid place-items-center shrink-0" style={{ backgroundColor: '#eeca80', color: '#0b0f14' }}><ZoomIn className="w-3.5 h-3.5" /></span>
                         </span>
                       </button>
                     ))}

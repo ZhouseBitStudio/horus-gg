@@ -58,41 +58,39 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   return (
     <div className="page-wrap py-8 sm:py-10">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.22em] mb-2" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en' ? 'تسريبات وتحديثات قادمة' : 'Leaks & upcoming'}
+      <div className="page-head">
+        <div className="page-head__row">
+          <div>
+            <div className="ed-kicker">
+              {lang !== 'en' ? 'الرادار' : 'Radar'}
+            </div>
+            <h1 className="page-head__title">
+              {lang !== 'en' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
+            </h1>
+            <p className="page-head__deck">
+              {lang !== 'en'
+                ? 'الأبطال والعملاء الجدد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
+                : 'Confirmed roadmaps, datamines, and upcoming champions, agents and map changes.'}
+            </p>
           </div>
-          <h1 className="leading-tight">
-            {lang !== 'en' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
-          </h1>
-          <p className="text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en'
-              ? 'الأبطال والعملاء الجدد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
-              : 'Confirmed roadmaps, datamines, and upcoming champions, agents and map changes.'}
-          </p>
-        </div>
 
-        {/* Filter: text tabs, same language as the tournament strips */}
-        <div className="flex items-center gap-5 shrink-0">
-          {[
-            { id: 'all', ar: 'الكل', en: 'All' },
-            { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC' },
-            { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
-            { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
-          ].map((g) => (
-            <button
-              key={g.id}
-              onClick={() => setGameFilter(g.id as typeof gameFilter)}
-              className="pb-1.5 min-h-[40px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer border-b-2 transition-colors"
-              style={{
-                borderColor: gameFilter === g.id ? 'var(--text-primary)' : 'transparent',
-                color: gameFilter === g.id ? 'var(--text-primary)' : 'var(--text-secondary)',
-              }}
-            >
-              {lang !== 'en' ? g.ar : g.en}
-            </button>
-          ))}
+          <div className="page-head__actions">
+            {[
+              { id: 'all', ar: 'الكل', en: 'All' },
+              { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC' },
+              { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
+              { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
+            ].map((g) => (
+              <button
+                key={g.id}
+                onClick={() => setGameFilter(g.id as typeof gameFilter)}
+                className="ed-tab whitespace-nowrap"
+                aria-pressed={gameFilter === g.id}
+              >
+                {lang !== 'en' ? g.ar : g.en}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

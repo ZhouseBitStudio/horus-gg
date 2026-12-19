@@ -5,7 +5,6 @@ import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { teamAccent } from '../data/teamAccents';
 import { stripYearFromTitle } from './CreatorsHubView';
 import { crestUrlForTeam } from '../data/teamCrests';
-import { accentGradient } from '../data/crestAccent';
 import type { Lang } from '../types';
 
 interface PlayerViewProps {
@@ -156,7 +155,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
     return (
       <div className="page-wrap py-8 sm:py-10">
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {ar ? 'بنجهز الصفحة…' : 'Loading…'}
+          {ar ? 'جارٍ تجهيز الصفحة…' : 'Loading…'}
         </p>
       </div>
     );
@@ -164,14 +163,15 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
 
   if (!facts) {
     return (
-      <div className="page-wrap py-8 sm:py-10 space-y-3">
-        <h1 className="text-2xl font-black">{ar ? 'اللاعب مش موجود' : 'Player not found'}</h1>
-        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+      <div className="page-wrap py-10 sm:py-14 space-y-3">
+        <div className="ed-kicker">{ar ? 'ملف اللاعب' : 'Player profile'}</div>
+        <h1 className="page-head__title" style={{ marginTop: 0 }}>{ar ? 'اللاعب غير موجود' : 'Player not found'}</h1>
+        <p className="text-sm max-w-[60ch]" style={{ color: 'var(--text-secondary)' }}>
           {ar
-            ? 'الصفحة دي بتفتح من صفحة الفريق، واللاعب اللي طلبته مش في التشكيلة الحالية.'
+            ? 'تُفتح هذه الصفحة من صفحة الفريق، واللاعب المطلوب ليس ضمن التشكيلة الحالية.'
             : 'This page opens from a team page, and that player is not in the current roster.'}
         </p>
-        <a href="/esports/teams" className="text-sm font-bold" style={{ color: 'var(--accent-blue)' }}>
+        <a href="/esports/teams" className="arrow-link">
           {ar ? 'تصفح الفرق' : 'Browse teams'}
         </a>
       </div>
@@ -181,56 +181,67 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
   const tone = teamAccent(facts.team);
 
   return (
-    <div className="page-wrap py-6 sm:py-8 space-y-6">
-      <a
-        href={teamProfileHash(facts.team, facts.game)}
-        className="inline-flex items-center gap-2 text-[13px] font-bold"
-        style={{ color: 'var(--text-secondary)' }}
-      >
+    <div className="page-wrap py-8 sm:py-10 space-y-8">
+      <a href={teamProfileHash(facts.team, facts.game)} className="arrow-link">
         <ArrowLeft className="w-4 h-4" />
-        <span>{ar ? `رجوع لـ ${facts.team}` : `Back to ${facts.team}`}</span>
+        <span>{ar ? `العودة إلى ${facts.team}` : `Back to ${facts.team}`}</span>
       </a>
 
-      {/* The identity block is the page's hero, in the team's own colour. */}
+      {/* Editorial player header with a team-colour edge rule. */}
       <section
-        className="relative overflow-hidden rounded-2xl p-5 sm:p-7 w-full sm:w-fit sm:max-w-full"
-        style={{ backgroundColor: tone, backgroundImage: accentGradient(tone) }}
+        className="relative border overflow-hidden p-5 sm:p-8"
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border-subtle)',
+          borderRadius: 'var(--r-lg)',
+          borderInlineStartWidth: 5,
+          borderInlineStartColor: tone,
+        }}
       >
         {crestUrlForTeam(facts.team) && (
           <img
             src={crestUrlForTeam(facts.team)}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-4 end-2 w-28 h-28 sm:w-36 sm:h-36 object-contain opacity-[0.12]"
+            className="pointer-events-none absolute -bottom-5 end-2 w-32 h-32 sm:w-44 sm:h-44 object-contain opacity-[0.07]"
           />
         )}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
           {facts.photo ? (
             <img
               src={facts.photo}
               alt={facts.name}
-              className="w-32 h-32 sm:w-48 sm:h-48 rounded-2xl object-cover object-top shrink-0"
+              className="w-32 h-32 sm:w-44 sm:h-44 object-cover object-top shrink-0 border"
+              style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-md)' }}
             />
           ) : (
-            <div className="w-32 h-32 sm:w-48 sm:h-48 rounded-2xl shrink-0 flex items-center justify-center font-display font-black text-4xl bg-black/25">
+            <div
+              className="w-32 h-32 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center font-display font-black text-4xl"
+              style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)', borderRadius: 'var(--r-md)' }}
+            >
               {facts.name.slice(0, 2).toUpperCase()}
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="font-black leading-none text-3xl sm:text-4xl">{facts.name}</h1>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2 text-sm font-semibold">
-              <a href={teamProfileHash(facts.team, facts.game)} className="hover:underline">
+            <div className="ed-kicker">{ar ? GAME_LABEL[facts.game]?.ar : GAME_LABEL[facts.game]?.en}</div>
+            <h1 className="page-head__title" style={{ marginTop: 4 }}>{facts.name}</h1>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-3 text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
+              <a href={teamProfileHash(facts.team, facts.game)} className="hover:underline" style={{ color: 'var(--text-primary)' }}>
                 {facts.team}
               </a>
-              <span className="opacity-80">{ar ? GAME_LABEL[facts.game]?.ar : GAME_LABEL[facts.game]?.en}</span>
-              {facts.captain && <span className="opacity-90">{ar ? 'قائد الفريق' : 'Captain'}</span>}
+              {facts.captain && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{ar ? 'قائد الفريق' : 'Captain'}</span>
+                </>
+              )}
             </div>
             {facts.streamUrl && (
               <a
                 href={facts.streamUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 mt-3 rounded-full bg-black/25 px-4 py-2 text-[13px] font-bold"
+                className="btn-outline mt-4 min-h-[38px] px-3.5"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>{ar ? 'قناته' : 'His channel'}</span>
@@ -241,15 +252,15 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
       </section>
 
       {facts.teammates.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="section-head__title">{ar ? 'زمايله في التشكيلة' : 'In the roster with him'}</h2>
+        <section className="space-y-4">
+          <h2 className="section-head__title">{ar ? 'زملاؤه في التشكيلة' : 'In the roster with him'}</h2>
           <div className="flex flex-wrap gap-2">
             {facts.teammates.map((mate) => (
               <a
                 key={mate}
                 href={playerHash(mate, facts.team, facts.game)}
-                className="rounded-full border px-4 py-2 text-[13px] font-bold transition-colors hover:border-[#0284c7]"
-                style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                className="border px-4 min-h-[40px] inline-flex items-center text-[13px] font-bold transition-colors"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', borderRadius: 'var(--r-sm)' }}
               >
                 {mate}
               </a>
@@ -259,11 +270,11 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
       )}
 
       {fixtures.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="section-head__title">{ar ? 'مباريات الفريق الجاية' : "The team's next matches"}</h2>
-          <div className="divide-y rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
+        <section className="space-y-4">
+          <h2 className="section-head__title">{ar ? 'مباريات الفريق القادمة' : "The team's next matches"}</h2>
+          <div className="border overflow-hidden" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-md)', backgroundColor: 'var(--bg-surface)' }}>
             {fixtures.map((m) => (
-              <div key={m.id} className="px-4 py-3 flex items-center justify-between gap-3 text-[13px]">
+              <div key={m.id} className="px-4 py-3.5 flex items-center justify-between gap-3 text-[13px] border-b last:border-b-0" style={{ borderColor: 'var(--border-subtle)' }}>
                 <bdi dir="auto" className="font-bold truncate">
                   {m.team1} <span style={{ color: 'var(--text-secondary)' }}>ضد</span> {m.team2}
                 </bdi>
@@ -277,7 +288,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
       )}
 
       {trophies.length > 0 && (
-        <section className="space-y-3">
+        <section className="space-y-4">
           <h2 className="section-head__title flex items-center gap-2">
             <Trophy className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
             <span>{ar ? 'ألقاب الفريق' : "The team's titles"}</span>
@@ -286,8 +297,8 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
             {trophies.map((t) => (
               <span
                 key={`${t.id}-${t.year}`}
-                className="rounded-xl border px-3.5 py-2 text-[13px] font-bold"
-                style={{ borderColor: 'rgba(245,158,11,0.35)', color: 'var(--brand-gold)' }}
+                className="border px-3.5 py-2 text-[13px] font-bold"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--brand-gold)', borderRadius: 'var(--r-sm)' }}
               >
                 {t.year} · {stripYearFromTitle(ar ? t.nameAr : t.nameEn)}
               </span>

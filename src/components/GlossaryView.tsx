@@ -30,27 +30,28 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
 
   return (
     <div className="page-wrap page-stack pb-16">
-      <header className="pt-6 sm:pt-8">
-        <h1 style={{ color: 'var(--text-primary)' }}>
+      <header className="page-head" style={{ paddingTop: 0 }}>
+        <div className="ed-kicker">{ar ? 'قاموس اللاعبين' : 'Player dictionary'}</div>
+        <h1 className="page-head__title">
           {ar ? 'المصطلحات' : 'Glossary'}
         </h1>
-        <p className="mt-2 text-sm max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
+        <p className="page-head__deck">
           {ar
-            ? 'كل مصطلح هتشوفه في البطولات وفي الشات، مشروح بالعربي في سطرين. اكتب أي كلمة واقرأ معناها.'
+            ? 'كل مصطلح يظهر في البطولات وفي المحادثات، مشروح بالعربية في سطرين. اكتب أي كلمة واقرأ معناها.'
             : 'Every term you meet in the broadcasts and in chat, explained in two lines. Type a word and read what it means.'}
         </p>
       </header>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div
-          className="flex flex-1 items-center gap-2 rounded-lg border px-3 py-2"
-          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+          className="flex flex-1 items-center gap-2 border px-3 py-2"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', borderRadius: 'var(--r-md)' }}
         >
           <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={ar ? 'دوّر على مصطلح…' : 'Search a term…'}
+            placeholder={ar ? 'ابحث عن مصطلح…' : 'Search a term…'}
             aria-label={ar ? 'بحث في المصطلحات' : 'Search the glossary'}
             className="w-full bg-transparent text-sm outline-none"
             style={{ color: 'var(--text-primary)' }}
@@ -75,11 +76,12 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className="cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors"
+                className="cursor-pointer border px-3 min-h-[34px] text-xs font-bold transition-colors"
                 style={{
-                  borderColor: active ? 'var(--accent-blue)' : 'var(--border-subtle)',
-                  color: active ? 'var(--accent-blue)' : 'var(--text-secondary)',
-                  backgroundColor: active ? 'rgba(56, 189, 248, 0.10)' : 'transparent',
+                  borderRadius: 'var(--r-sm)',
+                  borderColor: active ? 'var(--brand-gold)' : 'var(--border-subtle)',
+                  color: active ? 'var(--on-brand)' : 'var(--text-secondary)',
+                  backgroundColor: active ? 'var(--brand-gold)' : 'transparent',
                 }}
               >
                 {ar ? c.ar : c.en}
@@ -91,7 +93,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
 
       {grouped.length === 0 ? (
         <p className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {ar ? 'مفيش مصطلح بالاسم ده. جرّب كلمة أقصر.' : 'No term matches that. Try a shorter word.'}
+          {ar ? 'لا يوجد مصطلح بهذا الاسم. جرّب كلمة أقصر.' : 'No term matches that. Try a shorter word.'}
         </p>
       ) : (
         grouped.map((group) => (
@@ -99,7 +101,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
             <div className="section-head">
               <h2 className="section-head__title">{ar ? group.ar : group.en}</h2>
             </div>
-            <div className="divide-y rounded-lg border" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="divide-y border" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-md)', backgroundColor: 'var(--bg-surface)' }}>
               {group.terms.map((t) => (
                 <article key={t.id} id={t.id} className="px-4 py-4 sm:px-5">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -129,7 +131,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
 
       <p className="text-[12px]" style={{ color: 'var(--text-secondary)' }}>
         {ar
-          ? `${GLOSSARY.length} مصطلح. لو فيه كلمة شفتها ومش موجودة، ابعتلنا وهي هتتضاف.`
+          ? `${GLOSSARY.length} مصطلحاً. إذا صادفت كلمة غير موجودة، أرسلها إلينا وستُضاف.`
           : `${GLOSSARY.length} terms. If you meet a word that is not here, send it in and it gets added.`}
       </p>
     </div>

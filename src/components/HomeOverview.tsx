@@ -2,20 +2,11 @@ import { navigateRoute } from '../utils/navigation';
 import { matchesSearch } from '../utils/searchMatch';
 import React, { useMemo } from 'react';
 import { BrandMark } from './GameBrandIcon';
-import { HorusCreatorsIcon } from './HorusNavIcons';
-import { patchDateLabel, patchLabel, t3 } from '../utils/i18n';
-import {
-  CalendarDays,
-  ExternalLink,
-  GitBranch,
-  Search,
-  Trophy,
-  X,
-} from 'lucide-react';
+import { patchDateLabel, patchLabel } from '../utils/i18n';
+import { ArrowUpRight, ExternalLink, Package, Search, Video, X } from 'lucide-react';
+
 // Match labels use the Cairo time zone (whose UTC offset changes seasonally).
-// Left to wrap on its own in a narrow column it breaks at every space and ends
-// up four short lines, so the date and the time are split deliberately and each
-// half is kept on one line.
+// The date and time are split deliberately so each half stays on one line.
 function splitTimeLabel(label: string): { date: string; time: string } {
   const parts = String(label || '').split(', ');
   if (parts.length < 2) return { date: String(label || ''), time: '' };
@@ -39,9 +30,8 @@ import {
 import type { CreatorProfile, Lang, NavSection } from '../types';
 import type { SearchSuggestion } from './GlobalSearchView';
 
-// A crest on its own is unreadable on this page: a dark logo sinks into the
-// backdrop and a light one glares. Every crest sits on the same light tile, so
-// both read, and every team gets one size and one radius.
+// Every crest sits on the same neutral tile so both dark and light logos read
+// clearly, with one size and one radius across the page.
 const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ logo, name, size = 32 }) => {
   const [failed, setFailed] = React.useState(false);
   const resolvedLogo = logo || crestUrlForTeam(name);
@@ -61,10 +51,9 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
       style={{
         width: size,
         height: size,
-        borderRadius: Math.round(size / 4),
+        borderRadius: 4,
         padding: Math.max(3, Math.round(size * 0.1)),
-        backgroundColor: '#e7e7ea',
-        boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.45)',
+        backgroundColor: '#e9e7e0',
       }}
     >
       {showLogo ? (
@@ -76,13 +65,11 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
           src={resolvedLogo}
           alt=""
           className="w-full h-full object-contain"
-          // A pure white crest would vanish on a light tile, so every logo keeps
-          // a thin dark contour; a black crest keeps the light tile behind it.
-          style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.55)) drop-shadow(0 1px 1px rgba(0,0,0,0.35))' }}
+          style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.45))' }}
           onError={() => setFailed(true)}
         />
       ) : (
-        <span className="font-black leading-none" style={{ color: '#3f3f46', fontSize: Math.round(size * 0.32) }}>
+        <span className="font-display leading-none" style={{ color: '#3f3f46', fontSize: Math.round(size * 0.32) }}>
           {initials}
         </span>
       )}
@@ -91,8 +78,8 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
 };
 
 // A team's page lives at /esports/teams/<game>/profile/<slug>. The display name
-// rides along in the query so a team outside the curated list still opens with its
-// real name instead of a de-slugged approximation.
+// rides along in the query so a team outside the curated list still opens with
+// its real name instead of a de-slugged approximation.
 const teamProfileHash = (name: string, game: 'valorant' | 'lol-pc' | 'wild-rift'): string => {
   const clean = (name || '').trim();
   if (!clean) return '/esports/teams';
@@ -126,6 +113,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   theme = 'dark',
   onNavigate,
 }) => {
+  const ar = lang !== 'en';
   const [liveTournaments, setLiveTournaments] = React.useState<LiveTournamentFeedItem[]>([]);
   const [matchCenter, setMatchCenter] = React.useState<EsportsMatchCenterData>({ live: [], upcoming: [], results: [] });
   const [matchesLoaded, setMatchesLoaded] = React.useState(false);
@@ -153,7 +141,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   const streamersList = useMemo(() => creators.filter((c) => c.kind !== 'team'), [creators]);
   const teamsList = useMemo(() => {
     const allTeams = creators.filter((c) => c.kind === 'team');
-    const priorityIds = ['creator-nigma', 'creator-kr-t1', 'creator-falcons', 'creator-geekay', 'creator-losratones', 'creator-anubis'];
+    const priorityIds = ['creator-nigma', 'creator-kr-t1', 'creator-falcons', 'creator-geekay', 'creator-losatones', 'creator-anubis'];
     const prioritized = priorityIds
       .map((id) => allTeams.find((t) => t.id === id))
       .filter((t): t is CreatorProfile => Boolean(t));
@@ -161,13 +149,15 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     return [...prioritized, ...rest].slice(0, 6);
   }, [creators]);
   const featuredStreamers = useMemo(() => streamersList.filter((c) => c.featured).slice(0, 7), [streamersList]);
+
   const homeDisplayedTournaments = useMemo(() => {
     const pool =
       homeTourneyTab === 'past'
         ? liveTournaments.filter((t) => t.status === 'completed')
         : liveTournaments.filter((t) => t.status === 'ongoing' || t.status === 'upcoming');
 
-    // Ensure LoL PC, Wild Rift, and VALORANT are all represented instead of showing 3 VALORANT-only events
+    // Keep LoL PC, Wild Rift and VALORANT represented instead of three events
+    // from a single title.
     const picked: LiveTournamentFeedItem[] = [];
     const gamesOrder: ('lol-pc' | 'wild-rift' | 'valorant')[] = ['lol-pc', 'wild-rift', 'valorant'];
     for (const g of gamesOrder) {
@@ -182,8 +172,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           picked.push({
             id: fallback.id,
             game: fallback.game,
-            status: homeTourneyTab === 'past' ? 'completed' : 'upcoming',
-            title: lang !== 'en' ? fallback.nameAr : fallback.nameEn,
+            status: 'completed',
+            title: ar ? fallback.nameAr : fallback.nameEn,
             dates: fallback.year,
             prize: fallback.prizePool,
             url: `/esports/tournaments/${fallback.game}/${fallback.id}`,
@@ -192,24 +182,22 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       }
     }
     return picked.slice(0, 3);
-  }, [liveTournaments, homeTourneyTab, lang, todayCairo]);
+  }, [liveTournaments, homeTourneyTab, ar, todayCairo]);
 
-  // Home spotlight: live matches when any are live, otherwise the nearest upcoming ones,
-  // never more than four. Two explicit states so the block is never empty or wrong.
+  // Home spotlight: live first, then today's results, then today's schedule,
+  // then the nearest upcoming games, then the most recent results. The board
+  // always has real content to show.
   const { homeSpotlight, spotlightMode } = useMemo(() => {
     const live = matchCenter.live.slice(0, 4);
-    if (live.length > 0) {
-      return { homeSpotlight: live, spotlightMode: 'live' as const };
-    }
+    if (live.length > 0) return { homeSpotlight: live, spotlightMode: 'live' as const };
+
     const todayResults = matchCenter.results.filter((m) => m.isToday).slice(0, 4);
-    if (todayResults.length > 0) {
-      return { homeSpotlight: todayResults, spotlightMode: 'results' as const };
-    }
+    if (todayResults.length > 0) return { homeSpotlight: todayResults, spotlightMode: 'results' as const };
+
     const todayUpcoming = matchCenter.upcoming.filter((m) => m.isToday).slice(0, 4);
-    if (todayUpcoming.length > 0) {
-      return { homeSpotlight: todayUpcoming, spotlightMode: 'upcoming' as const };
-    }
-  const nearness = (label?: string) => {
+    if (todayUpcoming.length > 0) return { homeSpotlight: todayUpcoming, spotlightMode: 'upcoming' as const };
+
+    const nearness = (label?: string) => {
       const t = String(label || '').toLowerCase();
       if (!t) return 2;
       if (/\bnow\b|\d+\s*m\b/.test(t)) return 0;
@@ -222,8 +210,55 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       .sort((a, b) => a.r - b.r || a.i - b.i)
       .map((x) => x.m)
       .slice(0, 4);
-    return { homeSpotlight: upcoming, spotlightMode: 'upcoming' as const };
+    if (upcoming.length > 0) return { homeSpotlight: upcoming, spotlightMode: 'upcoming' as const };
+
+    const recentResults = matchCenter.results.slice(0, 4);
+    if (recentResults.length > 0) return { homeSpotlight: recentResults, spotlightMode: 'recent' as const };
+
+    return { homeSpotlight: [] as EsportsMatchEntry[], spotlightMode: 'empty' as const };
   }, [matchCenter]);
+
+  const spotlightHeading =
+    spotlightMode === 'live'
+      ? ar ? 'مباريات مباشرة الآن' : 'Live right now'
+      : spotlightMode === 'results'
+        ? ar ? 'نتائج اليوم' : "Today's results"
+        : spotlightMode === 'recent'
+          ? ar ? 'أحدث النتائج' : 'Latest results'
+          : ar ? 'المباريات القادمة' : 'Upcoming matches';
+
+  const featuredMatch = homeSpotlight[0];
+  const boardGame = featuredMatch?.game || 'lol-pc';
+  const boardImage =
+    boardGame === 'valorant'
+      ? '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95-wide.webp'
+      : boardGame === 'wild-rift'
+        ? '/hero/wild-rift-card.webp'
+        : '/hero/varus-hero.webp';
+  const boardPosition = boardGame === 'valorant' ? 'center 22%' : boardGame === 'wild-rift' ? 'center 32%' : '60% 22%';
+  const boardAccent = getGameColors(boardGame, theme).accent;
+  const boardGameLabel = boardGame === 'valorant' ? 'VALORANT' : boardGame === 'wild-rift' ? 'Wild Rift' : 'League of Legends';
+  const boardStateLabel =
+    spotlightMode === 'live'
+      ? ar ? 'مباشر الآن' : 'Live now'
+      : spotlightMode === 'upcoming'
+        ? ar ? 'المباراة القادمة' : 'Next match'
+        : spotlightMode === 'results' || spotlightMode === 'recent'
+          ? ar ? 'أحدث النتائج' : 'Latest result'
+          : ar ? 'الموسم' : 'Season';
+  const todayLabel = React.useMemo(() => {
+    try {
+      return new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'Africa/Cairo',
+      });
+    } catch {
+      return '';
+    }
+  }, [ar]);
 
   const q = searchQuery.trim().toLowerCase();
   const quickMatches = useMemo(() => {
@@ -237,746 +272,553 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             matchesSearch(c.handle, q) ||
             matchesSearch(c.specialtyAr || '', q)
         )
-        .slice(0, 5),
+        .slice(0, 4),
       tournaments: TOURNAMENTS_DATA.filter(
         (t) =>
           matchesSearch(t.nameAr || '', q) ||
           matchesSearch(t.nameEn || '', q) ||
           matchesSearch(t.winner || '', q)
-      ).slice(0, 4),
+      ).slice(0, 3),
     };
   }, [q, creators]);
 
+  const liveCount = matchCenter.live.length;
+  const upcomingCount = matchCenter.upcoming.length;
+  const resultsCount = matchCenter.results.length;
+
   return (
-    <div className="pb-10 space-y-8 sm:space-y-10">
-      {/* 1. Grand Cinematic Varus Hero */}
-      <section className="relative min-h-[260px] sm:min-h-[360px] flex items-end overflow-hidden">
-        <img
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          width={900}
-          height={531}
-          src="/hero/varus-hero.webp"
-          alt="Varus — HORUS GG"
-          className={`absolute inset-0 w-full h-full object-cover object-[70%_20%] sm:object-[65%_20%] ${
-            theme === 'dark' ? 'opacity-80' : 'opacity-90'
-          }`}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              theme === 'light'
-                ? 'linear-gradient(180deg, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0.58) 72%, rgba(15,23,42,0.72) 100%)'
-                : 'linear-gradient(180deg, rgba(3,4,6,0.22) 0%, rgba(3,4,6,0.58) 65%, #030406 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              lang !== 'en'
-                ? theme === 'light'
-                  ? 'linear-gradient(270deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(270deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.45) 50%, transparent 100%)'
-                : theme === 'light'
-                  ? 'linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(90deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.45) 50%, transparent 100%)',
-          }}
-        />
-
-        <div className="relative z-10 page-wrap py-8 sm:py-12 space-y-4">
-          <div className={`space-y-2 max-w-2xl ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
-            <div className="eyebrow-label" style={{ color: 'var(--brand-gold)' }}>
-              HORUS GG
-            </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-black leading-tight text-white">
-              {t3(
-                lang,
-                'أبطالك، أدواتك، وبطولاتك في مكان واحد',
-                'أبطالك، أدواتك، وبطولاتك في مكان واحد',
-                'Your champions, items and leagues in one place'
-              )}
-            </h1>
-            <p className="text-xs sm:text-sm font-medium leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {t3(
-                lang,
-                'أبطال وأدوات وتجهيزات وبطولات وصنّاع محتوى لوايلد ريفت ولول بي سي وفالورانت',
-                'أبطال وأدوات وتجهيزات وبطولات وصنّاع محتوى لوايلد ريفت ولول بي سي وفالورانت',
-                'Champions, items, builds, leagues and creators for Wild Rift, LoL PC and VALORANT'
-              )}
-            </p>
+    <div className="pb-12">
+      {/* ───────────────────────── Hero ───────────────────────── */}
+      <section className="hero-band" aria-label={ar ? 'واجهة HORUS GG' : 'HORUS GG front page'}>
+        <div className="page-wrap hero-grid">
+        <div className="min-w-0">
+          <div className="ed-kicker hero-kicker">
+            <span>{ar ? 'منصة الإيسبورتس العربية' : 'The Arab esports desk'}</span>
+            {todayLabel && <span className="hero-date">{todayLabel}</span>}
           </div>
+          <h1 className="hero-title">
+            {ar ? (
+              <>
+                كل ما تحتاجه للمنافسة،
+                <br />
+                في صفحة واحدة.
+              </>
+            ) : (
+              <>
+                Everything you need to compete,
+                <br />
+                on one page.
+              </>
+            )}
+          </h1>
+          <p className="hero-lead">
+            {ar
+              ? 'أدلة الأبطال والعملاء، الأدوات والتجهيزات، جداول البطولات والنتائج، وصنّاع المحتوى لـ League of Legends وWild Rift وVALORANT — بأسلوب تحريري واضح وبالعربية.'
+              : 'Champion and agent guides, items and builds, tournament schedules and results, and creators for League of Legends, Wild Rift and VALORANT — clearly written, in Arabic and English.'}
+          </p>
 
-          {/* Clean Borderless Search */}
           {onSearchChange && (
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (searchQuery.trim() && onSubmitSearch) {
-                  onSubmitSearch(searchQuery.trim());
-                }
+                if (searchQuery.trim() && onSubmitSearch) onSubmitSearch(searchQuery.trim());
               }}
-              className="max-w-lg space-y-2.5"
+              className="hero-search"
+              role="search"
             >
-              <div className="relative">
-                <Search
-                  className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
-                  style={{ color: theme === 'light' ? 'var(--text-secondary)' : '#cbd5e1' }}
-                />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => onSearchChange(e.target.value)}
-                  aria-label={lang !== 'en' ? 'ابحث عن بطل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, item, creator, or tournament'}
-                  placeholder={t3(
-                    lang,
-                    'ابحث عن بطل أو أداة أو صانع محتوى أو بطولة...',
-                    'دوّر على بطل، أداة، ستريمر، أو بطولة...',
-                    'Search champion, item, creator, or tournament...'
-                  )}
-                  className="w-full min-h-[46px] py-3 ps-11 pe-4 rounded-md text-sm sm:text-base outline-none transition-colors"
-                  style={
-                    theme === 'light'
-                      ? {
-                          backgroundColor: '#ffffff',
-                          color: '#0f172a',
-                        }
-                      : {
-                          backgroundColor: '#0f131a',
-                          color: '#ffffff',
-                        }
-                  }
-                />
-              </div>
-
-              {q && (searchSuggestions.length > 0 || quickMatches.creators.length > 0 || quickMatches.tournaments.length > 0) && (
-                <div
-                  className="p-3 rounded-md border flex flex-wrap items-center gap-2"
-                  style={{
-                    backgroundColor: theme === 'light' ? 'var(--bg-surface)' : 'rgba(9,10,15,0.9)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  {searchSuggestions.slice(0, 6).map((s) => (
-                    <a
-                      key={s.id}
-                      href={s.href}
-                      className="horus-btn-angled px-3 py-1.5 min-h-[36px] text-xs font-bold inline-flex items-center gap-1.5 bg-[var(--amber-text)]/15 text-[var(--amber-text)] hover:bg-[var(--amber-text)]/25"
-                    >
-                      <span>{s.title}</span>
-                    </a>
-                  ))}
-                  {onSubmitSearch && (
-                    <button
-                      type="submit"
-                      className="horus-btn-chamfer px-4 py-1.5 min-h-[36px] text-xs font-extrabold bg-[var(--amber-text)] text-[#0b0e14] cursor-pointer"
-                    >
-                      {lang !== 'en' ? 'عرض كل النتائج' : 'All Results'}
-                    </button>
-                  )}
-                </div>
-              )}
+              <Search
+                className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none"
+                style={{ color: 'var(--text-secondary)' }}
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                aria-label={ar ? 'ابحث عن بطل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, item, creator, or tournament'}
+                placeholder={ar ? 'ابحث عن بطل، أداة، صانع محتوى، أو بطولة...' : 'Search champion, item, creator, or tournament...'}
+                className="hero-search__input"
+              />
+              <button type="submit" className="hero-search__submit">
+                {ar ? 'ابحث' : 'Search'}
+              </button>
             </form>
           )}
 
-          {/* Single-Row Game Status Bar (First content after Hero, no 4 colored hero buttons) */}
-        </div>
-      </section>
-
-      <div className="page-wrap space-y-8">
-        {/* 1.5. Selected Game & Live Status Ticker (Cardless HLTV/VLR Broadcast Strip) */}
-        <section
-          className="border-y py-2.5 flex flex-wrap items-center justify-between gap-3"
-          style={{ borderColor: 'var(--border-subtle)' }}
-          aria-label={lang !== 'en' ? 'حالة المنافسات الآن' : 'Current Competition Status'}
-        >
-          {(() => {
-            const liveCount = matchCenter.live.length;
-            const upcomingCount = matchCenter.upcoming.length;
-            const resultsCount = matchCenter.results.length;
-            return (
-              <div className="flex flex-wrap items-center gap-4 sm:gap-5 text-xs sm:text-sm">
-                {liveCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('matches')}
-                  className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
-                >
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <span style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'مباشر' : 'Live'}
-                  </span>
-                  <span className="font-display font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                    {liveCount}
-                  </span>
-                </button>
-                )}
-
-                {liveCount > 0 && upcomingCount > 0 && <span style={{ color: 'var(--border-subtle)' }}>·</span>}
-
-                {upcomingCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('matches')}
-                  className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[var(--text-secondary)]" />
-                  <span style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'قادمة' : 'Upcoming'}
-                  </span>
-                  <span className="font-display font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                    {upcomingCount}
-                  </span>
-                </button>
-                )}
-
-                {upcomingCount > 0 && resultsCount > 0 && <span style={{ color: 'var(--border-subtle)' }}>·</span>}
-
-                {resultsCount > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('matches')}
-                  className="min-h-[36px] inline-flex items-center gap-1.5 font-bold transition-opacity hover:opacity-80 cursor-pointer"
-                >
-                  <span className="w-2 h-2 rounded-full bg-[var(--text-secondary)] opacity-60" />
-                  <span style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en' ? 'نتائج' : 'Results'}
-                  </span>
-                  <span className="font-display font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                    {resultsCount}
-                  </span>
-                </button>
-                )}
-              </div>
-            );
-          })()}
-
-          <div className="flex items-center gap-4 text-xs font-bold">
-            <a
-              href="/esports/tournaments/lol-pc"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('esports');
-              }}
-              className="min-h-[40px] inline-flex items-center hover:underline"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              <span>{lang !== 'en' ? 'البطولات' : 'Tournaments'}</span>
-            </a>
-            <a
-              href="/esports/teams/lol-pc"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('teams');
-              }}
-              className="min-h-[40px] inline-flex items-center hover:underline"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              <span>{lang !== 'en' ? 'فرق لول' : 'LoL Teams'}</span>
-            </a>
-          </div>
-        </section>
-
-        {/* Matches are the first content block so live and upcoming games are visible sooner. */}
-        <section className="space-y-3" aria-label={lang !== 'en' ? 'المباريات المباشرة والقادمة' : 'Live and upcoming matches'}>
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg sm:text-xl font-black">
-              {spotlightMode === 'live'
-                ? t3(lang, 'مباريات مباشرة الآن', 'ماتشات شغالة دلوقتي', 'Live right now')
-                : spotlightMode === 'results'
-                  ? t3(lang, 'نتائج النهارده', 'نتايج النهارده', "Today's results")
-                  : t3(lang, 'المباريات القادمة', 'الماتشات الجاية', 'Upcoming matches')}
-            </h2>
-            <button type="button" onClick={() => onNavigate('matches')} className="min-h-[44px] px-1 inline-flex items-center text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer">
-              {t3(lang, 'كل المباريات', 'كل الماتشات', 'All matches')}
-            </button>
-          </div>
-          {!matchesLoaded ? (
-            <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              <span className="sr-only">{lang !== 'en' ? 'جارٍ تحميل المباريات…' : 'Loading matches…'}</span>
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="py-3 sm:py-3.5 animate-pulse">
-                  <div className="mb-2 flex items-center justify-between sm:hidden">
-                    <div className="h-3 w-28 rounded bg-white/10" />
-                    <div className="h-3 w-12 rounded bg-white/10" />
-                  </div>
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:grid-cols-[88px_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
-                    <div className="hidden sm:block h-7 w-14 mx-auto rounded bg-white/10" />
-                    <div className="flex items-center justify-end gap-2">
-                      <div className="h-3.5 w-20 rounded bg-white/10" />
-                      <div className="h-8 w-8 rounded-lg bg-white/10 shrink-0" />
-                    </div>
-                    <div className="h-4 w-7 rounded bg-white/10" />
-                    <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-lg bg-white/10 shrink-0" />
-                      <div className="h-3.5 w-20 rounded bg-white/10" />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : homeSpotlight.length ? (
-            <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              {homeSpotlight.slice(0, 3).map((m) => {
-                const { date, time } = splitTimeLabel(m.timeLabel);
-                const gameLabel = m.game === 'valorant' ? 'VALORANT' : m.game === 'wild-rift' ? 'Wild Rift' : 'LoL';
-                const gameAccent = getGameColors(m.game).accent;
-                const score = m.status === 'upcoming' ? null : seriesScore(m);
-                const centerLabel = m.status === 'upcoming'
-                  ? (lang !== 'en' ? 'ضد' : 'VS')
-                  : `${score?.a ?? '0'} – ${score?.b ?? '0'}`;
-
-                return (
-                  <div key={m.id} className="py-3 sm:py-3.5">
-                    {/* Mobile header: Game + League + Status/Time */}
-                    <div className="mb-2 flex items-center justify-between gap-2 text-[11px] sm:hidden">
-                      <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                        <BrandMark brand={m.game} className={m.game === 'wild-rift' ? 'w-5 h-3.5 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
-                        <span className="font-bold text-slate-200">{gameLabel}</span>
-                        {m.event && (
-                          <>
-                            <span className="opacity-40">•</span>
-                            <span className="truncate">{lang !== 'en' ? m.eventAr || m.event : m.event}</span>
-                          </>
-                        )}
-                      </span>
-                      <span
-                        dir="ltr"
-                        className={`shrink-0 text-[10px] font-extrabold ${
-                          m.status === 'live' ? 'text-red-400' : ''
-                        }`}
-                        style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}
-                      >
-                        {m.status === 'live' ? '● LIVE' : time || date}
-                      </span>
-                    </div>
-
-                    {/* Matchup Row */}
-                    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:grid-cols-[88px_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
-                      <div className="hidden sm:flex flex-col items-center justify-center text-center gap-0.5">
-                        <span
-                          dir="ltr"
-                          className={`text-[11px] font-extrabold ${m.status === 'live' ? 'text-red-400' : ''}`}
-                          style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}
-                        >
-                          {m.status === 'live' ? '● LIVE' : time || date}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold opacity-85" style={{ color: gameAccent }}>
-                          <BrandMark brand={m.game} className={m.game === 'wild-rift' ? 'w-4 h-3 shrink-0' : 'w-3 h-3 shrink-0'} />
-                          <span>{gameLabel}</span>
-                        </span>
-                      </div>
-
-                      <a
-                        href={teamProfileHash(m.team1, m.game)}
-                        className="flex min-w-0 items-center justify-end gap-2 text-end text-xs sm:text-sm font-bold hover:text-[var(--amber-text)] transition-colors"
-                        title={m.team1}
-                      >
-                        <span className="min-w-0 line-clamp-2 leading-tight">{m.team1}</span>
-                        <CrestTile logo={m.team1Logo} name={m.team1} size={32} />
-                      </a>
-
-                      <bdi
-                        dir="ltr"
-                        className="shrink-0 px-2 text-xs sm:text-sm font-extrabold tabular-nums"
-                        style={{ color: m.status === 'live' ? '#f87171' : 'var(--text-secondary)' }}
-                      >
-                        {centerLabel}
-                      </bdi>
-
-                      <a
-                        href={teamProfileHash(m.team2, m.game)}
-                        className="flex min-w-0 items-center gap-2 text-start text-xs sm:text-sm font-bold hover:text-[var(--amber-text)] transition-colors"
-                        title={m.team2}
-                      >
-                        <CrestTile logo={m.team2Logo} name={m.team2} size={32} />
-                        <span className="min-w-0 line-clamp-2 leading-tight">{m.team2}</span>
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
+          {q && (searchSuggestions.length > 0 || quickMatches.creators.length > 0 || quickMatches.tournaments.length > 0) && (
             <div
-              className="rounded-md border px-4 py-3 flex flex-wrap items-center justify-between gap-3"
-              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+              className="mt-3 max-w-[620px] p-3 border flex flex-wrap items-center gap-2"
+              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-md)' }}
             >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <CalendarDays className="w-4 h-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
-                <div className="min-w-0">
-                  <div className="text-sm font-bold">
-                    {lang !== 'en' ? 'مفيش مباريات دلوقتي' : 'No matches right now'}
-                  </div>
-                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en'
-                      ? 'مفيش مباريات مباشرة أو قادمة مسجلة. أول ما تتنشر هتظهر هنا تلقائياً.'
-                      : 'No live or upcoming matches on record. They appear here automatically once scheduled.'}
-                  </p>
-                </div>
+              {searchSuggestions.slice(0, 6).map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  className="px-2.5 py-1 min-h-[34px] inline-flex items-center border text-xs font-semibold hover:border-[var(--brand-gold)] transition-colors"
+                  style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-sm)', color: 'var(--text-primary)' }}
+                >
+                  {s.title}
+                </a>
+              ))}
+              {onSubmitSearch && (
+                <button
+                  type="submit"
+                  className="px-3 py-1 min-h-[34px] text-xs font-bold cursor-pointer"
+                  style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)', borderRadius: 'var(--r-sm)' }}
+                >
+                  {ar ? 'عرض كل النتائج' : 'All results'}
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="stat-strip">
+            <div className="stat-strip__item">
+              <div className="stat-strip__value">{totalChampionsCount || '169+'}</div>
+              <div className="stat-strip__label">{ar ? 'بطل في League PC' : 'LoL PC champions'}</div>
+            </div>
+            <div className="stat-strip__item">
+              <div className="stat-strip__value">{totalAgentsCount || '30+'}</div>
+              <div className="stat-strip__label">{ar ? 'عميل في VALORANT' : 'VALORANT agents'}</div>
+            </div>
+            <div className="stat-strip__item">
+              <div className="stat-strip__value">{liveCount + upcomingCount + resultsCount}</div>
+              <div className="stat-strip__label">{ar ? 'مباراة على الرادار' : 'Matches on the radar'}</div>
+            </div>
+            <div className="stat-strip__item">
+              <div className="stat-strip__value font-num" dir="ltr">{liveVersion ? liveVersion.split('.').slice(0, 2).join('.') : '—'}</div>
+              <div className="stat-strip__label">{ar ? 'آخر باتش' : 'Live patch'}</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Front-page board: real matches first, framed by the season image once. */}
+        <aside className="min-w-0" aria-label={ar ? 'لوحة المباريات' : 'Match board'}>
+          <div className="match-board">
+            <div className="match-board__media" style={{ backgroundColor: 'var(--bg-elevated)' }}>
+              <img
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                width={900}
+                height={531}
+                src={boardImage}
+                alt=""
+                className="w-full h-full object-cover"
+                style={{ objectPosition: boardPosition }}
+              />
+              <span className="match-board__media-bar" style={{ backgroundColor: boardAccent }} aria-hidden="true" />
+              <div className="match-board__overlay-top">
+                <span className="match-board__game">
+                  <BrandMark brand={boardGame} className={boardGame === 'wild-rift' ? 'w-5 h-4 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
+                  {boardGameLabel}
+                </span>
+                <span className={`match-board__state${spotlightMode === 'live' ? ' is-live' : ''}`}>
+                  <span className="match-board__state-dot" style={{ backgroundColor: spotlightMode === 'live' ? 'var(--live)' : 'var(--brand-gold)' }} />
+                  {boardStateLabel}
+                </span>
+              </div>
+              <div
+                className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4"
+                style={{ background: 'linear-gradient(180deg, transparent, rgba(9, 11, 14, 0.9))' }}
+              >
+                <span className="match-board__desk">
+                  {ar ? 'دفتر المباريات' : 'Matchday desk'}
+                </span>
+                <span className="match-board__event">
+                  {featuredMatch ? featuredMatch.event || (ar ? 'بطولة جارية' : 'Ongoing event') : ar ? 'موسم 2026' : '2026 season'}
+                </span>
+              </div>
+            </div>
+
+            <div className="match-board__head">
+              <div className="match-board__title">
+                {spotlightMode === 'live' && <span className="match-board__live">{ar ? 'مباشر' : 'LIVE'}</span>}
+                <span>{spotlightHeading}</span>
               </div>
               <button
                 type="button"
-                onClick={() => onNavigate('esports')}
-                className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-md border text-xs font-bold cursor-pointer transition-colors hover:bg-white/5"
-                style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                onClick={() => onNavigate('matches')}
+                className="arrow-link cursor-pointer"
               >
-                <Trophy className="w-3.5 h-3.5" />
-                {lang !== 'en' ? 'تصفح البطولات' : 'Browse tournaments'}
+                <span>{ar ? 'كل المباريات' : 'All matches'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          )}
+
+            {!matchesLoaded ? (
+              <div className="p-4 space-y-3">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-9 animate-pulse" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
+                ))}
+              </div>
+            ) : homeSpotlight.length > 0 ? (
+              <div>
+                {homeSpotlight.slice(0, 3).map((m) => {
+                  const { time } = splitTimeLabel(m.timeLabel);
+                  const gameLabel = m.game === 'valorant' ? 'VALORANT' : m.game === 'wild-rift' ? 'Wild Rift' : 'LoL';
+                  const score = m.status === 'upcoming' ? null : seriesScore(m);
+                  const centerLabel = m.status === 'upcoming' ? (ar ? 'ضد' : 'VS') : `${score?.a ?? '0'} – ${score?.b ?? '0'}`;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setSelectedMatch(m)}
+                      className="match-row w-full text-start cursor-pointer hover:bg-[var(--bg-elevated)] transition-colors"
+                      style={{ borderTop: '1px solid var(--border-subtle)' }}
+                    >
+                      <span className="match-row__team min-w-0">
+                        <CrestTile logo={m.team1Logo} name={m.team1} size={24} />
+                        <span className="truncate">{m.team1}</span>
+                      </span>
+                      <bdi dir="ltr" className="match-row__score" style={{ minWidth: 46, color: m.status === 'live' ? 'var(--live)' : 'var(--text-primary)' }}>
+                        {centerLabel}
+                      </bdi>
+                      <span className="match-row__team match-row__team--end min-w-0">
+                        <span className="truncate">{m.team2}</span>
+                        <CrestTile logo={m.team2Logo} name={m.team2} size={24} />
+                      </span>
+                      <span className="col-span-3 flex items-center justify-between gap-2 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                        <span className="inline-flex items-center gap-1.5">
+                          <BrandMark brand={m.game} className={m.game === 'wild-rift' ? 'w-4 h-3 shrink-0' : 'w-3 h-3 shrink-0'} />
+                          {gameLabel}
+                          {m.event && <span className="truncate">· {ar ? m.eventAr || m.event : m.event}</span>}
+                        </span>
+                        <bdi dir="ltr" className="shrink-0">
+                          {m.status === 'live' ? (ar ? 'مباشر الآن' : 'Live now') : time || m.timeLabel}
+                        </bdi>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="p-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                {ar ? 'لا توجد مباريات مسجلة حالياً. تابع جدول البطولات للاطلاع على المواعيد القادمة.' : 'No matches on record right now. Check the tournament schedule for upcoming fixtures.'}
+              </div>
+            )}
+
+            <div className="match-board__foot">
+              <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                {ar ? `${liveCount} مباشر · ${upcomingCount} قادمة · ${resultsCount} نتيجة` : `${liveCount} live · ${upcomingCount} upcoming · ${resultsCount} results`}
+              </span>
+              <button
+                type="button"
+                onClick={() => onNavigate('esports')}
+                className="arrow-link cursor-pointer"
+              >
+                <span>{ar ? 'البطولات' : 'Tournaments'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </aside>
+        </div>
+      </section>
+
+      <div className="page-wrap page-stack" style={{ marginTop: 'clamp(1.5rem, 3vw, 2.5rem)' }}>
+        {/* Quick ticker under the hero */}
+        <section
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5 border-y text-xs font-bold"
+          style={{ borderColor: 'var(--border-subtle)' }}
+          aria-label={ar ? 'روابط سريعة' : 'Quick links'}
+        >
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span className="inline-flex items-center gap-2 text-[11px] font-extrabold" style={{ color: 'var(--brand-gold)' }}>
+              <span className="live-dot" aria-hidden="true" />
+              {ar ? 'على الرادار' : 'On the radar'}
+            </span>
+            <button type="button" onClick={() => onNavigate('matches')} className="min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer hover:text-[var(--brand-gold)] transition-colors">
+              <span className="text-[var(--text-secondary)]">{ar ? 'المباريات' : 'Matches'}</span>
+              <span className="font-num">{liveCount + upcomingCount + resultsCount}</span>
+            </button>
+            <button type="button" onClick={() => onNavigate('esports')} className="min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer hover:text-[var(--brand-gold)] transition-colors">
+              <span className="text-[var(--text-secondary)]">{ar ? 'البطولات' : 'Tournaments'}</span>
+            </button>
+            <button type="button" onClick={() => onNavigate('teams')} className="min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer hover:text-[var(--brand-gold)] transition-colors">
+              <span className="text-[var(--text-secondary)]">{ar ? 'الفرق' : 'Teams'}</span>
+            </button>
+            <button type="button" onClick={() => onNavigate('streamers')} className="min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer hover:text-[var(--brand-gold)] transition-colors">
+              <span className="text-[var(--text-secondary)]">{ar ? 'صنّاع المحتوى' : 'Creators'}</span>
+            </button>
+            <button type="button" onClick={() => onNavigate('leaks')} className="min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer hover:text-[var(--brand-gold)] transition-colors">
+              <span className="text-[var(--text-secondary)]">{ar ? 'التسريبات' : 'Leaks'}</span>
+            </button>
+          </div>
+          <button type="button" onClick={() => onNavigate('standings')} className="min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer hover:text-[var(--brand-gold)] transition-colors" style={{ color: 'var(--text-secondary)' }}>
+            <span>{ar ? 'ترتيب الدوريات' : 'League standings'}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
         </section>
 
-        {/* 2. Choose Your Game (3 Game Tiles) */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg sm:text-xl font-black">
-                {lang !== 'en' ? 'اختر لعبتك' : 'Choose Your Game'}
-              </h2>
-              <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? 'أبطال، أدوات، وبطولات الألعاب الثلاث' : 'Champions, items & tournaments across 3 titles'}
+        {/* ───────────────────────── Choose your game ───────────────────────── */}
+        <section aria-labelledby="home-games-title">
+          <div className="section-head">
+            <div className="section-head__text">
+              <div className="ed-kicker">01 · {ar ? 'الألعاب' : 'Games'}</div>
+              <h2 id="home-games-title" className="section-head__title">{ar ? 'اختر لعبتك' : 'Choose your game'}</h2>
+              <p className="section-head__sub">
+                {ar ? 'أبطال، أدوات، وبطولات لكل لعبة على حدة.' : 'Champions, items and esports for each title.'}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
                 id: 'wild-rift' as NavSection,
                 brand: 'wild-rift' as const,
                 titleAr: 'وايلد ريفت',
                 titleEn: 'Wild Rift',
-                subAr: t3(lang, 'الأبطال، التجهيزات، والأدوات', 'الأبطال، البيلدات، والأدوات', 'Champions, Builds & Items'),
-                subEn: 'Champions, Builds & Items',
+                subAr: 'أبطال، تجهيزات، وأدوات النسخة المحمولة.',
+                subEn: 'Champions, builds and items for mobile.',
                 img: '/hero/wild-rift-card.webp',
-                accent: getGameColors('wild-rift', theme).accent,
-                tag: 'MOBILE MOBA',
-                tagAr: t3(lang, 'لعبة موبايل', 'لعبة موبايل', 'MOBILE MOBA'),
+                tag: ar ? 'موبايل MOBA' : 'MOBILE MOBA',
+                index: '01',
               },
               {
                 id: 'lol-pc' as NavSection,
                 brand: 'lol-pc' as const,
                 titleAr: 'ليج أوف ليجيندز PC',
                 titleEn: 'League of Legends',
-                subAr: t3(
-                  lang,
-                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
-                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
-                  `${totalChampionsCount || '169+'} Champions, Lore & Builds`
-                ),
-                subEn: `${totalChampionsCount || '169+'} Champions, Lore & Builds`,
+                subAr: `${totalChampionsCount || '169+'} بطل بالمهارات والقصص والتجهيزات.`,
+                subEn: `${totalChampionsCount || '169+'} champions with abilities, lore and builds.`,
                 img: '/hero/zaahen-card.webp',
-                accent: getGameColors('lol-pc', theme).accent,
-                tag: 'PC MOBA',
-                tagAr: t3(lang, 'لعبة حاسوب', 'لعبة بي سي', 'PC MOBA'),
+                tag: ar ? 'حاسوب MOBA' : 'PC MOBA',
+                index: '02',
               },
               {
                 id: 'valorant' as NavSection,
                 brand: 'valorant' as const,
                 titleAr: 'فالورانت',
                 titleEn: 'VALORANT',
-                subAr: t3(
-                  lang,
-                  `${totalAgentsCount || '30+'} عميل بقدراتهم وأدوارهم ومؤشرات التصويب`,
-                  `${totalAgentsCount || '30+'} عميل بقدراتهم وخطوط القدرات وإعدادات الإيم`,
-                  `${totalAgentsCount || '30+'} Agents, Lineups & Crosshairs`
-                ),
-                subEn: `${totalAgentsCount || '30+'} Agents, Lineups & Crosshairs`,
+                subAr: `${totalAgentsCount || '30+'} عميل بالقدرات وخطوط القدرات وإعدادات التصويب.`,
+                subEn: `${totalAgentsCount || '30+'} agents with abilities, lineups and crosshairs.`,
                 img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95.webp',
                 imgFallback: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
-                accent: getGameColors('valorant', theme).accent,
-                tag: 'TACTICAL FPS',
-                tagAr: 'تصويب تكتيكي',
+                tag: ar ? 'تصويب تكتيكي' : 'TACTICAL FPS',
+                index: '03',
               },
             ].map((g) => (
-              <div
+              <article
                 key={g.id}
+                className="game-card group"
+                style={{ ['--game-accent' as string]: getGameColors(g.id === 'valorant' ? 'valorant' : g.id === 'wild-rift' ? 'wild-rift' : 'lol-pc', theme).accent } as React.CSSProperties}
                 onClick={() => onNavigate(g.id)}
-                className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer"
-                style={{ backgroundColor: '#0f131a' }}
               >
-                <img
-                  src={g.img}
-                  onError={(e) => {
-                    const fb = (g as { imgFallback?: string }).imgFallback;
-                    if (fb && e.currentTarget.src !== fb) e.currentTarget.src = fb;
-                  }}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
-                <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="eyebrow-label uppercase"
-                      style={{ color: 'rgba(255,255,255,0.55)' }}
+                <div className="game-card__media">
+                  <img
+                    src={g.img}
+                    onError={(e) => {
+                      const fb = (g as { imgFallback?: string }).imgFallback;
+                      if (fb && e.currentTarget.src !== fb) e.currentTarget.src = fb;
+                    }}
+                    alt=""
+                    loading="lazy"
+                  />
+                  <div className="game-card__shade" />
+                  <span className="game-card__index">{g.index}</span>
+                  <span className="game-card__tag">{g.tag}</span>
+                  <h3 className="game-card__name">
+                    <BrandMark brand={g.brand} className={g.brand === 'wild-rift' ? 'w-10 h-8 shrink-0' : 'w-7 h-7 shrink-0'} />
+                    <a
+                      href={g.id === 'valorant' ? '/valorant/agents' : `/${g.id}/all`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onNavigate(g.id);
+                      }}
+                      className="focus-visible:underline"
                     >
-                      {lang !== 'en' ? g.tagAr : g.tag}
-                    </span>
-                  </div>
-                  <div className="space-y-3">
-                    <div>
-                      <h3 className="text-2xl font-black text-white flex items-center gap-2.5">
-                        <BrandMark brand={g.brand} className={g.brand === 'wild-rift' ? 'w-12 h-9 shrink-0' : 'w-7 h-7 shrink-0'} />
-                        <a
-                          href={g.id === 'valorant' ? '/valorant/agents' : `/${g.id}/all`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onNavigate(g.id);
-                          }}
-                          className="hover:text-[var(--amber-text)] transition-colors focus-visible:underline"
-                        >
-                          {lang !== 'en' ? g.titleAr : g.titleEn}
-                        </a>
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-200 mt-1">{lang !== 'en' ? g.subAr : g.subEn}</p>
-                    </div>
-                    {/* Game-Specific Clean Inline Links (Not Pill Buttons) */}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 border-t border-white/15 text-xs font-bold text-slate-200">
-                      {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              navigateRoute(`/items/${g.id}`);
-                            }}
-                            className="min-h-[44px] px-1.5 inline-flex items-center hover:text-[var(--amber-text)] hover:underline cursor-pointer transition-colors"
-                          >
-                            {lang !== 'en' ? 'الأدوات' : 'Items'}
-                          </button>
-                          <span aria-hidden="true" className="text-white/30">•</span>
-                        </>
-                      )}
+                      {ar ? g.titleAr : g.titleEn}
+                    </a>
+                  </h3>
+                </div>
+                <div className="game-card__body">
+                  <p className="game-card__desc">{ar ? g.subAr : g.subEn}</p>
+                  <div className="game-card__links">
+                    {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          navigateRoute(`/esports/tournaments/${g.id}`);
+                          navigateRoute(`/items/${g.id}`);
                         }}
-                        className="min-h-[44px] px-1.5 inline-flex items-center hover:text-[var(--amber-text)] hover:underline cursor-pointer transition-colors"
+                        className="game-card__link cursor-pointer"
                       >
-                        {lang !== 'en' ? 'البطولات والفرق' : 'Esports'}
+                        {ar ? 'الأدوات' : 'Items'}
                       </button>
-                      <span aria-hidden="true" className="text-white/30">•</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigateRoute(`/streamers/${g.id}`);
-                        }}
-                        className="min-h-[44px] px-1.5 inline-flex items-center hover:text-[var(--amber-text)] hover:underline cursor-pointer transition-colors"
-                      >
-                        {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
-                      </button>
-                    </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigateRoute(`/esports/tournaments/${g.id}`);
+                      }}
+                      className="game-card__link cursor-pointer"
+                    >
+                      {ar ? 'البطولات والفرق' : 'Esports'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigateRoute(`/streamers/${g.id}`);
+                      }}
+                      className="game-card__link cursor-pointer"
+                    >
+                      {ar ? 'صنّاع المحتوى' : 'Creators'}
+                    </button>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
 
-        {/* 2.5. Global tournaments */}
-        <section className="space-y-8">
-          {/* Upcoming & Past Global Tournaments + Official Teams (Open Canvas, No Outer Box) */}
-          <div className="space-y-5 pt-2">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-lg sm:text-xl font-black">
-                  <span>{lang !== 'en' ? 'البطولات العالمية (القادمة والسابقة)' : 'Global Tournaments (Upcoming & Past)'}</span>
-                </h2>
-                <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en'
-                    ? 'جدول البطولات الكبرى في لول بي سي وفالورانت ووايلد ريفت'
-                    : 'Major championships schedule across LoL PC, Valorant, and Wild Rift'}
-                </p>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <button
-                    type="button"
-                    onClick={() => setHomeTourneyTab('upcoming')}
-                    className="pb-1.5 min-h-[40px] inline-flex items-center text-xs font-extrabold cursor-pointer border-b-2 transition-colors"
-                    style={{
-                      borderColor: homeTourneyTab === 'upcoming' ? 'var(--amber-text)' : 'transparent',
-                      color: homeTourneyTab === 'upcoming' ? 'var(--amber-text)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {lang !== 'en' ? 'القادمة والجارية' : 'Upcoming'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setHomeTourneyTab('past')}
-                    className="pb-1.5 min-h-[40px] inline-flex items-center text-xs font-extrabold cursor-pointer border-b-2 transition-colors"
-                    style={{
-                      borderColor: homeTourneyTab === 'past' ? 'var(--amber-text)' : 'transparent',
-                      color: homeTourneyTab === 'past' ? 'var(--amber-text)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {lang !== 'en' ? 'السابقة' : 'Past'}
-                  </button>
-                </div>
-                <a
-                  href="/esports/tournaments/lol-pc"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('esports');
-                  }}
-                  className="min-h-[44px] inline-flex items-center text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer"
-                >
-                  {lang !== 'en' ? 'كل البطولات' : 'All'}
-                </a>
-              </div>
+        {/* ───────────────────────── Global tournaments ───────────────────────── */}
+        <section aria-labelledby="home-tournaments-title">
+          <div className="section-head">
+            <div className="section-head__text">
+              <div className="ed-kicker">02 · {ar ? 'البطولات' : 'Tournaments'}</div>
+              <h2 id="home-tournaments-title" className="section-head__title">
+                {ar ? 'البطولات العالمية' : 'Global tournaments'}
+              </h2>
+              <p className="section-head__sub">
+                {ar ? 'جدول البطولات الكبرى في لول بي سي وفالورانت ووايلد ريفت.' : 'Major championships across LoL PC, VALORANT and Wild Rift.'}
+              </p>
             </div>
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setHomeTourneyTab('upcoming')}
+                  className="ed-tab cursor-pointer"
+                  aria-pressed={homeTourneyTab === 'upcoming'}
+                >
+                  {ar ? 'القادمة والجارية' : 'Upcoming'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHomeTourneyTab('past')}
+                  className="ed-tab cursor-pointer"
+                  aria-pressed={homeTourneyTab === 'past'}
+                >
+                  {ar ? 'السابقة' : 'Past'}
+                </button>
+              </div>
+              <a
+                href="/esports/tournaments/lol-pc"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('esports');
+                }}
+                className="arrow-link"
+              >
+                <span>{ar ? 'كل البطولات' : 'All tournaments'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
 
-            {homeDisplayedTournaments.length > 0 ? (
-              <div className="riot-panel divide-y overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
-                {homeDisplayedTournaments.map((t) => {
-                  const gameBadge =
-                    lang !== 'en' ? (t.game === 'lol-pc' ? 'لول بي سي' : t.game === 'wild-rift' ? 'وايلد ريفت' : 'فالورانت') : (t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT');
-                  const gameColor = getGameColors(t.game, theme).accent;
-                  const statusLabel =
-                    t.status === 'ongoing'
-                      ? lang !== 'en'
-                        ? 'مباشر'
-                        : 'Live'
-                      : t.status === 'upcoming'
-                        ? lang !== 'en'
-                          ? 'قادمة'
-                          : 'Upcoming'
-                        : lang !== 'en'
-                          ? 'انتهت'
-                          : 'Completed';
-                  const statusDot =
-                    t.status === 'ongoing'
-                      ? 'bg-red-500 animate-pulse'
-                      : t.status === 'upcoming'
-                        ? 'bg-amber-400'
-                        : 'bg-zinc-500';
-
-                  const isInternal = t.url.startsWith('#');
-                  return (
-                    <a
-                      key={t.id}
-                      href={t.url}
-                      target={isInternal ? undefined : '_blank'}
-                      rel={isInternal ? undefined : 'noreferrer'}
-                      className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-white/[0.03] transition-colors group"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 min-w-0">
-                        <div className="flex items-center gap-2.5 shrink-0">
+          {homeDisplayedTournaments.length > 0 ? (
+            <div className={`grid grid-cols-1 ${homeDisplayedTournaments.length > 1 ? 'md:grid-cols-2 lg:grid-cols-3' : ''} gap-4`}>
+              {homeDisplayedTournaments.map((t) => {
+                const gameBadge = ar
+                  ? t.game === 'lol-pc' ? 'لول بي سي' : t.game === 'wild-rift' ? 'وايلد ريفت' : 'فالورانت'
+                  : t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT';
+                const gameColor = getGameColors(t.game, theme).accent;
+                const statusLabel =
+                  t.status === 'ongoing' ? (ar ? 'مباشر الآن' : 'Live now')
+                    : t.status === 'upcoming' ? (ar ? 'قادمة' : 'Upcoming')
+                      : ar ? 'انتهت' : 'Completed';
+                const isInternal = t.url.startsWith('#');
+                return (
+                  <a
+                    key={t.id}
+                    href={t.url}
+                    target={isInternal ? undefined : '_blank'}
+                    rel={isInternal ? undefined : 'noreferrer'}
+                    className={`tourney-card group${homeDisplayedTournaments.length === 1 ? ' tourney-card--solo' : ''}`}
+                    style={{ ['--game-accent' as string]: gameColor } as React.CSSProperties}
+                  >
+                    <div className="tourney-card__main">
+                      <div className="tourney-card__top">
+                        <span className="tourney-card__game">
+                          <BrandMark brand={t.game} className={t.game === 'wild-rift' ? 'w-5 h-4 shrink-0' : 'w-4 h-4 shrink-0'} />
+                          {gameBadge}
+                        </span>
+                        <span className="tourney-card__status">
                           <span
-                            className="font-display text-[11px] font-bold uppercase tracking-wider min-w-[66px]"
-                            style={{ color: gameColor }}
-                          >
-                            {gameBadge}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>
-                            <span className={`w-1.5 h-1.5 rounded-full ${statusDot}`} />
-                            <span>{statusLabel}</span>
-                          </span>
-                        </div>
-                        <div className="text-sm sm:text-[15px] font-bold break-words">
-                          {t.title}
-                        </div>
+                            className={`tourney-card__dot${t.status === 'ongoing' ? ' is-live' : ''}`}
+                            style={{ backgroundColor: t.status === 'ongoing' ? 'var(--live)' : t.status === 'upcoming' ? 'var(--brand-gold)' : 'var(--border-strong)' }}
+                          />
+                          {statusLabel}
+                        </span>
                       </div>
-
-                      <div className="flex items-center justify-between sm:justify-end gap-4 text-xs shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                        <bdi dir="ltr" className="font-display text-xs">
+                      <h3 className="tourney-card__title">{t.title}</h3>
+                      <div className="tourney-card__meta">
+                        <bdi dir="ltr" className="font-num">
                           {(t.dates || 'TBA').replace(/—|→/g, '–')}
                         </bdi>
-                        <div className="flex items-center gap-1.5 min-w-[90px] justify-end">
-                          {t.prize && <span className="font-display font-bold text-[var(--amber-text)]">{t.prize}</span>}
-                          {!isInternal && (
-                            <ExternalLink className="w-3.5 h-3.5 opacity-45 group-hover:opacity-100 transition-opacity" />
-                          )}
-                        </div>
+                        {t.prize && <span className="tourney-card__prize font-num">{t.prize}</span>}
                       </div>
-                    </a>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="text-xs py-4" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? 'جاري تحميل جدول البطولات...' : 'Loading tournaments schedule...'}
-              </div>
-            )}
-          </div>
+                    </div>
+                    <span className="tourney-card__cta">
+                      {ar ? 'صفحة البطولة' : 'Tournament page'}
+                      {isInternal ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-xs py-4" style={{ color: 'var(--text-secondary)' }}>
+              {ar ? 'جارٍ تحميل جدول البطولات...' : 'Loading tournaments schedule...'}
+            </div>
+          )}
         </section>
 
-        {/* 3. Prominent Featured Teams (Clean Horizontal Strip Below the 3 Games) */}
+        {/* ───────────────────────── Featured teams ───────────────────────── */}
         {teamsList.length > 0 && (
-          <section className="space-y-3.5">
-            {/* The section action sits with its heading, not pinned to the far
-                edge of the page: at this width the two ends read as unrelated. */}
-            <div className="flex items-center justify-start gap-3 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-black">
-                <span>{lang !== 'en' ? 'أبرز الفرق' : 'Featured Teams'}</span>
-              </h2>
+          <section aria-labelledby="home-teams-title">
+            <div className="section-head">
+              <div className="section-head__text">
+                <div className="ed-kicker">03 · {ar ? 'الفرق' : 'Teams'}</div>
+                <h2 id="home-teams-title" className="section-head__title">{ar ? 'أبرز الفرق' : 'Featured teams'}</h2>
+              </div>
               <a
                 href="/esports/teams"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('teams');
                 }}
-                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer shrink-0"
+                className="arrow-link"
               >
-                {lang !== 'en' ? 'كل الفرق' : 'All Teams'}
+                <span>{ar ? 'كل الفرق' : 'All teams'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {teamsList.map((tm) => {
                 const mainGame = tm.games[0];
-                const gLabel = mainGame === 'valorant' ? (lang !== 'en' ? 'فالورانت' : 'VALORANT') : mainGame === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : (lang !== 'en' ? 'لول بي سي' : 'LoL PC');
+                const gLabel = mainGame === 'valorant' ? 'VALORANT' : mainGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
+                const crest = crestUrlForTeam(tm.name) || tm.avatarUrl;
+                const gameAccent = getGameColors(mainGame, theme).accent;
                 return (
                   <a
                     key={tm.id}
                     href={`/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
-                    className="px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 text-start cursor-pointer hover:bg-white/[0.03] transition-colors border-b"
-                    style={{ borderColor: 'var(--border-subtle)' }}
+                    className="team-tile group"
+                    style={{ ['--game-accent' as string]: gameAccent } as React.CSSProperties}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      {(crestUrlForTeam(tm.name) || tm.avatarUrl) && (
-                        <img
-                          loading="lazy"
-                          decoding="async"
-                          width={32}
-                          height={32}
-                          src={crestUrlForTeam(tm.name) || tm.avatarUrl}
-                          alt=""
-                          className="w-8 h-8 rounded-lg object-cover shrink-0"
-                          onError={(e) => {
-                            const img = e.currentTarget;
-                            img.style.display = 'none';
-                            const mono = img.nextElementSibling as HTMLElement | null;
-                            if (mono) mono.style.display = 'flex';
-                          }}
-                        />
-                      )}
-                      <span
-                        className="w-8 h-8 rounded-lg text-xs font-semibold items-center justify-center shrink-0"
-                        style={{
-                          display: (crestUrlForTeam(tm.name) || tm.avatarUrl) ? 'none' : 'flex',
-                          backgroundColor: 'var(--bg-muted)',
-                          color: 'var(--text-primary)',
-                        }}
-                      >
-                        {tm.name.slice(0, 2).toUpperCase()}
+                    <CrestTile logo={crest} name={tm.name} size={36} />
+                    <span className="flex flex-col min-w-0 flex-1">
+                      <span className="font-bold text-sm break-words leading-tight">{tm.name}</span>
+                      <span className="text-[11px] font-bold mt-0.5" style={{ color: gameAccent }}>
+                        {gLabel}
                       </span>
-                      <div className="flex items-center gap-1.5 font-semibold text-sm min-w-0 flex-wrap">
-                        <span className="break-words">{tm.name}</span>
-                      </div>
-                    </div>
-                    <span className="text-[12px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
-                      {gLabel}
                     </span>
+                    <ArrowUpRight className="team-tile__arrow w-4 h-4 shrink-0" />
                   </a>
                 );
               })}
@@ -984,29 +826,27 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </section>
         )}
 
-        {/* 4. Open-Canvas Feature Strip (Items & Creators, Borderless Editorial Split) */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-y py-6" style={{ borderColor: 'var(--border-subtle)' }}>
+        {/* ───────────────────────── Items & creators ───────────────────────── */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <button
+            type="button"
             onClick={() => onNavigate('items')}
-            className="text-start cursor-pointer flex flex-col justify-between gap-4 group transition-opacity hover:opacity-90"
+            className="feature-panel text-start cursor-pointer flex flex-col justify-between gap-5 group"
           >
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
-                  <GitBranch className="w-4 h-4" />
-                  <span>{lang !== 'en' ? 'الأدوات' : 'Items'}</span>
-                </span>
+            <div>
+              <div className="ed-kicker">
+                <Package className="w-4 h-4" />
+                <span>{ar ? 'الأدوات' : 'Items'}</span>
               </div>
-              <h3 className="text-base font-bold">
-                {lang !== 'en' ? 'الأدوات الأساسية والأحذية والترقيات' : 'All Basic, Completed & Boot Items'}
+              <h3 className="mt-2.5">
+                {ar ? 'كل الأدوات الأساسية والمكتملة والأحذية' : 'All basic, completed and boot items'}
               </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en'
-                  ? 'كل أدوات وايلد ريفت ولول بي سي بصفحات مخصصة تعرض الخصائص ومكونات كل أداة.'
-                  : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
+              <p className="text-sm leading-relaxed mt-2" style={{ color: 'var(--text-secondary)' }}>
+                {ar
+                  ? 'أدوات وايلد ريفت ولول بي سي بصفحات مستقلة تعرض الخصائص والمكوّنات وشجرة الترقية.'
+                  : 'Wild Rift and LoL PC items with dedicated pages showing stats, components and upgrade paths.'}
               </p>
             </div>
-
             <div className="flex items-center gap-2 flex-wrap">
               {['3031', '3078', '3089', '3026', '3153', '3071'].map((id) => (
                 <img
@@ -1014,55 +854,64 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   src={getItemIcon(id, liveVersion)!}
                   alt=""
                   loading="lazy"
-                  className="w-9 h-9 rounded-md"
+                  className="w-9 h-9"
+                  style={{ borderRadius: 4 }}
                 />
               ))}
+              <span className="ms-2 inline-flex items-center gap-1 text-xs font-bold group-hover:text-[var(--brand-gold)] transition-colors">
+                {ar ? 'تصفّح الموسوعة' : 'Browse the codex'}
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
             </div>
           </button>
 
           <button
+            type="button"
             onClick={() => onNavigate('streamers')}
-            className="text-start cursor-pointer flex flex-col justify-between gap-4 group transition-opacity hover:opacity-90 lg:border-s lg:ps-8"
-            style={{ borderColor: 'var(--border-subtle)' }}
+            className="feature-panel text-start cursor-pointer flex flex-col justify-between gap-5 group"
           >
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--brand-gold)' }}>
-                  <HorusCreatorsIcon className="w-4 h-4" />
-                  <span>{lang !== 'en' ? 'صناع المحتوى' : 'Creators'}</span>
-                </span>
+            <div>
+              <div className="ed-kicker">
+                <Video className="w-4 h-4" />
+                <span>{ar ? 'صنّاع المحتوى' : 'Creators'}</span>
               </div>
-              <h3 className="text-base font-semibold">
-                {lang !== 'en' ? 'أشهر صناع المحتوى وقنواتهم الرسمية' : 'Top Creators & Official Channels'}
+              <h3 className="mt-2.5">
+                {ar ? 'أبرز صنّاع المحتوى وقنواتهم الرسمية' : 'Top creators and their official channels'}
               </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en'
-                  ? 'اكتشف صناع محتوى لول بي سي ووايلد ريفت وفالورانت مع المفضلة والترتيب الأبجدي.'
-                  : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
+              <p className="text-sm leading-relaxed mt-2" style={{ color: 'var(--text-secondary)' }}>
+                {ar
+                  ? 'دليل صنّاع محتوى لول بي سي ووايلد ريفت وفالورانت، مع المفضلة والترتيب والتصفية حسب اللعبة.'
+                  : 'A directory of LoL PC, Wild Rift and VALORANT creators with favorites, sorting and game filters.'}
               </p>
             </div>
-
-            <div className="flex items-center -space-x-2 rtl:space-x-reverse">
-              {featuredStreamers.map((c) =>
-                c.avatarUrl ? (
-                  <img
-                    key={c.id}
-                    src={c.avatarUrl}
-                    alt={c.name}
-                    loading="lazy"
-                    className="w-9 h-9 rounded-full object-cover"
-                  />
-                ) : null
-              )}
+            <div className="flex items-center gap-3">
+              <div className="flex items-center -space-x-2 rtl:space-x-reverse">
+                {featuredStreamers.map((c) =>
+                  c.avatarUrl ? (
+                    <img
+                      key={c.id}
+                      src={c.avatarUrl}
+                      alt={c.name}
+                      loading="lazy"
+                      className="w-9 h-9 rounded-full object-cover"
+                      style={{ outline: '2px solid var(--bg-base)' }}
+                    />
+                  ) : null
+                )}
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-bold group-hover:text-[var(--brand-gold)] transition-colors">
+                {ar ? 'دليل الصنّاع' : 'Creator directory'}
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
             </div>
           </button>
         </section>
 
-        {/* Global tournament schedule */}
-        {/* 5. Compact Tabbed Updates & Leaks (Zero Long Scroll) */}
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        {/* ───────────────────────── Patches & leaks ───────────────────────── */}
+        <section aria-labelledby="home-updates-title">
+          <div className="section-head" style={{ marginBottom: 8 }}>
             <div className="flex items-center gap-5">
+              <h2 id="home-updates-title" className="sr-only">{ar ? 'آخر التحديثات والتسريبات' : 'Latest patches and leaks'}</h2>
               {([
                 { id: 'patches' as const, ar: 'آخر التحديثات', en: 'Patch notes' },
                 { id: 'leaks' as const, ar: 'التسريبات القادمة', en: 'Upcoming leaks' },
@@ -1071,57 +920,55 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   key={t.id}
                   type="button"
                   onClick={() => setHomeNewsTab(t.id)}
-                  className="pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer border-b-2 transition-colors"
-                  style={{
-                    borderColor: homeNewsTab === t.id ? 'var(--text-primary)' : 'transparent',
-                    color: homeNewsTab === t.id ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  }}
+                  className="ed-tab cursor-pointer"
+                  aria-pressed={homeNewsTab === t.id}
                 >
-                  {lang !== 'en' ? t.ar : t.en}
+                  {ar ? t.ar : t.en}
                 </button>
               ))}
             </div>
-
             <a
               href={homeNewsTab === 'patches' ? '/wild-rift/all' : '/leaks'}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate(homeNewsTab === 'patches' ? 'wild-rift' : 'leaks');
               }}
-              className="min-h-[44px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer hover:opacity-80"
-              style={{ color: 'var(--text-secondary)' }}
+              className="arrow-link"
             >
-              {lang !== 'en' ? 'عرض الكل' : 'View all'}
+              <span>{ar ? 'عرض الكل' : 'View all'}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
           {homeNewsTab === 'patches' ? (
-            <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               {PATCH_TIMELINE.slice(0, 3).map((p) => (
                 <button
                   key={p.id}
+                  type="button"
                   onClick={() => onNavigate('wild-rift')}
-                  className="w-full py-3 text-start flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 cursor-pointer hover:opacity-80 transition-opacity"
+                  className="list-row cursor-pointer"
                 >
-                  <div className="flex items-baseline gap-3 min-w-0">
-                    <span className="font-display tabular-nums text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{patchLabel(p.patch)}</span>
-                    <span className="text-[13px] sm:text-sm font-medium leading-snug break-words">{lang !== 'en' ? p.headlineAr : p.headlineEn}</span>
-                  </div>
-                  <span className="text-[11px] tabular-nums shrink-0" style={{ color: 'var(--text-secondary)' }}>{patchDateLabel(p.date, lang)}</span>
+                  <span className="flex items-baseline gap-3 min-w-0">
+                    <span className="font-num text-[11px] font-bold shrink-0" style={{ color: 'var(--brand-gold)' }}>{patchLabel(p.patch)}</span>
+                    <span className="text-[13px] sm:text-sm font-medium leading-snug break-words text-start">{ar ? p.headlineAr : p.headlineEn}</span>
+                  </span>
+                  <span className="font-num text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{patchDateLabel(p.date, lang)}</span>
                 </button>
               ))}
             </div>
           ) : (
-            <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="border-t" style={{ borderColor: 'var(--border-subtle)' }}>
               {LEAKS_DATA.slice(0, 3).map((lk) => (
                 <button
                   key={lk.id}
+                  type="button"
                   onClick={() => onNavigate('leaks')}
-                  className="w-full py-3 text-start flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 cursor-pointer hover:opacity-80 transition-opacity"
+                  className="list-row cursor-pointer"
                 >
-                  <div className="flex items-baseline gap-3 min-w-0">
+                  <span className="flex items-baseline gap-3 min-w-0">
                     <span
-                      className="text-[10px] font-semibold uppercase tracking-[0.14em] shrink-0"
+                      className="text-[11px] font-bold shrink-0"
                       style={{
                         color:
                           lk.game.toLowerCase().includes('lol') || lk.game.toLowerCase().includes('league')
@@ -1133,9 +980,9 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     >
                       {lk.game}
                     </span>
-                    <span className="text-[13px] sm:text-sm font-medium leading-snug break-words">{lang !== 'en' ? lk.titleAr : lk.titleEn}</span>
-                  </div>
-                  <span className="text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? lk.etaAr : lk.etaEn}</span>
+                    <span className="text-[13px] sm:text-sm font-medium leading-snug break-words text-start">{ar ? lk.titleAr : lk.titleEn}</span>
+                  </span>
+                  <span className="text-[11px] shrink-0" style={{ color: 'var(--text-secondary)' }}>{ar ? lk.etaAr : lk.etaEn}</span>
                 </button>
               ))}
             </div>
@@ -1143,60 +990,62 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </section>
       </div>
 
-      {/* Match Detail Modal on Home */}
+      {/* Match detail dialog */}
       {selectedMatch && (
         <div
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => setSelectedMatch(null)}
         >
           <div
-            className="w-full max-w-lg rounded-lg p-6 space-y-5"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-lg border p-5 sm:p-6 space-y-5"
+            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-lg)' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center gap-2">
                 <span
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
+                  className="px-2 py-0.5 text-[11px] font-bold"
                   style={{
-                    backgroundColor: selectedMatch.game === 'valorant' ? 'rgba(255,70,85,0.15)' : 'rgba(200,170,110,0.15)',
+                    backgroundColor: 'var(--bg-elevated)',
                     color: selectedMatch.game === 'valorant' ? getGameColors('valorant', theme).accent : getGameColors('lol-pc', theme).accent,
+                    borderRadius: 3,
                   }}
                 >
-                  {selectedMatch.game === 'valorant' ? (lang !== 'en' ? 'فالورانت' : 'VALORANT') : (lang !== 'en' ? 'رياضات لول' : 'LoL Esports')}
+                  {selectedMatch.game === 'valorant' ? 'VALORANT' : selectedMatch.game === 'wild-rift' ? 'Wild Rift' : 'LoL Esports'}
                 </span>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                    selectedMatch.status === 'live'
-                      ? 'bg-red-500 text-white'
-                      : selectedMatch.status === 'upcoming'
-                        ? 'bg-emerald-500/15 text-emerald-400'
-                        : 'bg-white/10'
-                  }`}
+                  className="px-2 py-0.5 text-[11px] font-bold"
+                  style={{
+                    borderRadius: 3,
+                    backgroundColor: selectedMatch.status === 'live' ? 'var(--live)' : 'var(--bg-elevated)',
+                    color: selectedMatch.status === 'live' ? 'var(--on-live)' : 'var(--text-secondary)',
+                  }}
                 >
                   {selectedMatch.timeLabel}
                 </span>
               </div>
-              <button onClick={() => setSelectedMatch(null)} className="p-1 cursor-pointer">
+              <button type="button" onClick={() => setSelectedMatch(null)} aria-label={ar ? 'إغلاق' : 'Close'} className="site-icon-btn">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="text-center space-y-1">
-              <div className="text-xs font-extrabold text-[var(--amber-text)]">{lang !== 'en' ? selectedMatch.eventAr || selectedMatch.event : selectedMatch.event}</div>
+              <div className="text-xs font-bold" style={{ color: 'var(--brand-gold)' }}>{ar ? selectedMatch.eventAr || selectedMatch.event : selectedMatch.event}</div>
               {(selectedMatch.roundInfo || selectedMatch.roundInfoAr) && (
                 <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? selectedMatch.roundInfoAr || selectedMatch.roundInfo : selectedMatch.roundInfo}
+                  {ar ? selectedMatch.roundInfoAr || selectedMatch.roundInfo : selectedMatch.roundInfo}
                 </div>
               )}
               {selectedMatch.mapInfo && (
-                <div className="text-xs font-bold text-[var(--amber-text)]">{selectedMatch.mapInfo}</div>
+                <div className="text-xs font-bold" style={{ color: 'var(--brand-gold)' }}>{selectedMatch.mapInfo}</div>
               )}
             </div>
 
             <div
-              className="p-5 rounded-2xl flex items-center justify-between gap-4"
-              style={{ backgroundColor: 'var(--bg-muted)' }}
+              className="p-5 flex items-center justify-between gap-4"
+              style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 'var(--r-md)' }}
             >
               <div className="flex-1 flex flex-col items-center text-center gap-2 min-w-0">
                 <a
@@ -1204,17 +1053,17 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="flex flex-col items-center gap-2 min-w-0 transition-opacity hover:opacity-85"
                 >
                   <CrestTile logo={selectedMatch.team1Logo} name={selectedMatch.team1} size={48} />
-                  <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team1}</span>
+                  <span className="font-bold text-sm break-words leading-tight w-full">{selectedMatch.team1}</span>
                 </a>
               </div>
 
               <div className="text-center shrink-0 px-2">
                 {selectedMatch.score1 !== undefined && selectedMatch.score2 !== undefined ? (
-                  <div className="font-display font-black text-2xl sm:text-3xl tracking-wider">
-                    {selectedMatch.score1} <span className="text-zinc-500">:</span> {selectedMatch.score2}
+                  <div className="font-num font-bold text-2xl sm:text-3xl" dir="ltr">
+                    {selectedMatch.score1} – {selectedMatch.score2}
                   </div>
                 ) : (
-                  <div className="font-display font-black text-lg text-[var(--amber-text)]">VS</div>
+                  <div className="font-display font-bold text-lg" style={{ color: 'var(--brand-gold)' }}>{ar ? 'ضد' : 'VS'}</div>
                 )}
               </div>
 
@@ -1224,23 +1073,20 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   className="flex flex-col items-center gap-2 min-w-0 transition-opacity hover:opacity-85"
                 >
                   <CrestTile logo={selectedMatch.team2Logo} name={selectedMatch.team2} size={48} />
-                  <span className="font-black text-sm sm:text-base break-words leading-tight w-full">{selectedMatch.team2}</span>
+                  <span className="font-bold text-sm break-words leading-tight w-full">{selectedMatch.team2}</span>
                 </a>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href={selectedMatch.url}
-                target="_blank"
-                rel="noreferrer"
-                className="horus-btn-chamfer w-full py-2.5 px-4 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2"
-                style={{ backgroundColor: 'var(--amber-text)', color: '#0b0e14' }}
-              >
-                <ExternalLink className="w-4 h-4" />
-                <span>{lang !== 'en' ? 'صفحة المباراة الرسمية' : 'Official Match Page'}</span>
-              </a>
-            </div>
+            <a
+              href={selectedMatch.url}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-volt w-full"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>{ar ? 'صفحة المباراة الرسمية' : 'Official match page'}</span>
+            </a>
           </div>
         </div>
       )}

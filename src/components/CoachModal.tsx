@@ -42,25 +42,25 @@ interface CoachModalProps {
 
 const QUICK_PROMPTS: Record<CoachGameScope, Array<{ ar: string; en: string }>> = {
   all: [
-    { ar: 'إزاي أعمل Carry في الرانك؟', en: 'How do I carry solo queue?' },
+    { ar: 'كيف أحقق Carry في الرانك؟', en: 'How do I carry solo queue?' },
     { ar: 'تريكة وبيلد Yasuo', en: 'Yasuo pro tricks & build' },
-    { ar: 'إزاي أكسر التانكات؟', en: 'How do I counter tanks?' },
+    { ar: 'كيف أواجه التانكات؟', en: 'How do I counter tanks?' },
     { ar: 'تريكة Jump Peeking في VALORANT', en: 'VALORANT Jump Peeking trick' },
   ],
   'wild-rift': [
     { ar: 'تريكة وبيلد Lee Sin في Wild Rift', en: 'Wild Rift Lee Sin tricks & build' },
-    { ar: 'أحسن أدوات ضد التانكات', en: 'Best anti-tank items in Wild Rift' },
-    { ar: 'إزاي أتحكم في الـ Dragon والـ Baron؟', en: 'Playing around Dragon & Baron?' },
+    { ar: 'أفضل الأدوات ضد التانكات', en: 'Best anti-tank items in Wild Rift' },
+    { ar: 'كيف ألعب حول الـ Dragon والـ Baron؟', en: 'Playing around Dragon & Baron?' },
   ],
   'lol-pc': [
     { ar: 'تريكة وبيلد Zed في LoL PC', en: 'LoL PC Zed tricks & build' },
-    { ar: 'إزاي أعمل Wave Management صح؟', en: 'Wave management guide?' },
+    { ar: 'كيف أتقن Wave Management؟', en: 'Wave management guide?' },
     { ar: 'تريكة Thresh و Lux', en: 'Thresh & Lux botlane tricks' },
   ],
   valorant: [
     { ar: 'قاعدة الـ Economy في VALORANT', en: 'VALORANT economy rules' },
     { ar: 'تريكة Deadzoning و Slicing the Pie', en: 'Deadzoning & Slicing the Pie' },
-    { ar: 'أحسن Crosshairs للمحترفين', en: 'Best pro VALORANT crosshairs' },
+    { ar: 'أفضل Crosshairs للمحترفين', en: 'Best pro VALORANT crosshairs' },
   ],
 };
 
@@ -163,8 +163,8 @@ function renderPlainWithItems(
           className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
-            backgroundColor: 'rgba(205, 174, 110, 0.12)',
-            borderColor: 'rgba(205, 174, 110, 0.35)',
+            backgroundColor: 'color-mix(in srgb, var(--brand-gold) 12%, transparent)',
+            borderColor: 'color-mix(in srgb, var(--brand-gold) 35%, transparent)',
             color: 'var(--brand-gold)',
             fontWeight: 700,
           }}
@@ -553,7 +553,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         const rawBlob = new Blob(audioChunksRef.current, { type: rec.mimeType || 'audio/webm' });
         audioChunksRef.current = [];
         if (rawBlob.size < 400) {
-          setVoiceError(lang === 'ar' ? 'لم يتم التقاط صوت — جرب تتكلم أوضح' : 'No audio captured — try again');
+          setVoiceError(lang === 'ar' ? 'لم يتم التقاط صوت — حاول التحدث بوضوح أكبر' : 'No audio captured — try again');
           return;
         }
         setTranscribing(true);
@@ -574,7 +574,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               return;
             }
           }
-          setVoiceError(lang === 'ar' ? 'تعذر فهم الصوت — جرب تاني' : 'Could not transcribe audio — try again');
+          setVoiceError(lang === 'ar' ? 'تعذر فهم الصوت — حاول مرة أخرى' : 'Could not transcribe audio — try again');
         } catch {
           setVoiceError(lang === 'ar' ? 'خطأ في تحويل الصوت' : 'Voice transcription error');
         } finally {
@@ -897,7 +897,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       };
       const rawReplyText = json.reply?.trim() ||
         (lang === 'ar'
-          ? 'حورس مشغول ثانية، جرب تسأل تاني يا بطل!'
+          ? 'حورس مشغول الآن، حاول السؤال مرة أخرى.'
           : 'Horus is catching a breath — try asking again!');
       const replyText = lang === 'ar'
         ? rawReplyText.replace(/[\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
@@ -918,7 +918,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           role: 'assistant',
           content:
             lang === 'ar'
-              ? 'في مشكلة بسيطة في الاتصال، جرب تاني بعد ثانية.'
+              ? 'حدثت مشكلة بسيطة في الاتصال، حاول مرة أخرى بعد ثانية.'
               : 'Quick connection hiccup — please try again.',
         },
       ]);
@@ -952,8 +952,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       }}
       className={
         isExpanded
-          ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-xl border shadow-2xl overscroll-contain'
-          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
+          ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-lg border shadow-2xl overscroll-contain'
+          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-lg border shadow-2xl overscroll-contain`
       }
       style={{
         backgroundColor: 'var(--bg-base)',
@@ -987,7 +987,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               <span>{lang === 'ar' ? 'حورس' : 'Horus'}</span>
               <span
                 className="px-1.5 py-0.5 rounded text-[9px] font-bold"
-                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
+                style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 16%, transparent)', color: 'var(--brand-gold)' }}
               >
                 {lang === 'ar' ? 'كوتش الألعاب' : 'Coach'}
               </span>
@@ -1004,7 +1004,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{
               color: showHistory ? 'var(--brand-gold)' : 'var(--text-secondary)',
-              backgroundColor: showHistory ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
+              backgroundColor: showHistory ? 'color-mix(in srgb, var(--brand-gold) 14%, transparent)' : 'transparent',
             }}
           >
             <History className="w-3.5 h-3.5" />
@@ -1047,9 +1047,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         {(
           [
             { id: 'all', ar: 'الكل', en: 'All', color: 'var(--brand-gold)' },
-            { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: '#10c5b5' },
-            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: '#c8aa6b' },
-            { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: '#9b1c28' },
+            { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: 'var(--game-wr)' },
+            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: 'var(--game-lol)' },
+            { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: 'var(--game-val)' },
           ] as const
         ).map((g) => {
           const active = game === g.id;
@@ -1095,7 +1095,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                 type="button"
                 onClick={startNewChat}
                 className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-extrabold cursor-pointer hover:opacity-85"
-                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
+                style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 16%, transparent)', color: 'var(--brand-gold)' }}
               >
                 <Plus className="w-3 h-3" />
                 <span>{lang === 'ar' ? 'جديد' : 'New'}</span>
@@ -1104,7 +1104,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
               {threads.length === 0 ? (
                 <div className="text-[11px] p-2 text-center" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'مفيش محادثات محفوظة لسه.' : 'No saved chats yet.'}
+                  {lang === 'ar' ? 'لا توجد محادثات محفوظة بعد.' : 'No saved chats yet.'}
                 </div>
               ) : (
                 threads.map((t) => {
@@ -1120,7 +1120,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                       }}
                       className="group px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors hover:bg-white/[0.06]"
                       style={{
-                        backgroundColor: active ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
+                        backgroundColor: active ? 'color-mix(in srgb, var(--brand-gold) 14%, transparent)' : 'transparent',
                         borderInlineStart: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
                       }}
                     >
@@ -1163,7 +1163,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
               {lang === 'ar'
-                ? 'أهلاً يا بطل! أنا حورس، هنا عشان أذاكر معاك أي بطل، بيلد، آيتم، تريكة، أو خطة لعب. اسألني في أي حاجة!'
+                ? 'أهلاً بك! أنا حورس، هنا لمساعدتك في مراجعة أي بطل أو بيلد أو أداة أو خدعة أو خطة لعب. اسألني عن أي شيء!'
                 : 'Hey! I’m Horus, your mini esports study buddy. Ask me about any champion, build, item, trick, or matchup!'}
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -1299,7 +1299,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           placeholder={
             recording
               ? lang === 'ar'
-                ? 'بيسمعك حورس... اضغط المايك للإيقاف'
+                ? 'حورس يستمع إليك... اضغط على المايك للإيقاف'
                 : 'Listening... tap mic to stop'
               : transcribing
               ? lang === 'ar'

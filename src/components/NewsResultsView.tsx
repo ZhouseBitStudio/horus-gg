@@ -38,13 +38,15 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
 
   return (
     <div className="page-wrap py-8 sm:py-10 space-y-8" dir={rtl ? 'rtl' : 'ltr'}>
-      <a href="/esports/tournaments/all" className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
-        <BackIcon className="h-4 w-4" />{rtl ? 'البطولات' : 'Tournaments'}
-      </a>
-      <header className="riot-panel p-5 sm:p-7">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--amber-text)]">HORUS GG • ESPORTS</p>
-        <h1 className="mt-2">{rtl ? 'أخبار ونتائج البطولات' : 'Esports News & Results'}</h1>
-        <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{rtl ? 'نتائج موثقة من بيانات البطولات، مرتبة حسب تاريخ المباراة.' : 'Tournament results from the published competition data, grouped by match date.'}</p>
+      <header className="page-head" style={{ paddingTop: 0 }}>
+        <div>
+          <a href="/esports/tournaments/all" className="arrow-link">
+            <BackIcon className="h-4 w-4" />{rtl ? 'البطولات' : 'Tournaments'}
+          </a>
+          <div className="ed-kicker mt-6">HORUS GG — {rtl ? 'الإيسبورتس' : 'ESPORTS'}</div>
+          <h1 className="page-head__title">{rtl ? 'أخبار ونتائج البطولات' : 'Esports News & Results'}</h1>
+          <p className="page-head__deck">{rtl ? 'نتائج موثقة من بيانات البطولات، مرتبة حسب تاريخ المباراة.' : 'Tournament results from the published competition data, grouped by match date.'}</p>
+        </div>
       </header>
       {Object.entries(grouped).map(([date, items]) => (
         <section key={date} className="space-y-3">
@@ -54,11 +56,11 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {items.map((item) => (
-              <a key={item.id} href={item.href} className="riot-panel block p-4 transition-colors hover:border-[var(--amber-text)]">
-                <div className="flex items-center gap-2 text-xs font-bold text-[var(--amber-text)]"><Trophy className="h-4 w-4" />{item.title}</div>
-                <p className="mt-3 text-base font-black" dir="auto">{item.result}</p>
+              <a key={item.id} href={item.href} className="ed-card block p-4">
+                <div className="flex items-center gap-2 text-xs font-bold" style={{ color: 'var(--brand-gold)' }}><Trophy className="h-4 w-4" />{item.title}</div>
+                <p className="mt-3 text-base font-bold" dir="auto">{item.result}</p>
                 <p className="mt-2 line-clamp-3 text-sm leading-6" style={{ color: 'var(--text-secondary)' }} dir="auto">{item.note}</p>
-                <span className="mt-3 inline-flex min-h-9 items-center text-xs font-extrabold text-[var(--amber-text)]">{rtl ? 'تفاصيل البطولة' : 'Tournament details'} <BackIcon className="ms-1 h-3.5 w-3.5" /></span>
+                <span className="mt-3 inline-flex min-h-9 items-center text-xs font-bold" style={{ color: 'var(--brand-gold)' }}>{rtl ? 'تفاصيل البطولة' : 'Tournament details'} <BackIcon className="ms-1 h-3.5 w-3.5" /></span>
               </a>
             ))}
           </div>

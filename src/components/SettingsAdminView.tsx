@@ -9,7 +9,6 @@ import {
   Moon,
   Plus,
   RotateCcw,
-  Settings,
   Shield,
   Sun,
   Trash2,
@@ -110,15 +109,13 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
 
   return (
     <div className="page-wrap py-6 sm:py-8 space-y-6 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between gap-3 pb-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--brand-gold)' }}>
-            <Settings className="w-5 h-5" />
-          </div>
+      <div className="page-head">
+        <div className="page-head__row">
           <div>
-            <h1 className="text-lg sm:text-xl font-black">{isAr ? 'الإعدادات والتحكم' : 'Settings & Control Panel'}</h1>
-            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              {isAr ? 'تخصيص الموقع، الحساب، الإشعارات، وأيقونة حورس' : 'Customize site, account, alerts, and Horus AI'}
+            <div className="ed-kicker">{isAr ? 'لوحة التحكم' : 'Control Panel'}</div>
+            <h1 className="page-head__title">{isAr ? 'الإعدادات والتحكم' : 'Settings & Control Panel'}</h1>
+            <p className="page-head__deck">
+              {isAr ? 'إدارة الحساب، اللغة والمظهر، الإشعارات، وأدوات الإدارة.' : 'Manage your account, language & theme, alerts, and admin tools.'}
             </p>
           </div>
         </div>
@@ -127,14 +124,14 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
       {/* General Settings Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Account Card */}
-        <div className="p-4 sm:p-5 rounded-2xl border space-y-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+        <div className="p-4 sm:p-5 rounded-[8px] border space-y-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-black">
               <User className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
               <span>{isAr ? 'الحساب' : 'Account'}</span>
             </div>
             {isAdmin && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400">
+              <span className="px-2 py-0.5 rounded-[3px] text-[10px] font-extrabold" style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 16%, transparent)', color: 'var(--brand-gold)' }}>
                 ADMIN
               </span>
             )}
@@ -167,7 +164,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
           ) : (
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {isAr ? 'سجل دخول عشان تحفظ بياناتك بين أجهزتك' : 'Sign in to keep your data across devices'}
+                {isAr ? 'سجّل الدخول لحفظ بياناتك بين أجهزتك' : 'Sign in to keep your data across devices'}
               </p>
               <button
                 type="button"
@@ -182,13 +179,13 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
         </div>
 
         {/* Language & Theme */}
-        <div className="p-4 sm:p-5 rounded-2xl border space-y-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+        <div className="p-4 sm:p-5 rounded-[8px] border space-y-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
           <div className="text-sm font-black">{isAr ? 'اللغة والمظهر' : 'Language & Theme'}</div>
           <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={onToggleLang}
-              className="p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-white/5"
+              className="p-3 rounded-[6px] border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-white/5"
               style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
             >
               <Globe className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
@@ -197,21 +194,21 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-white/5"
+              className="p-3 rounded-[6px] border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-white/5"
               style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-400" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} /> : <Moon className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />}
               <span>{theme === 'dark' ? (isAr ? 'الوضع النهاري' : 'Light Mode') : (isAr ? 'الوضع الليلي' : 'Dark Mode')}</span>
             </button>
           </div>
         </div>
 
         {/* Floating Horus Icon */}
-        <div className="p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+        <div className="p-4 sm:p-5 rounded-[8px] border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
           <div>
-            <div className="text-sm font-black">{isAr ? 'أيقونة حورس AI العائمة' : 'Floating Horus AI Icon'}</div>
+            <div className="text-sm font-black">{isAr ? 'زر المدرب العائم' : 'Coach Shortcut'}</div>
             <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-              {isAr ? 'إظهار/إخفاء الأيقونة أو إرجاعها لمكانها الافتراضي' : 'Show/hide or reset floating icon position'}
+              {isAr ? 'تفضيل إظهار زر المدرب وإعادة ضبط موضعه' : 'Show or hide the coach shortcut and reset its position'}
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -252,12 +249,12 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
         </div>
 
         {/* Live Notifications */}
-        <div className="p-4 sm:p-5 rounded-2xl border space-y-2" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+        <div className="p-4 sm:p-5 rounded-[8px] border space-y-2" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
           <div className="flex items-center justify-between gap-3">
             <div>
               <div className="text-sm font-black">{isAr ? 'إشعارات البث المباشر' : 'Live Stream Alerts'}</div>
               <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-                {isAr ? 'تنبيهك على الجهاز أول ما ستريمر مفضل يطلع لايف' : 'Notify on device when favorite streamers go live'}
+                {isAr ? 'تنبيهك على جهازك عند بدء بث صانع محتوى مفضل لديك' : 'Notify on device when favorite streamers go live'}
               </div>
             </div>
             <button
@@ -293,13 +290,13 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               <span>{notifyOn ? (isAr ? 'مفعلة' : 'On') : (isAr ? 'مقفولة' : 'Off')}</span>
             </button>
           </div>
-          {notifyMsg && <p className="text-xs text-amber-400">{notifyMsg}</p>}
+          {notifyMsg && <p className="text-xs" style={{ color: 'var(--brand-gold)' }}>{notifyMsg}</p>}
         </div>
       </div>
 
       {/* ADMIN-ONLY CONTROL PANEL (Strictly hidden unless isAdmin === true, collapsed by default) */}
       {isAdmin && (
-        <div className="p-5 sm:p-6 rounded-2xl border space-y-5" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'rgba(205, 174, 110, 0.45)' }}>
+        <div className="p-5 sm:p-6 rounded-[8px] border space-y-5" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'color-mix(in srgb, var(--brand-gold) 45%, transparent)' }}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
@@ -310,7 +307,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               <div>
                 <h2 className="text-base font-black">{isAr ? 'لوحة تحكم الأدمن' : 'Admin Control Panel'}</h2>
                 <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  {isAr ? 'إدارة الحسابات والحظر، وإضافة ستريمرز للموقع' : 'Manage users/bans and publish streamers'}
+                  {isAr ? 'إدارة الحسابات والحظر وإضافة صناع المحتوى' : 'Manage users/bans and publish streamers'}
                 </p>
               </div>
             </button>
@@ -328,8 +325,8 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
             <>
               <div className="flex items-center gap-2 pt-3 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
                 {([
-                  { id: 'users' as const, label: isAr ? 'المستخدمين والحظر' : 'Users & Bans', icon: <Users className="w-3.5 h-3.5" /> },
-                  { id: 'creators' as const, label: isAr ? 'إضافة ستريمر' : 'Add Streamer', icon: <Plus className="w-3.5 h-3.5" /> },
+                  { id: 'users' as const, label: isAr ? 'المستخدمون والحظر' : 'Users & Bans', icon: <Users className="w-3.5 h-3.5" /> },
+                  { id: 'creators' as const, label: isAr ? 'إضافة صانع محتوى' : 'Add Streamer', icon: <Plus className="w-3.5 h-3.5" /> },
                 ]).map((t) => (
                   <button
                     key={t.id}
@@ -348,7 +345,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               </div>
 
           {adminMsg && (
-            <div className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 flex items-center gap-2">
+            <div className="px-3.5 py-2.5 rounded-[6px] text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 flex items-center gap-2">
               <Check className="w-4 h-4 shrink-0" />
               <span>{adminMsg}</span>
             </div>
@@ -382,7 +379,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   aria-label={isAr ? 'الإيميل المراد حظره' : 'Email to ban'}
                   placeholder={isAr ? 'اكتب الإيميل لحظره...' : 'Email to ban...'}
                   dir="ltr"
-                  className="flex-1 px-3 py-2.5 rounded-xl border text-xs outline-none"
+                  className="flex-1 px-3 py-2.5 rounded-[6px] border text-xs outline-none"
                   style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                 />
                 <input
@@ -391,13 +388,13 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   onChange={(e) => setBanReasonInput(e.target.value)}
                   aria-label={isAr ? 'سبب الحظر' : 'Ban reason'}
                   placeholder={isAr ? 'السبب (اختياري)' : 'Reason (optional)'}
-                  className="sm:w-48 px-3 py-2.5 rounded-xl border text-xs outline-none"
+                  className="sm:w-48 px-3 py-2.5 rounded-[6px] border text-xs outline-none"
                   style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                 />
                 <button
                   type="submit"
                   disabled={adminBusy}
-                  className="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-red-500 text-white hover:bg-red-600 cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  className="px-4 py-2.5 rounded-[6px] text-xs font-extrabold bg-red-500 text-white hover:bg-red-600 cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                   <Ban className="w-3.5 h-3.5" />
                   <span>{isAr ? 'حظر الإيميل' : 'Ban Email'}</span>
@@ -405,8 +402,8 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
               </form>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-xl border space-y-2" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
-                  <div className="text-xs font-black">{isAr ? `المسجلين (${adminData?.users.length ?? 0})` : `Registered Users (${adminData?.users.length ?? 0})`}</div>
+                <div className="p-3.5 rounded-[6px] border space-y-2" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
+                  <div className="text-xs font-black">{isAr ? `المسجلون (${adminData?.users.length ?? 0})` : `Registered Users (${adminData?.users.length ?? 0})`}</div>
                   <div className="max-h-56 overflow-y-auto space-y-1.5">
                     {(adminData?.users || []).map((u) => (
                       <div key={u.id} className="flex items-center justify-between gap-2 p-2 rounded-lg text-xs" style={{ backgroundColor: 'var(--bg-surface)' }}>
@@ -430,12 +427,12 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl border space-y-2" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
-                  <div className="text-xs font-black">{isAr ? `المحظورين (${adminData?.banned.length ?? 0})` : `Banned Emails (${adminData?.banned.length ?? 0})`}</div>
+                <div className="p-3.5 rounded-[6px] border space-y-2" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
+                  <div className="text-xs font-black">{isAr ? `المحظورون (${adminData?.banned.length ?? 0})` : `Banned Emails (${adminData?.banned.length ?? 0})`}</div>
                   <div className="max-h-56 overflow-y-auto space-y-1.5">
                     {(adminData?.banned || []).length === 0 ? (
                       <div className="text-xs py-4 text-center" style={{ color: 'var(--text-secondary)' }}>
-                        {isAr ? 'مفيش إيميلات محظورة' : 'No banned emails'}
+                        {isAr ? 'لا توجد إيميلات محظورة' : 'No banned emails'}
                       </div>
                     ) : (
                       (adminData?.banned || []).map((b) => (
@@ -491,7 +488,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   const res = await adminSaveCreator(creator);
                   setAdminBusy(false);
                   if (res.ok) {
-                    setAdminMsg(isAr ? `تمت إضافة ${cName} للموقع بنجاح!` : `Added ${cName}!`);
+                    setAdminMsg(isAr ? `تمت إضافة ${cName} إلى الموقع بنجاح.` : `Added ${cName}!`);
                     setCName(''); setCNameAr(''); setCAvatar(''); setCTwitch(''); setCKick(''); setCYoutube(''); setCTiktok(''); setCFacebook(''); setCBio('');
                     void loadAdmin();
                     onOverridesChanged?.();
@@ -500,24 +497,24 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   }
                 }}
               >
-                <input required value={cName} onChange={(e) => setCName(e.target.value)} placeholder={isAr ? 'الاسم بالإنجليزي *' : 'Name (EN) *'} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cNameAr} onChange={(e) => setCNameAr(e.target.value)} placeholder={isAr ? 'الاسم بالعربي' : 'Name (AR)'} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <select value={cGame} onChange={(e) => setCGame(e.target.value as 'wild-rift' | 'lol-pc' | 'valorant')} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
+                <input required value={cName} onChange={(e) => setCName(e.target.value)} placeholder={isAr ? 'الاسم بالإنجليزي *' : 'Name (EN) *'} className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cNameAr} onChange={(e) => setCNameAr(e.target.value)} placeholder={isAr ? 'الاسم بالعربي' : 'Name (AR)'} className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <select value={cGame} onChange={(e) => setCGame(e.target.value as 'wild-rift' | 'lol-pc' | 'valorant')} className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
                   <option value="wild-rift">Wild Rift</option>
                   <option value="lol-pc">LoL PC</option>
                   <option value="valorant">VALORANT</option>
                 </select>
-                <input value={cRole} onChange={(e) => setCRole(e.target.value)} placeholder={isAr ? 'الدور (مثال: Jungler / Streamer)' : 'Role'} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cCountry} onChange={(e) => setCCountry(e.target.value)} placeholder={isAr ? 'الدولة (مثال: EG)' : 'Country'} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cAvatar} onChange={(e) => setCAvatar(e.target.value)} placeholder={isAr ? 'رابط الصورة (Avatar URL)' : 'Avatar URL'} dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cTwitch} onChange={(e) => setCTwitch(e.target.value)} placeholder="Twitch URL" dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cKick} onChange={(e) => setCKick(e.target.value)} placeholder="Kick URL" dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cYoutube} onChange={(e) => setCYoutube(e.target.value)} placeholder="YouTube URL" dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cTiktok} onChange={(e) => setCTiktok(e.target.value)} placeholder="TikTok URL" dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cFacebook} onChange={(e) => setCFacebook(e.target.value)} placeholder="Facebook URL" dir="ltr" className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <input value={cBio} onChange={(e) => setCBio(e.target.value)} placeholder={isAr ? 'نبذة مختصرة' : 'Short bio'} className="px-3 py-2 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
-                <button type="submit" disabled={adminBusy} className="sm:col-span-2 lg:col-span-3 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer" style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}>
-                  {isAr ? 'إضافة الستريمر للموقع' : 'Publish Streamer to Site'}
+                <input value={cRole} onChange={(e) => setCRole(e.target.value)} placeholder={isAr ? 'الدور (مثال: Jungler / Streamer)' : 'Role'} className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cCountry} onChange={(e) => setCCountry(e.target.value)} placeholder={isAr ? 'الدولة (مثال: EG)' : 'Country'} className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cAvatar} onChange={(e) => setCAvatar(e.target.value)} placeholder={isAr ? 'رابط الصورة (Avatar URL)' : 'Avatar URL'} dir="ltr" className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cTwitch} onChange={(e) => setCTwitch(e.target.value)} placeholder="Twitch URL" dir="ltr" className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cKick} onChange={(e) => setCKick(e.target.value)} placeholder="Kick URL" dir="ltr" className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cYoutube} onChange={(e) => setCYoutube(e.target.value)} placeholder="YouTube URL" dir="ltr" className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cTiktok} onChange={(e) => setCTiktok(e.target.value)} placeholder="TikTok URL" dir="ltr" className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cFacebook} onChange={(e) => setCFacebook(e.target.value)} placeholder="Facebook URL" dir="ltr" className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <input value={cBio} onChange={(e) => setCBio(e.target.value)} placeholder={isAr ? 'نبذة مختصرة' : 'Short bio'} className="px-3 py-2 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
+                <button type="submit" disabled={adminBusy} className="sm:col-span-2 lg:col-span-3 py-2.5 rounded-[6px] text-xs font-extrabold cursor-pointer" style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}>
+                  {isAr ? 'إضافة صانع المحتوى إلى الموقع' : 'Publish Streamer to Site'}
                 </button>
               </form>
 
@@ -525,7 +522,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                 {(adminData?.creators || []).map((c) => {
                   const id = String(c.id || '');
                   return (
-                    <div key={id} className="flex items-center justify-between p-2.5 rounded-xl border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
+                    <div key={id} className="flex items-center justify-between p-2.5 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
                       <span className="font-bold">{String(c.name || id)} ({String(c.game || '')})</span>
                       <button
                         type="button"

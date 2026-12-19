@@ -291,7 +291,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
               {lang !== 'en' ? 'مجموع الجوائز' : 'Prize pool'}
               {!prizeIsLive && <span> ({lang !== 'en' ? 'موثّق' : 'curated'})</span>}
             </div>
-            <div className="text-xs font-black text-amber-400 mt-0.5">
+            <div className="text-xs font-black text-[var(--brand-gold)] mt-0.5">
               <bdi dir="ltr">{prize}</bdi>
             </div>
           </div>

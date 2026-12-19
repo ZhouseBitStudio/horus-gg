@@ -135,7 +135,7 @@ const RELEASE_STATUS_META: Record<string, { ar: string; en: string; className: s
   NEW: { ar: 'جديد', en: 'NEW', className: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25' },
   BUFF: { ar: 'تعزيز', en: 'BUFF', className: 'bg-sky-500/15 text-sky-300 border-sky-400/25' },
   NERF: { ar: 'تضعيف', en: 'NERF', className: 'bg-rose-500/15 text-rose-300 border-rose-400/25' },
-  ADJUST: { ar: 'تعديل', en: 'ADJUST', className: 'bg-amber-500/15 text-amber-300 border-amber-400/25' },
+  ADJUST: { ar: 'تعديل', en: 'ADJUST', className: 'bg-[color-mix(in_srgb,var(--brand-gold)_15%,transparent)] text-[var(--brand-gold)] border-[color-mix(in_srgb,var(--brand-gold)_25%,transparent)]' },
 };
 
 function safeDecodeSegment(value: string): string {
@@ -401,56 +401,49 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   return (
     <div className="page-wrap py-8 sm:py-10 page-stack">
       {/* Header */}
-      <div className="flex flex-col gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="font-black">
+      <div className="page-head">
+        <div className="page-head__row">
+          <div>
+            <div className="ed-kicker" style={{ color: 'var(--game-val-text)' }}>
+              {lang !== 'en' ? 'دليل فالورانت' : 'VALORANT codex'}
+            </div>
+            <h1 className="page-head__title">
               {lang !== 'en'
                 ? 'فالورانت — العملاء، الأسلحة، الخرائط، ومؤشرات التصويب'
                 : 'Valorant — Agents, Weapons, Maps & Crosshairs'}
             </h1>
-          </div>
-          <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en'
-              ? 'العملاء، القدرات، الأسلحة، الخرائط، وإعدادات التصويب.'
-              : 'Agents, abilities, weapons, maps, and pro crosshair setups.'}
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5 mt-3 text-xs font-extrabold">
-            <button
-              type="button"
-              onClick={() => {
-                navigateRoute('/esports/tournaments/valorant');
-              }}
-              className="horus-btn-chamfer inline-flex items-center gap-1.5 px-3.5 py-2 cursor-pointer"
-              style={{
-                backgroundColor: 'rgba(255, 70, 85, 0.14)',
-                color: 'var(--game-val-text)',
-                border: '1px solid rgba(255, 70, 85, 0.38)',
-              }}
-            >
-              <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
-              <span>{lang !== 'en' ? 'بطولات وفرق VALORANT' : 'VALORANT Esports'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                navigateRoute('/streamers/valorant');
-              }}
-              className="horus-btn-angled inline-flex items-center gap-1.5 px-3.5 py-2 cursor-pointer border"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <HorusCreatorsIcon className="w-4 h-4 shrink-0" />
-              <span>{lang !== 'en' ? 'صناع محتوى VALORANT' : 'VALORANT Creators'}</span>
-            </button>
+            <p className="page-head__deck">
+              {lang !== 'en'
+                ? 'أدلة العملاء والقدرات، الأسلحة، الخرائط، وخطوط القدرات وإعدادات تصويب المحترفين.'
+                : 'Agent and ability guides, weapons, maps, lineups and pro crosshair setups.'}
+            </p>
+            <div className="page-head__actions mt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  navigateRoute('/esports/tournaments/valorant');
+                }}
+                className="btn-outline min-h-[38px] px-3"
+              >
+                <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
+                <span>{lang !== 'en' ? 'بطولات وفرق VALORANT' : 'VALORANT Esports'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  navigateRoute('/streamers/valorant');
+                }}
+                className="btn-outline min-h-[38px] px-3"
+              >
+                <HorusCreatorsIcon className="w-4 h-4 shrink-0" />
+                <span>{lang !== 'en' ? 'صنّاع محتوى VALORANT' : 'VALORANT Creators'}</span>
+              </button>
+            </div>
           </div>
         </div>
 
         <DragScrollRow
-          className="flex items-center gap-4 sm:gap-5 border-b w-full"
+          className="flex items-center gap-5 w-full border-b"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           {[
@@ -473,11 +466,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                   setSubTab(tab.id as typeof subTab);
                   navigateRoute(`/valorant/${tab.id}`);
                 }}
-                className="pb-2.5 text-xs font-extrabold tracking-wide flex items-center gap-1.5 whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
-                style={{
-                  borderColor: active ? 'var(--game-val-text)' : 'transparent',
-                  color: active ? 'var(--game-val-text)' : 'var(--text-secondary)',
-                }}
+                className="ed-tab gap-1.5 whitespace-nowrap"
+                aria-pressed={active}
               >
                 {tab.icon}
                 <span>{lang !== 'en' ? tab.ar : tab.en}</span>
@@ -500,20 +490,20 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             />
           ) : agentRouteSlug && !loadingAgents && allAgents.length > 0 ? (
             <div
-              className="py-16 px-4 rounded-2xl border border-dashed flex flex-col items-center justify-center gap-3 text-center"
-              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+              className="py-16 px-4 border flex flex-col items-center justify-center gap-3 text-center"
+              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', borderRadius: 'var(--r-lg)' }}
             >
               <Search className="w-7 h-7" style={{ color: 'var(--text-secondary)' }} />
-              <div className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
-                {lang !== 'en' ? 'العميل مش موجود' : 'Agent not found'}
+              <div className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                {lang !== 'en' ? 'العميل غير موجود' : 'Agent not found'}
               </div>
               <p className="text-xs max-w-sm" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? 'الرابط قد يكون قديم أو الاسم غلط.' : 'The link may be old or the name is wrong.'}
+                {lang !== 'en' ? 'قد يكون الرابط قديماً أو أن الاسم غير صحيح.' : 'The link may be old or the name is wrong.'}
               </p>
               <button
                 type="button"
                 onClick={closeAgent}
-                className="mt-1 px-4 py-2 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+                className="btn-volt mt-1 min-h-[38px] px-4"
               >
                 {lang !== 'en' ? 'كل العملاء' : 'All agents'}
               </button>
@@ -1385,7 +1375,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                 </div>
                 <div className="p-3 rounded-xl bg-white/[0.03]">
                   <div className="text-slate-400">{isEn ? 'Eco' : 'إيكو'}</div>
-                  <div className="font-bold text-amber-300 mt-1">{matchedSetup.weaponLoadout.eco}</div>
+                  <div className="font-bold text-[var(--brand-gold)] mt-1">{matchedSetup.weaponLoadout.eco}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-white/[0.03]">
                   <div className="text-slate-400">{isEn ? 'Full Buy' : 'فُل باي'}</div>

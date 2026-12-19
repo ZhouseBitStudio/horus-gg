@@ -1062,69 +1062,87 @@ export function App() {
         )}
 
         {activeSection === 'not-found' && (
-          <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-5">
-            <div className="text-6xl font-display font-black text-[var(--amber-text)]">404</div>
-            <h1 className="font-black">
-              {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page Not Found'}
-            </h1>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {lang === 'ar'
-                ? 'العنوان ده مش موجود عندنا، يا إما اتكتب غلط يا إما الصفحة اتنقلت. تقدر ترجع للرئيسية أو تدوّر على أي بطل أو أداة أو بطولة من البحث.'
-                : 'This address does not exist. Either it was typed wrong or the page has moved. Head back home, or search for any champion, item or tournament.'}
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleSelectSection('home');
-                }}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
-              >
-                {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
-              </a>
-              <a
-                href="/esports/tournaments/all"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleSelectSection('esports');
-                }}
-                className="px-6 py-3 min-h-[44px] rounded-full font-extrabold text-sm inline-flex items-center justify-center"
-                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-              >
-                {lang === 'ar' ? 'تصفح البطولات' : 'Browse Tournaments'}
-              </a>
+          <div className="page-wrap max-w-[760px] py-16 sm:py-24">
+            <div className="page-head" style={{ borderBottom: 'none', paddingBottom: 0 }}>
+              <div className="ed-kicker">{lang === 'ar' ? 'خطأ 404' : 'Error 404'}</div>
+              <div className="flex items-start gap-5">
+                <div className="font-display font-black leading-none select-none" style={{ fontSize: 'clamp(3.5rem, 9vw, 6rem)', color: 'var(--brand-gold)' }} dir="ltr">
+                  404
+                </div>
+                <div className="min-w-0 pt-1">
+                  <h1 className="page-head__title" style={{ marginTop: 0 }}>
+                    {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page not found'}
+                  </h1>
+                  <p className="page-head__deck">
+                    {lang === 'ar'
+                      ? 'هذا العنوان غير مسجل لدينا؛ قد يكون مكتوباً بشكل غير صحيح أو أن الصفحة قد نُقلت. يمكنك العودة إلى الرئيسية أو البحث عن أي بطل أو أداة أو بطولة.'
+                      : 'This address is not on record. It may be mistyped, or the page has moved. Head back home, or search for any champion, item or tournament.'}
+                  </p>
+                </div>
+              </div>
+              <div className="page-head__actions pt-1">
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectSection('home');
+                  }}
+                  className="btn-volt"
+                >
+                  {lang === 'ar' ? 'العودة إلى الرئيسية' : 'Back to home'}
+                </a>
+                <a
+                  href="/esports/tournaments/all"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectSection('esports');
+                  }}
+                  className="btn-outline"
+                >
+                  {lang === 'ar' ? 'تصفح البطولات' : 'Browse tournaments'}
+                </a>
+              </div>
             </div>
           </div>
         )}
 
         {(activeSection === 'about' || activeSection === 'contact' || activeSection === 'privacy') && (
-          <div className="max-w-[820px] mx-auto px-4 sm:px-6 py-12 space-y-6">
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                handleSelectSection('home');
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold"
-              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-            >
-              {lang !== 'en' ? '← العودة للرئيسية' : '← Back to Home'}
-            </a>
-            <div className="riot-panel p-6 sm:p-8 space-y-4">
-              <h1 className="font-black">
-                {activeSection === 'about'
-                  ? lang !== 'en'
-                    ? 'عن منصة HORUS GG'
-                    : 'About HORUS GG'
-                  : activeSection === 'contact'
+          <div className="page-wrap max-w-[820px] py-10 sm:py-14">
+            <div className="page-head">
+              <div>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectSection('home');
+                  }}
+                  className="arrow-link"
+                >
+                  {lang !== 'en' ? '→ العودة إلى الرئيسية' : '← Back to home'}
+                </a>
+                <div className="ed-kicker mt-6">
+                  {activeSection === 'about'
+                    ? lang !== 'en' ? 'عن المنصة' : 'About'
+                    : activeSection === 'contact'
+                      ? lang !== 'en' ? 'تواصل' : 'Contact'
+                      : lang !== 'en' ? 'قانوني' : 'Legal'}
+                </div>
+                <h1 className="page-head__title">
+                  {activeSection === 'about'
                     ? lang !== 'en'
-                      ? 'تواصل معنا'
-                      : 'Contact Us'
-                    : lang !== 'en'
-                      ? 'سياسة الخصوصية'
-                      : 'Privacy Policy'}
-              </h1>
+                      ? 'عن منصة HORUS GG'
+                      : 'About HORUS GG'
+                    : activeSection === 'contact'
+                      ? lang !== 'en'
+                        ? 'تواصل معنا'
+                        : 'Contact us'
+                      : lang !== 'en'
+                        ? 'سياسة الخصوصية'
+                        : 'Privacy policy'}
+                </h1>
+              </div>
+            </div>
+            <div className="pt-6 sm:pt-8 space-y-4 max-w-[68ch]">
               {activeSection === 'about' && (
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
@@ -1143,7 +1161,7 @@ export function App() {
                     href="https://wa.me/201005130715"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] text-[#0b0e14] font-extrabold text-sm"
+                    className="btn-volt self-start"
                   >
                     {lang !== 'en' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
                   </a>
@@ -1193,52 +1211,53 @@ export function App() {
         {activeSection === 'items' && (
           <div className="page-wrap py-8 sm:py-10 page-stack">
             {!itemSlug && (
-              <div
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b"
-                style={{ borderColor: 'var(--border-subtle)' }}
-              >
-                <div>
-                  <h1 className="text-2xl sm:text-3xl font-black">
-                    {lang !== 'en' ? 'الأدوات' : 'Items'}
-                  </h1>
-                  <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en'
-                      ? 'اختر اللعبة واضغط على أي أداة لفتح صفحتها الخاصة ومعرفة خصائصها، بتعمل إيه، تنفع مع مين، ومكوناتها بالتفصيل.'
-                      : 'Choose a game and click any item to open its dedicated page with stats, passives, best champions, and components.'}
-                  </p>
-                </div>
-                <div
-                  className="flex items-center gap-1.5 p-1 rounded-full self-start"
-                  style={{ backgroundColor: 'var(--bg-surface)' }}
-                >
-                  <button
-                    onClick={() => {
-                      setItemsGame('wild-rift');
-                      setItemSlug(undefined);
-                      replaceRoute('/items/wild-rift');
-                    }}
-                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
-                    style={{
-                      backgroundColor: itemsGame === 'wild-rift' ? (theme === 'light' ? 'var(--game-wr)' : '#0284c7') : 'transparent',
-                      color: itemsGame === 'wild-rift' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
-                    }}
-                  >
-                    Wild Rift
-                  </button>
-                  <button
-                    onClick={() => {
-                      setItemsGame('lol-pc');
-                      setItemSlug(undefined);
-                      replaceRoute('/items/lol-pc');
-                    }}
-                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
-                    style={{
-                      backgroundColor: itemsGame === 'lol-pc' ? (theme === 'light' ? 'var(--game-lol)' : '#8c661c') : 'transparent',
-                      color: itemsGame === 'lol-pc' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
-                    }}
-                  >
-                    LoL PC
-                  </button>
+              <div className="page-head">
+                <div className="page-head__row">
+                  <div>
+                    <div className="ed-kicker">{lang !== 'en' ? 'الموسوعة' : 'Codex'}</div>
+                    <h1 className="page-head__title">
+                      {lang !== 'en' ? 'الأدوات' : 'Items'}
+                    </h1>
+                    <p className="page-head__deck">
+                      {lang !== 'en'
+                        ? 'اختر اللعبة ثم اضغط على أي أداة لفتح صفحتها الخاصة: الخصائص، التأثيرات، أفضل الأبطال، والمكوّنات بالتفصيل.'
+                        : 'Choose a game, then open any item for its dedicated page with stats, passives, best champions and components.'}
+                    </p>
+                  </div>
+                  <div className="page-head__actions">
+                    <div className="flex items-center border" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-sm)' }}>
+                      <button
+                        onClick={() => {
+                          setItemsGame('wild-rift');
+                          setItemSlug(undefined);
+                          replaceRoute('/items/wild-rift');
+                        }}
+                        className="px-4 min-h-[40px] text-xs font-bold cursor-pointer transition-colors"
+                        style={{
+                          backgroundColor: itemsGame === 'wild-rift' ? 'var(--brand-gold)' : 'transparent',
+                          color: itemsGame === 'wild-rift' ? 'var(--on-brand)' : 'var(--text-secondary)',
+                          borderRadius: 'var(--r-sm)',
+                        }}
+                      >
+                        Wild Rift
+                      </button>
+                      <button
+                        onClick={() => {
+                          setItemsGame('lol-pc');
+                          setItemSlug(undefined);
+                          replaceRoute('/items/lol-pc');
+                        }}
+                        className="px-4 min-h-[40px] text-xs font-bold cursor-pointer transition-colors"
+                        style={{
+                          backgroundColor: itemsGame === 'lol-pc' ? 'var(--brand-gold)' : 'transparent',
+                          color: itemsGame === 'lol-pc' ? 'var(--on-brand)' : 'var(--text-secondary)',
+                          borderRadius: 'var(--r-sm)',
+                        }}
+                      >
+                        LoL PC
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -1440,7 +1459,7 @@ export function App() {
                 <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors">
                   {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
-                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#cdae6e] transition-colors">
+                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--brand-gold)] transition-colors">
                   {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
                 </a>
                 <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors">

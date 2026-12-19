@@ -25,21 +25,24 @@ export const LeagueStandingsView: React.FC<{ lang: Lang }> = ({ lang }) => {
 
   return (
     <main className="page-wrap py-8 sm:py-10 space-y-6" dir={rtl ? 'rtl' : 'ltr'}>
-      <header className="riot-panel p-5 sm:p-7">
-        <div className="flex items-center gap-3 text-[var(--amber-text)]"><BarChart3 className="h-5 w-5" /><span className="text-xs font-extrabold tracking-widest">LEAGUE TABLES</span></div>
-        <h1 className="mt-3">{rtl ? 'ترتيب الدوريات' : 'League Standings'}</h1>
-        <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{rtl ? 'الترتيب والنتائج من بيانات البطولة المنشورة.' : 'Standings and results from the published tournament feed.'}</p>
+      <header className="page-head" style={{ paddingTop: 0 }}>
+        <div className="ed-kicker">
+          <BarChart3 className="h-4 w-4" />
+          <span>{rtl ? 'جداول الدوريات' : 'League tables'}</span>
+        </div>
+        <h1 className="page-head__title">{rtl ? 'ترتيب الدوريات' : 'League Standings'}</h1>
+        <p className="page-head__deck">{rtl ? 'الترتيب والنتائج من بيانات البطولة المنشورة.' : 'Standings and results from the published tournament feed.'}</p>
       </header>
-      <nav className="flex gap-2 overflow-x-auto pb-1" aria-label={rtl ? 'اختيار الدوري' : 'Choose a league'}>
+      <nav className="flex gap-4 overflow-x-auto border-b" style={{ borderColor: 'var(--border-subtle)' }} aria-label={rtl ? 'اختيار الدوري' : 'Choose a league'}>
         {LEAGUES.map((item) => (
-          <button key={item.key} type="button" onClick={() => selectLeague(item.key)} aria-pressed={active === item.key} className="min-h-11 shrink-0 rounded-full border px-4 text-sm font-extrabold" style={{ borderColor: active === item.key ? 'var(--brand-gold)' : 'var(--border-subtle)', background: active === item.key ? 'rgba(205,174,110,.15)' : 'var(--bg-surface)', color: active === item.key ? 'var(--brand-gold)' : 'var(--text-secondary)' }}>
+          <button key={item.key} type="button" onClick={() => selectLeague(item.key)} aria-pressed={active === item.key} className="ed-tab shrink-0">
             {rtl ? item.ar : item.en}
           </button>
         ))}
       </nav>
-      <section className="riot-panel p-4 sm:p-6 space-y-4">
-        <h2 className="text-lg font-black">{rtl ? league.ar : league.en}</h2>
-        <TournamentLiveDetail descriptor={TOURNAMENT_API_MAP[league.id]} lang={lang} gameColor="#cdae6e" />
+      <section className="ui-panel space-y-4">
+        <h2>{rtl ? league.ar : league.en}</h2>
+        <TournamentLiveDetail descriptor={TOURNAMENT_API_MAP[league.id]} lang={lang} gameColor="var(--brand-gold)" />
       </section>
     </main>
   );

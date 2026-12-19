@@ -1176,7 +1176,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               lang={lang}
             >
               <span
-                className="relative inline-flex align-middle w-6 h-6 rounded-md overflow-hidden border transition-transform hover:scale-110 hover:border-[#cdae6e] cursor-help mx-1"
+                className="relative inline-flex align-middle w-6 h-6 rounded-md overflow-hidden border transition-transform hover:scale-110 hover:border-[var(--brand-gold)] cursor-help mx-1"
                 style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
               >
                 <img
@@ -1213,7 +1213,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               type="button"
               onClick={() => openTrickItem(itemHit.label)}
               aria-label={itemHit.label}
-              className="inline-flex align-middle w-6 h-6 rounded-md overflow-hidden border transition-transform hover:scale-110 hover:border-[#cdae6e] cursor-pointer mx-1"
+              className="inline-flex align-middle w-6 h-6 rounded-md overflow-hidden border transition-transform hover:scale-110 hover:border-[var(--brand-gold)] cursor-pointer mx-1"
               style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
             >
               {iconUrl && (
@@ -1248,7 +1248,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             type="button"
             onClick={() => openChampion(match, 'all')}
             aria-label={match.name}
-            className="inline-flex align-middle w-6 h-6 rounded-full overflow-hidden border transition-transform hover:scale-110 hover:border-[#cdae6e] cursor-pointer mx-1"
+            className="inline-flex align-middle w-6 h-6 rounded-full overflow-hidden border transition-transform hover:scale-110 hover:border-[var(--brand-gold)] cursor-pointer mx-1"
             style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}
           >
             <img
@@ -1398,7 +1398,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(6,8,13,0.45) 0%, rgba(6,8,13,0.78) 65%, var(--bg-base) 100%)',
+                'linear-gradient(180deg, rgba(6,8,13,0.5) 0%, rgba(6,8,13,0.82) 62%, #090c11 100%)',
             }}
           />
 
@@ -1406,7 +1406,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
           <div className="relative z-10 page-wrap pt-5 flex items-center justify-between gap-3">
             <button
               onClick={closeChampion}
-              className="px-4 py-2 rounded-full border border-white/15 bg-black/55 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-3.5 min-h-[40px] border border-white/20 bg-black/50 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              style={{ borderRadius: 'var(--r-sm)', backdropFilter: 'blur(4px)' }}
             >
               <BackIcon className="w-4 h-4" />
               <span>
@@ -3176,71 +3177,69 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
   return (
     <div className="page-wrap py-8 space-y-6">
       {/* Header + Sub-Nav */}
-      <div className="flex flex-col gap-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-black">
+      <div className="page-head">
+        <div className="page-head__row">
+          <div>
+            <div className="ed-kicker">
+              {game === 'wild-rift'
+                ? (lang !== 'en' ? 'دليل وايلد ريفت' : 'Wild Rift codex')
+                : (lang !== 'en' ? 'دليل ليج أوف ليجيندز' : 'League of Legends codex')}
+            </div>
+            <h1 className="page-head__title">
               {game === 'wild-rift'
                 ? lang !== 'en'
-                  ? 'وايلد ريفت — الأبطال، التجهيزات، والباتشات'
+                  ? 'وايلد ريفت — الأبطال، التجهيزات، والتحديثات'
                   : 'Wild Rift — Champions, Builds & Patches'
                 : lang !== 'en'
                 ? 'لول بي سي — كل الأبطال، القصة، والمهارات'
                 : 'League of Legends — All Champions & Lore'}
             </h1>
-          </div>
-          <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en'
-              ? `بيانات رسمية من Riot لـ ${filteredChampions.length} بطل`
-              : `Official Riot roster (${filteredChampions.length} champions)`}
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5 mt-3 text-xs sm:text-sm font-extrabold">
-            <button
-              type="button"
-              onClick={() => {
-                navigateRoute(`/esports/tournaments/${game}`);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md cursor-pointer transition-opacity hover:opacity-85"
-              style={{
-                backgroundColor: `${accent}1a`,
-                color: accentText,
-              }}
-            >
-              <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
-              <span>
-                {lang !== 'en'
-                  ? `بطولات وفرق ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'}`
-                  : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Esports`}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                navigateRoute(`/streamers/${game}`);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md cursor-pointer transition-colors hover:bg-white/[0.06]"
-              style={{
-                color: 'var(--text-primary)',
-              }}
-            >
-              <HorusCreatorsIcon className="w-4 h-4 shrink-0" />
-              <span>
-                {lang !== 'en'
-                  ? `صناع محتوى ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'}`
-                  : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Creators`}
-              </span>
-            </button>
+            <p className="page-head__deck">
+              {lang !== 'en'
+                ? `بيانات رسمية من Riot لـ ${filteredChampions.length} بطل، مع التجهيزات والأدوات والتعاويذ.`
+                : `Official Riot roster (${filteredChampions.length} champions) with builds, items and spells.`}
+            </p>
+            <div className="page-head__actions mt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  navigateRoute(`/esports/tournaments/${game}`);
+                }}
+                className="btn-outline min-h-[38px] px-3"
+              >
+                <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
+                <span>
+                  {lang !== 'en'
+                    ? `بطولات وفرق ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'}`
+                    : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Esports`}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  navigateRoute(`/streamers/${game}`);
+                }}
+                className="btn-outline min-h-[38px] px-3"
+              >
+                <HorusCreatorsIcon className="w-4 h-4 shrink-0" />
+                <span>
+                  {lang !== 'en'
+                    ? `صنّاع محتوى ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'}`
+                    : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Creators`}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <DragScrollRow className="flex items-center gap-4 sm:gap-5 border-b w-full" style={{ borderColor: 'var(--border-subtle)' }}>
+        <DragScrollRow className="flex items-center gap-5 w-full border-b" style={{ borderColor: 'var(--border-subtle)' }}>
           {[
             { id: 'all', ar: `الأبطال (${filteredChampions.length})`, en: `Champions (${filteredChampions.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'builds', ar: t3(lang, `التجهيزات (${curatedBuilds.length})`, `البيلدات (${curatedBuilds.length})`, `Meta (${curatedBuilds.length})`), en: `Meta (${curatedBuilds.length})`, icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'builds', ar: `التجهيزات (${curatedBuilds.length})`, en: `Meta (${curatedBuilds.length})`, icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'runes', ar: 'الرونز', en: 'Runes', icon: <Gem className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'items', ar: 'الأدوات', en: 'All Items', icon: <Package className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'spells', ar: 'التعاويذ', en: 'Spells', icon: <Zap className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'tricks', ar: t3(lang, `حيل ونصائح (${gameTricks.length})`, `تريكات ونصايح (${gameTricks.length})`, `Tricks (${gameTricks.length})`), en: `Tricks (${gameTricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'tricks', ar: `حيل ونصائح (${gameTricks.length})`, en: `Tricks (${gameTricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5 shrink-0" /> },
           ].map((tab) => {
             const active = subTab === tab.id;
@@ -3248,11 +3247,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setSubTab(tab.id as typeof subTab)}
-                className="pb-2.5 text-xs font-extrabold tracking-wide flex items-center gap-1.5 whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
-                style={{
-                  borderColor: active ? accent : 'transparent',
-                  color: active ? accentText : 'var(--text-secondary)',
-                }}
+                className="ed-tab gap-1.5 whitespace-nowrap"
+                aria-pressed={active}
               >
                 {tab.icon}
                 <span>{lang !== 'en' ? tab.ar : tab.en}</span>
@@ -3618,7 +3614,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               className="inline-flex items-center gap-1.5 rounded-lg border"
                               style={{
                                 padding: idx === 0 ? '6px 8px' : '4px 6px',
-                                borderColor: idx === 0 ? 'rgba(205,174,110,0.55)' : 'var(--border-subtle)',
+                                borderColor: idx === 0 ? 'color-mix(in srgb, var(--brand-gold) 55%, transparent)' : 'var(--border-subtle)',
                                 backgroundColor: 'var(--bg-surface)',
                               }}
                             >

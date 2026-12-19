@@ -818,8 +818,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={goBackPage}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer transition-colors hover:opacity-90"
-            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            className="arrow-link cursor-pointer"
           >
             <BackIcon className="w-4 h-4" />
             <span>{lang !== 'en' ? 'رجوع' : 'Back'}</span>
@@ -827,36 +826,37 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
           <button
             onClick={goAllItems}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors hover:opacity-90"
-            style={{ backgroundColor: 'var(--bg-muted)', color: accentText }}
+            className="arrow-link cursor-pointer"
           >
             <LayoutGrid className="w-3.5 h-3.5" />
             <span>
               {lang !== 'en'
                 ? game === 'wild-rift' ? 'كل أدوات وايلد ريفت' : 'كل أدوات لول بي سي'
-                : game === 'wild-rift' ? 'All Wild Rift Items' : 'All LoL PC Items'}
+                : game === 'wild-rift' ? 'All Wild Rift items' : 'All LoL PC items'}
             </span>
           </button>
         </div>
 
         {/* Dedicated Item Hero Card */}
         <div
-          className="riot-card p-5 sm:p-7 space-y-8"
+          className="ui-panel p-5 sm:p-7 space-y-8"
           style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
         >
           <div className="flex items-start gap-4 sm:gap-5 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
             {(selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)) && (
               <div
-                className="shrink-0 rounded-2xl p-1 border"
+                className="shrink-0 p-1 border"
                 style={{
                   borderColor: 'var(--brand-gold)',
                   backgroundColor: 'color-mix(in srgb, var(--brand-gold) 12%, transparent)',
+                  borderRadius: 'var(--r-md)',
                 }}
               >
                 <img loading="lazy" decoding="async"
                   src={selectedItem.iconUrl || getItemIcon(selectedItem.id, liveVersion)!}
                   alt={selectedItem.name}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl"
+                  className="w-16 h-16 sm:w-20 sm:h-20"
+                  style={{ borderRadius: 'var(--r-sm)' }}
                 />
               </div>
             )}
@@ -881,7 +881,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   <span>{selectedItem.gold}</span>
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-black leading-snug">
+              <h1 className="page-head__title" style={{ marginTop: 4 }}>
                 {lang !== 'en' && selectedItem.nameAr ? selectedItem.nameAr : selectedItem.name}
               </h1>
               {lang !== 'en' && selectedItem.nameAr && (
@@ -895,7 +895,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           {/* Stats: one row per stat, the value coloured like the in-game tooltip */}
           {selectedItem.stats.length > 0 && (
             <div className="space-y-3">
-              <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
+              <div className="rule-label">
                 {lang !== 'en' ? 'الخصائص' : 'Stats'}
               </div>
               <div className="ui-card overflow-hidden max-w-md">
@@ -932,15 +932,16 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
           {/* Prominent Pro Tip inside item details */}
           <div
-            className="p-4 sm:p-5 rounded-2xl border space-y-2.5"
+            className="p-4 sm:p-5 border space-y-2.5"
             style={{
               borderColor: 'color-mix(in srgb, var(--brand-gold) 45%, transparent)',
               backgroundColor: 'color-mix(in srgb, var(--brand-gold) 8%, var(--bg-muted))',
+              borderRadius: 'var(--r-md)',
             }}
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs sm:text-sm font-black" style={{ color: 'var(--brand-gold)' }}>
-                {lang !== 'en' ? 'تريكة الأداة — متى تشتريها؟' : 'Pro Tip — When & Why to Buy'}
+                {lang !== 'en' ? 'نصيحة — متى تشتريها ولماذا؟' : 'Pro tip — when & why to buy'}
               </span>
               <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
                 {lang !== 'en' ? rec.rolesAr : rec.rolesEn}
@@ -969,8 +970,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
           {/* What it does: one block per passive, so long items stay readable */}
           <div className="space-y-3">
-            <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
-              {lang !== 'en' ? 'بتعمل إيه الأداة دي؟' : 'Item Effect & Passive'}
+            <div className="rule-label">
+              {lang !== 'en' ? 'تأثير الأداة' : 'Item effect & passive'}
             </div>
             <div>
               <div className="space-y-4 max-w-[68ch]">
@@ -1328,8 +1329,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             onChange={(e) => setLocalItemSearch(e.target.value)}
             aria-label={lang !== 'en' ? 'ابحث عن أداة بالاسم' : 'Search items by name'}
             placeholder={lang !== 'en' ? 'ابحث عن أداة بالاسم...' : 'Search item by name...'}
-            className="w-full h-10 ps-10 pe-3 rounded-lg border text-[13px] outline-none transition-colors"
-            style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+            className="ed-input w-full h-10 ps-10 pe-3 text-[13px]"
+            style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)', minHeight: 40, height: 40 }}
           />
         </div>
 
@@ -1412,11 +1413,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 type="button"
                 onClick={() => setItemCatFilter(cat.id)}
                 aria-pressed={active}
-                className="pb-2 text-xs font-extrabold cursor-pointer whitespace-nowrap border-b-2 transition-colors hover:text-[var(--text-primary)]"
-                style={{
-                  borderColor: active ? accent : 'transparent',
-                  color: active ? accentText : 'var(--text-secondary)',
-                }}
+                className="ed-tab whitespace-nowrap"
               >
                 {lang !== 'en' ? cat.ar : cat.en}
               </button>

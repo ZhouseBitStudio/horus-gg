@@ -1528,8 +1528,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               navigateRoute(baseHash);
               requestAnimationFrame(() => window.scrollTo({ top: scrollBeforeProfileRef.current, behavior: 'instant' as ScrollBehavior }));
             }}
-            className="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            className="px-4 py-2.5 min-h-[44px] rounded-[3px] border text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors hover:border-[var(--brand-gold)]"
+            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', borderColor: 'var(--border-subtle)' }}
           >
             <BackIcon className="w-4 h-4" />
             <span>{mode === 'streamers' ? (lang !== 'en' ? 'العودة لصناع المحتوى' : 'Back to Creators') : (lang !== 'en' ? 'العودة للبطولات والفرق' : 'Back to Esports')}</span>
@@ -1546,10 +1546,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 // ignore
               }
             }}
-            className="px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            className="px-4 py-2.5 min-h-[44px] rounded-[3px] border text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors hover:border-[var(--brand-gold)]"
+            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', borderColor: 'var(--border-subtle)' }}
           >
-            {copiedProfileLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4 text-[var(--amber-text)]" />}
+            {copiedProfileLink ? <Check className="w-4 h-4 text-[var(--emerald-text)]" /> : <Share2 className="w-4 h-4 text-[var(--brand-gold)]" />}
             <span>{copiedProfileLink ? (lang !== 'en' ? 'تم نسخ الرابط!' : 'Link Copied!') : (lang !== 'en' ? 'مشاركة البروفايل' : 'Share Profile')}</span>
           </button>
         </div>
@@ -1560,6 +1560,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           style={{
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
+            borderTop: '3px solid var(--brand-gold)',
           }}
         >
           <div className="flex min-w-0 items-center gap-4 sm:gap-5">
@@ -1573,7 +1574,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             ) : (
               <div
                 className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center font-display font-black text-2xl sm:text-3xl shrink-0"
-                style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: '#f5b942', boxShadow: 'inset 0 0 0 1px rgba(245,158,11,0.28)' }}
+                style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 14%, transparent)', color: 'var(--brand-gold)', boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--brand-gold) 28%, transparent)' }}
               >
                 {activeProfile.name.slice(0, 2).toUpperCase()}
               </div>
@@ -1588,7 +1589,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   const historic = valorantTeamHistoric(activeProfile.name, gameFilter) || (gameFilter === 'lol-pc' ? historicLolTeam(activeProfile.name) : null);
                   if (!historic) return null;
                   return (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
+                    <span className="px-2.5 py-0.5 rounded-[3px] text-[11px] font-bold" style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}>
                       {lang !== 'en'
                         ? `فريق تاريخي${historic.disbandedOn ? ` · انحل ${historic.disbandedOn}` : ''}`
                         : `Historic team${historic.disbandedOn ? ` · disbanded ${historic.disbandedOn}` : ''}`}
@@ -1604,14 +1605,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 {activeProfile.games.map((g) => (
                   <span
                     key={g}
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
+                    className="px-2.5 py-0.5 rounded-[3px] text-[11px] font-bold"
                     style={{ backgroundColor: 'var(--bg-muted)' }}
                   >
                     {g === 'wild-rift' ? 'Wild Rift' : g === 'lol-pc' ? 'LoL PC' : 'Valorant'}
                   </span>
                 ))}
                 {activeProfile.kind !== 'creator' && teamTitleCount > 0 && (
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold" style={{ backgroundColor: 'rgba(245,158,11,0.14)', color: 'var(--brand-gold)' }}>
+                  <span className="px-2.5 py-1 rounded-[3px] text-[11px] font-extrabold" style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 14%, transparent)', color: 'var(--brand-gold)' }}>
                     {lang !== 'en' ? `${teamTitleCount} لقبًا موثقًا` : `${teamTitleCount} recorded titles`}
                   </span>
                 )}
@@ -1743,7 +1744,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${activeProfile.kind === 'creator' ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}
         >
           <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid color-mix(in srgb, var(--brand-gold) 50%, transparent)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en' ? 'الألعاب' : 'Games'}
             </div>
@@ -1752,7 +1753,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           {/* A team with no linked channel gets no tile: nothing where there is no data. */}
           {activeProfile.platforms.length > 0 && (
           <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid color-mix(in srgb, var(--brand-gold) 50%, transparent)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en' ? 'المنصات الرسمية' : 'Official Channels'}
             </div>
@@ -1760,7 +1761,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           </div>
           )}
           <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid color-mix(in srgb, var(--brand-gold) 50%, transparent)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en' ? 'الدولة / الإقليم' : 'Region'}
             </div>
@@ -1768,7 +1769,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           </div>
           {activeProfile.kind !== 'creator' && (
           <div className="rounded-2xl p-4 space-y-1.5"
-            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid rgba(245,158,11,0.5)' }}>
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015))', borderTop: '2px solid color-mix(in srgb, var(--brand-gold) 50%, transparent)' }}>
             <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en' ? 'ألقاب موثقة في هذه اللعبة' : 'Verified titles in this game'}
             </div>
@@ -1782,7 +1783,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         {/* Tournaments History */}
         {activeProfile.kind === 'creator' && activeProfile.tournaments.length > 0 ? (
           <section data-team-tab="tournaments" className="space-y-4">
-            <h2 className="text-base font-extrabold text-amber-400 flex items-center gap-2">
+            <h2 className="text-base font-extrabold text-[var(--brand-gold)] flex items-center gap-2">
               <Trophy className="w-4 h-4" />
               <span>{lang !== 'en' ? 'البطولات والإنجازات' : 'Tournaments & Achievements'}</span>
             </h2>
@@ -1791,7 +1792,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 <div key={t.id} className="py-4 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="font-extrabold text-base">{stripYearFromTitle(lang !== 'en' ? t.nameAr : t.nameEn)}</div>
-                    <span className="text-xs font-bold text-amber-400">
+                    <span className="text-xs font-bold text-[var(--brand-gold)]">
                       {lang !== 'en' ? `البطل: ${t.winner}` : `Winner: ${t.winner}`} • {t.year}
                     </span>
                   </div>
@@ -1852,7 +1853,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         {/* Trophy cabinet: only what this team won, nothing else. */}
         {activeProfile.kind !== 'creator' && teamWins.length > 0 && (
           <section data-team-tab="tournaments" className="space-y-4">
-            <h2 className="text-base font-extrabold text-amber-400 flex items-center gap-2">
+            <h2 className="text-base font-extrabold text-[var(--brand-gold)] flex items-center gap-2">
               <Trophy className="w-4 h-4" />
               <span>{lang !== 'en' ? 'خزانة الألقاب' : 'Trophy Cabinet'}</span>
             </h2>
@@ -1868,17 +1869,17 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   className="relative min-w-0 min-h-36 overflow-hidden rounded-2xl p-4 sm:p-5"
                   style={{
                     background:
-                      'linear-gradient(135deg, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.03) 58%, rgba(0,0,0,0) 100%), var(--bg-surface)',
-                    border: '1px solid rgba(245,158,11,0.32)',
+                      'linear-gradient(135deg, color-mix(in srgb, var(--brand-gold) 20%, transparent) 0%, color-mix(in srgb, var(--brand-gold) 3%, transparent) 58%, rgba(0,0,0,0) 100%), var(--bg-surface)',
+                    border: '1px solid color-mix(in srgb, var(--brand-gold) 32%, transparent)',
                   }}
                 >
                   <Trophy className="absolute -top-3 -end-3 w-20 h-20 pointer-events-none" style={{ color: 'var(--amber-text)', opacity: 0.12 }} />
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex min-h-7 items-center rounded-full px-2.5 text-[11px] font-black tabular-nums" style={{ color: 'var(--brand-gold)', backgroundColor: 'rgba(245,158,11,0.12)' }}>
+                    <span className="inline-flex min-h-7 items-center rounded-full px-2.5 text-[11px] font-black tabular-nums" style={{ color: 'var(--brand-gold)', backgroundColor: 'color-mix(in srgb, var(--brand-gold) 12%, transparent)' }}>
                       {t.year}
                     </span>
                     {tournamentTitleCountForTeam(t, activeProfile.name) > 1 && (
-                      <span className="shrink-0 text-[11px] font-bold text-amber-300">
+                      <span className="shrink-0 text-[11px] font-bold text-[var(--brand-gold)]">
                         {lang !== 'en'
                           ? `${tournamentTitleCountForTeam(t, activeProfile.name)} ألقاب`
                           : `${tournamentTitleCountForTeam(t, activeProfile.name)} titles`}
@@ -1915,99 +1916,100 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   return (
     <div className="page-wrap py-8 sm:py-10 space-y-8">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div className="space-y-1.5">
-          <h1>
-            {mode === 'streamers'
-              ? lang !== 'en'
-                ? 'صناع المحتوى'
-                : 'Content Creators'
-              : mainTab === 'teams'
+      <div className="page-head">
+        <div className="page-head__row">
+          <div>
+            <div className="ed-kicker">
+              {mode === 'streamers'
+                ? lang !== 'en' ? 'دليل الصنّاع' : 'Creator desk'
+                : lang !== 'en' ? 'الإيسبورتس' : 'Esports desk'}
+            </div>
+            <h1 className="page-head__title">
+              {mode === 'streamers'
                 ? lang !== 'en'
-                  ? 'الفرق والمنظمات'
-                  : 'Esports Teams'
-                : mainTab === 'matches'
+                  ? 'صناع المحتوى'
+                  : 'Content Creators'
+                : mainTab === 'teams'
                   ? lang !== 'en'
-                    ? 'المباريات'
-                    : 'Matches'
-                  : lang !== 'en'
-                    ? 'البطولات'
-                    : 'Tournaments'}
-          </h1>
-          <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
-            {mode === 'streamers'
-              ? lang !== 'en'
-                ? 'صناع المحتوى على YouTube و Twitch و Kick مفصولين حسب كل لعبة.'
-                : 'YouTube, Twitch, and Kick creators separated by game.'
-              : mainTab === 'teams'
+                    ? 'الفرق والمنظمات'
+                    : 'Esports Teams'
+                  : mainTab === 'matches'
+                    ? lang !== 'en'
+                      ? 'المباريات'
+                      : 'Matches'
+                    : lang !== 'en'
+                      ? 'البطولات'
+                      : 'Tournaments'}
+            </h1>
+            <p className="page-head__deck">
+              {mode === 'streamers'
                 ? lang !== 'en'
-                  ? 'دليل الفرق والمنظمات الاحترافية حسب اللعبة.'
-                  : 'Directory of professional esports teams and organizations.'
-                : mainTab === 'matches'
+                  ? 'صنّاع المحتوى على YouTube وTwitch وKick، مصنّفون حسب اللعبة.'
+                  : 'YouTube, Twitch and Kick creators, grouped by game.'
+                : mainTab === 'teams'
                   ? lang !== 'en'
-                    ? 'المباريات المباشرة والقادمة والنتائج السابقة لكل لعبة.'
-                    : 'Live, upcoming, and past matches per game.'
-                  : lang !== 'en'
-                    ? 'البطولات العالمية والإقليمية مع سجل الإصدارات والنتائج الموثقة.'
-                    : 'Global and regional tournaments with verified edition timelines.'}
-          </p>
-        </div>
-
-        {/* Main Switcher (Esports only: Tournaments vs Teams vs Matches — No combined counter!) */}
-        {mode === 'esports' && (
-          <div className="flex flex-wrap items-center gap-4 border-b self-start" style={{ borderColor: 'var(--border-subtle)' }}>
-            <a
-              href={`/esports/tournaments/${gameFilter}`}
-              onClick={(e) => {
-                e.preventDefault();
-                setMainTab('tournaments');
-              }}
-              className="pb-2 min-h-[40px] text-xs font-extrabold flex items-center gap-2 cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
-              style={{
-                borderColor: mainTab === 'tournaments' ? 'var(--brand-gold)' : 'transparent',
-                color: mainTab === 'tournaments' ? 'var(--brand-gold)' : 'var(--text-secondary)',
-              }}
-            >
-              <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
-              <span>{lang !== 'en' ? 'البطولات' : 'Tournaments'}</span>
-            </a>
-            <a
-              href={`/esports/teams/${gameFilter}`}
-              onClick={(e) => {
-                e.preventDefault();
-                setMainTab('teams');
-              }}
-              className="pb-2 min-h-[40px] text-xs font-extrabold flex items-center gap-2 cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
-              style={{
-                borderColor: mainTab === 'teams' ? 'var(--brand-gold)' : 'transparent',
-                color: mainTab === 'teams' ? 'var(--brand-gold)' : 'var(--text-secondary)',
-              }}
-            >
-              <HorusTeamsIcon className="w-4 h-4 shrink-0" />
-              <span>{lang !== 'en' ? 'الفرق' : 'Teams'}</span>
-            </a>
-            <a
-              href={`/esports/matches/${gameFilter}`}
-              onClick={(e) => {
-                e.preventDefault();
-                setMainTab('matches');
-              }}
-              className="pb-2 min-h-[40px] text-xs font-extrabold flex items-center gap-2 cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
-              style={{
-                borderColor: mainTab === 'matches' ? 'var(--brand-gold)' : 'transparent',
-                color: mainTab === 'matches' ? 'var(--brand-gold)' : 'var(--text-secondary)',
-              }}
-            >
-              <HorusMatchesIcon className={`w-4 h-4 shrink-0 ${matchCenter.live.filter((m) => m.game === gameFilter).length > 0 ? 'text-red-500' : ''}`} />
-              <span>
-                {lang !== 'en' ? 'المباريات' : 'Matches'}
-                {matchCenter.live.filter((m) => m.game === gameFilter).length > 0
-                  ? ` (${matchCenter.live.filter((m) => m.game === gameFilter).length} LIVE)`
-                  : ''}
-              </span>
-            </a>
+                    ? 'دليل الفرق والمنظمات الاحترافية حسب اللعبة.'
+                    : 'Directory of professional esports teams and organizations.'
+                  : mainTab === 'matches'
+                    ? lang !== 'en'
+                      ? 'المباريات المباشرة والقادمة والنتائج السابقة لكل لعبة.'
+                      : 'Live, upcoming and past matches per game.'
+                    : lang !== 'en'
+                      ? 'البطولات العالمية والإقليمية مع سجل النسخ والنتائج الموثقة.'
+                      : 'Global and regional tournaments with verified edition timelines.'}
+            </p>
           </div>
-        )}
+
+          {/* Main Switcher (Esports only) */}
+          {mode === 'esports' && (
+            <div className="page-head__actions">
+              <a
+                href={`/esports/tournaments/${gameFilter}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMainTab('tournaments');
+                }}
+                className="ed-tab"
+                aria-current={mainTab === 'tournaments' ? 'page' : undefined}
+                data-active={mainTab === 'tournaments' ? 'true' : undefined}
+              >
+                <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
+                <span>{lang !== 'en' ? 'البطولات' : 'Tournaments'}</span>
+              </a>
+              <a
+                href={`/esports/teams/${gameFilter}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMainTab('teams');
+                }}
+                className="ed-tab"
+                aria-current={mainTab === 'teams' ? 'page' : undefined}
+                data-active={mainTab === 'teams' ? 'true' : undefined}
+              >
+                <HorusTeamsIcon className="w-4 h-4 shrink-0" />
+                <span>{lang !== 'en' ? 'الفرق' : 'Teams'}</span>
+              </a>
+              <a
+                href={`/esports/matches/${gameFilter}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMainTab('matches');
+                }}
+                className="ed-tab"
+                aria-current={mainTab === 'matches' ? 'page' : undefined}
+                data-active={mainTab === 'matches' ? 'true' : undefined}
+              >
+                <HorusMatchesIcon className={`w-4 h-4 shrink-0 ${matchCenter.live.filter((m) => m.game === gameFilter).length > 0 ? 'text-red-500' : ''}`} />
+                <span>
+                  {lang !== 'en' ? 'المباريات' : 'Matches'}
+                  {matchCenter.live.filter((m) => m.game === gameFilter).length > 0
+                    ? ` (${matchCenter.live.filter((m) => m.game === gameFilter).length} LIVE)`
+                    : ''}
+                </span>
+              </a>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Dedicated Search + Sort Bar for Tournaments, Teams & Streamers */}
@@ -2106,7 +2108,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               title={lang !== 'en' ? 'إشعار المتصفح أول ما ستريمر يطلع لايف' : 'Browser alert when a streamer goes live'}
               className="px-3.5 py-2 min-h-[40px] rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors border"
               style={{
-                backgroundColor: notifyEnabled ? 'rgba(245, 158, 11, 0.16)' : 'var(--bg-surface)',
+                backgroundColor: notifyEnabled ? 'color-mix(in srgb, var(--brand-gold) 16%, transparent)' : 'var(--bg-surface)',
                 color: notifyEnabled ? 'var(--amber-text)' : 'var(--text-secondary)',
                 borderColor: notifyEnabled ? 'var(--amber-text)' : 'var(--border-subtle)',
               }}
@@ -2133,7 +2135,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         </div>
       )}
       {notifyFeedback && (
-        <div className={`px-4 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-between gap-3 transition-all duration-250 ease-out ${notifyFeedbackClosing ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'}`} style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.35)', color: 'var(--text-primary)' }}>
+        <div className={`px-4 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-between gap-3 transition-all duration-250 ease-out ${notifyFeedbackClosing ? '-translate-y-2 opacity-0' : 'translate-y-0 opacity-100'}`} style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 10%, transparent)', borderColor: 'color-mix(in srgb, var(--brand-gold) 35%, transparent)', color: 'var(--text-primary)' }}>
           <span>{notifyFeedback}</span>
           <button type="button" onClick={() => setNotifyFeedback(null)} className="text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
         </div>
@@ -2650,7 +2652,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                           <div className="text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
                             {lang !== 'en' ? 'مجموع الجوائز' : 'Prize Pool'}
                           </div>
-                          <div className="text-xs font-black text-amber-400 mt-0.5">{activeTournament.prizePool}</div>
+                          <div className="text-xs font-black text-[var(--brand-gold)] mt-0.5">{activeTournament.prizePool}</div>
                         </div>
                       )}
                       {(activeTournament.teamsCount || activeTournament.participatingTeams.length > 0) && (
@@ -2752,7 +2754,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     key={team.id}
                     className="group relative h-full min-h-[224px] overflow-hidden rounded-lg p-4 sm:p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-0.5"
                     style={{
-                      background: 'linear-gradient(158deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.012) 58%, rgba(245,158,11,0.055) 100%)',
+                      background: 'linear-gradient(158deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.012) 58%, color-mix(in srgb, var(--brand-gold) 5.5%, transparent) 100%)',
                       boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 32px -24px rgba(0,0,0,0.9)',
                     }}
                   >
@@ -2761,7 +2763,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     <span
                       aria-hidden
                       className="absolute inset-x-8 top-0 h-[2px] rounded-full"
-                      style={{ background: 'linear-gradient(90deg, rgba(245,158,11,0) 0%, rgba(245,158,11,0.7) 50%, rgba(245,158,11,0) 100%)' }}
+                      style={{ background: 'linear-gradient(90deg, color-mix(in srgb, var(--brand-gold) 0%, transparent) 0%, color-mix(in srgb, var(--brand-gold) 70%, transparent) 50%, color-mix(in srgb, var(--brand-gold) 0%, transparent) 100%)' }}
                     />
                     <button
                       type="button"
