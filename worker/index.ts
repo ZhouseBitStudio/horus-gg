@@ -1242,6 +1242,13 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
   const live: MatchEntry[] = [];
   const upcoming: MatchEntry[] = [];
   const results: MatchEntry[] = [];
+  // Source diagnostics (status codes only, never keys) so an empty feed can be
+  // told apart from a broken key without guessing.
+  const sources: Record<string, string> = {
+    lolEsports: env.LOL_ESPORTS_API_KEY ? 'configured' : 'missing-key',
+    grid: env.GRID_API_KEY ? 'configured' : 'missing-key',
+    pandascore: env.PANDASCORE_API_KEY ? 'configured' : 'missing-key',
+  };
 
   // Rows only carry team names, and the feeds either send logos over plain http
   // (which the https site blocks, so the tile fell back to a letter monogram) or
@@ -1567,10 +1574,12 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
           headers: { Authorization: `Bearer ${env.PANDASCORE_API_KEY}`, Accept: 'application/json' },
           signal: AbortSignal.timeout(6000),
         });
+        sources.pandascore = `http-${r.status}`;
         if (!r.ok) return [];
         const j = (await r.json()) as unknown;
         return Array.isArray(j) ? (j as PandaMatch[]) : [];
       } catch {
+        sources.pandascore = 'fetch-failed';
         return [];
       }
     };
@@ -1677,6 +1686,7 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
         live: live.filter(isRealFixture).map(withCrest),
         upcoming: upcoming.filter(isRealFixture).map(withCrest),
         results: results.filter(isRealFixture).map(withCrest),
+        sources,
         updatedAt: new Date().toISOString(),
       },
       'public, s-maxage=60, stale-while-revalidate=180'
