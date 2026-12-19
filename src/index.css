@@ -69,9 +69,10 @@
   --stat-default: #e2e8f0;
   --stat-shield: #93c5fd;
 
-  --font-display: 'Changa', 'Rajdhani', 'Almarai', sans-serif;
-  --font-body: 'Almarai', Tahoma, system-ui, sans-serif;
-  --font-latin: 'Rajdhani', 'Changa', sans-serif;
+  /* OP.GG-style stack: Inter for Latin/names/numbers, Noto Sans Arabic for Arabic. */
+  --font-display: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Arabic', Tahoma, system-ui, sans-serif;
+  --font-latin: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --panel-shadow: none;
 
