@@ -3218,7 +3218,9 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 { id: 'live' as const, ar: liveList.length > 0 ? `مباشر (${liveList.length})` : 'مباشر', en: liveList.length > 0 ? `Live (${liveList.length})` : 'Live', dot: liveList.length > 0 },
                 { id: 'upcoming' as const, ar: upList.length > 0 ? t3(lang, `القادمة (${upList.length})`, `الجاية (${upList.length})`, `Upcoming (${upList.length})`) : t3(lang, 'القادمة', 'الجاية', 'Upcoming'), en: upList.length > 0 ? `Upcoming (${upList.length})` : 'Upcoming', dot: false },
                 { id: 'results' as const, ar: resList.length > 0 ? `النتائج (${resList.length})` : 'النتائج', en: resList.length > 0 ? `Results (${resList.length})` : 'Results', dot: false },
-              ].map((t) => (
+              ]
+                .filter((t) => t.id !== 'live' || liveList.length > 0)
+                .map((t) => (
                 <button
                   key={t.id}
                   onClick={() => setMatchSubTab(t.id)}

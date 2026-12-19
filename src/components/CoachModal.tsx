@@ -1,4 +1,5 @@
 import { navigateRoute } from '../utils/navigation';
+import { HIDE_LIVE_MATCHES } from '../utils/featureFlags';
 import React, { useEffect, useRef, useState } from 'react';
 import { History, Loader2, Maximize2, Mic, Minimize2, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
@@ -773,7 +774,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       .then((j) => {
         if (j && j.ok) {
           setMatchesSnapshot({
-            live: Array.isArray(j.live) ? j.live : [],
+            live: HIDE_LIVE_MATCHES ? [] : Array.isArray(j.live) ? j.live : [],
             upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
             results: Array.isArray(j.results) ? j.results : [],
           });
@@ -836,7 +837,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             };
             if (j && j.ok) {
               activeMatches = {
-                live: Array.isArray(j.live) ? j.live : [],
+                live: HIDE_LIVE_MATCHES ? [] : Array.isArray(j.live) ? j.live : [],
                 upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
                 results: Array.isArray(j.results) ? j.results : [],
               };

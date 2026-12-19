@@ -1,4 +1,5 @@
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
+import { HIDE_LIVE_MATCHES } from '../utils/featureFlags';
 import { MENA_CRESTS } from '../../menaCrests';
 
 /** Team logos arrive from lolesports over plain http, which https pages block. */
@@ -373,7 +374,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
     }
   }
 
-  return { live, upcoming, results, error: feedError };
+  return { live: HIDE_LIVE_MATCHES ? [] : live, upcoming, results, error: feedError };
 }
 
 export async function fetchUpcomingEsportsMatches(): Promise<UpcomingMatchItem[]> {
