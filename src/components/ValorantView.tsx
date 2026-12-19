@@ -408,11 +408,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <BrandMark brand="valorant" className="game-hero__logo" />
               <span>{lang !== 'en' ? 'فالورانت' : 'VALORANT'}</span>
             </h1>
-            <p className="game-hero__def">
-              {lang !== 'en'
-                ? 'أدلة العملاء والقدرات، الأسلحة، الخرائط، وخطوط القدرات وإعدادات تصويب المحترفين.'
-                : 'Agent and ability guides, weapons, maps, lineups and pro crosshair setups.'}
-            </p>
             <div className="page-head__actions mt-4">
               <button
                 type="button"

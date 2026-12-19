@@ -3188,15 +3188,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   : (lang !== 'en' ? 'ليج أوف ليجيندز' : 'League of Legends')}
               </span>
             </h1>
-            <p className="game-hero__def">
-              {lang !== 'en'
-                ? game === 'wild-rift'
-                  ? `أبطال، تجهيزات، وأدوات نسخة الموبايل — بيانات رسمية من Riot لـ ${filteredChampions.length} بطل.`
-                  : `كل الأبطال، القصص، المهارات، والتجهيزات — بيانات رسمية من Riot لـ ${filteredChampions.length} بطل.`
-                : game === 'wild-rift'
-                  ? `Champions, builds and items for mobile — official Riot roster (${filteredChampions.length}).`
-                  : `All champions, lore, abilities and builds — official Riot roster (${filteredChampions.length}).`}
-            </p>
             <div className="page-head__actions mt-4">
               <button
                 type="button"
