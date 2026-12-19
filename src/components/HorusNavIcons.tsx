@@ -4,84 +4,70 @@ interface IconProps {
   className?: string;
 }
 
-/** Distinct HORUS GG Emblem: Geometric Falcon Wing + Eye of Horus (Teal-Cyan & Solar Amber) */
+/* Flat line icons, one stroke weight, currentColor throughout so the nav
+   decides the color (neutral, or gold when active). No gradients. */
+
+const base = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.75,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+};
+
+/** HORUS GG mark: the Eye of Horus, drawn as a single gold line. */
 export const HorusBrandLogo: React.FC<IconProps> = ({ className = 'w-8 h-8' }) => (
-  <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
-    <defs>
-      <linearGradient id="horusTealGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#14d8c4" />
-        <stop offset="100%" stopColor="#0284c7" />
-      </linearGradient>
-      <linearGradient id="horusSolarGrad" x1="12" y1="10" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="var(--amber-hover)" />
-        <stop offset="100%" stopColor="var(--amber-text)" />
-      </linearGradient>
-    </defs>
-    {/* Octagonal Shield Base */}
-    <path
-      d="M20 2.5L32.5 8.5L36.5 20L30.5 32.5L20 37.5L9.5 32.5L3.5 20L7.5 8.5L20 2.5Z"
-      fill="#080e17"
-      stroke="url(#horusTealGrad)"
-      strokeWidth="2"
-    />
-    {/* Falcon Wings */}
-    <path
-      d="M8.5 16.5L16.5 13L13.5 21L8.5 16.5ZM31.5 16.5L23.5 13L26.5 21L31.5 16.5Z"
-      fill="url(#horusTealGrad)"
-      opacity="0.9"
-    />
-    {/* Eye of Horus Core */}
-    <path
-      d="M12.5 20C15 16.2 17.6 14.8 20 14.8C22.4 14.8 25 16.2 27.5 20C25 23.8 22.4 25.2 20 25.2C17.6 25.2 15 23.8 12.5 20Z"
-      stroke="url(#horusSolarGrad)"
-      strokeWidth="2"
-      fill="#0c1524"
-    />
-    <circle cx="20" cy="20" r="2.6" fill="#14d8c4" />
-    {/* Horus Brow & Drop Mark */}
-    <path d="M18.5 25.5L16 31.5M21.5 25.5L24 29.5" stroke="url(#horusSolarGrad)" strokeWidth="1.8" strokeLinecap="round" />
+  <svg viewBox="0 0 40 40" className={className} {...base} stroke="var(--brand-gold)" strokeWidth="2">
+    {/* Brow */}
+    <path d="M6 15.5C10.5 10.5 15 8 20 8s9.5 2.5 14 7.5" />
+    {/* Eye */}
+    <path d="M7 20c3.8-4.6 8.2-7 13-7s9.2 2.4 13 7c-3.8 4.6-8.2 7-13 7s-9.2-2.4-13-7z" />
+    <circle cx="20" cy="20" r="3" fill="var(--brand-gold)" stroke="none" />
+    {/* Tear line and curl */}
+    <path d="M16.5 26.5V33M24 26.2c.4 2.6 2 4.3 4.5 4.8" />
   </svg>
 );
 
-/** الرئيسية — Solar Pyramid + Eye of Horus */
+/** الرئيسية */
 export const HorusHomeIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <path d="M12 3L3 19h18L12 3z" />
-    <path d="M8.2 14.2c1.2-1.5 2.5-2.2 3.8-2.2s2.6.7 3.8 2.2c-1.2 1.5-2.5 2.2-3.8 2.2s-2.6-.7-3.8-2.2z" />
-    <circle cx="12" cy="14.2" r="1.1" fill="currentColor" stroke="none" />
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="M4 11.5 12 4l8 7.5" />
+    <path d="M6.5 9.5V20h11V9.5" />
+    <path d="M10 20v-5h4v5" />
   </svg>
 );
 
-/** المباريات — Horus Falcon-Eye Reticle */
+/** المباريات */
 export const HorusMatchesIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" />
-    <circle cx="12" cy="12" r="2.7" />
-    <path d="M12 3v2.2M12 18.8V21M3 12h2M19 12h2" />
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <path d="M3 12s3.6-6 9-6 9 6 9 6-3.6 6-9 6-9-6-9-6z" />
+    <circle cx="12" cy="12" r="2.6" />
   </svg>
 );
 
-/** البطولات — Winged Horus Trophy */
+/** البطولات */
 export const HorusTournamentsIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+  <svg viewBox="0 0 24 24" className={className} {...base}>
     <path d="M8 4h8v5a4 4 0 0 1-8 0V4z" />
-    <path d="M8 6H4l2 4h2M16 6h4l-2 4h-2" />
-    <path d="M12 13v4M8.5 20h7M10 17h4" />
+    <path d="M8 6H4.5a3.5 3.5 0 0 0 3.6 3.5M16 6h3.5a3.5 3.5 0 0 1-3.6 3.5" />
+    <path d="M12 13v3.5M8.5 20.5h7M10 16.5h4v4h-4z" />
   </svg>
 );
 
-/** الفرق — Twin Horus Falcon Shield */
+/** الفرق */
 export const HorusTeamsIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <path d="M12 3l7.5 3.5V12c0 4.6-3.2 7.8-7.5 9.5C7.7 19.8 4.5 16.6 4.5 12V6.5L12 3z" />
-    <path d="M7.5 10l4.5 2 4.5-2M12 12v5.5" />
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <circle cx="9" cy="8.5" r="3.2" />
+    <path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5" />
+    <path d="M15.5 5.8a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.5 2.1 2.9 4.2" />
   </svg>
 );
 
-/** صناع المحتوى — Horus Broadcast Crest */
+/** صنّاع المحتوى */
 export const HorusCreatorsIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <polygon points="12 3 21 8.5 18 19.5 6 19.5 3 8.5" />
-    <polygon points="10.2 9.5 15.5 12.5 10.2 15.5" fill="currentColor" stroke="none" />
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m10.5 9.5 4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none" />
   </svg>
 );

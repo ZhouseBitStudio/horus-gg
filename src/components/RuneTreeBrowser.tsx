@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Search, Sparkles } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { DragScrollRow } from './DragScrollRow';
 import { matchesSearch } from '../utils/searchMatch';
 import {
@@ -134,9 +134,9 @@ const RuneIconBubble: React.FC<{ rune: RuneItem; size: 'sm' | 'md' | 'lg' }> = (
     <span
       className={`${dims} shrink-0 flex items-center justify-center overflow-hidden`}
       style={{
-        borderRadius: size === 'md' ? 14 : 12,
-        background: `linear-gradient(145deg, ${rune.tree.color}55, var(--bg-muted))`,
-        border: `1.5px solid ${rune.tree.color}`,
+        borderRadius: 6,
+        backgroundColor: 'var(--bg-muted)',
+        border: `1px solid ${rune.tree.color}88`,
         color: 'var(--text-primary)',
         fontWeight: 900,
       }}
@@ -184,17 +184,11 @@ const RuneDetail: React.FC<{
         : 'Minor runes support the keystone: pick one from each row of the primary path (3 runes) and two from the secondary path.';
 
   return (
-    <div
-      className="rounded-2xl border p-4 space-y-3.5"
-      style={{
-        borderColor: `${rune.tree.color}88`,
-        background: `linear-gradient(160deg, ${rune.tree.color}20, var(--bg-surface) 55%)`,
-      }}
-    >
+    <div className="hg-card p-4 space-y-3.5">
       <div className="flex items-center gap-3">
         <RuneIconBubble rune={rune} size="lg" />
         <div className="min-w-0">
-          <div className="text-base font-black leading-tight" style={{ color: 'var(--text-primary)' }}>
+          <div className="text-base font-extrabold leading-tight" style={{ color: 'var(--text-primary)' }}>
             {ar ? rune.nameAr : rune.nameEn}
           </div>
           <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
@@ -202,7 +196,7 @@ const RuneDetail: React.FC<{
           </div>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <span
-              className="px-2 py-0.5 rounded-full text-[9px] font-black border"
+              className="px-2 py-0.5 rounded text-[11px] font-bold border"
               style={{
                 borderColor: `${rune.tree.color}88`,
                 color: accentText,
@@ -214,11 +208,11 @@ const RuneDetail: React.FC<{
                   ? 'مفتاح (Keystone)'
                   : 'Keystone'
                 : ar
-                  ? 'رون فرعية'
+                  ? 'رونة فرعية'
                   : 'Minor rune'}
             </span>
             <span
-              className="px-2 py-0.5 rounded-full text-[9px] font-black border"
+              className="px-2 py-0.5 rounded text-[11px] font-bold border"
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
             >
               {ar ? rune.tree.nameAr : rune.tree.nameEn}
@@ -228,17 +222,17 @@ const RuneDetail: React.FC<{
       </div>
 
       <div>
-        <div className="text-[10px] font-black uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
-          {ar ? 'إيه تأثيرها؟' : 'What does it do?'}
+        <div className="text-[10px] font-extrabold" style={{ color: 'var(--text-secondary)' }}>
+          {ar ? 'تأثيرها' : 'What does it do?'}
         </div>
         <p className="text-xs leading-relaxed mt-1" style={{ color: 'var(--text-primary)' }}>
-          {desc || (ar ? 'مفيش شرح متاح للرونة دي لسه.' : 'No explanation is available for this rune yet.')}
+          {desc || (ar ? 'لسه مفيش شرح متاح للرونة دي.' : 'No explanation is available for this rune yet.')}
         </p>
       </div>
 
       {game === 'wild-rift' && champs.length > 0 && (
         <div className="space-y-1.5">
-          <div className="text-[10px] font-black uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+          <div className="text-[10px] font-extrabold" style={{ color: 'var(--text-secondary)' }}>
             {ar
               ? `${champs.length} بطل في وايلد ريفت بيستخدموها`
               : `${champs.length} Wild Rift champion${champs.length === 1 ? '' : 's'} use it`}
@@ -247,14 +241,14 @@ const RuneDetail: React.FC<{
             {champs.slice(0, 10).map((id) => (
               <span
                 key={id}
-                className="px-1.5 py-0.5 rounded text-[9px] font-bold"
+                className="px-1.5 py-0.5 rounded text-[11px] font-bold"
                 style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
               >
                 {champName(id)}
               </span>
             ))}
             {champs.length > 10 && (
-              <span className="text-[9px] font-bold self-center" style={{ color: 'var(--text-secondary)' }}>
+              <span className="text-[11px] font-bold self-center" style={{ color: 'var(--text-secondary)' }}>
                 +{champs.length - 10}
               </span>
             )}
@@ -282,7 +276,7 @@ const RuneDetail: React.FC<{
  */
 export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
   lang,
-  accent,
+  accent: _accent,
   accentText,
   game,
   allChampions = [],
@@ -351,25 +345,25 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
 
   const subtitle = ar
     ? game === 'wild-rift'
-      ? 'المفاتيح (Keystones) لوحدها، وبعدها كل مسار من مسارات وايلد ريفت برونز صفوفه. اضغط على أي رونة تقرأ شرحها.'
-      : 'كل مسار بروناته: المفاتيح في الأول، وبعدها 3 صفوف من الرونات الفرعية. اضغط على أي رونة تقرأ شرحها.'
+      ? 'المفاتيح الأول، وبعدها كل مسار بروناته. اضغط على أي رونة عشان تقرأ شرحها.'
+      : 'كل مسار بروناته: المفاتيح الأول، وبعدها 3 صفوف رونات فرعية. اضغط على أي رونة عشان تقرأ شرحها.'
     : game === 'wild-rift'
       ? 'The keystone pool first, then every Wild Rift path with its rune rows. Tap any rune to read its explanation.'
       : 'Each path with its keystones first, then three rows of minor runes. Tap any rune to read its explanation.';
 
   const quickGuide = ar
     ? game === 'wild-rift'
-      ? 'إزاي البيلد بيتكوّن في وايلد ريفت؟ مفتاح واحد (Keystone) + مسار رئيسي فيه 3 رونات فرعية + مسار ثانوي فيه رونة واحدة.'
-      : 'إزاي البيلد بيتكوّن في الكمبيوتر؟ مسار رئيسي فيه مفتاح واحد (Keystone) و3 رونات فرعية + مسار ثانوي فيه رونتين فرعيتين.'
+      ? 'بيلد وايلد ريفت: مفتاح واحد (Keystone) + مسار رئيسي فيه 3 رونات فرعية + مسار ثانوي فيه رونة واحدة.'
+      : 'بيلد الكمبيوتر: مسار رئيسي فيه مفتاح واحد (Keystone) و3 رونات فرعية + مسار ثانوي فيه رونتين.'
     : game === 'wild-rift'
       ? 'How a Wild Rift build is made: one keystone + a primary path with 3 minor runes + a secondary path with 1 rune.'
       : 'How a PC build is made: a primary path with one keystone and 3 minor runes + a secondary path with 2 runes.';
 
   return (
-    <div className="space-y-4 keep-round">
+    <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg sm:text-xl font-black" style={{ color: accentText }}>
+          <h2 className="hg-section-title text-lg sm:text-xl">
             {title}
           </h2>
           <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--text-secondary)' }}>
@@ -385,12 +379,12 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
             aria-label={
               ar
                 ? game === 'wild-rift'
-                  ? 'ابحث في رونز وايلد ريفت بالاسم أو التأثير أو البطل'
-                  : 'ابحث في رونز ليج أوف ليجيندز بالاسم أو التأثير'
+                  ? 'دوّر في رونز وايلد ريفت بالاسم أو التأثير أو البطل'
+                  : 'دوّر في رونز ليج أوف ليجيندز بالاسم أو التأثير'
                 : 'Search runes by name or effect'
             }
-            placeholder={ar ? 'ابحث باسم الرونة أو تأثيرها...' : 'Search runes...'}
-            className="w-full ps-9 pe-3 py-2 rounded-xl border text-xs font-medium"
+            placeholder={ar ? 'دوّر باسم الرونة أو تأثيرها…' : 'Search runes...'}
+            className="w-full h-10 ps-9 pe-3 rounded border text-[13px] outline-none transition-colors focus:border-[var(--brand-gold)]"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
           />
         </div>
@@ -398,10 +392,9 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
 
       {/* Plain-language guide: how a rune build is put together */}
       <div
-        className="flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5"
-        style={{ borderColor: `${accent}55`, backgroundColor: `${accent}12` }}
+        className="flex items-start gap-2.5 rounded-md border px-3.5 py-2.5"
+        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
       >
-        <Sparkles className="w-4 h-4 shrink-0 mt-0.5" style={{ color: accentText }} />
         <p className="text-[11px] sm:text-xs leading-relaxed font-semibold" style={{ color: 'var(--text-primary)' }}>
           {quickGuide}
         </p>
@@ -413,12 +406,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
           type="button"
           onClick={() => setTreeFilter('all')}
           aria-pressed={treeFilter === 'all'}
-          className="px-3.5 py-2 rounded-full text-[11px] font-extrabold border whitespace-nowrap cursor-pointer transition-colors"
-          style={{
-            borderColor: treeFilter === 'all' ? accent : 'var(--border-subtle)',
-            color: treeFilter === 'all' ? accentText : 'var(--text-secondary)',
-            backgroundColor: treeFilter === 'all' ? `${accent}1a` : 'var(--bg-surface)',
-          }}
+          className={`hg-chip min-h-10 px-3.5 text-xs font-bold whitespace-nowrap ${treeFilter === 'all' ? 'is-active' : ''}`}
         >
           {ar ? `كل المسارات (${allRunes.length})` : `All paths (${allRunes.length})`}
         </button>
@@ -431,12 +419,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
               type="button"
               onClick={() => setTreeFilter(active ? 'all' : tree.id)}
               aria-pressed={active}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-extrabold border whitespace-nowrap cursor-pointer transition-colors"
-              style={{
-                borderColor: active ? tree.color : 'var(--border-subtle)',
-                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                backgroundColor: active ? `${tree.color}26` : 'var(--bg-surface)',
-              }}
+              className={`hg-chip min-h-10 px-3 text-xs font-bold whitespace-nowrap ${active ? 'is-active' : ''}`}
             >
               {tree.icon ? (
                 <img src={tree.icon} alt="" className="w-4 h-4 object-contain" />
@@ -461,33 +444,30 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
             return (
               <section
                 key={tree.id}
-                className="rounded-2xl border overflow-hidden"
-                style={{ borderColor: `${tree.color}55`, backgroundColor: 'var(--bg-surface)' }}
+                className="rounded-md border overflow-hidden"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
               >
                 <header
                   className="flex items-start gap-3 px-3.5 py-3"
-                  style={{
-                    background: `linear-gradient(90deg, ${tree.color}24, transparent)`,
-                    borderBottom: `1px solid ${tree.color}30`,
-                  }}
+                  style={{ borderBottom: '1px solid var(--border-subtle)' }}
                 >
                   {tree.icon ? (
                     <img src={tree.icon} alt="" className="w-7 h-7 object-contain shrink-0 mt-0.5" />
                   ) : (
                     <span
-                      className="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center"
+                      className="w-7 h-7 rounded-md shrink-0 flex items-center justify-center"
                       style={{ backgroundColor: `${tree.color}26`, color: tree.color }}
                     >
-                      <Sparkles className="w-4 h-4" />
+                      <span aria-hidden className="w-2 h-2 rounded-full" style={{ backgroundColor: tree.color }} />
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-black" style={{ color: 'var(--text-primary)' }}>
+                      <h3 className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
                         {ar ? tree.nameAr : tree.nameEn}
                       </h3>
                       <span
-                        className="text-[9px] font-bold uppercase tracking-wider"
+                        className="text-[11px] font-bold"
                         style={{ color: 'var(--text-secondary)' }}
                       >
                         {ar ? tree.nameEn : tree.nameAr}
@@ -503,7 +483,7 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                   {group.slots.map((slot) => (
                     <div key={slot.labelEn} className="space-y-2">
                       <div
-                        className="text-[10px] font-black uppercase tracking-wider"
+                        className="text-[10px] font-extrabold"
                         style={{ color: 'var(--text-secondary)' }}
                       >
                         {ar ? slot.labelAr : slot.labelEn}
@@ -519,13 +499,10 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                 onClick={() => setSelectedKey(r.key)}
                                 aria-pressed={selected}
                                 title={ar ? r.nameAr : r.nameEn}
-                                className="flex flex-col items-center text-center gap-2 p-2.5 rounded-xl border cursor-pointer transition-all hover:-translate-y-0.5"
+                                className="flex flex-col items-center text-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors hover:border-[var(--border-strong)]"
                                 style={{
-                                  borderColor: selected ? tree.color : 'var(--border-subtle)',
-                                  background: selected
-                                    ? `linear-gradient(160deg, ${tree.color}2e, var(--bg-muted))`
-                                    : 'var(--bg-muted)',
-                                  boxShadow: selected ? `0 0 0 1px ${tree.color}55` : 'none',
+                                  borderColor: selected ? 'var(--brand-gold)' : 'var(--border-subtle)',
+                                  backgroundColor: selected ? 'var(--bg-elevated)' : 'var(--bg-muted)',
                                 }}
                               >
                                 <RuneIconBubble rune={r} size="md" />
@@ -550,10 +527,10 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
                                 onClick={() => setSelectedKey(r.key)}
                                 aria-pressed={selected}
                                 title={ar ? r.nameAr : r.nameEn}
-                                className="flex items-center gap-2.5 p-2 rounded-xl border text-start cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
+                                className="flex items-center gap-2.5 p-2 rounded-md border text-start cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
                                 style={{
-                                  borderColor: selected ? tree.color : 'var(--border-subtle)',
-                                  backgroundColor: selected ? `${tree.color}20` : 'var(--bg-muted)',
+                                  borderColor: selected ? 'var(--brand-gold)' : 'var(--border-subtle)',
+                                  backgroundColor: selected ? 'var(--bg-elevated)' : 'var(--bg-muted)',
                                 }}
                               >
                                 <RuneIconBubble rune={r} size="sm" />
@@ -576,8 +553,17 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
           })}
 
           {visibleRunes.length === 0 && (
-            <div className="py-12 text-center text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
-              {ar ? 'مفيش رونز مطابقة للبحث.' : 'No runes match your search.'}
+            <div className="py-12 text-center space-y-3">
+              <div className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                {ar ? 'مفيش رونات مطابقة للبحث.' : 'No runes match your search.'}
+              </div>
+              <button
+                type="button"
+                onClick={() => { setQuery(''); setTreeFilter('all'); }}
+                className="hg-btn-quiet text-xs"
+              >
+                {ar ? 'مسح البحث والفلاتر' : 'Clear search & filters'}
+              </button>
             </div>
           )}
         </div>
@@ -588,10 +574,10 @@ export const RuneTreeBrowser: React.FC<RuneTreeBrowserProps> = ({
             <RuneDetail rune={activeRune} ar={ar} game={game} champName={champName} accentText={accentText} />
           ) : (
             <div
-              className="rounded-2xl border p-5 text-center text-xs font-bold"
+              className="rounded-md border p-5 text-center text-xs font-bold"
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
             >
-              {ar ? 'اختار رونة من الشجرة عشان تقرأ شرحها.' : 'Pick a rune from the tree to read its explanation.'}
+              {ar ? 'اختار رونة عشان تقرأ شرحها.' : 'Pick a rune from the tree to read its explanation.'}
             </div>
           )}
         </aside>

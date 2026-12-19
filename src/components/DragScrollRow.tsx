@@ -82,7 +82,7 @@ export const DragScrollRow: React.FC<DragScrollRowProps> = ({
       onClickCapture={handleClickCapture}
       onWheel={handleWheel}
       data-horus-drag-row=""
-      className={`overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing select-none ${className}`}
+      className={`max-w-full min-w-0 overflow-x-auto overscroll-x-contain no-scrollbar cursor-grab active:cursor-grabbing select-none ${className}`}
       style={{ touchAction: 'pan-x pan-y', ...style }}
       {...rest}
     >

@@ -1,43 +1,49 @@
 @import "tailwindcss";
 
+/* HORUS GG identity: flat near-black, one gold accent, hairline borders,
+   small radii. No gradients, no glow, no glass, no decorative shadows.
+   Game colors exist only as small functional markers (dot / underline /
+   text label), never as card fills. */
+
 :root,
 [data-theme='dark'] {
-  --bg-base: #090c11;
-  --bg-surface: #111318;
-  --bg-elevated: #171a20;
-  --bg-muted: #1f232b;
+  --bg-base: #0a0a0b;
+  --bg-surface: #101012;
+  --bg-elevated: #161618;
+  --bg-muted: #1d1d20;
   --text-primary: #edeae2;
-  --text-secondary: #a1a4ad;
-  --border-subtle: #252830;
-  --border-strong: #464954;
-  --tooltip-bg: #111318;
-  --header-bg: #090c11;
-  --brand-gold: #cdae6e;
-  --accent-blue: #10c5b5;
-  --gold: #cdae6e;
-  --price-gold: #cdae6e;
-  --game-lol: #c8aa6b;
-  --game-val: #d92638;
-  --game-wr: #10c5b5;
-  /* Text-safe variants of the game accents (AA on dark surfaces). */
-  --game-lol-text: #d6b877;
-  --game-val-text: #ff6b78;
-  --game-wr-text: #38bdf8;
-  --live: #d92638;
+  --text-secondary: #a9a9ae;
+  --border-subtle: #232327;
+  --border-strong: #3c3c42;
+  --tooltip-bg: #161618;
+  --header-bg: #0a0a0b;
+  --brand-gold: #c9a45c;
+  --gold: #c9a45c;
+  --price-gold: #c9a45c;
+  /* Legacy alias: there is no second accent anymore, it resolves to gold. */
+  --accent-blue: #c9a45c;
+  --game-lol: #c9a45c;
+  --game-val: #c62f3d;
+  --game-wr: #12808f;
+  /* Text-safe variants of the game markers (AA on dark surfaces). */
+  --game-lol-text: #d3b578;
+  --game-val-text: #ff707c;
+  --game-wr-text: #4cc3d9;
+  --live: #d92c3c;
   --on-live: #ffffff;
-  /* Text color on filled gold/brand buttons. */
-  --on-brand: #090c11;
-  /* Text-safe accents used on themed surfaces (light theme darkens them). */
-  --amber-text: #f59e0b;
-  --amber-hover: #fbbf24;
-  --gold-text: #cdae6e;
-  --emerald-text: #34d399;
-  --green-text: #4ade80;
-  --red-text: #f87171;
-  /* Item tooltip stat/damage colors. */
+  /* Text color on filled gold buttons. */
+  --on-brand: #0a0a0b;
+  /* Semantic text colors, kept only where they carry meaning. */
+  --amber-text: #c9a45c;
+  --amber-hover: #d8b877;
+  --gold-text: #c9a45c;
+  --emerald-text: #4cc38a;
+  --green-text: #5cc46a;
+  --red-text: #ff707c;
+  /* Item tooltip stat/damage colors (functional data coding). */
   --stat-ap: #c084fc;
   --stat-mpen: #a78bfa;
-  --stat-mr: #0284c7;
+  --stat-mr: #38bdf8;
   --stat-ad: #fb923c;
   --stat-arpen: #f97316;
   --stat-as: #fbbf24;
@@ -49,9 +55,9 @@
   --stat-haste: #2dd4bf;
   --stat-ms: #a3e635;
   --stat-lifesteal: #fb7185;
-  --stat-tenacity: #94a3b8;
-  --stat-heal: #34d399;
-  --stat-gold: #fcd34d;
+  --stat-tenacity: #a9a9ae;
+  --stat-heal: #4cc38a;
+  --stat-gold: #d8b877;
   --stat-true: #f8fafc;
   --stat-default: #e2e8f0;
   --stat-shield: #93c5fd;
@@ -68,9 +74,9 @@
   --row-gap: 12px;
   --r-sm: 4px;
   --r-md: 6px;
-  --r-lg: 8px;
+  --r-lg: 6px;
   --r-data: 4px;
-  --r-pill: 999px;
+  --r-pill: 4px;
   --fs-h1: clamp(1.65rem, 1.12rem + 2.1vw, 2.75rem);
   --fs-h2: clamp(1.25rem, 1.04rem + 0.85vw, 1.75rem);
   --fs-h3: clamp(1rem, 0.96rem + 0.3vw, 1.1875rem);
@@ -89,32 +95,33 @@
 }
 
 [data-theme='light'] {
-  --bg-base: #f4f5f8;
+  --bg-base: #f7f6f2;
   --bg-surface: #ffffff;
-  --bg-elevated: #eceff5;
-  --bg-muted: #e1e5ee;
-  --text-primary: #121622;
-  --text-secondary: #4b5366;
-  --border-subtle: #d1d7e3;
-  --border-strong: #8a5000;
+  --bg-elevated: #efede6;
+  --bg-muted: #e6e3da;
+  --text-primary: #171713;
+  --text-secondary: #55554e;
+  --border-subtle: #dedacf;
+  --border-strong: #a8a294;
   --tooltip-bg: #ffffff;
-  --header-bg: #f4f5f8;
-  --brand-gold: #8a5000;
-  --accent-blue: #315f91;
-  --gold: #8a5000;
-  --price-gold: #8a5000;
-  --game-lol: #8a5000;
+  --header-bg: #f7f6f2;
+  /* Same gold, darkened until it passes AA as text on off-white. */
+  --brand-gold: #7a5a1e;
+  --gold: #7a5a1e;
+  --price-gold: #7a5a1e;
+  --accent-blue: #7a5a1e;
+  --game-lol: #7a5a1e;
   --game-val: #b42332;
   --game-wr: #006c80;
-  --game-lol-text: #8a5000;
+  --game-lol-text: #7a5a1e;
   --game-val-text: #8f1926;
-  --game-wr-text: #075985;
+  --game-wr-text: #006c80;
   --live: #b42332;
   --on-live: #ffffff;
   --on-brand: #ffffff;
-  --amber-text: #92400e;
-  --amber-hover: #b45309;
-  --gold-text: #8a5000;
+  --amber-text: #7a5a1e;
+  --amber-hover: #644a16;
+  --gold-text: #7a5a1e;
   --emerald-text: #047857;
   --green-text: #15803d;
   --red-text: #b91c1c;
@@ -134,7 +141,7 @@
   --stat-lifesteal: #be123c;
   --stat-tenacity: #475569;
   --stat-heal: #047857;
-  --stat-gold: #a16207;
+  --stat-gold: #7a5a1e;
   --stat-true: #0f172a;
   --stat-default: #334155;
   --stat-shield: #1d4ed8;
@@ -164,6 +171,11 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+::selection {
+  background-color: var(--brand-gold);
+  color: var(--on-brand);
+}
+
 h1, h2 {
   font-weight: 700;
 }
@@ -172,10 +184,15 @@ h3, h4 {
   font-weight: 600;
 }
 
-.font-display,
-.font-num {
+.font-display {
   font-family: var(--font-display);
   font-weight: 600;
+}
+
+/* Numbers only: tabular mono so stats and scores line up. */
+.font-num,
+.font-mono-code {
+  font-family: var(--font-data);
   font-variant-numeric: tabular-nums;
 }
 
@@ -194,64 +211,188 @@ h3, h4 {
   text-transform: none;
 }
 
-.font-mono-code {
-  font-family: var(--font-data);
-  font-variant-numeric: tabular-nums;
+/* ------------------------------------------------------------------ */
+/* Shared primitives other components can rely on.                     */
+/* ------------------------------------------------------------------ */
+
+.hg-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
 }
 
-.riot-panel,
-.rounded-2xl.border:not([role="dialog"]),
-.rounded-xl.border:not([role="dialog"]),
-.rounded-lg.border:not([role="dialog"]) {
-  border-radius: 14px !important;
+.hg-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--brand-gold);
+  border-radius: 4px;
+  background-color: var(--brand-gold);
+  color: var(--on-brand);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.hg-btn-primary:hover {
+  background-color: var(--amber-hover);
+  border-color: var(--amber-hover);
+}
+.hg-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
-.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
-.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
+.hg-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.hg-btn-quiet:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+.hg-btn-quiet:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.hg-chip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.hg-chip[aria-pressed='true'],
+.hg-chip[aria-current='page'],
+.hg-chip.is-active {
+  color: var(--brand-gold);
+  border-color: var(--brand-gold);
+  background-color: var(--bg-elevated);
+}
+
+.hg-section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* One list row: hairline-separated, comfortable touch target. */
+.hg-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.hg-row:last-child {
+  border-bottom: none;
+}
+a.hg-row,
+button.hg-row {
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+a.hg-row:hover,
+button.hg-row:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* Table-ish data: real tables and div-built rows share the same lines. */
+.hg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.hg-table th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-align: start;
+  white-space: nowrap;
+}
+.hg-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+.hg-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.hg-table tbody tr {
+  transition: background-color 0.14s ease;
+}
+.hg-table tbody tr:hover {
+  background-color: var(--bg-elevated);
+}
+
+/* ------------------------------------------------------------------ */
+/* Legacy class names, restyled flat so existing components keep       */
+/* working without their old decoration.                               */
+/* ------------------------------------------------------------------ */
 
 .riot-panel {
   position: relative;
   background-color: var(--bg-surface);
-  border: none;
-  border-radius: var(--r-lg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
   box-shadow: none;
-}
-
-.riot-panel::before {
-  content: '';
-  position: absolute;
-  inset-inline: 18px;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(205, 174, 110, 0.55), rgba(16, 197, 181, 0.4), transparent);
-  pointer-events: none;
 }
 
 .riot-card {
   background-color: var(--bg-surface);
-  border: none;
-  border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
   box-shadow: none;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.riot-card:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
 }
 
-.riot-panel,
-.riot-card {
-  box-shadow: none !important;
-}
-
-/* Unified Pro Esports geometry: crisp 4px buttons, 6px cards & icon frames */
 .horus-btn-chamfer,
 .horus-btn-angled,
 .horus-btn-soft {
   border-radius: 4px;
-  transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
-}
-.horus-btn-chamfer:hover,
-.horus-btn-angled:hover,
-.horus-btn-soft:hover {
-  transform: translateY(-1px);
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
 .horus-btn-tab {
@@ -265,7 +406,57 @@ h3, h4 {
 .horus-icon-bevel {
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: 4px;
+}
+
+/* The floating-eye decoration is gone; the class names stay as no-ops so
+   nothing that still references them animates or glows. */
+.horus-ai-fab,
+.horus-ai-eye {
+  animation: none;
+}
+
+/* Radius ceiling everywhere: 6px cards, 4px controls. rounded-full is left
+   alone for avatars and live dots only. */
+.rounded-3xl,
+.rounded-2xl,
+.rounded-xl,
+.rounded-lg {
+  border-radius: 6px !important;
+}
+.rounded-md {
+  border-radius: 4px !important;
+}
+
+/* No decorative shadows, glass, or gradient fills anywhere. */
+.shadow-sm,
+.shadow,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl,
+.shadow-inner {
+  box-shadow: none !important;
+}
+.backdrop-blur,
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl,
+.backdrop-blur-2xl,
+.backdrop-blur-3xl {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.bg-gradient-to-t,
+.bg-gradient-to-b,
+.bg-gradient-to-l,
+.bg-gradient-to-r,
+.bg-gradient-to-tl,
+.bg-gradient-to-tr,
+.bg-gradient-to-bl,
+.bg-gradient-to-br {
+  background-image: none !important;
 }
 
 /* Compact horizontal tab/filter strips stay comfortable to tap on phones. */
@@ -278,6 +469,7 @@ h3, h4 {
   }
 }
 
+/* Bottom nav: flat bar, hairline top, active = gold text + small top rule. */
 .app-bottom-nav {
   padding-bottom: max(6px, env(safe-area-inset-bottom));
   background: var(--bg-base);
@@ -285,12 +477,27 @@ h3, h4 {
 }
 
 .app-bottom-nav__item {
+  position: relative;
   color: var(--text-secondary);
-  transition: color 120ms ease-out, background-color 120ms ease-out;
+  transition: color 120ms ease-out;
 }
 
 .app-bottom-nav__item[aria-current='page'] {
   color: var(--brand-gold);
+}
+
+.app-bottom-nav__item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 2px;
+  background-color: var(--brand-gold);
+}
+[dir='rtl'] .app-bottom-nav__item[aria-current='page']::before {
+  transform: translateX(50%);
 }
 
 .mobile-game-switcher {
@@ -299,7 +506,7 @@ h3, h4 {
 }
 
 .mobile-game-switcher__item {
-  min-height: 40px;
+  min-height: 44px;
   border-bottom: 2px solid transparent;
   color: var(--text-secondary);
 }
@@ -325,68 +532,32 @@ h3, h4 {
   }
 }
 
-@keyframes horusAiFloat {
-  0%, 100% {
-    transform: translateY(0px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(200, 155, 60, 0.42);
-  }
-  50% {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(200, 155, 60, 0);
-  }
-}
-
-@keyframes horusEyePulse {
-  0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.45));
-  }
-  50% {
-    transform: scale(1.08);
-    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
-  }
-}
-
-.horus-ai-fab {
-  animation: horusAiFloat 2.8s ease-in-out infinite;
-}
-
-.horus-ai-eye {
-  animation: horusEyePulse 2.4s ease-in-out infinite;
-}
-
 @keyframes horusNotifDrop {
   0% {
     opacity: 0;
-    transform: translateY(-24px) scale(0.96);
+    transform: translateY(-8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes horusNotifOut {
   0% {
     opacity: 1;
-    transform: translateY(0) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translateY(-14px) scale(0.97);
   }
 }
 
 .horus-notif-popup {
-  animation: horusNotifDrop 0.4s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+  animation: horusNotifDrop 0.22s ease-out both;
 }
 
 .horus-notif-popup--out {
-  animation: horusNotifOut 0.36s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-}
-
-.riot-card:hover {
-  background-color: var(--bg-elevated);
+  animation: horusNotifOut 0.18s ease-in forwards;
 }
 
 ::-webkit-scrollbar {
@@ -399,8 +570,8 @@ h3, h4 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.35);
-  border-radius: 999px;
+  background: var(--border-strong);
+  border-radius: 3px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -417,21 +588,21 @@ h3, h4 {
   contain-intrinsic-size: auto 180px;
 }
 
-@keyframes horusFadeScaleIn {
+@keyframes horusFadeIn {
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.97);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 @keyframes horusDrawerSlideIn {
   from {
     opacity: 0;
-    transform: translateX(-18px);
+    transform: translateX(-14px);
   }
   to {
     opacity: 1;
@@ -439,40 +610,58 @@ h3, h4 {
   }
 }
 
-@keyframes horusBackdropEnter {
+@keyframes horusImgFadeIn {
   from {
     opacity: 0;
-    transform: scale(1.04);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
-.animate-dropdown-in {
-  animation: horusFadeScaleIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: opacity, transform;
+.animate-dropdown-in,
+.animate-horus-dropdown {
+  animation: horusFadeIn 0.16s ease-out forwards;
 }
 
 .animate-drawer-in {
-  animation: horusDrawerSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: opacity, transform;
+  animation: horusDrawerSlideIn 0.2s ease-out forwards;
 }
 
+/* Backdrop images are gone from the shell; keep the class as a plain fade. */
 .animate-backdrop-enter {
-  animation: horusBackdropEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: opacity, transform;
+  animation: horusImgFadeIn 0.25s ease-out forwards;
+}
+
+@keyframes horusDrawerSlideInRtl {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+[dir="rtl"] .animate-horus-sidebar {
+  animation: horusDrawerSlideInRtl 0.2s ease-out both;
+}
+
+[dir="ltr"] .animate-horus-sidebar {
+  animation: horusDrawerSlideIn 0.2s ease-out both;
+}
+
+main img {
+  animation: horusImgFadeIn 220ms ease-out both;
 }
 
 .site-footer {
   position: relative;
   isolation: isolate;
-  /* Short pages were showing a hole between the last card and the footer: at
-     1440 the old clamp reached 112px on its own. Keep the separation, at a size
-     that reads as spacing instead of missing content. */
   margin-top: clamp(2rem, 4vw, 4rem);
   background: var(--bg-base);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .site-footer a,
@@ -484,16 +673,12 @@ h3, h4 {
   min-width: 0;
 }
 
-.site-footer a:focus-visible,
-.site-footer button:focus-visible {
-  outline: 2px solid var(--brand-gold);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Keyboard users get a visible ring everywhere, not just in the footer. */
+/* Keyboard users get a visible ring everywhere. */
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 [role="button"]:focus-visible,
 [role="tab"]:focus-visible,
 [tabindex]:focus-visible {
@@ -501,15 +686,13 @@ button:focus-visible,
   outline-offset: 2px;
 }
 
-/* Gold used for prices and numeric labels: amber-400 reads at about 1.6:1 on a
-   white card, so the light theme swaps it for a darker gold (4.6:1+) while the
-   dark theme keeps the original colour. */
+/* Gold used for prices and numeric labels: the light theme swaps in the
+   darkened gold so it stays AA on a white card. */
 .text-amber-400 {
   color: var(--price-gold);
 }
 
-/* One type scale for every page. Detail views inherit it too, so a champion or
-   item name is the same size as a section title. */
+/* One type scale for every page. */
 #root h1 {
   font-family: var(--font-display);
   font-size: var(--fs-h1);
@@ -540,8 +723,7 @@ button:focus-visible,
   font-weight: 600;
 }
 
-/* Shared layout primitives. Every page uses these so the page frame, section
-   rhythm and card surfaces are identical across the site. */
+/* Shared layout primitives. */
 .page-wrap {
   width: 100%;
   max-width: var(--page-max);
@@ -584,13 +766,13 @@ button:focus-visible,
 .ui-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--r-data);
+  border-radius: 6px;
 }
 
 .ui-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--r-lg);
+  border-radius: 6px;
   padding: var(--card-pad);
 }
 
@@ -612,11 +794,8 @@ button:focus-visible,
 [data-theme='dark'] .dmg-phys { color: #fb923c; background: rgba(251, 146, 60, 0.14); border-color: rgba(251, 146, 60, 0.32); }
 [data-theme='dark'] .dmg-crit { color: #f87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.32); }
 
-/* Typography, Arabic first.
-   Arabic is a joined script: negative tracking pulls the joins apart and
-   closes the counters, and uppercase means nothing in it. Every Latin-only
-   treatment is scoped away when the page runs right-to-left, and the Latin
-   tracking stays exactly as it was in English. */
+/* Typography, Arabic first. Arabic is a joined script: negative tracking
+   pulls the joins apart, and uppercase means nothing in it. */
 [dir='rtl'] #root h1,
 [dir='rtl'] #root h2,
 [dir='rtl'] #root h3,
@@ -627,10 +806,7 @@ button:focus-visible,
   text-transform: none;
 }
 
-/* Arabic sits taller than Latin. The ascenders, the descenders and the
-   diacritics above and below the baseline need more leading than the Latin
-   rhythm gives them, so the right-to-left page gets its own line heights.
-   Nothing here touches the English pages. */
+/* Arabic sits taller than Latin and needs more leading. */
 [dir='rtl'] body {
   line-height: 1.85;
 }
@@ -651,141 +827,3 @@ button:focus-visible,
 [dir='rtl'] #root h4 {
   line-height: 1.5;
 }
-
-/* Low-end / legacy mobile GPU performance: disable heavy backdrop blurs on small
-   viewports and skip off-screen panel painting while keeping identical visuals. */
-@media (max-width: 767px) {
-  .backdrop-blur-xl,
-  .backdrop-blur-lg,
-  .backdrop-blur-md,
-  .backdrop-blur-sm {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-}
-
-.riot-panel,
-.rounded-2xl.border:not([role="dialog"]),
-.rounded-xl.border:not([role="dialog"]),
-.rounded-lg.border:not([role="dialog"]) {
-  border-radius: 14px !important;
-}
-
-.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
-.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
-.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
-
-.riot-panel {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 240px;
-}
-
-@keyframes horusDropdownIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes horusEyeOpen {
-  0% {
-    transform: scaleY(0.18) scaleX(0.92);
-    opacity: 0.5;
-  }
-  60% {
-    transform: scaleY(1.08) scaleX(1.03);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(1) scaleX(1);
-    opacity: 1;
-  }
-}
-
-.animate-horus-dropdown {
-  animation: horusDropdownIn 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.horus-ai-eye {
-  animation: horusEyeOpen 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-
-
-
-
-@keyframes horusSidebarInRtl {
-  from {
-    opacity: 0;
-    transform: translate3d(28px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes horusSidebarInLtr {
-  from {
-    opacity: 0;
-    transform: translate3d(-28px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-[dir="rtl"] .animate-horus-sidebar {
-  animation: horusSidebarInRtl 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-[dir="ltr"] .animate-horus-sidebar {
-  animation: horusSidebarInLtr 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes horusImgFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-main img {
-  animation: horusImgFadeIn 220ms ease-out both;
-}
-
-.riot-panel,
-.rounded-2xl.border:not([role="dialog"]),
-.rounded-xl.border:not([role="dialog"]),
-.rounded-lg.border:not([role="dialog"]) {
-  border-radius: 14px !important;
-}
-
-.rounded-2xl.border:not([role="dialog"]) { border-radius: 16px !important; }
-.rounded-xl.border:not([role="dialog"]) { border-radius: 12px !important; }
-.rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
-
-.riot-panel {
-  border-radius: 2px !important;
-  background-image: linear-gradient(
-    155deg,
-    rgba(22, 30, 46, 0.92) 0%,
-    rgba(11, 14, 22, 0.96) 55%,
-    rgba(17, 24, 39, 0.94) 100%
-  );
-  border-color: rgba(205, 174, 110, 0.22);
-  border-top: 2px solid rgba(205, 174, 110, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.35);
-}
-
-/* Opt-out for content cards that read better rounded (rune browser, galleries). */
-.keep-round .rounded-xl.border:not([role="dialog"]),
-.keep-round .rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
-.keep-round .rounded-2xl.border:not([role="dialog"]) { border-radius: 14px !important; }
