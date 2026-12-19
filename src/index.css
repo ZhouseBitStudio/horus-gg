@@ -382,6 +382,25 @@ h3, h4 {
   color: var(--on-brand) !important;
 }
 
+/* Semantic status text (win/loss, live, info) uses bright 300/400 tints that
+   vanish on paper. Darken them in light theme only; dark theme keeps them. */
+[data-theme='light'] [class~='text-emerald-400'],
+[data-theme='light'] [class~='text-emerald-300'] {
+  color: var(--emerald-text);
+}
+
+[data-theme='light'] [class~='text-rose-400'],
+[data-theme='light'] [class~='text-rose-300'],
+[data-theme='light'] [class~='text-red-400'],
+[data-theme='light'] [class~='text-red-500'] {
+  color: var(--red-text);
+}
+
+[data-theme='light'] [class~='text-sky-400'],
+[data-theme='light'] [class~='text-sky-300'] {
+  color: #0369a1;
+}
+
 /* ----------------------------------------------------------- buttons */
 
 .horus-btn-chamfer,
@@ -1599,6 +1618,7 @@ h3, h4 {
 a:focus-visible,
 button:focus-visible,
 [role='button']:focus-visible,
+[role='link']:focus-visible,
 [role='tab']:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--brand-gold);
@@ -1820,5 +1840,20 @@ main img {
   .backdrop-blur-sm {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+  }
+}
+
+/* Respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1658,7 +1658,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                     className="w-12 h-12 sm:w-14 sm:h-14 horus-icon-bevel object-cover"
                                   />
                                   <span
-                                    className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[var(--bg-base)] text-[10px] font-display font-bold"
+                                    className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[var(--bg-base)] text-[10px] font-display font-bold"
                                     style={{ color: accentText }}
                                   >
                                     {game === 'wild-rift' && ab.key === '4' && lang !== 'en' ? 'ألت' : ab.key}

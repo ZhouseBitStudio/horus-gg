@@ -272,6 +272,20 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   const upcomingCount = matchCenter.upcoming.length;
   const resultsCount = matchCenter.results.length;
 
+  React.useEffect(() => {
+    if (!selectedMatch) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedMatch(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedMatch]);
+
   return (
     <div className="pb-12">
       {/* ───────────────────────── Hero ───────────────────────── */}
@@ -331,7 +345,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               ))}
               {onSubmitSearch && (
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={() => {
+                    const query = searchQuery.trim();
+                    if (query && onSubmitSearch) onSubmitSearch(query);
+                  }}
                   className="px-3 py-1 min-h-[34px] text-xs font-bold cursor-pointer"
                   style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)', borderRadius: 'var(--r-sm)' }}
                 >
@@ -566,8 +584,16 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <article
                 key={g.id}
                 className="game-card group"
+                role="link"
+                tabIndex={0}
                 style={{ ['--game-accent' as string]: getGameColors(g.id === 'valorant' ? 'valorant' : g.id === 'wild-rift' ? 'wild-rift' : 'lol-pc', theme).accent } as React.CSSProperties}
                 onClick={() => onNavigate(g.id)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onNavigate(g.id);
+                  }
+                }}
               >
                 <div className="game-card__media">
                   <img
