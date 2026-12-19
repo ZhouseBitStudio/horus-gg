@@ -1092,7 +1092,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                             <bdi dir="auto" className="text-[10px] sm:text-[11px] font-bold max-w-[68px] sm:max-w-[100px] leading-tight text-center">
                               {lang !== 'en' ? node.nameAr || node.name : node.name}
                             </bdi>
-                            <span className="text-[10px] font-extrabold text-[var(--amber-text)]">
+                            <span className="text-[10px] font-extrabold text-[var(--text-primary)]">
                               {node.gold} {lang !== 'en' ? 'ذهب' : 'g'}
                             </span>
                             {node.stats[0] && (
@@ -1171,7 +1171,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                                 {lang !== 'en' ? node.nameAr || node.name : node.name}
                               </bdi>
                               <span
-                                className={`block font-extrabold text-[var(--amber-text)] ${
+                                className={`block font-extrabold text-[var(--text-primary)] ${
                                   depth === 0 ? 'text-[11px]' : 'text-[10px]'
                                 }`}
                               >

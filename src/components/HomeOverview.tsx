@@ -584,16 +584,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <article
                 key={g.id}
                 className="game-card group"
-                role="link"
-                tabIndex={0}
                 style={{ ['--game-accent' as string]: getGameColors(g.id === 'valorant' ? 'valorant' : g.id === 'wild-rift' ? 'wild-rift' : 'lol-pc', theme).accent } as React.CSSProperties}
                 onClick={() => onNavigate(g.id)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onNavigate(g.id);
-                  }
-                }}
               >
                 <div className="game-card__media">
                   <img
