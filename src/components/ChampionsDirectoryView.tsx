@@ -1398,7 +1398,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(6,8,13,0.5) 0%, rgba(6,8,13,0.82) 62%, #090c11 100%)',
+                'linear-gradient(180deg, rgba(6,8,13,0.22) 0%, rgba(6,8,13,0.72) 58%, #090c11 100%)',
             }}
           />
 
