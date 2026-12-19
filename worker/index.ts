@@ -700,7 +700,17 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
     }
 
     return jsonResponse(
-      { ok: true, count: events.length, events, updatedAt: new Date().toISOString() },
+      {
+        ok: true,
+        count: events.length,
+        events,
+        sources: {
+          lolEsports: env.LOL_ESPORTS_API_KEY ? 'configured' : 'missing-key',
+          grid: !env.GRID_API_KEY ? 'missing-key' : gridTournaments ? 'ok' : 'failed-or-invalid-query',
+          pandascore: env.PANDASCORE_API_KEY ? 'configured' : 'missing-key',
+        },
+        updatedAt: new Date().toISOString(),
+      },
       'public, s-maxage=600, stale-while-revalidate=1200'
     );
   } catch {
