@@ -5,14 +5,6 @@ import { BrandMark } from './GameBrandIcon';
 import { patchDateLabel, patchLabel } from '../utils/i18n';
 import { ArrowUpRight, ExternalLink, Package, Search, Video, X } from 'lucide-react';
 
-// Match labels use the Cairo time zone (whose UTC offset changes seasonally).
-// The date and time are split deliberately so each half stays on one line.
-function splitTimeLabel(label: string): { date: string; time: string } {
-  const parts = String(label || '').split(', ');
-  if (parts.length < 2) return { date: String(label || ''), time: '' };
-  return { date: parts.slice(0, -1).join(', '), time: parts[parts.length - 1] };
-}
-
 import { getItemIcon } from '../data/cdn';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { seriesScore } from '../utils/matchState';
@@ -184,92 +176,36 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     return picked.slice(0, 3);
   }, [liveTournaments, homeTourneyTab, ar, todayCairo]);
 
-  // Home spotlight: live first, then today's results, then today's schedule,
-  // then the nearest upcoming games, then the most recent results. The board
-  // always has real content to show.
-  const { homeSpotlight, spotlightMode } = useMemo(() => {
-    // One match per game first, then the rest: the board should never read
-    // as "VALORANT only" just because several VALORANT games are live.
-    const mixGames = (list: EsportsMatchEntry[]) => {
-      const queues = new Map<string, EsportsMatchEntry[]>();
-      for (const m of list) {
-        const key = m.game || 'other';
-        const queue = queues.get(key);
-        if (queue) queue.push(m);
-        else queues.set(key, [m]);
-      }
-      const out: EsportsMatchEntry[] = [];
-      let added = true;
-      while (added) {
-        added = false;
-        for (const queue of queues.values()) {
-          const next = queue.shift();
-          if (next) {
-            out.push(next);
-            added = true;
-          }
-        }
-      }
-      return out;
+  // Dedicated matches place: each game keeps its own block, never mixed.
+  // Live first, then upcoming, then latest results from existing data only.
+  const homeMatchesByGame = useMemo(() => {
+    const games = ['lol-pc', 'wild-rift', 'valorant'] as const;
+    const recency = (m: EsportsMatchEntry) => {
+      const iso = m.startsAt ? Date.parse(m.startsAt) : NaN;
+      if (!Number.isNaN(iso)) return iso;
+      const date = String(m.timeLabel || '').match(/(20\d{2})-(\d{2})-(\d{2})/);
+      if (date) return Date.parse(`${date[1]}-${date[2]}-${date[3]}`);
+      const years = String(m.timeLabel || '').match(/20\d{2}/g);
+      return years ? Date.parse(`${Math.max(...years.map(Number))}-12-31`) : 0;
     };
-    const live = mixGames(matchCenter.live).slice(0, 4);
-    if (live.length > 0) return { homeSpotlight: live, spotlightMode: 'live' as const };
-
-    const todayResults = mixGames(matchCenter.results.filter((m) => m.isToday)).slice(0, 4);
-    if (todayResults.length > 0) return { homeSpotlight: todayResults, spotlightMode: 'results' as const };
-
-    const todayUpcoming = mixGames(matchCenter.upcoming.filter((m) => m.isToday)).slice(0, 4);
-    if (todayUpcoming.length > 0) return { homeSpotlight: todayUpcoming, spotlightMode: 'upcoming' as const };
-
-    const nearness = (label?: string) => {
-      const t = String(label || '').toLowerCase();
-      if (!t) return 2;
-      if (/\bnow\b|\d+\s*m\b/.test(t)) return 0;
-      if (/\d+\s*h\b/.test(t)) return 1;
-      if (/\d+\s*(d|day|days)\b/.test(t)) return 2;
-      return 3;
-    };
-    const upcoming = mixGames(matchCenter.upcoming)
-      .map((m, i) => ({ m, i, r: nearness(m.timeLabel) }))
-      .sort((a, b) => a.r - b.r || a.i - b.i)
-      .map((x) => x.m)
-      .slice(0, 4);
-    if (upcoming.length > 0) return { homeSpotlight: upcoming, spotlightMode: 'upcoming' as const };
-
-    const recentResults = mixGames(matchCenter.results).slice(0, 4);
-    if (recentResults.length > 0) return { homeSpotlight: recentResults, spotlightMode: 'recent' as const };
-
-    return { homeSpotlight: [] as EsportsMatchEntry[], spotlightMode: 'empty' as const };
+    return games.map((game) => {
+      const seen = new Set<string>();
+      const deduped = [
+        ...matchCenter.live.filter((m) => m.game === game),
+        ...matchCenter.upcoming.filter((m) => m.game === game),
+        ...matchCenter.results
+          .filter((m) => m.game === game && seriesScore(m))
+          .sort((a, b) => recency(b) - recency(a)),
+      ].filter((m) => {
+        const key = `${m.team1}|${m.team2}|${m.score1 ?? ''}-${m.score2 ?? ''}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      return { game, matches: deduped.slice(0, 3) };
+    });
   }, [matchCenter]);
 
-  const spotlightHeading =
-    spotlightMode === 'live'
-      ? ar ? 'مباريات مباشرة الآن' : 'Live right now'
-      : spotlightMode === 'results'
-        ? ar ? 'نتائج اليوم' : "Today's results"
-        : spotlightMode === 'recent'
-          ? ar ? 'أحدث النتائج' : 'Latest results'
-          : ar ? 'المباريات القادمة' : 'Upcoming matches';
-
-  const featuredMatch = homeSpotlight[0];
-  const boardGame = featuredMatch?.game || 'lol-pc';
-  const boardImage =
-    boardGame === 'valorant'
-      ? '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95-wide.webp'
-      : boardGame === 'wild-rift'
-        ? '/hero/wild-rift-card.webp'
-        : '/hero/varus-hero.webp';
-  const boardPosition = boardGame === 'valorant' ? 'center 22%' : boardGame === 'wild-rift' ? 'center 32%' : '60% 22%';
-  const boardAccent = getGameColors(boardGame, theme).accent;
-  const boardGameLabel = boardGame === 'valorant' ? 'VALORANT' : boardGame === 'wild-rift' ? 'Wild Rift' : 'League of Legends';
-  const boardStateLabel =
-    spotlightMode === 'live'
-      ? ar ? 'مباشر الآن' : 'Live now'
-      : spotlightMode === 'upcoming'
-        ? ar ? 'المباراة القادمة' : 'Next match'
-        : spotlightMode === 'results' || spotlightMode === 'recent'
-          ? ar ? 'أحدث النتائج' : 'Latest result'
-          : ar ? 'الموسم' : 'Season';
   const q = searchQuery.trim().toLowerCase();
   const quickMatches = useMemo(() => {
     if (!q) return { creators: [], tournaments: [] };
@@ -314,6 +250,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
     <div className="pb-12">
       {/* ───────────────────────── Hero ───────────────────────── */}
       <section className="hero-band" aria-label={ar ? 'واجهة HORUS GG' : 'HORUS GG front page'}>
+        <img
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          width={865}
+          height={642}
+          src="/brand/horus-eye-hq.png"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          style={{ animation: 'none' }}
+          className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 -start-24 opacity-[0.08] sm:start-auto sm:end-[4%] lg:end-[8%] sm:opacity-[0.11] w-[380px] sm:w-[300px] lg:w-[340px] max-w-none"
+        />
         <div className="page-wrap hero-grid">
         <div className="min-w-0">
           <h1 className="hero-title hero-brand">
@@ -402,128 +351,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
           </div>
         </div>
-
-        {/* Front-page board: real matches first, framed by the season image once. */}
-        <section className="min-w-0" aria-label={ar ? 'لوحة المباريات' : 'Match board'}>
-          <div className="match-board">
-            <div className="match-board__media" style={{ backgroundColor: 'var(--bg-elevated)' }}>
-              <img
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                width={900}
-                height={531}
-                src={boardImage}
-                alt=""
-                className="w-full h-full object-cover"
-                style={{ objectPosition: boardPosition }}
-              />
-              <span className="match-board__media-bar" style={{ backgroundColor: boardAccent }} aria-hidden="true" />
-              <div className="match-board__overlay-top">
-                <span className="match-board__game">
-                  <BrandMark brand={boardGame} className={boardGame === 'wild-rift' ? 'w-5 h-4 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
-                  {boardGameLabel}
-                </span>
-                <span className={`match-board__state${spotlightMode === 'live' ? ' is-live' : ''}`}>
-                  <span className="match-board__state-dot" style={{ backgroundColor: spotlightMode === 'live' ? 'var(--live)' : 'var(--brand-gold)' }} />
-                  {boardStateLabel}
-                </span>
-              </div>
-              <div
-                className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4"
-                style={{ background: 'linear-gradient(180deg, transparent, rgba(9, 11, 14, 0.9))' }}
-              >
-                <span className="match-board__desk">
-                  {ar ? 'دفتر المباريات' : 'Matchday desk'}
-                </span>
-                <span className="match-board__event">
-                  {featuredMatch ? featuredMatch.event || (ar ? 'بطولة جارية' : 'Ongoing event') : ar ? 'موسم 2026' : '2026 season'}
-                </span>
-              </div>
-            </div>
-
-            <div className="match-board__head">
-              <div className="match-board__title">
-                {spotlightMode === 'live' && <span className="match-board__live">{ar ? 'مباشر' : 'LIVE'}</span>}
-                <span>{spotlightHeading}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('matches')}
-                className="arrow-link cursor-pointer"
-              >
-                <span>{ar ? 'كل المباريات' : 'All matches'}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {!matchesLoaded ? (
-              <div className="p-4 space-y-3">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-9 animate-pulse" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
-                ))}
-              </div>
-            ) : homeSpotlight.length > 0 ? (
-              <div>
-                {homeSpotlight.slice(0, 3).map((m) => {
-                  const { time } = splitTimeLabel(m.timeLabel);
-                  const gameLabel = m.game === 'valorant' ? 'VALORANT' : m.game === 'wild-rift' ? 'Wild Rift' : 'LoL';
-                  const score = m.status === 'upcoming' ? null : seriesScore(m);
-                  const centerLabel = m.status === 'upcoming' ? (ar ? 'ضد' : 'VS') : `${score?.a ?? '0'} – ${score?.b ?? '0'}`;
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => setSelectedMatch(m)}
-                      className="match-row w-full text-start cursor-pointer hover:bg-[var(--bg-elevated)] transition-colors"
-                      style={{ borderTop: '1px solid var(--border-subtle)' }}
-                    >
-                      <span className="match-row__team min-w-0">
-                        <CrestTile logo={m.team1Logo} name={m.team1} size={24} />
-                        <span className="truncate">{m.team1}</span>
-                      </span>
-                      <bdi dir="ltr" className="match-row__score" style={{ minWidth: 46, color: m.status === 'live' ? 'var(--live)' : 'var(--text-primary)' }}>
-                        {centerLabel}
-                      </bdi>
-                      <span className="match-row__team match-row__team--end min-w-0">
-                        <span className="truncate">{m.team2}</span>
-                        <CrestTile logo={m.team2Logo} name={m.team2} size={24} />
-                      </span>
-                      <span className="col-span-3 flex items-center justify-between gap-2 text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                        <span className="inline-flex items-center gap-1.5">
-                          <BrandMark brand={m.game} className={m.game === 'wild-rift' ? 'w-4 h-3 shrink-0' : 'w-3 h-3 shrink-0'} />
-                          {gameLabel}
-                          {m.event && <span className="truncate">· {ar ? m.eventAr || m.event : m.event}</span>}
-                        </span>
-                        <bdi dir="ltr" className="shrink-0">
-                          {m.status === 'live' ? (ar ? 'مباشر الآن' : 'Live now') : time || m.timeLabel}
-                        </bdi>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="p-4 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                {ar ? 'لا توجد مباريات مسجلة حالياً. تابع جدول البطولات للاطلاع على المواعيد القادمة.' : 'No matches on record right now. Check the tournament schedule for upcoming fixtures.'}
-              </div>
-            )}
-
-            <div className="match-board__foot">
-              <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                {ar ? `${liveCount} مباشر · ${upcomingCount} قادمة · ${resultsCount} نتيجة` : `${liveCount} live · ${upcomingCount} upcoming · ${resultsCount} results`}
-              </span>
-              <button
-                type="button"
-                onClick={() => onNavigate('esports')}
-                className="arrow-link cursor-pointer"
-              >
-                <span>{ar ? 'البطولات' : 'Tournaments'}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </section>
         </div>
       </section>
 
@@ -560,6 +387,126 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <span>{ar ? 'ترتيب الدوريات' : 'League standings'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
+        </section>
+
+        {/* Dedicated matches place: one labelled block per game, never mixed. */}
+        <section aria-labelledby="home-matches-title">
+          <div className="section-head">
+            <div className="section-head__text">
+              <h2 id="home-matches-title" className="section-head__title">{ar ? 'المباريات' : 'Matches'}</h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('matches')}
+              className="arrow-link cursor-pointer"
+            >
+              <span>{ar ? 'كل المباريات' : 'All matches'}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-8 gap-y-6">
+            {homeMatchesByGame.map(({ game, matches }) => {
+              const gameLabel = ar
+                ? game === 'valorant' ? 'فالورانت' : game === 'wild-rift' ? 'وايلد ريفت' : 'لول بي سي'
+                : game === 'valorant' ? 'VALORANT' : game === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
+              const gameAccent = getGameColors(game, theme).accent;
+              return (
+                <div key={game} className="min-w-0">
+                  <h3 className="flex items-center gap-2 pb-2 border-b text-sm font-black" style={{ borderColor: 'var(--border-subtle)', color: gameAccent }}>
+                    <BrandMark brand={game} className={game === 'wild-rift' ? 'w-6 h-4 shrink-0' : 'w-4 h-4 shrink-0'} />
+                    <span>{gameLabel}</span>
+                  </h3>
+
+                  {!matchesLoaded ? (
+                    <div className="divide-y divide-[var(--border-subtle)]" aria-busy="true">
+                      <span className="sr-only">{ar ? 'جارٍ تحميل المباريات…' : 'Loading matches…'}</span>
+                      {[0, 1, 2].map((i) => (
+                        <div key={i} className="py-3 animate-pulse">
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                            <div className="h-3.5" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
+                            <div className="h-4 w-10" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
+                            <div className="h-3.5" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
+                          </div>
+                          <div className="mt-2 h-3 w-2/3" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
+                        </div>
+                      ))}
+                    </div>
+                  ) : matches.length ? (
+                    <div className="divide-y divide-[var(--border-subtle)]">
+                      {matches.map((m) => {
+                        const score = m.status === 'upcoming' ? null : seriesScore(m);
+                        const winner =
+                          m.winnerIndex ??
+                          (score && Number(score.a) !== Number(score.b)
+                            ? Number(score.a) > Number(score.b) ? 1 : 2
+                            : undefined);
+                        const teamClass = (side: 1 | 2) =>
+                          winner === side
+                            ? 'font-black'
+                            : winner
+                              ? 'font-semibold opacity-60'
+                              : 'font-bold';
+                        const statusLabel =
+                          m.status === 'live'
+                            ? ar ? '● مباشر' : '● LIVE'
+                            : m.status === 'upcoming'
+                              ? ar ? 'قادمة' : 'Upcoming'
+                              : ar ? 'انتهت' : 'Final';
+                        return (
+                          <div key={m.id} className="py-3">
+                            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                              <a
+                                href={teamProfileHash(m.team1, m.game)}
+                                className={`flex min-w-0 items-center justify-end gap-2 text-end text-xs sm:text-sm hover:text-[var(--brand-gold)] transition-colors ${teamClass(1)}`}
+                                style={winner === 1 ? { color: 'var(--brand-gold)' } : undefined}
+                                title={m.team1}
+                              >
+                                <span className="min-w-0 line-clamp-2 leading-tight">{m.team1}</span>
+                                <CrestTile logo={m.team1Logo} name={m.team1} size={28} />
+                              </a>
+                              <bdi
+                                dir="ltr"
+                                className="font-num shrink-0 px-1 text-xs sm:text-sm font-extrabold tabular-nums"
+                                style={{ color: m.status === 'live' ? 'var(--live)' : 'var(--text-primary)' }}
+                              >
+                                {m.status === 'upcoming' ? (ar ? 'ضد' : 'VS') : `${score?.a ?? '–'} – ${score?.b ?? '–'}`}
+                              </bdi>
+                              <a
+                                href={teamProfileHash(m.team2, m.game)}
+                                className={`flex min-w-0 items-center gap-2 text-start text-xs sm:text-sm hover:text-[var(--brand-gold)] transition-colors ${teamClass(2)}`}
+                                style={winner === 2 ? { color: 'var(--brand-gold)' } : undefined}
+                                title={m.team2}
+                              >
+                                <CrestTile logo={m.team2Logo} name={m.team2} size={28} />
+                                <span className="min-w-0 line-clamp-2 leading-tight">{m.team2}</span>
+                              </a>
+                            </div>
+                            <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                              <span className="min-w-0 truncate">
+                                {ar ? m.eventAr || m.event : m.event}
+                                {(m.roundInfoAr || m.roundInfo) && (
+                                  <> • {ar ? m.roundInfoAr || m.roundInfo : m.roundInfo}</>
+                                )}
+                              </span>
+                              <span className="shrink-0 inline-flex items-center gap-1.5">
+                                <span className={m.status === 'live' ? 'font-extrabold' : 'font-bold'} style={m.status === 'live' ? { color: 'var(--live)' } : undefined}>{statusLabel}</span>
+                                {m.timeLabel && <bdi dir="ltr" className="tabular-nums">{m.timeLabel}</bdi>}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="py-3 text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
+                      {ar ? 'لا يوجد مباريات حاليا' : 'No matches currently'}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         {/* ───────────────────────── Choose your game ───────────────────────── */}

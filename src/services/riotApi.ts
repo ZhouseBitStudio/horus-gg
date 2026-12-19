@@ -305,10 +305,11 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
   // Fallback to verified TOURNAMENTS_DATA results when the worker is down and for Wild Rift
   const hasValResults = results.some((r) => r.game === 'valorant');
   const hasWrResults = results.some((r) => r.game === 'wild-rift');
+  const hasLolResults = results.some((r) => r.game === 'lol-pc');
   for (const t of TOURNAMENTS_DATA) {
     if (t.game === 'valorant' && hasValResults) continue;
     if (t.game === 'wild-rift' && hasWrResults) continue;
-    if (t.game === 'lol-pc') continue;
+    if (t.game === 'lol-pc' && hasLolResults) continue;
 
     if (t.matches && t.matches.length > 0) {
       for (const m of t.matches) {

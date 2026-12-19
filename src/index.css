@@ -69,8 +69,9 @@
   --stat-default: #e2e8f0;
   --stat-shield: #93c5fd;
 
-  --font-display: 'Alexandria', 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+  --font-display: 'Changa', 'Rajdhani', 'Almarai', sans-serif;
+  --font-body: 'Almarai', Tahoma, system-ui, sans-serif;
+  --font-latin: 'Rajdhani', 'Changa', sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --panel-shadow: none;
 
@@ -207,9 +208,14 @@ h3, h4 {
   color: var(--on-brand);
 }
 
-.font-display,
-.font-num {
+.font-display {
   font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-num {
+  font-family: var(--font-latin);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -220,6 +226,7 @@ h3, h4 {
 }
 
 .eyebrow-label {
+  font-family: var(--font-latin);
   font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -495,6 +502,7 @@ h3, h4 {
 /* ----------------------------------------------------------- editorial bits */
 
 .ed-kicker {
+  font-family: var(--font-latin);
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -795,18 +803,10 @@ h3, h4 {
   --amber-hover: #f6d99b;
   --live: #ff3b4e;
   --on-live: #ffffff;
-  background-color: #090c11;
-  background-image:
+  background:
     radial-gradient(820px 420px at 84% -8%, rgba(238, 202, 128, 0.2), transparent 64%),
     radial-gradient(680px 440px at 6% 108%, rgba(47, 199, 179, 0.13), transparent 62%),
-    linear-gradient(180deg, rgba(9, 12, 17, 0.62) 0%, rgba(9, 12, 17, 0.86) 52%, #090c11 100%),
-    linear-gradient(90deg, rgba(9, 12, 17, 0.72) 0%, rgba(9, 12, 17, 0.28) 50%, rgba(9, 12, 17, 0.8) 100%),
-    url('/hero/varus-hero.webp'),
-    url('/hero/zaahen-card.webp'),
-    url('/hero/wild-rift-card.webp');
-  background-position: center, center, center, center, left -4% top 30%, center top 20%, right -2% top 18%;
-  background-size: auto, auto, cover, cover, 34% auto, 36% auto, 32% auto;
-  background-repeat: no-repeat;
+    linear-gradient(180deg, #0c121b 0%, #090c11 82%);
   border-bottom: 1px solid #1b2431;
 }
 
