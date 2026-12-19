@@ -845,7 +845,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <LayoutGrid className="w-3.5 h-3.5" />
             <span>
               {lang !== 'en'
-                ? game === 'wild-rift' ? 'كل أدوات وايلد ريفت' : 'كل أدوات لول بي سي'
+                ? game === 'wild-rift' ? 'كل أدوات وايلد ريفت' : 'كل أدوات LoL PC'
                 : game === 'wild-rift' ? 'All Wild Rift items' : 'All LoL PC items'}
             </span>
           </button>
@@ -881,7 +881,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   style={{ backgroundColor: `${accent}1f`, color: accentText }}
                 >
                   {lang !== 'en'
-                    ? game === 'wild-rift' ? 'أداة وايلد ريفت' : 'أداة لول بي سي'
+                    ? game === 'wild-rift' ? 'أداة وايلد ريفت' : 'أداة LoL PC'
                     : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
                 </span>
                 <span

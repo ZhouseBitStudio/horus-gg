@@ -532,7 +532,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                 <input aria-label={isAr ? 'الاسم بالعربي' : 'Name (AR)'} value={cNameAr} onChange={(e) => setCNameAr(e.target.value)} placeholder={isAr ? 'الاسم بالعربي' : 'Name (AR)'} className="px-3 py-2 min-h-11 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
                 <select aria-label={isAr ? 'اللعبة' : 'Game'} value={cGame} onChange={(e) => setCGame(e.target.value as 'wild-rift' | 'lol-pc' | 'valorant')} className="px-3 py-2 min-h-11 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
                   <option value="wild-rift">{isAr ? 'وايلد ريفت' : 'Wild Rift'}</option>
-                  <option value="lol-pc">{isAr ? 'لول بي سي' : 'LoL PC'}</option>
+                  <option value="lol-pc">{isAr ? 'LoL PC' : 'LoL PC'}</option>
                   <option value="valorant">{isAr ? 'فالورانت' : 'VALORANT'}</option>
                 </select>
                 <input aria-label={isAr ? 'الدور' : 'Role'} value={cRole} onChange={(e) => setCRole(e.target.value)} placeholder={isAr ? 'الدور (مثال: Jungler / Streamer)' : 'Role'} className="px-3 py-2 min-h-11 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }} />
@@ -556,7 +556,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
                   const id = String(c.id || '');
                   return (
                     <div key={id} className="flex items-center justify-between p-2.5 rounded-[6px] border text-xs" style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}>
-                      <span className="font-bold truncate" title={String(c.name || id)}>{String(c.name || id)} ({c.game === 'wild-rift' ? (isAr ? 'وايلد ريفت' : 'Wild Rift') : c.game === 'lol-pc' ? (isAr ? 'لول بي سي' : 'LoL PC') : c.game === 'valorant' ? (isAr ? 'فالورانت' : 'VALORANT') : String(c.game || '')})</span>
+                      <span className="font-bold truncate" title={String(c.name || id)}>{String(c.name || id)} ({c.game === 'wild-rift' ? (isAr ? 'وايلد ريفت' : 'Wild Rift') : c.game === 'lol-pc' ? (isAr ? 'LoL PC' : 'LoL PC') : c.game === 'valorant' ? (isAr ? 'فالورانت' : 'VALORANT') : String(c.game || '')})</span>
                       <button
                         type="button"
                         aria-label={isAr ? `حذف ${String(c.name || id)}` : `Delete ${String(c.name || id)}`}

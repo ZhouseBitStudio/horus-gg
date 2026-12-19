@@ -53,7 +53,7 @@ const QUICK_PROMPTS: Record<CoachGameScope, Array<{ ar: string; en: string }>> =
     { ar: 'كيف ألعب حول الـ Dragon والـ Baron؟', en: 'Playing around Dragon & Baron?' },
   ],
   'lol-pc': [
-    { ar: 'تريكة وبيلد Zed في لول بي سي', en: 'LoL PC Zed tricks & build' },
+    { ar: 'تريكة وبيلد Zed في LoL PC', en: 'LoL PC Zed tricks & build' },
     { ar: 'كيف أتقن Wave Management؟', en: 'Wave management guide?' },
     { ar: 'تريكة Thresh و Lux', en: 'Thresh & Lux botlane tricks' },
   ],
@@ -1060,7 +1060,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         {(
           [
             { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift', color: 'var(--game-wr)' },
-            { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC', color: 'var(--game-lol)' },
+            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: 'var(--game-lol)' },
             { id: 'valorant', ar: 'فالورانت', en: 'VALORANT', color: 'var(--game-val)' },
           ] as const
         ).map((g) => {

@@ -1504,7 +1504,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     className="px-2.5 py-0.5 horus-btn-soft text-[11px] font-extrabold"
                     style={{ backgroundColor: `${accent}22`, color: accentText }}
                   >
-                    {lang !== 'en' ? (game === 'wild-rift' ? 'وايلد ريفت' : 'لول بي سي') : game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'}
+                    {lang !== 'en' ? (game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC') : game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'}
                   </span>
                   <span className="text-xs font-semibold text-zinc-300">
                     {activeChamp.tags
@@ -2162,7 +2162,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           </h3>
                           {customVsTips?.length ? (
                             <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                              الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. Q/W/E/R أزرار المهارات في لول بي سي، و1/2/3/4 في وايلد ريفت.
+                              الشرح مبسّط: بنشرحلك أخطر حاجة في مهاراته وإيه اللي تعمله. Q/W/E/R أزرار المهارات في LoL PC، و1/2/3/4 في وايلد ريفت.
                             </p>
                           ) : null}
                           {(() => {
@@ -3302,7 +3302,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
                 <span>
                   {lang !== 'en'
-                    ? `بطولات وفرق ${game === 'wild-rift' ? 'وايلد ريفت' : 'لول بي سي'}`
+                    ? `بطولات وفرق ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'}`
                     : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Esports`}
                 </span>
               </button>
@@ -3316,7 +3316,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <HorusCreatorsIcon className="w-4 h-4 shrink-0" />
                 <span>
                   {lang !== 'en'
-                    ? `صنّاع محتوى ${game === 'wild-rift' ? 'وايلد ريفت' : 'لول بي سي'}`
+                    ? `صنّاع محتوى ${game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'}`
                     : `${game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'} Creators`}
                 </span>
               </button>

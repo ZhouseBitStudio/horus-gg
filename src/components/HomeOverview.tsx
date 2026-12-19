@@ -408,7 +408,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-8 gap-y-6">
             {homeMatchesByGame.map(({ game, matches }) => {
               const gameLabel = ar
-                ? game === 'valorant' ? 'فالورانت' : game === 'wild-rift' ? 'وايلد ريفت' : 'لول بي سي'
+                ? game === 'valorant' ? 'فالورانت' : game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'
                 : game === 'valorant' ? 'VALORANT' : game === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
               const gameAccent = getGameColors(game, theme).accent;
               return (
@@ -635,7 +635,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {ar ? 'البطولات العالمية' : 'Global tournaments'}
               </h2>
               <p className="section-head__sub">
-                {ar ? 'جدول البطولات الكبرى في لول بي سي وفالورانت ووايلد ريفت.' : 'Major championships across LoL PC, VALORANT and Wild Rift.'}
+                {ar ? 'جدول البطولات الكبرى في LoL PC وفالورانت ووايلد ريفت.' : 'Major championships across LoL PC, VALORANT and Wild Rift.'}
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -675,7 +675,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <div className={`grid grid-cols-1 ${homeDisplayedTournaments.length > 1 ? 'md:grid-cols-2 lg:grid-cols-3' : ''} gap-4`}>
               {homeDisplayedTournaments.map((t) => {
                 const gameBadge = ar
-                  ? t.game === 'lol-pc' ? 'لول بي سي' : t.game === 'wild-rift' ? 'وايلد ريفت' : 'فالورانت'
+                  ? t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'وايلد ريفت' : 'فالورانت'
                   : t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT';
                 const gameColor = getGameColors(t.game, theme).accent;
                 const statusLabel =
@@ -795,7 +795,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </h3>
               <p className="text-sm leading-relaxed mt-2" style={{ color: 'var(--text-secondary)' }}>
                 {ar
-                  ? 'أدوات وايلد ريفت ولول بي سي بصفحات مستقلة تعرض الخصائص والمكوّنات وشجرة الترقية.'
+                  ? 'أدوات وايلد ريفت وLoL PC بصفحات مستقلة تعرض الخصائص والمكوّنات وشجرة الترقية.'
                   : 'Wild Rift and LoL PC items with dedicated pages showing stats, components and upgrade paths.'}
               </p>
             </div>
@@ -832,7 +832,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </h3>
               <p className="text-sm leading-relaxed mt-2" style={{ color: 'var(--text-secondary)' }}>
                 {ar
-                  ? 'دليل صنّاع محتوى لول بي سي ووايلد ريفت وفالورانت، مع المفضلة والترتيب والتصفية حسب اللعبة.'
+                  ? 'دليل صنّاع محتوى LoL PC ووايلد ريفت وفالورانت، مع المفضلة والترتيب والتصفية حسب اللعبة.'
                   : 'A directory of LoL PC, Wild Rift and VALORANT creators with favorites, sorting and game filters.'}
               </p>
             </div>

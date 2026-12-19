@@ -68,7 +68,7 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
                   <Trophy className="h-4 w-4 shrink-0" />
                   <span title={item.title}>{item.title}</span>
                   <span className="rounded-full border px-2 py-0.5 text-[10px] font-extrabold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                    {item.game === 'wild-rift' ? (rtl ? 'وايلد ريفت' : 'Wild Rift') : item.game === 'lol-pc' ? (rtl ? 'لول بي سي' : 'LoL PC') : rtl ? 'فالورانت' : 'Valorant'}
+                    {item.game === 'wild-rift' ? (rtl ? 'وايلد ريفت' : 'Wild Rift') : item.game === 'lol-pc' ? (rtl ? 'LoL PC' : 'LoL PC') : rtl ? 'فالورانت' : 'Valorant'}
                   </span>
                   {!item.hasFinal && (
                     <span className="rounded-full border px-2 py-0.5 text-[10px] font-extrabold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>

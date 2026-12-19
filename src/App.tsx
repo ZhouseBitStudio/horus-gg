@@ -833,7 +833,7 @@ export function App() {
       home: { dAr: 'منصة عربية للرياضات الإلكترونية: أدلة الأبطال والأدوات والبيلدات، وبطولات ومباريات لول ووايلد ريفت وفالورانت، وصنّاع المحتوى.', dEn: 'An Arabic esports hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
       'wild-rift': { dAr: 'أبطال وايلد ريفت ببيلداتهم وأدواتهم وتعاويذهم، مع حيل ونصائح لكل بطل.', dEn: 'Wild Rift champions with their builds, items, runes and tricks.', img: '/hero/wild-rift-card.webp' },
       'lol-pc': { dAr: 'أبطال ليج أوف ليجيندز بالبيلدات والأدوات والمهارات، وقصصهم الكاملة.', dEn: 'League of Legends champions with builds, items, abilities and full lore.', img: '/champs/Ahri.webp' },
-      items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/varus-hero.webp' },
+      items: { dAr: 'موسوعة أدوات وايلد ريفت وLoL PC: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/varus-hero.webp' },
       valorant: { dAr: 'عملاء فالورانت وأسلحتهم، مع دليل لكل عميل ورماياته.', dEn: 'VALORANT agents and weapons with a guide and lineups for every agent.', img: '/hero/zaahen-card.webp' },
       esports: { dAr: 'سجل البطولات العالمية والإقليمية مع الأبطال والنتائج الموثقة لكل نسخة.', dEn: 'Tournament history with documented champions and results for every edition.', img: '/lore/regions/noxus-hero.webp' },
       teams: { dAr: 'دليل الفرق والمنظمات في لول ووايلد ريفت وفالورانت، مع التشكيلات والألقاب.', dEn: 'Teams and organisations across League, Wild Rift and VALORANT with rosters and titles.', img: '/hero/varus-hero.webp' },
@@ -1259,7 +1259,7 @@ export function App() {
                           borderRadius: 'var(--r-sm)',
                         }}
                       >
-                        {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
+                        {lang !== 'en' ? 'LoL PC' : 'LoL PC'}
                       </button>
                     </div>
                   </div>
@@ -1464,7 +1464,7 @@ export function App() {
                   {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
                 <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--brand-gold)] transition-colors inline-flex items-center min-h-11">
-                  {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
+                  {lang !== 'en' ? 'LoL PC' : 'LoL PC'}
                 </a>
                 <a href={`/items/${itemsGame}`} onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'الأدوات' : 'Items'}

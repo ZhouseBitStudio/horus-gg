@@ -123,7 +123,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                     <span className="rounded-full border px-2 py-0.5 text-[10px] font-extrabold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
                       {!t.games
                         ? ar ? 'كل الألعاب' : 'All games'
-                        : t.games.map((g) => (g === 'wild-rift' ? (ar ? 'وايلد ريفت' : 'Wild Rift') : g === 'lol-pc' ? (ar ? 'لول بي سي' : 'LoL PC') : ar ? 'فالورانت' : 'Valorant')).join(' · ')}
+                        : t.games.map((g) => (g === 'wild-rift' ? (ar ? 'وايلد ريفت' : 'Wild Rift') : g === 'lol-pc' ? (ar ? 'LoL PC' : 'LoL PC') : ar ? 'فالورانت' : 'Valorant')).join(' · ')}
                     </span>
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>

@@ -44,7 +44,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   );
 
   const gameMeta = {
-    'lol-pc': { label: lang !== 'en' ? 'لول بي سي' : 'LoL PC', color: '#8c661c' },
+    'lol-pc': { label: lang !== 'en' ? 'LoL PC' : 'LoL PC', color: '#8c661c' },
     'wild-rift': { label: lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift', color: '#0284c7' },
     valorant: { label: lang !== 'en' ? 'فالورانت' : 'Valorant', color: '#9b1c28' },
   };
@@ -81,7 +81,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
           <div className="page-head__actions">
             {[
               { id: 'all', ar: 'الكل', en: 'All' },
-              { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC' },
+              { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC' },
               { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
               { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
             ].map((g) => (

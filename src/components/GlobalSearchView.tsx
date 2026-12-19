@@ -47,7 +47,7 @@ export function buildGlobalSearchMatches(
     return `${arName} (${enName})`;
   };
 
-  const gameAr = (g: string) => (g === 'wild-rift' ? 'وايلد ريفت' : g === 'lol-pc' ? 'لول بي سي' : 'فالورانت');
+  const gameAr = (g: string) => (g === 'wild-rift' ? 'وايلد ريفت' : g === 'lol-pc' ? 'LoL PC' : 'فالورانت');
 
   // 1. Champions, one result per game the champion actually exists in.
   const champMatches = allChampions
@@ -65,7 +65,7 @@ export function buildGlobalSearchMatches(
       category: 'champion',
       game: 'lol-pc',
       title: c.name,
-      subtitle: lang !== 'en' ? 'بطل لول بي سي' : `LoL PC champion • ${c.title}`,
+      subtitle: lang !== 'en' ? 'بطل LoL PC' : `LoL PC champion • ${c.title}`,
       href: `/lol-pc/all/${c.id}`,
       image: getDDragonChampSquare('16.24.1', c.id),
     });
@@ -139,7 +139,7 @@ export function buildGlobalSearchMatches(
         category: 'item',
         game: 'lol-pc',
         title: lang !== 'en' && info.nameEn ? bilingualTitle(info.name, info.nameEn) : info.name,
-        subtitle: lang !== 'en' ? 'أداة لول بي سي' : 'LoL PC Item',
+        subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC Item',
         href: `/items/lol-pc/${encodeURIComponent(info.name)}`,
       });
     }
@@ -278,11 +278,11 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     icon: React.ReactNode;
   }[] = [
     { key: 'championsWr', labelAr: 'أبطال وايلد ريفت', labelEn: 'Wild Rift Champions', icon: <Shield className="w-4 h-4 text-[var(--amber-text)]" /> },
-    { key: 'championsLol', labelAr: 'أبطال لول بي سي', labelEn: 'LoL PC Champions', icon: <Shield className="w-4 h-4 text-[var(--amber-text)]" /> },
+    { key: 'championsLol', labelAr: 'أبطال LoL PC', labelEn: 'LoL PC Champions', icon: <Shield className="w-4 h-4 text-[var(--amber-text)]" /> },
     { key: 'pages', labelAr: 'الصفحات', labelEn: 'Pages', icon: <Search className="w-4 h-4 text-[var(--amber-text)]" /> },
     { key: 'agents', labelAr: 'عملاء فالورانت', labelEn: 'VALORANT Agents', icon: <Crosshair className="w-4 h-4 text-[var(--game-val-text)]" /> },
     { key: 'itemsWr', labelAr: 'أدوات وايلد ريفت', labelEn: 'Wild Rift Items', icon: <Package className="w-4 h-4 text-[var(--brand-gold)]" /> },
-    { key: 'itemsLol', labelAr: 'أدوات لول بي سي', labelEn: 'LoL PC Items', icon: <Package className="w-4 h-4 text-[var(--brand-gold)]" /> },
+    { key: 'itemsLol', labelAr: 'أدوات LoL PC', labelEn: 'LoL PC Items', icon: <Package className="w-4 h-4 text-[var(--brand-gold)]" /> },
     { key: 'players', labelAr: 'اللاعبون', labelEn: 'Players', icon: <Users className="w-4 h-4 text-[var(--brand-teal)]" /> },
     { key: 'teams', labelAr: 'الفرق', labelEn: 'Teams', icon: <Users className="w-4 h-4 text-[var(--brand-teal)]" /> },
     { key: 'creators', labelAr: 'صناع المحتوى', labelEn: 'Content Creators', icon: <Tv className="w-4 h-4 text-[var(--brand-teal)]" /> },
@@ -375,7 +375,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {[
-              { id: 'lol-pc' as NavSection, label: lang !== 'en' ? 'أبطال لول بي سي' : 'LoL PC champions' },
+              { id: 'lol-pc' as NavSection, label: lang !== 'en' ? 'أبطال LoL PC' : 'LoL PC champions' },
               { id: 'wild-rift' as NavSection, label: 'وايلد ريفت' },
               { id: 'valorant' as NavSection, label: 'فالورانت' },
               { id: 'items' as NavSection, label: lang !== 'en' ? 'الأدوات' : 'Items' },

@@ -46,9 +46,9 @@ export const LeagueStandingsView: React.FC<{ lang: Lang }> = ({ lang }) => {
       <header className="page-head" style={{ paddingTop: 0 }}>
         <div className="ed-kicker">
           <BarChart3 className="h-4 w-4" />
-          <span>{rtl ? 'جداول الدوري — لول بي سي' : 'League tables — LoL PC'}</span>
+          <span>{rtl ? 'جداول الدوري — LoL PC' : 'League tables — LoL PC'}</span>
         </div>
-        <h1 className="page-head__title">{rtl ? 'ترتيب دوريات لول بي سي' : 'LoL PC League Standings'}</h1>
+        <h1 className="page-head__title">{rtl ? 'ترتيب دوريات LoL PC' : 'LoL PC League Standings'}</h1>
         <p className="page-head__deck">{rtl ? 'الترتيب والنتائج من بيانات البطولة المنشورة.' : 'Standings and results from the published tournament feed.'}</p>
       </header>
       <nav className="flex gap-4 overflow-x-auto border-b" style={{ borderColor: 'var(--border-subtle)' }} aria-label={rtl ? 'اختيار الدوري' : 'Choose a league'}>
@@ -65,7 +65,7 @@ export const LeagueStandingsView: React.FC<{ lang: Lang }> = ({ lang }) => {
         </section>
       ) : (
         <section className="ui-panel space-y-4">
-          <h2>{rtl ? league.ar : league.en} — {rtl ? 'لول بي سي' : 'LoL PC'}</h2>
+          <h2>{rtl ? league.ar : league.en} — {rtl ? 'LoL PC' : 'LoL PC'}</h2>
           <TournamentLiveDetail descriptor={TOURNAMENT_API_MAP[league.id]} lang={lang} gameColor="var(--brand-gold)" />
         </section>
       )}

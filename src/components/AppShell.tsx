@@ -245,7 +245,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   }[] = [
     { id: 'home', labelAr: 'الرئيسية', labelEn: 'HOME', icon: <Home className="w-4 h-4" /> },
     { id: 'wild-rift', labelAr: 'وايلد ريفت', labelEn: 'WILD RIFT', icon: <BrandMark brand="wild-rift" className="w-4 h-4" /> },
-    { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
+    { id: 'lol-pc', labelAr: 'LoL PC', labelEn: 'LEAGUE PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
     { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <BrandMark brand="valorant" className="w-4 h-4" /> },
     { id: 'esports', labelAr: 'البطولات', labelEn: 'TOURNAMENTS', icon: <Trophy className="w-4 h-4" /> },
     { id: 'streamers', labelAr: 'صنّاع المحتوى', labelEn: 'CREATORS', icon: <Video className="w-4 h-4" /> },

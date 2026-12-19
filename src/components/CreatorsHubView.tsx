@@ -602,7 +602,7 @@ const locationLabel = (location: string | undefined, lang: Lang) => {
   return location;
 };
 
-const GAME_TITLE_AR: Record<string, string> = { 'lol-pc': 'لول بي سي', valorant: 'فالورانت', 'wild-rift': 'وايلد ريفت' };
+const GAME_TITLE_AR: Record<string, string> = { 'lol-pc': 'LoL PC', valorant: 'فالورانت', 'wild-rift': 'وايلد ريفت' };
 const GAME_TITLE_EN: Record<string, string> = { 'lol-pc': 'LoL PC', valorant: 'VALORANT', 'wild-rift': 'Wild Rift' };
 const gameTitle = (game: string, lang: Lang) => (lang !== 'en' ? GAME_TITLE_AR[game] : GAME_TITLE_EN[game]) || game;
 const tournamentFinished = (t: TournamentRecord) => {
