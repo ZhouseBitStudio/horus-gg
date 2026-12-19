@@ -2059,7 +2059,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 value={tournamentSort}
                 onChange={setTournamentSort}
                 label={lang !== 'en' ? 'ترتيب حسب:' : 'Sort by:'}
-                accent={streamersShowAll ? '#a67c28' : gameFilter === 'lol-pc' ? '#8c661c' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7'}
+                accent={streamersShowAll ? 'var(--brand-gold)' : gameFilter === 'lol-pc' ? 'var(--game-lol-text)' : gameFilter === 'valorant' ? 'var(--game-val-text)' : 'var(--game-wr-text)'}
                 options={[
                   { value: 'newest', label: lang !== 'en' ? 'الأحدث' : 'Newest' },
                   { value: 'oldest', label: lang !== 'en' ? 'الأقدم' : 'Oldest' },
@@ -2072,7 +2072,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 value={streamerSort}
                 onChange={setStreamerSort}
                 label={lang !== 'en' ? 'ترتيب حسب:' : 'Sort by:'}
-                accent={streamersShowAll ? '#a67c28' : gameFilter === 'lol-pc' ? '#8c661c' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7'}
+                accent={streamersShowAll ? 'var(--brand-gold)' : gameFilter === 'lol-pc' ? 'var(--game-lol-text)' : gameFilter === 'valorant' ? 'var(--game-val-text)' : 'var(--game-wr-text)'}
                 options={[
                   { value: 'az', label: lang !== 'en' ? 'أ - ي' : 'A - Z' },
                   { value: 'featured', label: lang !== 'en' ? 'الأشهر' : 'Popular' },
@@ -2237,7 +2237,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         const activeGame: 'lol-pc' | 'valorant' | 'wild-rift' = gameFilter;
         const gameColor = streamersShowAll
           ? 'var(--brand-gold)'
-          : activeGame === 'lol-pc' ? '#8c661c' : activeGame === 'valorant' ? '#9b1c28' : '#0284c7';
+          : activeGame === 'lol-pc' ? 'var(--game-lol-text)' : activeGame === 'valorant' ? 'var(--game-val-text)' : 'var(--game-wr-text)';
 
         const matchingEditions = streamersShowAll
           ? filteredTournaments
@@ -2888,7 +2888,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               if (ranked.length === 0) return null;
               const gameColor = streamersShowAll
                 ? 'var(--brand-gold)'
-                : gameFilter === 'lol-pc' ? '#8c661c' : gameFilter === 'valorant' ? '#9b1c28' : '#0284c7';
+                : gameFilter === 'lol-pc' ? 'var(--game-lol-text)' : gameFilter === 'valorant' ? 'var(--game-val-text)' : 'var(--game-wr-text)';
 
               return (
                 <div className="riot-panel overflow-hidden mt-6">
@@ -3539,14 +3539,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
               key: 'lol-pc' as const,
               titleAr: 'صناع محتوى LoL PC',
               titleEn: 'League of Legends PC Creators',
-              color: '#8c661c',
+              color: 'var(--game-lol-text)',
               items: filteredCreators.filter((c) => c.games.includes('lol-pc') && (!liveOnly || isCreatorLive(c))),
             },
             {
               key: 'valorant' as const,
               titleAr: 'صناع محتوى Valorant',
               titleEn: 'VALORANT Creators',
-              color: '#9b1c28',
+              color: 'var(--game-val-text)',
               items: filteredCreators.filter((c) => c.games.includes('valorant') && (!liveOnly || isCreatorLive(c))),
             },
           ]

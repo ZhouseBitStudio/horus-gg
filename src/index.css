@@ -1503,6 +1503,29 @@ h3, h4 {
   border-color: var(--brand-gold);
 }
 
+/* --------------------------------------------- champion detail (kit tab) */
+
+/* On desktop the two column wrappers dissolve so each panel is its own grid
+   item; dense packing pairs abilities + matchups, then combos + tips, which
+   keeps both halves of the page filled instead of leaving a dead column. */
+@media (min-width: 1024px) {
+  .champ-kit-grid {
+    grid-auto-flow: row dense;
+  }
+
+  .champ-kit-col {
+    display: contents;
+  }
+
+  .champ-kit-grid > .champ-kit-col > .champ-kit-panel--7 {
+    grid-column: span 7;
+  }
+
+  .champ-kit-grid > .champ-kit-col > .champ-kit-panel--5 {
+    grid-column: span 5;
+  }
+}
+
 /* ----------------------------------------------------------- footer */
 
 .site-footer {

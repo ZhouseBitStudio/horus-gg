@@ -392,7 +392,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         </div>
 
         {/* Front-page board: real matches first, framed by the season image once. */}
-        <aside className="min-w-0" aria-label={ar ? 'لوحة المباريات' : 'Match board'}>
+        <section className="min-w-0" aria-label={ar ? 'لوحة المباريات' : 'Match board'}>
           <div className="match-board">
             <div className="match-board__media" style={{ backgroundColor: 'var(--bg-elevated)' }}>
               <img
@@ -804,6 +804,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 const gLabel = mainGame === 'valorant' ? 'VALORANT' : mainGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
                 const crest = crestUrlForTeam(tm.name) || tm.avatarUrl;
                 const gameAccent = getGameColors(mainGame, theme).accent;
+                const gameTextColor = mainGame === 'valorant' ? 'var(--game-val-text)' : mainGame === 'wild-rift' ? 'var(--game-wr-text)' : 'var(--game-lol-text)';
                 return (
                   <a
                     key={tm.id}
@@ -814,7 +815,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     <CrestTile logo={crest} name={tm.name} size={36} />
                     <span className="flex flex-col min-w-0 flex-1">
                       <span className="font-bold text-sm break-words leading-tight">{tm.name}</span>
-                      <span className="text-[11px] font-bold mt-0.5" style={{ color: gameAccent }}>
+                      <span className="text-[11px] font-bold mt-0.5" style={{ color: gameTextColor }}>
                         {gLabel}
                       </span>
                     </span>

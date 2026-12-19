@@ -1608,10 +1608,10 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
                 </section>
               )}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div className="champ-kit-grid grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left 7 Cols: Interactive Abilities + Combos right beneath */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="riot-panel p-6 space-y-5">
+                <div className="champ-kit-col lg:col-span-7 space-y-6 lg:space-y-0">
+                  <div className="champ-kit-panel champ-kit-panel--7 riot-panel p-6 space-y-5">
                   <h2 className="text-base font-black" style={{ color: accentText }}>
                     {game === 'wild-rift'
                       ? lang !== 'en'
@@ -1658,7 +1658,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                     className="w-12 h-12 sm:w-14 sm:h-14 horus-icon-bevel object-cover"
                                   />
                                   <span
-                                    className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[#010a13] text-[10px] font-display font-bold"
+                                    className="absolute -bottom-2 start-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-[var(--bg-base)] text-[10px] font-display font-bold"
                                     style={{ color: accentText }}
                                   >
                                     {game === 'wild-rift' && ab.key === '4' && lang !== 'en' ? 'ألت' : ab.key}
@@ -1788,7 +1788,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
 
                   {championCombos.length > 0 && (
-                    <section className="riot-panel p-5 sm:p-6 space-y-4">
+                    <section className="champ-kit-panel champ-kit-panel--7 riot-panel p-5 sm:p-6 space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <Swords className="w-4 h-4" style={{ color: accentText }} />
@@ -1998,8 +1998,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
 
                 {/* Right 5 Cols: Matchups & Quick Tips */}
-                <div className="lg:col-span-5 space-y-5">
-                  <div className="riot-panel p-6 space-y-5">
+                <div className="champ-kit-col lg:col-span-5 space-y-5 lg:space-y-0">
+                  <div className="champ-kit-panel champ-kit-panel--5 riot-panel p-6 space-y-5">
                     <h2 className="text-base font-black" style={{ color: accentText }}>
                       {lang !== 'en' ? 'المواجهات (Counters)' : 'Counter Matchups'}
                     </h2>
@@ -2068,7 +2068,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
 
                   {(allyTips.length > 0 || enemyTips.length > 0) && (
-                    <div className="riot-panel p-6 space-y-4">
+                    <div className="champ-kit-panel champ-kit-panel--5 riot-panel p-6 space-y-4">
                       {allyTips.length > 0 && (
                         <div className="space-y-2">
                           <h3 className="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
@@ -2398,7 +2398,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                               const icon = getWrRuneIcon(runeName);
                               return (
                                 <ItemTooltip key={runeName} game={game} name={runeName} nameAr={getWrRuneNameAr(runeName)} customNoteAr={getWrRuneDesc(runeName, 'ar')} customNoteEn={getWrRuneDesc(runeName, 'en')} customIconSrc={icon} categoryLabel={lang !== 'en' ? 'رونة وايلد ريفت' : 'Wild Rift Rune'} lang={lang}>
-                                  <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25" style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}>
+                                  <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                                     {icon && <span className="w-8 h-8 horus-icon-hex p-[1.5px] shrink-0 flex items-center justify-center" style={{ backgroundColor: `${color}99` }}><img loading="lazy" decoding="async" src={icon} alt="" className="w-full h-full horus-icon-hex object-cover" style={{ backgroundColor: 'var(--bg-surface)' }} /></span>}
                                     <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? getWrRuneNameAr(runeName) : runeName}</span>
                                   </div>
@@ -2434,7 +2434,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           categoryLabel={lang !== 'en' ? 'رونة أساسية (Keystone)' : 'Keystone'}
                           lang={lang}
                         >
-                          <div className="flex items-center gap-3 p-3 rounded-xl border" style={{ backgroundColor: 'rgba(10,14,22,0.62)', borderColor: `${accent}88` }}>
+                          <div className="flex items-center gap-3 p-3 rounded-xl border" style={{ backgroundColor: 'var(--bg-surface)', borderColor: `${accent}88` }}>
                             {getWrRuneIcon(currentBuild.keystone) && <img loading="lazy" decoding="async" src={getWrRuneIcon(currentBuild.keystone)} alt="" className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0" />}
                             <div className="min-w-0">
                               <div className="text-[10px] font-black uppercase tracking-wide" style={{ color: accent }}>{lang !== 'en' ? 'المفتاح' : 'Keystone'}</div>
@@ -2444,7 +2444,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                         </ItemTooltip>
                       )}
 
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
+                      <div className={`grid grid-cols-1 ${primaryPath && secondaryPath ? 'lg:grid-cols-2' : ''} gap-3.5 items-start`}>
                         {renderPathCard(primaryPath, selectedPrimary, 'primary')}
                         {renderPathCard(secondaryPath, selectedSecondary, 'secondary')}
                         {!primaryPath && currentRunes.length > 0 && (
@@ -2470,7 +2470,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                     <section
                       className="p-3.5 sm:p-5 rounded-2xl border space-y-4 overflow-visible relative z-20"
                       style={{
-                        background: `linear-gradient(180deg, rgba(16,22,33,0.96) 0%, var(--bg-surface) 100%)`,
+                        background: `linear-gradient(180deg, color-mix(in srgb, var(--bg-muted) 65%, var(--bg-surface)) 0%, var(--bg-surface) 100%)`,
                         borderColor: 'var(--border-subtle)',
                       }}
                     >
@@ -2523,7 +2523,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                           >
                             <div
                               className="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl border cursor-help transition-colors hover:border-opacity-80"
-                              style={{ backgroundColor: 'rgba(10,14,22,0.72)', borderColor: `${pColor}60` }}
+                              style={{ backgroundColor: 'var(--bg-muted)', borderColor: `${pColor}60` }}
                             >
                               {getRuneIcon(currentBuild.keystone) && (
                                 <span
@@ -2566,7 +2566,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 onClick={() => setExpandedPrimaryRunes((prev) => !prev)}
                                 className="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all"
                                 style={{
-                                  backgroundColor: expandedPrimaryRunes ? `${pColor}1c` : 'rgba(10,14,22,0.55)',
+                                  backgroundColor: expandedPrimaryRunes ? `${pColor}1c` : 'var(--bg-muted)',
                                   borderColor: expandedPrimaryRunes ? `${pColor}75` : 'var(--border-subtle)',
                                 }}
                               >
@@ -2654,7 +2654,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           lang={lang}
                                         >
                                           <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25"
-                                            style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}
+                                            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                                           >
                                             {rIcon && (
                                               <span
@@ -2700,7 +2700,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                 onClick={() => setExpandedSecondaryRunes((prev) => !prev)}
                                 className="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all"
                                 style={{
-                                  backgroundColor: expandedSecondaryRunes ? `${sColor}1c` : 'rgba(10,14,22,0.55)',
+                                  backgroundColor: expandedSecondaryRunes ? `${sColor}1c` : 'var(--bg-muted)',
                                   borderColor: expandedSecondaryRunes ? `${sColor}75` : 'var(--border-subtle)',
                                 }}
                               >
@@ -2788,7 +2788,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                                           lang={lang}
                                         >
                                           <div className="relative flex items-center gap-3 p-2 rounded-xl border cursor-help transition-colors hover:border-white/25"
-                                            style={{ backgroundColor: 'rgba(10,14,22,0.65)', borderColor: 'var(--border-subtle)' }}
+                                            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                                           >
                                             {rIcon && (
                                               <span
@@ -3470,7 +3470,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                             </div>
                           </div>
                           <span
-                            className="px-2.5 py-0.5 rounded-full text-xs font-display font-bold border bg-[#010a13]/85"
+                            className="px-2.5 py-0.5 rounded-full text-xs font-display font-bold border bg-[var(--bg-base)]/85"
                             style={{ borderColor: `${accent}80`, color: accentText }}
                           >
                             {b.tier}

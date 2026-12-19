@@ -72,7 +72,7 @@ export function SortDropdown<T extends string = string>({
         className="sm:hidden h-8 ps-2.5 pe-2 rounded-full border flex items-center gap-1 text-[11.5px] font-semibold cursor-pointer transition-colors max-w-[168px]"
         style={{
           backgroundColor: 'var(--bg-surface)',
-          borderColor: open ? `${accent}66` : 'var(--border-subtle)',
+          borderColor: open ? `color-mix(in srgb, ${accent} 40%, transparent)` : 'var(--border-subtle)',
           color: 'var(--text-primary)',
         }}
       >
@@ -185,7 +185,7 @@ export function SortDropdown<T extends string = string>({
                     onClick={() => pick(opt.value)}
                     className="w-full min-h-[48px] px-3 rounded-lg flex items-center justify-between gap-3 text-start text-[13.5px] cursor-pointer"
                     style={{
-                      backgroundColor: isSelected ? `${accent}14` : 'transparent',
+                      backgroundColor: isSelected ? `color-mix(in srgb, ${accent} 8%, transparent)` : 'transparent',
                       color: isSelected ? accent : 'var(--text-primary)',
                       fontWeight: isSelected ? 700 : 500,
                     }}
