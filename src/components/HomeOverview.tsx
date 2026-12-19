@@ -389,7 +389,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </button>
         </section>
 
-        {/* Dedicated matches place: one labelled block per game, never mixed. */}
+        {/* Dedicated matches place: one broadcast panel per game, never mixed. */}
         <section aria-labelledby="home-matches-title">
           <div className="section-head">
             <div className="section-head__text">
@@ -405,35 +405,62 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-8 gap-y-6">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">
             {homeMatchesByGame.map(({ game, matches }) => {
               const gameLabel = ar
                 ? game === 'valorant' ? 'فالورانت' : game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'
                 : game === 'valorant' ? 'VALORANT' : game === 'wild-rift' ? 'Wild Rift' : 'LoL PC';
               const gameAccent = getGameColors(game, theme).accent;
+              // Short clean date: "14 نوفمبر 2026", never raw ISO/time clutter.
+              const matchDate = (m: EsportsMatchEntry) => {
+                const iso = m.startsAt ? Date.parse(m.startsAt) : NaN;
+                const raw = String(m.timeLabel || '').match(/(20\d{2})-(\d{2})-(\d{2})/);
+                const when = !Number.isNaN(iso) ? new Date(iso) : raw ? new Date(`${raw[1]}-${raw[2]}-${raw[3]}T12:00:00`) : null;
+                if (when && !Number.isNaN(when.getTime())) {
+                  const date = new Intl.DateTimeFormat(ar ? 'ar-EG-u-nu-latn' : 'en-GB', {
+                    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Cairo',
+                  }).format(when);
+                  if (m.status === 'upcoming' && !Number.isNaN(iso)) {
+                    const time = new Intl.DateTimeFormat(ar ? 'ar-EG-u-nu-latn' : 'en-GB', {
+                      hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Cairo',
+                    }).format(when);
+                    return `${date} · ${time}`;
+                  }
+                  return date;
+                }
+                const year = String(m.timeLabel || '').match(/20\d{2}/);
+                return year ? year[0] : '';
+              };
               return (
-                <div key={game} className="min-w-0">
-                  <h3 className="flex items-center gap-2 pb-2 border-b text-sm font-black" style={{ borderColor: 'var(--border-subtle)', color: gameAccent }}>
-                    <BrandMark brand={game} className={game === 'wild-rift' ? 'w-6 h-4 shrink-0' : 'w-4 h-4 shrink-0'} />
+                <div
+                  key={game}
+                  className="flex min-w-0 flex-col overflow-hidden rounded-xl border"
+                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', borderTop: `2px solid ${gameAccent}` }}
+                >
+                  <h3
+                    className="flex items-center gap-2 border-b px-4 py-3 text-sm font-extrabold"
+                    style={{ borderColor: 'var(--border-subtle)', color: gameAccent }}
+                  >
+                    <BrandMark brand={game} className={game === 'wild-rift' ? 'h-4 w-6 shrink-0' : 'h-4 w-4 shrink-0'} />
                     <span>{gameLabel}</span>
                   </h3>
 
                   {!matchesLoaded ? (
-                    <div className="divide-y divide-[var(--border-subtle)]" aria-busy="true">
+                    <div className="flex-1 divide-y divide-[var(--border-subtle)]" aria-busy="true">
                       <span className="sr-only">{ar ? 'جارٍ تحميل المباريات…' : 'Loading matches…'}</span>
                       {[0, 1, 2].map((i) => (
-                        <div key={i} className="py-3 animate-pulse">
-                          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+                        <div key={i} className="animate-pulse px-4 py-4">
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                             <div className="h-3.5" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
-                            <div className="h-4 w-10" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
+                            <div className="h-6 w-14" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 4 }} />
                             <div className="h-3.5" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
                           </div>
-                          <div className="mt-2 h-3 w-2/3" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
+                          <div className="mt-3 h-3 w-1/2" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
                         </div>
                       ))}
                     </div>
                   ) : matches.length ? (
-                    <div className="divide-y divide-[var(--border-subtle)]">
+                    <div className="flex-1 divide-y divide-[var(--border-subtle)]">
                       {matches.map((m) => {
                         const score = m.status === 'upcoming' ? null : seriesScore(m);
                         const winner =
@@ -442,56 +469,67 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                             ? Number(score.a) > Number(score.b) ? 1 : 2
                             : undefined);
                         const teamClass = (side: 1 | 2) =>
-                          winner === side
-                            ? 'font-black'
-                            : winner
-                              ? 'font-semibold opacity-60'
-                              : 'font-bold';
+                          winner === side ? 'font-extrabold' : winner ? 'font-semibold opacity-55' : 'font-bold';
                         const statusLabel =
                           m.status === 'live'
-                            ? ar ? '● مباشر' : '● LIVE'
+                            ? ar ? 'مباشر' : 'LIVE'
                             : m.status === 'upcoming'
                               ? ar ? 'قادمة' : 'Upcoming'
                               : ar ? 'انتهت' : 'Final';
+                        const date = matchDate(m);
+                        const event = ar ? m.eventAr || m.event : m.event;
+                        const round = ar ? m.roundInfoAr || m.roundInfo : m.roundInfo;
                         return (
-                          <div key={m.id} className="py-3">
-                            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-                              <a
-                                href={teamProfileHash(m.team1, m.game)}
-                                className={`flex min-w-0 items-center justify-end gap-2 text-end text-xs sm:text-sm hover:text-[var(--brand-gold)] transition-colors ${teamClass(1)}`}
-                                style={winner === 1 ? { color: 'var(--brand-gold)' } : undefined}
-                                title={m.team1}
-                              >
-                                <span className="min-w-0 line-clamp-2 leading-tight">{m.team1}</span>
-                                <CrestTile logo={m.team1Logo} name={m.team1} size={28} />
-                              </a>
-                              <bdi
-                                dir="ltr"
-                                className="font-num shrink-0 px-1 text-xs sm:text-sm font-extrabold tabular-nums"
-                                style={{ color: m.status === 'live' ? 'var(--live)' : 'var(--text-primary)' }}
-                              >
-                                {m.status === 'upcoming' ? (ar ? 'ضد' : 'VS') : `${score?.a ?? '–'} – ${score?.b ?? '–'}`}
-                              </bdi>
-                              <a
-                                href={teamProfileHash(m.team2, m.game)}
-                                className={`flex min-w-0 items-center gap-2 text-start text-xs sm:text-sm hover:text-[var(--brand-gold)] transition-colors ${teamClass(2)}`}
-                                style={winner === 2 ? { color: 'var(--brand-gold)' } : undefined}
-                                title={m.team2}
-                              >
-                                <CrestTile logo={m.team2Logo} name={m.team2} size={28} />
-                                <span className="min-w-0 line-clamp-2 leading-tight">{m.team2}</span>
-                              </a>
-                            </div>
-                            <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                              <span className="min-w-0 truncate">
-                                {ar ? m.eventAr || m.event : m.event}
-                                {(m.roundInfoAr || m.roundInfo) && (
-                                  <> • {ar ? m.roundInfoAr || m.roundInfo : m.roundInfo}</>
-                                )}
+                          <div key={m.id} className="px-4 py-3">
+                            {([1, 2] as const).map((side) => {
+                              const name = side === 1 ? m.team1 : m.team2;
+                              const logo = side === 1 ? m.team1Logo : m.team2Logo;
+                              const goals = side === 1 ? score?.a : score?.b;
+                              const isWinner = winner === side;
+                              return (
+                                <a
+                                  key={side}
+                                  href={teamProfileHash(name, m.game)}
+                                  className={`flex min-w-0 items-center gap-2.5 py-1 text-[13px] leading-snug transition-colors hover:text-[var(--brand-gold)] ${teamClass(side)}`}
+                                  style={isWinner ? { color: 'var(--brand-gold)' } : undefined}
+                                  title={name}
+                                >
+                                  <CrestTile logo={logo} name={name} size={28} />
+                                  <span className="min-w-0 flex-1 truncate">{name}</span>
+                                  <bdi
+                                    dir="ltr"
+                                    className="font-num w-7 shrink-0 text-center text-base font-extrabold tabular-nums"
+                                    style={{
+                                      color: m.status === 'live'
+                                        ? 'var(--live)'
+                                        : isWinner
+                                          ? 'var(--brand-gold)'
+                                          : winner
+                                            ? 'var(--text-secondary)'
+                                            : 'var(--text-primary)',
+                                    }}
+                                  >
+                                    {m.status === 'upcoming' ? '–' : goals ?? '–'}
+                                  </bdi>
+                                </a>
+                              );
+                            })}
+                            <div className="mt-2 flex items-center justify-between gap-3 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                              <span className="min-w-0 truncate" title={round ? `${event} · ${round}` : event}>
+                                {event}
+                                {round && <span className="hidden sm:inline"> · {round}</span>}
                               </span>
-                              <span className="shrink-0 inline-flex items-center gap-1.5">
-                                <span className={m.status === 'live' ? 'font-extrabold' : 'font-bold'} style={m.status === 'live' ? { color: 'var(--live)' } : undefined}>{statusLabel}</span>
-                                {m.timeLabel && <bdi dir="ltr" className="tabular-nums">{m.timeLabel}</bdi>}
+                              <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                                {m.status === 'live' && (
+                                  <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--live)' }} aria-hidden="true" />
+                                )}
+                                <span
+                                  className="font-bold"
+                                  style={m.status === 'live' ? { color: 'var(--live)' } : undefined}
+                                >
+                                  {statusLabel}
+                                </span>
+                                {date && <span>· {date}</span>}
                               </span>
                             </div>
                           </div>
@@ -499,10 +537,20 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       })}
                     </div>
                   ) : (
-                    <p className="py-3 text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="flex-1 px-4 py-4 text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
                       {ar ? 'لا يوجد مباريات حاليا' : 'No matches currently'}
                     </p>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('matches')}
+                    className="mt-auto flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 border-t px-4 py-2.5 text-xs font-bold transition-colors hover:text-[var(--brand-gold)]"
+                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                  >
+                    <span>{ar ? `كل مباريات ${gameLabel}` : `All ${gameLabel} matches`}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               );
             })}
