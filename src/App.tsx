@@ -1060,6 +1060,7 @@ export function App() {
             allItems={allItems}
             allAgents={allAgents}
             creators={allCreators}
+            loading={loadingChampions || loadingAgents}
             onSearchChange={setSearchQuery}
             onNavigate={handleSelectSection}
           />
@@ -1305,10 +1306,6 @@ export function App() {
           <SettingsAdminView
             lang={lang}
             theme={theme}
-            onToggleLang={() => {
-              // Arabic only: the settings language toggle (removed in its own
-              // port) must not flip the site to English.
-            }}
             onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             authUser={authUser}
             isAdmin={isAdmin}

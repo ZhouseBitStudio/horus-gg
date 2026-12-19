@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "2285cae9caff4e43a978477e85979788c4113fe5",
+  "generatedFromCommit": "4ec67132b0409aedad96cc368f96d92a0380038f",
   "counts": {
     "dataFiles": 43,
     "tournaments": 74,
@@ -24,8 +24,8 @@
     "curatedValorantTeamRosters": 23,
     "curatedTeamCrests": 29,
     "smokeRoutes": 32,
-    "publicFiles": 876,
-    "publicImages": 870,
+    "publicFiles": 878,
+    "publicImages": 872,
     "dataExternalLinks": 1473
   },
   "exports": {
@@ -355,6 +355,8 @@
     "public/avatars/za3bolat.webp": "f2efccd006275fb77139832da8f86ba4a8dd5c1637c49604a3a0cc013788e1f4",
     "public/avatars/zoser.jpg": "c5da0c1ed76ed6fa9ea8578e3cb9aefc5f1e3bd99bdfcec1a5200bd671c1fdf1",
     "public/avatars/zoser.webp": "5ae83fc40fe754c6afdb7a0ed943d86f61b827382abefd1ebf784920f147da49",
+    "public/brand/horus-eye-hq.png": "17d32dd3f700e614bd5c257be2144d175041c2c5b58184ef8cd7b2b1a2cfa2bc",
+    "public/brand/horus-eye.png": "b3f85cf033775e6f81dac8d4b3ab4cf632559262a2074b8a891fbbc9136f4a4c",
     "public/brand/league-of-legends.svg": "6066a11999991a1003546c5180c832462a85d31bec0279223fdd2a960522e41d",
     "public/brand/wild-rift-logo.png": "d48c9a0771f02f5118a66dc3a68683d48be8815391a5374a5cb10fc4b08b02e2",
     "public/champs/Aatrox.webp": "8285497eb8b9859d5695cf0c079528d1a9625e179209ba4355b3ef281e9d0968",

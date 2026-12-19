@@ -274,12 +274,22 @@ export interface EsportsMatchCenterData {
   live: EsportsMatchEntry[];
   upcoming: EsportsMatchEntry[];
   results: EsportsMatchEntry[];
+  /** True when the live feed could not be read (curated fallbacks may still stand). */
+  error?: boolean;
 }
+
+const cleanMatchEntry = (m: EsportsMatchEntry): EsportsMatchEntry => ({
+  ...m,
+  score1: m.score1 === undefined || m.score1 === null || String(m.score1) === 'undefined' || String(m.score1) === 'null' ? undefined : String(m.score1),
+  score2: m.score2 === undefined || m.score2 === null || String(m.score2) === 'undefined' || String(m.score2) === 'null' ? undefined : String(m.score2),
+  winnerIndex: m.winnerIndex === 1 || m.winnerIndex === 2 ? m.winnerIndex : undefined,
+});
 
 export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData> {
   const live: EsportsMatchEntry[] = [];
   const upcoming: EsportsMatchEntry[] = [];
   const results: EsportsMatchEntry[] = [];
+  let feedError = false;
 
   // Fetch match data through the same-origin worker endpoint.
   try {
@@ -292,11 +302,14 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
         upcoming?: EsportsMatchEntry[];
         results?: EsportsMatchEntry[];
       };
-      if (Array.isArray(json.live)) live.push(...json.live);
-      if (Array.isArray(json.upcoming)) upcoming.push(...json.upcoming);
-      if (Array.isArray(json.results)) results.push(...json.results);
+      if (Array.isArray(json.live)) live.push(...json.live.map(cleanMatchEntry));
+      if (Array.isArray(json.upcoming)) upcoming.push(...json.upcoming.map(cleanMatchEntry));
+      if (Array.isArray(json.results)) results.push(...json.results.map(cleanMatchEntry));
+    } else {
+      feedError = true;
     }
   } catch {
+    feedError = true;
     // Curated results below keep the page useful when the worker is unavailable.
   }
 
@@ -307,6 +320,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
   const hasWrResults = results.some((r) => r.game === 'wild-rift');
   const hasLolResults = results.some((r) => r.game === 'lol-pc');
   for (const t of TOURNAMENTS_DATA) {
+    if (t.teamAchievement) continue;
     if (t.game === 'valorant' && hasValResults) continue;
     if (t.game === 'wild-rift' && hasWrResults) continue;
     if (t.game === 'lol-pc' && hasLolResults) continue;
@@ -323,8 +337,8 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
           roundInfoAr: m.stageAr,
           team1: m.team1,
           team2: m.team2,
-          score1: String(m.score1),
-          score2: String(m.score2),
+          score1: m.score1 === undefined ? undefined : String(m.score1),
+          score2: m.score2 === undefined ? undefined : String(m.score2),
           winnerIndex: m.winnerIndex,
           timeLabel: m.timeCairo ? `${m.date} ${m.timeCairo} EET` : m.date,
           url: `/esports/tournaments/${t.game}/${t.id}`,
@@ -359,7 +373,7 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
     }
   }
 
-  return { live, upcoming, results };
+  return { live, upcoming, results, error: feedError };
 }
 
 export async function fetchUpcomingEsportsMatches(): Promise<UpcomingMatchItem[]> {

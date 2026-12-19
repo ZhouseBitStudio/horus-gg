@@ -4,7 +4,6 @@ import {
   Bell,
   BellOff,
   Check,
-  Globe,
   LogOut,
   Moon,
   Plus,
@@ -30,7 +29,6 @@ import { subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/p
 interface SettingsAdminViewProps {
   lang: Lang;
   theme: 'dark' | 'light';
-  onToggleLang: () => void;
   onToggleTheme: () => void;
   authUser: AuthUser | null;
   isAdmin: boolean;
@@ -42,7 +40,6 @@ interface SettingsAdminViewProps {
 export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
   lang,
   theme,
-  onToggleLang,
   onToggleTheme,
   authUser,
   isAdmin,
@@ -190,17 +187,8 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
 
         {/* Language & Theme */}
         <div className="p-4 sm:p-5 rounded-[8px] border space-y-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
-          <div className="text-sm font-black">{isAr ? 'اللغة والمظهر' : 'Language & Theme'}</div>
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={onToggleLang}
-              className="p-3 min-h-11 rounded-[6px] border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-white/5"
-              style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
-            >
-              <Globe className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
-              <span>{lang === 'ar' ? 'العربية (تبديل لـ EN)' : 'English (Switch to عربي)'}</span>
-            </button>
+          <div className="text-sm font-black">{isAr ? 'المظهر' : 'Theme'}</div>
+          <div className="grid grid-cols-1 gap-2.5">
             <button
               type="button"
               onClick={onToggleTheme}
