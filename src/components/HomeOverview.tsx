@@ -511,7 +511,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </button>
             </div>
           </div>
-        </aside>
+        </section>
         </div>
       </section>
 
