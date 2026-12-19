@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { GLOSSARY, GLOSSARY_CATEGORIES, searchGlossary, type GlossaryCategory } from '../data/glossary';
 import type { Lang } from '../types';
@@ -18,6 +18,12 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
     const searched = searchGlossary(query);
     return category === 'all' ? searched : searched.filter((t) => t.category === category);
   }, [query, category]);
+
+  // /glossary/<term> lands on that term.
+  useEffect(() => {
+    const slug = window.location.pathname.match(/^\/glossary\/([a-z0-9-]+)\/?$/i)?.[1];
+    if (slug) document.getElementById(slug)?.scrollIntoView({ block: 'start' });
+  }, []);
 
   const grouped = useMemo(
     () =>
@@ -61,7 +67,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
               type="button"
               onClick={() => setQuery('')}
               aria-label={ar ? 'مسح البحث' : 'Clear search'}
-              className="shrink-0 cursor-pointer"
+              className="shrink-0 cursor-pointer min-h-11 min-w-11 flex items-center justify-center"
               style={{ color: 'var(--text-secondary)' }}
             >
               <X className="w-4 h-4" />
@@ -76,7 +82,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                 key={c.id}
                 type="button"
                 onClick={() => setCategory(c.id)}
-                className="cursor-pointer border px-3 min-h-[34px] text-xs font-bold transition-colors"
+                className="cursor-pointer border px-3 min-h-11 text-xs font-bold transition-colors"
                 style={{
                   borderRadius: 'var(--r-sm)',
                   borderColor: active ? 'var(--brand-gold)' : 'var(--border-subtle)',
@@ -90,6 +96,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
           })}
         </div>
       </div>
+
 
       {grouped.length === 0 ? (
         <p className="py-12 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -113,6 +120,11 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                         {t.ar}
                       </span>
                     )}
+                    <span className="rounded-full border px-2 py-0.5 text-[10px] font-extrabold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                      {!t.games
+                        ? ar ? 'كل الألعاب' : 'All games'
+                        : t.games.map((g) => (g === 'wild-rift' ? (ar ? 'وايلد ريفت' : 'Wild Rift') : g === 'lol-pc' ? (ar ? 'لول بي سي' : 'LoL PC') : ar ? 'فالورانت' : 'Valorant')).join(' · ')}
+                    </span>
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                     {ar ? t.short : t.shortEn}

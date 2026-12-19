@@ -44,10 +44,14 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   );
 
   const gameMeta = {
-    'lol-pc': { label: 'LoL PC', color: '#8c661c' },
-    'wild-rift': { label: 'Wild Rift', color: '#0284c7' },
-    valorant: { label: 'Valorant', color: '#9b1c28' },
+    'lol-pc': { label: lang !== 'en' ? 'لول بي سي' : 'LoL PC', color: '#8c661c' },
+    'wild-rift': { label: lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift', color: '#0284c7' },
+    valorant: { label: lang !== 'en' ? 'فالورانت' : 'Valorant', color: '#9b1c28' },
   };
+  const gameOrder = ['wild-rift', 'lol-pc', 'valorant'] as const;
+  const grouped = gameOrder
+    .map((game) => ({ game, items: filtered.filter((l) => l.game === game) }))
+    .filter((g) => g.items.length > 0);
 
   const statusLabel = {
     CONFIRMED: { ar: 'مؤكد رسمياً', en: 'Confirmed', color: 'var(--emerald-text)' },
@@ -95,7 +99,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       </div>
 
       {/* Live patch versions: one dense strip, no pills */}
-      {liveVersions.length > 0 && (
+      {gameFilter === 'lol-pc' && liveVersions.length > 0 && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 border-b text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
           <span className="font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en' ? 'إصدارات Riot الرسمية' : 'Riot patch versions'}
@@ -113,9 +117,20 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
         </div>
       )}
 
-      {/* Rows: hairline separated, no timeline, no cards */}
-      <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-        {filtered.map((item) => {
+      {/* Rows grouped per game: hairline separated, no timeline, no cards */}
+      {grouped.length === 0 && (
+        <div className="riot-panel p-6 my-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
+          {lang !== 'en' ? 'مفيش تسريبات أو تحديثات قادمة مسجلة للعبة دي حاليًا.' : 'No leaks or upcoming updates recorded for this game yet.'}
+        </div>
+      )}
+      {grouped.map((group) => (
+        <section key={group.game} aria-label={gameMeta[group.game].label}>
+          <h2 className="flex items-center gap-2 pt-5 pb-1 text-sm font-black">
+            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: gameMeta[group.game].color }} />
+            {gameMeta[group.game].label}
+          </h2>
+          <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+        {group.items.map((item) => {
           const gm = gameMeta[item.game];
           const st = statusLabel[item.status];
           const highlights = lang !== 'en' ? item.highlightsAr : item.highlightsEn;
@@ -153,7 +168,9 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
             </article>
           );
         })}
-      </div>
+          </div>
+        </section>
+      ))}
 
       <p className="text-[11px] pt-4 border-t leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
         {lang !== 'en'
