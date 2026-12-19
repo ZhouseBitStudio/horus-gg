@@ -80,11 +80,13 @@
   --section-gap: 28px;
   --card-pad: 18px;
   --row-gap: 12px;
-  --r-sm: 3px;
-  --r-md: 5px;
-  --r-lg: 8px;
-  --r-data: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-data: 8px;
   --r-pill: 999px;
+  --shadow-card: 0 18px 40px -30px rgba(0, 0, 0, 0.95);
+  --shadow-card-hover: 0 22px 46px -26px rgba(0, 0, 0, 0.95);
   --fs-h1: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
   --fs-h2: clamp(1.25rem, 1.05rem + 0.85vw, 1.75rem);
   --fs-h3: clamp(1rem, 0.96rem + 0.3vw, 1.1875rem);
@@ -159,7 +161,8 @@
   --stat-true: #0f172a;
   --stat-default: #334155;
   --stat-shield: #1d4ed8;
-  --panel-shadow: none;
+  --shadow-card: 0 18px 36px -30px rgba(92, 70, 26, 0.5);
+  --shadow-card-hover: 0 22px 42px -28px rgba(92, 70, 26, 0.55);
 }
 
 /* ------------------------------------------------------------------ base */
@@ -181,6 +184,10 @@ body {
   font-weight: 400;
   line-height: 1.65;
   background-color: var(--bg-base);
+  background-image:
+    radial-gradient(1100px 520px at 84% -8%, color-mix(in srgb, var(--brand-gold) 8%, transparent), transparent 66%),
+    radial-gradient(900px 560px at -6% 104%, color-mix(in srgb, var(--brand-teal) 7%, transparent), transparent 62%);
+  background-attachment: fixed;
   color: var(--text-primary);
   margin: 0;
   overflow-x: hidden;
@@ -333,20 +340,21 @@ h3, h4 {
   background-image: linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 3.5%, transparent) 0%, transparent 140px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-lg);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 4%, transparent);
+  box-shadow: var(--shadow-card), inset 0 1px 0 color-mix(in srgb, #fff 4%, transparent);
 }
 
 .riot-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
-  box-shadow: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .riot-card:hover {
   background-color: var(--bg-elevated);
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .ui-card {
@@ -361,17 +369,20 @@ h3, h4 {
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-lg);
   padding: var(--card-pad);
+  box-shadow: var(--shadow-card);
 }
 
 .ed-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-lg);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .ed-card:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
 }
 
 /* Light theme fix: arbitrary utilities that fill with the accent and hard-code
@@ -596,8 +607,18 @@ h3, h4 {
 /* ----------------------------------------------------------- header chrome */
 
 .site-header {
-  background-color: var(--header-bg);
+  background-color: color-mix(in srgb, var(--header-bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    background-color: var(--header-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .site-nav-link {
@@ -992,7 +1013,7 @@ h3, h4 {
   border: 1px solid #263143;
   border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(255, 255, 255, 0.03) inset;
+  box-shadow: 0 34px 80px -36px rgba(0, 0, 0, 0.95), 0 2px 0 rgba(255, 255, 255, 0.03) inset;
 }
 
 .match-board__media {
@@ -1208,7 +1229,8 @@ h3, h4 {
   border-radius: var(--r-lg);
   text-align: start;
   cursor: pointer;
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .game-card {
@@ -1218,7 +1240,8 @@ h3, h4 {
 .game-card:hover {
   border-color: var(--border-strong);
   border-top-color: var(--game-accent, var(--brand-gold));
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .game-card__media {
@@ -1329,12 +1352,14 @@ h3, h4 {
   border: 1px solid var(--border-subtle);
   border-inline-start: 3px solid var(--game-accent, var(--brand-gold));
   border-radius: var(--r-lg);
-  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .tourney-card:hover {
   transform: translateY(-2px);
   background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .tourney-card__top {
@@ -1432,6 +1457,7 @@ h3, h4 {
 .team-tile:hover {
   border-color: var(--game-accent, var(--brand-gold));
   background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .team-tile__arrow {
@@ -1462,10 +1488,17 @@ h3, h4 {
   border-color: var(--brand-gold);
   background-color: var(--bg-elevated);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* Older detail screens still use loose Tailwind radii; fold them into the
-   sharp editorial scale so every surface shares the same corners. */
+/* Fold every legacy Tailwind radius into the shared scale so the whole
+   site reads as one soft, rounded system. */
+#root [class~='rounded'] {
+  border-radius: var(--r-sm) !important;
+}
+
+#root [class~='rounded-md'],
+#root [class~='rounded-lg'],
 #root [class~='rounded-xl'] {
   border-radius: var(--r-md) !important;
 }
@@ -1473,6 +1506,12 @@ h3, h4 {
 #root [class~='rounded-2xl'],
 #root [class~='rounded-3xl'] {
   border-radius: var(--r-lg) !important;
+}
+
+#root [class~='rounded-[3px]'],
+#root [class~='rounded-[6px]'],
+#root [class~='rounded-[8px]'] {
+  border-radius: var(--r-sm) !important;
 }
 
 .list-row {
