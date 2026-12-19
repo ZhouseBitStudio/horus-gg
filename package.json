@@ -15,6 +15,7 @@
     "audit:content": "node scripts/audit-content.mjs",
     "fetch:wr-abilities": "node scripts/fetch-wr-abilities.mjs",
     "build:knowledge": "node scripts/build-knowledge.mjs",
+    "export:data": "node scripts/export-data.mjs",
     "preview": "vite preview",
     "check:types": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json",
     "check:render": "node scripts/smoke.mjs"

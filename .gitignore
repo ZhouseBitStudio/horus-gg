@@ -37,3 +37,6 @@ secrets/
 __pycache__/
 .cache/
 work/
+
+# Exported data package (regenerate with npm run export:data)
+data-export/
