@@ -103,9 +103,10 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   // A route can carry its parameters in the hash query, as the player page does,
   // so the first segment is compared without them.
   const head0 = (parts[0] || '').split('?')[0];
-  if (head0 === 'tools') return 'items';
-  if (head0 === 'matches') return 'matches';
-  if (head0 === 'match') return 'match-detail';
+  if (head0 === 'tools') return parts.length <= 1 ? 'items' : 'not-found';
+  if (head0 === 'matches') return parts.length <= 2 ? 'matches' : 'not-found';
+  // A match page needs both ids: /match/<tournament>/<match>.
+  if (head0 === 'match') return parts.length === 3 && parts[1] && parts[2] ? 'match-detail' : 'not-found';
   if (head0 === 'glossary' || head0 === 'terms') return 'glossary';
   if (head0 === 'player') return 'player';
   // Old links called this page creators; it has always been the streamers page.
@@ -115,7 +116,15 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   // Legacy link: the leaks page used to live under /esports/leaks.
   if (head0 === 'esports' && parts[1] === 'leaks') return 'leaks';
   const first = parts[0] as NavSection;
-  return VALID_SECTIONS.includes(first) ? first : 'not-found';
+  if (!VALID_SECTIONS.includes(first)) return 'not-found';
+  // Single-page sections take no extra segments: /about/xyz is a wrong address,
+  // not the about page. Glossary may carry one term slug (/glossary/<term>).
+  const singlePage: NavSection[] = ['home', 'about', 'contact', 'privacy', 'settings', 'news', 'standings', 'leaks'];
+  if (singlePage.includes(first) && parts.length > 1) return 'not-found';
+  if (first === 'glossary' && parts.length > 2) return 'not-found';
+  if (first === 'items' && parts[1] && parts[1] !== 'wild-rift' && parts[1] !== 'lol-pc') return 'not-found';
+  if (first === 'match-detail') return 'not-found';
+  return first;
 }
 
 export function App() {
@@ -190,14 +199,8 @@ export function App() {
   });
   const [navResetNonce, setNavResetNonce] = useState(0);
   const [esportsGame, setEsportsGame] = useState<'all' | 'wild-rift' | 'lol-pc' | 'valorant'>('all');
-  const [lang, setLang] = useState<Lang>(() => {
-    try {
-      const saved = localStorage.getItem('horus_lang');
-      return saved === 'en' ? 'en' : 'ar';
-    } catch {
-      return 'ar';
-    }
-  });
+  // Arabic only: a saved or cloud-synced 'en' preference is ignored on purpose.
+  const [lang] = useState<Lang>('ar');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = localStorage.getItem('rift_val_theme');
@@ -313,9 +316,7 @@ export function App() {
     }
     const prefs = data.prefs;
     if (prefs && typeof prefs === 'object') {
-      if (prefs.lang === 'ar' || prefs.lang === 'en') {
-        setLang(prefs.lang);
-      }
+      // prefs.lang is ignored: the site is Arabic only.
       if (prefs.theme === 'dark' || prefs.theme === 'light') {
         setTheme(prefs.theme);
       }
@@ -845,7 +846,7 @@ export function App() {
       contact: { dAr: 'تواصل معنا للاقتراحات أو الإبلاغ عن خطأ أو التعاون.', dEn: 'Reach us with a suggestion, a correction or a partnership.', img: '/hero/wild-rift-card.webp' },
       privacy: { dAr: 'سياسة الخصوصية: إيه البيانات اللي بنحفظها وإزاي بنستخدمها.', dEn: 'Privacy policy: what we store and how we use it.', img: '/hero/wild-rift-card.webp' },
       search: { dAr: 'البحث الشامل في الأبطال والأدوات والبطولات وصنّاع المحتوى.', dEn: 'Global search across champions, items, tournaments and creators.', img: '/hero/wild-rift-card.webp' },
-      settings: { dAr: 'الإعدادات والتحكم: المظهر واللغة والحساب والإشعارات.', dEn: 'Settings and control panel: theme, language, account and notifications.', img: '/hero/wild-rift-card.webp' },
+      settings: { dAr: 'الإعدادات والتحكم: المظهر والحساب والإشعارات.', dEn: 'Settings and control panel: theme, account and notifications.', img: '/hero/wild-rift-card.webp' },
       player: { dAr: 'صفحة اللاعب: فريقه وألقابه وتاريخه.', dEn: 'Player page: team, titles and history.', img: '/champs/Ahri.webp' },
       'not-found': { dAr: 'الصفحة اللي بتدور عليها مش موجودة.', dEn: 'The page you asked for does not exist.', img: '/hero/wild-rift-card.webp' },
     };
@@ -960,6 +961,8 @@ export function App() {
       navigateRoute(`/esports/teams/${esportsGame}`);
     } else if (section === 'esports') {
       navigateRoute(`/esports/tournaments/${esportsGame}`);
+    } else if (section === 'streamers') {
+      navigateRoute('/streamers/all');
     } else if (section === 'search') {
       navigateRoute(searchQuery.trim() ? `/search/${encodeURIComponent(searchQuery.trim())}` : '/search');
     } else if (section === 'home') {
@@ -1001,7 +1004,8 @@ export function App() {
       onSubmitSearch={handleSubmitSearch}
       searchSuggestions={searchSuggestions}
       lang={lang}
-      onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+      itemsGame={itemsGame}
+      esportsGame={esportsGame}
       theme={theme}
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       savedCount={savedIds.length}
@@ -1092,7 +1096,7 @@ export function App() {
                   {lang === 'ar' ? 'العودة إلى الرئيسية' : 'Back to home'}
                 </a>
                 <a
-                  href="/esports/tournaments/all"
+                  href={`/esports/tournaments/${esportsGame}`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleSelectSection('esports');
@@ -1171,8 +1175,8 @@ export function App() {
                 <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   <p>
                     {lang !== 'en'
-                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (مثل اللغة، المظهر، والمفضلة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك، ولا نبيع أو نشارك بياناتك لأغراض إعلانية.'
-                      : 'HORUS GG stores your preferences locally in your browser (language, theme, and favorites). If you optionally sign in (with email or Google), we only use your name and email to sync your favorites and settings, and we never sell or share your data for advertising.'}
+                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (مثل المظهر والمفضلة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك، ولا نبيع أو نشارك بياناتك لأغراض إعلانية.'
+                      : 'HORUS GG stores your preferences locally in your browser (theme and favorites). If you optionally sign in (with email or Google), we only use your name and email to sync your favorites and settings, and we never sell or share your data for advertising.'}
                   </p>
                   <p>
                     {lang !== 'en'
@@ -1232,14 +1236,14 @@ export function App() {
                           setItemSlug(undefined);
                           replaceRoute('/items/wild-rift');
                         }}
-                        className="px-4 min-h-[40px] text-xs font-bold cursor-pointer transition-colors"
+                        className="px-4 min-h-11 text-xs font-bold cursor-pointer transition-colors"
                         style={{
                           backgroundColor: itemsGame === 'wild-rift' ? 'var(--brand-gold)' : 'transparent',
                           color: itemsGame === 'wild-rift' ? 'var(--on-brand)' : 'var(--text-secondary)',
                           borderRadius: 'var(--r-sm)',
                         }}
                       >
-                        Wild Rift
+                        {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
                       </button>
                       <button
                         onClick={() => {
@@ -1247,14 +1251,14 @@ export function App() {
                           setItemSlug(undefined);
                           replaceRoute('/items/lol-pc');
                         }}
-                        className="px-4 min-h-[40px] text-xs font-bold cursor-pointer transition-colors"
+                        className="px-4 min-h-11 text-xs font-bold cursor-pointer transition-colors"
                         style={{
                           backgroundColor: itemsGame === 'lol-pc' ? 'var(--brand-gold)' : 'transparent',
                           color: itemsGame === 'lol-pc' ? 'var(--on-brand)' : 'var(--text-secondary)',
                           borderRadius: 'var(--r-sm)',
                         }}
                       >
-                        LoL PC
+                        {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
                       </button>
                     </div>
                   </div>
@@ -1301,7 +1305,10 @@ export function App() {
           <SettingsAdminView
             lang={lang}
             theme={theme}
-            onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+            onToggleLang={() => {
+              // Arabic only: the settings language toggle (removed in its own
+              // port) must not flip the site to English.
+            }}
             onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             authUser={authUser}
             isAdmin={isAdmin}
@@ -1409,7 +1416,7 @@ export function App() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: toast.color }} />
-                    <span className="text-xs font-extrabold text-white truncate">{toast.name}</span>
+                    <span className="text-xs font-extrabold text-white truncate" title={toast.name}>{toast.name}</span>
                   </div>
                   <div className="text-[11px] font-semibold truncate" style={{ color: toast.color }}>
                     {lang !== 'en' ? `طلع لايف على ${toast.platform}` : `LIVE on ${toast.platform}`}
@@ -1420,7 +1427,7 @@ export function App() {
                 type="button"
                 aria-label={lang !== 'en' ? 'إغلاق الإشعار' : 'Dismiss'}
                 onClick={() => dismissLiveToast(toast.id)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
+                className="p-1.5 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
               >
                 ✕
               </button>
@@ -1456,22 +1463,22 @@ export function App() {
                 {lang !== 'en' ? 'الأقسام الرئيسية' : 'Quick Links'}
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors">
+                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
-                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--brand-gold)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
                 </a>
-                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors">
+                <a href={`/items/${itemsGame}`} onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'الأدوات' : 'Items'}
                 </a>
-                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors">
+                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'فالورانت' : 'VALORANT'}
                 </a>
-                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--amber-text)] transition-colors">
+                <a href={`/esports/tournaments/${esportsGame}`} onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'البطولات' : 'Tournaments'}
                 </a>
-                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--amber-text)] transition-colors">
+                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
                 </a>
               </div>
@@ -1481,16 +1488,16 @@ export function App() {
                 {lang !== 'en' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors">
+                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'عن الموقع' : 'About'}
                 </a>
-                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors">
+                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
                 </a>
-                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
+                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
                   {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </a>
-                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
+                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors inline-flex items-center min-h-11">
                   WhatsApp
                 </a>
               </div>
@@ -1503,7 +1510,7 @@ export function App() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-              className="px-4 py-2 min-h-[38px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
+              className="px-4 py-2 min-h-11 rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
             >
               {lang !== 'en' ? 'ادعم المنصة' : 'Support HORUS GG'}
             </button>

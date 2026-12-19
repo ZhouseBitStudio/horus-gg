@@ -5,7 +5,6 @@ import {
   ChevronDown,
   Coffee,
   Copy,
-  Globe,
   LogOut,
   Menu,
   MessageCircle,
@@ -46,7 +45,8 @@ interface AppShellProps {
   onSubmitSearch?: (q: string) => void;
   searchSuggestions?: SearchSuggestion[];
   lang: Lang;
-  onToggleLang: () => void;
+  itemsGame?: 'wild-rift' | 'lol-pc';
+  esportsGame?: 'all' | 'wild-rift' | 'lol-pc' | 'valorant';
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   savedCount: number;
@@ -72,13 +72,15 @@ export const AppShell: React.FC<AppShellProps> = ({
   onSubmitSearch,
   searchSuggestions = [],
   lang,
-  onToggleLang,
+  itemsGame = 'wild-rift',
+  esportsGame = 'all',
   theme,
   onToggleTheme,
   savedCount: _savedCount,
   showSavedOnly: _showSavedOnly,
   onToggleSavedOnly: _onToggleSavedOnly,
   liveVersion: _liveVersion,
+  backdropGame,
   liveTwitchMap,
   liveKickMap,
   liveYoutubeMap,
@@ -225,10 +227,11 @@ export const AppShell: React.FC<AppShellProps> = ({
     if (id === 'home') return '/';
     if (id === 'wild-rift') return '/wild-rift/all';
     if (id === 'lol-pc') return '/lol-pc/all';
-    if (id === 'items') return '/items/wild-rift';
-    if (id === 'matches') return '/esports/matches/all';
-    if (id === 'esports') return '/esports/tournaments/all';
-    if (id === 'teams') return '/esports/teams/all';
+    // Hrefs match where a click actually lands (current game filters included).
+    if (id === 'items') return `/items/${itemsGame}`;
+    if (id === 'matches') return `/esports/matches/${esportsGame}`;
+    if (id === 'esports') return `/esports/tournaments/${esportsGame}`;
+    if (id === 'teams') return `/esports/teams/${esportsGame}`;
     if (id === 'streamers') return '/streamers/all';
     return `/${id}`;
   };
@@ -292,7 +295,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               onClick={() => setMobileMenuOpen(true)}
               aria-label={lang !== 'en' ? 'القائمة والإعدادات' : 'Menu and Settings'}
               aria-expanded={mobileMenuOpen}
-              className="site-icon-btn -ms-1.5"
+              className="site-icon-btn min-h-11 min-w-11 -ms-1.5"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -440,15 +443,6 @@ export const AppShell: React.FC<AppShellProps> = ({
             </button>
             <button
               type="button"
-              onClick={onToggleLang}
-              aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
-              className="site-icon-btn hidden xl:inline-flex text-[11px] font-extrabold w-auto px-2.5"
-              dir="ltr"
-            >
-              {lang === 'ar' ? 'EN' : 'ع'}
-            </button>
-            <button
-              type="button"
               onClick={openCoachFullPage}
               aria-expanded={showCoachModal && coachFullPage}
               aria-label={lang !== 'en' ? 'المدرب' : 'Coach'}
@@ -465,7 +459,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               }}
               aria-label={authUser ? authUser.username : lang !== 'en' ? 'الحساب والمزامنة' : 'Account & Sync'}
               title={authUser ? `${authUser.username} (${authUser.email})` : lang !== 'en' ? 'تسجيل الدخول (اختياري)' : 'Login / Sync (Optional)'}
-              className="site-icon-btn"
+              className="site-icon-btn min-h-11 min-w-11"
             >
               <span className="relative flex items-center justify-center">
                 {authUser && avatarUrl ? (
@@ -478,7 +472,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 )}
               </span>
               {authUser && (
-                <span className="hidden 2xl:inline max-w-[90px] truncate">{authUser.username}</span>
+                <span className="hidden 2xl:inline max-w-[90px] truncate" title={authUser.username}>{authUser.username}</span>
               )}
             </button>
           </div>
@@ -517,7 +511,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="site-icon-btn"
+                  className="site-icon-btn min-h-11 min-w-11"
                   aria-label={lang !== 'en' ? 'إغلاق القائمة' : 'Close menu'}
                 >
                   <X className="w-4 h-4" />
@@ -563,8 +557,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                         className="flex items-center gap-2.5 p-2 rounded hover:bg-[var(--bg-elevated)] transition-colors min-h-[44px]"
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-semibold truncate">{s.title}</div>
-                          <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>{s.subtitle}</div>
+                          <div className="text-xs font-semibold truncate" title={s.title}>{s.title}</div>
+                          <div className="text-[11px] truncate" title={s.subtitle} style={{ color: 'var(--text-secondary)' }}>{s.subtitle}</div>
                         </div>
                       </a>
                     ))}
@@ -595,7 +589,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                         onSelectSection(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className="site-drawer-link"
+                      className="site-drawer-link min-h-11"
                     >
                       <span className="relative inline-flex items-center justify-center">
                         {item.icon}
@@ -621,7 +615,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                         onSelectSection(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className="site-drawer-link"
+                      className="site-drawer-link min-h-11"
                     >
                       {item.icon}
                       <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
@@ -642,7 +636,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                         onSelectSection(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className="site-drawer-link"
+                      className="site-drawer-link min-h-11"
                     >
                       {item.icon}
                       <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
@@ -658,25 +652,17 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setMobileMenuOpen(false);
                     onSelectSection('settings');
                   }}
-                  className="site-drawer-link"
+                  className="site-drawer-link min-h-11"
                 >
                   <Settings className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
                   <span>{lang !== 'en' ? 'الإعدادات ولوحة التحكم' : 'Settings & Control Panel'}</span>
                 </button>
 
-                <button type="button" onClick={onToggleTheme} className="site-drawer-link">
+                <button type="button" onClick={onToggleTheme} className="site-drawer-link min-h-11">
                   {theme === 'dark' ? <Sun className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} /> : <Moon className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />}
                   <span className="flex-1 text-start">{lang !== 'en' ? 'المظهر' : 'Theme'}</span>
                   <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
                     {theme === 'dark' ? (lang !== 'en' ? 'ليلي' : 'Dark') : (lang !== 'en' ? 'نهاري' : 'Light')}
-                  </span>
-                </button>
-
-                <button type="button" onClick={onToggleLang} className="site-drawer-link">
-                  <Globe className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
-                  <span className="flex-1 text-start">{lang !== 'en' ? 'اللغة' : 'Language'}</span>
-                  <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                    {lang === 'ar' ? 'العربية' : 'English'}
                   </span>
                 </button>
 
@@ -687,7 +673,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setAuthError(null);
                     setShowAuthModal(true);
                   }}
-                  className="site-drawer-link"
+                  className="site-drawer-link min-h-11"
                 >
                   <User className="w-4 h-4" style={{ color: authUser ? 'var(--emerald-text)' : 'var(--text-secondary)' }} />
                   <span className="flex-1 text-start">{authUser ? authUser.username : lang !== 'en' ? 'حسابي والمزامنة' : 'Account & Sync'}</span>
@@ -704,7 +690,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setMobileMenuOpen(false);
                     setShowSupportModal(true);
                   }}
-                  className="site-drawer-link mt-2 border"
+                  className="site-drawer-link min-h-11 mt-2 border"
                   style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
                 >
                   <Coffee className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
@@ -789,7 +775,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 type="button"
                 onClick={() => setShowSupportModal(false)}
                 aria-label={lang !== 'en' ? 'إغلاق نافذة الدعم' : 'Close support modal'}
-                className="site-icon-btn"
+                className="site-icon-btn min-h-11 min-w-11"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -869,7 +855,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 type="button"
                 onClick={() => setShowAuthModal(false)}
                 aria-label={lang !== 'en' ? 'إغلاق' : 'Close'}
-                className="site-icon-btn"
+                className="site-icon-btn min-h-11 min-w-11"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -898,12 +884,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-extrabold truncate">{authUser.username}</div>
-                    <div className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>{authUser.email}</div>
+                    <div className="text-sm font-extrabold truncate" title={authUser.username}>{authUser.username}</div>
+                    <div className="text-xs truncate" title={authUser.email} style={{ color: 'var(--text-secondary)' }}>{authUser.email}</div>
                     <button
                       type="button"
                       onClick={() => avatarInputRef.current?.click()}
-                      className="mt-1.5 text-[11px] font-bold cursor-pointer hover:underline"
+                      className="mt-1.5 inline-flex items-center min-h-11 text-[11px] font-bold cursor-pointer hover:underline"
                       style={{ color: 'var(--brand-gold)' }}
                     >
                       {lang !== 'en' ? 'تغيير الصورة' : 'Change photo'}
@@ -912,19 +898,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={onToggleLang}
-                    className="w-full p-3 rounded-md border flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-[var(--bg-elevated)]"
-                    style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
-                  >
-                    <span className="flex items-center gap-2">
-                      <Globe className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
-                      <span>{lang !== 'en' ? 'اللغة' : 'Language'}</span>
-                    </span>
-                    <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'العربية' : 'English'}</span>
-                  </button>
-
                   <button
                     type="button"
                     onClick={onToggleTheme}
@@ -1193,15 +1166,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             dockSide={lang === 'ar' ? 'left' : 'right'}
             onToggleExpand={() => setCoachFullPage((v) => !v)}
             lang={lang}
-            defaultGame={
-              activeSection === 'valorant'
-                ? 'valorant'
-                : activeSection === 'wild-rift'
-                  ? 'wild-rift'
-                  : activeSection === 'lol-pc'
-                    ? 'lol-pc'
-                    : 'all'
-            }
+            defaultGame={backdropGame ?? 'wild-rift'}
             liveTwitchMap={liveTwitchMap}
             liveKickMap={liveKickMap}
             liveYoutubeMap={liveYoutubeMap}
