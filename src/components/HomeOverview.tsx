@@ -24,7 +24,7 @@ import type { SearchSuggestion } from './GlobalSearchView';
 
 // Every crest sits on the same neutral tile so both dark and light logos read
 // clearly, with one size and one radius across the page.
-const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ logo, name, size = 32 }) => {
+const CrestTile: React.FC<{ logo?: string; name: string; size?: number; flat?: boolean }> = ({ logo, name, size = 32, flat = false }) => {
   const [failed, setFailed] = React.useState(false);
   const resolvedLogo = logo || crestUrlForTeam(name);
   const initials =
@@ -43,9 +43,9 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
       style={{
         width: size,
         height: size,
-        borderRadius: 4,
-        padding: Math.max(3, Math.round(size * 0.1)),
-        backgroundColor: '#e9e7e0',
+        borderRadius: flat ? 0 : 4,
+        padding: flat ? 0 : Math.max(3, Math.round(size * 0.1)),
+        backgroundColor: flat ? 'transparent' : '#e9e7e0',
       }}
     >
       {showLogo ? (
@@ -61,7 +61,7 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
           onError={() => setFailed(true)}
         />
       ) : (
-        <span className="font-display leading-none" style={{ color: '#3f3f46', fontSize: Math.round(size * 0.32) }}>
+        <span className="font-display leading-none" style={{ color: flat ? 'var(--text-secondary)' : '#3f3f46', fontSize: Math.round(size * 0.36), fontWeight: 800 }}>
           {initials}
         </span>
       )}
@@ -389,7 +389,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           </button>
         </section>
 
-        {/* Dedicated matches place: one broadcast panel per game, never mixed. */}
+        {/* Dedicated matches place: flat list per game, never mixed, no boxes. */}
         <section aria-labelledby="home-matches-title">
           <div className="section-head">
             <div className="section-head__text">
@@ -405,7 +405,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-start gap-x-12 gap-y-10 lg:grid-cols-3">
             {homeMatchesByGame.map(({ game, matches }) => {
               const gameLabel = ar
                 ? game === 'valorant' ? 'فالورانت' : game === 'wild-rift' ? 'وايلد ريفت' : 'LoL PC'
@@ -432,24 +432,18 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 return year ? year[0] : '';
               };
               return (
-                <div
-                  key={game}
-                  className="flex min-w-0 flex-col overflow-hidden rounded-xl border"
-                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', borderTop: `2px solid ${gameAccent}` }}
-                >
-                  <h3
-                    className="flex items-center gap-2 border-b px-4 py-3 text-sm font-extrabold"
-                    style={{ borderColor: 'var(--border-subtle)', color: gameAccent }}
-                  >
+                <div key={game} className="flex min-w-0 flex-col">
+                  <h3 className="flex items-center gap-2.5 pb-1 text-[15px] font-extrabold" style={{ color: gameAccent }}>
+                    <span className="h-[3px] w-5 shrink-0 rounded-full" style={{ backgroundColor: gameAccent }} aria-hidden="true" />
                     <BrandMark brand={game} className={game === 'wild-rift' ? 'h-4 w-6 shrink-0' : 'h-4 w-4 shrink-0'} />
                     <span>{gameLabel}</span>
                   </h3>
 
                   {!matchesLoaded ? (
-                    <div className="flex-1 divide-y divide-[var(--border-subtle)]" aria-busy="true">
+                    <div className="divide-y divide-[var(--border-subtle)]" aria-busy="true">
                       <span className="sr-only">{ar ? 'جارٍ تحميل المباريات…' : 'Loading matches…'}</span>
                       {[0, 1, 2].map((i) => (
-                        <div key={i} className="animate-pulse px-4 py-4">
+                        <div key={i} className="animate-pulse py-5">
                           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
                             <div className="h-3.5" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 3 }} />
                             <div className="h-6 w-14" style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: 4 }} />
@@ -460,7 +454,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       ))}
                     </div>
                   ) : matches.length ? (
-                    <div className="flex-1 divide-y divide-[var(--border-subtle)]">
+                    <div className="divide-y divide-[var(--border-subtle)]">
                       {matches.map((m) => {
                         const score = m.status === 'upcoming' ? null : seriesScore(m);
                         const winner =
@@ -480,7 +474,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         const event = ar ? m.eventAr || m.event : m.event;
                         const round = ar ? m.roundInfoAr || m.roundInfo : m.roundInfo;
                         return (
-                          <div key={m.id} className="px-4 py-3">
+                          <div key={m.id} className="py-4">
                             {([1, 2] as const).map((side) => {
                               const name = side === 1 ? m.team1 : m.team2;
                               const logo = side === 1 ? m.team1Logo : m.team2Logo;
@@ -494,7 +488,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                                   style={isWinner ? { color: 'var(--brand-gold)' } : undefined}
                                   title={name}
                                 >
-                                  <CrestTile logo={logo} name={name} size={28} />
+                                  <CrestTile logo={logo} name={name} size={26} flat />
                                   <span className="min-w-0 flex-1 truncate">{name}</span>
                                   <bdi
                                     dir="ltr"
@@ -537,7 +531,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                       })}
                     </div>
                   ) : (
-                    <p className="flex-1 px-4 py-4 text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="border-t py-5 text-sm font-bold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
                       {ar ? 'لا يوجد مباريات حاليا' : 'No matches currently'}
                     </p>
                   )}
@@ -545,8 +539,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('matches')}
-                    className="mt-auto flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 border-t px-4 py-2.5 text-xs font-bold transition-colors hover:text-[var(--brand-gold)]"
-                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                    className="mt-1 flex min-h-[40px] cursor-pointer items-center gap-1.5 self-start py-2 text-xs font-bold transition-colors hover:text-[var(--brand-gold)]"
+                    style={{ color: 'var(--text-secondary)' }}
                   >
                     <span>{ar ? `كل مباريات ${gameLabel}` : `All ${gameLabel} matches`}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
