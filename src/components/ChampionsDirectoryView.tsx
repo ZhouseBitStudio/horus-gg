@@ -1610,8 +1610,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
               )}
               <div className="champ-kit-grid grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left 7 Cols: Interactive Abilities + Combos right beneath */}
-                <div className="champ-kit-col lg:col-span-7 space-y-6 lg:space-y-0">
-                  <div className="champ-kit-panel champ-kit-panel--7 riot-panel p-6 space-y-5">
+                <div className="champ-kit-main lg:col-span-7 space-y-6 lg:space-y-0">
+                  <div className="champ-kit-panel--abilities riot-panel p-6 space-y-5">
                   <h2 className="text-base font-black" style={{ color: accentText }}>
                     {game === 'wild-rift'
                       ? lang !== 'en'
@@ -1788,7 +1788,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
 
                   {championCombos.length > 0 && (
-                    <section className="champ-kit-panel champ-kit-panel--7 riot-panel p-5 sm:p-6 space-y-4">
+                    <section className="champ-kit-panel--combos riot-panel p-5 sm:p-6 space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <Swords className="w-4 h-4" style={{ color: accentText }} />
@@ -1998,8 +1998,8 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 </div>
 
                 {/* Right 5 Cols: Matchups & Quick Tips */}
-                <div className="champ-kit-col lg:col-span-5 space-y-5 lg:space-y-0">
-                  <div className="champ-kit-panel champ-kit-panel--5 riot-panel p-6 space-y-5">
+                <div className="champ-kit-rail lg:col-span-5 space-y-5">
+                  <div className="riot-panel p-6 space-y-5">
                     <h2 className="text-base font-black" style={{ color: accentText }}>
                       {lang !== 'en' ? 'المواجهات (Counters)' : 'Counter Matchups'}
                     </h2>
@@ -2068,7 +2068,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   </div>
 
                   {(allyTips.length > 0 || enemyTips.length > 0) && (
-                    <div className="champ-kit-panel champ-kit-panel--5 riot-panel p-6 space-y-4">
+                    <div className="riot-panel p-6 space-y-4">
                       {allyTips.length > 0 && (
                         <div className="space-y-2">
                           <h3 className="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
@@ -3180,24 +3180,22 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       <div className="page-head">
         <div className="page-head__row">
           <div>
-            <div className="ed-kicker">
-              {game === 'wild-rift'
-                ? (lang !== 'en' ? 'دليل وايلد ريفت' : 'Wild Rift codex')
-                : (lang !== 'en' ? 'دليل ليج أوف ليجيندز' : 'League of Legends codex')}
-            </div>
-            <h1 className="page-head__title">
-              {game === 'wild-rift'
-                ? lang !== 'en'
-                  ? 'وايلد ريفت — الأبطال، التجهيزات، والتحديثات'
-                  : 'Wild Rift — Champions, Builds & Patches'
-                : lang !== 'en'
-                ? 'لول بي سي — كل الأبطال، القصة، والمهارات'
-                : 'League of Legends — All Champions & Lore'}
+            <h1 className="page-head__title game-hero">
+              <BrandMark brand={game} className="game-hero__logo" />
+              <span>
+                {game === 'wild-rift'
+                  ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift')
+                  : (lang !== 'en' ? 'ليج أوف ليجيندز' : 'League of Legends')}
+              </span>
             </h1>
-            <p className="page-head__deck">
+            <p className="game-hero__def">
               {lang !== 'en'
-                ? `بيانات رسمية من Riot لـ ${filteredChampions.length} بطل، مع التجهيزات والأدوات والتعاويذ.`
-                : `Official Riot roster (${filteredChampions.length} champions) with builds, items and spells.`}
+                ? game === 'wild-rift'
+                  ? `أبطال، تجهيزات، وأدوات نسخة الموبايل — بيانات رسمية من Riot لـ ${filteredChampions.length} بطل.`
+                  : `كل الأبطال، القصص، المهارات، والتجهيزات — بيانات رسمية من Riot لـ ${filteredChampions.length} بطل.`
+                : game === 'wild-rift'
+                  ? `Champions, builds and items for mobile — official Riot roster (${filteredChampions.length}).`
+                  : `All champions, lore, abilities and builds — official Riot roster (${filteredChampions.length}).`}
             </p>
             <div className="page-head__actions mt-4">
               <button

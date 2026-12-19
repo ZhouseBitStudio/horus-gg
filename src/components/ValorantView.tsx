@@ -404,15 +404,11 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
       <div className="page-head">
         <div className="page-head__row">
           <div>
-            <div className="ed-kicker" style={{ color: 'var(--game-val-text)' }}>
-              {lang !== 'en' ? 'دليل فالورانت' : 'VALORANT codex'}
-            </div>
-            <h1 className="page-head__title">
-              {lang !== 'en'
-                ? 'فالورانت — العملاء، الأسلحة، الخرائط، ومؤشرات التصويب'
-                : 'Valorant — Agents, Weapons, Maps & Crosshairs'}
+            <h1 className="page-head__title game-hero">
+              <BrandMark brand="valorant" className="game-hero__logo" />
+              <span>{lang !== 'en' ? 'فالورانت' : 'VALORANT'}</span>
             </h1>
-            <p className="page-head__deck">
+            <p className="game-hero__def">
               {lang !== 'en'
                 ? 'أدلة العملاء والقدرات، الأسلحة، الخرائط، وخطوط القدرات وإعدادات تصويب المحترفين.'
                 : 'Agent and ability guides, weapons, maps, lineups and pro crosshair setups.'}

@@ -525,6 +525,29 @@ h3, h4 {
   color: var(--text-secondary);
 }
 
+/* Game codex heads: the game mark and its name lead, a one-line definition
+   follows. Same shape for VALORANT, Wild Rift and LoL PC. */
+.game-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.game-hero__logo {
+  width: clamp(30px, 2.6vw, 40px);
+  height: clamp(30px, 2.6vw, 40px);
+  flex-shrink: 0;
+}
+
+.game-hero__def {
+  margin: 10px 0 0;
+  max-width: 64ch;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
 .page-head__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1207,31 +1230,6 @@ h3, h4 {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(8, 10, 13, 0.08) 0%, transparent 30%, rgba(8, 10, 13, 0.9) 100%);
-}
-
-.game-card__index {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 14px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.game-card__tag {
-  position: absolute;
-  top: 12px;
-  inset-inline-end: 14px;
-  padding: 3px 8px;
-  border-radius: var(--r-sm);
-  background-color: rgba(8, 10, 13, 0.72);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .game-card__name {

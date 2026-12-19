@@ -524,7 +524,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         <section aria-labelledby="home-games-title">
           <div className="section-head">
             <div className="section-head__text">
-              <div className="ed-kicker">01 · {ar ? 'الألعاب' : 'Games'}</div>
+              <div className="ed-kicker">{ar ? 'الألعاب' : 'Games'}</div>
               <h2 id="home-games-title" className="section-head__title">{ar ? 'اختر لعبتك' : 'Choose your game'}</h2>
               <p className="section-head__sub">
                 {ar ? 'أبطال، أدوات، وبطولات لكل لعبة على حدة.' : 'Champions, items and esports for each title.'}
@@ -542,8 +542,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subAr: 'أبطال، تجهيزات، وأدوات النسخة المحمولة.',
                 subEn: 'Champions, builds and items for mobile.',
                 img: '/hero/wild-rift-card.webp',
-                tag: ar ? 'موبايل MOBA' : 'MOBILE MOBA',
-                index: '01',
               },
               {
                 id: 'lol-pc' as NavSection,
@@ -553,8 +551,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subAr: `${totalChampionsCount || '169+'} بطل بالمهارات والقصص والتجهيزات.`,
                 subEn: `${totalChampionsCount || '169+'} champions with abilities, lore and builds.`,
                 img: '/hero/zaahen-card.webp',
-                tag: ar ? 'حاسوب MOBA' : 'PC MOBA',
-                index: '02',
               },
               {
                 id: 'valorant' as NavSection,
@@ -565,8 +561,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 subEn: `${totalAgentsCount || '30+'} agents with abilities, lineups and crosshairs.`,
                 img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95.webp',
                 imgFallback: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
-                tag: ar ? 'تصويب تكتيكي' : 'TACTICAL FPS',
-                index: '03',
               },
             ].map((g) => (
               <article
@@ -586,8 +580,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     loading="lazy"
                   />
                   <div className="game-card__shade" />
-                  <span className="game-card__index">{g.index}</span>
-                  <span className="game-card__tag">{g.tag}</span>
                   <h3 className="game-card__name">
                     <BrandMark brand={g.brand} className={g.brand === 'wild-rift' ? 'w-10 h-8 shrink-0' : 'w-7 h-7 shrink-0'} />
                     <a
@@ -649,7 +641,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         <section aria-labelledby="home-tournaments-title">
           <div className="section-head">
             <div className="section-head__text">
-              <div className="ed-kicker">02 · {ar ? 'البطولات' : 'Tournaments'}</div>
+              <div className="ed-kicker">{ar ? 'البطولات' : 'Tournaments'}</div>
               <h2 id="home-tournaments-title" className="section-head__title">
                 {ar ? 'البطولات العالمية' : 'Global tournaments'}
               </h2>
@@ -753,7 +745,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <section aria-labelledby="home-teams-title">
             <div className="section-head">
               <div className="section-head__text">
-                <div className="ed-kicker">03 · {ar ? 'الفرق' : 'Teams'}</div>
+                <div className="ed-kicker">{ar ? 'الفرق' : 'Teams'}</div>
                 <h2 id="home-teams-title" className="section-head__title">{ar ? 'أبرز الفرق' : 'Featured teams'}</h2>
               </div>
               <a
