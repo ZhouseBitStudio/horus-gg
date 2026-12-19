@@ -800,7 +800,7 @@ export function App() {
 
   useEffect(() => {
     const titles: Record<NavSection, { ar: string; en: string }> = {
-      home: { ar: 'HORUS GG | حورس GG — أبطال وبطولات Riot بالعربي', en: 'HORUS GG — Esports & Gaming Hub' },
+      home: { ar: 'HORUS GG | حورس GG — منصة الرياضات الإلكترونية', en: 'HORUS GG — Esports & Gaming Hub' },
       'wild-rift': { ar: 'أبطال وايلد ريفت وبيلداتهم | HORUS GG', en: 'Wild Rift Champions & Builds | HORUS GG' },
       'lol-pc': { ar: 'أبطال LoL PC وبيلداتهم | HORUS GG', en: 'League of Legends Champions & Builds | HORUS GG' },
       items: { ar: 'موسوعة الأدوات | HORUS GG', en: 'Items Encyclopedia | HORUS GG' },
@@ -829,7 +829,7 @@ export function App() {
     // Per-route social and search metadata. One sentence per page, the real
     // page imagery, and the language the visitor is reading in.
     const META: Record<string, { dAr: string; dEn: string; img: string }> = {
-      home: { dAr: 'أبطال وبيلدات وأدوات ليج أوف ليجيندز ووايلد ريفت وفالورانت، وبطولات ومباريات وصناع محتوى، بالعربي.', dEn: 'An Arabic esports hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
+      home: { dAr: 'منصة عربية للرياضات الإلكترونية: أدلة الأبطال والأدوات والبيلدات، وبطولات ومباريات لول ووايلد ريفت وفالورانت، وصنّاع المحتوى.', dEn: 'An Arabic esports hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
       'wild-rift': { dAr: 'أبطال وايلد ريفت ببيلداتهم وأدواتهم وتعاويذهم، مع حيل ونصائح لكل بطل.', dEn: 'Wild Rift champions with their builds, items, runes and tricks.', img: '/hero/wild-rift-card.webp' },
       'lol-pc': { dAr: 'أبطال ليج أوف ليجيندز بالبيلدات والأدوات والمهارات، وقصصهم الكاملة.', dEn: 'League of Legends champions with builds, items, abilities and full lore.', img: '/champs/Ahri.webp' },
       items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/varus-hero.webp' },
@@ -1028,7 +1028,7 @@ export function App() {
       <Suspense
         fallback={
           <div className="min-h-[70vh] py-24 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'ar' ? 'بنحمّل الصفحة...' : 'Loading...'}
+            {lang === 'ar' ? 'جارٍ التحميل...' : 'Loading...'}
           </div>
         }
       >
@@ -1063,7 +1063,7 @@ export function App() {
 
         {activeSection === 'not-found' && (
           <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-5">
-            <div className="text-6xl font-display font-black text-[var(--brand-gold)]">404</div>
+            <div className="text-6xl font-display font-black text-[var(--amber-text)]">404</div>
             <h1 className="font-black">
               {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page Not Found'}
             </h1>
@@ -1079,9 +1079,9 @@ export function App() {
                   e.preventDefault();
                   handleSelectSection('home');
                 }}
-                className="px-6 py-3 min-h-[44px] rounded-md bg-[var(--brand-gold)] text-[var(--on-brand)] font-extrabold text-sm inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
               >
-                {lang === 'ar' ? 'ارجع للرئيسية' : 'Back to Home'}
+                {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
               </a>
               <a
                 href="/esports/tournaments/all"
@@ -1089,10 +1089,10 @@ export function App() {
                   e.preventDefault();
                   handleSelectSection('esports');
                 }}
-                className="px-6 py-3 min-h-[44px] rounded-md border font-extrabold text-sm inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full font-extrabold text-sm inline-flex items-center justify-center"
                 style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
               >
-                {lang === 'ar' ? 'شوف البطولات' : 'Browse Tournaments'}
+                {lang === 'ar' ? 'تصفح البطولات' : 'Browse Tournaments'}
               </a>
             </div>
           </div>
@@ -1106,16 +1106,16 @@ export function App() {
                 e.preventDefault();
                 handleSelectSection('home');
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md border text-xs font-extrabold"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold"
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
-              {lang !== 'en' ? '← ارجع للرئيسية' : '← Back to Home'}
+              {lang !== 'en' ? '← العودة للرئيسية' : '← Back to Home'}
             </a>
             <div className="riot-panel p-6 sm:p-8 space-y-4">
               <h1 className="font-black">
                 {activeSection === 'about'
                   ? lang !== 'en'
-                    ? 'عن HORUS GG'
+                    ? 'عن منصة HORUS GG'
                     : 'About HORUS GG'
                   : activeSection === 'contact'
                     ? lang !== 'en'
@@ -1128,7 +1128,7 @@ export function App() {
               {activeSection === 'about' && (
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'HORUS GG موقع عربي لألعاب Riot: ليج أوف ليجيندز على الكمبيوتر، ووايلد ريفت، وفالورانت. هتلاقي هنا الأبطال والعملاء وبيلداتهم وأدواتهم، والبطولات والمباريات، وصناع المحتوى. كل ده مجانًا.'
+                    ? 'HORUS GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والتجهيزات (البيلدات) والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
                     : 'HORUS GG is a bilingual esports and gaming platform dedicated to League of Legends PC, Wild Rift, and VALORANT—providing champion builds, items, live tournaments, matches, and content creators.'}
                 </p>
               )}
@@ -1136,14 +1136,14 @@ export function App() {
                 <div className="space-y-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
                   <p>
                     {lang !== 'en'
-                      ? 'عندك اقتراح، أو عايز تضيف صانع محتوى، أو لقيت غلطة؟ كلمنا على واتساب على طول:'
+                      ? 'للاقتراحات، إضافة صانع محتوى، أو الإبلاغ عن خطأ، يمكنك التواصل معنا مباشرة عبر واتساب:'
                       : 'For suggestions, creator submissions, or bug reports, reach out directly on WhatsApp:'}
                   </p>
                   <a
                     href="https://wa.me/201005130715"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[var(--brand-gold)] text-[var(--on-brand)] font-extrabold text-sm"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] text-[#0b0e14] font-extrabold text-sm"
                   >
                     {lang !== 'en' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
                   </a>
@@ -1153,17 +1153,17 @@ export function App() {
                 <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   <p>
                     {lang !== 'en'
-                      ? 'الموقع بيحفظ تفضيلاتك في متصفحك نفسه، زي اللغة والمظهر والمفضلة. ولو اخترت تسجل دخول بالإيميل أو بجوجل، بنستخدم اسمك وإيميلك بس عشان نزامن مفضلتك وإعداداتك. ما بنبيعش بياناتك ولا بنشاركها لأي إعلانات.'
+                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (مثل اللغة، المظهر، والمفضلة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك، ولا نبيع أو نشارك بياناتك لأغراض إعلانية.'
                       : 'HORUS GG stores your preferences locally in your browser (language, theme, and favorites). If you optionally sign in (with email or Google), we only use your name and email to sync your favorites and settings, and we never sell or share your data for advertising.'}
                   </p>
                   <p>
                     {lang !== 'en'
-                      ? 'HORUS GG موقع مستقل، مش تابع لـ Riot Games ولا GRID، ومش معتمد ولا مدعوم منهم.'
+                      ? 'HORUS GG منصة مستقلة غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما.'
                       : 'HORUS GG is an independent platform not affiliated with, endorsed, or sponsored by Riot Games or GRID.'}
                   </p>
                   <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
                     <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? 'إخلاء المسؤولية' : 'Disclaimer'}</h3>
-                    <p>{lang !== 'en' ? 'HORUS GG اتعمل وفق سياسة Legal Jibber Jabber بتاعة Riot Games وباستخدام أصول ملكها. Riot Games ما بتأيدش المشروع ده ولا بترعاه.' : 'The title of your Project was created under Riot Games\' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.'}</p>
+                    <p>{lang !== 'en' ? 'أُنشئ HORUS GG وفق سياسة «Legal Jibber Jabber» الخاصة بـRiot Games باستخدام أصول تملكها Riot Games. Riot Games لا تؤيد هذا المشروع ولا ترعاه.' : 'The title of your Project was created under Riot Games\' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.'}</p>
                   </div>
                 </div>
               )}
@@ -1203,12 +1203,12 @@ export function App() {
                   </h1>
                   <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en'
-                      ? 'اختار اللعبة ودوس على أي أداة عشان تفتح صفحتها: خصائصها، بتعمل إيه، تنفع مع مين، ومكوناتها.'
+                      ? 'اختر اللعبة واضغط على أي أداة لفتح صفحتها الخاصة ومعرفة خصائصها، بتعمل إيه، تنفع مع مين، ومكوناتها بالتفصيل.'
                       : 'Choose a game and click any item to open its dedicated page with stats, passives, best champions, and components.'}
                   </p>
                 </div>
                 <div
-                  className="flex items-center gap-1.5 p-1 rounded-md border self-start"
+                  className="flex items-center gap-1.5 p-1 rounded-full self-start"
                   style={{ backgroundColor: 'var(--bg-surface)' }}
                 >
                   <button
@@ -1217,7 +1217,7 @@ export function App() {
                       setItemSlug(undefined);
                       replaceRoute('/items/wild-rift');
                     }}
-                    className="px-4 py-2 min-h-[40px] rounded-md text-xs font-extrabold cursor-pointer transition-colors"
+                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: itemsGame === 'wild-rift' ? (theme === 'light' ? 'var(--game-wr)' : '#0284c7') : 'transparent',
                       color: itemsGame === 'wild-rift' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
@@ -1231,7 +1231,7 @@ export function App() {
                       setItemSlug(undefined);
                       replaceRoute('/items/lol-pc');
                     }}
-                    className="px-4 py-2 min-h-[40px] rounded-md text-xs font-extrabold cursor-pointer transition-colors"
+                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: itemsGame === 'lol-pc' ? (theme === 'light' ? 'var(--game-lol)' : '#8c661c') : 'transparent',
                       color: itemsGame === 'lol-pc' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
@@ -1358,9 +1358,10 @@ export function App() {
               key={toast.id}
               className={`horus-notif-popup${toast.closing ? ' horus-notif-popup--out' : ''} pointer-events-auto flex items-center gap-3 p-3 rounded-lg border max-w-[360px] w-full`}
               style={{
-                backgroundColor: 'var(--bg-surface)',
+                backgroundColor: 'rgba(11, 14, 20, 0.94)',
                 borderColor: toast.color,
-                              }}
+                boxShadow: `0 0 18px ${toast.color}40`,
+              }}
             >
               <a
                 href={toast.route}
@@ -1389,7 +1390,7 @@ export function App() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: toast.color }} />
-                    <span className="text-xs font-extrabold truncate">{toast.name}</span>
+                    <span className="text-xs font-extrabold text-white truncate">{toast.name}</span>
                   </div>
                   <div className="text-[11px] font-semibold truncate" style={{ color: toast.color }}>
                     {lang !== 'en' ? `طلع لايف على ${toast.platform}` : `LIVE on ${toast.platform}`}
@@ -1400,7 +1401,7 @@ export function App() {
                 type="button"
                 aria-label={lang !== 'en' ? 'إغلاق الإشعار' : 'Dismiss'}
                 onClick={() => dismissLiveToast(toast.id)}
-                className="p-2 min-w-[40px] min-h-[40px] rounded-md cursor-pointer shrink-0" style={{ color: 'var(--text-secondary)' }}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
               >
                 ✕
               </button>
@@ -1422,55 +1423,55 @@ export function App() {
               <div className="flex items-center gap-2 justify-start">
                 <img src={BRAND_MARK} alt="HORUS GG" width={24} height={24} draggable={false} className="w-6 h-6 shrink-0 object-contain select-none" />
                 <div dir="ltr" className="font-display font-black text-base tracking-wider leading-none" style={{ color: 'var(--text-primary)' }}>
-                  HORUS <span className="text-[var(--brand-gold)]">GG</span>
+                  HORUS <span className="text-[var(--amber-text)]">GG</span>
                 </div>
               </div>
               <p className="leading-relaxed">
                 {lang === 'ar'
-                  ? 'أبطال وبيلدات وأدوات وبطولات وصناع محتوى، لألعاب Riot بالعربي.'
+                  ? 'منصة الرياضات الإلكترونية: الأبطال، التجهيزات، الأدوات، البطولات، وصنّاع المحتوى.'
                   : 'Esports & Gaming Platform: Champions, Builds, Items, Tournaments & Content Creators.'}
               </p>
             </div>
             <div className="space-y-2.5">
               <div className="font-extrabold text-xs uppercase tracking-wider" style={{ color: 'var(--brand-gold)' }}>
-                {lang !== 'en' ? 'الأقسام' : 'Quick Links'}
+                {lang !== 'en' ? 'الأقسام الرئيسية' : 'Quick Links'}
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors">
                   {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
-                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#cdae6e] transition-colors">
                   {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
                 </a>
-                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'الأدوات' : 'Items'}
                 </a>
-                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors">
                   {lang !== 'en' ? 'فالورانت' : 'VALORANT'}
                 </a>
-                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'البطولات' : 'Tournaments'}
                 </a>
-                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
                 </a>
               </div>
             </div>
             <div className="space-y-2.5">
               <div className="font-extrabold text-xs uppercase tracking-wider" style={{ color: 'var(--brand-gold)' }}>
-                {lang !== 'en' ? 'عن الموقع' : 'Platform & Legal'}
+                {lang !== 'en' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'عن الموقع' : 'About'}
                 </a>
-                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
                 </a>
-                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </a>
-                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[var(--brand-gold)] transition-colors">
+                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
                   WhatsApp
                 </a>
               </div>
@@ -1478,14 +1479,14 @@ export function App() {
           </div>
           <div className="pt-5 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
-              HORUS GG © 2026 — {lang !== 'en' ? 'أبطال وبطولات Riot بالعربي' : 'Arabic Esports & Gaming Hub'}
+              HORUS GG © 2026 — {lang !== 'en' ? 'منصة الرياضات الإلكترونية العربية' : 'Arabic Esports & Gaming Hub'}
             </div>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-              className="px-4 py-2 min-h-[38px] rounded-lg bg-[var(--brand-gold)] text-[var(--on-brand)] text-xs font-extrabold cursor-pointer transition-colors"
+              className="px-4 py-2 min-h-[38px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
             >
-              {lang !== 'en' ? 'ادعم الموقع' : 'Support HORUS GG'}
+              {lang !== 'en' ? 'ادعم المنصة' : 'Support HORUS GG'}
             </button>
           </div>
         </div>

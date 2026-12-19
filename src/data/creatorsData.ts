@@ -941,8 +941,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     country: 'بريطانيا 🇬🇧',
     avatarUrl: '/avatars/caedrel.webp',
     games: ['lol-pc'],
-    roleBadgeAr: 'كوستريمر بطولات لول',
-    roleBadgeEn: 'LoL Esports co-streamer',
+    roleBadgeAr: 'أشهر كوستريمر لول إسبورتس',
+    roleBadgeEn: '#1 LoL Esports Co-Streamer',
     specialtyAr: 'أكبر محلل ومقدم Watch Parties لبطولات Worlds و LCK و LPL و LEC على تويتش.',
     specialtyEn: 'Top global League of Legends co-streamer & analyst for Worlds, LCK, LPL, and LEC.',
     featured: true,
@@ -1081,6 +1081,8 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     verified: true,
     platforms: [
       { platform: 'YouTube', url: 'https://www.youtube.com/@LosRatonesLoL', label: 'YouTube (Official)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/caedrel', label: 'Twitch (Caedrel)' },
+      { platform: 'Twitch', url: 'https://www.twitch.tv/thebausffs', label: 'Twitch (Thebausffs)' },
     ],
   },
   {

@@ -1,6 +1,6 @@
 import { navigateRoute } from '../utils/navigation';
 import React, { useEffect, useRef, useState } from 'react';
-import { History, Loader2, Maximize2, Mic, Minimize2, Plus, Send, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
+import { History, Loader2, Maximize2, Mic, Minimize2, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
 import type { Lang } from '../types';
 import { INITIAL_CREATORS } from '../data/creatorsData';
@@ -43,24 +43,24 @@ interface CoachModalProps {
 const QUICK_PROMPTS: Record<CoachGameScope, Array<{ ar: string; en: string }>> = {
   all: [
     { ar: 'إزاي أعمل Carry في الرانك؟', en: 'How do I carry solo queue?' },
-    { ar: 'بيلد وتريكات Yasuo', en: 'Yasuo build and tricks' },
+    { ar: 'تريكة وبيلد Yasuo', en: 'Yasuo pro tricks & build' },
     { ar: 'إزاي أكسر التانكات؟', en: 'How do I counter tanks?' },
-    { ar: 'Jump Peeking في VALORANT', en: 'VALORANT jump peeking' },
+    { ar: 'تريكة Jump Peeking في VALORANT', en: 'VALORANT Jump Peeking trick' },
   ],
   'wild-rift': [
-    { ar: 'بيلد وتريكات Lee Sin في Wild Rift', en: 'Wild Rift Lee Sin build and tricks' },
+    { ar: 'تريكة وبيلد Lee Sin في Wild Rift', en: 'Wild Rift Lee Sin tricks & build' },
     { ar: 'أحسن أدوات ضد التانكات', en: 'Best anti-tank items in Wild Rift' },
     { ar: 'إزاي أتحكم في الـ Dragon والـ Baron؟', en: 'Playing around Dragon & Baron?' },
   ],
   'lol-pc': [
-    { ar: 'بيلد وتريكات Zed في LoL PC', en: 'LoL PC Zed build and tricks' },
+    { ar: 'تريكة وبيلد Zed في LoL PC', en: 'LoL PC Zed tricks & build' },
     { ar: 'إزاي أعمل Wave Management صح؟', en: 'Wave management guide?' },
-    { ar: 'تريكات Thresh و Lux في البوت لين', en: 'Thresh and Lux bot lane tricks' },
+    { ar: 'تريكة Thresh و Lux', en: 'Thresh & Lux botlane tricks' },
   ],
   valorant: [
-    { ar: 'إدارة الـ Economy في VALORANT', en: 'VALORANT economy rules' },
-    { ar: 'Deadzoning و Slicing the Pie', en: 'Deadzoning & Slicing the Pie' },
-    { ar: 'إعدادات Crosshair المحترفين', en: 'Pro VALORANT crosshair settings' },
+    { ar: 'قاعدة الـ Economy في VALORANT', en: 'VALORANT economy rules' },
+    { ar: 'تريكة Deadzoning و Slicing the Pie', en: 'Deadzoning & Slicing the Pie' },
+    { ar: 'أحسن Crosshairs للمحترفين', en: 'Best pro VALORANT crosshairs' },
   ],
 };
 
@@ -160,11 +160,11 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onClickItem(seg.item)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded border align-middle cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
-            backgroundColor: 'var(--bg-elevated)',
-            borderColor: 'var(--brand-gold)',
+            backgroundColor: 'rgba(205, 174, 110, 0.12)',
+            borderColor: 'rgba(205, 174, 110, 0.35)',
             color: 'var(--brand-gold)',
             fontWeight: 700,
           }}
@@ -188,12 +188,12 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectChamp(seg.champ)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
-            backgroundColor: 'var(--bg-elevated)',
-            borderColor: 'var(--border-strong)',
-            color: 'var(--text-primary)',
+            backgroundColor: 'rgba(56, 189, 248, 0.10)',
+            borderColor: 'rgba(56, 189, 248, 0.32)',
+            color: 'var(--accent-blue)',
             fontWeight: 700,
           }}
         >
@@ -203,7 +203,7 @@ function renderPlainWithItems(
             width={16}
             height={16}
             loading="lazy"
-            className="w-4 h-4 rounded-md object-cover shrink-0"
+            className="w-4 h-4 rounded-full object-cover shrink-0"
           />
           <span>{seg.label}</span>
         </button>
@@ -216,12 +216,12 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectRune(seg.rune)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
-            backgroundColor: 'var(--bg-elevated)',
-            borderColor: 'var(--border-strong)',
-            color: 'var(--text-primary)',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            borderColor: 'rgba(16, 185, 129, 0.35)',
+            color: '#34d399',
             fontWeight: 700,
           }}
         >
@@ -231,7 +231,7 @@ function renderPlainWithItems(
             width={15}
             height={15}
             loading="lazy"
-            className="w-[15px] h-[15px] rounded-md object-cover shrink-0"
+            className="w-[15px] h-[15px] rounded-full object-cover shrink-0"
           />
           <span>{seg.label}</span>
         </button>
@@ -244,12 +244,12 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectCreator(seg.creator)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-md border align-middle cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
-            backgroundColor: 'var(--bg-elevated)',
-            borderColor: 'var(--border-strong)',
-            color: 'var(--text-primary)',
+            backgroundColor: 'rgba(168, 85, 247, 0.12)',
+            borderColor: 'rgba(168, 85, 247, 0.35)',
+            color: '#d8b4fe',
             fontWeight: 700,
           }}
         >
@@ -268,7 +268,7 @@ function renderPlainWithItems(
       );
     }
     return isBold ? (
-      <strong key={idx} className="font-bold" style={{ color: 'var(--text-primary)' }}>
+      <strong key={idx} className="font-extrabold" style={{ color: 'var(--text-primary)' }}>
         {renderBidiSafeText(seg.value)}
       </strong>
     ) : (
@@ -311,7 +311,7 @@ function renderInlineParts(
           target="_blank"
           rel="noopener noreferrer"
           className="underline font-bold hover:opacity-80"
-          style={{ color: 'var(--brand-gold)' }}
+          style={{ color: 'var(--accent-blue)' }}
         >
           {mdLink[1]}
         </a>
@@ -325,7 +325,7 @@ function renderInlineParts(
           target="_blank"
           rel="noopener noreferrer"
           className="underline font-semibold break-all hover:opacity-80"
-          style={{ color: 'var(--brand-gold)' }}
+          style={{ color: 'var(--accent-blue)' }}
         >
           {part}
         </a>
@@ -389,7 +389,7 @@ function renderFormattedText(
       blocks.push(
         <div
           key={idx}
-          className="font-bold text-[12px] pt-1.5 first:pt-0 pb-0.5"
+          className="font-extrabold text-[12px] pt-1.5 first:pt-0 pb-0.5"
           style={{ color: 'var(--brand-gold)' }}
         >
           {renderInlineParts(headingMatch[1], onClickItem, onSelectChamp, onSelectCreator, onSelectRune)}
@@ -415,7 +415,7 @@ function renderFormattedText(
     if (numMatch) {
       blocks.push(
         <div key={idx} className="flex items-start gap-1.5 ps-0.5">
-          <span className="font-bold shrink-0" style={{ color: 'var(--brand-gold)' }}>
+          <span className="font-extrabold shrink-0" style={{ color: 'var(--brand-gold)' }}>
             {numMatch[1]}
           </span>
           <span className="flex-1">{renderInlineParts(numMatch[2], onClickItem, onSelectChamp, onSelectCreator, onSelectRune)}</span>
@@ -519,7 +519,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
 
   const startMediaRecorderStt = async () => {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setVoiceError(lang === 'ar' ? 'المتصفح ده مش بيدعم المايك' : 'This browser does not support the microphone');
+      setVoiceError(lang === 'ar' ? 'المايك غير مدعوم في هذا المتصفح' : 'Microphone not supported in this browser');
       return;
     }
     try {
@@ -553,7 +553,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         const rawBlob = new Blob(audioChunksRef.current, { type: rec.mimeType || 'audio/webm' });
         audioChunksRef.current = [];
         if (rawBlob.size < 400) {
-          setVoiceError(lang === 'ar' ? 'مسمعناش صوت. قرّب من المايك وجرّب تاني' : 'No audio captured. Move closer to the mic and try again');
+          setVoiceError(lang === 'ar' ? 'لم يتم التقاط صوت — جرب تتكلم أوضح' : 'No audio captured — try again');
           return;
         }
         setTranscribing(true);
@@ -574,9 +574,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               return;
             }
           }
-          setVoiceError(lang === 'ar' ? 'معرفناش نفهم الصوت، جرّب تاني' : 'Could not understand the audio, try again');
+          setVoiceError(lang === 'ar' ? 'تعذر فهم الصوت — جرب تاني' : 'Could not transcribe audio — try again');
         } catch {
-          setVoiceError(lang === 'ar' ? 'حصلت مشكلة في تحويل الصوت، جرّب تاني' : 'Voice transcription failed, try again');
+          setVoiceError(lang === 'ar' ? 'خطأ في تحويل الصوت' : 'Voice transcription error');
         } finally {
           setTranscribing(false);
         }
@@ -586,7 +586,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       setRecording(true);
     } catch {
       setRecording(false);
-      setVoiceError(lang === 'ar' ? 'اسمح للموقع يستخدم المايك من إعدادات المتصفح' : 'Allow microphone access in your browser settings');
+      setVoiceError(lang === 'ar' ? 'يرجى السماح بإذن المايك من المتصفح' : 'Please allow microphone permission');
     }
   };
 
@@ -651,7 +651,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           speechRecRef.current = null;
           setRecording(false);
           if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-            setVoiceError(lang === 'ar' ? 'اسمح للموقع يستخدم المايك من إعدادات المتصفح' : 'Allow microphone access in your browser settings');
+            setVoiceError(lang === 'ar' ? 'يرجى السماح بإذن المايك من المتصفح' : 'Please allow microphone permission');
           } else if (ev.error !== 'aborted' && !fellBack) {
             fellBack = true;
             void startMediaRecorderStt();
@@ -897,8 +897,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       };
       const rawReplyText = json.reply?.trim() ||
         (lang === 'ar'
-          ? 'معرفتش أجهز رد دلوقتي، اسألني تاني.'
-          : 'I could not put together a reply just now. Ask me again.');
+          ? 'حورس مشغول ثانية، جرب تسأل تاني يا بطل!'
+          : 'Horus is catching a breath — try asking again!');
       const replyText = lang === 'ar'
         ? rawReplyText.replace(/[\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
         : rawReplyText;
@@ -918,23 +918,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           role: 'assistant',
           content:
             lang === 'ar'
-              ? 'الاتصال قطع، جرّب تبعت تاني.'
-              : 'The connection dropped. Try sending again.',
+              ? 'في مشكلة بسيطة في الاتصال، جرب تاني بعد ثانية.'
+              : 'Quick connection hiccup — please try again.',
         },
       ]);
     } finally {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
 
   useEffect(() => {
     if (!open || !isExpanded) return;
@@ -951,7 +942,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     <div
       role="dialog"
       aria-modal={isExpanded}
-      aria-label={lang === 'ar' ? 'حورس AI — كوتش الألعاب' : 'Horus AI — game coach'}
+      aria-label={lang === 'ar' ? 'حورس — كوتش الألعاب' : 'Horus — Mini AI Coach'}
       onWheel={(e) => {
         e.stopPropagation();
         const el = scrollRef.current;
@@ -961,8 +952,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       }}
       className={
         isExpanded
-          ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-md border overscroll-contain'
-          : `fixed bottom-[76px] lg:bottom-4 ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-md border overscroll-contain`
+          ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-xl border shadow-2xl overscroll-contain'
+          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
       }
       style={{
         backgroundColor: 'var(--bg-base)',
@@ -971,6 +962,13 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         overscrollBehavior: 'contain',
       }}
     >
+      {!isExpanded && (
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute -bottom-2 ${dockSide === 'left' ? 'left-5' : 'right-5'} w-3.5 h-3.5 rotate-45 border-b border-e`}
+          style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
+        />
+      )}
       {/* Compact Header */}
       <div
         className="px-3.5 py-2.5 border-b flex items-center justify-between gap-2 shrink-0"
@@ -985,11 +983,15 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             className="w-6 h-6 rounded-md object-contain shrink-0"
           />
           <div className="min-w-0">
-            <div className="font-display font-bold text-sm flex items-baseline gap-2">
-              <span>{lang === 'ar' ? 'حورس AI' : 'Horus AI'}</span>
-              <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                {lang === 'ar' ? 'كوتش الألعاب' : 'Game coach'}
+            <div className="font-display font-black text-xs sm:text-sm flex items-center gap-1.5">
+              <span>{lang === 'ar' ? 'حورس' : 'Horus'}</span>
+              <span
+                className="px-1.5 py-0.5 rounded text-[9px] font-bold"
+                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
+              >
+                {lang === 'ar' ? 'كوتش الألعاب' : 'Coach'}
               </span>
+              <Sparkles className="w-3 h-3 shrink-0" style={{ color: 'var(--accent-blue)' }} />
             </div>
           </div>
         </div>
@@ -998,13 +1000,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           <button
             type="button"
             onClick={() => setShowHistory((v) => !v)}
-            aria-pressed={showHistory}
-            aria-label={lang === 'ar' ? 'المحادثات المحفوظة' : 'Saved chats'}
-            title={lang === 'ar' ? 'المحادثات المحفوظة' : 'Saved chats'}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md hover:bg-[var(--bg-elevated)] cursor-pointer"
+            title={lang === 'ar' ? 'سجل المحادثات' : 'Chat History'}
+            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{
               color: showHistory ? 'var(--brand-gold)' : 'var(--text-secondary)',
-              backgroundColor: showHistory ? 'var(--bg-elevated)' : 'transparent',
+              backgroundColor: showHistory ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
             }}
           >
             <History className="w-3.5 h-3.5" />
@@ -1012,9 +1012,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           <button
             type="button"
             onClick={startNewChat}
-            aria-label={lang === 'ar' ? 'محادثة جديدة' : 'New chat'}
             title={lang === 'ar' ? 'محادثة جديدة' : 'New chat'}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md hover:bg-[var(--bg-elevated)] cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{ color: 'var(--text-secondary)' }}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -1022,9 +1021,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           <button
             type="button"
             onClick={toggleExpanded}
-            aria-label={isExpanded ? (lang === 'ar' ? 'تصغير النافذة' : 'Compact view') : (lang === 'ar' ? 'فتح الشات كامل' : 'Full chat view')}
             title={isExpanded ? (lang === 'ar' ? 'تصغير النافذة' : 'Compact view') : (lang === 'ar' ? 'فتح الشات كامل' : 'Full chat view')}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md hover:bg-[var(--bg-elevated)] cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{ color: isExpanded ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
           >
             {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -1033,7 +1031,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md hover:bg-[var(--bg-elevated)] cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{ color: 'var(--text-secondary)' }}
           >
             <X className="w-3.5 h-3.5" />
@@ -1049,9 +1047,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         {(
           [
             { id: 'all', ar: 'الكل', en: 'All', color: 'var(--brand-gold)' },
-            { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: 'var(--game-wr)' },
-            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: 'var(--game-lol)' },
-            { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: 'var(--game-val)' },
+            { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: '#10c5b5' },
+            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: '#c8aa6b' },
+            { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: '#9b1c28' },
           ] as const
         ).map((g) => {
           const active = game === g.id;
@@ -1060,11 +1058,10 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               key={g.id}
               type="button"
               onClick={() => setGame(g.id)}
-              aria-pressed={active}
-              className="min-h-[40px] py-2 text-xs font-bold whitespace-nowrap cursor-pointer border-b-2 transition-colors hover:text-[var(--text-primary)]"
+              className="py-1.5 text-[11px] font-extrabold whitespace-nowrap cursor-pointer border-b-2 transition-colors"
               style={{
                 borderColor: active ? g.color : 'transparent',
-                color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                color: active ? g.color : 'var(--text-secondary)',
               }}
             >
               {lang === 'ar' ? g.ar : g.en}
@@ -1091,16 +1088,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             }}
           >
             <div className="p-2.5 border-b flex items-center justify-between gap-2" style={{ borderColor: 'var(--border-subtle)' }}>
-              <span className="text-[11px] font-bold" style={{ color: 'var(--text-primary)' }}>
-                {lang === 'ar' ? 'المحادثات المحفوظة' : 'Saved chats'}
-                <span className="block font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'محفوظة على جهازك' : 'Stored on this device'}
-                </span>
+              <span className="text-[11px] font-extrabold" style={{ color: 'var(--brand-gold)' }}>
+                {lang === 'ar' ? 'سجل المحادثات (على جهازك)' : 'Local Chat History'}
               </span>
               <button
                 type="button"
                 onClick={startNewChat}
-                className="hg-chip min-h-[36px] px-2.5 text-[11px]"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-extrabold cursor-pointer hover:opacity-85"
+                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
               >
                 <Plus className="w-3 h-3" />
                 <span>{lang === 'ar' ? 'جديد' : 'New'}</span>
@@ -1123,9 +1118,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') selectThread(t);
                       }}
-                      className="group px-2.5 py-2 min-h-[44px] rounded-md flex items-center justify-between gap-2 cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
+                      className="group px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors hover:bg-white/[0.06]"
                       style={{
-                        backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
+                        backgroundColor: active ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
                         borderInlineStart: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
                       }}
                     >
@@ -1134,22 +1129,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                           {t.title}
                         </div>
                         <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                          <span className="font-num">{t.messages.length}</span>{' '}
-                          {lang === 'ar'
-                            ? t.messages.length === 1
-                              ? 'رسالة'
-                              : 'رسائل'
-                            : t.messages.length === 1
-                              ? 'message'
-                              : 'messages'}
+                          {t.messages.length} {lang === 'ar' ? 'رسائل' : 'msgs'}
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={(e) => deleteThread(t.id, e)}
-                        title={lang === 'ar' ? 'حذف المحادثة' : 'Delete chat'}
-                        aria-label={lang === 'ar' ? 'حذف المحادثة' : 'Delete chat'}
-                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-md opacity-70 hover:opacity-100 hover:bg-[var(--bg-muted)] cursor-pointer shrink-0"
+                        title={lang === 'ar' ? 'حذف' : 'Delete'}
+                        className="p-1 rounded opacity-60 hover:opacity-100 hover:bg-white/10 cursor-pointer shrink-0"
                         style={{ color: 'var(--text-secondary)' }}
                       >
                         <Trash2 className="w-3 h-3" />
@@ -1172,12 +1159,12 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         {messages.length === 0 ? (
           <div className="space-y-3 py-1">
             <div
-              className="rounded-md border p-3 text-xs leading-relaxed"
-              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+              className="rounded-lg p-3 text-xs leading-relaxed"
+              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
               {lang === 'ar'
-                ? 'أهلاً بيك. أنا حورس، اسألني عن أي بطل أو بيلد أو أداة أو ماتش أب، وهجاوبك على طول. أو اختار سؤال من دول:'
-                : 'Hi, I am Horus. Ask me about any champion, build, item, or matchup, or start with one of these:'}
+                ? 'أهلاً يا بطل! أنا حورس، هنا عشان أذاكر معاك أي بطل، بيلد، آيتم، تريكة، أو خطة لعب. اسألني في أي حاجة!'
+                : 'Hey! I’m Horus, your mini esports study buddy. Ask me about any champion, build, item, trick, or matchup!'}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {QUICK_PROMPTS[game].map((qp, idx) => (
@@ -1185,7 +1172,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => sendMessage(lang === 'ar' ? qp.ar : qp.en)}
-                  className="hg-chip min-h-[36px] px-2.5 text-[11px]"
+                  className="px-2.5 py-1.5 rounded-md text-[11px] font-semibold cursor-pointer transition-colors hover:bg-white/[0.08]"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-secondary)',
+                  }}
                 >
                   {lang === 'ar' ? qp.ar : qp.en}
                 </button>
@@ -1202,7 +1193,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             >
               <div
                 dir={msgDir}
-                className="max-w-[88%] rounded-md px-3 py-2 text-xs leading-relaxed break-words"
+                className="max-w-[88%] rounded-lg px-3 py-2 text-xs leading-relaxed break-words"
                 style={{
                   textAlign: msgDir === 'rtl' ? 'right' : 'left',
                   ...(m.role === 'user'
@@ -1213,7 +1204,6 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                       }
                     : {
                         backgroundColor: 'var(--bg-surface)',
-                        border: '1px solid var(--border-subtle)',
                         color: 'var(--text-primary)',
                       }),
                 }}
@@ -1247,8 +1237,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                         recordCoachFeedback(true);
                       }}
                       aria-label={lang === 'ar' ? 'رد مفيد' : 'Helpful'}
-                      className="min-w-[32px] min-h-[32px] flex items-center justify-center rounded-md cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
-                      style={{ color: feedbackMap[m.id] === 'up' ? 'var(--emerald-text)' : 'var(--text-secondary)' }}
+                      className="p-1 rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
+                      style={{ color: feedbackMap[m.id] === 'up' ? '#34d399' : 'var(--text-secondary)' }}
                     >
                       <ThumbsUp className="w-3 h-3" />
                     </button>
@@ -1259,8 +1249,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                         recordCoachFeedback(false);
                       }}
                       aria-label={lang === 'ar' ? 'يحتاج تحسين' : 'Needs improvement'}
-                      className="min-w-[32px] min-h-[32px] flex items-center justify-center rounded-md cursor-pointer transition-colors hover:bg-[var(--bg-elevated)]"
-                      style={{ color: feedbackMap[m.id] === 'down' ? 'var(--red-text)' : 'var(--text-secondary)' }}
+                      className="p-1 rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
+                      style={{ color: feedbackMap[m.id] === 'down' ? '#f87171' : 'var(--text-secondary)' }}
                     >
                       <ThumbsDown className="w-3 h-3" />
                     </button>
@@ -1272,9 +1262,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           })
         )}
         {loading && (
-          <div role="status" aria-live="polite" className="flex items-center gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+          <div className="flex items-center gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
             <Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: 'var(--brand-gold)' }} />
-            <span>{lang === 'ar' ? 'حورس بيجهز الرد' : 'Horus is preparing a reply'}</span>
+            <span>{lang === 'ar' ? 'حورس بيفكر ويجهزلك الرد...' : 'Horus is thinking...'}</span>
           </div>
         )}
         </div>
@@ -1284,16 +1274,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       {voiceError && (
         <div
           className="px-3 py-1 text-[11px] font-semibold border-t flex items-center justify-between gap-2"
-          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--red-text)' }}
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(239, 68, 68, 0.12)', color: '#fca5a5' }}
         >
-          <span role="alert">{voiceError}</span>
-          <button
-            type="button"
-            onClick={() => setVoiceError(null)}
-            aria-label={lang === 'ar' ? 'إغلاق التنبيه' : 'Dismiss'}
-            className="min-w-[32px] min-h-[32px] flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-elevated)] shrink-0"
-          >
-            <X className="w-3.5 h-3.5" />
+          <span>{voiceError}</span>
+          <button type="button" onClick={() => setVoiceError(null)} className="cursor-pointer opacity-75 hover:opacity-100">
+            ×
           </button>
         </div>
       )}
@@ -1314,20 +1299,19 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           placeholder={
             recording
               ? lang === 'ar'
-                ? 'بيسمعك، دوس على المايك عشان توقف'
-                : 'Listening, tap the mic to stop'
+                ? 'بيسمعك حورس... اضغط المايك للإيقاف'
+                : 'Listening... tap mic to stop'
               : transcribing
               ? lang === 'ar'
-                ? 'بنحوّل الصوت لنص'
-                : 'Transcribing voice'
+                ? 'جاري تحويل الصوت...'
+                : 'Transcribing voice...'
               : lang === 'ar'
-              ? 'اسأل حورس عن بطل أو بيلد أو أداة'
-              : 'Ask Horus about a champion, build, or item'
+              ? 'اسأل حورس...'
+              : 'Ask Horus...'
           }
-          className="flex-1 min-w-0 min-h-[44px] px-3 rounded-md border text-sm focus:border-[var(--brand-gold)]"
+          className="flex-1 h-9 px-2.5 rounded-md text-xs outline-none"
           style={{
             backgroundColor: 'var(--bg-base)',
-            borderColor: 'var(--border-subtle)',
             color: 'var(--text-primary)',
           }}
         />
@@ -1336,14 +1320,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           onClick={toggleVoiceRecord}
           disabled={loading || transcribing}
           aria-label={recording ? (lang === 'ar' ? 'إيقاف التسجيل' : 'Stop recording') : (lang === 'ar' ? 'اسأل بالصوت' : 'Voice input')}
-          title={recording ? (lang === 'ar' ? 'إيقاف التسجيل' : 'Stop recording') : (lang === 'ar' ? 'اسأل بالصوت' : 'Voice input')}
-          className={`min-h-[44px] min-w-[44px] px-2.5 rounded-md font-bold text-xs inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-45 ${
-            recording ? 'animate-pulse' : 'hover:bg-[var(--bg-elevated)]'
+          title={recording ? (lang === 'ar' ? 'إيقاف وإرسال' : 'Stop & send') : (lang === 'ar' ? 'اسأل بالصوت' : 'Voice input')}
+          className={`h-9 px-2.5 rounded-md font-bold text-xs inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-45 ${
+            recording ? 'animate-pulse' : 'hover:bg-white/[0.08]'
           }`}
           style={{
-            backgroundColor: recording ? 'var(--bg-elevated)' : 'var(--bg-base)',
-            color: recording ? 'var(--red-text)' : 'var(--brand-gold)',
-            border: recording ? '1px solid var(--red-text)' : '1px solid var(--border-subtle)',
+            backgroundColor: recording ? 'rgba(239, 68, 68, 0.2)' : 'var(--bg-base)',
+            color: recording ? '#f87171' : 'var(--brand-gold)',
+            border: recording ? '1px solid rgba(239, 68, 68, 0.5)' : '1px solid var(--border-subtle)',
           }}
         >
           {transcribing ? (
@@ -1358,7 +1342,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           type="submit"
           disabled={loading || !input.trim()}
           aria-label={lang === 'ar' ? 'إرسال' : 'Send'}
-          className="min-h-[44px] min-w-[44px] px-3 rounded-md font-bold text-xs inline-flex items-center justify-center gap-1 cursor-pointer disabled:opacity-45"
+          className="h-9 px-3 rounded-md font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer disabled:opacity-45"
           style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
         >
           <Send className="w-3.5 h-3.5" />
