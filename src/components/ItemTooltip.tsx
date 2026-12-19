@@ -200,18 +200,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div
-        onClick={() => setPinned((p) => !p)}
-        onFocus={() => setHovered(true)}
-        onBlur={() => setHovered(false)}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') {
-            setPinned(false);
-            setHovered(false);
-          }
-        }}
-        className="inline-flex"
-      >
+      <div onClick={() => setPinned((p) => !p)} className="inline-flex">
         {children}
       </div>
 
@@ -228,7 +217,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
               top: pos ? pos.top : 0,
               visibility: pos ? 'visible' : 'hidden',
               backgroundColor: 'var(--tooltip-bg)',
-              borderColor: 'var(--border-subtle)',
+              borderColor: 'var(--border-strong)',
               color: 'var(--text-primary)',
             }}
           >
@@ -236,21 +225,21 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               {iconSrc && (
-                <img src={iconSrc} alt="" className="w-9 h-9 rounded border shrink-0" style={{ borderColor: 'var(--border-subtle)' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                <img src={iconSrc} alt={name} className="w-9 h-9 rounded-lg shrink-0" />
               )}
               <div className="min-w-0">
-                <div className="font-display text-[13px] font-extrabold leading-snug">{displayTitle}</div>
+                <div className="text-xs font-extrabold leading-snug">{displayTitle}</div>
                 <div className="flex items-center gap-2 mt-0.5">
                   <span
-                    className="text-[11px] font-bold"
-                    style={{ color: 'var(--text-secondary)' }}
+                    className="text-[10px] font-bold uppercase"
+                    style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#0284c7' }}
                   >
                     {categoryLabel || (lang !== 'en' ? 'أداة' : 'Item')}
                   </span>
                   {gold ? (
-                    <span dir="ltr" className="inline-flex items-center gap-1 text-[11px] font-mono-code font-bold tabular-nums" style={{ color: 'var(--price-gold)' }}>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">
                       <Coins className="w-3 h-3" />
-                      {gold.toLocaleString('en-US')}
+                      {gold}g
                     </span>
                   ) : null}
                 </div>
@@ -264,8 +253,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
                   e.stopPropagation();
                   setPinned(false);
                 }}
-                aria-label={lang !== 'en' ? 'إغلاق' : 'Close'}
-                className="min-h-10 min-w-10 -m-1 rounded inline-flex items-center justify-center hover:bg-[var(--bg-elevated)] cursor-pointer shrink-0"
+                className="p-1 rounded-full hover:bg-white/10 cursor-pointer shrink-0"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -274,7 +262,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
 
           {/* Role Note */}
           {note && (
-            <div className="px-2.5 py-1.5 rounded border-s-2 text-[11px] font-semibold leading-relaxed" style={{ borderColor: 'var(--brand-gold)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}>
+            <div className="px-2.5 py-1.5 rounded-lg bg-emerald-500/12 text-[11px] font-semibold text-emerald-400 leading-relaxed">
               {note}
             </div>
           )}
@@ -285,8 +273,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
               {statsList.map((st, idx) => (
                 <span
                   key={idx}
-                  className="px-2 py-0.5 rounded text-[11px] font-bold border"
-                  style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                  className="px-2 py-0.5 rounded-md text-[10px] font-bold"
+                  style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                 >
                   {st}
                 </span>

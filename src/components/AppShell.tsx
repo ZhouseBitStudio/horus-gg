@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BRAND_MARK } from './brandMark';
-import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Globe, LogOut, Menu, MessageCircle, Moon, Package, Radio, Search, Settings, Sun, User, X, BookOpen, ScrollText, Newspaper, Trophy } from 'lucide-react';
+import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Globe, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText, Newspaper, Trophy } from 'lucide-react';
 import { subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 import { loginAccount, registerAccount, type AuthUser, type UserCloudData } from '../utils/authClient';
 const CoachModal = lazy(() =>
@@ -83,6 +83,13 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [showCoachModal, setShowCoachModal] = useState(false);
   const [coachFullPage, setCoachFullPage] = useState(false);
   const [hasOpenedCoach, setHasOpenedCoach] = useState(false);
+  const [fabHidden, setFabHidden] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('horus_fab_hidden_v1') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [avatarUrl, setAvatarUrl] = useState<string>(() => {
     try {
       return localStorage.getItem('horus_user_avatar_v1') || '';
@@ -120,9 +127,19 @@ export const AppShell: React.FC<AppShellProps> = ({
     };
     reader.readAsDataURL(file);
   };
+  const setFabHiddenPersist = (hide: boolean) => {
+    setFabHidden(hide);
+    try {
+      localStorage.setItem('horus_fab_hidden_v1', hide ? '1' : '0');
+      window.dispatchEvent(new Event('horus:cloud-sync-needed'));
+    } catch {
+      // ignore
+    }
+  };
   useEffect(() => {
     const onPrefsSynced = () => {
       try {
+        setFabHidden(localStorage.getItem('horus_fab_hidden_v1') === '1');
         setAvatarUrl(localStorage.getItem('horus_user_avatar_v1') || '');
       } catch {
         // ignore
@@ -147,8 +164,71 @@ export const AppShell: React.FC<AppShellProps> = ({
     }
   });
   const [settingsNotifyMsg, setSettingsNotifyMsg] = useState<string | null>(null);
+  const toggleCoachPopup = () => {
+    setHasOpenedCoach(true);
+    if (showCoachModal && !coachFullPage) {
+      setShowCoachModal(false);
+    } else {
+      setCoachFullPage(false);
+      setShowCoachModal(true);
+    }
+  };
+  const [fabPos, setFabPos] = useState<{ x: number; y: number }>(() => {
+    if (typeof window === 'undefined') return { x: 16, y: 500 };
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const defaultX = Math.max(12, w - 62);
+    const defaultY = Math.max(72, h - (w < 1024 ? 132 : 76));
+    try {
+      const saved = JSON.parse(localStorage.getItem('horus_fab_pos_v1') || 'null') as { side?: 'left' | 'right'; y?: number } | null;
+      if (saved && typeof saved.y === 'number') {
+        const clampedY = Math.min(Math.max(72, saved.y), Math.max(72, h - 72));
+        const x = saved.side === 'left' ? 12 : defaultX;
+        return { x, y: clampedY };
+      }
+    } catch {
+      // ignore
+    }
+    return { x: defaultX, y: defaultY };
+  });
+  const [fabDragging, setFabDragging] = useState(false);
+  const [fabMoved, setFabMoved] = useState(false);
+  const [fabOverDismiss, setFabOverDismiss] = useState(false);
+  const fabDragRef = React.useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+    moved: boolean;
+  } | null>(null);
+
+  React.useEffect(() => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    setFabPos((prev) => ({
+      x: lang === 'ar' ? 12 : Math.max(12, w - 62),
+      y: Math.min(Math.max(72, prev.y), Math.max(72, h - (w < 1024 ? 130 : 72))),
+    }));
+  }, [lang]);
+
+  React.useEffect(() => {
+    const onResize = () => {
+      setFabPos((prev) => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        return {
+          x: lang === 'ar' ? 12 : Math.max(12, w - 62),
+          y: Math.min(Math.max(72, prev.y), Math.max(72, h - (w < 1024 ? 130 : 72))),
+        };
+      });
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
   const openCoachFullPage = () => {
     setHasOpenedCoach(true);
+    if (fabHidden) setFabHiddenPersist(false);
     if (showCoachModal && coachFullPage) {
       setShowCoachModal(false);
     } else {
@@ -161,8 +241,25 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [openSubGroup, setOpenSubGroup] = useState<'tools' | 'esports' | null>('tools');
   const drawerSearchInputRef = React.useRef<HTMLInputElement | null>(null);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [customBackdrop, setCustomBackdrop] = useState<{ img: string } | null>(null);
   const supportBtnRef = React.useRef<HTMLButtonElement | null>(null);
 
+  React.useEffect(() => {
+    const handleBackdropChange = (e: Event) => {
+      const detail = (e as CustomEvent<{ img?: string | null }>).detail;
+      if (detail?.img) {
+        setCustomBackdrop({ img: detail.img });
+      } else {
+        setCustomBackdrop(null);
+      }
+    };
+    window.addEventListener('horus-backdrop-change', handleBackdropChange);
+    return () => window.removeEventListener('horus-backdrop-change', handleBackdropChange);
+  }, []);
+
+  React.useEffect(() => {
+    setCustomBackdrop(null);
+  }, [activeSection]);
 
   React.useEffect(() => {
     const handleOpenSupport = () => setShowSupportModal(true);
@@ -171,7 +268,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   }, []);
 
   React.useEffect(() => {
-    if (!showSupportModal && !mobileMenuOpen && !showAuthModal && !moreMenuOpen && !showSettingsModal) return;
+    if (!showSupportModal && !mobileMenuOpen && !showAuthModal) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (showSupportModal) {
@@ -184,17 +281,11 @@ export const AppShell: React.FC<AppShellProps> = ({
         if (mobileMenuOpen) {
           setMobileMenuOpen(false);
         }
-        if (moreMenuOpen) {
-          setMoreMenuOpen(false);
-        }
-        if (showSettingsModal) {
-          setShowSettingsModal(false);
-        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showSupportModal, mobileMenuOpen, showAuthModal, moreMenuOpen, showSettingsModal]);
+  }, [showSupportModal, mobileMenuOpen, showAuthModal]);
 
   // The drawer and auth/support sheets cover the page; stop the page behind
   // them from scrolling on touch while they are open.
@@ -237,20 +328,20 @@ export const AppShell: React.FC<AppShellProps> = ({
     icon: React.ReactNode;
     group?: 'tools' | 'esports';
   }[] = [
-    { id: 'home', labelAr: 'الرئيسية', labelEn: 'HOME', icon: <HorusHomeIcon className="w-4 h-4" /> },
-    { id: 'wild-rift', labelAr: 'Wild Rift', labelEn: 'Wild Rift', icon: <BrandMark brand="wild-rift" className="w-4 h-4" /> },
-    { id: 'lol-pc', labelAr: 'LoL PC', labelEn: 'LoL PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
-    { id: 'valorant', labelAr: 'VALORANT', labelEn: 'VALORANT', icon: <BrandMark brand="valorant" className="w-4 h-4" /> },
-    { id: 'esports', labelAr: 'البطولات', labelEn: 'Tournaments', icon: <HorusTournamentsIcon className="w-4 h-4" /> },
-    { id: 'streamers', labelAr: 'صنّاع المحتوى', labelEn: 'Creators', icon: <HorusCreatorsIcon className="w-4 h-4" /> },
-    { id: 'items', labelAr: 'الأدوات', labelEn: 'Items', icon: <Package className="w-3.5 h-3.5" />, group: 'tools' },
-    { id: 'lore', labelAr: 'القصة والعوالم', labelEn: 'Lore', icon: <ScrollText className="w-3.5 h-3.5" />, group: 'tools' },
-    { id: 'glossary', labelAr: 'المصطلحات', labelEn: 'Glossary', icon: <BookOpen className="w-3.5 h-3.5" />, group: 'tools' },
-    { id: 'leaks', labelAr: 'التسريبات', labelEn: 'Leaks', icon: <Radio className="w-3.5 h-3.5" />, group: 'tools' },
-    { id: 'matches', labelAr: 'المباريات', labelEn: 'Matches', icon: <HorusMatchesIcon className="w-4 h-4" />, group: 'esports' },
-    { id: 'news', labelAr: 'الأخبار والنتائج', labelEn: 'News & Results', icon: <Newspaper className="w-4 h-4" />, group: 'esports' },
-    { id: 'standings', labelAr: 'ترتيب الدوريات', labelEn: 'Standings', icon: <Trophy className="w-4 h-4" />, group: 'esports' },
-    { id: 'teams', labelAr: 'الفرق', labelEn: 'Teams', icon: <HorusTeamsIcon className="w-4 h-4" />, group: 'esports' },
+    { id: 'home', labelAr: 'الرئيسية', labelEn: 'OVERVIEW', icon: <HorusHomeIcon className="w-4 h-4" /> },
+    { id: 'wild-rift', labelAr: 'وايلد ريفت', labelEn: 'WILD RIFT', icon: <BrandMark brand="wild-rift" className="w-4 h-4" /> },
+    { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
+    { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <BrandMark brand="valorant" className="w-4 h-4" /> },
+    { id: 'esports', labelAr: 'البطولات', labelEn: 'TOURNAMENTS', icon: <HorusTournamentsIcon className="w-4 h-4" /> },
+    { id: 'streamers', labelAr: 'صنّاع المحتوى', labelEn: 'CREATORS', icon: <HorusCreatorsIcon className="w-4 h-4" /> },
+    { id: 'items', labelAr: 'الأدوات', labelEn: 'ITEMS', icon: <Package className="w-3.5 h-3.5" />, group: 'tools' },
+    { id: 'lore', labelAr: 'القصة والعوالم', labelEn: 'LORE', icon: <ScrollText className="w-3.5 h-3.5" />, group: 'tools' },
+    { id: 'glossary', labelAr: 'المصطلحات', labelEn: 'GLOSSARY', icon: <BookOpen className="w-3.5 h-3.5" />, group: 'tools' },
+    { id: 'leaks', labelAr: 'التسريبات', labelEn: 'LEAKS', icon: <Radio className="w-3.5 h-3.5" />, group: 'tools' },
+    { id: 'matches', labelAr: 'المباريات', labelEn: 'MATCHES', icon: <HorusMatchesIcon className="w-4 h-4" />, group: 'esports' },
+    { id: 'news', labelAr: 'الأخبار والنتائج', labelEn: 'NEWS & RESULTS', icon: <Newspaper className="w-4 h-4" />, group: 'esports' },
+    { id: 'standings', labelAr: 'ترتيب الدوريات', labelEn: 'STANDINGS', icon: <Trophy className="w-4 h-4" />, group: 'esports' },
+    { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <HorusTeamsIcon className="w-4 h-4" />, group: 'esports' },
   ];
   const primaryNavItems = navItems.filter((i) => !i.group);
   const toolsNavItems = navItems.filter((i) => i.group === 'tools');
@@ -264,29 +355,65 @@ export const AppShell: React.FC<AppShellProps> = ({
     Object.keys(liveKickMap || {}).length > 0 ||
     Object.keys(liveYoutubeMap || {}).length > 0;
 
-  // Active nav = text + a small underline marker. Game colors only ever
-  // appear as that marker, never as a filled pill behind the label.
-  const getNavMarker = (id: NavSection): string => {
-    if (id === 'wild-rift') return 'var(--game-wr)';
-    if (id === 'lol-pc') return 'var(--game-lol)';
-    if (id === 'valorant') return 'var(--game-val)';
-    return 'var(--brand-gold)';
+  const getNavActiveColors = (id: NavSection) => {
+    if (id === 'wild-rift' || id === 'lol-pc' || id === 'valorant') {
+      const c = getGameColors(id, theme);
+      return { bg: c.accent, text: c.activeText };
+    }
+    return theme === 'light' ? { bg: '#8a6d32', text: '#ffffff' } : { bg: '#cdae6e', text: 'var(--on-brand)' };
   };
-  const isGameSection = (id: NavSection) =>
-    id === 'wild-rift' || id === 'lol-pc' || id === 'valorant';
 
+  const GAME_BACKDROPS: Record<'wild-rift' | 'lol-pc' | 'valorant', { img: string }> = {
+    'wild-rift': {
+      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gwen_0.jpg',
+    },
+    'lol-pc': {
+      img: 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zaahen_0.jpg',
+    },
+    valorant: {
+      img: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/listviewicon.png',
+    },
+  };
+  const activeBackdrop = customBackdrop || (backdropGame ? GAME_BACKDROPS[backdropGame] : null);
 
   return (
     <div className="flex flex-col relative overflow-x-clip" style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      {/* Dynamic Reactive Per-Game / Per-Character Atmospheric Backdrop */}
+      {/* Anchored to the top of the page, not the viewport: a fixed layer carried
+          its fade edge down the screen with the scroll, so whatever content crossed
+          that edge looked lighter than the content below it. Static and hero-height
+          means the fade finishes once, above the page content. */}
+      {activeBackdrop && theme === 'dark' && (
+        <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
+          <img
+            key={activeBackdrop.img}
+            src={activeBackdrop.img}
+            alt=""
+            decoding="async"
+            className={`w-full h-full object-cover object-top animate-backdrop-enter brightness-50 saturate-75 ${
+              theme === 'dark' ? 'opacity-[0.06]' : 'opacity-[0.03]'
+            }`}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                theme === 'dark'
+                  ? 'linear-gradient(180deg, rgba(11,14,20,0.82) 0%, rgba(11,14,20,0.62) 40%, var(--bg-base) 82%)'
+                  : 'linear-gradient(180deg, rgba(244,245,247,0.94) 0%, rgba(244,245,247,0.88) 45%, var(--bg-base) 88%)',
+            }}
+          />
+        </div>
+      )}
       {/* Keyboard users get to the content before the eleven header controls. */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-md focus:font-bold focus:text-sm"
-        style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:text-sm"
+        style={{ backgroundColor: 'var(--brand-gold)', color: '#0b0e14' }}
       >
         {lang !== 'en' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
       </a>
-      {/* Top bar: flat, hairline bottom border */}
+      {/* Riot-Style Top Bar */}
       <header
         className="fixed top-0 inset-x-0 z-40 border-b"
         style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-subtle)' }}
@@ -299,9 +426,9 @@ export const AppShell: React.FC<AppShellProps> = ({
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={lang !== 'en' ? 'القائمة والإعدادات' : 'Menu and Settings'}
               aria-expanded={mobileMenuOpen}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md cursor-pointer transition-colors shrink-0 hover:bg-[var(--bg-elevated)]"
+              className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-lg cursor-pointer transition-colors shrink-0 hover:bg-white/[0.08]"
               style={{
-                backgroundColor: mobileMenuOpen ? 'var(--bg-elevated)' : 'transparent',
+                backgroundColor: mobileMenuOpen ? 'rgba(205, 174, 110, 0.16)' : 'transparent',
                 color: mobileMenuOpen ? 'var(--brand-gold)' : 'var(--text-primary)',
               }}
             >
@@ -340,23 +467,19 @@ export const AppShell: React.FC<AppShellProps> = ({
           >
             {primaryNavItems.map((item) => {
               const active = activeSection === item.id;
+              const activeColors = getNavActiveColors(item.id);
               return (
                 <a
                   key={item.id}
                   href={getSectionHref(item.id)}
-                  aria-current={active ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectSection(item.id);
                   }}
-                  className={`${item.id === 'esports' ? 'hidden xl:flex' : 'flex'} px-2 xl:px-3 py-2 min-h-[44px] items-center gap-1 xl:gap-1.5 text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 text-[var(--text-secondary)] hover:text-[var(--text-primary)]`}
+                  className={`${item.id === 'esports' ? 'hidden xl:flex' : 'flex'} px-2 xl:px-3 py-2 min-h-[44px] rounded-md items-center gap-1 xl:gap-1.5 text-[11px] xl:text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0`}
                   style={{
-                    borderBottom: `2px solid ${active ? getNavMarker(item.id) : 'transparent'}`,
-                    color: active
-                      ? isGameSection(item.id)
-                        ? 'var(--text-primary)'
-                        : 'var(--brand-gold)'
-                      : undefined,
+                    backgroundColor: active ? activeColors.bg : 'transparent',
+                    color: active ? activeColors.text : 'var(--text-secondary)',
                   }}
                 >
                   <span className="relative inline-flex items-center justify-center">
@@ -377,7 +500,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 onClick={() => setMoreMenuOpen((v) => !v)}
                 aria-expanded={moreMenuOpen}
                 aria-label={lang !== 'en' ? 'الأدوات والمزيد' : 'Tools & More'}
-                className="px-2 xl:px-3 py-2 min-h-[44px] rounded-md flex items-center gap-1 text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer hover:bg-[var(--bg-elevated)]"
+                className="px-2 xl:px-3 py-2 min-h-[44px] rounded-lg flex items-center gap-1 text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer hover:bg-white/[0.06]"
                 style={{
                   backgroundColor: isMoreActive ? 'var(--bg-elevated)' : 'transparent',
                   color: isMoreActive ? 'var(--brand-gold)' : 'var(--text-secondary)',
@@ -390,29 +513,16 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setMoreMenuOpen(false)} />
                   <div
-                    className="animate-horus-dropdown absolute top-full mt-2 end-0 z-50 w-64 rounded-md p-2 border space-y-1.5"
+                    className="animate-horus-dropdown absolute top-full mt-2 end-0 z-50 w-64 rounded-lg p-2 border space-y-1.5"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     <button
                       type="button"
-                      onClick={() => {
-                        setMoreMenuOpen(false);
-                        openCoachFullPage();
-                      }}
-                      aria-expanded={showCoachModal && coachFullPage}
-                      className="w-full px-2.5 py-2 min-h-[40px] rounded-md flex items-center gap-2.5 text-xs font-semibold cursor-pointer hover:bg-[var(--bg-elevated)]"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      <MessageCircle className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
-                      <span>{lang !== 'en' ? 'اسأل حورس AI' : 'Ask Horus AI'}</span>
-                    </button>
-                    <button
-                      type="button"
                       onClick={() => setOpenSubGroup((g) => (g === 'tools' ? null : 'tools'))}
-                      className="w-full px-2.5 py-2 rounded-md flex items-center justify-between text-xs font-extrabold cursor-pointer hover:bg-[var(--bg-elevated)]"
+                      className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-extrabold cursor-pointer hover:bg-white/5"
                       style={{ color: 'var(--text-primary)' }}
                     >
-                      <span>{lang !== 'en' ? 'الأدوات والأدلة' : 'Tools & Guides'}</span>
+                      <span>{lang !== 'en' ? 'الأدوات والمصادر' : 'Tools & Guides'}</span>
                       <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openSubGroup === 'tools' ? 'rotate-180' : ''}`} />
                     </button>
                     {openSubGroup === 'tools' && (
@@ -428,7 +538,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                                 onSelectSection(item.id);
                                 setMoreMenuOpen(false);
                               }}
-                              className="w-full px-3 py-2 min-h-[40px] rounded-md flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-[var(--bg-elevated)]"
+                              className="w-full px-3 py-2 min-h-[38px] rounded-lg flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-white/5"
                               style={{
                                 backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
                                 color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
@@ -436,7 +546,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                             >
                               <span
                                 className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
-                                style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
+                                style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--accent-blue)' }}
                               >
                                 {item.icon}
                               </span>
@@ -450,10 +560,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                     <button
                       type="button"
                       onClick={() => setOpenSubGroup((g) => (g === 'esports' ? null : 'esports'))}
-                      className="w-full px-2.5 py-2 rounded-md flex items-center justify-between text-xs font-extrabold cursor-pointer hover:bg-[var(--bg-elevated)] border-t pt-2.5"
+                      className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-extrabold cursor-pointer hover:bg-white/5 border-t pt-2.5"
                       style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                     >
-                      <span>{lang !== 'en' ? 'البطولات والمباريات' : 'Tournaments & Matches'}</span>
+                      <span>{lang !== 'en' ? 'الرياضات والمباريات' : 'Esports & Matches'}</span>
                       <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openSubGroup === 'esports' ? 'rotate-180' : ''}`} />
                     </button>
                     {openSubGroup === 'esports' && (
@@ -469,7 +579,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                                 onSelectSection(item.id);
                                 setMoreMenuOpen(false);
                               }}
-                              className="w-full px-3 py-2 min-h-[40px] rounded-md flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-[var(--bg-elevated)]"
+                              className="w-full px-3 py-2 min-h-[38px] rounded-lg flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-white/5"
                               style={{
                                 backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
                                 color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
@@ -477,7 +587,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                             >
                               <span
                                 className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
-                                style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
+                                style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--accent-blue)' }}
                               >
                                 {item.icon}
                               </span>
@@ -493,8 +603,29 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
           </nav>
 
-          {/* Account entry. Horus AI lives in the menu, not as a header pill. */}
+          {/* Utility Cluster (Solid buttons, no glowing outer borders) */}
           <div className="flex items-center gap-1 sm:gap-2 justify-end shrink-0">
+            <button
+              type="button"
+              onClick={openCoachFullPage}
+              aria-expanded={showCoachModal && coachFullPage}
+              aria-label={lang !== 'en' ? 'صفحة حورس AI الكاملة' : 'Horus AI Full Page'}
+              className="min-h-[34px] sm:min-h-[38px] px-2 sm:px-3.5 rounded-full flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors shrink-0 border hover:bg-white/[0.06]"
+              style={{
+                backgroundColor: showCoachModal && coachFullPage ? 'rgba(205, 174, 110, 0.18)' : 'var(--bg-surface)',
+                borderColor: showCoachModal && coachFullPage ? 'var(--brand-gold)' : 'rgba(205, 174, 110, 0.35)',
+                color: 'var(--brand-gold)',
+              }}
+            >
+              <img
+                src={BRAND_MARK}
+                alt=""
+                width={16}
+                height={16}
+                className="horus-ai-eye w-4 h-4 sm:w-[18px] sm:h-[18px] object-contain shrink-0"
+              />
+              <span>{lang !== 'en' ? 'حورس AI' : 'Horus AI'}</span>
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -502,18 +633,18 @@ export const AppShell: React.FC<AppShellProps> = ({
                 setShowAuthModal(true);
               }}
               aria-label={authUser ? authUser.username : (lang !== 'en' ? 'الحساب والمزامنة' : 'Account & Sync')}
-              title={authUser ? `${authUser.username} (${authUser.email})` : (lang !== 'en' ? 'تسجيل الدخول' : 'Sign in')}
-              className="min-h-[44px] px-2 sm:px-2.5 flex items-center gap-1.5 rounded-md cursor-pointer transition-colors shrink-0 hover:bg-[var(--bg-elevated)] text-xs font-bold"
+              title={authUser ? `${authUser.username} (${authUser.email})` : (lang !== 'en' ? 'تسجيل الدخول (اختياري)' : 'Login / Sync (Optional)')}
+              className="min-h-[38px] px-2 sm:px-2.5 flex items-center gap-1.5 rounded-md cursor-pointer transition-colors shrink-0 hover:bg-white/[0.06] text-xs font-bold"
               style={{ color: 'var(--text-primary)' }}
             >
               <span className="relative flex items-center justify-center">
                 {authUser && avatarUrl ? (
-                  <img src={avatarUrl} alt={authUser.username} className="w-5 h-5 rounded-full object-cover" />
+                  <img src={avatarUrl} alt={authUser.username} className="w-5 h-5 rounded-full object-cover ring-1 ring-emerald-400" />
                 ) : (
-                  <User className="w-4 h-4" style={{ color: authUser ? 'var(--emerald-text)' : 'var(--text-secondary)' }} />
+                  <User className="w-4 h-4" style={{ color: authUser ? '#22c55e' : 'var(--text-secondary)' }} />
                 )}
                 {authUser && !avatarUrl && (
-                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--emerald-text)] ring-2 ring-[var(--bg-base)]" />
+                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#0b0e14]" />
                 )}
               </span>
               <span className="hidden xl:inline max-w-[90px] truncate">
@@ -584,7 +715,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md hover:bg-[var(--bg-elevated)] cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-white/10 cursor-pointer"
                   aria-label={lang !== 'en' ? 'إغلاق القائمة' : 'Close menu'}
                 >
                   <X className="w-4 h-4" />
@@ -611,22 +742,15 @@ export const AppShell: React.FC<AppShellProps> = ({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    aria-label={lang !== 'en' ? 'دوّر على بطل أو عميل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, agent, item, creator, or tournament'}
-                    placeholder={lang === 'ar' ? 'دوّر على بطل أو عميل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, agent, item, creator, or tournament'}
-                    className="w-full min-h-[44px] text-sm py-2.5 ps-10 pe-3.5 rounded-md border outline-none"
+                    aria-label={lang !== 'en' ? 'ابحث عن بطل أو عميل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, agent, item, creator, or tournament'}
+                    placeholder={lang === 'ar' ? 'ابحث عن بطل أو عميل أو أداة أو صانع محتوى أو بطولة...' : 'Search champion, agent, item, creator, or tournament...'}
+                    className="w-full min-h-[44px] text-sm py-2.5 ps-10 pe-3.5 rounded-lg border outline-none"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   />
                 </div>
-                {searchQuery.trim().length > 0 && searchSuggestions.length === 0 && (
-                  <p className="text-xs px-1 py-1" style={{ color: 'var(--text-secondary)' }}>
-                    {lang !== 'en'
-                      ? `مفيش نتائج لـ «${searchQuery.trim()}». جرّب اسم بطل أو عميل أو أداة.`
-                      : `No results for "${searchQuery.trim()}". Try a champion, agent, or item name.`}
-                  </p>
-                )}
                 {searchQuery.trim().length > 0 && searchSuggestions.length > 0 && (
                   <div
-                    className="rounded-md border p-1.5 space-y-1 max-h-56 overflow-y-auto"
+                    className="rounded-lg border p-1.5 space-y-1 max-h-56 overflow-y-auto"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     {searchSuggestions.slice(0, 5).map((s) => (
@@ -634,17 +758,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                         key={s.id}
                         href={s.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-2.5 p-2 rounded-md hover:bg-[var(--bg-elevated)] transition-colors min-h-[44px]"
+                        className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white/5 transition-colors min-h-[44px]"
                       >
-                        {s.image && (
-                          <img
-                            src={s.image}
-                            alt=""
-                            loading="lazy"
-                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                            className="w-8 h-8 rounded-md object-cover shrink-0"
-                          />
-                        )}
                         <div className="min-w-0 flex-1">
                           <div className="text-xs font-semibold truncate">{s.title}</div>
                           <div className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>{s.subtitle}</div>
@@ -654,10 +769,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                     {onSubmitSearch && (
                       <button
                         type="submit"
-                        className="w-full min-h-[44px] rounded-md text-xs font-semibold text-center cursor-pointer"
-                        style={{ color: 'var(--brand-gold)' }}
+                        className="w-full min-h-[44px] rounded-lg text-xs font-semibold text-center cursor-pointer"
+                        style={{ color: 'var(--accent-blue)' }}
                       >
-                        {lang !== 'en' ? `شوف كل النتائج (${searchSuggestions.length})` : `View all results (${searchSuggestions.length})`}
+                        {lang !== 'en' ? `عرض كل النتائج (${searchSuggestions.length}+)` : `View all results (${searchSuggestions.length}+)`}
                       </button>
                     )}
                   </div>
@@ -665,7 +780,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               </form>
 
               <nav className="flex flex-col gap-1">
-                <div className="px-2 pt-1 pb-0.5 text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                <div className="px-2 pt-1 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en' ? 'الألعاب والصفحات' : 'Games & Pages'}
                 </div>
                 {primaryNavItems.map((item) => {
@@ -674,17 +789,15 @@ export const AppShell: React.FC<AppShellProps> = ({
                     <a
                       key={item.id}
                       href={getSectionHref(item.id)}
-                      aria-current={active ? 'page' : undefined}
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectSection(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                      className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.05]"
                       style={{
                         backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
-                        color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
-                        borderInlineStart: `2px solid ${active ? getNavMarker(item.id) : 'transparent'}`,
+                        color: active ? getNavActiveColors(item.id).bg : 'var(--text-primary)',
                       }}
                     >
                       <span className="relative inline-flex items-center justify-center">
@@ -698,8 +811,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                   );
                 })}
 
-                <div className="px-2 pt-3 pb-0.5 text-[11px] font-bold border-t mt-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? 'الأدوات والأدلة' : 'Tools & Guides'}
+                <div className="px-2 pt-3 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider border-t mt-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                  {lang !== 'en' ? 'الأدوات والمصادر' : 'Tools & Guides'}
                 </div>
                 {toolsNavItems.map((item) => {
                   const active = activeSection === item.id;
@@ -707,13 +820,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                     <a
                       key={item.id}
                       href={getSectionHref(item.id)}
-                      aria-current={active ? 'page' : undefined}
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectSection(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                      className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.05]"
                       style={{
                         backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
                         color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
@@ -725,8 +837,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                   );
                 })}
 
-                <div className="px-2 pt-3 pb-0.5 text-[11px] font-bold border-t mt-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? 'البطولات والمجتمع' : 'Tournaments & Community'}
+                <div className="px-2 pt-3 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider border-t mt-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                  {lang !== 'en' ? 'الرياضات والمجتمع' : 'Esports & Community'}
                 </div>
                 {esportsMoreNavItems.map((item) => {
                   const active = activeSection === item.id;
@@ -734,13 +846,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                     <a
                       key={item.id}
                       href={getSectionHref(item.id)}
-                      aria-current={active ? 'page' : undefined}
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectSection(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                      className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.05]"
                       style={{
                         backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
                         color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
@@ -753,7 +864,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 })}
 
                 {/* Settings, Theme, Language, Account & Support inside the 3-lines Menu */}
-                <div className="px-2 pt-3 pb-0.5 text-[11px] font-bold border-t mt-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                <div className="px-2 pt-3 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider border-t mt-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
                   {lang !== 'en' ? 'الإعدادات والحساب' : 'Settings & Account'}
                 </div>
 
@@ -761,39 +872,25 @@ export const AppShell: React.FC<AppShellProps> = ({
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    openCoachFullPage();
-                  }}
-                  aria-expanded={showCoachModal && coachFullPage}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
-                  <span>{lang !== 'en' ? 'اسأل حورس AI' : 'Ask Horus AI'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
                     onSelectSection('settings');
                   }}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   <span className="flex items-center gap-3">
                     <Settings className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
-                    <span>{lang !== 'en' ? 'الإعدادات' : 'Settings'}</span>
+                    <span>{lang !== 'en' ? 'الإعدادات ولوحة التحكم' : 'Settings & Control Panel'}</span>
                   </span>
                 </button>
 
                 <button
                   type="button"
                   onClick={onToggleTheme}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   <span className="flex items-center gap-3">
-                    {theme === 'dark' ? <Sun className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} /> : <Moon className="w-4 h-4 text-slate-500" />}
+                    {theme === 'dark' ? <Sun className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} /> : <Moon className="w-4 h-4 text-slate-500" />}
                     <span>{lang !== 'en' ? 'المظهر' : 'Theme'}</span>
                   </span>
                   <span className="text-xs px-2 py-0.5 rounded-md" style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>
@@ -804,11 +901,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={onToggleLang}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   <span className="flex items-center gap-3">
-                    <Globe className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
+                    <Globe className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
                     <span>{lang !== 'en' ? 'اللغة' : 'Language'}</span>
                   </span>
                   <span className="text-xs px-2 py-0.5 rounded-md" style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>
@@ -823,15 +920,15 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setAuthError(null);
                     setShowAuthModal(true);
                   }}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-md flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center justify-between gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   <span className="flex items-center gap-3">
-                    <User className="w-4 h-4" style={{ color: authUser ? 'var(--emerald-text)' : 'var(--text-secondary)' }} />
+                    <User className="w-4 h-4" style={{ color: authUser ? '#22c55e' : 'var(--text-secondary)' }} />
                     <span>{authUser ? authUser.username : (lang !== 'en' ? 'حسابي والمزامنة' : 'Account & Sync')}</span>
                   </span>
                   {authUser && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--bg-elevated)] text-[var(--emerald-text)]">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">
                       {lang !== 'en' ? 'متصل' : 'Synced'}
                     </span>
                   )}
@@ -843,11 +940,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setMobileMenuOpen(false);
                     setShowSupportModal(true);
                   }}
-                  className="w-full mt-2 px-3.5 py-2.5 min-h-[44px] rounded-md border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-[var(--bg-elevated)]"
+                  className="w-full mt-2 px-3.5 py-2.5 min-h-[44px] rounded-lg border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                   style={{
-                    backgroundColor: 'transparent',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--text-primary)',
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'rgba(245, 158, 11, 0.45)',
+                    color: 'var(--brand-gold)',
                   }}
                 >
                   <Coffee className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
@@ -862,25 +959,25 @@ export const AppShell: React.FC<AppShellProps> = ({
       {welcomeBanner && (
         <div
           role="status"
-          className="animate-horus-dropdown fixed top-20 inset-x-4 sm:inset-x-auto sm:end-6 sm:w-[400px] z-[65] rounded-md border p-4 flex items-start gap-3"
+          className="animate-horus-dropdown fixed top-20 inset-x-4 sm:inset-x-auto sm:end-6 sm:w-[400px] z-[65] rounded-lg border p-4 flex items-start gap-3"
           style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--brand-gold)', color: 'var(--text-primary)' }}
         >
-          <img src={BRAND_MARK} alt="" width={28} height={28} className="w-7 h-7 object-contain shrink-0 mt-0.5" />
+          <img src={BRAND_MARK} alt="" width={28} height={28} className="horus-ai-eye w-7 h-7 object-contain shrink-0 mt-0.5" />
           <div className="min-w-0 flex-1 text-xs leading-relaxed">
             <div className="font-black text-sm mb-1" style={{ color: 'var(--brand-gold)' }}>
-              {lang !== 'en' ? 'أهلاً بيك في HORUS GG' : 'Welcome to HORUS GG'}
+              {lang !== 'en' ? 'أهلاً بك يا بطل مع حورس!' : 'Welcome, Champion, to HORUS GG!'}
             </div>
             <p style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'حسابك جاهز، ومفضلتك ومحادثاتك هتتزامن بين أجهزتك. ولو محتاج مساعدة في بطل أو بيلد، اسأل حورس AI من القائمة.'
-                : 'Your account is ready and your favorites and chats will sync across devices. Need help with a champion or a build? Ask Horus AI from the menu.'}
+                ? 'أقدر أساعدك إزاي؟ أنا الكوتش بتاعك يا باشا, وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان حورس AI يجاوبك في أي وقت!'
+                : 'How can I help you today? I am your personal AI coach — explore champion guides, items, builds, live creators, esports tournaments, and ask Horus AI anytime!'}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setWelcomeBanner(false)}
             aria-label={lang !== 'en' ? 'إغلاق' : 'Close'}
-            className="p-1 rounded-md hover:bg-[var(--bg-elevated)] cursor-pointer shrink-0"
+            className="p-1 rounded-lg hover:bg-white/10 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -889,7 +986,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* No z-index here: it created a stacking context that trapped in-page
           modals (z-50) below the fixed header and bottom nav (z-40). */}
-      <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-24 lg:pb-12">{children}</main>
+      <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-40 lg:pb-12">{children}</main>
 
       <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 lg:hidden" aria-label={lang !== 'en' ? 'التنقل السفلي' : 'Bottom navigation'}>
         {([
@@ -947,15 +1044,15 @@ export const AppShell: React.FC<AppShellProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="support-modal-title"
-            className="w-full max-w-md rounded-md border p-6 space-y-5"
+            className="w-full max-w-md rounded-xl border p-6 space-y-5"
             style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center gap-2">
-                <Coffee className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
+                <Coffee className="w-5 h-5" style={{ color: 'var(--accent-blue)' }} />
                 <h3 id="support-modal-title" className="text-lg font-bold">
-                  {lang !== 'en' ? 'ادعم HORUS GG' : 'Support HORUS GG'}
+                  {lang !== 'en' ? 'ادعم منصة HORUS GG' : 'Support HORUS GG'}
                 </h3>
               </div>
               <button
@@ -965,7 +1062,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   supportBtnRef.current?.focus();
                 }}
                 aria-label={lang !== 'en' ? 'إغلاق نافذة الدعم' : 'Close support modal'}
-                className="cursor-pointer p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md hover:bg-[var(--bg-elevated)]"
+                className="cursor-pointer p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/5"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -973,15 +1070,15 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'الموقع مجاني. لو حابب تدعمنا، تقدر تبعت على فودافون كاش، أو كلمنا واتساب على نفس الرقم:'
-                : 'The site is free. If you would like to support us, send via Vodafone Cash or message us on WhatsApp at the same number:'}
+                ? 'المنصة مجانية 100% ومستمرة بدعمكم. تقدر تدعمنا عبر فودافون كاش أو تتواصل معنا مباشرة على واتساب:'
+                : '100% free Egyptian esports platform. Support us via Vodafone Cash or reach out directly on WhatsApp:'}
             </p>
 
             {/* Vodafone Cash Box */}
-            <div className="p-4 rounded-md border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
+            <div className="p-4 rounded-xl border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? 'فودافون كاش' : 'Vodafone Cash'}
+                <span className="text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                  {lang !== 'en' ? 'فودافون كاش (Vodafone Cash)' : 'Vodafone Cash'}
                 </span>
                 <bdi dir="ltr" className="font-display text-xs" style={{ color: 'var(--text-secondary)' }}>
                   *9*7#
@@ -989,16 +1086,16 @@ export const AppShell: React.FC<AppShellProps> = ({
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <bdi dir="ltr" className="font-num font-semibold text-xl tracking-wider">
+                <bdi dir="ltr" className="font-display font-semibold text-xl tracking-wider">
                   {supportPhone}
                 </bdi>
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="px-4 py-2 min-h-[44px] rounded-md bg-[var(--brand-gold)] hover:bg-[var(--amber-hover)] text-[var(--on-brand)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedPhone ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedPhone ? (lang !== 'en' ? 'اتنسخ' : 'Copied!') : lang !== 'en' ? 'نسخ الرقم' : 'Copy'}</span>
+                  <span>{copiedPhone ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الرقم' : 'Copy'}</span>
                 </button>
               </div>
             </div>
@@ -1008,7 +1105,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               href={`https://wa.me/2${supportPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 min-h-[44px] rounded-md bg-[var(--brand-gold)] hover:bg-[var(--amber-hover)] text-[var(--on-brand)] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>
@@ -1028,21 +1125,21 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={lang !== 'en' ? 'الإعدادات' : 'Settings'}
-            className="w-full max-w-md rounded-md border p-5 sm:p-6 space-y-4"
+            aria-label={lang !== 'en' ? 'لوحة التحكم والإعدادات' : 'Control Panel & Settings'}
+            className="w-full max-w-md rounded-lg border p-5 sm:p-6 space-y-4"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center gap-2">
                 <Settings className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
-                <h2 className="text-base font-black">{lang !== 'en' ? 'الإعدادات' : 'Settings'}</h2>
+                <h2 className="text-base font-black">{lang !== 'en' ? 'لوحة التحكم والإعدادات' : 'Control Panel & Settings'}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSettingsModal(false)}
                 aria-label={lang !== 'en' ? 'إغلاق' : 'Close'}
-                className="min-w-[44px] min-h-[44px] rounded-md flex items-center justify-center hover:bg-[var(--bg-elevated)] cursor-pointer"
+                className="min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1050,16 +1147,16 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <div className="space-y-3">
               {/* Optional Cloud Account & Sync */}
-              <div className="p-3.5 rounded-md border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+              <div className="p-3.5 rounded-xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                 <div className="min-w-0">
                   <div className="text-xs font-extrabold flex items-center gap-1.5">
-                    <Cloud className="w-3.5 h-3.5" style={{ color: authUser ? 'var(--emerald-text)' : 'var(--brand-gold)' }} />
-                    <span>{authUser ? authUser.username : (lang !== 'en' ? 'الحساب والمزامنة' : 'Account & Sync')}</span>
+                    <Cloud className="w-3.5 h-3.5" style={{ color: authUser ? '#22c55e' : 'var(--brand-gold)' }} />
+                    <span>{authUser ? authUser.username : (lang !== 'en' ? 'الحساب والمزامنة السحابية' : 'Cloud Account & Sync')}</span>
                   </div>
                   <div className="text-[11px] mt-0.5 truncate" style={{ color: 'var(--text-secondary)' }}>
                     {authUser
                       ? authUser.email
-                      : (lang !== 'en' ? 'اختياري: مفضلتك ومحادثاتك مع حورس تتزامن بين أجهزتك' : 'Optional: sync your favorites and Horus chats across devices')}
+                      : (lang !== 'en' ? 'اختياري: احفظ مفضلتك وشات حورس بين أجهزتك' : 'Optional: sync favorites & Horus chats across devices')}
                   </div>
                 </div>
                 <button
@@ -1069,9 +1166,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setAuthError(null);
                     setShowAuthModal(true);
                   }}
-                  className="px-3.5 py-2 rounded-md text-xs font-extrabold cursor-pointer shrink-0 transition-colors"
+                  className="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer shrink-0 transition-colors"
                   style={{
-                    backgroundColor: authUser ? 'var(--bg-elevated)' : 'var(--brand-gold)',
+                    backgroundColor: authUser ? 'rgba(34, 197, 94, 0.16)' : 'var(--brand-gold)',
                     color: authUser ? 'var(--emerald-text)' : 'var(--on-brand)',
                   }}
                 >
@@ -1079,8 +1176,64 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </button>
               </div>
 
+              {/* Floating Horus AI Icon toggle */}
+              <div className="p-3.5 rounded-xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="min-w-0">
+                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'أيقونة حورس AI العائمة' : 'Floating Horus AI Icon'}</div>
+                  <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en' ? 'إظهار أو إخفاء الأيقونة العائمة في الموقع' : 'Show or hide the floating AI button'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nextHide = !fabHidden;
+                    setFabHiddenPersist(nextHide);
+                    if (nextHide && showCoachModal && !coachFullPage) setShowCoachModal(false);
+                  }}
+                  className="px-3.5 py-2 rounded-lg text-xs font-extrabold cursor-pointer shrink-0 transition-colors"
+                  style={{
+                    backgroundColor: !fabHidden ? 'var(--brand-gold)' : 'var(--bg-muted)',
+                    color: !fabHidden ? 'var(--on-brand)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {!fabHidden ? (lang !== 'en' ? 'ظاهرة' : 'Visible') : (lang !== 'en' ? 'مخفية' : 'Hidden')}
+                </button>
+              </div>
+
+              {/* Reset floating icon position */}
+              <div className="p-3.5 rounded-xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="min-w-0">
+                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'مكان أيقونة حورس' : 'Floating Icon Position'}</div>
+                  <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en' ? 'إرجاع الأيقونة للمكان الافتراضي أسفل اليمين' : 'Reset floating icon to bottom-right'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const w = window.innerWidth;
+                    const h = window.innerHeight;
+                    const defX = Math.max(12, w - 62);
+                    const defY = Math.max(72, h - (w < 1024 ? 132 : 76));
+                    setFabPos({ x: defX, y: defY });
+                    setFabHiddenPersist(false);
+                    try {
+                      localStorage.removeItem('horus_fab_pos_v1');
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  className="px-3 py-2 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 cursor-pointer hover:bg-white/5 shrink-0"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>{lang !== 'en' ? 'إرجاع' : 'Reset'}</span>
+                </button>
+              </div>
+
               {/* Live Notifications */}
-              <div className="p-3.5 rounded-md border space-y-2" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+              <div className="p-3.5 rounded-xl border space-y-2" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold">{lang !== 'en' ? 'إشعارات البث المباشر' : 'Live Stream Alerts'}</div>
@@ -1108,25 +1261,25 @@ export const AppShell: React.FC<AppShellProps> = ({
                         setSettingsNotifyOn(true);
                         setSettingsNotifyMsg(
                           lang !== 'en'
-                            ? 'الإشعارات اشتغلت. هيوصلك تنبيه أول ما حد من المفضلة يطلع لايف.'
-                            : 'Alerts are on. You will get a notification when a favorite streamer goes live.'
+                            ? 'تم تفعيل الإشعارات — هيوصلك إشعار مرة واحدة أول ما أي ستريمر من المفضلة يطلع لايف.'
+                            : 'Alerts enabled — you will get one notification when a favorite streamer goes live.'
                         );
                       } else {
-                        setSettingsNotifyMsg(lang !== 'en' ? (res.messageAr || 'معرفناش نشغّل الإشعارات، جرّب تاني') : (res.messageEn || 'Could not enable alerts'));
+                        setSettingsNotifyMsg(lang !== 'en' ? (res.messageAr || 'تعذر تفعيل الإشعارات') : (res.messageEn || 'Could not enable alerts'));
                       }
                     }}
-                    className="px-3 py-2 rounded-md text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                    className="px-3 py-2 rounded-lg text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                     style={{
                       backgroundColor: settingsNotifyOn ? 'var(--brand-gold)' : 'var(--bg-muted)',
                       color: settingsNotifyOn ? 'var(--on-brand)' : 'var(--text-secondary)',
                     }}
                   >
                     {settingsNotifyOn ? <Bell className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
-                    <span>{settingsNotifyOn ? (lang !== 'en' ? 'شغالة' : 'On') : (lang !== 'en' ? 'مقفولة' : 'Off')}</span>
+                    <span>{settingsNotifyOn ? (lang !== 'en' ? 'مفعلة' : 'On') : (lang !== 'en' ? 'مقفولة' : 'Off')}</span>
                   </button>
                 </div>
                 {settingsNotifyMsg && (
-                  <p className="text-[11px] leading-relaxed px-2.5 py-2 rounded-md" style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--brand-gold)' }}>
+                  <p className="text-[11px] leading-relaxed px-2.5 py-2 rounded-lg" style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)', color: 'var(--brand-gold)' }}>
                     {settingsNotifyMsg}
                   </p>
                 )}
@@ -1137,19 +1290,19 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={onToggleTheme}
-                  className="p-3 rounded-md border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-[var(--bg-elevated)]"
+                  className="p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-white/5"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
-                  {theme === 'dark' ? <Sun className="w-4 h-4 text-[var(--brand-gold)]" /> : <Moon className="w-4 h-4 text-[var(--text-secondary)]" />}
+                  {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-400" />}
                   <span>{theme === 'dark' ? (lang !== 'en' ? 'الوضع النهاري' : 'Light Mode') : (lang !== 'en' ? 'الوضع الليلي' : 'Dark Mode')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={onToggleLang}
-                  className="p-3 rounded-md border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-[var(--bg-elevated)]"
+                  className="p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold cursor-pointer hover:bg-white/5"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
-                  <Globe className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
+                  <Globe className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
                   <span>{lang === 'ar' ? 'English' : 'العربية'}</span>
                 </button>
               </div>
@@ -1166,8 +1319,8 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={lang !== 'en' ? 'الحساب والمزامنة' : 'Account & Sync'}
-            className="w-full max-w-md rounded-md border p-5 sm:p-6 space-y-4"
+            aria-label={lang !== 'en' ? 'حساب حورس والمزامنة' : 'Horus Account & Sync'}
+            className="w-full max-w-md rounded-lg border p-5 sm:p-6 space-y-4"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1184,7 +1337,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 type="button"
                 onClick={() => setShowAuthModal(false)}
                 aria-label={lang !== 'en' ? 'إغلاق' : 'Close'}
-                className="min-w-[44px] min-h-[44px] rounded-md flex items-center justify-center hover:bg-[var(--bg-elevated)] cursor-pointer"
+                className="min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1192,7 +1345,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             {authUser ? (
               <div className="space-y-4">
-                <div className="p-4 rounded-md border flex items-center gap-3.5" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
+                <div className="p-4 rounded-xl border flex items-center gap-3.5" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                   <div className="relative shrink-0">
                     {avatarUrl ? (
                       <img src={avatarUrl} alt={authUser.username} className="w-14 h-14 rounded-full object-cover border-2" style={{ borderColor: 'var(--brand-gold)' }} />
@@ -1230,11 +1383,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <button
                     type="button"
                     onClick={onToggleLang}
-                    className="w-full p-3 rounded-md border flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-[var(--bg-elevated)]"
+                    className="w-full p-3 rounded-xl border flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-white/[0.04]"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     <span className="flex items-center gap-2">
-                      <Globe className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
+                      <Globe className="w-4 h-4" style={{ color: 'var(--accent-blue)' }} />
                       <span>{lang !== 'en' ? 'اللغة' : 'Language'}</span>
                     </span>
                     <span style={{ color: 'var(--text-secondary)' }}>{lang === 'ar' ? 'العربية' : 'English'}</span>
@@ -1243,11 +1396,11 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <button
                     type="button"
                     onClick={onToggleTheme}
-                    className="w-full p-3 rounded-md border flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-[var(--bg-elevated)]"
+                    className="w-full p-3 rounded-xl border flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-white/[0.04]"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     <span className="flex items-center gap-2">
-                      {theme === 'dark' ? <Sun className="w-4 h-4 text-[var(--brand-gold)]" /> : <Moon className="w-4 h-4 text-[var(--text-secondary)]" />}
+                      {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sky-400" />}
                       <span>{lang !== 'en' ? 'المظهر' : 'Theme'}</span>
                     </span>
                     <span style={{ color: 'var(--text-secondary)' }}>
@@ -1261,12 +1414,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                       setShowAuthModal(false);
                       onSelectSection('settings');
                     }}
-                    className="w-full p-3 rounded-md border flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-[var(--bg-elevated)]"
+                    className="w-full p-3 rounded-xl border flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-white/[0.04]"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
                     <span className="flex items-center gap-2">
                       <Settings className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
-                      <span>{lang !== 'en' ? 'الإعدادات' : 'Settings'}</span>
+                      <span>{lang !== 'en' ? 'الإعدادات ولوحة التحكم' : 'Settings & Control Panel'}</span>
                     </span>
                   </button>
                 </div>
@@ -1280,7 +1433,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setAuthBusy(false);
                     setShowAuthModal(false);
                   }}
-                  className="w-full py-2.5 px-3.5 rounded-md text-xs font-extrabold border flex items-center justify-center gap-1.5 cursor-pointer hover:bg-red-500/10 text-[var(--red-text)] border-red-500/30 disabled:opacity-60"
+                  className="w-full py-2.5 px-3.5 rounded-xl text-xs font-extrabold border flex items-center justify-center gap-1.5 cursor-pointer hover:bg-red-500/10 text-red-400 border-red-500/30 disabled:opacity-60"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>{lang !== 'en' ? 'تسجيل الخروج' : 'Sign Out'}</span>
@@ -1290,7 +1443,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <div className="space-y-3.5">
                 <a
                   href="/api/auth/google"
-                  className="w-full py-2.5 px-4 rounded-md border bg-white text-slate-900 hover:bg-slate-100 transition-colors flex items-center justify-center gap-2.5 text-xs font-extrabold"
+                  className="w-full py-2.5 px-4 rounded-xl border bg-white text-slate-900 hover:bg-slate-100 transition-colors flex items-center justify-center gap-2.5 text-xs font-extrabold shadow-sm"
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
@@ -1336,7 +1489,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       ? await registerAccount(authEmail, authUsername, authPassword, snapshot)
                       : await loginAccount(authEmail, authPassword);
                     if (!res.ok || !res.user) {
-                      setAuthError(res.error || (lang !== 'en' ? 'حصلت مشكلة، جرّب تاني' : 'Something went wrong, try again'));
+                      setAuthError(res.error || (lang !== 'en' ? 'حدث خطأ، حاول تاني' : 'Authentication failed'));
                       return;
                     }
                     onAuthSuccess?.(res.user, res.data);
@@ -1345,17 +1498,17 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setWelcomeBanner(true);
                     window.setTimeout(() => setWelcomeBanner(false), 12000);
                   } catch (err) {
-                    setAuthError(err instanceof Error ? err.message : (lang !== 'en' ? 'مش عارفين نوصل للسيرفر، جرّب تاني' : 'Could not reach the server, try again'));
+                    setAuthError(err instanceof Error ? err.message : (lang !== 'en' ? 'تعذر الاتصال' : 'Connection error'));
                   } finally {
                     setAuthBusy(false);
                   }
                 }}
               >
-                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-md" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl" style={{ backgroundColor: 'var(--bg-surface)' }}>
                   <button
                     type="button"
                     onClick={() => { setAuthMode('login'); setAuthError(null); }}
-                    className="py-2 rounded-md text-xs font-extrabold cursor-pointer transition-colors"
+                    className="py-2 rounded-lg text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: authMode === 'login' ? 'var(--brand-gold)' : 'transparent',
                       color: authMode === 'login' ? 'var(--on-brand)' : 'var(--text-secondary)',
@@ -1366,7 +1519,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <button
                     type="button"
                     onClick={() => { setAuthMode('register'); setAuthError(null); }}
-                    className="py-2 rounded-md text-xs font-extrabold cursor-pointer transition-colors"
+                    className="py-2 rounded-lg text-xs font-extrabold cursor-pointer transition-colors"
                     style={{
                       backgroundColor: authMode === 'register' ? 'var(--brand-gold)' : 'transparent',
                       color: authMode === 'register' ? 'var(--on-brand)' : 'var(--text-secondary)',
@@ -1378,13 +1531,11 @@ export const AppShell: React.FC<AppShellProps> = ({
 
                 {authMode === 'register' && (
                   <div>
-                    <label htmlFor="auth-username" className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-secondary)' }}>
+                    <label className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-secondary)' }}>
                       {lang !== 'en' ? 'الاسم' : 'Username'}
                     </label>
                     <input
-                      id="auth-username"
                       type="text"
-                      autoComplete="username"
                       required
                       minLength={2}
                       maxLength={32}
@@ -1392,38 +1543,34 @@ export const AppShell: React.FC<AppShellProps> = ({
                       onChange={(e) => setAuthUsername(e.target.value)}
                       aria-label={lang !== 'en' ? 'اسم المستخدم' : 'Username'}
                       placeholder={lang !== 'en' ? 'مثال: HorusPlayer' : 'e.g. HorusPlayer'}
-                      className="w-full min-h-[44px] px-3 py-2.5 rounded-md border text-sm focus:border-[var(--brand-gold)]"
+                      className="w-full px-3 py-2.5 rounded-xl border text-xs outline-none focus:border-amber-400"
                       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                     />
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="auth-email" className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-secondary)' }}>
+                  <label className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'البريد الإلكتروني' : 'Email'}
                   </label>
                   <input
-                    id="auth-email"
                     type="email"
-                    autoComplete="email"
                     required
                     value={authEmail}
                     onChange={(e) => setAuthEmail(e.target.value)}
                     placeholder="name@example.com"
                     dir="ltr"
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-md border text-sm focus:border-[var(--brand-gold)]"
+                    className="w-full px-3 py-2.5 rounded-xl border text-xs outline-none focus:border-amber-400"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="auth-password" className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-secondary)' }}>
+                  <label className="block text-[11px] font-bold mb-1" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'كلمة المرور' : 'Password'}
                   </label>
                   <input
-                    id="auth-password"
                     type="password"
-                    autoComplete={authMode === 'register' ? 'new-password' : 'current-password'}
                     required
                     minLength={6}
                     maxLength={128}
@@ -1431,13 +1578,13 @@ export const AppShell: React.FC<AppShellProps> = ({
                     onChange={(e) => setAuthPassword(e.target.value)}
                     placeholder="••••••"
                     dir="ltr"
-                    className="w-full min-h-[44px] px-3 py-2.5 rounded-md border text-sm focus:border-[var(--brand-gold)]"
+                    className="w-full px-3 py-2.5 rounded-xl border text-xs outline-none focus:border-amber-400"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   />
                 </div>
 
                 {authError && (
-                  <div className="text-xs font-semibold px-3 py-2 rounded-md bg-red-500/10 text-[var(--red-text)] border border-red-500/25">
+                  <div className="text-xs font-semibold px-3 py-2 rounded-lg bg-red-500/10 text-red-400 border border-red-500/25">
                     {authError}
                   </div>
                 )}
@@ -1445,20 +1592,20 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="w-full py-2.5 rounded-md text-xs font-extrabold cursor-pointer transition-opacity disabled:opacity-60"
+                  className="w-full py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition-opacity disabled:opacity-60"
                   style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
                 >
                   {authBusy
-                    ? (lang !== 'en' ? 'لحظة...' : 'One moment...')
+                    ? (lang !== 'en' ? 'جاري التنفيذ...' : 'Please wait...')
                     : authMode === 'register'
-                      ? (lang !== 'en' ? 'إنشاء الحساب' : 'Create account')
-                      : (lang !== 'en' ? 'تسجيل الدخول' : 'Sign in')}
+                      ? (lang !== 'en' ? 'إنشاء الحساب وحفظ بياناتي' : 'Create Account & Sync')
+                      : (lang !== 'en' ? 'دخول ومزامنة بياناتي' : 'Sign In & Sync')}
                 </button>
 
                 <p className="text-[11px] text-center leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'الحساب اختياري. تقدر تتصفح من غير تسجيل، ولو سجلت مفضلتك ومحادثاتك مع حورس هتتزامن بين أجهزتك.'
-                    : 'An account is optional. Browse without one, or sign in to sync your favorites and Horus chats across devices.'}
+                    ? 'الحساب اختياري 100% — تقدر تكمل تصفح الموقع بدون تسجيل، ولو سجلت هتتحفظ مفضلتك وشات حورس تلقائياً.'
+                    : '100% optional — browse freely without an account, or sign in to sync your favorites & Horus chats across devices.'}
                 </p>
               </form>
               </div>
@@ -1467,13 +1614,154 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
+      {fabDragging && fabMoved && (
+        <div
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[58] flex flex-col items-center gap-1.5 pointer-events-none"
+        >
+          <div
+            className="w-14 h-14 rounded-full border-2 flex items-center justify-center shadow-2xl transition-all duration-150"
+            style={{
+              backgroundColor: fabOverDismiss ? 'rgba(239, 68, 68, 0.92)' : 'rgba(15, 19, 28, 0.9)',
+              borderColor: fabOverDismiss ? '#fca5a5' : 'rgba(255,255,255,0.35)',
+              transform: fabOverDismiss ? 'scale(1.16)' : 'scale(1)',
+              color: '#ffffff',
+            }}
+          >
+            <X className="w-6 h-6" />
+          </div>
+          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/75 text-white">
+            {lang !== 'en' ? 'اسحب هنا لإخفاء الأيقونة' : 'Drop here to hide'}
+          </span>
+        </div>
+      )}
+
+      {!fabHidden && !(showCoachModal && coachFullPage) && (
+        <button
+          type="button"
+          onPointerDown={(e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            fabDragRef.current = {
+              pointerId: e.pointerId,
+              startX: e.clientX,
+              startY: e.clientY,
+              origX: fabPos.x,
+              origY: fabPos.y,
+              moved: false,
+            };
+            setFabMoved(false);
+            setFabOverDismiss(false);
+            setFabDragging(true);
+          }}
+          onPointerMove={(e) => {
+            if (showCoachModal) return;
+            const drag = fabDragRef.current;
+            if (!drag || drag.pointerId !== e.pointerId) return;
+            const dx = e.clientX - drag.startX;
+            const dy = e.clientY - drag.startY;
+            if (!drag.moved && Math.hypot(dx, dy) > 6) {
+              drag.moved = true;
+              setFabMoved(true);
+            }
+            if (!drag.moved) return;
+            const maxX = Math.max(12, window.innerWidth - 60);
+            const maxY = Math.max(72, window.innerHeight - 60);
+            const nextX = Math.min(Math.max(12, drag.origX + dx), maxX);
+            const nextY = Math.min(Math.max(68, drag.origY + dy), maxY);
+            setFabPos({ x: nextX, y: nextY });
+            const nearBottomCenter =
+              nextY > window.innerHeight - 125 && Math.abs(nextX + 24 - window.innerWidth / 2) < 75;
+            setFabOverDismiss(nearBottomCenter);
+          }}
+          onPointerUp={(e) => {
+            const drag = fabDragRef.current;
+            if (!drag || drag.pointerId !== e.pointerId) return;
+            fabDragRef.current = null;
+            const wasMoved = drag.moved;
+            const shouldDismiss = fabOverDismiss;
+            setFabDragging(false);
+            setFabMoved(false);
+            setFabOverDismiss(false);
+            if (!wasMoved) {
+              toggleCoachPopup();
+              return;
+            }
+            if (shouldDismiss) {
+              setFabHiddenPersist(true);
+              if (showCoachModal && !coachFullPage) setShowCoachModal(false);
+              return;
+            }
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const maxX = Math.max(12, w - 62);
+            const finalY = Math.min(Math.max(68, fabPos.y), Math.max(72, h - (w < 1024 ? 130 : 72)));
+            const snapLeft = fabPos.x + 24 < w / 2;
+            const snappedX = snapLeft ? 12 : maxX;
+            setFabPos({ x: snappedX, y: finalY });
+            try {
+              localStorage.setItem('horus_fab_pos_v1', JSON.stringify({ side: snapLeft ? 'left' : 'right', y: finalY }));
+            } catch {
+              // ignore
+            }
+          }}
+          onPointerCancel={() => {
+            fabDragRef.current = null;
+            setFabDragging(false);
+            setFabMoved(false);
+            setFabOverDismiss(false);
+          }}
+          title={
+            showCoachModal
+              ? lang !== 'en' ? 'تصغير حورس AI' : 'Minimize Horus AI'
+              : lang !== 'en' ? 'حورس AI (اسحب للتحريك)' : 'Horus AI (Drag to move)'
+          }
+          aria-label={
+            showCoachModal
+              ? lang !== 'en' ? 'تصغير شات حورس AI' : 'Minimize Horus AI Chat'
+              : lang !== 'en' ? 'افتح شات حورس AI' : 'Open Horus AI Chat'
+          }
+          className={`${fabDragging || showCoachModal ? '' : 'horus-ai-fab'} fixed z-[45] w-12 h-12 rounded-full flex items-center justify-center shadow-xl border cursor-grab active:cursor-grabbing select-none`}
+          style={
+            showCoachModal && !coachFullPage
+              ? {
+                  ...(typeof window !== 'undefined' && fabPos.x + 24 < window.innerWidth / 2
+                    ? { left: '16px' }
+                    : { right: '16px' }),
+                  bottom: typeof window !== 'undefined' && window.innerWidth < 1024 ? '78px' : '16px',
+                  touchAction: 'none',
+                  transition: 'all 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  backgroundColor: 'rgba(205, 174, 110, 0.22)',
+                  borderColor: 'var(--brand-gold)',
+                  boxShadow: '0 0 20px rgba(205, 174, 110, 0.35)',
+                }
+              : {
+                  left: `${fabPos.x}px`,
+                  top: `${fabPos.y}px`,
+                  touchAction: 'none',
+                  transition: fabDragging ? 'none' : 'left 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--brand-gold)',
+                }
+          }
+        >
+          <img
+            src={BRAND_MARK}
+            alt={lang !== 'en' ? 'حورس AI' : 'Horus AI'}
+            width={28}
+            height={28}
+            draggable={false}
+            className="horus-ai-eye w-7 h-7 object-contain shrink-0 pointer-events-none"
+          />
+        </button>
+      )}
+
       {(hasOpenedCoach || showCoachModal) && (
         <Suspense fallback={null}>
           <CoachModal
             open={showCoachModal}
             onClose={() => setShowCoachModal(false)}
             expanded={coachFullPage}
-            dockSide={lang !== 'en' ? 'left' : 'right'}
+            dockSide={typeof window !== 'undefined' && fabPos.x + 24 < window.innerWidth / 2 ? 'left' : 'right'}
             onToggleExpand={() => setCoachFullPage((v) => !v)}
             lang={lang}
             defaultGame={

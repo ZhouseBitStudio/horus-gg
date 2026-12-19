@@ -147,10 +147,24 @@ export const boldAccentFromCrest = (url?: string): Promise<string | undefined> =
 };
 
 
+const hexToRgb = (hex: string): Rgb | undefined => {
+  const m = /^#?([a-f\d]{6})$/i.exec(hex.trim());
+  if (!m) return undefined;
+  const n = parseInt(m[1], 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+};
 
-// Flat identity: no gradient backdrop. Kept as an export so callers that
-// still ask for a backdrop get the solid tone itself.
-export const accentGradient = (tone: string): string => tone;
+// The card's backdrop: the same team colour, deep at one end and bright at the
+// other. It is the card's own background layer, behind the player. Nothing is laid
+// over the portrait itself.
+export const accentGradient = (tone: string): string => {
+  const rgb = hexToRgb(tone);
+  if (!rgb) return tone;
+  const { h, s, l } = rgbToHsl(rgb);
+  const deep = hslToRgb(h, Math.min(0.95, s * 1.02), Math.max(0.1, l * 0.52));
+  const bright = hslToRgb(h, Math.min(1, s * 1.06), Math.min(0.6, l * 1.34));
+  return `linear-gradient(165deg, ${toHex(deep)} 0%, ${toHex(rgb)} 52%, ${toHex(bright)} 100%)`;
+};
 
 export const useTeamAccent = (teamName?: string, crestUrl?: string): string => {
   const fallback = teamAccent(teamName);

@@ -33,7 +33,7 @@ function findChrome() {
 const CHROME = findChrome();
 const ROUTES = [
   // [name, hash, marker the page must contain]
-  ['home', '#/', 'اختار لعبتك'],
+  ['home', '#/', 'اختر لعبتك'],
   ['matches', '#/esports/matches', 'مباريات اليوم'],
   ['teams', '#/esports/teams', 'الفرق والمنظمات'],
   ['tournaments', '#/esports', 'البطولات'],
@@ -52,19 +52,19 @@ const ROUTES = [
   ['streamers-valorant', '#/streamers/valorant', 'صناع المحتوى'],
   ['champion-detail', '#/lol-pc/all/Ahri', 'Ahri'],
   ['item-detail', '#/items/lol-pc/3031', 'السيف الأبدي'],
-  ['lore-ionia', '/lore/ionia', 'أيونيا (أيونيا)'],
-  ['lore-demacia', '/lore/demacia', 'ديماسيا (ديماسيا)'],
-  ['lore-noxus', '/lore/noxus', 'نوكسوس (نوكسوس)'],
-  ['lore-freljord', '/lore/freljord', 'فريليورد (فريليورد)'],
-  ['lore-piltover', '/lore/piltover', 'بيلتوفر (بيلتوفر)'],
-  ['lore-zaun', '/lore/zaun', 'زون (زاون)'],
-  ['lore-shurima', '/lore/shurima', 'شوريما (شوريما)'],
-  ['lore-targon', '/lore/targon', 'جبل تارغون (جبل تارغون)'],
-  ['lore-ixtal', '/lore/ixtal', 'إيكستال (إيكستال)'],
-  ['lore-bilgewater', '/lore/bilgewater', 'بيلج ووتر (بيلج ووتر)'],
-  ['lore-shadowisles', '/lore/shadowisles', 'جزر الظلال (جزر الظلال)'],
-  ['lore-void', '/lore/void', 'الفراغ (الفراغ)'],
-  ['lore-bandle', '/lore/bandle', 'باندل سيتي (مدينة باندل)'],
+  ['lore-ionia', '/lore/ionia', 'عالم / منطقة أيونيا'],
+  ['lore-demacia', '/lore/demacia', 'عالم / منطقة ديماسيا'],
+  ['lore-noxus', '/lore/noxus', 'عالم / منطقة نوكسوس'],
+  ['lore-freljord', '/lore/freljord', 'عالم / منطقة فريليورد'],
+  ['lore-piltover', '/lore/piltover', 'عالم / منطقة بيلتوفر'],
+  ['lore-zaun', '/lore/zaun', 'عالم / منطقة زون'],
+  ['lore-shurima', '/lore/shurima', 'عالم / منطقة شوريما'],
+  ['lore-targon', '/lore/targon', 'عالم / منطقة جبل تارغون'],
+  ['lore-ixtal', '/lore/ixtal', 'عالم / منطقة إيكستال'],
+  ['lore-bilgewater', '/lore/bilgewater', 'عالم / منطقة بيلج ووتر'],
+  ['lore-shadowisles', '/lore/shadowisles', 'عالم / منطقة جزر الظلال'],
+  ['lore-void', '/lore/void', 'عالم / منطقة الفراغ'],
+  ['lore-bandle', '/lore/bandle', 'عالم / منطقة خارج الخريطة المادية'],
 ];
 const selectedRoutes = new Set((process.env.SMOKE_ROUTE || '').split(',').map((name) => name.trim()).filter(Boolean));
 const routesToRun = selectedRoutes.size

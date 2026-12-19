@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowLeft, ArrowRight, Crosshair, Package, Search, Shield, Trophy, Tv, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Crosshair, Package, Search, Shield, Trophy, Tv, Users } from 'lucide-react';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
 import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, getDDragonChampSquare } from '../services/riotApi';
@@ -36,7 +36,7 @@ export function buildGlobalSearchMatches(
   const requestedYear = q.match(/\b(20\d{2})\b/)?.[1];
 
   if (queryHasWildRiftItemsIntent) {
-    results.push({ id: 'page-wild-rift-items', category: 'page', title: lang !== 'en' ? 'أدوات Wild Rift' : 'Wild Rift Items', subtitle: lang !== 'en' ? 'صفحة الأدوات' : 'Items page', href: '/items/wild-rift' });
+    results.push({ id: 'page-wild-rift-items', category: 'page', title: lang !== 'en' ? 'موسوعة أدوات وايلد ريفت' : 'Wild Rift Items Encyclopedia', subtitle: lang !== 'en' ? 'صفحة الأدوات' : 'Items page', href: '/items/wild-rift' });
   }
 
   // "نصل اللانهاية (Infinity Edge)" must not become "... (Infinity Edge) (Infinity Edge)".
@@ -60,7 +60,7 @@ export function buildGlobalSearchMatches(
       id: `champ-${c.id}`,
       category: 'champion',
       title: c.name,
-      subtitle: lang !== 'en' ? 'بطل LoL PC' : `Champion • ${c.title}`,
+      subtitle: lang !== 'en' ? 'بطل LoL PC / وايلد ريفت' : `Champion • ${c.title}`,
       href: `/lol-pc/all/${c.id}`,
       image: getDDragonChampSquare('16.24.1', c.id),
     });
@@ -69,7 +69,7 @@ export function buildGlobalSearchMatches(
   if (queryHasBuildIntent) {
     const ahri = allChampions.find((c) => /^(ahri|آري|أهري)$/i.test(c.nameEn || c.name || c.id));
     if (ahri && matchesSearch('Ahri آري أهري اهري', queryWithoutBuildIntent)) {
-      results.unshift({ id: 'page-ahri-build', category: 'page', title: lang !== 'en' ? 'بيلد آهري' : 'Ahri Build', subtitle: lang !== 'en' ? 'بيلد LoL PC' : 'LoL PC build', href: '/lol-pc/builds/Ahri', image: getDDragonChampSquare('16.24.1', ahri.id) });
+      results.unshift({ id: 'page-ahri-build', category: 'page', title: lang !== 'en' ? 'بيلد آري' : 'Ahri Build', subtitle: lang !== 'en' ? 'بناء البطل LoL PC' : 'LoL PC champion build', href: '/lol-pc/builds/Ahri', image: getDDragonChampSquare('16.24.1', ahri.id) });
     }
   }
 
@@ -86,13 +86,7 @@ export function buildGlobalSearchMatches(
       id: `agent-${a.uuid}`,
       category: 'agent',
       title: a.displayName,
-      subtitle: a.role?.displayName
-        ? lang !== 'en'
-          ? `عميل VALORANT • ${a.role.displayName}`
-          : `VALORANT Agent • ${a.role.displayName}`
-        : lang !== 'en'
-          ? 'عميل VALORANT'
-          : 'VALORANT Agent',
+      subtitle: lang !== 'en' ? `عميل VALORANT • ${a.role?.displayName || ''}` : `VALORANT Agent • ${a.role?.displayName || ''}`,
       // Every agent has its own page; the UUID resolves even when the API
       // returns localized display names.
       href: `/valorant/agents/${a.uuid}`,
@@ -109,7 +103,7 @@ export function buildGlobalSearchMatches(
       id: `wr-item-${it.name}`,
       category: 'item',
       title: lang !== 'en' ? bilingualTitle(it.nameAr, it.name) : it.name,
-      subtitle: lang !== 'en' ? 'أداة Wild Rift' : 'Wild Rift item',
+      subtitle: lang !== 'en' ? 'أداة وايلد ريفت' : 'Wild Rift Item',
       href: `/items/wild-rift/${encodeURIComponent(it.name)}`,
     });
   }
@@ -126,7 +120,7 @@ export function buildGlobalSearchMatches(
         id: `lol-item-${id}`,
         category: 'item',
         title: lang !== 'en' && info.nameEn ? bilingualTitle(info.name, info.nameEn) : info.name,
-        subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC item',
+        subtitle: lang !== 'en' ? 'أداة LoL PC' : 'LoL PC Item',
         href: `/items/lol-pc/${encodeURIComponent(info.name)}`,
       });
     }
@@ -152,8 +146,8 @@ export function buildGlobalSearchMatches(
       title: lang !== 'en' ? c.nameAr || c.name : c.name,
       subtitle: isTeam
         ? lang !== 'en'
-          ? `فريق • ${c.handle}`
-          : `Team • ${c.handle}`
+          ? `فريق إيسبورتس • ${c.handle}`
+          : `Esports Team • ${c.handle}`
         : lang !== 'en'
           ? `صانع محتوى • ${c.handle}`
           : `Content Creator • ${c.handle}`,
@@ -176,10 +170,10 @@ export function buildGlobalSearchMatches(
     const key = player.ign.toLowerCase();
     if (seenPlayers.has(key)) continue;
     seenPlayers.add(key);
-    results.push({ id: `player-${key}`, category: 'player', title: player.ign, subtitle: lang !== 'en' ? `لاعب ${t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT'} • ${t.year}` : `${t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT'} player • ${t.year}`, href: `/esports/tournaments/${t.game}/${t.id}` });
+    results.push({ id: `player-${key}`, category: 'player', title: player.ign, subtitle: lang !== 'en' ? `لاعب ${t.game === 'lol-pc' ? 'LoL PC' : t.game} • ${t.year}` : `${t.game} player • ${t.year}`, href: `/esports/tournaments/${t.game}/${t.id}` });
     const rosterTeam = creators.find((c) => c.kind === 'team' && c.games.includes(t.game) && matchesSearch(c.name, t.winner));
     if (rosterTeam) {
-      results.push({ id: `team-${rosterTeam.id}`, category: 'team', title: lang !== 'en' ? rosterTeam.nameAr || rosterTeam.name : rosterTeam.name, subtitle: lang !== 'en' ? `فريق • ${rosterTeam.handle}` : `Team • ${rosterTeam.handle}`, href: `/esports/tournaments/${t.game}/profile/${encodeURIComponent(rosterTeam.id)}`, image: rosterTeam.avatarUrl });
+      results.push({ id: `team-${rosterTeam.id}`, category: 'team', title: lang !== 'en' ? rosterTeam.nameAr || rosterTeam.name : rosterTeam.name, subtitle: lang !== 'en' ? `فريق • ${rosterTeam.handle}` : `Esports Team • ${rosterTeam.handle}`, href: `/esports/tournaments/${t.game}/profile/${encodeURIComponent(rosterTeam.id)}`, image: rosterTeam.avatarUrl });
     }
     if (seenPlayers.size >= limitPerGroup) break;
   }
@@ -199,13 +193,7 @@ export function buildGlobalSearchMatches(
       id: `tourney-${t.id}`,
       category: 'tournament',
       title: lang !== 'en' ? t.nameAr : t.nameEn,
-      subtitle: t.winner
-        ? lang !== 'en'
-          ? `بطولة ${t.year} • البطل: ${t.winner}`
-          : `${t.year} tournament • Winner: ${t.winner}`
-        : lang !== 'en'
-          ? `بطولة ${t.year}`
-          : `${t.year} tournament`,
+      subtitle: lang !== 'en' ? `بطولة ${t.year} • البطل: ${t.winner}` : `${t.year} Tournament • Winner: ${t.winner}`,
       href: `/esports/tournaments/${t.game}/${t.id}`,
     });
   }
@@ -266,14 +254,14 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
     labelEn: string;
     icon: React.ReactNode;
   }[] = [
-    { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[var(--brand-gold)]" /> },
-    { key: 'pages', labelAr: 'الصفحات', labelEn: 'Pages', icon: <Search className="w-4 h-4 text-[var(--brand-gold)]" /> },
+    { key: 'champions', labelAr: 'الأبطال', labelEn: 'Champions', icon: <Shield className="w-4 h-4 text-[var(--amber-text)]" /> },
+    { key: 'pages', labelAr: 'الصفحات', labelEn: 'Pages', icon: <Search className="w-4 h-4 text-[var(--amber-text)]" /> },
     { key: 'agents', labelAr: 'عملاء فالورانت', labelEn: 'VALORANT Agents', icon: <Crosshair className="w-4 h-4 text-[var(--game-val-text)]" /> },
-    { key: 'items', labelAr: 'الأدوات', labelEn: 'Items', icon: <Package className="w-4 h-4 text-[var(--brand-gold)]" /> },
-    { key: 'players', labelAr: 'اللاعبون', labelEn: 'Players', icon: <Users className="w-4 h-4 text-[var(--text-secondary)]" /> },
-    { key: 'teams', labelAr: 'الفرق', labelEn: 'Teams', icon: <Users className="w-4 h-4 text-[var(--text-secondary)]" /> },
-    { key: 'creators', labelAr: 'صنّاع المحتوى', labelEn: 'Creators', icon: <Tv className="w-4 h-4 text-[var(--text-secondary)]" /> },
-    { key: 'tournaments', labelAr: 'البطولات', labelEn: 'Tournaments', icon: <Trophy className="w-4 h-4 text-[var(--brand-gold)]" /> },
+    { key: 'items', labelAr: 'الأدوات', labelEn: 'Items', icon: <Package className="w-4 h-4 text-amber-400" /> },
+    { key: 'players', labelAr: 'اللاعبون', labelEn: 'Players', icon: <Users className="w-4 h-4 text-sky-400" /> },
+    { key: 'teams', labelAr: 'الفرق', labelEn: 'Teams', icon: <Users className="w-4 h-4 text-violet-400" /> },
+    { key: 'creators', labelAr: 'صناع المحتوى', labelEn: 'Content Creators', icon: <Tv className="w-4 h-4 text-emerald-400" /> },
+    { key: 'tournaments', labelAr: 'البطولات', labelEn: 'Tournaments', icon: <Trophy className="w-4 h-4 text-amber-400" /> },
   ];
 
   return (
@@ -285,32 +273,21 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
             e.preventDefault();
             onNavigate('home');
           }}
-          className="hg-btn-quiet"
+          className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-bold"
+          style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
         >
           <BackIcon className="w-4 h-4" />
-          <span>{lang !== 'en' ? 'ارجع للرئيسية' : 'Back to home'}</span>
+          <span>{lang !== 'en' ? 'العودة للرئيسية' : 'Back to Home'}</span>
         </a>
-        {query.trim() && (
-          <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }} role="status">
-            {lang !== 'en' ? (
-              <>
-                <span className="font-num">{results.length}</span>{' '}
-                {results.length === 1 ? 'نتيجة' : 'نتائج'}
-              </>
-            ) : (
-              <>
-                <span className="font-num">{results.length}</span>{' '}
-                {results.length === 1 ? 'result' : 'results'}
-              </>
-            )}
-          </div>
-        )}
+        <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+          {lang !== 'en' ? `${results.length} نتيجة مطابقة` : `${results.length} matching results`}
+        </div>
       </div>
 
-      <div className="hg-card p-4 sm:p-5 space-y-4">
+      <div className="riot-panel p-4 sm:p-5 space-y-4">
         <h1 className="flex items-center gap-2.5">
-          <Search className="w-5 h-5 shrink-0" style={{ color: 'var(--brand-gold)' }} />
-          <span>{lang !== 'en' ? 'البحث' : 'Search'}</span>
+          <Search className="w-5 h-5 text-[var(--amber-text)]" />
+          <span>{lang !== 'en' ? 'نتائج البحث الشامل' : 'Global Search Results'}</span>
         </h1>
         <div className="relative">
           <Search
@@ -325,44 +302,28 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
               onSearchChange(next);
               window.history.replaceState(null, '', next.trim() ? `/search/${encodeURIComponent(next.trim())}` : '/search');
             }}
-            aria-label={lang !== 'en' ? 'دوّر في الموقع' : 'Search the site'}
-            placeholder={lang !== 'en' ? 'دوّر على بطل أو عميل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, agent, item, creator, or tournament'}
-            autoComplete="off"
-            inputMode="search"
-            className="w-full min-h-[48px] py-3 ps-11 pe-11 rounded-md text-sm border focus:border-[var(--brand-gold)]"
+            aria-label={lang !== 'en' ? 'بحث شامل في الموقع' : 'Search the whole site'}
+            placeholder={lang !== 'en' ? 'ابحث عن بطل، عميل، أداة، صانع محتوى، أو بطولة...' : 'Search champion, agent, item, creator, or tournament...'}
+            className="w-full py-3 ps-11 pe-4 rounded-xl text-sm outline-none border"
             style={{
-              backgroundColor: 'var(--bg-base)',
+              backgroundColor: 'var(--bg-muted)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--text-primary)',
             }}
           />
-          {query && (
-            <button
-              type="button"
-              onClick={() => {
-                onSearchChange('');
-                window.history.replaceState(null, '', '/search');
-              }}
-              aria-label={lang !== 'en' ? 'امسح البحث' : 'Clear search'}
-              className="absolute top-1/2 -translate-y-1/2 end-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md cursor-pointer hover:bg-[var(--bg-elevated)]"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
         </div>
       </div>
 
       {!query.trim() ? (
-        <div className="hg-card p-6 sm:p-8 space-y-5">
+        <div className="riot-panel p-6 sm:p-8 space-y-5">
           <div className="text-center space-y-1.5">
-            <div className="text-base font-bold">
-              {lang !== 'en' ? 'دوّر في كل حاجة' : 'Search everything'}
+            <div className="text-base font-black">
+              {lang !== 'en' ? 'ابحث في كل حاجة' : 'Search everything'}
             </div>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'أبطال وعملاء وأدوات ولاعبين وفرق وصنّاع محتوى وبطولات.'
-                : 'Champions, agents, items, players, teams, creators, and tournaments.'}
+                ? 'أبطال، عملاء، أدوات، رونات، فرق، صنّاع محتوى، بطولات...'
+                : 'Champions, agents, items, runes, teams, creators, tournaments...'}
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">
@@ -380,7 +341,8 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                   onSearchChange(s.q);
                   window.history.replaceState(null, '', `/search/${encodeURIComponent(s.q)}`);
                 }}
-                className="hg-chip min-h-[40px] px-3.5 text-xs"
+                className="px-3.5 py-2 min-h-9 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
               >
                 {s.label}
               </button>
@@ -388,18 +350,19 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {[
-              { id: 'lol-pc' as NavSection, label: lang !== 'en' ? 'أبطال LoL PC' : 'LoL PC champions' },
-              { id: 'wild-rift' as NavSection, label: 'Wild Rift' },
-              { id: 'valorant' as NavSection, label: 'VALORANT' },
+              { id: 'lol-pc' as NavSection, label: lang !== 'en' ? 'أبطال لول PC' : 'LoL PC champions' },
+              { id: 'wild-rift' as NavSection, label: 'وايلد ريفت' },
+              { id: 'valorant' as NavSection, label: 'فالورانت' },
               { id: 'items' as NavSection, label: lang !== 'en' ? 'الأدوات' : 'Items' },
-              { id: 'esports' as NavSection, label: lang !== 'en' ? 'البطولات' : 'Tournaments' },
+              { id: 'esports' as NavSection, label: lang !== 'en' ? 'البطولات' : 'Esports' },
               { id: 'streamers' as NavSection, label: lang !== 'en' ? 'صنّاع المحتوى' : 'Creators' },
             ].map((s) => (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => onNavigate(s.id)}
-                className="hg-btn-quiet text-xs"
+                className="px-3 py-2.5 min-h-10 rounded-xl text-xs font-extrabold border cursor-pointer hover:opacity-80 text-center"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
               >
                 {s.label}
               </button>
@@ -407,25 +370,13 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
           </div>
         </div>
       ) : results.length === 0 ? (
-        <div className="hg-card p-8 sm:p-10 text-center space-y-3">
-          <div className="text-base font-bold">
-            {lang !== 'en' ? `مفيش نتائج لـ «${query.trim()}»` : `No results for "${query.trim()}"`}
+        <div className="riot-panel p-10 text-center space-y-2">
+          <div className="text-base font-black">
+            {lang !== 'en' ? `مفيش نتائج مطابقة لـ «${query}»` : `No results found for "${query}"`}
           </div>
-          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en'
-              ? 'اتأكد من الإملاء، أو جرّب اسم بطل زي آهري أو Ahri، أو عميل أو أداة أو صانع محتوى.'
-              : 'Check the spelling, or try a champion like Ahri, an agent, an item, or a creator.'}
+          <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+            {lang !== 'en' ? 'جرّب البحث باسم بطل (مثل آهري أو Ahri) أو عميل أو أداة أو صانع محتوى.' : 'Try searching for a champion (like Ahri), an agent, an item, or a creator.'}
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              onSearchChange('');
-              window.history.replaceState(null, '', '/search');
-            }}
-            className="hg-btn-quiet"
-          >
-            {lang !== 'en' ? 'امسح البحث' : 'Clear search'}
-          </button>
         </div>
       ) : (
         <div className="space-y-6">
@@ -434,32 +385,29 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
             if (list.length === 0) return null;
             return (
               <section key={grp.key} className="space-y-3">
-                <h2 className="text-base font-bold flex items-center gap-2">
+                <h2 className="text-base font-black flex items-center gap-2">
                   {grp.icon}
-                  <span>{lang !== 'en' ? grp.labelAr : grp.labelEn}</span>
-                  <span className="font-num text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                    {list.length}
-                  </span>
+                  <span>{lang !== 'en' ? `${grp.labelAr} (${list.length})` : `${grp.labelEn} (${list.length})`}</span>
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {list.map((item) => (
                     <a
                       key={item.id}
                       href={item.href}
-                      className="hg-card p-3.5 min-h-[60px] flex items-center gap-3 text-start transition-colors hover:bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]"
+                      className="riot-card p-3.5 min-h-[56px] flex items-center gap-3 text-start hover:border-[var(--amber-text)]/50 transition-colors"
                     >
                       {item.image ? (
-                        <img src={item.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} className="w-10 h-10 rounded-md object-cover shrink-0" />
+                        <img src={item.image} alt={item.title} className="w-10 h-10 rounded-lg object-cover shrink-0" />
                       ) : (
                         <div
-                          className="w-10 h-10 rounded-md flex items-center justify-center shrink-0"
-                          style={{ backgroundColor: 'var(--bg-elevated)' }}
+                          className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
+                          style={{ backgroundColor: 'var(--bg-muted)' }}
                         >
                           {grp.icon}
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold text-sm break-words">{item.title}</div>
+                        <div className="font-extrabold text-sm break-words">{item.title}</div>
                         <div className="text-xs break-words" style={{ color: 'var(--text-secondary)' }}>
                           {item.subtitle}
                         </div>

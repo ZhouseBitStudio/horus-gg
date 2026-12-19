@@ -66,9 +66,9 @@ export const LEAKS_DATA: LeakItem[] = [
     etaAr: 'موسم 2027 (بعد Hush)',
     etaEn: '2027 Season (Post-Hush)',
     titleAr: 'القادم في فالورانت 2027: 3 عملاء جدد وتغييرات الخرائط',
-    titleEn: 'VALORANT 2027 leaks: 3 new agents and map rotations',
+    titleEn: 'VALORANT 2027 Roadmap: 3 New Agents & Map Rotations',
     summaryAr:
-      'بعد نزول العميل رقم 31 (Hush، المبارز الصيني في أكتوبر 2026)، تسريبات من ملفات اللعبة بتشير لاستمرار إضافة 3 عملاء جدد في 2027، من غير تأكيد رسمي مع خرائط مستوحاة من قصص العملاء.',
+      'بعد نزول العميل رقم 31 (Hush، المبارز الصيني في أكتوبر 2026)، تسريبات ملفات اللعبة تؤكد استمرار إضافة 3 عملاء جدد في 2027 مع خرائط مستوحاة من قصص العملاء.',
     summaryEn:
       'Following Agent 31 (Hush, Oct 2026), datamines point to 3 new agents in 2027 and lore-tied hometown maps.',
     highlightsAr: [
@@ -86,7 +86,7 @@ export const LEAKS_DATA: LeakItem[] = [
     id: 'leak-lol-locke',
     game: 'lol-pc',
     status: 'CONFIRMED',
-    etaAr: 'آخر 2026',
+    etaAr: 'متاح / آخر الموسم',
     etaEn: 'Late 2026',
     titleAr: 'البطل Locke (The Ashen Exorcist) ووقف إطلاق الأبطال الجدد مؤقتًا لأجل League Next',
     titleEn: 'Locke (Ashen Exorcist) & Champion Pipeline Shift',

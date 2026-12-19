@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
 import type { Lang } from '../types';
+import { readableTextOn } from '../utils/contrast';
 
 interface LazyYouTubePlayerProps {
   videoId: string;
@@ -91,7 +92,6 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
     }
   });
   const [startFromZero, setStartFromZero] = useState(false);
-  const [loadFailed, setLoadFailed] = useState(false);
 
   const playerHostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
@@ -102,10 +102,6 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
     let cancelled = false;
     let intervalId: number | null = null;
     const startSec = startFromZero ? 0 : savedSeconds;
-
-    const failTimer = window.setTimeout(() => {
-      if (!cancelled && !playerRef.current) setLoadFailed(true);
-    }, 12000);
 
     loadYouTubeIframeAPI().then(() => {
       if (cancelled || !playerHostRef.current || !window.YT?.Player) return;
@@ -143,7 +139,6 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
 
     return () => {
       cancelled = true;
-      window.clearTimeout(failTimer);
       if (intervalId) window.clearInterval(intervalId);
       try {
         const t = playerRef.current?.getCurrentTime?.();
@@ -158,37 +153,9 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
     };
   }, [loaded, videoId, startFromZero, storageKey]);
 
-  if (loaded && loadFailed) {
-    return (
-      <div className="hg-card aspect-video min-h-[200px] p-5 flex flex-col items-center justify-center text-center gap-3">
-        <p className="text-sm font-semibold">{lang !== 'en' ? 'الفيديو ما حمّلش هنا.' : 'The video did not load here.'}</p>
-        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? 'جرّب تاني، أو افتحه على يوتيوب على طول.' : 'Try again, or open it directly on YouTube.'}
-        </p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <button
-            type="button"
-            className="hg-btn-primary cursor-pointer"
-            onClick={() => { setLoadFailed(false); setLoaded(false); window.setTimeout(() => setLoaded(true), 50); }}
-          >
-            {lang !== 'en' ? 'حاول تاني' : 'Try again'}
-          </button>
-          <a
-            className="hg-btn-quiet"
-            href={`https://www.youtube.com/watch?v=${videoId}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {lang !== 'en' ? 'افتح على يوتيوب' : 'Open on YouTube'}
-          </a>
-        </div>
-      </div>
-    );
-  }
-
   if (loaded) {
     return (
-      <div className="rounded-md overflow-hidden bg-black aspect-video">
+      <div className="rounded-lg overflow-hidden bg-black aspect-video">
         <div ref={playerHostRef} className="w-full h-full" />
       </div>
     );
@@ -196,18 +163,28 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
 
   return (
     <div
-      className="hg-card p-4 sm:p-6 aspect-video min-h-[210px] flex flex-col items-center justify-center text-center gap-3"
+      className="rounded-2xl p-6 aspect-video flex flex-col items-center justify-center text-center gap-3.5 border transition-colors"
       style={{
+        backgroundColor: 'var(--bg-muted)',
+        borderColor: 'var(--border-subtle)',
         color: 'var(--text-primary)',
       }}
     >
       <div className="flex items-center gap-2 flex-wrap justify-center">
-        <span className="hg-chip">
-          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: accentColor }} aria-hidden />
-          <span style={{ color: accentTextColor || 'var(--text-secondary)' }}>{badgeText}</span>
+        <span
+          className="px-3 py-1 rounded-full text-[11px] font-extrabold"
+          style={{ backgroundColor: `${accentColor}20`, color: accentTextColor || accentColor }}
+        >
+          {badgeText}
         </span>
         {savedSeconds > 0 && (
-          <span className="hg-chip tabular-nums">
+          <span
+            className="px-2.5 py-1 rounded-full text-[11px] font-bold"
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--emerald-text) 15%, transparent)',
+              color: 'var(--emerald-text)',
+            }}
+          >
             {lang !== 'en'
               ? `متوقف عند ${formatTime(savedSeconds)}`
               : `Paused at ${formatTime(savedSeconds)}`}
@@ -215,7 +192,7 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
         )}
       </div>
 
-      <div className="font-display text-sm sm:text-base font-bold max-w-md leading-snug line-clamp-2 break-words">
+      <div className="text-sm sm:text-base font-extrabold max-w-xs leading-snug">
         {title}
       </div>
 
@@ -226,17 +203,18 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
             setStartFromZero(false);
             setLoaded(true);
           }}
-          className="hg-btn-primary cursor-pointer"
+          className="px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer shadow-md hover:scale-105 transition-transform"
+          style={{ backgroundColor: accentColor, color: readableTextOn(accentColor) }}
         >
           <Play className="w-4 h-4 fill-current" />
           <span>
             {savedSeconds > 0
               ? lang !== 'en'
-                ? `كمّل من ${formatTime(savedSeconds)}`
+                ? `استكمال (${formatTime(savedSeconds)})`
                 : `Resume (${formatTime(savedSeconds)})`
               : lang !== 'en'
               ? 'تشغيل الفيديو'
-              : 'Play video'}
+              : 'Play Video'}
           </span>
         </button>
 
@@ -249,11 +227,11 @@ export const LazyYouTubePlayer: React.FC<LazyYouTubePlayerProps> = ({
               setStartFromZero(true);
               setLoaded(true);
             }}
-            aria-label={lang !== 'en' ? 'ابدأ الفيديو من الأول' : 'Start the video from the beginning'}
-            className="hg-btn-quiet cursor-pointer"
+            title={lang !== 'en' ? 'ابدأ من الأول' : 'Start from 0:00'}
+            className="p-2.5 rounded-full cursor-pointer"
+            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-secondary)' }}
           >
             <RotateCcw className="w-4 h-4" />
-            <span>{lang !== 'en' ? 'من الأول' : 'From start'}</span>
           </button>
         )}
       </div>
