@@ -925,13 +925,13 @@ function buildLolArchetypePreset(
   const boot =
     mode === 'offensive'
       ? isMage
-        ? { id: '3020', name: "Sorcerer's Shoes", nameAr: "Sorcerer's Shoes" }
+        ? { id: '3020', name: "Sorcerer's Shoes", nameAr: 'أحذية الساحر' }
         : isMarksman
-        ? { id: '3006', name: "Berserker's Greaves", nameAr: "Berserker's Greaves" }
-        : { id: '3158', name: 'Ionian Boots of Lucidity', nameAr: 'Ionian Boots of Lucidity' }
+        ? { id: '3006', name: "Berserker's Greaves", nameAr: 'أحذية الغضب' }
+        : { id: '3158', name: 'Ionian Boots of Lucidity', nameAr: 'أحذية إيونيا للصفاء' }
       : live.boots?.id === '3047'
-      ? { id: '3111', name: "Mercury's Treads", nameAr: "Mercury's Treads" }
-      : { id: '3047', name: 'Plated Steelcaps', nameAr: 'Plated Steelcaps' };
+      ? { id: '3111', name: "Mercury's Treads", nameAr: 'أحذية مقاومة السحر' }
+      : { id: '3047', name: 'Plated Steelcaps', nameAr: 'أحذية الدروع الفولاذية' };
 
   const baseRunes = [...(live.runes || [])];
   if (mode === 'defensive' && baseRunes.length >= 5) {

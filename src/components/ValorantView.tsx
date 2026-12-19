@@ -39,8 +39,44 @@ const VAL_ROLE_AR: Record<string, string> = {
 const WEAPON_CATEGORY_AR: Record<string, string> = {
   'بنادق الشوتغن': 'بنادق رش (شوتغن)',
   'مسدسات رشاشة': 'رشاشات (SMG)',
-  Melee: '',
+  Melee: 'سلاح يدوي',
+  Sidearms: 'مسدسات',
+  SMGs: 'رشاشات (SMG)',
+  Shotguns: 'بنادق رش (شوتغن)',
+  Rifles: 'بنادق',
+  'Sniper Rifles': 'قناصات',
+  'Machine Guns': 'رشاشات ثقيلة',
+  Heavy: 'أسلحة ثقيلة',
 };
+
+const SKIN_LEVEL_AR: Record<string, string> = {
+  VFX: 'مؤثرات بصرية',
+  Animation: 'حركة خاصة',
+  Finisher: 'إنهاء خاص',
+  KillCounter: 'عدّاد القتلات',
+  KillBanner: 'شعار القتل',
+  TopFrag: 'أفضل لاعب في الجولة',
+  Heart: 'قلب',
+};
+
+function arabicReleaseDate(value: string, lang: Lang): string {
+  if (lang === 'en') return value;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return value;
+  const hasDay = /\d{1,2},/.test(value);
+  return new Intl.DateTimeFormat('ar-EG', hasDay ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' }).format(parsed);
+}
+
+function siteSideLabel(site: string, side: string, lang: Lang): string {
+  if (lang === 'en') return `${site} (${side})`;
+  const siteAr = site.replace(/\s*Site$/i, (m) => ` موقع${m ? '' : ''}`).trim();
+  const siteLabel = /^([A-Z])\s+Site$/i.test(site) ? `موقع ${site.trim().charAt(0).toUpperCase()}` : siteAr;
+  const sideAr = /attack/i.test(side) ? 'هجوم' : /defen/i.test(side) ? 'دفاع' : side;
+  return `${siteLabel} (${sideAr})`;
+}
+
+const weaponSlug = (weapon: ValorantApiWeapon): string =>
+  (weapon.displayNameEn || weapon.displayName).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || weapon.uuid;
 
 function weaponCategoryLabel(w: ValorantApiWeapon, lang: Lang): string {
   const raw = (w.shopData?.categoryText || w.category.replace('EEquippableCategory::', '')).trim();
@@ -257,6 +293,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const [maps, setMaps] = useState<ValorantApiMap[]>([]);
   const [loadingExtra, setLoadingExtra] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyFailedId, setCopyFailedId] = useState<string | null>(null);
   const scrollBeforeWeaponRef = React.useRef<number>(0);
   const prevActiveWeaponRef = React.useRef<ValorantApiWeapon | null>(activeWeapon);
 
@@ -266,12 +303,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
     setSelectedSkinIdx(0);
     setSelectedChromaIdx(0);
     setSkinSearch('');
-    window.history.pushState(null, '', `/valorant/weapons/${encodeURIComponent(weapon.displayName)}`);
+    window.history.pushState(null, '', `/valorant/weapons/${weaponSlug(weapon)}`);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const closeWeapon = () => {
     setActiveWeapon(null);
+    setSelectedSkinIdx(0);
+    setSelectedChromaIdx(0);
+    setSkinSearch('');
     window.history.pushState(null, '', '/valorant/weapons');
   };
 
@@ -296,9 +336,15 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
         (w) =>
           w.displayName.toLowerCase() === slug ||
           (w.displayNameEn || '').toLowerCase() === slug ||
+          weaponSlug(w) === slug ||
           w.uuid.toLowerCase() === slug
       );
-      if (found) setActiveWeapon(found);
+      if (found) {
+        setActiveWeapon(found);
+        setSelectedSkinIdx(0);
+        setSelectedChromaIdx(0);
+        setSkinSearch('');
+      }
     }
   }, [weapons]);
 
@@ -312,9 +358,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
           (w) =>
             w.displayName.toLowerCase() === slug ||
             (w.displayNameEn || '').toLowerCase() === slug ||
+            weaponSlug(w) === slug ||
             w.uuid.toLowerCase() === slug
         );
         setActiveWeapon(found || null);
+        setSelectedSkinIdx(0);
+        setSelectedChromaIdx(0);
+        setSkinSearch('');
       } else if (parts[1] === 'agents' && parts[2]) {
         const slug = safeDecodeSegment(parts[2]);
         setAgentRouteSlug(slug);
@@ -391,10 +441,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const handleCopy = async (id: string, code: string) => {
     try {
       await navigator.clipboard.writeText(code);
+      setCopyFailedId(null);
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 1800);
     } catch {
-      // ignore
+      setCopiedId(null);
+      setCopyFailedId(id);
+      setTimeout(() => setCopyFailedId(null), 2500);
     }
   };
 
@@ -414,7 +467,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 onClick={() => {
                   navigateRoute('/esports/tournaments/valorant');
                 }}
-                className="btn-outline min-h-[38px] px-3"
+                className="btn-outline min-h-11 px-3"
               >
                 <HorusTournamentsIcon className="w-4 h-4 shrink-0" />
                 <span>{lang !== 'en' ? 'بطولات وفرق VALORANT' : 'VALORANT Esports'}</span>
@@ -424,7 +477,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 onClick={() => {
                   navigateRoute('/streamers/valorant');
                 }}
-                className="btn-outline min-h-[38px] px-3"
+                className="btn-outline min-h-11 px-3"
               >
                 <HorusCreatorsIcon className="w-4 h-4 shrink-0" />
                 <span>{lang !== 'en' ? 'صنّاع محتوى VALORANT' : 'VALORANT Creators'}</span>
@@ -454,10 +507,14 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 onClick={() => {
                   setActiveAgent(null);
                   setAgentRouteSlug('');
+                  setActiveWeapon(null);
+                  setSelectedSkinIdx(0);
+                  setSelectedChromaIdx(0);
+                  setSkinSearch('');
                   setSubTab(tab.id as typeof subTab);
                   navigateRoute(`/valorant/${tab.id}`);
                 }}
-                className="ed-tab gap-1.5 whitespace-nowrap"
+                className="ed-tab min-h-11 gap-1.5 whitespace-nowrap"
                 aria-pressed={active}
               >
                 {tab.icon}
@@ -533,7 +590,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               <button
                 key={r}
                 onClick={() => setRoleFilter(r)}
-                className="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-all hover:opacity-90"
+                className="px-4 py-1.5 min-h-11 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-all hover:opacity-90"
                 style={
                   roleFilter === r
                     ? { backgroundColor: '#9b1c28', color: '#ffffff' }
@@ -619,7 +676,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
                     <div className="absolute top-0 inset-x-0 z-10 p-2.5 flex items-center justify-between">
                       <span className="px-2 py-0.5 rounded-full bg-black/60 text-[10px] font-semibold text-slate-200">
-                        {agent.role?.displayName}
+                        {lang !== 'en' ? VAL_ROLE_AR[agent.role?.displayName || ''] || agent.role?.displayName : agent.role?.displayName}
                       </span>
                     </div>
 
@@ -779,7 +836,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                   </div>
 
                   {/* Skins & Upgrades Section */}
-                  {skins.length > 0 && (
+                  {(activeWeapon.skins || []).length > 0 && (
                     <div className="riot-card p-6 space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
@@ -799,13 +856,27 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                               setSelectedChromaIdx(0);
                             }}
                             placeholder={lang !== 'en' ? 'ابحث عن سكين...' : 'Search skins...'}
-                            className="w-full py-2 ps-9 pe-3 rounded-full text-xs outline-none"
+                            aria-label={lang !== 'en' ? 'ابحث عن سكين' : 'Search skins'}
+                            className="w-full min-h-11 py-2 ps-9 pe-3 rounded-full text-xs outline-none"
                             style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-primary)' }}
                           />
                         </div>
                       </div>
 
-                      {currentSkin && (
+                      {skins.length === 0 ? (
+                        <div className="py-10 text-center space-y-3">
+                          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                            {lang !== 'en' ? 'مفيش سكينات مطابقة لبحثك.' : 'No skins match your search.'}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => { setSkinSearch(''); setSelectedSkinIdx(0); setSelectedChromaIdx(0); }}
+                            className="min-h-11 px-4 rounded-full text-xs font-extrabold bg-[#9b1c28] text-white cursor-pointer hover:opacity-90"
+                          >
+                            {lang !== 'en' ? 'مسح البحث' : 'Clear search'}
+                          </button>
+                        </div>
+                      ) : currentSkin && (
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                           <div className="lg:col-span-7 space-y-4">
                             <div className="p-5 rounded-2xl flex flex-col items-center justify-center min-h-[200px] gap-3" style={{ backgroundColor: 'var(--bg-muted)' }}>
@@ -830,14 +901,14 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                     <button
                                       key={ch.uuid}
                                       onClick={() => setSelectedChromaIdx(idx)}
-                                      className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors"
+                                      className="flex min-h-11 items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors" title={ch.displayName}
                                       style={{
                                         backgroundColor: selectedChromaIdx === idx ? 'var(--brand-gold)' : 'var(--bg-muted)',
                                         color: selectedChromaIdx === idx ? '#ffffff' : 'var(--text-primary)',
                                       }}
                                     >
                                       {ch.swatch && <img loading="lazy" decoding="async" src={ch.swatch} alt={ch.displayName} className="w-4 h-4 rounded-full" />}
-                                      <span>{ch.displayName.replace(currentSkin.displayName, '').trim() || `Variant ${idx + 1}`}</span>
+                                      <span>{ch.displayName.replace(currentSkin.displayName, '').trim() || (lang !== 'en' ? `شكل ${idx + 1}` : `Variant ${idx + 1}`)}</span>
                                     </button>
                                   ))}
                                 </div>
@@ -867,7 +938,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                             <div className="font-bold">{lv.displayName}</div>
                                             {levelType && (
                                               <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                                                {levelType}
+                                                {lang !== 'en' ? SKIN_LEVEL_AR[levelType] || 'ترقية إضافية' : levelType}
                                               </div>
                                             )}
                                           </div>
@@ -877,7 +948,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                                             href={lv.streamedVideo}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="px-3 py-1 rounded-full bg-[#9b1c28]/15 text-[var(--game-val-text)] font-extrabold text-[11px] inline-flex items-center gap-1"
+                                            className="px-3 py-1 min-h-11 rounded-full bg-[#9b1c28]/15 text-[var(--game-val-text)] font-extrabold text-[11px] inline-flex items-center gap-1"
                                           >
                                             <Play className="w-3 h-3 fill-current" />
                                             <span>{lang !== 'en' ? 'معاينة' : 'Preview'}</span>
@@ -932,6 +1003,11 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             })()
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {!loadingExtra && weapons.length === 0 && (
+                <div className="col-span-full py-16 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {lang !== 'en' ? 'تعذر تحميل الأسلحة حالياً.' : 'Could not load weapons right now.'}
+                </div>
+              )}
               {weapons
                 .filter(
                   (w) =>
@@ -1008,6 +1084,16 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
       {/* MAPS (Live from Valorant-API) */}
       {subTab === 'maps' && (
+        loadingExtra && maps.length === 0 ? (
+          <div className="py-16 flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            <Loader2 className="w-5 h-5 animate-spin text-[var(--game-val-text)]" />
+            <span>{lang !== 'en' ? 'جاري تحميل الخرائط...' : 'Loading maps...'}</span>
+          </div>
+        ) : maps.filter((m) => !q || m.displayName.toLowerCase().includes(q) || (m.displayNameEn || '').toLowerCase().includes(q)).length === 0 ? (
+          <div className="py-16 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {lang !== 'en' ? (maps.length === 0 ? 'تعذر تحميل الخرائط حالياً.' : 'مفيش خرائط مطابقة لبحثك.') : maps.length === 0 ? 'Could not load maps right now.' : 'No maps match your search.'}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {maps
             .filter((m, i, arr) => arr.findIndex((x) => x.displayName === m.displayName) === i)
@@ -1056,6 +1142,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               </div>
             ))}
         </div>
+        )
       )}
 
       {/* TRICKS */}
@@ -1099,6 +1186,11 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
       {/* CROSSHAIRS */}
       {subTab === 'crosshairs' && (
+        crosshairs.length === 0 ? (
+          <div className="py-16 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+            {lang !== 'en' ? 'مفيش إعدادات تصويب متاحة حالياً.' : 'No crosshair setups available right now.'}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {crosshairs.map((ch) => (
             <div key={ch.id} className="riot-card p-6 flex flex-col justify-between space-y-4">
@@ -1126,25 +1218,34 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <code dir="ltr" className="flex-1 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] text-slate-300 font-mono-code truncate text-left">
+                <code dir="ltr" title={ch.code} className="flex-1 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] text-slate-300 font-mono-code truncate text-left">
                   {ch.code}
                 </code>
                 <button
+                  type="button"
                   onClick={() => handleCopy(ch.id, ch.code)}
-                  className="px-4 py-2.5 rounded-xl bg-[#9b1c28] hover:bg-[#7f1520] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  title={lang !== 'en' ? `نسخ كود تصويب ${ch.player}` : `Copy ${ch.player} crosshair code`}
+                  aria-label={lang !== 'en' ? `نسخ كود تصويب ${ch.player}` : `Copy ${ch.player} crosshair code`}
+                  className="px-4 py-2.5 min-h-11 rounded-xl bg-[#9b1c28] hover:bg-[#7f1520] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   {copiedId === ch.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedId === ch.id ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الكود' : 'Copy'}</span>
+                  <span>{copyFailedId === ch.id ? (lang !== 'en' ? 'تعذر النسخ' : 'Copy failed') : copiedId === ch.id ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الكود' : 'Copy'}</span>
                 </button>
               </div>
             </div>
           ))}
         </div>
+        )
       )}
 
       {/* PATCH HISTORY */}
       {subTab === 'patches' && (
         <div className="space-y-4">
+          {valPatches.length === 0 && (
+            <div className="py-16 text-center text-sm" style={{ color: 'var(--text-secondary)' }}>
+              {lang !== 'en' ? 'مفيش تحديثات فالورانت مسجلة حالياً.' : 'No VALORANT patches recorded right now.'}
+            </div>
+          )}
           {valPatches.map((p) => (
             <div key={p.id} className="riot-card p-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1271,7 +1372,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
               <div className="mt-1.5 text-[11px] sm:text-xs text-slate-300 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2 gap-y-0.5">
                 <span>{releaseEpisodeLabel(meta.releaseEpisode, lang)}</span>
                 <span className="hidden sm:inline text-slate-500">•</span>
-                <span>{meta.releaseDate}</span>
+                <span>{arabicReleaseDate(meta.releaseDate, lang)}</span>
               </div>
             )}
           </div>
@@ -1279,6 +1380,12 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
 
         {/* Content */}
         <div className="px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+          {(isEn ? meta?.recentPatchNoteEn : meta?.recentPatchNoteAr) && (
+            <p className="text-xs sm:text-sm leading-7 rounded-xl bg-white/[0.04] p-4 text-slate-200">
+              <span className="font-extrabold text-[#ff9aa3]">{isEn ? 'Latest patch note: ' : 'ملاحظة آخر تحديث: '}</span>
+              {isEn ? meta?.recentPatchNoteEn : meta?.recentPatchNoteAr}
+            </p>
+          )}
           {/* Abilities first: gameplay info is what visitors open an agent for */}
           {abilities.length > 0 && (
             <section className="space-y-3">
@@ -1317,7 +1424,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="block text-[10px] font-bold text-slate-400 leading-tight">{slotInfo.label}</span>
-                        <span className="block text-xs font-extrabold text-white truncate">{ab.displayName}</span>
+                        <span className="block text-xs font-extrabold text-white truncate" title={ab.displayName}>{ab.displayName}</span>
                       </span>
                       {slotInfo.key && (
                         <kbd className="hidden sm:inline-flex h-6 min-w-6 px-1.5 items-center justify-center rounded-md border border-white/15 bg-black/30 text-[10px] font-extrabold text-slate-300">
@@ -1377,7 +1484,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                 {matchedSetup.lineups.map((ln, idx) => (
                   <div key={idx} className="p-3.5 rounded-xl bg-white/[0.03]">
                     <div className="text-xs font-bold text-[#ff9aa3] mb-1">
-                      {ln.map} • {ln.site} ({ln.side})
+                      {ln.map} • {siteSideLabel(ln.site, ln.side, lang)}
                     </div>
                     <div className="text-sm font-bold text-white">
                       {isEn ? ln.titleEn : ln.titleAr}
@@ -1408,7 +1515,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                 href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`قصة ${agent.displayName} فالورانت`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
+                className="px-3.5 py-1.5 min-h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
               >
                 <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                 <span>{isEn ? 'Search Arabic Lore' : `بحث: قصة ${agent.displayName} بالعربي`}</span>
@@ -1417,7 +1524,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                 href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${agent.displayName} valorant lore story`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
+                className="px-3.5 py-1.5 min-h-11 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-white inline-flex items-center gap-1.5"
               >
                 <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                 <span>{isEn ? 'Search English Lore' : `بحث: ${agent.displayName} Lore EN`}</span>
@@ -1469,7 +1576,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                   href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`شرح ${agent.displayName} فالورانت`)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 min-h-11 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                   <span>{isEn ? 'YouTube AR' : 'بحث يوتيوب عربي'}</span>
@@ -1478,7 +1585,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
                   href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${agent.displayName} valorant pro guide lineups`)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 min-h-11 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <BrandMark brand="youtube" className="w-4 h-4 shrink-0" />
                   <span>{isEn ? 'YouTube EN' : 'بحث يوتيوب إنجليزي'}</span>

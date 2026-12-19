@@ -1,3 +1,5 @@
+import { matchesSearch } from '../utils/searchMatch';
+
 // Glossary of the terms an esports fan actually hits on this site.
 // The English term is the one people search for; the Arabic is the
 // explanation for Arabic readers, written to be read once and understood,
@@ -5,7 +7,11 @@
 
 export type GlossaryCategory = 'basics' | 'structure' | 'matches' | 'teams' | 'ingame' | 'valorant';
 
+export type GlossaryGame = 'wild-rift' | 'lol-pc' | 'valorant';
+
 export type GlossaryTerm = {
+  /** Games this term belongs to; omitted means it applies to all three. */
+  games?: GlossaryGame[];
   /** Stable slug, also the anchor on the page. */
   id: string;
   /** The term as it is written in English, which is how it is used in chat and on stream. */
@@ -174,6 +180,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'vct',
+    games: ['valorant'],
     term: 'VCT',
     category: 'structure',
     short: 'Valorant Champions Tour، السلسلة الرسمية اللي بتنظمها Riot لفالورانت في كل العالم.',
@@ -181,6 +188,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'vcl',
+    games: ['valorant'],
     term: 'VCL',
     category: 'structure',
     short: 'Valorant Challengers، المستوى اللي تحت الـ VCT مباشرة. منه الفرق بتطلع للـ VCT.',
@@ -188,6 +196,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'erl',
+    games: ['lol-pc'],
     term: 'ERL',
     category: 'structure',
     short: 'ERL (EMEA Regional League): دوري إقليمي تابع لمنطقة EMEA (أوروبا والشرق الأوسط وأفريقيا) في ليج أوف ليجيندز، زي الدوري العربي.',
@@ -195,6 +204,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'masters-champions',
+    games: ['valorant'],
     term: 'Masters / Champions',
     category: 'structure',
     short: 'أكبر بطولتين في فالورانت. Masters في وسط الموسم، وChampions في آخره وهي أهمهم.',
@@ -212,6 +222,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'match-point',
+    games: ['valorant'],
     term: 'Match point',
     ar: 'نقطة الحسم',
     category: 'matches',
@@ -220,6 +231,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'overtime',
+    games: ['valorant'],
     term: 'Overtime',
     ar: 'وقت إضافي',
     category: 'matches',
@@ -228,6 +240,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'map-pool',
+    games: ['valorant'],
     term: 'Map pool',
     ar: 'الخرائط المتاحة',
     category: 'matches',
@@ -236,6 +249,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'veto',
+    games: ['valorant'],
     term: 'Veto',
     ar: 'الاستبعاد',
     category: 'matches',
@@ -319,6 +333,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'entry-fragger',
+    games: ['valorant'],
     term: 'Entry fragger',
     ar: 'فاتح الهجوم',
     category: 'teams',
@@ -327,6 +342,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'lurker',
+    games: ['valorant'],
     term: 'Lurker',
     ar: 'المتسلل',
     category: 'teams',
@@ -337,6 +353,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   // In game
   {
     id: 'ace',
+    games: ['valorant'],
     term: 'Ace',
     ar: 'إيس',
     category: 'ingame',
@@ -345,6 +362,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'clutch',
+    games: ['valorant'],
     term: 'Clutch',
     ar: 'كلاتش',
     category: 'ingame',
@@ -353,6 +371,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'eco-round',
+    games: ['valorant'],
     term: 'Eco round',
     ar: 'جولة اقتصادية',
     category: 'ingame',
@@ -363,6 +382,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   // VALORANT
   {
     id: 'duelist',
+    games: ['valorant'],
     term: 'Duelist',
     ar: 'المبارز',
     category: 'valorant',
@@ -371,6 +391,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'initiator',
+    games: ['valorant'],
     term: 'Initiator',
     ar: 'المبادر',
     category: 'valorant',
@@ -379,6 +400,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'controller',
+    games: ['valorant'],
     term: 'Controller',
     ar: 'المتحكم',
     category: 'valorant',
@@ -387,6 +409,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     id: 'sentinel',
+    games: ['valorant'],
     term: 'Sentinel',
     ar: 'الحارس',
     category: 'valorant',
@@ -414,6 +437,7 @@ export function searchGlossary(query: string, terms: GlossaryTerm[] = GLOSSARY):
       .replace(/[أإآ]/g, 'ا')
       .replace(/ى/g, 'ي')
       .replace(/ة/g, 'ه');
-    return hay.includes(q);
+    // Fuzzy name match too, so a typo or spelling variant still finds the term.
+    return hay.includes(q) || matchesSearch(t.term, query) || (t.ar ? matchesSearch(t.ar, query) : false);
   });
 }

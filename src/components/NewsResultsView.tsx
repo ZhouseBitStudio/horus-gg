@@ -13,12 +13,19 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
   const entries = useMemo(() => TOURNAMENTS_DATA
     .filter((t) => !t.teamAchievement && (t.finalDate || t.matches?.length))
     .flatMap((t) => {
-      const finalMatch = t.matches?.find((m) => m.winnerIndex && m.score1 !== undefined && m.score2 !== undefined);
+      const decided = (t.matches || []).filter((m) => m.winnerIndex && m.score1 !== undefined && m.score2 !== undefined);
+      const byLatestDate = [...decided].sort((a, b) => b.date.localeCompare(a.date));
+      // The final is the النهائي stage match, not the first decided match in
+      // the list; without one, fall back to the latest dated decided match.
+      const finalMatch =
+        byLatestDate.find((m) => m.stageAr.includes('النهائي') || m.stageAr.startsWith('نهائي')) || byLatestDate[0];
       const date = finalMatch?.date || t.finalDate || t.windowEnd || t.windowStart;
       if (!date) return [];
       return [{
         id: t.id,
         date,
+        game: t.game,
+        hasFinal: Boolean(finalMatch),
         title: rtl ? t.nameAr : t.nameEn,
         result: finalMatch
           ? `${finalMatch.team1} ${finalMatch.score1}–${finalMatch.score2} ${finalMatch.team2}`
@@ -57,10 +64,21 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
           <div className="grid gap-3 sm:grid-cols-2">
             {items.map((item) => (
               <a key={item.id} href={item.href} className="ed-card block p-4">
-                <div className="flex items-center gap-2 text-xs font-bold" style={{ color: 'var(--brand-gold)' }}><Trophy className="h-4 w-4" />{item.title}</div>
-                <p className="mt-3 text-base font-bold" dir="auto">{item.result}</p>
-                <p className="mt-2 line-clamp-3 text-sm leading-6" style={{ color: 'var(--text-secondary)' }} dir="auto">{item.note}</p>
-                <span className="mt-3 inline-flex min-h-9 items-center text-xs font-bold" style={{ color: 'var(--brand-gold)' }}>{rtl ? 'تفاصيل البطولة' : 'Tournament details'} <BackIcon className="ms-1 h-3.5 w-3.5" /></span>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-bold" style={{ color: 'var(--brand-gold)' }}>
+                  <Trophy className="h-4 w-4 shrink-0" />
+                  <span title={item.title}>{item.title}</span>
+                  <span className="rounded-full border px-2 py-0.5 text-[10px] font-extrabold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                    {item.game === 'wild-rift' ? (rtl ? 'وايلد ريفت' : 'Wild Rift') : item.game === 'lol-pc' ? (rtl ? 'لول بي سي' : 'LoL PC') : rtl ? 'فالورانت' : 'Valorant'}
+                  </span>
+                  {!item.hasFinal && (
+                    <span className="rounded-full border px-2 py-0.5 text-[10px] font-extrabold" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                      {rtl ? 'بدون مباراة نهائية موثقة' : 'No documented final match'}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-3 text-base font-bold break-words" dir="auto" title={item.result}>{item.result}</p>
+                <p className="mt-2 text-sm leading-6 break-words whitespace-normal" style={{ color: 'var(--text-secondary)' }} dir="auto">{item.note}</p>
+                <span className="mt-3 inline-flex min-h-11 items-center text-xs font-bold" style={{ color: 'var(--brand-gold)' }}>{rtl ? 'تفاصيل البطولة' : 'Tournament details'} <BackIcon className="ms-1 h-3.5 w-3.5" /></span>
               </a>
             ))}
           </div>

@@ -68,15 +68,15 @@ export function SortDropdown<T extends string = string>({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={ariaLabel || label || 'Sort by'}
-        className="sm:hidden h-8 ps-2.5 pe-2 rounded-full border flex items-center gap-1 text-[11.5px] font-semibold cursor-pointer transition-colors max-w-[168px]"
+        aria-label={ariaLabel || label || 'الترتيب حسب'}
+        className="sm:hidden min-h-11 ps-2.5 pe-2 rounded-full border flex items-center gap-1 text-[11.5px] font-semibold cursor-pointer transition-colors max-w-[168px]"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: open ? `color-mix(in srgb, ${accent} 40%, transparent)` : 'var(--border-subtle)',
           color: 'var(--text-primary)',
         }}
       >
-        <span className="truncate">{activeOption?.label}</span>
+        <span className="truncate" title={activeOption?.label}>{activeOption?.label}</span>
         <ChevronDown
           className={`w-3 h-3 shrink-0 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
           style={{ color: 'var(--text-secondary)' }}
@@ -89,8 +89,8 @@ export function SortDropdown<T extends string = string>({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={ariaLabel || label || 'Sort by'}
-        className="hidden sm:flex h-9 px-3 rounded-md border items-center gap-2 text-[13px] cursor-pointer transition-colors hover:bg-white/[0.03]"
+        aria-label={ariaLabel || label || 'الترتيب حسب'}
+        className="hidden sm:flex min-h-11 px-3 rounded-md border items-center gap-2 text-[13px] cursor-pointer transition-colors hover:bg-white/[0.03]"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: open ? 'var(--border-strong)' : 'var(--border-subtle)',
@@ -128,7 +128,7 @@ export function SortDropdown<T extends string = string>({
                 role="option"
                 aria-selected={isSelected}
                 onClick={() => pick(opt.value)}
-                className="w-full px-2.5 py-1.5 rounded text-start text-[13px] flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-white/[0.05]"
+                className="w-full px-2.5 py-1.5 min-h-11 rounded text-start text-[13px] flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-white/[0.05]"
                 style={{
                   backgroundColor: isSelected ? 'var(--bg-muted)' : 'transparent',
                   color: isSelected ? accent : 'var(--text-primary)',
@@ -154,7 +154,7 @@ export function SortDropdown<T extends string = string>({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={ariaLabel || label || 'Sort by'}
+            aria-label={ariaLabel || label || 'الترتيب حسب'}
             className="absolute inset-x-0 bottom-0 rounded-t-lg border-t"
             style={{
               backgroundColor: 'var(--bg-elevated)',
@@ -170,7 +170,7 @@ export function SortDropdown<T extends string = string>({
                 className="text-[11px] font-extrabold uppercase tracking-wide"
                 style={{ color: 'var(--text-secondary)' }}
               >
-                {label ? label.replace(/:\s*$/, '') : ariaLabel || 'Sort by'}
+                {label ? label.replace(/:\s*$/, '') : ariaLabel || 'الترتيب حسب'}
               </span>
             </div>
             <div role="listbox" className="max-h-[60vh] overflow-y-auto px-2 pb-1">

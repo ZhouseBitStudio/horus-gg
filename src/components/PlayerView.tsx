@@ -21,7 +21,7 @@ type PlayerFacts = {
   teammates: string[];
 };
 
-type Fixture = { id: string; team1: string; team2: string; timeLabel: string; event: string };
+type Fixture = { id: string; team1: string; team2: string; timeLabel: string; event: string; game?: string };
 
 const playerHash = (name: string, team: string, game: string) =>
   `/player?game=${encodeURIComponent(game)}&team=${encodeURIComponent(team)}&name=${encodeURIComponent(name)}`;
@@ -44,10 +44,22 @@ const norm = (v: string) => (v || '').trim().toLowerCase();
 // زمايله في التشكيلة، مبارياته الجاية، وألقابه. أي حاجة مش عندنا مش بتظهر.
 export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
   const ar = lang !== 'en';
+  const [paramsKey, setParamsKey] = useState(0);
+  useEffect(() => {
+    const sync = () => setParamsKey((value) => value + 1);
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, []);
   const params = useMemo(() => {
     const hashQuery = window.location.hash.includes('?') ? window.location.hash.split('?')[1] : '';
     return new URLSearchParams(hashQuery || window.location.search || '');
-  }, []);
+    // paramsKey resyncs the page when Back/Forward changes the query.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paramsKey]);
   const game = (params.get('game') || 'lol-pc') as PlayerFacts['game'];
   const team = params.get('team') || '';
   const name = params.get('name') || '';
@@ -58,6 +70,8 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
+    setFacts(null);
 
     const load = async () => {
       // A bare /player visit has no team/name: don't call the API with an
@@ -129,12 +143,13 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
   // Next fixtures for this team, from the same feed the matches page reads.
   useEffect(() => {
     let active = true;
+    setFixtures([]);
     fetch('/api/esports-matches')
       .then((r) => r.json())
       .then((json) => {
         if (!active) return;
         const upcoming: Fixture[] = (json?.upcoming || []).filter(
-          (m: Fixture) => norm(m.team1) === norm(team) || norm(m.team2) === norm(team)
+          (m: Fixture) => m.game === game && (norm(m.team1) === norm(team) || norm(m.team2) === norm(team))
         );
         setFixtures(upcoming.slice(0, 3));
       })
@@ -144,11 +159,18 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
     return () => {
       active = false;
     };
-  }, [team]);
+  }, [team, game]);
 
   const trophies = useMemo(
-    () => (team ? TOURNAMENTS_DATA.filter((t) => norm(t.winner || '').includes(norm(team))) : []),
-    [team]
+    () =>
+      team
+        ? TOURNAMENTS_DATA.filter(
+            (t) =>
+              t.game === game &&
+              (t.winner || '').split(/\s*(?:\/|&|\+)\s*/).some((winner) => norm(winner) === norm(team))
+          )
+        : [],
+    [team, game]
   );
 
   if (loading) {
@@ -241,7 +263,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
                 href={facts.streamUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-outline mt-4 min-h-[38px] px-3.5"
+                className="btn-outline mt-4 min-h-11 px-3.5"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>{ar ? 'قناته' : 'His channel'}</span>
@@ -259,7 +281,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
               <a
                 key={mate}
                 href={playerHash(mate, facts.team, facts.game)}
-                className="border px-4 min-h-[40px] inline-flex items-center text-[13px] font-bold transition-colors"
+                className="border px-4 min-h-11 inline-flex items-center text-[13px] font-bold transition-colors" title={mate}
                 style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)', borderRadius: 'var(--r-sm)' }}
               >
                 {mate}
@@ -275,7 +297,7 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
           <div className="border overflow-hidden" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-md)', backgroundColor: 'var(--bg-surface)' }}>
             {fixtures.map((m) => (
               <div key={m.id} className="px-4 py-3.5 flex items-center justify-between gap-3 text-[13px] border-b last:border-b-0" style={{ borderColor: 'var(--border-subtle)' }}>
-                <bdi dir="auto" className="font-bold truncate">
+                <bdi dir="auto" className="font-bold truncate" title={`${m.team1} ${ar ? 'ضد' : 'vs'} ${m.team2}`}>
                   {m.team1} <span style={{ color: 'var(--text-secondary)' }}>ضد</span> {m.team2}
                 </bdi>
                 <bdi dir="ltr" className="shrink-0 tabular-nums" style={{ color: 'var(--text-secondary)' }}>
