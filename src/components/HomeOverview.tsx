@@ -246,20 +246,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
         : spotlightMode === 'results' || spotlightMode === 'recent'
           ? ar ? 'أحدث النتائج' : 'Latest result'
           : ar ? 'الموسم' : 'Season';
-  const todayLabel = React.useMemo(() => {
-    try {
-      return new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'Africa/Cairo',
-      });
-    } catch {
-      return '';
-    }
-  }, [ar]);
-
   const q = searchQuery.trim().toLowerCase();
   const quickMatches = useMemo(() => {
     if (!q) return { creators: [], tournaments: [] };
@@ -292,29 +278,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       <section className="hero-band" aria-label={ar ? 'واجهة HORUS GG' : 'HORUS GG front page'}>
         <div className="page-wrap hero-grid">
         <div className="min-w-0">
-          <div className="ed-kicker hero-kicker">
-            <span>{ar ? 'منصة الإيسبورتس العربية' : 'The Arab esports desk'}</span>
-            {todayLabel && <span className="hero-date">{todayLabel}</span>}
-          </div>
-          <h1 className="hero-title">
-            {ar ? (
-              <>
-                كل ما تحتاجه للمنافسة،
-                <br />
-                في صفحة واحدة.
-              </>
-            ) : (
-              <>
-                Everything you need to compete,
-                <br />
-                on one page.
-              </>
-            )}
+          <h1 className="hero-title hero-brand">
+            HORUS <span className="hero-brand__gg">GG</span>
           </h1>
-          <p className="hero-lead">
+          <p className="hero-lead hero-lead--definition">
             {ar
-              ? 'أدلة الأبطال والعملاء، الأدوات والتجهيزات، جداول البطولات والنتائج، وصنّاع المحتوى لـ League of Legends وWild Rift وVALORANT — بأسلوب تحريري واضح وبالعربية.'
-              : 'Champion and agent guides, items and builds, tournament schedules and results, and creators for League of Legends, Wild Rift and VALORANT — clearly written, in Arabic and English.'}
+              ? 'منصة الإيسبورتس العربية لـ League of Legends وWild Rift وVALORANT: أدلة الأبطال والعملاء، الأدوات، البطولات، وصنّاع المحتوى.'
+              : 'The Arab esports desk for League of Legends, Wild Rift and VALORANT: champion guides, items, tournaments and creators.'}
           </p>
 
           {onSearchChange && (
