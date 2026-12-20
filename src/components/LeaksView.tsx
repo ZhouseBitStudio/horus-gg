@@ -44,14 +44,10 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   );
 
   const gameMeta = {
-    'lol-pc': { label: lang !== 'en' ? 'LoL PC' : 'LoL PC', color: '#8c661c' },
-    'wild-rift': { label: lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift', color: '#0284c7' },
-    valorant: { label: lang !== 'en' ? 'فالورانت' : 'Valorant', color: '#9b1c28' },
+    'lol-pc': { label: 'LoL PC', color: '#8c661c' },
+    'wild-rift': { label: 'Wild Rift', color: '#0284c7' },
+    valorant: { label: 'Valorant', color: '#9b1c28' },
   };
-  const gameOrder = ['wild-rift', 'lol-pc', 'valorant'] as const;
-  const grouped = gameOrder
-    .map((game) => ({ game, items: filtered.filter((l) => l.game === game) }))
-    .filter((g) => g.items.length > 0);
 
   const statusLabel = {
     CONFIRMED: { ar: 'مؤكد رسمياً', en: 'Confirmed', color: 'var(--emerald-text)' },
@@ -62,44 +58,46 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   return (
     <div className="page-wrap py-8 sm:py-10">
       {/* Header */}
-      <div className="page-head">
-        <div className="page-head__row">
-          <div>
-            <div className="ed-kicker">
-              {lang !== 'en' ? 'الرادار' : 'Radar'}
-            </div>
-            <h1 className="page-head__title">
-              {lang !== 'en' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
-            </h1>
-            <p className="page-head__deck">
-              {lang !== 'en'
-                ? 'الأبطال والعملاء الجدد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
-                : 'Confirmed roadmaps, datamines, and upcoming champions, agents and map changes.'}
-            </p>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div>
+          <div className="text-[10px] font-semibold uppercase tracking-[0.22em] mb-2" style={{ color: 'var(--text-secondary)' }}>
+            {lang !== 'en' ? 'تسريبات وتحديثات قادمة' : 'Leaks & upcoming'}
           </div>
+          <h1 className="leading-tight">
+            {lang !== 'en' ? 'التسريبات والتحديثات القادمة' : 'Upcoming leaks and roadmaps'}
+          </h1>
+          <p className="text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {lang !== 'en'
+              ? 'الأبطال والعملاء الجدد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
+              : 'Confirmed roadmaps, datamines, and upcoming champions, agents and map changes.'}
+          </p>
+        </div>
 
-          <div className="page-head__actions">
-            {[
-              { id: 'all', ar: 'الكل', en: 'All' },
-              { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC' },
-              { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
-              { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
-            ].map((g) => (
-              <button
-                key={g.id}
-                onClick={() => setGameFilter(g.id as typeof gameFilter)}
-                className="ed-tab whitespace-nowrap"
-                aria-pressed={gameFilter === g.id}
-              >
-                {lang !== 'en' ? g.ar : g.en}
-              </button>
-            ))}
-          </div>
+        {/* Filter: text tabs, same language as the tournament strips */}
+        <div className="flex items-center gap-5 shrink-0">
+          {[
+            { id: 'all', ar: 'الكل', en: 'All' },
+            { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC' },
+            { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
+            { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
+          ].map((g) => (
+            <button
+              key={g.id}
+              onClick={() => setGameFilter(g.id as typeof gameFilter)}
+              className="pb-1.5 min-h-[40px] inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer border-b-2 transition-colors"
+              style={{
+                borderColor: gameFilter === g.id ? 'var(--text-primary)' : 'transparent',
+                color: gameFilter === g.id ? 'var(--text-primary)' : 'var(--text-secondary)',
+              }}
+            >
+              {lang !== 'en' ? g.ar : g.en}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Live patch versions: one dense strip, no pills */}
-      {gameFilter === 'lol-pc' && liveVersions.length > 0 && (
+      {liveVersions.length > 0 && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 border-b text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
           <span className="font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en' ? 'إصدارات Riot الرسمية' : 'Riot patch versions'}
@@ -117,20 +115,9 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
         </div>
       )}
 
-      {/* Rows grouped per game: hairline separated, no timeline, no cards */}
-      {grouped.length === 0 && (
-        <div className="riot-panel p-6 my-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? 'مفيش تسريبات أو تحديثات قادمة مسجلة للعبة دي حاليًا.' : 'No leaks or upcoming updates recorded for this game yet.'}
-        </div>
-      )}
-      {grouped.map((group) => (
-        <section key={group.game} aria-label={gameMeta[group.game].label}>
-          <h2 className="flex items-center gap-2 pt-5 pb-1 text-sm font-black">
-            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: gameMeta[group.game].color }} />
-            {gameMeta[group.game].label}
-          </h2>
-          <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-        {group.items.map((item) => {
+      {/* Rows: hairline separated, no timeline, no cards */}
+      <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+        {filtered.map((item) => {
           const gm = gameMeta[item.game];
           const st = statusLabel[item.status];
           const highlights = lang !== 'en' ? item.highlightsAr : item.highlightsEn;
@@ -168,9 +155,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
             </article>
           );
         })}
-          </div>
-        </section>
-      ))}
+      </div>
 
       <p className="text-[11px] pt-4 border-t leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
         {lang !== 'en'

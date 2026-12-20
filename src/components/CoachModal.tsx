@@ -1,5 +1,4 @@
 import { navigateRoute } from '../utils/navigation';
-import { HIDE_LIVE_MATCHES } from '../utils/featureFlags';
 import React, { useEffect, useRef, useState } from 'react';
 import { History, Loader2, Maximize2, Mic, Minimize2, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
@@ -43,25 +42,25 @@ interface CoachModalProps {
 
 const QUICK_PROMPTS: Record<CoachGameScope, Array<{ ar: string; en: string }>> = {
   all: [
-    { ar: 'كيف أحقق Carry في الرانك؟', en: 'How do I carry solo queue?' },
+    { ar: 'إزاي أعمل Carry في الرانك؟', en: 'How do I carry solo queue?' },
     { ar: 'تريكة وبيلد Yasuo', en: 'Yasuo pro tricks & build' },
-    { ar: 'كيف أواجه التانكات؟', en: 'How do I counter tanks?' },
-    { ar: 'تريكة Jump Peeking في فالورانت', en: 'VALORANT Jump Peeking trick' },
+    { ar: 'إزاي أكسر التانكات؟', en: 'How do I counter tanks?' },
+    { ar: 'تريكة Jump Peeking في VALORANT', en: 'VALORANT Jump Peeking trick' },
   ],
   'wild-rift': [
-    { ar: 'تريكة وبيلد Lee Sin في وايلد ريفت', en: 'Wild Rift Lee Sin tricks & build' },
-    { ar: 'أفضل الأدوات ضد التانكات', en: 'Best anti-tank items in Wild Rift' },
-    { ar: 'كيف ألعب حول الـ Dragon والـ Baron؟', en: 'Playing around Dragon & Baron?' },
+    { ar: 'تريكة وبيلد Lee Sin في Wild Rift', en: 'Wild Rift Lee Sin tricks & build' },
+    { ar: 'أحسن أدوات ضد التانكات', en: 'Best anti-tank items in Wild Rift' },
+    { ar: 'إزاي أتحكم في الـ Dragon والـ Baron؟', en: 'Playing around Dragon & Baron?' },
   ],
   'lol-pc': [
     { ar: 'تريكة وبيلد Zed في LoL PC', en: 'LoL PC Zed tricks & build' },
-    { ar: 'كيف أتقن Wave Management؟', en: 'Wave management guide?' },
+    { ar: 'إزاي أعمل Wave Management صح؟', en: 'Wave management guide?' },
     { ar: 'تريكة Thresh و Lux', en: 'Thresh & Lux botlane tricks' },
   ],
   valorant: [
-    { ar: 'قاعدة الـ Economy في فالورانت', en: 'VALORANT economy rules' },
+    { ar: 'قاعدة الـ Economy في VALORANT', en: 'VALORANT economy rules' },
     { ar: 'تريكة Deadzoning و Slicing the Pie', en: 'Deadzoning & Slicing the Pie' },
-    { ar: 'أفضل Crosshairs للمحترفين', en: 'Best pro VALORANT crosshairs' },
+    { ar: 'أحسن Crosshairs للمحترفين', en: 'Best pro VALORANT crosshairs' },
   ],
 };
 
@@ -164,8 +163,8 @@ function renderPlainWithItems(
           className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
-            backgroundColor: 'color-mix(in srgb, var(--brand-gold) 12%, transparent)',
-            borderColor: 'color-mix(in srgb, var(--brand-gold) 35%, transparent)',
+            backgroundColor: 'rgba(205, 174, 110, 0.12)',
+            borderColor: 'rgba(205, 174, 110, 0.35)',
             color: 'var(--brand-gold)',
             fontWeight: 700,
           }}
@@ -435,11 +434,6 @@ function renderFormattedText(
   return <div className="space-y-1.5">{blocks}</div>;
 }
 
-// No mixed 'all' scope: a conversation always belongs to one game. Legacy
-// threads saved with 'all' open as Wild Rift, the first tab.
-const concreteGame = (g: CoachGameScope | undefined): Exclude<CoachGameScope, 'all'> =>
-  g === 'lol-pc' || g === 'valorant' ? g : 'wild-rift';
-
 export const CoachModal: React.FC<CoachModalProps> = ({
   open,
   onClose,
@@ -447,12 +441,12 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   dockSide = 'right',
   onToggleExpand,
   lang,
-  defaultGame = 'wild-rift',
+  defaultGame = 'all',
   liveTwitchMap,
   liveKickMap,
   liveYoutubeMap,
 }) => {
-  const [game, setGame] = useState<CoachGameScope>(() => concreteGame(defaultGame));
+  const [game, setGame] = useState<CoachGameScope>(defaultGame);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [threads, setThreads] = useState<CoachThread[]>(() => loadSavedThreads());
@@ -559,7 +553,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         const rawBlob = new Blob(audioChunksRef.current, { type: rec.mimeType || 'audio/webm' });
         audioChunksRef.current = [];
         if (rawBlob.size < 400) {
-          setVoiceError(lang === 'ar' ? 'لم يتم التقاط صوت — حاول التحدث بوضوح أكبر' : 'No audio captured — try again');
+          setVoiceError(lang === 'ar' ? 'لم يتم التقاط صوت — جرب تتكلم أوضح' : 'No audio captured — try again');
           return;
         }
         setTranscribing(true);
@@ -580,7 +574,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               return;
             }
           }
-          setVoiceError(lang === 'ar' ? 'تعذر فهم الصوت — حاول مرة أخرى' : 'Could not transcribe audio — try again');
+          setVoiceError(lang === 'ar' ? 'تعذر فهم الصوت — جرب تاني' : 'Could not transcribe audio — try again');
         } catch {
           setVoiceError(lang === 'ar' ? 'خطأ في تحويل الصوت' : 'Voice transcription error');
         } finally {
@@ -684,13 +678,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   };
 
   const handleClickItem = (item: CoachItemInfo) => {
-    // Route by the conversation's game. Valorant has no item encyclopedia,
-    // so search for the name instead of landing in another game's items.
-    if (game === 'valorant') {
-      navigateInSite(`/search/${encodeURIComponent(item.name)}`);
-      return;
-    }
-    navigateInSite(`/items/${game}/${encodeURIComponent(item.name)}`);
+    const targetGame = game === 'lol-pc' ? 'lol-pc' : 'wild-rift';
+    navigateInSite(`/items/${targetGame}/${encodeURIComponent(item.name)}`);
   };
 
   useEffect(() => {
@@ -732,7 +721,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   const selectThread = (thread: CoachThread) => {
     setActiveThreadId(thread.id);
     setMessages(thread.messages);
-    setGame(concreteGame(thread.game || defaultGame));
+    setGame(thread.game || defaultGame);
     setShowHistory(false);
   };
 
@@ -755,7 +744,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       if (remaining[0]) {
         setActiveThreadId(remaining[0].id);
         setMessages(remaining[0].messages);
-        setGame(concreteGame(remaining[0].game || defaultGame));
+        setGame(remaining[0].game || defaultGame);
       } else {
         setActiveThreadId(`t-${Date.now()}`);
         setMessages([]);
@@ -764,7 +753,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   };
 
   useEffect(() => {
-    setGame(concreteGame(defaultGame));
+    setGame(defaultGame);
   }, [defaultGame]);
 
   useEffect(() => {
@@ -774,7 +763,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       .then((j) => {
         if (j && j.ok) {
           setMatchesSnapshot({
-            live: HIDE_LIVE_MATCHES ? [] : Array.isArray(j.live) ? j.live : [],
+            live: Array.isArray(j.live) ? j.live : [],
             upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
             results: Array.isArray(j.results) ? j.results : [],
           });
@@ -837,7 +826,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             };
             if (j && j.ok) {
               activeMatches = {
-                live: HIDE_LIVE_MATCHES ? [] : Array.isArray(j.live) ? j.live : [],
+                live: Array.isArray(j.live) ? j.live : [],
                 upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
                 results: Array.isArray(j.results) ? j.results : [],
               };
@@ -902,16 +891,13 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         // itself under a 20s server-side budget.
         signal: AbortSignal.timeout(25000),
       });
-      const json = (await res.json().catch(() => null)) as {
+      const json = (await res.json()) as {
         ok?: boolean;
         reply?: string;
-      } | null;
-      if (!res.ok || !json || json.ok === false) {
-        throw new Error(`coach reply failed: ${res.status}`);
-      }
+      };
       const rawReplyText = json.reply?.trim() ||
         (lang === 'ar'
-          ? 'حورس مشغول الآن، حاول السؤال مرة أخرى.'
+          ? 'حورس مشغول ثانية، جرب تسأل تاني يا بطل!'
           : 'Horus is catching a breath — try asking again!');
       const replyText = lang === 'ar'
         ? rawReplyText.replace(/[\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
@@ -932,7 +918,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           role: 'assistant',
           content:
             lang === 'ar'
-              ? 'حدثت مشكلة بسيطة في الاتصال، حاول مرة أخرى بعد ثانية.'
+              ? 'في مشكلة بسيطة في الاتصال، جرب تاني بعد ثانية.'
               : 'Quick connection hiccup — please try again.',
         },
       ]);
@@ -966,8 +952,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       }}
       className={
         isExpanded
-          ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-lg border shadow-2xl overscroll-contain'
-          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-lg border shadow-2xl overscroll-contain`
+          ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-xl border shadow-2xl overscroll-contain'
+          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
       }
       style={{
         backgroundColor: 'var(--bg-base)',
@@ -1001,7 +987,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               <span>{lang === 'ar' ? 'حورس' : 'Horus'}</span>
               <span
                 className="px-1.5 py-0.5 rounded text-[9px] font-bold"
-                style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 16%, transparent)', color: 'var(--brand-gold)' }}
+                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
               >
                 {lang === 'ar' ? 'كوتش الألعاب' : 'Coach'}
               </span>
@@ -1018,7 +1004,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{
               color: showHistory ? 'var(--brand-gold)' : 'var(--text-secondary)',
-              backgroundColor: showHistory ? 'color-mix(in srgb, var(--brand-gold) 14%, transparent)' : 'transparent',
+              backgroundColor: showHistory ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
             }}
           >
             <History className="w-3.5 h-3.5" />
@@ -1060,9 +1046,10 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       >
         {(
           [
-            { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift', color: 'var(--game-wr)' },
-            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: 'var(--game-lol)' },
-            { id: 'valorant', ar: 'فالورانت', en: 'VALORANT', color: 'var(--game-val)' },
+            { id: 'all', ar: 'الكل', en: 'All', color: 'var(--brand-gold)' },
+            { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: '#10c5b5' },
+            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: '#c8aa6b' },
+            { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: '#9b1c28' },
           ] as const
         ).map((g) => {
           const active = game === g.id;
@@ -1071,7 +1058,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               key={g.id}
               type="button"
               onClick={() => setGame(g.id)}
-              className="py-1.5 min-h-11 inline-flex items-center text-[11px] font-extrabold whitespace-nowrap cursor-pointer border-b-2 transition-colors"
+              className="py-1.5 text-[11px] font-extrabold whitespace-nowrap cursor-pointer border-b-2 transition-colors"
               style={{
                 borderColor: active ? g.color : 'transparent',
                 color: active ? g.color : 'var(--text-secondary)',
@@ -1108,7 +1095,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                 type="button"
                 onClick={startNewChat}
                 className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-extrabold cursor-pointer hover:opacity-85"
-                style={{ backgroundColor: 'color-mix(in srgb, var(--brand-gold) 16%, transparent)', color: 'var(--brand-gold)' }}
+                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
               >
                 <Plus className="w-3 h-3" />
                 <span>{lang === 'ar' ? 'جديد' : 'New'}</span>
@@ -1117,7 +1104,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
               {threads.length === 0 ? (
                 <div className="text-[11px] p-2 text-center" style={{ color: 'var(--text-secondary)' }}>
-                  {lang === 'ar' ? 'لا توجد محادثات محفوظة بعد.' : 'No saved chats yet.'}
+                  {lang === 'ar' ? 'مفيش محادثات محفوظة لسه.' : 'No saved chats yet.'}
                 </div>
               ) : (
                 threads.map((t) => {
@@ -1133,12 +1120,12 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                       }}
                       className="group px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors hover:bg-white/[0.06]"
                       style={{
-                        backgroundColor: active ? 'color-mix(in srgb, var(--brand-gold) 14%, transparent)' : 'transparent',
+                        backgroundColor: active ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
                         borderInlineStart: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
                       }}
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="text-[11px] font-bold truncate" title={t.title} style={{ color: active ? 'var(--brand-gold)' : 'var(--text-primary)' }}>
+                        <div className="text-[11px] font-bold truncate" style={{ color: active ? 'var(--brand-gold)' : 'var(--text-primary)' }}>
                           {t.title}
                         </div>
                         <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
@@ -1176,7 +1163,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
               {lang === 'ar'
-                ? 'أهلاً بك! أنا حورس، هنا لمساعدتك في مراجعة أي بطل أو بيلد أو أداة أو خدعة أو خطة لعب. اسألني عن أي شيء!'
+                ? 'أهلاً يا بطل! أنا حورس، هنا عشان أذاكر معاك أي بطل، بيلد، آيتم، تريكة، أو خطة لعب. اسألني في أي حاجة!'
                 : 'Hey! I’m Horus, your mini esports study buddy. Ask me about any champion, build, item, trick, or matchup!'}
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -1230,19 +1217,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                           navigateInSite(champ.route);
                           return;
                         }
-                        if (game === 'valorant') {
-                          navigateInSite(`/search/${encodeURIComponent(champ.id)}`);
-                          return;
-                        }
-                        navigateInSite(`/${game}/all/${champ.id}`);
+                        const targetGame = game === 'wild-rift' ? 'wild-rift' : 'lol-pc';
+                        navigateInSite(`/${targetGame}/all/${champ.id}`);
                       },
                       (creator) => {
                         navigateInSite(creator.route);
                       },
                       () => {
-                        // Runes live under each MOBA game's section; Valorant
-                        // has none, so land on its page instead of a 404.
-                        navigateInSite(game === 'valorant' ? '/valorant' : `/${game}/runes`);
+                        navigateInSite('/runes');
                       }
                     )
                   : m.content}
@@ -1317,7 +1299,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           placeholder={
             recording
               ? lang === 'ar'
-                ? 'حورس يستمع إليك... اضغط على المايك للإيقاف'
+                ? 'بيسمعك حورس... اضغط المايك للإيقاف'
                 : 'Listening... tap mic to stop'
               : transcribing
               ? lang === 'ar'

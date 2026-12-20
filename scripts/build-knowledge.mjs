@@ -37,10 +37,6 @@ function loadTsModule(relPath) {
   const dir = path.dirname(absPath);
   const localRequire = (spec) => {
     if (spec.startsWith('.')) {
-      if (spec.endsWith('.json')) {
-        const jsonFile = path.resolve(dir, spec);
-        if (fs.existsSync(jsonFile)) return JSON.parse(fs.readFileSync(jsonFile, 'utf8'));
-      }
       const candidate = path.resolve(dir, spec);
       const tsFile = fs.existsSync(candidate + '.ts') ? candidate + '.ts' : candidate;
       if (fs.existsSync(tsFile)) {

@@ -647,18 +647,10 @@ export function getStatShardLabel(index: number, lang: 'ar' | 'en'): string {
 }
 
 export function getStatShardName(name: string, lang: 'ar' | 'en'): string {
-  // Shard values arrive either as display names ("Adaptive Force", from
-  // curated builds) or as choice keys ("adaptiveForce", from the default
-  // role shards) — resolve both to the same label instead of showing the
-  // raw key.
-  const choices = runeDisplayAndBuildOverrides.shardChoices;
-  if (name in choices) return choices[name as keyof typeof choices][lang];
-  const aliasKey = name
-    .replace(/([a-z])([A-Z])/g, '$1 $2')
-    .toLowerCase() as keyof typeof runeDisplayAndBuildOverrides.shardAliases;
+  const aliasKey = name.toLowerCase() as keyof typeof runeDisplayAndBuildOverrides.shardAliases;
   const choiceKey = runeDisplayAndBuildOverrides.shardAliases[aliasKey];
   if (!choiceKey) return name;
-  return choices[choiceKey as keyof typeof choices][lang];
+  return runeDisplayAndBuildOverrides.shardChoices[choiceKey as keyof typeof runeDisplayAndBuildOverrides.shardChoices][lang];
 }
 
 export const PRO_TRICKS: TrickEntry[] = [

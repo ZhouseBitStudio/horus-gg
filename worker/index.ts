@@ -16,7 +16,6 @@ interface Env {
   TWITCH_CLIENT_SECRET?: string;
   YOUTUBE_API_KEY?: string;
   GRID_API_KEY?: string;
-  PANDASCORE_API_KEY?: string;
   GEMINI_API_KEY?: string;
   GEMINI_API_KEY_2?: string;
   GROQ_API_KEY?: string;
@@ -655,62 +654,8 @@ async function handleEsportsTournaments(env: Env): Promise<Response> {
       });
     }
 
-    // PandaScore tournaments fill the list when GRID/lolesports return nothing.
-    if (env.PANDASCORE_API_KEY) {
-      const pandaTournaments = async (slug: string, game: 'lol-pc' | 'valorant') => {
-        try {
-          const r = await fetch(`https://api.pandascore.co/${slug}/tournaments/upcoming?per_page=20&sort=begin_at`, {
-            headers: { Authorization: `Bearer ${env.PANDASCORE_API_KEY}`, Accept: 'application/json' },
-            signal: AbortSignal.timeout(6000),
-          });
-          if (!r.ok) return;
-          const list = (await r.json()) as Array<{
-            id?: number;
-            name?: string;
-            begin_at?: string;
-            end_at?: string;
-            league?: { name?: string };
-            serie?: { full_name?: string; name?: string };
-            prizepool?: string;
-          }>;
-          if (!Array.isArray(list)) return;
-          for (const t of list) {
-            const title = [t.league?.name, t.serie?.full_name || t.serie?.name, t.name].filter(Boolean).join(' ').trim();
-            if (!title) continue;
-            const key = `${game}|${gridTitleKey(title)}`;
-            if (seenTitles.has(key)) continue;
-            seenTitles.add(key);
-            const start = (t.begin_at || '').slice(0, 10);
-            const end = (t.end_at || '').slice(0, 10);
-            events.push({
-              id: `panda-ev-${t.id}`,
-              game,
-              status: start && end && today >= start && today <= end ? 'ongoing' : start > today ? 'upcoming' : 'completed',
-              title,
-              dates: start && end ? `${start} – ${end}` : start,
-              prize: t.prizepool || undefined,
-              url: `#/esports/tournaments/${game}`,
-            });
-          }
-        } catch {
-          // Best effort; curated data still renders.
-        }
-      };
-      await Promise.all([pandaTournaments('lol', 'lol-pc'), pandaTournaments('valorant', 'valorant')]);
-    }
-
     return jsonResponse(
-      {
-        ok: true,
-        count: events.length,
-        events,
-        sources: {
-          lolEsports: env.LOL_ESPORTS_API_KEY ? 'configured' : 'missing-key',
-          grid: !env.GRID_API_KEY ? 'missing-key' : gridTournaments ? 'ok' : 'failed-or-invalid-query',
-          pandascore: env.PANDASCORE_API_KEY ? 'configured' : 'missing-key',
-        },
-        updatedAt: new Date().toISOString(),
-      },
+      { ok: true, count: events.length, events, updatedAt: new Date().toISOString() },
       'public, s-maxage=600, stale-while-revalidate=1200'
     );
   } catch {
@@ -1246,19 +1191,12 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     mapInfo?: string;
     url: string;
     isToday?: boolean;
-    source?: 'grid' | 'pandascore';
+    source?: 'grid';
   }
 
   const live: MatchEntry[] = [];
   const upcoming: MatchEntry[] = [];
   const results: MatchEntry[] = [];
-  // Source diagnostics (status codes only, never keys) so an empty feed can be
-  // told apart from a broken key without guessing.
-  const sources: Record<string, string> = {
-    lolEsports: env.LOL_ESPORTS_API_KEY ? 'configured' : 'missing-key',
-    grid: env.GRID_API_KEY ? 'configured' : 'missing-key',
-    pandascore: env.PANDASCORE_API_KEY ? 'configured' : 'missing-key',
-  };
 
   // Rows only carry team names, and the feeds either send logos over plain http
   // (which the https site blocks, so the tile fell back to a letter monogram) or
@@ -1559,123 +1497,6 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
     }
   }
 
-  // PandaScore: the GRID/lolesports feeds above can both come back empty
-  // (missing LOL_ESPORTS_API_KEY, GRID returning nothing), which left the
-  // homepage with stale curated results only. PandaScore carries real
-  // running/upcoming/past fixtures for both games with the key already
-  // configured on the worker, so it fills whatever the other feeds missed.
-  if (env.PANDASCORE_API_KEY) {
-    interface PandaMatch {
-      id?: number;
-      status?: string;
-      begin_at?: string;
-      scheduled_at?: string;
-      number_of_games?: number;
-      winner_id?: number | null;
-      league?: { name?: string };
-      serie?: { full_name?: string; name?: string };
-      tournament?: { name?: string };
-      opponents?: Array<{ opponent?: { id?: number; name?: string; image_url?: string } }>;
-      results?: Array<{ score?: number; team_id?: number }>;
-    }
-    const pandaFetch = async (path: string): Promise<PandaMatch[]> => {
-      try {
-        const r = await fetch(`https://api.pandascore.co${path}`, {
-          headers: { Authorization: `Bearer ${env.PANDASCORE_API_KEY}`, Accept: 'application/json' },
-          signal: AbortSignal.timeout(6000),
-        });
-        sources.pandascore = `http-${r.status}`;
-        if (!r.ok) return [];
-        const j = (await r.json()) as unknown;
-        return Array.isArray(j) ? (j as PandaMatch[]) : [];
-      } catch {
-        sources.pandascore = 'fetch-failed';
-        return [];
-      }
-    };
-    const seen = new Set(
-      [...live, ...upcoming, ...results].map(
-        (m) => `${m.game}|${gridTitleKey(m.team1)}|${gridTitleKey(m.team2)}|${(m.startsAt || '').slice(0, 10)}`
-      )
-    );
-    const pandaGames: Array<{ slug: string; game: 'lol-pc' | 'valorant'; label: string }> = [
-      { slug: 'lol', game: 'lol-pc', label: 'LoL Esports' },
-      { slug: 'valorant', game: 'valorant', label: 'VALORANT' },
-    ];
-    await Promise.all(
-      pandaGames.map(async ({ slug, game, label }) => {
-        const [running, upcomingP, past] = await Promise.all([
-          pandaFetch(`/${slug}/matches/running?per_page=20`),
-          pandaFetch(`/${slug}/matches/upcoming?per_page=30&sort=begin_at`),
-          pandaFetch(`/${slug}/matches/past?per_page=20&sort=-begin_at`),
-        ]);
-        for (const m of [...running, ...upcomingP, ...past]) {
-          const o1 = m.opponents?.[0]?.opponent;
-          const o2 = m.opponents?.[1]?.opponent;
-          if (!o1?.name || !o2?.name) continue;
-          const startRaw = m.begin_at || m.scheduled_at || '';
-          const dt = new Date(startRaw);
-          const day = Number.isNaN(dt.getTime()) ? '' : dt.toISOString().slice(0, 10);
-          const key = `${game}|${gridTitleKey(o1.name)}|${gridTitleKey(o2.name)}|${day}`;
-          if (seen.has(key)) continue;
-          seen.add(key);
-          const scoreOf = (teamId?: number) => {
-            const hit = (m.results || []).find((r) => r.team_id === teamId);
-            return hit && typeof hit.score === 'number' ? String(hit.score) : undefined;
-          };
-          const event = [m.league?.name, m.serie?.full_name || m.serie?.name].filter(Boolean).join(' ') || label;
-          const base: MatchEntry = {
-            id: `panda-${slug}-${m.id}`,
-            status: 'upcoming',
-            game,
-            event,
-            roundInfo: [m.tournament?.name, m.number_of_games ? `BO${m.number_of_games}` : '']
-              .filter(Boolean)
-              .join(' • ') || undefined,
-            team1: o1.name,
-            team2: o2.name,
-            team1Logo: o1.image_url || undefined,
-            team2Logo: o2.image_url || undefined,
-            startsAt: Number.isNaN(dt.getTime()) ? undefined : dt.toISOString(),
-            timeLabel: Number.isNaN(dt.getTime())
-              ? startRaw
-              : dt.toLocaleString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  timeZone: 'Africa/Cairo',
-                  timeZoneName: 'short',
-                }),
-            url: `#/esports/matches/${game}`,
-            isToday: Number.isNaN(dt.getTime()) ? false : isCairoToday(dt),
-            source: 'pandascore',
-          };
-          if (m.status === 'running') {
-            live.push({ ...base, status: 'live', score1: scoreOf(o1.id), score2: scoreOf(o2.id), timeLabel: 'LIVE', isToday: true });
-          } else if (m.status === 'finished') {
-            const s1 = scoreOf(o1.id);
-            const s2 = scoreOf(o2.id);
-            results.push({
-              ...base,
-              status: 'completed',
-              score1: s1,
-              score2: s2,
-              winnerIndex:
-                m.winner_id === o1.id ? 1 : m.winner_id === o2.id ? 2 : s1 !== undefined && s2 !== undefined && s1 !== s2 ? (Number(s1) > Number(s2) ? 1 : 2) : undefined,
-            });
-          } else if (m.status === 'not_started') {
-            upcoming.push(base);
-          }
-        }
-      })
-    );
-    const byStart = (a: MatchEntry, b: MatchEntry) =>
-      String(a.startsAt || '').localeCompare(String(b.startsAt || ''));
-    upcoming.sort(byStart);
-    results.sort((a, b) => byStart(b, a));
-  }
-
   // Teams the committed map does not list are resolved from GRID once and then
   // served from the edge cache, so a VALORANT org still shows its real crest.
   const unresolved = new Set<string>();
@@ -1696,7 +1517,6 @@ async function handleEsportsMatches(env: Env): Promise<Response> {
         live: live.filter(isRealFixture).map(withCrest),
         upcoming: upcoming.filter(isRealFixture).map(withCrest),
         results: results.filter(isRealFixture).map(withCrest),
-        sources,
         updatedAt: new Date().toISOString(),
       },
       'public, s-maxage=60, stale-while-revalidate=180'

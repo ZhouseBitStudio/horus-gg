@@ -103,10 +103,9 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   // A route can carry its parameters in the hash query, as the player page does,
   // so the first segment is compared without them.
   const head0 = (parts[0] || '').split('?')[0];
-  if (head0 === 'tools') return parts.length <= 1 ? 'items' : 'not-found';
-  if (head0 === 'matches') return parts.length <= 2 ? 'matches' : 'not-found';
-  // A match page needs both ids: /match/<tournament>/<match>.
-  if (head0 === 'match') return parts.length === 3 && parts[1] && parts[2] ? 'match-detail' : 'not-found';
+  if (head0 === 'tools') return 'items';
+  if (head0 === 'matches') return 'matches';
+  if (head0 === 'match') return 'match-detail';
   if (head0 === 'glossary' || head0 === 'terms') return 'glossary';
   if (head0 === 'player') return 'player';
   // Old links called this page creators; it has always been the streamers page.
@@ -116,15 +115,7 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   // Legacy link: the leaks page used to live under /esports/leaks.
   if (head0 === 'esports' && parts[1] === 'leaks') return 'leaks';
   const first = parts[0] as NavSection;
-  if (!VALID_SECTIONS.includes(first)) return 'not-found';
-  // Single-page sections take no extra segments: /about/xyz is a wrong address,
-  // not the about page. Glossary may carry one term slug (/glossary/<term>).
-  const singlePage: NavSection[] = ['home', 'about', 'contact', 'privacy', 'settings', 'news', 'standings', 'leaks'];
-  if (singlePage.includes(first) && parts.length > 1) return 'not-found';
-  if (first === 'glossary' && parts.length > 2) return 'not-found';
-  if (first === 'items' && parts[1] && parts[1] !== 'wild-rift' && parts[1] !== 'lol-pc') return 'not-found';
-  if (first === 'match-detail') return 'not-found';
-  return first;
+  return VALID_SECTIONS.includes(first) ? first : 'not-found';
 }
 
 export function App() {
@@ -199,8 +190,14 @@ export function App() {
   });
   const [navResetNonce, setNavResetNonce] = useState(0);
   const [esportsGame, setEsportsGame] = useState<'all' | 'wild-rift' | 'lol-pc' | 'valorant'>('all');
-  // Arabic only: a saved or cloud-synced 'en' preference is ignored on purpose.
-  const [lang] = useState<Lang>('ar');
+  const [lang, setLang] = useState<Lang>(() => {
+    try {
+      const saved = localStorage.getItem('horus_lang');
+      return saved === 'en' ? 'en' : 'ar';
+    } catch {
+      return 'ar';
+    }
+  });
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = localStorage.getItem('rift_val_theme');
@@ -316,7 +313,9 @@ export function App() {
     }
     const prefs = data.prefs;
     if (prefs && typeof prefs === 'object') {
-      // prefs.lang is ignored: the site is Arabic only.
+      if (prefs.lang === 'ar' || prefs.lang === 'en') {
+        setLang(prefs.lang);
+      }
       if (prefs.theme === 'dark' || prefs.theme === 'light') {
         setTheme(prefs.theme);
       }
@@ -833,7 +832,7 @@ export function App() {
       home: { dAr: 'منصة عربية للرياضات الإلكترونية: أدلة الأبطال والأدوات والبيلدات، وبطولات ومباريات لول ووايلد ريفت وفالورانت، وصنّاع المحتوى.', dEn: 'An Arabic esports hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
       'wild-rift': { dAr: 'أبطال وايلد ريفت ببيلداتهم وأدواتهم وتعاويذهم، مع حيل ونصائح لكل بطل.', dEn: 'Wild Rift champions with their builds, items, runes and tricks.', img: '/hero/wild-rift-card.webp' },
       'lol-pc': { dAr: 'أبطال ليج أوف ليجيندز بالبيلدات والأدوات والمهارات، وقصصهم الكاملة.', dEn: 'League of Legends champions with builds, items, abilities and full lore.', img: '/champs/Ahri.webp' },
-      items: { dAr: 'موسوعة أدوات وايلد ريفت وLoL PC: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/varus-hero.webp' },
+      items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/varus-hero.webp' },
       valorant: { dAr: 'عملاء فالورانت وأسلحتهم، مع دليل لكل عميل ورماياته.', dEn: 'VALORANT agents and weapons with a guide and lineups for every agent.', img: '/hero/zaahen-card.webp' },
       esports: { dAr: 'سجل البطولات العالمية والإقليمية مع الأبطال والنتائج الموثقة لكل نسخة.', dEn: 'Tournament history with documented champions and results for every edition.', img: '/lore/regions/noxus-hero.webp' },
       teams: { dAr: 'دليل الفرق والمنظمات في لول ووايلد ريفت وفالورانت، مع التشكيلات والألقاب.', dEn: 'Teams and organisations across League, Wild Rift and VALORANT with rosters and titles.', img: '/hero/varus-hero.webp' },
@@ -846,7 +845,7 @@ export function App() {
       contact: { dAr: 'تواصل معنا للاقتراحات أو الإبلاغ عن خطأ أو التعاون.', dEn: 'Reach us with a suggestion, a correction or a partnership.', img: '/hero/wild-rift-card.webp' },
       privacy: { dAr: 'سياسة الخصوصية: إيه البيانات اللي بنحفظها وإزاي بنستخدمها.', dEn: 'Privacy policy: what we store and how we use it.', img: '/hero/wild-rift-card.webp' },
       search: { dAr: 'البحث الشامل في الأبطال والأدوات والبطولات وصنّاع المحتوى.', dEn: 'Global search across champions, items, tournaments and creators.', img: '/hero/wild-rift-card.webp' },
-      settings: { dAr: 'الإعدادات والتحكم: المظهر والحساب والإشعارات.', dEn: 'Settings and control panel: theme, account and notifications.', img: '/hero/wild-rift-card.webp' },
+      settings: { dAr: 'الإعدادات والتحكم: المظهر واللغة والحساب والإشعارات.', dEn: 'Settings and control panel: theme, language, account and notifications.', img: '/hero/wild-rift-card.webp' },
       player: { dAr: 'صفحة اللاعب: فريقه وألقابه وتاريخه.', dEn: 'Player page: team, titles and history.', img: '/champs/Ahri.webp' },
       'not-found': { dAr: 'الصفحة اللي بتدور عليها مش موجودة.', dEn: 'The page you asked for does not exist.', img: '/hero/wild-rift-card.webp' },
     };
@@ -961,8 +960,6 @@ export function App() {
       navigateRoute(`/esports/teams/${esportsGame}`);
     } else if (section === 'esports') {
       navigateRoute(`/esports/tournaments/${esportsGame}`);
-    } else if (section === 'streamers') {
-      navigateRoute('/streamers/all');
     } else if (section === 'search') {
       navigateRoute(searchQuery.trim() ? `/search/${encodeURIComponent(searchQuery.trim())}` : '/search');
     } else if (section === 'home') {
@@ -1004,8 +1001,7 @@ export function App() {
       onSubmitSearch={handleSubmitSearch}
       searchSuggestions={searchSuggestions}
       lang={lang}
-      itemsGame={itemsGame}
-      esportsGame={esportsGame}
+      onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
       theme={theme}
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       savedCount={savedIds.length}
@@ -1060,94 +1056,75 @@ export function App() {
             allItems={allItems}
             allAgents={allAgents}
             creators={allCreators}
-            loading={loadingChampions || loadingAgents}
             onSearchChange={setSearchQuery}
             onNavigate={handleSelectSection}
           />
         )}
 
         {activeSection === 'not-found' && (
-          <div className="page-wrap max-w-[760px] py-16 sm:py-24">
-            <div className="page-head" style={{ borderBottom: 'none', paddingBottom: 0 }}>
-              <div className="ed-kicker">{lang === 'ar' ? 'خطأ 404' : 'Error 404'}</div>
-              <div className="flex items-start gap-5">
-                <div className="font-display font-black leading-none select-none" style={{ fontSize: 'clamp(3.5rem, 9vw, 6rem)', color: 'var(--brand-gold)' }} dir="ltr">
-                  404
-                </div>
-                <div className="min-w-0 pt-1">
-                  <h1 className="page-head__title" style={{ marginTop: 0 }}>
-                    {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page not found'}
-                  </h1>
-                  <p className="page-head__deck">
-                    {lang === 'ar'
-                      ? 'هذا العنوان غير مسجل لدينا؛ قد يكون مكتوباً بشكل غير صحيح أو أن الصفحة قد نُقلت. يمكنك العودة إلى الرئيسية أو البحث عن أي بطل أو أداة أو بطولة.'
-                      : 'This address is not on record. It may be mistyped, or the page has moved. Head back home, or search for any champion, item or tournament.'}
-                  </p>
-                </div>
-              </div>
-              <div className="page-head__actions pt-1">
-                <a
-                  href="/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSelectSection('home');
-                  }}
-                  className="btn-volt"
-                >
-                  {lang === 'ar' ? 'العودة إلى الرئيسية' : 'Back to home'}
-                </a>
-                <a
-                  href={`/esports/tournaments/${esportsGame}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSelectSection('esports');
-                  }}
-                  className="btn-outline"
-                >
-                  {lang === 'ar' ? 'تصفح البطولات' : 'Browse tournaments'}
-                </a>
-              </div>
+          <div className="max-w-[720px] mx-auto px-4 py-20 text-center space-y-5">
+            <div className="text-6xl font-display font-black text-[var(--amber-text)]">404</div>
+            <h1 className="font-black">
+              {lang === 'ar' ? 'الصفحة غير موجودة' : 'Page Not Found'}
+            </h1>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {lang === 'ar'
+                ? 'العنوان ده مش موجود عندنا، يا إما اتكتب غلط يا إما الصفحة اتنقلت. تقدر ترجع للرئيسية أو تدوّر على أي بطل أو أداة أو بطولة من البحث.'
+                : 'This address does not exist. Either it was typed wrong or the page has moved. Head back home, or search for any champion, item or tournament.'}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectSection('home');
+                }}
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-extrabold text-sm inline-flex items-center justify-center"
+              >
+                {lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
+              </a>
+              <a
+                href="/esports/tournaments/all"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectSection('esports');
+                }}
+                className="px-6 py-3 min-h-[44px] rounded-full font-extrabold text-sm inline-flex items-center justify-center"
+                style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+              >
+                {lang === 'ar' ? 'تصفح البطولات' : 'Browse Tournaments'}
+              </a>
             </div>
           </div>
         )}
 
         {(activeSection === 'about' || activeSection === 'contact' || activeSection === 'privacy') && (
-          <div className="page-wrap max-w-[820px] py-10 sm:py-14">
-            <div className="page-head">
-              <div>
-                <a
-                  href="/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleSelectSection('home');
-                  }}
-                  className="arrow-link"
-                >
-                  {lang !== 'en' ? '→ العودة إلى الرئيسية' : '← Back to home'}
-                </a>
-                <div className="ed-kicker mt-6">
-                  {activeSection === 'about'
-                    ? lang !== 'en' ? 'عن المنصة' : 'About'
-                    : activeSection === 'contact'
-                      ? lang !== 'en' ? 'تواصل' : 'Contact'
-                      : lang !== 'en' ? 'قانوني' : 'Legal'}
-                </div>
-                <h1 className="page-head__title">
-                  {activeSection === 'about'
+          <div className="max-w-[820px] mx-auto px-4 sm:px-6 py-12 space-y-6">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                handleSelectSection('home');
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold"
+              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
+            >
+              {lang !== 'en' ? '← العودة للرئيسية' : '← Back to Home'}
+            </a>
+            <div className="riot-panel p-6 sm:p-8 space-y-4">
+              <h1 className="font-black">
+                {activeSection === 'about'
+                  ? lang !== 'en'
+                    ? 'عن منصة HORUS GG'
+                    : 'About HORUS GG'
+                  : activeSection === 'contact'
                     ? lang !== 'en'
-                      ? 'عن منصة HORUS GG'
-                      : 'About HORUS GG'
-                    : activeSection === 'contact'
-                      ? lang !== 'en'
-                        ? 'تواصل معنا'
-                        : 'Contact us'
-                      : lang !== 'en'
-                        ? 'سياسة الخصوصية'
-                        : 'Privacy policy'}
-                </h1>
-              </div>
-            </div>
-            <div className="pt-6 sm:pt-8 space-y-4 max-w-[68ch]">
+                      ? 'تواصل معنا'
+                      : 'Contact Us'
+                    : lang !== 'en'
+                      ? 'سياسة الخصوصية'
+                      : 'Privacy Policy'}
+              </h1>
               {activeSection === 'about' && (
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
@@ -1166,7 +1143,7 @@ export function App() {
                     href="https://wa.me/201005130715"
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-volt self-start"
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[var(--amber-text)] text-[#0b0e14] font-extrabold text-sm"
                   >
                     {lang !== 'en' ? 'واتساب: 01005130715' : 'WhatsApp: 01005130715'}
                   </a>
@@ -1176,8 +1153,8 @@ export function App() {
                 <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   <p>
                     {lang !== 'en'
-                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (مثل المظهر والمفضلة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك، ولا نبيع أو نشارك بياناتك لأغراض إعلانية.'
-                      : 'HORUS GG stores your preferences locally in your browser (theme and favorites). If you optionally sign in (with email or Google), we only use your name and email to sync your favorites and settings, and we never sell or share your data for advertising.'}
+                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (مثل اللغة، المظهر، والمفضلة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك، ولا نبيع أو نشارك بياناتك لأغراض إعلانية.'
+                      : 'HORUS GG stores your preferences locally in your browser (language, theme, and favorites). If you optionally sign in (with email or Google), we only use your name and email to sync your favorites and settings, and we never sell or share your data for advertising.'}
                   </p>
                   <p>
                     {lang !== 'en'
@@ -1216,53 +1193,52 @@ export function App() {
         {activeSection === 'items' && (
           <div className="page-wrap py-8 sm:py-10 page-stack">
             {!itemSlug && (
-              <div className="page-head">
-                <div className="page-head__row">
-                  <div>
-                    <div className="ed-kicker">{lang !== 'en' ? 'الموسوعة' : 'Codex'}</div>
-                    <h1 className="page-head__title">
-                      {lang !== 'en' ? 'الأدوات' : 'Items'}
-                    </h1>
-                    <p className="page-head__deck">
-                      {lang !== 'en'
-                        ? 'اختر اللعبة ثم اضغط على أي أداة لفتح صفحتها الخاصة: الخصائص، التأثيرات، أفضل الأبطال، والمكوّنات بالتفصيل.'
-                        : 'Choose a game, then open any item for its dedicated page with stats, passives, best champions and components.'}
-                    </p>
-                  </div>
-                  <div className="page-head__actions">
-                    <div className="flex items-center border" style={{ borderColor: 'var(--border-subtle)', borderRadius: 'var(--r-sm)' }}>
-                      <button
-                        onClick={() => {
-                          setItemsGame('wild-rift');
-                          setItemSlug(undefined);
-                          replaceRoute('/items/wild-rift');
-                        }}
-                        className="px-4 min-h-11 text-xs font-bold cursor-pointer transition-colors"
-                        style={{
-                          backgroundColor: itemsGame === 'wild-rift' ? 'var(--brand-gold)' : 'transparent',
-                          color: itemsGame === 'wild-rift' ? 'var(--on-brand)' : 'var(--text-secondary)',
-                          borderRadius: 'var(--r-sm)',
-                        }}
-                      >
-                        {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
-                      </button>
-                      <button
-                        onClick={() => {
-                          setItemsGame('lol-pc');
-                          setItemSlug(undefined);
-                          replaceRoute('/items/lol-pc');
-                        }}
-                        className="px-4 min-h-11 text-xs font-bold cursor-pointer transition-colors"
-                        style={{
-                          backgroundColor: itemsGame === 'lol-pc' ? 'var(--brand-gold)' : 'transparent',
-                          color: itemsGame === 'lol-pc' ? 'var(--on-brand)' : 'var(--text-secondary)',
-                          borderRadius: 'var(--r-sm)',
-                        }}
-                      >
-                        {lang !== 'en' ? 'LoL PC' : 'LoL PC'}
-                      </button>
-                    </div>
-                  </div>
+              <div
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div>
+                  <h1 className="text-2xl sm:text-3xl font-black">
+                    {lang !== 'en' ? 'الأدوات' : 'Items'}
+                  </h1>
+                  <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en'
+                      ? 'اختر اللعبة واضغط على أي أداة لفتح صفحتها الخاصة ومعرفة خصائصها، بتعمل إيه، تنفع مع مين، ومكوناتها بالتفصيل.'
+                      : 'Choose a game and click any item to open its dedicated page with stats, passives, best champions, and components.'}
+                  </p>
+                </div>
+                <div
+                  className="flex items-center gap-1.5 p-1 rounded-full self-start"
+                  style={{ backgroundColor: 'var(--bg-surface)' }}
+                >
+                  <button
+                    onClick={() => {
+                      setItemsGame('wild-rift');
+                      setItemSlug(undefined);
+                      replaceRoute('/items/wild-rift');
+                    }}
+                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: itemsGame === 'wild-rift' ? (theme === 'light' ? 'var(--game-wr)' : '#0284c7') : 'transparent',
+                      color: itemsGame === 'wild-rift' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
+                    }}
+                  >
+                    Wild Rift
+                  </button>
+                  <button
+                    onClick={() => {
+                      setItemsGame('lol-pc');
+                      setItemSlug(undefined);
+                      replaceRoute('/items/lol-pc');
+                    }}
+                    className="px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: itemsGame === 'lol-pc' ? (theme === 'light' ? 'var(--game-lol)' : '#8c661c') : 'transparent',
+                      color: itemsGame === 'lol-pc' ? (theme === 'light' ? '#ffffff' : '#030406') : 'var(--text-secondary)',
+                    }}
+                  >
+                    LoL PC
+                  </button>
                 </div>
               </div>
             )}
@@ -1306,6 +1282,7 @@ export function App() {
           <SettingsAdminView
             lang={lang}
             theme={theme}
+            onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
             onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             authUser={authUser}
             isAdmin={isAdmin}
@@ -1413,7 +1390,7 @@ export function App() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: toast.color }} />
-                    <span className="text-xs font-extrabold text-white truncate" title={toast.name}>{toast.name}</span>
+                    <span className="text-xs font-extrabold text-white truncate">{toast.name}</span>
                   </div>
                   <div className="text-[11px] font-semibold truncate" style={{ color: toast.color }}>
                     {lang !== 'en' ? `طلع لايف على ${toast.platform}` : `LIVE on ${toast.platform}`}
@@ -1424,7 +1401,7 @@ export function App() {
                 type="button"
                 aria-label={lang !== 'en' ? 'إغلاق الإشعار' : 'Dismiss'}
                 onClick={() => dismissLiveToast(toast.id)}
-                className="p-1.5 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
               >
                 ✕
               </button>
@@ -1460,22 +1437,22 @@ export function App() {
                 {lang !== 'en' ? 'الأقسام الرئيسية' : 'Quick Links'}
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors inline-flex items-center min-h-11">
+                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors">
                   {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
                 </a>
-                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[var(--brand-gold)] transition-colors inline-flex items-center min-h-11">
-                  {lang !== 'en' ? 'LoL PC' : 'LoL PC'}
+                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#cdae6e] transition-colors">
+                  {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
                 </a>
-                <a href={`/items/${itemsGame}`} onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
+                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'الأدوات' : 'Items'}
                 </a>
-                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors inline-flex items-center min-h-11">
+                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors">
                   {lang !== 'en' ? 'فالورانت' : 'VALORANT'}
                 </a>
-                <a href={`/esports/tournaments/${esportsGame}`} onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
+                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'البطولات' : 'Tournaments'}
                 </a>
-                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
+                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
                 </a>
               </div>
@@ -1485,16 +1462,16 @@ export function App() {
                 {lang !== 'en' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
+                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'عن الموقع' : 'About'}
                 </a>
-                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
+                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
                 </a>
-                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors inline-flex items-center min-h-11">
+                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
                   {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy Policy'}
                 </a>
-                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors inline-flex items-center min-h-11">
+                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
                   WhatsApp
                 </a>
               </div>
@@ -1507,7 +1484,7 @@ export function App() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-              className="px-4 py-2 min-h-11 rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
+              className="px-4 py-2 min-h-[38px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
             >
               {lang !== 'en' ? 'ادعم المنصة' : 'Support HORUS GG'}
             </button>

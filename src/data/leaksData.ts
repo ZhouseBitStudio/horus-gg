@@ -19,7 +19,7 @@ export const LEAKS_DATA: LeakItem[] = [
     status: 'CONFIRMED',
     etaAr: 'يناير 2027 (New Dawn)',
     etaEn: 'January 2027 (New Dawn)',
-    titleAr: 'تحديث "League Next / New Dawn" — أكبر تغيير في تاريخ LoL PC',
+    titleAr: 'تحديث "League Next / New Dawn" — أكبر تغيير في تاريخ لول بي سي',
     titleEn: 'League Next / New Dawn — Massive 2027 Overhaul',
     summaryAr:
       'تحديث جذري للعبة (وليس League 2) يشمل إعادة بناء العميل بالكامل، تحديث بصري لخريطة Summoner\'s Rift، نظام رتب Ranked Rush، وتجديد نظام التعاويذ والأدوات.',

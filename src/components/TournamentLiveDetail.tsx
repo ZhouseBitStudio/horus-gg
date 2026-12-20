@@ -35,53 +35,26 @@ function stageHasContent(stage: LiveStage): boolean {
   return stage.sections.some(sectionHasContent);
 }
 
-function scoreLabel(match: LiveMatchRow, lang: Lang): string {
+function scoreLabel(match: LiveMatchRow): string {
   if (match.score1 === null || match.score1 === undefined || match.score2 === null || match.score2 === undefined) {
-    return lang !== 'en' ? 'ضد' : 'vs';
+    return 'vs';
   }
   return `${match.score1} - ${match.score2}`;
 }
 
-const STAGE_AR: Array<[RegExp, string]> = [
-  [/grand final/i, 'النهائي'],
-  [/^finals?$/i, 'النهائي'],
-  [/semi[- ]?finals?/i, 'نصف النهائي'],
-  [/quarter[- ]?finals?/i, 'ربع النهائي'],
-  [/swiss/i, 'المرحلة السويسرية'],
-  [/group/i, 'مرحلة المجموعات'],
-  [/play[- ]?offs?/i, 'الأدوار الإقصائية'],
-  [/play[- ]?ins?/i, 'التصفيات التمهيدية'],
-  [/upper bracket/i, 'المسار العلوي'],
-  [/lower bracket/i, 'المسار السفلي'],
-  [/regular season/i, 'الموسم المنتظم'],
-  [/round (\d+)/i, 'الجولة $1'],
-  [/week (\d+)/i, 'الأسبوع $1'],
-  [/stage (\d+)/i, 'المرحلة $1'],
-  [/group ([a-z])/i, 'المجموعة $1'],
-];
-
-function stageLabel(name: string, lang: Lang): string {
-  if (lang === 'en' || !name) return name;
-  for (const [pattern, replacement] of STAGE_AR) {
-    if (pattern.test(name)) return name.replace(pattern, replacement);
-  }
-  return name;
-}
-
-function MatchRow({ match, gameColor, lang }: { match: LiveMatchRow; gameColor: string; lang: Lang }) {
+function MatchRow({ match, gameColor }: { match: LiveMatchRow; gameColor: string }) {
   const team1Won = match.winnerIndex === 1;
   const team2Won = match.winnerIndex === 2;
   const hasScore = match.score1 !== null && match.score1 !== undefined && match.score2 !== null && match.score2 !== undefined;
   // Each score sits in its own element so it stays beside its own team under RTL:
   // DOM order team1, score1, dash, score2, team2 flips to team1 on the right.
   return (
-    <div className="px-4 py-2 min-h-11 flex items-center gap-2">
+    <div className="px-4 py-2 min-h-[40px] flex items-center gap-2">
       <div className="flex-1 min-w-0 text-end">
         <bdi
           dir="ltr"
           className="text-xs font-semibold break-words inline-block max-w-full leading-tight"
           style={{ color: team1Won ? gameColor : 'var(--text-primary)' }}
-          title={match.team1}
         >
           {match.team1}
         </bdi>
@@ -99,7 +72,7 @@ function MatchRow({ match, gameColor, lang }: { match: LiveMatchRow; gameColor: 
           </div>
         ) : (
           <span className="text-[11px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
-            {scoreLabel(match, lang)}
+            {scoreLabel(match)}
           </span>
         )}
         {match.date && (
@@ -113,7 +86,6 @@ function MatchRow({ match, gameColor, lang }: { match: LiveMatchRow; gameColor: 
           dir="ltr"
           className="text-xs font-semibold break-words inline-block max-w-full leading-tight"
           style={{ color: team2Won ? gameColor : 'var(--text-primary)' }}
-          title={match.team2}
         >
           {match.team2}
         </bdi>
@@ -122,14 +94,9 @@ function MatchRow({ match, gameColor, lang }: { match: LiveMatchRow; gameColor: 
   );
 }
 
-function StandingsRows({ rows, gameColor, lang }: { rows: LiveStandingRow[]; gameColor: string; lang: Lang }) {
+function StandingsRows({ rows, gameColor }: { rows: LiveStandingRow[]; gameColor: string }) {
   return (
     <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-      <div className="px-4 py-1.5 grid grid-cols-[24px_1fr_52px] items-center gap-2 text-[10px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-        <span>#</span>
-        <span>{lang !== 'en' ? 'الفريق' : 'Team'}</span>
-        <span className="text-end">{lang !== 'en' ? 'فوز–خسارة' : 'W–L'}</span>
-      </div>
       {rows.map((row) => (
         <div
           key={`${row.rank}-${row.name}`}
@@ -140,9 +107,9 @@ function StandingsRows({ rows, gameColor, lang }: { rows: LiveStandingRow[]; gam
           </span>
           <span className="flex items-center gap-2 min-w-0">
             {row.logo && (
-              <img src={row.logo} alt="" loading="lazy" decoding="async" className="w-4 h-4 rounded object-contain shrink-0" />
+              <img src={row.logo} alt="" loading="lazy" decoding="async" className="w-4 h-4 rounded object-cover shrink-0" />
             )}
-            <bdi dir="ltr" className="text-xs font-semibold truncate" title={row.name}>
+            <bdi dir="ltr" className="text-xs font-semibold truncate">
               {row.name}
             </bdi>
           </span>
@@ -299,7 +266,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
             href={sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-[11px] inline-flex min-h-11 items-center gap-1 px-2"
+            className="text-[11px] inline-flex items-center gap-1"
             style={{ color: 'var(--text-secondary)' }}
           >
             <span>{lang !== 'en' ? 'المصدر' : 'Source'}</span>
@@ -324,7 +291,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
               {lang !== 'en' ? 'مجموع الجوائز' : 'Prize pool'}
               {!prizeIsLive && <span> ({lang !== 'en' ? 'موثّق' : 'curated'})</span>}
             </div>
-            <div className="text-xs font-black text-[var(--brand-gold)] mt-0.5">
+            <div className="text-xs font-black text-amber-400 mt-0.5">
               <bdi dir="ltr">{prize}</bdi>
             </div>
           </div>
@@ -355,7 +322,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
               <Calendar className="w-3 h-3" />
               <span>{lang !== 'en' ? 'التواريخ' : 'Dates'}</span>
             </div>
-            <div className="text-xs font-black mt-0.5 tabular-nums break-words">
+            <div className="text-xs font-black mt-0.5 tabular-nums whitespace-nowrap">
               <bdi dir="ltr">{dateLabel}</bdi>
             </div>
           </div>
@@ -366,7 +333,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
         <div key={stage.name || 'stage'} className="space-y-2">
           <div className="text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
             <Trophy className="w-3 h-3" />
-            <bdi dir="auto">{stageLabel(stage.name, lang) || '—'}</bdi>
+            <bdi dir="ltr">{stage.name || '—'}</bdi>
           </div>
 
           {stage.sections.filter(sectionHasContent).map((section) => {
@@ -378,7 +345,7 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
                   className="px-4 py-2 text-[11px] font-bold flex items-center justify-between gap-2 border-b"
                   style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
                 >
-                  <bdi dir="auto">{stageLabel(section.name, lang) || '—'}</bdi>
+                  <bdi dir="ltr">{section.name || '—'}</bdi>
                   <span className="tabular-nums">
                     {section.standings.length > 0 && (
                       <>
@@ -393,11 +360,11 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
                     )}
                   </span>
                 </div>
-                {section.standings.length > 0 && <StandingsRows rows={section.standings} gameColor={gameColor} lang={lang} />}
+                {section.standings.length > 0 && <StandingsRows rows={section.standings} gameColor={gameColor} />}
                 {shown.length > 0 && (
                   <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
                     {shown.map((match) => (
-                      <MatchRow key={match.id} match={match} gameColor={gameColor} lang={lang} />
+                      <MatchRow key={match.id} match={match} gameColor={gameColor} />
                     ))}
                   </div>
                 )}
@@ -421,11 +388,11 @@ export const TournamentLiveDetail: React.FC<TournamentLiveDetailProps> = ({
             {detail.teams.map((team) => (
               <span
                 key={team.name}
-                className="inline-flex min-h-11 items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold" title={team.name}
+                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[11px] font-semibold"
                 style={{ backgroundColor: 'var(--bg-muted)' }}
               >
                 {team.logo && (
-                  <img src={team.logo} alt="" loading="lazy" decoding="async" className="w-4 h-4 rounded object-contain" />
+                  <img src={team.logo} alt="" loading="lazy" decoding="async" className="w-4 h-4 rounded object-cover" />
                 )}
                 <bdi dir="ltr">{team.name}</bdi>
               </span>
