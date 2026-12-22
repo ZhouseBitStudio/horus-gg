@@ -23,7 +23,12 @@ export const BrandMark: React.FC<{ brand: BrandMarkName; className?: string }> =
     return <svg {...common}><path fill={color} d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8Z"/><path fill="white" d="m9.6 15.5 6.3-3.5-6.3-3.5z"/></svg>;
   }
   if (brand === 'facebook') {
-    return <svg {...common}><path fill={color} d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg>;
+    return (
+      <svg {...common}>
+        <rect x="1" y="1" width="22" height="22" rx="5" fill={color} />
+        <path fill="white" d="M13.6 22v-8.4h2.8l.4-3.3h-3.2V8.2c0-.95.26-1.6 1.63-1.6h1.74V3.65c-.3-.04-1.33-.13-2.53-.13-2.5 0-4.22 1.53-4.22 4.33v2.45H7.4v3.3h2.82V22h3.38z" />
+      </svg>
+    );
   }
   if (brand === 'lol-pc') {
     return <svg {...common}><image href="/brand/league-of-legends.svg" x="0" y="0" width="24" height="24" preserveAspectRatio="xMidYMid meet" /></svg>;
