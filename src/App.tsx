@@ -1500,9 +1500,6 @@ export function App() {
             <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
               WhatsApp
             </a>
-            <a href="https://www.facebook.com/share/1MVgAHre6S/" target="_blank" rel="noopener noreferrer" className="hover:text-[#1877f2] transition-colors">
-              Facebook
-            </a>
           </nav>
         </div>
         <div
