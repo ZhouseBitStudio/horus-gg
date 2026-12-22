@@ -57,6 +57,11 @@ interface R2ObjectBodyLike {
 
 interface R2BucketLike {
   get: (key: string, options?: { range?: Headers | { offset?: number; length?: number } }) => Promise<R2ObjectBodyLike | null>;
+  put: (
+    key: string,
+    value: string | ArrayBuffer | ArrayBufferView | ReadableStream | Blob,
+    options?: { httpMetadata?: { contentType?: string; cacheControl?: string } }
+  ) => Promise<unknown>;
 }
 
 interface Env {
@@ -3122,7 +3127,7 @@ const CSP_POLICY = [
   "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
   // Official champion ability previews stream from Riot's CDN.
   "media-src 'self' https://audio.sobekgg.com https://lol.dyn.riotcdn.net https://cmsassets.rgpub.io",
-  "connect-src 'self' https://ddragon.leagueoflegends.com https://valorant-api.com https://cloudflareinsights.com https://timlindeijer.github.io https://api.mymemory.translated.net",
+  "connect-src 'self' https://audio.sobekgg.com https://ddragon.leagueoflegends.com https://valorant-api.com https://cloudflareinsights.com https://timlindeijer.github.io https://api.mymemory.translated.net",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -3685,6 +3690,39 @@ export default {
   },
 
   async scheduled(_event: unknown, env: Env): Promise<void> {
+    // 1. Publish static live/bootstrap.json snapshot to R2 every 2 minutes so
+    // visitors read matches, tournaments, championStats & twitchLive straight
+    // from Cloudflare CDN (https://audio.sobekgg.com/live/bootstrap.json) with
+    // ZERO Worker invocations.
+    if (env.LORE_AUDIO?.put) {
+      try {
+        const readJson = async (resPromise: Promise<Response>) => {
+          try {
+            const r = await resPromise;
+            if (!r.ok) return null;
+            return await r.json();
+          } catch {
+            return null;
+          }
+        };
+        const [matches, tournaments, championStats, twitchLive] = await Promise.all([
+          readJson(withEdgeCache('/api/esports-matches', 90, () => handleEsportsMatches(env))),
+          readJson(withEdgeCache('/api/esports-tournaments', 180, () => handleEsportsTournaments(env))),
+          readJson(withEdgeCache('/api/champion-stats', 3600, () => handleChampionStats())),
+          readJson(withEdgeCache('/api/twitch-live', 90, () => handleTwitchLive(new URL('https://sobekgg.com/api/twitch-live'), env))),
+        ]);
+        const payload = JSON.stringify({ ok: true, ts: Date.now(), matches, tournaments, championStats, twitchLive });
+        await env.LORE_AUDIO.put('live/bootstrap.json', payload, {
+          httpMetadata: {
+            contentType: 'application/json; charset=utf-8',
+            cacheControl: 'public, max-age=60, s-maxage=90',
+          },
+        });
+      } catch (err) {
+        console.warn('R2 live/bootstrap.json snapshot failed:', err);
+      }
+    }
+
     if (!env.PUSH_SUBS || !env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_JWK) return;
     const listed = await env.PUSH_SUBS.list({ prefix: 'sub:' });
     if (listed.keys.length === 0) return;

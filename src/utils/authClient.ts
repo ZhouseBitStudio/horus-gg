@@ -37,27 +37,55 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   return data;
 }
 
-export async function fetchAuthMe(): Promise<AuthResponse> {
-  // Cache /api/auth/me for 5 minutes per tab so anonymous visitors reloading
-  // pages don't hit the Worker on every navigation. Cleared on login/logout.
-  const cached = await cachedJsonFetch<AuthResponse>('/api/auth/me', 5 * 60 * 1000, { timeoutMs: 4000 });
-  return cached || { ok: false, user: null };
-}
+const AUTH_HINT_KEY = 'sobek_auth_hint';
 
-function clearAuthCache(): void {
+function setAuthHint(signedIn: boolean): void {
   try {
+    if (signedIn) {
+      localStorage.setItem(AUTH_HINT_KEY, '1');
+    } else {
+      localStorage.removeItem(AUTH_HINT_KEY);
+    }
     sessionStorage.removeItem('sobek_cf_v1:/api/auth/me');
   } catch {
     // ignore
   }
 }
 
+export async function fetchAuthMe(): Promise<AuthResponse> {
+  // Skip calling /api/auth/me completely for anonymous visitors (99% of traffic)
+  // unless they have signed in before or are returning from Google OAuth.
+  let shouldCheck = false;
+  try {
+    const hasHint = localStorage.getItem(AUTH_HINT_KEY) === '1';
+    const isOAuthReturn =
+      typeof window !== 'undefined' &&
+      /(?:[?&])(auth|code|login)=/i.test(window.location.search || '');
+    shouldCheck = hasHint || isOAuthReturn;
+  } catch {
+    shouldCheck = true;
+  }
+  if (!shouldCheck) {
+    return { ok: true, user: null };
+  }
+
+  const cached = await cachedJsonFetch<AuthResponse>('/api/auth/me', 5 * 60 * 1000, { timeoutMs: 4000 });
+  if (cached?.user) {
+    setAuthHint(true);
+  } else if (cached && cached.ok && !cached.user) {
+    setAuthHint(false);
+  }
+  return cached || { ok: false, user: null };
+}
+
 export async function loginAccount(email: string, password: string): Promise<AuthResponse> {
-  clearAuthCache();
-  return requestJson<AuthResponse>('/api/auth/login', {
+  setAuthHint(false);
+  const res = await requestJson<AuthResponse>('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   });
+  if (res.ok && res.user) setAuthHint(true);
+  return res;
 }
 
 export async function registerAccount(
@@ -66,15 +94,17 @@ export async function registerAccount(
   password: string,
   seedData?: Partial<UserCloudData>
 ): Promise<AuthResponse> {
-  clearAuthCache();
-  return requestJson<AuthResponse>('/api/auth/register', {
+  setAuthHint(false);
+  const res = await requestJson<AuthResponse>('/api/auth/register', {
     method: 'POST',
     body: JSON.stringify({ email, username, password, seedData }),
   });
+  if (res.ok && res.user) setAuthHint(true);
+  return res;
 }
 
 export async function logoutAccount(): Promise<{ ok: boolean }> {
-  clearAuthCache();
+  setAuthHint(false);
   try {
     return await requestJson<{ ok: boolean }>('/api/auth/logout', {
       method: 'POST',

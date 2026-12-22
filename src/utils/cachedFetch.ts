@@ -1,8 +1,11 @@
 /**
- * Shared in-memory + sessionStorage JSON fetch cache with in-flight deduplication.
- * Also exposes loadSiteBootstrap(), which fetches /api/bootstrap ONCE (matches,
- * tournaments, championStats, twitchLive) with a crisp 90s TTL so live matches
- * and live streamers stay fresh while cutting 4 Worker API requests down to 1.
+ * Shared in-memory + sessionStorage JSON fetch cache with in-flight deduplication
+ * and visibility-aware fetching (skips background network refreshes when the tab
+ * is hidden and we already have a cached snapshot).
+ *
+ * loadSiteBootstrap() reads the static CDN snapshot on R2 first
+ * (https://audio.sobekgg.com/live/bootstrap.json -> ZERO Worker invocations!)
+ * and silently falls back to /api/bootstrap if unavailable.
  */
 
 interface CacheEntry<T> {
@@ -32,8 +35,37 @@ export interface SiteBootstrapPayload {
   } | null;
 }
 
+const R2_BOOTSTRAP_URL = 'https://audio.sobekgg.com/live/bootstrap.json';
 const memCache = new Map<string, CacheEntry<unknown>>();
 const inFlight = new Map<string, Promise<unknown>>();
+
+function readStored<T>(key: string): CacheEntry<T> | null {
+  const mem = memCache.get(key);
+  if (mem) return mem as CacheEntry<T>;
+  try {
+    const raw = sessionStorage.getItem(`sobek_cf_v1:${key}`);
+    if (raw) {
+      const parsed = JSON.parse(raw) as CacheEntry<T>;
+      if (parsed && typeof parsed.ts === 'number') {
+        memCache.set(key, parsed);
+        return parsed;
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+function writeStored<T>(key: string, data: T): void {
+  const entry: CacheEntry<T> = { ts: Date.now(), data };
+  memCache.set(key, entry);
+  try {
+    sessionStorage.setItem(`sobek_cf_v1:${key}`, JSON.stringify(entry));
+  } catch {
+    // quota or private mode
+  }
+}
 
 export async function cachedJsonFetch<T>(
   url: string,
@@ -41,28 +73,18 @@ export async function cachedJsonFetch<T>(
   options?: { timeoutMs?: number }
 ): Promise<T | null> {
   const now = Date.now();
+  const cached = readStored<T>(url);
 
-  // 1. Check fast in-memory cache
-  const mem = memCache.get(url);
-  if (mem && now - mem.ts < ttlMs) {
-    return mem.data as T;
+  // Return fresh cache immediately
+  if (cached && now - cached.ts < ttlMs) {
+    return cached.data;
   }
 
-  // 2. Check sessionStorage (survives full reloads within the same tab)
-  try {
-    const raw = sessionStorage.getItem(`sobek_cf_v1:${url}`);
-    if (raw) {
-      const parsed = JSON.parse(raw) as CacheEntry<T>;
-      if (parsed && typeof parsed.ts === 'number' && now - parsed.ts < ttlMs) {
-        memCache.set(url, parsed);
-        return parsed.data;
-      }
-    }
-  } catch {
-    // ignore storage errors
+  // Visibility-aware: never burn requests refreshing in a hidden background tab
+  if (cached && typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+    return cached.data;
   }
 
-  // 3. Coalesce concurrent requests for the same URL
   const existing = inFlight.get(url);
   if (existing) {
     return existing as Promise<T | null>;
@@ -80,13 +102,7 @@ export async function cachedJsonFetch<T>(
         return null;
       }
       const data = (await res.json()) as T;
-      const entry: CacheEntry<T> = { ts: Date.now(), data };
-      memCache.set(url, entry);
-      try {
-        sessionStorage.setItem(`sobek_cf_v1:${url}`, JSON.stringify(entry));
-      } catch {
-        // quota or private mode
-      }
+      writeStored(url, data);
       return data;
     } catch {
       return null;
@@ -99,9 +115,50 @@ export async function cachedJsonFetch<T>(
   return task;
 }
 
-/** Single organized Worker call returning matches + tournaments + stats + live streamers (90s TTL). */
+/**
+ * Single organized bootstrap snapshot:
+ * 1) Tries R2 CDN static JSON (0 Worker requests!)
+ * 2) Falls back to /api/bootstrap (90s edge cache) if R2 snapshot is missing/unreachable
+ */
 export async function loadSiteBootstrap(): Promise<SiteBootstrapPayload | null> {
-  return cachedJsonFetch<SiteBootstrapPayload>('/api/bootstrap', 90 * 1000, { timeoutMs: 6000 });
+  const cacheKey = 'site_bootstrap_v1';
+  const now = Date.now();
+  const cached = readStored<SiteBootstrapPayload>(cacheKey);
+  if (cached && now - cached.ts < 90 * 1000) {
+    return cached.data;
+  }
+  if (cached && typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+    return cached.data;
+  }
+  const existing = inFlight.get(cacheKey);
+  if (existing) {
+    return existing as Promise<SiteBootstrapPayload | null>;
+  }
+
+  const task = (async (): Promise<SiteBootstrapPayload | null> => {
+    // Try R2 CDN first (0 Worker invocations!)
+    const fromR2 = await cachedJsonFetch<SiteBootstrapPayload>(R2_BOOTSTRAP_URL, 90 * 1000, {
+      timeoutMs: 3500,
+    });
+    if (fromR2 && fromR2.ok) {
+      writeStored(cacheKey, fromR2);
+      return fromR2;
+    }
+    // Silent fallback to Worker endpoint
+    const fromApi = await cachedJsonFetch<SiteBootstrapPayload>('/api/bootstrap', 90 * 1000, {
+      timeoutMs: 6000,
+    });
+    if (fromApi && fromApi.ok) {
+      writeStored(cacheKey, fromApi);
+      return fromApi;
+    }
+    return cached?.data ?? null;
+  })().finally(() => {
+    inFlight.delete(cacheKey);
+  });
+
+  inFlight.set(cacheKey, task);
+  return task;
 }
 
 export async function fetchBootstrapSlice<T>(
