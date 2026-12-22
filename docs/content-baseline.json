@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "3ee8b272b75b1cf852345d45f4c15b0ccaa070b4",
+  "generatedFromCommit": "c7b67c6f5debdd51d5f4b58a32344e84e827dc8b",
   "counts": {
     "dataFiles": 44,
     "tournaments": 73,
@@ -1460,7 +1460,7 @@
     "public/runes/waterwalking.png": "c3d4d56136a22fc51b42c906f90fe3cffd44468fd12013d26dfc72124426b6a8",
     "public/runes/zombie-ward.avif": "e58fffb60b08172b2e2b6ad679e49fd130f1193f00a7285bedd1098ec24ba3e0",
     "public/sitemap.xml": "8f29efae5b727e5a9d9837f8855c9a948672493f55a465ec6a1cd919c7e6321e",
-    "public/sw.js": "f55f35fbca13b24d0420c344d6576a2a591af887e8433cf45ef0e25a09eba110",
+    "public/sw.js": "05225006fae2cb9a9308667bec6c3fa4541202db2a75b5a9e53b9a0e56aad2f5",
     "public/teams/anubis-gaming.png": "b158af77b50174e066f4090f1184e9615a2e45166f7fb7a46a23022625d746c1",
     "public/teams/anubis-gaming.webp": "1b094ae09c99918a7a5f00997b49faf0096c57a3b0dc512848c68c3d4c7cf33b",
     "public/teams/baam-esports.png": "779c569d96e962e4af16a992c7865dd7f4dea9162329d2cfaa1da5663ccf388b",

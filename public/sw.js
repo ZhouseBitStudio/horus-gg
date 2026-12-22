@@ -48,18 +48,17 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const rawUrl = (event.notification.data && event.notification.data.url) || '/streamers/all';
-  const safePath = typeof rawUrl === 'string' && rawUrl.startsWith('/') ? rawUrl : '/streamers/all';
+  const rawUrl = event.notification.data && event.notification.data.url;
+  if (typeof rawUrl !== 'string' || !rawUrl.startsWith('/')) return;
 
   event.waitUntil(
     (async () => {
-      // Never dump the user onto a 404 page when tapping a notification.
-      let targetUrl = safePath;
+      // If the target page doesn't exist (404 / error), do nothing — don't navigate anywhere.
       try {
-        const probe = await fetch(safePath, { method: 'HEAD', cache: 'no-store' });
-        if (!probe.ok) targetUrl = '/streamers/all';
+        const probe = await fetch(rawUrl, { method: 'HEAD', cache: 'no-store' });
+        if (!probe.ok) return;
       } catch {
-        targetUrl = '/streamers/all';
+        return;
       }
 
       const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
@@ -67,13 +66,13 @@ self.addEventListener('notificationclick', (event) => {
         if ('focus' in client) {
           client.focus();
           if ('navigate' in client) {
-            return client.navigate(targetUrl);
+            return client.navigate(rawUrl);
           }
           return client;
         }
       }
       if (self.clients.openWindow) {
-        return self.clients.openWindow(targetUrl);
+        return self.clients.openWindow(rawUrl);
       }
     })()
   );
