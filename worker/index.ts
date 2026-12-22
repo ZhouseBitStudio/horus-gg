@@ -3556,7 +3556,7 @@ export default {
           status: 200,
           headers: { 'Content-Type': 'application/xml; charset=utf-8' },
         }),
-        { cacheControl: 'public, max-age=3600' }
+        { cacheControl: 'public, max-age=21600, s-maxage=86400' }
       );
     }
 

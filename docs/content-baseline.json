@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "8fe051a27b41439286689c54b78fdc368fba0d74",
+  "generatedFromCommit": "55f8eb23967f2f9f5b23eeb562cbea46128349cc",
   "counts": {
     "dataFiles": 44,
     "tournaments": 73,
@@ -24,7 +24,7 @@
     "curatedValorantTeamRosters": 23,
     "curatedTeamCrests": 29,
     "smokeRoutes": 32,
-    "publicFiles": 1560,
+    "publicFiles": 1561,
     "publicImages": 872,
     "dataExternalLinks": 1472
   },
@@ -163,6 +163,7 @@
   },
   "publicFiles": {
     "public/.well-known/security.txt": "32f730097ef70f1acfbfd5c5b0110b532c3cdb22a1158265bb6696f576f9f572",
+    "public/_headers": "cf3ae42709db72e95b52eac49c2e6133293e3ee47cc3f4a09de6e7214bb3bc9e",
     "public/ads.txt": "e7ba2a246b816cb931324c5cf87895aca10687e0ef8606caa63c48a363cbbf07",
     "public/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c-wide.webp": "20e52f384f88da67329707503f8fe6d2a12062a11a60f70c09e2c4e4b7750ac1",
     "public/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c.webp": "2ee2c868329008c602d4fc41960960f7597e510eda14ecb6686a952928384635",
