@@ -1944,7 +1944,7 @@ function checkCoachRateLimit(ip: string): boolean {
     COACH_RATE_BUCKETS.set(ip, { count: 1, resetAt: now + 60_000 });
     return true;
   }
-  if (bucket.count >= 20) return false;
+  if (bucket.count >= 10) return false;
   bucket.count += 1;
   return true;
 }
