@@ -1138,7 +1138,7 @@ export function App() {
                       SOBEK GG was created under Riot Games&apos; &ldquo;Legal Jibber Jabber&rdquo; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
                     </p>
                     <p>
-                      SOBEK GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+                      SOBEK GG isn&apos;t endorsed by Riot Games. All game assets and trademarks belong to Riot Games, Inc.
                     </p>
                   </div>
                 </div>
@@ -1474,17 +1474,6 @@ export function App() {
             <span dir="ltr" className="font-display font-black text-xs tracking-wider" style={{ color: 'var(--text-primary)' }}>
               SOBEK <span className="text-[var(--amber-text)]">GG</span>
             </span>
-            <span
-              dir="ltr"
-              className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider leading-none border"
-              style={{
-                color: 'var(--brand-gold)',
-                borderColor: 'rgba(205,174,110,0.45)',
-                backgroundColor: 'rgba(205,174,110,0.12)',
-              }}
-            >
-              BETA
-            </span>
             <span className="opacity-50">© 2026</span>
           </div>
           <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
@@ -1507,7 +1496,7 @@ export function App() {
           style={{ color: 'var(--text-secondary)' }}
           dir="ltr"
         >
-          SOBEK GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+          SOBEK GG isn&apos;t endorsed by Riot Games. All game assets and trademarks belong to Riot Games, Inc.
         </div>
       </footer>
     </AppShell>
