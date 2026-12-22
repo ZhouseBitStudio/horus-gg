@@ -1056,12 +1056,12 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     ]
   },
   {
-    "id": "tear-of-the-goddess",
-    "name": "Tear of the Goddess",
+    "id": "tear-of-the-great spirit",
+    "name": "Tear of the great spirit",
     "category": "basic",
     "tier": "basic",
     "gold": 400,
-    "iconUrl": "/wr-items/tear-of-the-goddess.png",
+    "iconUrl": "/wr-items/tear-of-the-great spirit.png",
     "stats": [
       "+200 Mana"
     ],
@@ -1809,7 +1809,7 @@ export const WILD_RIFT_PART1: WildRiftCatalogItem[] = [
     "shortDescription": "AP and mana scaling",
     "bestFor": "Mana-intensive scaling mages with frequent casts and a need for Seraph's defensive shield.",
     "from": [
-      "tear-of-the-goddess",
+      "tear-of-the-great spirit",
       "lost-chapter",
       "fiendish-codex"
     ],

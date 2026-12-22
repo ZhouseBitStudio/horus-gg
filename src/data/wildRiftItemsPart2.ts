@@ -249,12 +249,12 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
       "+500 Mana",
       "+15 Ability Haste"
     ],
-    "passive": "Awe: Gain Attack Damage equal to 2% maximum Mana and refund 15% of Mana spent. • Mana Charge: Basic attacks and Mana expenditure grant 14 maximum Mana, up to 700. This can trigger 3 times per 10 seconds. At full stacks, transform into Muramana. • Limited to one Tear of the Goddess item.",
+    "passive": "Awe: Gain Attack Damage equal to 2% maximum Mana and refund 15% of Mana spent. • Mana Charge: Basic attacks and Mana expenditure grant 14 maximum Mana, up to 700. This can trigger 3 times per 10 seconds. At full stacks, transform into Muramana. • Limited to one Tear of the great spirit item.",
     "shortDescription": "AD and mana scaling",
     "bestFor": "Mana-hungry poke marksmen and physical ability casters with frequent attacks or spells.",
     "from": [
       "caulfields-warhammer",
-      "tear-of-the-goddess",
+      "tear-of-the-great spirit",
       "long-sword"
     ],
     "into": [
@@ -736,11 +736,11 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
       "+500 Mana",
       "+15 Ability Haste"
     ],
-    "passive": "Awe: Gain bonus Health equal to 15% maximum Mana and refund 15% of Mana spent. • Mana Charge: Basic attacks, spending Mana, or taking damage from champions, structures, or epic monsters grants 14 maximum Mana, up to 700. Triggers at most 3 times per 10 seconds. At full stacks, transform into Fimbulwinter. • Limited to one Tear of the Goddess item.",
+    "passive": "Awe: Gain bonus Health equal to 15% maximum Mana and refund 15% of Mana spent. • Mana Charge: Basic attacks, spending Mana, or taking damage from champions, structures, or epic monsters grants 14 maximum Mana, up to 700. Triggers at most 3 times per 10 seconds. At full stacks, transform into Fimbulwinter. • Limited to one Tear of the great spirit item.",
     "shortDescription": "Tank and mana scaling",
     "bestFor": "Mana-hungry tanks and control frontliners that frequently cast, attack, or absorb champion damage.",
     "from": [
-      "tear-of-the-goddess",
+      "tear-of-the-great spirit",
       "kindlegem",
       "giants-belt"
     ],
@@ -1845,11 +1845,11 @@ export const WILD_RIFT_PART2: WildRiftCatalogItem[] = [
       "+50% Base Mana Regeneration",
       "+6% Heal and Shield Power"
     ],
-    "passive": "Harmony: Gain Heal and Shield Power equal to 0.25% maximum Mana and refund 25% of Mana spent. • Mana Charge: Spending Mana grants 14 maximum Mana, up to 700, with up to 2 triggers per 10 seconds. At full stacks, transform into Diadem of Songs. • Limited to one Tear of the Goddess item.",
+    "passive": "Harmony: Gain Heal and Shield Power equal to 0.25% maximum Mana and refund 25% of Mana spent. • Mana Charge: Spending Mana grants 14 maximum Mana, up to 700, with up to 2 triggers per 10 seconds. At full stacks, transform into Diadem of Songs. • Limited to one Tear of the great spirit item.",
     "shortDescription": "Mana-stacking heal and shield power",
     "bestFor": "Mana-intensive enchanters who heal or shield allies and can stack Tear early.",
     "from": [
-      "tear-of-the-goddess",
+      "tear-of-the-great spirit",
       "forbidden-idol",
       "ruby-crystal"
     ],

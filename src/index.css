@@ -272,7 +272,7 @@ h3, h4 {
 @media (max-width: 639px) {
   [data-horus-drag-row] button,
   [data-horus-drag-row] a[href] {
-    min-height: 40px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
   }
@@ -339,11 +339,11 @@ h3, h4 {
 @keyframes horusEyePulse {
   0%, 100% {
     transform: scale(1);
-    filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.45));
+    filter: drop-shadow(0 0 3px rgba(205, 174, 110, 0.45));
   }
   50% {
     transform: scale(1.08);
-    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+    filter: drop-shadow(0 0 8px rgba(205, 174, 110, 0.85));
   }
 }
 
@@ -789,3 +789,75 @@ main img {
 .keep-round .rounded-xl.border:not([role="dialog"]),
 .keep-round .rounded-lg.border:not([role="dialog"]) { border-radius: 10px !important; }
 .keep-round .rounded-2xl.border:not([role="dialog"]) { border-radius: 14px !important; }
+
+
+/* ---- Audit fixes: bidi isolation, tab-strip fade, safe areas ---- */
+/* Tier / percent / cooldown / price values must never flip inside RTL text. */
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.bidi-isolate { unicode-bidi: isolate; }
+
+/* Horizontal tab/filter strips fade at the edge that still has content,
+   so a cut-off tab reads as scrollable instead of broken. The fade sits on
+   the physical side where content is hidden (start = right in RTL). */
+[data-horus-drag-row] {
+  scroll-padding-inline: 12px;
+  scrollbar-width: none;
+}
+/* LTR: start is the left edge, end is the right edge. RTL flips both. */
+[data-horus-drag-row]:dir(ltr)[data-can-scroll-start='true'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px);
+}
+[data-horus-drag-row]:dir(ltr)[data-can-scroll-end='true'] {
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px);
+  mask-image: linear-gradient(to left, transparent 0, #000 28px);
+}
+:dir(rtl) [data-horus-drag-row]:dir(ltr)[data-can-scroll-start='true'] {
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px);
+  mask-image: linear-gradient(to left, transparent 0, #000 28px);
+}
+:dir(rtl) [data-horus-drag-row]:dir(ltr)[data-can-scroll-end='true'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px);
+}
+[data-horus-drag-row][data-can-scroll-start='true'][data-can-scroll-end='true'] {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* Bottom padding that clears the floating AI button, the mobile bottom nav
+   and the device safe area, so story/audio controls are never covered. */
+.safe-bottom-pad {
+  padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .safe-bottom-pad { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Hero text over champion art stays readable on bright splashes. */
+.hero-readable { text-shadow: 0 1px 10px rgba(3, 6, 12, 0.9), 0 1px 3px rgba(3, 6, 12, 0.95); }
+
+/* Coach links: isolated LTR, wrap at path separators instead of slicing the
+   domain mid-word across lines. */
+.coach-link {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@keyframes coachThinkingDot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+.coach-thinking-dot { animation: coachThinkingDot 1.1s ease-in-out infinite; }
+.coach-thinking-dot:nth-child(2) { animation-delay: 0.15s; }
+.coach-thinking-dot:nth-child(3) { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .coach-thinking-dot { animation: none; opacity: 0.8; }
+  [data-horus-drag-row] { scroll-behavior: auto; }
+}

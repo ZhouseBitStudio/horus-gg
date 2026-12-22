@@ -30,13 +30,13 @@ export function getBrowserUnlockGuide(lang: 'ar' | 'en'): {
         lang !== 'en'
           ? [
               'اضغط زر المشاركة (Share) تحت ثم اختار "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).',
-              'افتح HORUS GG من الأيقونة اللي ظهرت على الشاشة الرئيسية.',
-              'لو مرفوض قبل كده: افتح إعدادات الآيفون -> الإشعارات -> HORUS GG -> السماح بالإشعارات.',
+              'افتح SOBEK GG من الأيقونة اللي ظهرت على الشاشة الرئيسية.',
+              'لو مرفوض قبل كده: افتح إعدادات الآيفون -> الإشعارات -> SOBEK GG -> السماح بالإشعارات.',
             ]
           : [
               'Tap Share -> Add to Home Screen.',
-              'Open HORUS GG from the Home Screen icon.',
-              'If blocked: iPhone Settings -> Notifications -> HORUS GG -> Allow.',
+              'Open SOBEK GG from the Home Screen icon.',
+              'If blocked: iPhone Settings -> Notifications -> SOBEK GG -> Allow.',
             ],
     };
   }
@@ -191,7 +191,7 @@ export async function subscribeToFavoriteLivePush(favorites: string[]): Promise<
         ? 'على الآيفون لازم تدوس مشاركة (Share) ثم "إضافة إلى الشاشة الرئيسية" (Add to Home Screen) وتفتح الموقع منها عشان الإشعارات تشتغل.'
         : 'المتصفح ده أو الوضع الخفي (Incognito) مش بيدعم إشعارات الخلفية.',
       messageEn: isIos
-        ? 'On iPhone, tap Share -> Add to Home Screen and open HORUS GG from there to enable push notifications.'
+        ? 'On iPhone, tap Share -> Add to Home Screen and open SOBEK GG from there to enable push notifications.'
         : 'This browser or Incognito mode does not support Web Push notifications.',
     };
   }

@@ -344,7 +344,7 @@ export const WR_ITEM_AR_NAMES: Record<string, string> = {
   'dead-mans-plate': 'درع الرجل الميت',
   'deaths-dance': 'رقصة الموت (Death\'s Dance)',
   'diadem-of-songs': 'إكليل الأغاني',
-  'divine-sunderer': 'المقسم الإلهي (Divine Sunderer)',
+  'divine-sunderer': 'المقسّم (Divine Sunderer)',
   'dusk-and-dawn': 'الغسق والفجر (Dusk and Dawn)',
   'duskblade-of-draktharr': 'نصل الغسق (Duskblade)',
   'echoes-of-helia': 'أصداء هيليا',
@@ -460,15 +460,6 @@ for (const wrItem of WILD_RIFT_ALL_ITEMS) {
   }
 }
 
-const WR_BOOT_UPGRADE_MAP: Record<string, { id: string; name: string; nameAr: string }> = {
-  'boots-of-mana': { id: 'spellslingers-shoes', name: "Spellslinger's Shoes", nameAr: WR_ITEM_AR_NAMES['spellslingers-shoes'] },
-  'ionian-boots-of-lucidity': { id: 'crimson-lucidity', name: 'Crimson Lucidity', nameAr: WR_ITEM_AR_NAMES['crimson-lucidity'] },
-  'berserkers-greaves': { id: 'gunmetal-greaves', name: 'Gunmetal Greaves', nameAr: WR_ITEM_AR_NAMES['gunmetal-greaves'] },
-  'plated-steelcaps': { id: 'armored-advance', name: 'Armored Advance', nameAr: WR_ITEM_AR_NAMES['armored-advance'] },
-  'mercurys-treads': { id: 'chainlaced-crushers', name: 'Chainlaced Crushers', nameAr: WR_ITEM_AR_NAMES['chainlaced-crushers'] },
-  'gluttonous-greaves': { id: 'immortal-treads', name: 'Immortal Treads', nameAr: WR_ITEM_AR_NAMES['immortal-treads'] },
-  'boots-of-dynamism': { id: 'armorcrusher-boots', name: 'Armorcrusher Boots', nameAr: WR_ITEM_AR_NAMES['armorcrusher-boots'] },
-};
 
 function buildWrArchetypePreset(
   mode: 'offensive' | 'defensive',
@@ -503,7 +494,7 @@ function buildWrArchetypePreset(
     ? [
         { id: 'infinity-edge', name: 'Infinity Edge' },
         { id: 'the-collector', name: 'The Collector' },
-        { id: 'yun-tal-wildarrows', name: 'Yun Tal Wildarrows' },
+        { id: 'rapid-firecannon', name: 'Rapid Firecannon' },
         { id: 'lord-dominiks-regard', name: "Lord Dominik's Regard" },
         { id: 'rapid-firecannon', name: 'Rapid Firecannon' },
       ]
@@ -512,7 +503,7 @@ function buildWrArchetypePreset(
         { id: 'youmuus-ghostblade', name: "Youmuu's Ghostblade" },
         { id: 'the-collector', name: 'The Collector' },
         { id: 'seryldas-grudge', name: "Serylda's Grudge" },
-        { id: 'duskblade-of-draktharr', name: 'Duskblade of Draktharr' },
+        { id: 'serpents-fang', name: "Serpent's Fang" },
         { id: 'eclipse', name: 'Eclipse' },
       ]
     : isTank
@@ -589,11 +580,8 @@ function buildWrArchetypePreset(
       ? { id: 'mercurys-treads', name: "Mercury's Treads", nameAr: WR_ITEM_AR_NAMES['mercurys-treads'] }
       : { id: 'plated-steelcaps', name: 'Plated Steelcaps', nameAr: WR_ITEM_AR_NAMES['plated-steelcaps'] };
 
-  const bootEnchant = WR_BOOT_UPGRADE_MAP[boot.id] || {
-    id: 'spellslingers-shoes',
-    name: "Spellslinger's Shoes",
-    nameAr: WR_ITEM_AR_NAMES['spellslingers-shoes'],
-  };
+  // No bootEnchant: the old map pointed at LoL PC tier-3 boots, which do not
+  // exist in Wild Rift. Omit until a real WR enchant is captured per build.
 
   const baseRunes = [...(live.runes || [])];
   if (mode === 'defensive' && baseRunes.length >= 4) {
@@ -621,7 +609,6 @@ function buildWrArchetypePreset(
     })),
     spells: live.spells,
     boots: boot,
-    bootEnchant,
   };
 }
 
@@ -638,14 +625,7 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
       })
       .slice(0, 5);
 
-    const mappedUpgrade = (live.boots?.id && WR_BOOT_UPGRADE_MAP[live.boots.id]) || undefined;
-    const primaryEnchant = live.bootEnchant
-      ? {
-          id: live.bootEnchant.id,
-          name: live.bootEnchant.name,
-          nameAr: live.bootEnchant.nameAr || WR_ITEM_AR_NAMES[live.bootEnchant.id] || live.bootEnchant.name,
-        }
-      : mappedUpgrade || { id: 'spellslingers-shoes', name: "Spellslinger's Shoes", nameAr: WR_ITEM_AR_NAMES['spellslingers-shoes'] };
+    // bootEnchant intentionally omitted (see honesty pass in championLiveData).
 
     const primaryPreset: MultiBuildPreset = {
       id: `wr-${id.toLowerCase()}-live`,
@@ -668,7 +648,6 @@ export function getWildRiftBuildsList(tags: string[], champId = ''): MultiBuildP
       boots: live.boots
         ? { id: live.boots.id, name: live.boots.name, nameAr: WR_ITEM_AR_NAMES[live.boots.id] || live.boots.name }
         : undefined,
-      bootEnchant: primaryEnchant,
     };
 
     return [

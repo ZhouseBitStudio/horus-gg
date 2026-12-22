@@ -1,5 +1,6 @@
 import { getChampionLoreProfile } from '../data/championLoreData';
-import { WR_CHAMPION_STATS } from '../data/championStatsData';
+import { WR_CHAMPION_STATS, getChampionMatchups } from '../data/championStatsData';
+import { LOL_CHAMPION_DATA, WR_CHAMPION_DATA } from '../data/championLiveData';
 import { CURATED_CHAMPION_TRICKS, findCuratedChampionTrick } from '../data/championTricksData';
 import { EXTRA_CHAMPION_TRICKS } from '../data/championTricksExtra';
 import { EXTRA_CHAMPION_TRICKS_2 } from '../data/championTricksExtra2';
@@ -8,7 +9,7 @@ import { GLOSSARY } from '../data/glossary';
 import { ITEM_PRO_TIPS } from '../data/itemProTips';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PRO_TRICKS } from '../data/buildsData';
-import { PATCH_TIMELINE, getChampionBuildsList } from '../data/patchHistoryData';
+import { PATCH_TIMELINE, VALORANT_HISTORY_META, getChampionBuildsList, isChampionInWildRift } from '../data/patchHistoryData';
 import { RUNE_AR_NAMES, RUNE_DESCRIPTIONS, isCurrentLolRune } from '../data/runeIcons';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
@@ -266,7 +267,7 @@ export function buildLiveCreatorsSummary(
     if (!hasStreamPlatform && !matchedIds.has(c.id)) continue;
 
     const g = c.games[0] || 'lol-pc';
-    const page = `/streamers/${g}/${c.id}`;
+    const page = `https://sobekgg.com/streamers/${g}/${c.id}`;
     const liveParts: string[] = [];
     if (twInfo) liveParts.push(`Twitch (${twInfo.viewerCount || 0} viewers)`);
     if (kickInfo) liveParts.push(`Kick (${kickInfo.viewerCount || 0} viewers)`);
@@ -289,18 +290,18 @@ export function buildLiveCreatorsSummary(
   const lines: string[] = [];
   lines.push(
     liveList.length > 0
-      ? `[HORUS GG LIVE STREAMERS NOW (${liveList.length})]: ${liveList.join(' | ')}`
-      : '[HORUS GG LIVE STREAMERS NOW (0)]: لا يوجد أي صانع محتوى طالع لايف حالياً على Twitch أو Kick أو YouTube.'
+      ? `[SOBEK GG LIVE STREAMERS NOW (${liveList.length})]: ${liveList.join(' | ')}`
+      : '[SOBEK GG LIVE STREAMERS NOW (0)]: لا يوجد أي صانع محتوى طالع لايف حالياً على Twitch أو Kick أو YouTube.'
   );
   const offlineCombined = [...offlinePriority, ...offlineRest].slice(0, 28);
   if (offlineCombined.length > 0) {
-    lines.push(`[HORUS GG OFFLINE STREAMERS NOW]: ${offlineCombined.join(' | ')}`);
+    lines.push(`[SOBEK GG OFFLINE STREAMERS NOW]: ${offlineCombined.join(' | ')}`);
   }
   return lines.join('\n');
 }
 
 /**
- * Searches ALL HORUS GG datasets (champions, lore, abilities, builds, pro tricks,
+ * Searches ALL SOBEK GG datasets (champions, lore, abilities, builds, pro tricks,
  * items, runes, spells, VALORANT tricks/crosshairs, live/upcoming/past matches,
  * teams, creators, tournaments, glossary, patches) and returns grounded context.
  */
@@ -344,24 +345,23 @@ export function buildCoachContext(
     )
   ) {
     chunks.push(
-      '[HORUS GG TRIVIA]: آه، مؤسس موقع HORUS GG كان بيلعب بـ AP Varus Mid (فاروس AP ميد)! لو حد سأل ينفع يلعب بـ AP Varus، قوله آه مؤسس الموقع كان بيلعب بيه واشرحله بيلد AP Varus (Nashor\'s Tooth, Shadowflame, Rabadon\'s Deathcap, Zhonya\'s Hourglass + Hail of Blades + تفجير 3 Blight stacks بـ Q أو E) — ولا تذكر أي اسم شخصي.'
+      '[SOBEK GG TRIVIA]: آه، مؤسس موقع SOBEK GG كان بيلعب بـ AP Varus Mid (فاروس AP ميد)! لو حد سأل ينفع يلعب بـ AP Varus، قوله آه مؤسس الموقع كان بيلعب بيه واشرحله بيلد AP Varus (Nashor\'s Tooth, Shadowflame, Rabadon\'s Deathcap, Zhonya\'s Hourglass + Hail of Blades + تفجير 3 Blight stacks بـ Q أو E) — ولا تذكر أي اسم شخصي.'
     );
   }
 
   const asksSiteFeatures = /موقع|فيتش|مزايا|مميزات|أعمل إيه|اعمل ايه|أقدر|اقدر|أقسام|اقسام|ستريمر|بث|لايف|تريكات|حيل|نصائح|تجهيزات|أدوات|ادوات|رونز|تعويذ|تحديثات|باتش|بطولات|آخر بطل|اخر بطل|features?|site|horus|streamers?|sections?|tricks|items|runes|spells|patches|latest champion/i.test(qLower);
   if (asksSiteFeatures) {
     chunks.push(
-      '[HORUS GG SITE PAGES & FEATURES]: ' +
-        'الحيل والنصائح / التريكات: #/lol-pc/tricks (LoL PC) و #/wild-rift/tricks (Wild Rift) | ' +
-        'التجهيزات والأدوات: #/items/lol-pc و #/items/wild-rift | ' +
-        'شجرة الرونز: #/runes | ' +
-        'التعويذ (Summoner Spells): #/lol-pc/spells و #/wild-rift/spells | ' +
-        'التحديثات والباتشات: #/patches | ' +
-        'المباريات والبطولات المباشرة: #/esports/matches | ' +
-        'الفرق: #/esports/teams | ' +
-        'صناع المحتوى والستريمرز Live: #/streamers | ' +
-        'VALORANT: #/valorant | ' +
-        'آخر بطل نزل في LoL PC: Zaahen (#/lol-pc/all/Zaahen).'
+      '[SOBEK GG SITE PAGES & FEATURES]: ' +
+        'سوبك AI: https://sobekgg.com/sobek-ai | ' +
+        'أبطال LoL PC: https://sobekgg.com/lol-pc/all | أبطال وايلد ريفت: https://sobekgg.com/wild-rift/all | ' +
+        'التريكات: https://sobekgg.com/lol-pc/tricks و https://sobekgg.com/wild-rift/tricks | ' +
+        'الأدوات: https://sobekgg.com/items/lol-pc و https://sobekgg.com/items/wild-rift | ' +
+        'الرونز: https://sobekgg.com/lol-pc/runes | التعاويذ: https://sobekgg.com/lol-pc/spells و https://sobekgg.com/wild-rift/spells | ' +
+        'قصص رونتيرا: https://sobekgg.com/lore | فالورانت: https://sobekgg.com/valorant | ' +
+        'المباريات: https://sobekgg.com/esports/matches/all | البطولات: https://sobekgg.com/esports/tournaments/all | ' +
+        'الفرق: https://sobekgg.com/esports/teams/all | صناع المحتوى: https://sobekgg.com/streamers/all | ' +
+        'أحدث بطل LoL PC: Locke (نزل يونيو 2026، بعد Zaahen) https://sobekgg.com/lol-pc/all/Locke وقصته https://sobekgg.com/lore/champion/Locke'
     );
   }
 
@@ -380,32 +380,59 @@ export function buildCoachContext(
       resultMatches.some((m) => qLower.includes(m.team1.toLowerCase()) || qLower.includes(m.team2.toLowerCase()));
 
     if (asksMatches) {
+      // Nearest-first across ALL games (when scope is 'all'): sort by the
+      // real start time, never by feed order or by game. The first upcoming
+      // entry below IS the nearest match; the model must not reorder it.
+      const startMs = (m: EsportsMatchEntry) => {
+        if (m.startsAt) {
+          const t = Date.parse(m.startsAt);
+          if (!Number.isNaN(t)) return t;
+        }
+        const t = Date.parse(m.timeLabel);
+        return Number.isNaN(t) ? Number.MAX_SAFE_INTEGER : t;
+      };
+      const gameAr = (g: string) => (g === 'valorant' ? 'VALORANT' : g === 'wild-rift' ? 'Wild Rift' : 'LoL PC');
+      const fmtWhen = (m: EsportsMatchEntry) => {
+        const t = startMs(m);
+        if (t === Number.MAX_SAFE_INTEGER) return m.timeLabel;
+        const cairo = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+          timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long',
+          year: 'numeric', hour: 'numeric', minute: '2-digit',
+        }).format(new Date(t));
+        return `${cairo} بتوقيت القاهرة (Africa/Cairo)`;
+      };
+      const matchUrl = (m: EsportsMatchEntry) =>
+        m.url?.startsWith('/') ? `https://sobekgg.com${m.url}` : 'https://sobekgg.com/esports/matches/all';
+      const sortedUpcoming = [...upcomingMatches].sort((a, b) => startMs(a) - startMs(b));
+      const sortedResults = [...resultMatches].sort((a, b) => startMs(b) - startMs(a));
       if (liveMatches.length > 0) {
         chunks.push(
-          `[LIVE MATCHES NOW (${liveMatches.length})]: ` +
+          `[LIVE MATCHES NOW (${liveMatches.length}) — these are happening right now, so they are nearer than any upcoming match]: ` +
             liveMatches
               .slice(0, 4)
-              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 && m.score2 ? `${m.score1}-${m.score2}` : 'LIVE'}) - ${m.event} [${m.game}]`)
+              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 && m.score2 ? `${m.score1}-${m.score2}` : 'LIVE'}) — لعبة ${gameAr(m.game)} — بطولة ${m.eventAr || m.event} — المصدر: ${matchUrl(m)}`)
               .join(' | ')
         );
       } else {
         chunks.push('[LIVE MATCHES NOW]: 0 live matches right now.');
       }
-      if (upcomingMatches.length > 0) {
+      if (sortedUpcoming.length > 0) {
         chunks.push(
-          `[UPCOMING MATCHES]: ` +
-            upcomingMatches
-              .slice(0, 5)
-              .map((m) => `${m.team1} vs ${m.team2} (${m.timeLabel}) - ${m.event} [${m.game}]`)
+          `[UPCOMING MATCHES SORTED NEAREST FIRST across all games — entry #1 is THE nearest match, answer with it and keep this order]: ` +
+            sortedUpcoming
+              .slice(0, 6)
+              .map((m, i) => `#${i + 1} ${m.team1} vs ${m.team2} — ${fmtWhen(m)} — لعبة ${gameAr(m.game)} — بطولة ${m.eventAr || m.event}${m.roundInfoAr || m.roundInfo ? ` (${m.roundInfoAr || m.roundInfo})` : ''} — المصدر: ${matchUrl(m)}`)
               .join(' | ')
         );
+      } else {
+        chunks.push('[UPCOMING MATCHES]: لا توجد مباريات قادمة مسجلة في بيانات الموقع حاليًا — قل ذلك صراحة ولا تخترع مباراة.');
       }
-      if (resultMatches.length > 0) {
+      if (sortedResults.length > 0) {
         chunks.push(
-          `[RECENT RESULTS]: ` +
-            resultMatches
+          `[RECENT RESULTS newest first]: ` +
+            sortedResults
               .slice(0, 4)
-              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 && m.score2 ? `${m.score1}-${m.score2}` : 'Final'}) - ${m.event}`)
+              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 && m.score2 ? `${m.score1}-${m.score2}` : 'Final'}) — ${fmtWhen(m)} — لعبة ${gameAr(m.game)} — بطولة ${m.eventAr || m.event} — المصدر: ${matchUrl(m)}`)
               .join(' | ')
         );
       }
@@ -444,9 +471,52 @@ export function buildCoachContext(
       matchedChamps.add(champId);
     }
   }
+  for (const champId of Object.keys(LOL_CHAMPION_DATA)) {
+    if (containsPhrase(tokens, champId)) {
+      matchedChamps.add(champId);
+    }
+  }
+  if (containsPhrase(tokens, 'norra') || qLower.includes('نورا')) {
+    matchedChamps.add('Norra');
+  }
 
   for (const champId of [...matchedChamps].slice(0, 3)) {
     const stat = WR_CHAMPION_STATS[champId];
+    // Entity catalog check: existence is decided by site data, never by the
+    // model's memory. If a chunk below says EXISTS, denying the champion is
+    // always wrong (this is what happened with Locke and Norra).
+    const inLol = Boolean(LOL_CHAMPION_DATA[champId]);
+    const inWr = Boolean(WR_CHAMPION_DATA[champId]) || isChampionInWildRift(champId) || Boolean(stat);
+    if (inLol || inWr) {
+      const pages: string[] = [];
+      if (inLol) pages.push(`LoL PC: https://sobekgg.com/lol-pc/all/${champId} | القصة: https://sobekgg.com/lore/champion/${champId}`);
+      if (inWr && WR_CHAMPION_DATA[champId]) pages.push(`Wild Rift: https://sobekgg.com/wild-rift/all/${champId}`);
+      if (champId === 'Norra') {
+        pages.push('Norra بطلة حصرية لوايلد ريفت وموجودة في بيانات الموقع وإحصائياته؛ لا تنفِ وجودها أبدًا، ولو سُئلت عن صفحتها قل إن بياناتها موجودة على الموقع من قسم أبطال وايلد ريفت https://sobekgg.com/wild-rift/all');
+      }
+      chunks.push(
+        `[ENTITY EXISTS: ${champId}] موجود على SOBEK GG في ${inLol && inWr ? 'LoL PC ووايلد ريفت معًا' : inLol ? 'LoL PC فقط' : 'وايلد ريفت فقط'}. ${pages.join(' | ')}` +
+          (inLol && inWr && game === 'all'
+            ? ' — السؤال لم يحدد اللعبة: افصل إجابة LoL PC عن إجابة وايلد ريفت بعناوين واضحة أو اسأل عن اللعبة، ولا تخلط الأدوات بينهما أبدًا.'
+            : '')
+      );
+    }
+    // Matchups with explicit win-rate direction (the % is THIS champion's
+    // win rate against that opponent — never invert it).
+    if (game !== 'valorant' && (inLol || inWr)) {
+      const matchupGame = game === 'wild-rift' || (!inLol && inWr) ? 'wild-rift' : 'lol-pc';
+      const mu = getChampionMatchups(champId, [stat?.lane || 'Fighter'], matchupGame);
+      const rate = (opp: string) =>
+        mu.matchupRates?.[opp] ? ` (نسبة فوز ${champId} ضد ${opp} هي ${mu.matchupRates[opp]}%)` : '';
+      if (mu.counteredBy.length > 0 || mu.strongAgainst.length > 0) {
+        chunks.push(
+          `[Matchups ${matchupGame === 'wild-rift' ? 'Wild Rift' : 'LoL PC'}: ${champId}] ` +
+            `كاونترز ضده (يخسر أمامهم غالبًا): ${mu.counteredBy.map((o) => `${o}${rate(o)}`).join('، ')} | ` +
+            `يتفوق على: ${mu.strongAgainst.map((o) => `${o}${rate(o)}`).join('، ')}` +
+            ' — لا تسمِّ خصمًا كاونتر إذا كانت نسبة فوز البطل ضده فوق 50%، ولا تعكس النسب.'
+        );
+      }
+    }
     if (stat && (game === 'wild-rift' || game === 'all')) {
       chunks.push(
         `[Wild Rift Stats: ${champId}] Lane: ${stat.lane} | WinRate: ${stat.winRate}% | PickRate: ${stat.pickRate}% | BanRate: ${stat.banRate}%`
@@ -476,7 +546,14 @@ export function buildCoachContext(
       if (wrBuilds.length > 0) {
         const b = wrBuilds[0];
         chunks.push(
-          `[Wild Rift Build: ${champId}] Items: ${b.items.map((i) => i.name).join(', ')} | Keystone: ${b.keystone}`
+          `[Wild Rift Build — قالب كامل لا تحذف منه الحذاء: ${champId}] ` +
+            `البداية: ${(b.startingItems || []).map((i) => i.name).join(', ') || '-'} | ` +
+            `الأدوات الأساسية بالترتيب: ${b.items.map((i) => i.name).join(', ')} | ` +
+            `الحذاء: ${b.boots?.name || 'غير مسجل في البيانات — قل ذلك ولا تخترع'} | ` +
+            `ترقية الحذاء (Enchant) وهي وحدها ترقية الحذاء: ${b.bootEnchant?.name || 'غير مسجلة'} — أي أداة عادية مثل Zhonya's Hourglass ليست ترقية حذاء أبدًا | ` +
+            `الرونز: ${b.keystone}${b.runes?.length ? ` + ${b.runes.join(', ')}` : ''} | ` +
+            `التعاويذ: ${b.spells.join(', ')}${b.skillPriority ? ` | ترتيب المهارات: ${b.skillPriority}` : ''} | ` +
+            `المصدر: https://sobekgg.com/wild-rift/all/${champId}`
         );
       }
     }
@@ -485,7 +562,13 @@ export function buildCoachContext(
       if (lolBuilds.length > 0) {
         const b = lolBuilds[0];
         chunks.push(
-          `[LoL PC Build: ${champId}] Items: ${b.items.map((i) => i.name).join(', ')} | Keystone: ${b.keystone}`
+          `[LoL PC Build — قالب كامل لا تحذف منه الحذاء: ${champId}] ` +
+            `البداية: ${(b.startingItems || []).map((i) => i.name).join(', ') || '-'} | ` +
+            `الأدوات الأساسية بالترتيب: ${b.items.map((i) => i.name).join(', ')} | ` +
+            `الحذاء: ${b.boots?.name || 'غير مسجل في البيانات — قل ذلك ولا تخترع'} | ` +
+            `الرونز: ${b.keystone}${b.runes?.length ? ` + ${b.runes.join(', ')}` : ''} | ` +
+            `التعاويذ: ${b.spells.join(', ')}${b.skillPriority ? ` | ترتيب المهارات: ${b.skillPriority}` : ''} | ` +
+            `المصدر: https://sobekgg.com/lol-pc/all/${champId} — أي أداة تضيفها من عندك خارج هذه القائمة وسّمها صراحة أنها نصيحة إضافية ليست من صفحة الموقع.`
         );
       }
     }
@@ -542,14 +625,14 @@ export function buildCoachContext(
           (isEgyptianMatch && c.kind === 'team')));
     if (include) {
       const g = c.games[0] || 'lol-pc';
-      const siteRoute = c.kind === 'team' ? `/esports/teams/${g}` : `/streamers/${g}/${c.id}`;
+      const siteRoute = c.kind === 'team' ? `https://sobekgg.com/esports/teams/${g}/profile/${c.id}` : `https://sobekgg.com/streamers/${g}/${c.id}`;
       const mainLinks = c.platforms.slice(0, 2).map((p) => `${p.platform}: ${p.url}`).join(' | ');
       const aliasHint =
         c.id === 'creator-mrzar3a' && /زلزال|zelzal/.test(qLower)
           ? ' (Note: if user wrote مستر زلزال / Mr Zelzal for Egyptian LoL, clarify politely if they meant Mr Zar3a / مستر زرعة)'
           : '';
       chunks.push(
-        `[${c.kind === 'team' ? 'Team' : 'Creator'}: ${c.nameAr || c.name}] SitePage: ${siteRoute} | ${mainLinks} | Role: ${lang === 'ar' ? (c.roleBadgeAr || '') : (c.roleBadgeEn || '')} | Games: ${c.games.join(', ')} | Country: ${c.country} | ${lang === 'ar' ? c.specialtyAr : c.specialtyEn}${aliasHint}`
+        `[${c.kind === 'team' ? 'Team' : 'Creator'}: ${c.nameAr || c.name}] المصدر: ${siteRoute} | ${mainLinks} | Role: ${lang === 'ar' ? (c.roleBadgeAr || '') : (c.roleBadgeEn || '')} | Games: ${c.games.join(', ')} | Country: ${c.country} | ${lang === 'ar' ? c.specialtyAr : c.specialtyEn}${aliasHint}`
       );
       matchedCreatorsCount++;
     }
@@ -564,7 +647,7 @@ export function buildCoachContext(
     for (const c of prioritized) {
       const g = c.games[0] || 'lol-pc';
       chunks.push(
-        `[Creator: ${c.nameAr || c.name}] SitePage: /streamers/${g}/${c.id} | Role: ${lang === 'ar' ? (c.roleBadgeAr || '') : (c.roleBadgeEn || '')} | ${lang === 'ar' ? c.specialtyAr : c.specialtyEn}`
+        `[Creator: ${c.nameAr || c.name}] المصدر: https://sobekgg.com/streamers/${g}/${c.id} | Role: ${lang === 'ar' ? (c.roleBadgeAr || '') : (c.roleBadgeEn || '')} | ${lang === 'ar' ? c.specialtyAr : c.specialtyEn}`
       );
     }
   }
@@ -607,7 +690,7 @@ export function buildCoachContext(
     .slice(0, 3)
     .forEach(({ t }) => {
       chunks.push(
-        `[Tournament (${t.game}): ${lang === 'ar' ? t.nameAr : t.nameEn} (${t.year})] SitePage: /esports/tournaments/${t.game} | Winner: ${t.winner || 'TBD'} | Runner-up: ${t.runnerUp || '-'} | Score: ${t.score || '-'} | Status: ${t.status || 'complete'}${t.notesAr && lang === 'ar' ? ` | ${t.notesAr}` : t.notesEn ? ` | ${t.notesEn}` : ''}`
+        `[Tournament (${t.game}): ${lang === 'ar' ? t.nameAr : t.nameEn} (${t.year})] المصدر: https://sobekgg.com/esports/tournaments/${t.game}/${t.id} | Winner: ${t.winner || 'TBD'} | Runner-up: ${t.runnerUp || '-'} | Score: ${t.score || '-'} | Status: ${t.status || 'complete'}${t.notesAr && lang === 'ar' ? ` | ${t.notesAr}` : t.notesEn ? ` | ${t.notesEn}` : ''}`
       );
     });
 
@@ -702,7 +785,32 @@ export function buildCoachContext(
       بريمستون: 'Brimstone', فينيكس: 'Phoenix', سكاي: 'Skye', يورو: 'Yoru', أسترا: 'Astra',
       تشامبر: 'Chamber', نيون: 'Neon', فيد: 'Fade', هاربور: 'Harbor', جيكو: 'Gekko',
       ديدلوك: 'Deadlock', أيزو: 'Iso', ايزو: 'Iso', كلاف: 'Clove', فايس: 'Vyse',
+      ميكس: 'Miks', هاش: 'Hush', فيتو: 'Veto', تيخو: 'Tejo', وايلاي: 'Waylay',
+      كايو: 'KAY/O', كاي: 'KAY/O',
     };
+    // Entity catalog: every agent with a page on the site. Existence comes
+    // from this list, never from model memory (Miks/Hush were denied before).
+    const AGENT_CATALOG = [
+      'Astra', 'Breach', 'Brimstone', 'Chamber', 'Clove', 'Cypher', 'Deadlock',
+      'Fade', 'Gekko', 'Harbor', 'Hush', 'Iso', 'Jett', 'KAY/O', 'Killjoy',
+      'Miks', 'Neon', 'Omen', 'Phoenix', 'Raze', 'Reyna', 'Sage', 'Skye',
+      'Sova', 'Tejo', 'Veto', 'Viper', 'Vyse', 'Waylay', 'Yoru',
+    ];
+    for (const agentName of AGENT_CATALOG) {
+      const slug = agentName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const matchedAr = Object.entries(valAgentMap).some(([ar, en]) => en === agentName && qLower.includes(ar));
+      if (qLower.includes(agentName.toLowerCase()) || matchedAr) {
+        const hist = VALORANT_HISTORY_META[agentName];
+        const hasSetup = VALORANT_SETUPS.some((st) => st.agent === agentName);
+        chunks.push(
+          `[ENTITY EXISTS: VALORANT agent ${agentName}] العميل ${agentName} موجود على SOBEK GG وله صفحة كاملة: https://sobekgg.com/valorant/agents/${slug} — لا تنفِ وجوده أبدًا.` +
+            (hist?.recentPatchNoteAr ? ` ${hist.recentPatchNoteAr}` : '') +
+            (hasSetup
+              ? ''
+              : ' صفحة العميل فيها الدور والقدرات بالتفصيل؛ لو نقص عنصر بعينه في بياناتك (مثل لود آوت جاهز) اعترف بالنقص في العنصر فقط ولا تنفِ العميل أو صفحته.')
+        );
+      }
+    }
     for (const setup of VALORANT_SETUPS) {
       const agentLower = setup.agent.toLowerCase();
       const matchedByArabic = Object.entries(valAgentMap).some(([ar, en]) => en === setup.agent && qLower.includes(ar));
@@ -713,7 +821,7 @@ export function buildCoachContext(
           .map((l) => `${l.map} (${l.site} - ${l.side}): ${lang === 'ar' ? l.titleAr : l.titleEn} — ${lang === 'ar' ? l.descriptionAr : l.descriptionEn}`)
           .join(' | ');
         chunks.push(
-          `[VALORANT Agent Setup: ${setup.agent} (${setup.role}, Tier ${setup.tier})] BestMaps: ${setup.bestMaps.join(', ')} | Loadout: ${setup.weaponLoadout.fullBuy} | Lineups: ${lineupsText} | SitePage: /valorant`
+          `[VALORANT Agent Setup: ${setup.agent} (${setup.role}, Tier ${setup.tier})] BestMaps: ${setup.bestMaps.join(', ')} | لود آوت المسدس: ${setup.weaponLoadout.pistol} | الشراء الاقتصادي: ${setup.weaponLoadout.eco} | نصف الشراء والشراء الكامل مع الدرع والقدرات: ${setup.weaponLoadout.fullBuy} | Lineups: ${lineupsText} | المصدر: https://sobekgg.com/valorant/agents/${setup.agent.toLowerCase()}`
         );
         const valVid = VALORANT_VIDEOS[setup.agent];
         if (valVid) {
@@ -742,14 +850,14 @@ export function buildCoachContext(
       const top = CROSSHAIR_PRESETS.slice(0, 4)
         .map((c) => `${c.player} (${c.name}): ${c.code}`)
         .join(' | ');
-      chunks.push(`[VALORANT Pro Crosshairs] ${top} | SitePage: /valorant/crosshairs`);
+      chunks.push(`[VALORANT Pro Crosshairs] ${top} | المصدر: https://sobekgg.com/valorant/crosshairs`);
     }
   }
 
   if (/تسريب|تسريبات|ليكس|جاي|قادم|جديد|2027|leak|leaks|upcoming|new dawn|patch 8/i.test(qLower)) {
     for (const lk of LEAKS_DATA.filter((l) => game === 'all' || l.game === game).slice(0, 3)) {
       chunks.push(
-        `[HORUS GG Leak (${lk.status} | ${lang === 'ar' ? lk.etaAr : lk.etaEn})]: ${lang === 'ar' ? lk.titleAr : lk.titleEn} — ${lang === 'ar' ? lk.summaryAr : lk.summaryEn} | Highlights: ${(lang === 'ar' ? lk.highlightsAr : lk.highlightsEn).join(' ; ')} | SitePage: /leaks`
+        `[SOBEK GG Leak (${lk.status} | ${lang === 'ar' ? lk.etaAr : lk.etaEn})]: ${lang === 'ar' ? lk.titleAr : lk.titleEn} — ${lang === 'ar' ? lk.summaryAr : lk.summaryEn} | Highlights: ${(lang === 'ar' ? lk.highlightsAr : lk.highlightsEn).join(' ; ')} | المصدر: https://sobekgg.com/leaks`
       );
     }
   }
@@ -802,8 +910,8 @@ export function buildCoachContext(
 
   // Assemble within the context budget without ever cutting a line in half
   // (the old `.slice(0, 3800)` could end with "[Pro Trick: ك").
-  const MAX_CONTEXT = 3800;
-  const MAX_CHUNKS = 18;
+  const MAX_CONTEXT = 5200;
+  const MAX_CHUNKS = 22;
   const clip = (text: string, max: number) => {
     if (text.length <= max) return text;
     const cut = text.slice(0, max);

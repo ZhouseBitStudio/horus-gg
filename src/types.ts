@@ -22,6 +22,7 @@ export type NavSection =
   | 'contact'
   | 'privacy'
   | 'settings'
+  | 'sobek-ai'
   | 'not-found';
 
 export type MobaLane = 'all' | 'top' | 'jungle' | 'mid' | 'adc' | 'support';
