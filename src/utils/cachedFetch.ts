@@ -124,7 +124,7 @@ export async function loadSiteBootstrap(): Promise<SiteBootstrapPayload | null> 
   const cacheKey = 'site_bootstrap_v1';
   const now = Date.now();
   const cached = readStored<SiteBootstrapPayload>(cacheKey);
-  if (cached && now - cached.ts < 90 * 1000) {
+  if (cached && now - cached.ts < 30 * 1000) {
     return cached.data;
   }
   if (cached && typeof document !== 'undefined' && document.visibilityState === 'hidden') {
@@ -137,7 +137,7 @@ export async function loadSiteBootstrap(): Promise<SiteBootstrapPayload | null> 
 
   const task = (async (): Promise<SiteBootstrapPayload | null> => {
     // Try R2 CDN first (0 Worker invocations!)
-    const fromR2 = await cachedJsonFetch<SiteBootstrapPayload>(R2_BOOTSTRAP_URL, 90 * 1000, {
+    const fromR2 = await cachedJsonFetch<SiteBootstrapPayload>(R2_BOOTSTRAP_URL, 30 * 1000, {
       timeoutMs: 3500,
     });
     if (fromR2 && fromR2.ok) {
@@ -145,7 +145,7 @@ export async function loadSiteBootstrap(): Promise<SiteBootstrapPayload | null> 
       return fromR2;
     }
     // Silent fallback to Worker endpoint
-    const fromApi = await cachedJsonFetch<SiteBootstrapPayload>('/api/bootstrap', 90 * 1000, {
+    const fromApi = await cachedJsonFetch<SiteBootstrapPayload>('/api/bootstrap', 30 * 1000, {
       timeoutMs: 6000,
     });
     if (fromApi && fromApi.ok) {

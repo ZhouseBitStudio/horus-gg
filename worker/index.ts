@@ -3706,16 +3706,16 @@ export default {
           }
         };
         const [matches, tournaments, championStats, twitchLive] = await Promise.all([
-          readJson(withEdgeCache('/api/esports-matches', 90, () => handleEsportsMatches(env))),
+          readJson(withEdgeCache('/api/esports-matches', 30, () => handleEsportsMatches(env))),
           readJson(withEdgeCache('/api/esports-tournaments', 180, () => handleEsportsTournaments(env))),
           readJson(withEdgeCache('/api/champion-stats', 3600, () => handleChampionStats())),
-          readJson(withEdgeCache('/api/twitch-live', 90, () => handleTwitchLive(new URL('https://sobekgg.com/api/twitch-live'), env))),
+          readJson(withEdgeCache('/api/twitch-live', 30, () => handleTwitchLive(new URL('https://sobekgg.com/api/twitch-live'), env))),
         ]);
         const payload = JSON.stringify({ ok: true, ts: Date.now(), matches, tournaments, championStats, twitchLive });
         await env.LORE_AUDIO.put('live/bootstrap.json', payload, {
           httpMetadata: {
             contentType: 'application/json; charset=utf-8',
-            cacheControl: 'public, max-age=60, s-maxage=90',
+            cacheControl: 'public, max-age=30, s-maxage=30',
           },
         });
       } catch (err) {
