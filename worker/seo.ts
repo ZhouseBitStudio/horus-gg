@@ -83,6 +83,12 @@ const esc = (s: string) =>
 export function seoEntryFor(pathname: string): SeoEntry | null {
   const direct = byPath.get(pathname);
   if (direct) return direct;
+  const loreChamp = /^\/lore\/champion\/([^/]+)\/?$/i.exec(pathname);
+  if (loreChamp) {
+    const target = `/lore/champion/${decodeURIComponent(loreChamp[1]).toLowerCase()}`;
+    const hit = [...byPath.values()].find((e) => e.p.toLowerCase() === target);
+    if (hit) return hit;
+  }
   const loreRegion = /^\/lore\/region\/([^/]+)\/?$/i.exec(pathname);
   if (loreRegion) {
     const hit = byPath.get(`/lore/${loreRegion[1].toLowerCase()}`);
