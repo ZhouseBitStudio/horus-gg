@@ -1089,31 +1089,29 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             {isExpanded && <span className="hidden md:inline">{lang === 'ar' ? 'السجل' : 'History'}</span>}
           </button>
 
-          {!isExpanded && (
-            <div className="flex items-center gap-1.5 min-w-0">
-              <img
-                src={BRAND_MARK}
-                alt={lang === 'ar' ? 'سوبك' : 'Sobek'}
-                width={20}
-                height={20}
-                className="w-5 h-5 object-contain shrink-0"
-              />
-              <span className="font-display font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>
-                {lang === 'ar' ? 'سوبك AI' : 'Sobek AI'}
-              </span>
-              <span
-                dir="ltr"
-                className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0 border"
-                style={{
-                  color: 'var(--brand-gold)',
-                  borderColor: 'rgba(205,174,110,0.45)',
-                  backgroundColor: 'rgba(205,174,110,0.12)',
-                }}
-              >
-                BETA
-              </span>
-            </div>
-          )}
+          <div className="flex items-center gap-1.5 min-w-0">
+            <img
+              src={BRAND_MARK}
+              alt={lang === 'ar' ? 'سوبك' : 'Sobek'}
+              width={20}
+              height={20}
+              className="w-5 h-5 object-contain shrink-0"
+            />
+            <span className="font-display font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>
+              {lang === 'ar' ? 'سوبك AI' : 'Sobek AI'}
+            </span>
+            <span
+              dir="ltr"
+              className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0 border"
+              style={{
+                color: 'var(--brand-gold)',
+                borderColor: 'rgba(205,174,110,0.45)',
+                backgroundColor: 'rgba(205,174,110,0.12)',
+              }}
+            >
+              BETA
+            </span>
+          </div>
 
           {isExpanded && panelMode === 'analyze' && (
             <button
