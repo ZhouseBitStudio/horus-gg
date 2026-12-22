@@ -1,4 +1,4 @@
-import { cachedJsonFetch } from '../utils/cachedFetch';
+import { fetchBootstrapSlice } from '../utils/cachedFetch';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { MENA_CRESTS } from '../../menaCrests';
 
@@ -215,11 +215,12 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
 export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem[]> {
   const events: LiveTournamentFeedItem[] = [];
 
-  // Read authenticated tournament data from the shared cached endpoint (10 min TTL).
-  const json = await cachedJsonFetch<{ events?: LiveTournamentFeedItem[] }>(
+  // Read authenticated tournament data from shared /api/bootstrap (fallback to direct endpoint).
+  const json = await fetchBootstrapSlice<{ events?: LiveTournamentFeedItem[] }>(
+    'tournaments',
     '/api/esports-tournaments',
-    10 * 60 * 1000,
-    { timeoutMs: 5000 }
+    3 * 60 * 1000,
+    5000
   );
   if (json && Array.isArray(json.events) && json.events.length > 0) {
     events.push(...json.events);
@@ -277,12 +278,12 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
   const upcoming: EsportsMatchEntry[] = [];
   const results: EsportsMatchEntry[] = [];
 
-  // Fetch match data through the shared cached worker endpoint (5 min TTL).
-  const json = await cachedJsonFetch<{
+  // Fetch live & upcoming matches from shared /api/bootstrap (90s TTL, fallback to direct endpoint).
+  const json = await fetchBootstrapSlice<{
     live?: EsportsMatchEntry[];
     upcoming?: EsportsMatchEntry[];
     results?: EsportsMatchEntry[];
-  }>('/api/esports-matches', 5 * 60 * 1000, { timeoutMs: 5000 });
+  }>('matches', '/api/esports-matches', 90 * 1000, 5000);
   if (json) {
     if (Array.isArray(json.live)) live.push(...json.live);
     if (Array.isArray(json.upcoming)) upcoming.push(...json.upcoming);
@@ -367,10 +368,10 @@ export async function fetchTwitchLiveStreams(): Promise<{
   configured: boolean;
   liveMap: Record<string, LiveTwitchStreamInfo>;
 }> {
-  const data = await cachedJsonFetch<{
+  const data = await fetchBootstrapSlice<{
     configured?: boolean;
     liveMap?: Record<string, LiveTwitchStreamInfo>;
-  }>('/api/twitch-live', 2 * 60 * 1000, { timeoutMs: 5000 });
+  }>('twitchLive', '/api/twitch-live', 90 * 1000, 5000);
   if (!data) return { configured: false, liveMap: {} };
   return {
     configured: Boolean(data.configured),

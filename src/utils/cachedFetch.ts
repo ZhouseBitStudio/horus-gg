@@ -1,13 +1,35 @@
 /**
  * Shared in-memory + sessionStorage JSON fetch cache with in-flight deduplication.
- * Prevents multiple components (e.g. HomeOverview, CoachModal, PlayerView) and
- * repeat navigations in the same session from hitting Cloudflare Worker APIs
- * over and over again.
+ * Also exposes loadSiteBootstrap(), which fetches /api/bootstrap ONCE (matches,
+ * tournaments, championStats, twitchLive) with a crisp 90s TTL so live matches
+ * and live streamers stay fresh while cutting 4 Worker API requests down to 1.
  */
 
 interface CacheEntry<T> {
   ts: number;
   data: T;
+}
+
+export interface SiteBootstrapPayload {
+  ok?: boolean;
+  ts?: number;
+  matches?: {
+    ok?: boolean;
+    live?: unknown[];
+    upcoming?: unknown[];
+    results?: unknown[];
+  } | null;
+  tournaments?: {
+    events?: unknown[];
+  } | null;
+  championStats?: {
+    ok?: boolean;
+    stats?: Record<string, unknown>;
+  } | null;
+  twitchLive?: {
+    configured?: boolean;
+    liveMap?: Record<string, unknown>;
+  } | null;
 }
 
 const memCache = new Map<string, CacheEntry<unknown>>();
@@ -75,4 +97,22 @@ export async function cachedJsonFetch<T>(
 
   inFlight.set(url, task);
   return task;
+}
+
+/** Single organized Worker call returning matches + tournaments + stats + live streamers (90s TTL). */
+export async function loadSiteBootstrap(): Promise<SiteBootstrapPayload | null> {
+  return cachedJsonFetch<SiteBootstrapPayload>('/api/bootstrap', 90 * 1000, { timeoutMs: 6000 });
+}
+
+export async function fetchBootstrapSlice<T>(
+  slice: 'matches' | 'tournaments' | 'championStats' | 'twitchLive',
+  fallbackUrl: string,
+  fallbackTtlMs: number,
+  timeoutMs = 5000
+): Promise<T | null> {
+  const boot = await loadSiteBootstrap();
+  if (boot && boot[slice] != null) {
+    return boot[slice] as T;
+  }
+  return cachedJsonFetch<T>(fallbackUrl, fallbackTtlMs, { timeoutMs });
 }

@@ -3404,14 +3404,39 @@ export default {
       }
     }
 
+    if (pathname === '/api/bootstrap') {
+      return withSecurityHeaders(
+        await withEdgeCache('/api/bootstrap', 90, async () => {
+          const readJson = async (resPromise: Promise<Response>) => {
+            try {
+              const r = await resPromise;
+              if (!r.ok) return null;
+              return await r.json();
+            } catch {
+              return null;
+            }
+          };
+          const [matches, tournaments, championStats, twitchLive] = await Promise.all([
+            readJson(withEdgeCache('/api/esports-matches', 90, () => handleEsportsMatches(env))),
+            readJson(withEdgeCache('/api/esports-tournaments', 180, () => handleEsportsTournaments(env))),
+            readJson(withEdgeCache('/api/champion-stats', 3600, () => handleChampionStats())),
+            readJson(withEdgeCache('/api/twitch-live', 90, () => handleTwitchLive(new URL('/api/twitch-live', url.origin), env))),
+          ]);
+          return jsonResponse(
+            { ok: true, ts: Date.now(), matches, tournaments, championStats, twitchLive },
+            'public, max-age=60, s-maxage=90'
+          );
+        })
+      );
+    }
     if (pathname === '/api/champion-stats') return withSecurityHeaders(await withEdgeCache('/api/champion-stats', 3600, () => handleChampionStats()));
-    if (pathname === '/api/esports-matches') return withSecurityHeaders(await withEdgeCache('/api/esports-matches', 120, () => handleEsportsMatches(env)));
+    if (pathname === '/api/esports-matches') return withSecurityHeaders(await withEdgeCache('/api/esports-matches', 90, () => handleEsportsMatches(env)));
     if (pathname === '/api/esports-tournaments') return withSecurityHeaders(await withEdgeCache('/api/esports-tournaments', 180, () => handleEsportsTournaments(env)));
     if (pathname === '/api/match-vods') return withSecurityHeaders(await handleMatchVods(url, env));
     if (pathname === '/api/team-profile') return withSecurityHeaders(await handleTeamProfile(url, env));
     if (pathname === '/api/esports-tournament-detail') return withSecurityHeaders(await handleEsportsTournamentDetail(url, env));
     if (pathname === '/api/riot-sync') return withSecurityHeaders(await handleRiotSync(url, env));
-    if (pathname === '/api/twitch-live') return withSecurityHeaders(await withEdgeCache(`/api/twitch-live${url.search}`, 300, () => handleTwitchLive(url, env)));
+    if (pathname === '/api/twitch-live') return withSecurityHeaders(await withEdgeCache(`/api/twitch-live${url.search}`, 90, () => handleTwitchLive(url, env)));
     if (pathname === '/api/kick-live') return withSecurityHeaders(await withEdgeCache(`/api/kick-live${url.search}`, 30, () => handleKickLive(url)));
     if (pathname === '/api/twitch-live-open') return withSecurityHeaders(await withEdgeCache(`/api/twitch-live-open${url.search}`, 300, () => handleTwitchLiveOpen(url, env)));
     if (pathname === '/api/youtube-live') return withSecurityHeaders(await withEdgeCache(`/api/youtube-live${url.search}`, 300, () => handleYouTubeLive(url, env)));

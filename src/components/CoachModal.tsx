@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy, History, ImagePlus, Loader2, Maximize2, MessageSquare, Mic, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
 import { MatchAnalyzerPanel, type MatchAnalysisResult } from './MatchAnalyzerPanel';
-import { cachedJsonFetch } from '../utils/cachedFetch';
+import { fetchBootstrapSlice } from '../utils/cachedFetch';
 import type { Lang } from '../types';
 import { INITIAL_CREATORS } from '../data/creatorsData';
 import { fetchKickLiveStreams, fetchTwitchOpenLiveStreams, type LiveTwitchStreamInfo } from '../services/riotApi';
@@ -827,12 +827,12 @@ export const CoachModal: React.FC<CoachModalProps> = ({
 
   useEffect(() => {
     if (!open || matchesSnapshot) return;
-    cachedJsonFetch<{
+    fetchBootstrapSlice<{
       ok?: boolean;
       live?: CoachMatchesSnapshot['live'];
       upcoming?: CoachMatchesSnapshot['upcoming'];
       results?: CoachMatchesSnapshot['results'];
-    }>('/api/esports-matches', 5 * 60 * 1000, { timeoutMs: 4000 }).then((j) => {
+    }>('matches', '/api/esports-matches', 90 * 1000, 4000).then((j) => {
       if (j && j.ok) {
         setMatchesSnapshot({
           live: Array.isArray(j.live) ? j.live : [],
@@ -886,12 +886,12 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         !activeMatches &&
         /match|live|score|schedule|result|upcoming|past|played|won|مبارا|ماتش|مباشر|لايف|قادم|نتيج|نتائج|اتلعب|هتتلعب|فاز|بطول|فرق|تيم/i.test(text)
       ) {
-        const j = await cachedJsonFetch<{
+        const j = await fetchBootstrapSlice<{
           ok?: boolean;
           live?: CoachMatchesSnapshot['live'];
           upcoming?: CoachMatchesSnapshot['upcoming'];
           results?: CoachMatchesSnapshot['results'];
-        }>('/api/esports-matches', 5 * 60 * 1000, { timeoutMs: 3000 });
+        }>('matches', '/api/esports-matches', 90 * 1000, 3000);
         if (j && j.ok) {
           activeMatches = {
             live: Array.isArray(j.live) ? j.live : [],
