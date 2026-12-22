@@ -174,6 +174,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
       { platform: 'YouTube', url: 'https://www.youtube.com/@BanaPlayzz', label: 'YouTube (@BanaPlayzz)' },
       { platform: 'Twitch', url: 'https://www.twitch.tv/BanaPlayzz', label: 'Twitch (BanaPlayzz)' },
       { platform: 'TikTok', url: 'https://www.tiktok.com/@banaplayz', label: 'TikTok (@banaplayz)' },
+      { platform: 'Facebook', url: 'https://www.facebook.com/share/1MVgAHre6S/', label: 'Facebook (BanaPlayzz)' },
     ],
   },
   {
