@@ -19,6 +19,7 @@ interface ItemTooltipProps {
   customIconSrc?: string;
   categoryLabel?: string;
   lang: Lang;
+  className?: string;
   children: React.ReactNode;
 }
 
@@ -98,6 +99,7 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   customIconSrc,
   categoryLabel,
   lang,
+  className,
   children,
 }) => {
   const [hovered, setHovered] = useState(false);
@@ -137,14 +139,15 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
       const h = el.offsetHeight;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      const headerSafe = 68;
       const left = Math.max(8, Math.min(cr.left + cr.width / 2 - w / 2, vw - 8 - w));
-      let below = cr.top < h + 16;
+      let below = cr.top < h + headerSafe + 12;
       let top = below ? cr.bottom + 10 : cr.top - h - 10;
       if (below && top + h > vh - 8) {
         below = false;
         top = cr.top - h - 10;
       }
-      setPos({ left: Math.round(left), top: Math.round(Math.max(8, top)), below });
+      setPos({ left: Math.round(left), top: Math.round(Math.max(below ? 8 : headerSafe, top)), below });
     };
     measure();
     window.addEventListener('scroll', measure, true);
@@ -196,11 +199,14 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative inline-flex"
+      className={className ? `relative flex ${className}` : 'relative inline-flex'}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div onClick={() => setPinned((p) => !p)} className="inline-flex">
+      <div
+        onClick={() => setPinned((p) => !p)}
+        className={className ? 'flex w-full' : 'inline-flex'}
+      >
         {children}
       </div>
 
@@ -209,7 +215,8 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
           <div
             ref={tooltipRef}
             role="tooltip"
-            className={`fixed z-[999] w-72 sm:w-80 max-w-[calc(100vw-16px)] p-4 rounded-2xl shadow-2xl border space-y-2.5 ${
+            dir={lang !== 'en' ? 'rtl' : 'ltr'}
+            className={`fixed z-[999] w-72 sm:w-80 max-w-[calc(100vw-16px)] p-4 rounded-2xl shadow-2xl border space-y-2.5 text-start ${
               pinned ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
             style={{
@@ -223,21 +230,21 @@ export const ItemTooltip: React.FC<ItemTooltipProps> = ({
           >
           {/* Header */}
           <div className="flex items-start justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2.5 min-w-0 flex-1">
               {iconSrc && (
-                <img src={iconSrc} alt={name} className="w-9 h-9 rounded-lg shrink-0" />
+                <img src={iconSrc} alt={name} className="w-9 h-9 rounded-lg shrink-0 object-cover" />
               )}
-              <div className="min-w-0">
-                <div className="text-xs font-extrabold leading-snug">{displayTitle}</div>
-                <div className="flex items-center gap-2 mt-0.5">
+              <div className="min-w-0 flex-1">
+                <div className="text-xs font-extrabold leading-snug break-words">{displayTitle}</div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                   <span
-                    className="text-[10px] font-bold uppercase"
+                    className="text-[10px] font-bold uppercase truncate"
                     style={{ color: game === 'wild-rift' ? '#0ac8b9' : '#0284c7' }}
                   >
                     {categoryLabel || (lang !== 'en' ? 'أداة' : 'Item')}
                   </span>
                   {gold ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">
+                    <span dir="ltr" className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400 tabular-nums shrink-0">
                       <Coins className="w-3 h-3" />
                       {gold}g
                     </span>

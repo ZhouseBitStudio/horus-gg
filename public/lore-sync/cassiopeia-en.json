@@ -1,0 +1,867 @@
+{
+  "champion": "Cassiopeia",
+  "language": "english",
+  "duration": 599.49,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.18,
+      "text": "What secret could make a noblewoman of Noxus leave her family's power behind and cross the burning sands of Shurima?"
+    },
+    {
+      "start": 8.58,
+      "end": 13.94,
+      "text": "And what was waiting for Cassiopeia beneath those sands, where no one was meant to dig?"
+    },
+    {
+      "start": 14.34,
+      "end": 18.65,
+      "text": "Cassiopeia was the youngest child of General Du Couteau."
+    },
+    {
+      "start": 19.05,
+      "end": 23.12,
+      "text": "Her family was one of the great noble houses of Noxus."
+    },
+    {
+      "start": 23.52,
+      "end": 25.95,
+      "text": "Her older sister was Katarina."
+    },
+    {
+      "start": 26.35,
+      "end": 28.2,
+      "text": "Katarina followed their father."
+    },
+    {
+      "start": 28.6,
+      "end": 30.44,
+      "text": "She trained with blades."
+    },
+    {
+      "start": 30.84,
+      "end": 34.67,
+      "text": "She learned how to kill cleanly, quietly, and fast."
+    },
+    {
+      "start": 35.07,
+      "end": 37.39,
+      "text": "Cassiopeia took a different road."
+    },
+    {
+      "start": 37.79,
+      "end": 40.27,
+      "text": "She followed their mother, Soreana."
+    },
+    {
+      "start": 40.67,
+      "end": 43.74,
+      "text": "And Soreana did not teach her how to win a duel."
+    },
+    {
+      "start": 44.14,
+      "end": 46.57,
+      "text": "She taught her how to win a room."
+    },
+    {
+      "start": 46.97,
+      "end": 49.91,
+      "text": "Their father helped Noxus push into Shurima."
+    },
+    {
+      "start": 50.31,
+      "end": 52.65,
+      "text": "Then he sent for his family."
+    },
+    {
+      "start": 53.05,
+      "end": 57.24,
+      "text": "They settled in Urzeris, a coastal city held by Noxus."
+    },
+    {
+      "start": 57.64,
+      "end": 61.47,
+      "text": "Then, one day, Soreana collapsed inside their home."
+    },
+    {
+      "start": 61.87,
+      "end": 64.74,
+      "text": "Someone had coated her hairbrush with venom."
+    },
+    {
+      "start": 65.14,
+      "end": 67.45,
+      "text": "She came very close to death."
+    },
+    {
+      "start": 67.85,
+      "end": 70.93,
+      "text": "General Du Couteau knew assassins well."
+    },
+    {
+      "start": 71.33,
+      "end": 74.03,
+      "text": "He removed every servant from the house."
+    },
+    {
+      "start": 74.43,
+      "end": 77.78,
+      "text": "Cassiopeia was still little more than a child."
+    },
+    {
+      "start": 78.18,
+      "end": 80.95,
+      "text": "But she did not leave her mother's bedside."
+    },
+    {
+      "start": 81.35,
+      "end": 83.64,
+      "text": "The recovery took months."
+    },
+    {
+      "start": 84.04,
+      "end": 88.48,
+      "text": "And in those months, mother and daughter became closer than ever."
+    },
+    {
+      "start": 88.88,
+      "end": 93.29,
+      "text": "When the general was called back to Noxus, he took Katarina with him."
+    },
+    {
+      "start": 93.69,
+      "end": 96.87,
+      "text": "They would prepare for the invasion of Ionia."
+    },
+    {
+      "start": 97.27,
+      "end": 100.44,
+      "text": "Cassiopeia stayed behind in Urzeris with her mother."
+    },
+    {
+      "start": 100.84,
+      "end": 106.14,
+      "text": "And once her husband's watchful eyes were gone, Soreana finally told the truth."
+    },
+    {
+      "start": 106.54,
+      "end": 109.07,
+      "text": "She belonged to the Black Rose."
+    },
+    {
+      "start": 109.47,
+      "end": 111.36,
+      "text": "A secret cabal."
+    },
+    {
+      "start": 111.76,
+      "end": 116.3,
+      "text": "A hidden order that had guided Noxus from the shadows for centuries."
+    },
+    {
+      "start": 116.7,
+      "end": 119.78,
+      "text": "Now its influence had reached into Shurima."
+    },
+    {
+      "start": 120.18,
+      "end": 122.67,
+      "text": "And Soreana was part of that work."
+    },
+    {
+      "start": 123.07,
+      "end": 127.97,
+      "text": "Under her mother's guidance, Cassiopeia grew into a striking young woman."
+    },
+    {
+      "start": 128.37,
+      "end": 129.15,
+      "text": "Beautiful."
+    },
+    {
+      "start": 129.55,
+      "end": 130.47,
+      "text": "Brilliant."
+    },
+    {
+      "start": 130.87,
+      "end": 131.41,
+      "text": "Cunning."
+    },
+    {
+      "start": 131.81,
+      "end": 134.46,
+      "text": "But there was a coldness in her too."
+    },
+    {
+      "start": 134.86,
+      "end": 137.6,
+      "text": "She had little empathy for other people."
+    },
+    {
+      "start": 138.0,
+      "end": 140.31,
+      "text": "To her, people were tools."
+    },
+    {
+      "start": 140.71,
+      "end": 143.21,
+      "text": "You used them to reach your goal."
+    },
+    {
+      "start": 143.61,
+      "end": 145.66,
+      "text": "Then you put them aside."
+    },
+    {
+      "start": 146.06,
+      "end": 149.0,
+      "text": "Her test was simple, and brutal."
+    },
+    {
+      "start": 149.4,
+      "end": 152.13,
+      "text": "Find the people who had tried to kill her mother."
+    },
+    {
+      "start": 152.53,
+      "end": 154.06,
+      "text": "And eliminate them."
+    },
+    {
+      "start": 154.46,
+      "end": 156.89,
+      "text": "She had barely reached womanhood."
+    },
+    {
+      "start": 157.29,
+      "end": 160.45,
+      "text": "Yet she hunted them down with shocking speed."
+    },
+    {
+      "start": 160.85,
+      "end": 165.77,
+      "text": "And with that, Cassiopeia was initiated into the Black Rose."
+    },
+    {
+      "start": 166.17,
+      "end": 169.16,
+      "text": "Only then did she learn the larger plan."
+    },
+    {
+      "start": 169.56,
+      "end": 172.8,
+      "text": "The Black Rose wanted something buried in Shurima."
+    },
+    {
+      "start": 173.2,
+      "end": 174.58,
+      "text": "Something old."
+    },
+    {
+      "start": 174.98,
+      "end": 176.55,
+      "text": "Something powerful."
+    },
+    {
+      "start": 176.95,
+      "end": 182.65,
+      "text": "Using her family's wealth and resources, Cassiopeia led expeditions deep into the desert."
+    },
+    {
+      "start": 183.05,
+      "end": 185.55,
+      "text": "She raided ancient ruins."
+    },
+    {
+      "start": 185.95,
+      "end": 189.02,
+      "text": "And she hired a local mercenary to guide her."
+    },
+    {
+      "start": 189.42,
+      "end": 190.93,
+      "text": "Her name was Sivir."
+    },
+    {
+      "start": 191.33,
+      "end": 194.79,
+      "text": "Grand General Boram Darkwill had been overthrown."
+    },
+    {
+      "start": 195.19,
+      "end": 198.36,
+      "text": "Jericho Swain had taken power in a coup."
+    },
+    {
+      "start": 198.76,
+      "end": 202.06,
+      "text": "Several noble houses chose to honor the new ruler."
+    },
+    {
+      "start": 202.46,
+      "end": 204.76,
+      "text": "Including House Du Couteau."
+    },
+    {
+      "start": 205.16,
+      "end": 208.01,
+      "text": "Including Cassiopeia's own father."
+    },
+    {
+      "start": 208.41,
+      "end": 211.48,
+      "text": "To Soreana, this was betrayal."
+    },
+    {
+      "start": 211.88,
+      "end": 213.91,
+      "text": "Worse, it was danger."
+    },
+    {
+      "start": 214.31,
+      "end": 219.93,
+      "text": "If Swain had seized Noxus, then every member of the Black Rose could be in jeopardy."
+    },
+    {
+      "start": 220.33,
+      "end": 222.24,
+      "text": "A secret war was coming."
+    },
+    {
+      "start": 222.64,
+      "end": 226.84,
+      "text": "And the Black Rose needed a weapon strong enough to survive it."
+    },
+    {
+      "start": 227.24,
+      "end": 231.36,
+      "text": "So Soreana sent her daughter after the greatest prize of all."
+    },
+    {
+      "start": 231.76,
+      "end": 236.35,
+      "text": "The immense legendary power that had once made Shurima supreme."
+    },
+    {
+      "start": 236.75,
+      "end": 239.23,
+      "text": "The power of the Ascended."
+    },
+    {
+      "start": 239.63,
+      "end": 241.74,
+      "text": "Cassiopeia swore an oath."
+    },
+    {
+      "start": 242.14,
+      "end": 245.76,
+      "text": "She would return with a weapon ready for that secret war."
+    },
+    {
+      "start": 246.16,
+      "end": 248.52,
+      "text": "Or she would not return at all."
+    },
+    {
+      "start": 248.92,
+      "end": 253.97,
+      "text": "At last, her expedition unearthed a long-lost tomb of the Ascended."
+    },
+    {
+      "start": 254.37,
+      "end": 258.08,
+      "text": "But Cassiopeia had no intention of sharing it."
+    },
+    {
+      "start": 258.48,
+      "end": 261.79,
+      "text": "She planned to kill every witness from her own expedition."
+    },
+    {
+      "start": 262.19,
+      "end": 265.16,
+      "text": "Then she would claim the power alone."
+    },
+    {
+      "start": 265.56,
+      "end": 267.9,
+      "text": "Sivir was the first to fall."
+    },
+    {
+      "start": 268.3,
+      "end": 272.05,
+      "text": "Cassiopeia drove a dagger into her guide's back."
+    },
+    {
+      "start": 272.45,
+      "end": 275.72,
+      "text": "Sivir collapsed, her blood soaking into the sand."
+    },
+    {
+      "start": 276.12,
+      "end": 282.96,
+      "text": "Then Cassiopeia took Sivir's great crossblade, the Chalicar, and used it to unlock the tomb door."
+    },
+    {
+      "start": 283.36,
+      "end": 286.2,
+      "text": "And that was the moment everything turned."
+    },
+    {
+      "start": 286.6,
+      "end": 289.24,
+      "text": "Because the tomb was protected."
+    },
+    {
+      "start": 289.64,
+      "end": 292.08,
+      "text": "A curse had been placed upon it."
+    },
+    {
+      "start": 292.48,
+      "end": 295.21,
+      "text": "An ancient stone guardian rose up."
+    },
+    {
+      "start": 295.61,
+      "end": 298.82,
+      "text": "A serpent, carved from rock, suddenly alive."
+    },
+    {
+      "start": 299.22,
+      "end": 303.32,
+      "text": "It buried its fangs in Cassiopeia's flesh."
+    },
+    {
+      "start": 303.72,
+      "end": 306.63,
+      "text": "The venom was not ordinary poison."
+    },
+    {
+      "start": 307.03,
+      "end": 308.88,
+      "text": "It was arcane."
+    },
+    {
+      "start": 309.28,
+      "end": 312.55,
+      "text": "It burned through her body and began rewriting it."
+    },
+    {
+      "start": 312.95,
+      "end": 316.2,
+      "text": "Her hired soldiers carried her back across the desert."
+    },
+    {
+      "start": 316.6,
+      "end": 321.0,
+      "text": "She screamed as her body twisted into something new."
+    },
+    {
+      "start": 321.4,
+      "end": 323.53,
+      "text": "Something unspeakable."
+    },
+    {
+      "start": 323.93,
+      "end": 330.86,
+      "text": "Back in Urzeris, Cassiopeia locked herself inside the disused crypt beneath the family residence."
+    },
+    {
+      "start": 331.26,
+      "end": 335.91,
+      "text": "Alone in the cold dark, she endured the transformation."
+    },
+    {
+      "start": 336.31,
+      "end": 341.21,
+      "text": "Her legs were gone, replaced by a long, powerful serpent tail."
+    },
+    {
+      "start": 341.61,
+      "end": 346.56,
+      "text": "Scales spread across her skin, and her hands became claws."
+    },
+    {
+      "start": 346.96,
+      "end": 349.22,
+      "text": "She could spit poison."
+    },
+    {
+      "start": 349.62,
+      "end": 352.89,
+      "text": "She could crush stone as easily as glass."
+    },
+    {
+      "start": 353.29,
+      "end": 357.04,
+      "text": "For weeks, she wept and howled in that crypt."
+    },
+    {
+      "start": 357.44,
+      "end": 359.62,
+      "text": "She mourned her lost life."
+    },
+    {
+      "start": 360.02,
+      "end": 360.89,
+      "text": "Her beauty."
+    },
+    {
+      "start": 361.29,
+      "end": 362.63,
+      "text": "Her status."
+    },
+    {
+      "start": 363.03,
+      "end": 365.48,
+      "text": "The future she had imagined for herself."
+    },
+    {
+      "start": 365.88,
+      "end": 368.45,
+      "text": "One day, she could weep no more."
+    },
+    {
+      "start": 368.85,
+      "end": 371.77,
+      "text": "She dragged herself up from despair."
+    },
+    {
+      "start": 372.17,
+      "end": 374.91,
+      "text": "She decided to accept her fate."
+    },
+    {
+      "start": 375.31,
+      "end": 378.45,
+      "text": "Maybe, one day, she would even embrace it."
+    },
+    {
+      "start": 378.85,
+      "end": 382.19,
+      "text": "Because here is the twist she slowly understood."
+    },
+    {
+      "start": 382.59,
+      "end": 385.64,
+      "text": "This was not the Ascension she had hoped for."
+    },
+    {
+      "start": 386.04,
+      "end": 389.2,
+      "text": "She had not become an ascended warrior of Shurima."
+    },
+    {
+      "start": 389.6,
+      "end": 394.56,
+      "text": "But she had unearthed the magic of Shurima's dead legendary beings."
+    },
+    {
+      "start": 394.96,
+      "end": 397.84,
+      "text": "And that magic was now inside her."
+    },
+    {
+      "start": 398.24,
+      "end": 398.88,
+      "text": "Growing."
+    },
+    {
+      "start": 399.28,
+      "end": 400.3,
+      "text": "Day by day."
+    },
+    {
+      "start": 400.7,
+      "end": 405.04,
+      "text": "What she did not know was what else her betrayal had set in motion."
+    },
+    {
+      "start": 405.44,
+      "end": 408.03,
+      "text": "Sivir had not died in that tomb."
+    },
+    {
+      "start": 408.43,
+      "end": 411.75,
+      "text": "Her spilled blood carried an ancient royal bloodline."
+    },
+    {
+      "start": 412.15,
+      "end": 416.36,
+      "text": "It reawakened Azir, the last emperor of Shurima."
+    },
+    {
+      "start": 416.76,
+      "end": 419.25,
+      "text": "He healed Sivir's mortal wound."
+    },
+    {
+      "start": 419.65,
+      "end": 423.88,
+      "text": "And the buried capital of Shurima rose again from the sand."
+    },
+    {
+      "start": 424.28,
+      "end": 427.04,
+      "text": "Cassiopeia had gone looking for a weapon."
+    },
+    {
+      "start": 427.44,
+      "end": 430.4,
+      "text": "Instead, she had helped wake an empire."
+    },
+    {
+      "start": 430.8,
+      "end": 434.32,
+      "text": "But her own story was still unfolding in the shadows."
+    },
+    {
+      "start": 434.72,
+      "end": 437.69,
+      "text": "She began leaving the crypt at night."
+    },
+    {
+      "start": 438.09,
+      "end": 441.2,
+      "text": "She moved across rooftops, unseen."
+    },
+    {
+      "start": 441.6,
+      "end": 444.57,
+      "text": "Then she found a man she had been watching."
+    },
+    {
+      "start": 444.97,
+      "end": 446.74,
+      "text": "A Noxian soldier."
+    },
+    {
+      "start": 447.14,
+      "end": 452.6,
+      "text": "A drunk, brutal man who murdered children for drake meat, because it was profitable."
+    },
+    {
+      "start": 453.0,
+      "end": 458.36,
+      "text": "A man who had killed three women and left their faces barely recognizable."
+    },
+    {
+      "start": 458.76,
+      "end": 461.42,
+      "text": "Cassiopeia followed him through the streets."
+    },
+    {
+      "start": 461.82,
+      "end": 464.69,
+      "text": "She spoke to him from the darkness."
+    },
+    {
+      "start": 465.09,
+      "end": 467.7,
+      "text": "He demanded that she show herself."
+    },
+    {
+      "start": 468.1,
+      "end": 470.04,
+      "text": "So she did."
+    },
+    {
+      "start": 470.44,
+      "end": 473.18,
+      "text": "She rose before him to her full height."
+    },
+    {
+      "start": 473.58,
+      "end": 475.92,
+      "text": "His eyes widened in horror."
+    },
+    {
+      "start": 476.32,
+      "end": 478.44,
+      "text": "He called her a monster."
+    },
+    {
+      "start": 478.84,
+      "end": 483.17,
+      "text": "She only answered that it was not the worst thing she had been called."
+    },
+    {
+      "start": 483.57,
+      "end": 486.87,
+      "text": "She whipped her tail across his legs and knocked him down."
+    },
+    {
+      "start": 487.27,
+      "end": 491.63,
+      "text": "She coiled around his chest and squeezed until his bones cracked."
+    },
+    {
+      "start": 492.03,
+      "end": 496.08,
+      "text": "Then, in that moment, he recognized her face."
+    },
+    {
+      "start": 496.48,
+      "end": 498.54,
+      "text": "The Lady Cassiopeia."
+    },
+    {
+      "start": 498.94,
+      "end": 500.51,
+      "text": "He mocked her fall."
+    },
+    {
+      "start": 500.91,
+      "end": 505.01,
+      "text": "From such great heights, he said, how far she had fallen."
+    },
+    {
+      "start": 505.41,
+      "end": 507.65,
+      "text": "That was his final mistake."
+    },
+    {
+      "start": 508.05,
+      "end": 512.22,
+      "text": "Cassiopeia screamed, pouring all her rage into the sound."
+    },
+    {
+      "start": 512.62,
+      "end": 515.1,
+      "text": "Rage at her transformation."
+    },
+    {
+      "start": 515.5,
+      "end": 517.84,
+      "text": "Anger at her lost privilege."
+    },
+    {
+      "start": 518.24,
+      "end": 520.78,
+      "text": "Resentment at her failed ambitions."
+    },
+    {
+      "start": 521.18,
+      "end": 523.83,
+      "text": "Emerald light blazed from her eyes."
+    },
+    {
+      "start": 524.23,
+      "end": 527.96,
+      "text": "And the man petrified from the inside out."
+    },
+    {
+      "start": 528.36,
+      "end": 530.63,
+      "text": "His flesh became stone."
+    },
+    {
+      "start": 531.03,
+      "end": 533.53,
+      "text": "His last cry died in his throat."
+    },
+    {
+      "start": 533.93,
+      "end": 536.64,
+      "text": "She touched the statue's hard cheek."
+    },
+    {
+      "start": 537.04,
+      "end": 541.54,
+      "text": "Then she smashed it with her tail, and it crumbled into dust and rubble."
+    },
+    {
+      "start": 541.94,
+      "end": 545.73,
+      "text": "And in that moment, Cassiopeia understood her new life."
+    },
+    {
+      "start": 546.13,
+      "end": 549.3,
+      "text": "Before, she had to manipulate people."
+    },
+    {
+      "start": 549.7,
+      "end": 550.49,
+      "text": "Bribe them."
+    },
+    {
+      "start": 550.89,
+      "end": 551.73,
+      "text": "Persuade them."
+    },
+    {
+      "start": 552.13,
+      "end": 554.86,
+      "text": "Now she could simply take what she wanted."
+    },
+    {
+      "start": 555.26,
+      "end": 557.74,
+      "text": "That does not mean she became free."
+    },
+    {
+      "start": 558.14,
+      "end": 563.41,
+      "text": "She still serves the schemes of the Black Rose, just as she and her mother planned."
+    },
+    {
+      "start": 563.81,
+      "end": 566.46,
+      "text": "The secret war still looms."
+    },
+    {
+      "start": 566.86,
+      "end": 569.31,
+      "text": "Swain still rules Noxus."
+    },
+    {
+      "start": 569.71,
+      "end": 573.78,
+      "text": "And somewhere out there is Sivir, the woman she left for dead."
+    },
+    {
+      "start": 574.18,
+      "end": 577.94,
+      "text": "Cassiopeia's power keeps growing inside her."
+    },
+    {
+      "start": 578.34,
+      "end": 581.65,
+      "text": "But into what, even she cannot guess."
+    },
+    {
+      "start": 582.05,
+      "end": 583.94,
+      "text": "So ask yourself this."
+    },
+    {
+      "start": 584.34,
+      "end": 586.94,
+      "text": "Did the tomb curse Cassiopeia?"
+    },
+    {
+      "start": 587.34,
+      "end": 590.68,
+      "text": "Or did it only reveal what she had always been?"
+    },
+    {
+      "start": 591.08,
+      "end": 592.84,
+      "text": "A beautiful voice."
+    },
+    {
+      "start": 593.24,
+      "end": 595.05,
+      "text": "A patient mind."
+    },
+    {
+      "start": 595.45,
+      "end": 599.49,
+      "text": "And a serpent, waiting for the perfect moment to strike."
+    }
+  ]
+}

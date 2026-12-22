@@ -1,5 +1,5 @@
 // 100% Free Public CDNs (Zero API Key, Zero Cost)
-const DDRAGON_VERSION = '16.24.1';
+export const DDRAGON_VERSION = '16.24.1';
 
 const DDRAGON_KEY_ALIASES: Record<string, string> = {
   reksai: 'RekSai',
@@ -16,6 +16,14 @@ const DDRAGON_KEY_ALIASES: Record<string, string> = {
   jarvaniv: 'JarvanIV',
   monkeyking: 'MonkeyKing',
   wukong: 'MonkeyKing',
+  kaisa: 'Kaisa',
+  belveth: 'Belveth',
+  chogath: 'Chogath',
+  khazix: 'Khazix',
+  velkoz: 'Velkoz',
+  leblanc: 'Leblanc',
+  fiddlesticks: 'Fiddlesticks',
+  nunu: 'Nunu',
 };
 
 function normalizeDDragonChampKey(championKey: string): string {

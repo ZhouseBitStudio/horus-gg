@@ -1,0 +1,772 @@
+{
+  "champion": "Illaoi",
+  "language": "english",
+  "duration": 619.87,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.96,
+      "text": "In Bilgewater, when the Mist creeps toward the harbor,"
+    },
+    {
+      "start": 4.36,
+      "end": 6.93,
+      "text": "most people run for locked doors."
+    },
+    {
+      "start": 7.33,
+      "end": 10.36,
+      "text": "But one woman walks straight toward it."
+    },
+    {
+      "start": 10.76,
+      "end": 13.86,
+      "text": "A massive golden idol rests on her shoulder."
+    },
+    {
+      "start": 14.26,
+      "end": 17.34,
+      "text": "And her laughter rises above the waves."
+    },
+    {
+      "start": 17.74,
+      "end": 19.39,
+      "text": "That is Illaoi."
+    },
+    {
+      "start": 19.79,
+      "end": 22.18,
+      "text": "She will not ask who you are."
+    },
+    {
+      "start": 22.58,
+      "end": 25.02,
+      "text": "She will ask what you truly desire."
+    },
+    {
+      "start": 25.42,
+      "end": 27.62,
+      "text": "And if you cannot answer..."
+    },
+    {
+      "start": 28.02,
+      "end": 31.38,
+      "text": "why might your own soul become the test?"
+    },
+    {
+      "start": 31.78,
+      "end": 36.33,
+      "text": "Illaoi comes from the Buhru, the native people of the Serpent Isles."
+    },
+    {
+      "start": 36.73,
+      "end": 40.88,
+      "text": "Bilgewater, the pirate city, sits on those same islands."
+    },
+    {
+      "start": 41.28,
+      "end": 44.97,
+      "text": "But the Buhru do not see it as a city of glory."
+    },
+    {
+      "start": 45.37,
+      "end": 48.88,
+      "text": "To them, it is a filthy gutter, full of foreigners."
+    },
+    {
+      "start": 49.28,
+      "end": 54.52,
+      "text": "Their holy home is the island of Buhru itself, with its golden temples."
+    },
+    {
+      "start": 54.92,
+      "end": 59.3,
+      "text": "There, Illaoi was raised in the faith of Nagakabouros."
+    },
+    {
+      "start": 59.7,
+      "end": 65.99,
+      "text": "Sailors call this legendary being the Great Kraken, the Mother Serpent, or the Bearded Lady."
+    },
+    {
+      "start": 66.39,
+      "end": 71.52,
+      "text": "She is the lady of life, of ocean storms, and above all, of motion."
+    },
+    {
+      "start": 71.92,
+      "end": 75.05,
+      "text": "Her faith rests on three simple truths."
+    },
+    {
+      "start": 75.45,
+      "end": 78.41,
+      "text": "Every spirit was born to serve the universe."
+    },
+    {
+      "start": 78.81,
+      "end": 83.35,
+      "text": "Desire was placed inside every living being on purpose."
+    },
+    {
+      "start": 83.75,
+      "end": 89.35,
+      "text": "And the universe only moves toward its destiny when living creatures chase what they desire."
+    },
+    {
+      "start": 89.75,
+      "end": 92.82,
+      "text": "Desire is not a sin in this faith."
+    },
+    {
+      "start": 93.22,
+      "end": 95.23,
+      "text": "Standing still is the sin."
+    },
+    {
+      "start": 95.63,
+      "end": 98.0,
+      "text": "Comfort can become a cage."
+    },
+    {
+      "start": 98.4,
+      "end": 100.93,
+      "text": "Fear can become a chain."
+    },
+    {
+      "start": 101.33,
+      "end": 106.28,
+      "text": "And a life that refuses to move is a life that blocks the whole universe."
+    },
+    {
+      "start": 106.68,
+      "end": 109.56,
+      "text": "Illaoi was chosen for something far heavier."
+    },
+    {
+      "start": 109.96,
+      "end": 113.34,
+      "text": "She became the Truth Bearer of Nagakabouros."
+    },
+    {
+      "start": 113.74,
+      "end": 118.34,
+      "text": "The strongest and most respected Truth Bearer in a hundred generations."
+    },
+    {
+      "start": 118.74,
+      "end": 123.5,
+      "text": "Her duty was to unblock the flow of the universe with her own hands."
+    },
+    {
+      "start": 123.9,
+      "end": 126.12,
+      "text": "That duty had two sides."
+    },
+    {
+      "start": 126.52,
+      "end": 130.72,
+      "text": "First, she was the spearhead in the war against undeath."
+    },
+    {
+      "start": 131.12,
+      "end": 135.07,
+      "text": "The dead of the Shadow Isles do not move forward."
+    },
+    {
+      "start": 135.47,
+      "end": 140.25,
+      "text": "They cling, they hunger, and they drag the living into stillness."
+    },
+    {
+      "start": 140.65,
+      "end": 144.15,
+      "text": "To Illaoi, that is an abomination."
+    },
+    {
+      "start": 144.55,
+      "end": 150.38,
+      "text": "When the Black Mist rolls in during a Harrowing, she does not hide behind temple walls."
+    },
+    {
+      "start": 150.78,
+      "end": 154.94,
+      "text": "She meets its strongest spirits head on, and she drives the Mist back."
+    },
+    {
+      "start": 155.34,
+      "end": 158.51,
+      "text": "Second, she had to seek out people of great potential."
+    },
+    {
+      "start": 158.91,
+      "end": 160.77,
+      "text": "And she had to test them."
+    },
+    {
+      "start": 161.17,
+      "end": 166.64,
+      "text": "Her weapon is the Eye of Nagakabouros, a massive golden idol."
+    },
+    {
+      "start": 167.04,
+      "end": 170.04,
+      "text": "She carries it like other people carry a pack."
+    },
+    {
+      "start": 170.44,
+      "end": 173.59,
+      "text": "With it, she rips a person's spirit from their body."
+    },
+    {
+      "start": 173.99,
+      "end": 177.72,
+      "text": "Then that person must stand and fight for their own worth."
+    },
+    {
+      "start": 178.12,
+      "end": 181.43,
+      "text": "Only the will to live, and the will to move."
+    },
+    {
+      "start": 181.83,
+      "end": 184.44,
+      "text": "Those who fail are annihilated."
+    },
+    {
+      "start": 184.84,
+      "end": 190.77,
+      "text": "Those who survive often find, at last, the courage to chase their true destiny."
+    },
+    {
+      "start": 191.17,
+      "end": 194.12,
+      "text": "But here is where Illaoi broke with her own people."
+    },
+    {
+      "start": 194.52,
+      "end": 199.24,
+      "text": "At the height of her power, she left the golden temples of Buhru."
+    },
+    {
+      "start": 199.64,
+      "end": 201.94,
+      "text": "She went to live in Bilgewater."
+    },
+    {
+      "start": 202.34,
+      "end": 204.99,
+      "text": "The pirate city her people despised."
+    },
+    {
+      "start": 205.39,
+      "end": 208.16,
+      "text": "The other priests were furious."
+    },
+    {
+      "start": 208.56,
+      "end": 210.82,
+      "text": "Illaoi saw it differently."
+    },
+    {
+      "start": 211.22,
+      "end": 215.26,
+      "text": "If the universe was blocked anywhere, it was blocked there."
+    },
+    {
+      "start": 215.66,
+      "end": 220.99,
+      "text": "Bilgewater was full of people with enormous desire and enormous fear."
+    },
+    {
+      "start": 221.39,
+      "end": 226.76,
+      "text": "So she stayed, and she became its rough, laughing, terrifying guardian."
+    },
+    {
+      "start": 227.16,
+      "end": 231.5,
+      "text": "There was one man in Bilgewater who knew her before all of this."
+    },
+    {
+      "start": 231.9,
+      "end": 232.89,
+      "text": "Gangplank."
+    },
+    {
+      "start": 233.29,
+      "end": 239.24,
+      "text": "Long before he ruled the city as its feared pirate king, he and Illaoi were lovers."
+    },
+    {
+      "start": 239.64,
+      "end": 244.03,
+      "text": "But when Illaoi was chosen as Truth Bearer, she ended it."
+    },
+    {
+      "start": 244.43,
+      "end": 248.99,
+      "text": "She chose the great power she served over the life she could have had with him."
+    },
+    {
+      "start": 249.39,
+      "end": 252.35,
+      "text": "Ten years passed without them seeing each other."
+    },
+    {
+      "start": 252.75,
+      "end": 260.46,
+      "text": "In those years, Gangplank became a monster of control and cruelty, shaped by the hatred his father had beaten into him."
+    },
+    {
+      "start": 260.86,
+      "end": 264.06,
+      "text": "Then, in one night, he lost everything."
+    },
+    {
+      "start": 264.46,
+      "end": 272.62,
+      "text": "Sarah Fortune, the woman known as Miss Fortune, destroyed his ship, shattered his power, and left him broken and believed dead."
+    },
+    {
+      "start": 273.02,
+      "end": 276.08,
+      "text": "The Buhru pulled his ruined body from the sea."
+    },
+    {
+      "start": 276.48,
+      "end": 279.22,
+      "text": "And Gangplank crawled to Illaoi."
+    },
+    {
+      "start": 279.62,
+      "end": 282.72,
+      "text": "He begged her to speak to the Buhru chiefs."
+    },
+    {
+      "start": 283.12,
+      "end": 285.72,
+      "text": "He begged her to give him back his city."
+    },
+    {
+      "start": 286.12,
+      "end": 289.15,
+      "text": "What did the woman who once loved him do?"
+    },
+    {
+      "start": 289.55,
+      "end": 291.87,
+      "text": "She gave him nothing."
+    },
+    {
+      "start": 292.27,
+      "end": 293.43,
+      "text": "No pity."
+    },
+    {
+      "start": 293.83,
+      "end": 295.09,
+      "text": "No comfort."
+    },
+    {
+      "start": 295.49,
+      "end": 296.79,
+      "text": "No promises."
+    },
+    {
+      "start": 297.19,
+      "end": 300.34,
+      "text": "She asked him what he was going to do about it."
+    },
+    {
+      "start": 300.74,
+      "end": 304.63,
+      "text": "And Illaoi knew the truth she had avoided for years."
+    },
+    {
+      "start": 305.03,
+      "end": 308.06,
+      "text": "She had ignored her duty because she had loved him."
+    },
+    {
+      "start": 308.46,
+      "end": 311.35,
+      "text": "Gangplank had stopped moving long ago."
+    },
+    {
+      "start": 311.75,
+      "end": 315.06,
+      "text": "He had been festering in hatred and self pity."
+    },
+    {
+      "start": 315.46,
+      "end": 318.61,
+      "text": "So she did the hardest thing a lover can do."
+    },
+    {
+      "start": 319.01,
+      "end": 320.39,
+      "text": "She tested him."
+    },
+    {
+      "start": 320.79,
+      "end": 324.85,
+      "text": "The Eye of Nagakabouros tore his spirit from his body."
+    },
+    {
+      "start": 325.25,
+      "end": 330.67,
+      "text": "His soul stood before her, burning blue, flickering through the lives he had lived."
+    },
+    {
+      "start": 331.07,
+      "end": 337.03,
+      "text": "Illaoi and the power of Nagakabouros beat that spirit down again and again."
+    },
+    {
+      "start": 337.43,
+      "end": 339.08,
+      "text": "Gangplank screamed."
+    },
+    {
+      "start": 339.48,
+      "end": 340.64,
+      "text": "He bled."
+    },
+    {
+      "start": 341.04,
+      "end": 342.82,
+      "text": "He nearly broke."
+    },
+    {
+      "start": 343.22,
+      "end": 347.3,
+      "text": "But at the end, with his last strength, he stood up."
+    },
+    {
+      "start": 347.7,
+      "end": 350.42,
+      "text": "He walked back into his own spirit."
+    },
+    {
+      "start": 350.82,
+      "end": 353.83,
+      "text": "And he declared that he would be king again."
+    },
+    {
+      "start": 354.23,
+      "end": 356.15,
+      "text": "He had passed."
+    },
+    {
+      "start": 356.55,
+      "end": 359.52,
+      "text": "So Illaoi ordered her people to support him."
+    },
+    {
+      "start": 359.92,
+      "end": 364.56,
+      "text": "The Buhru nursed him back to health and gave him a new arm of iron."
+    },
+    {
+      "start": 364.96,
+      "end": 367.53,
+      "text": "She had not saved the man she loved."
+    },
+    {
+      "start": 367.93,
+      "end": 370.67,
+      "text": "She had forced him to save himself."
+    },
+    {
+      "start": 371.07,
+      "end": 374.07,
+      "text": "Soon after, the Black Mist came for the city."
+    },
+    {
+      "start": 374.47,
+      "end": 381.46,
+      "text": "A Harrowing like no other, led by Hecarim, the Shadow of War, and the chain warden Thresh."
+    },
+    {
+      "start": 381.86,
+      "end": 386.42,
+      "text": "Illaoi had warned Sarah Fortune and given her a coral pendant."
+    },
+    {
+      "start": 386.82,
+      "end": 393.77,
+      "text": "Then the survivors ran to Illaoi's temple, and Sarah pressed that pendant to the door and called her name."
+    },
+    {
+      "start": 394.17,
+      "end": 398.59,
+      "text": "Hecarim broke through anyway, crushing men and stealing souls."
+    },
+    {
+      "start": 398.99,
+      "end": 402.11,
+      "text": "Inside, Illaoi called on Nagakabouros."
+    },
+    {
+      "start": 402.51,
+      "end": 407.34,
+      "text": "Light poured from the temple and tore the trapped souls free from the Mist."
+    },
+    {
+      "start": 407.74,
+      "end": 410.52,
+      "text": "Then Illaoi did something no one expected."
+    },
+    {
+      "start": 410.92,
+      "end": 413.91,
+      "text": "She offered Hecarim freedom from undeath."
+    },
+    {
+      "start": 414.31,
+      "end": 418.46,
+      "text": "For one moment, the light showed the young knight he had once been."
+    },
+    {
+      "start": 418.86,
+      "end": 421.85,
+      "text": "He refused, and he attacked."
+    },
+    {
+      "start": 422.25,
+      "end": 424.02,
+      "text": "Sarah stopped the blow."
+    },
+    {
+      "start": 424.42,
+      "end": 429.72,
+      "text": "And the light of the Mother Serpent spread over Bilgewater until the Mist withdrew."
+    },
+    {
+      "start": 430.12,
+      "end": 432.57,
+      "text": "Illaoi had saved the city."
+    },
+    {
+      "start": 432.97,
+      "end": 435.55,
+      "text": "But she knew the Mist would return."
+    },
+    {
+      "start": 435.95,
+      "end": 437.8,
+      "text": "It always returns."
+    },
+    {
+      "start": 438.2,
+      "end": 440.11,
+      "text": "It returned with a king."
+    },
+    {
+      "start": 440.51,
+      "end": 444.57,
+      "text": "Sarah feared another Harrowing and came to Illaoi for help."
+    },
+    {
+      "start": 444.97,
+      "end": 451.87,
+      "text": "Nagakabouros gave Illaoi a vision of the Bloodharbor Ripper, the drowned killer called Pyke."
+    },
+    {
+      "start": 452.27,
+      "end": 455.29,
+      "text": "Illaoi hunted him down and put him to the test."
+    },
+    {
+      "start": 455.69,
+      "end": 460.97,
+      "text": "To her shock, Nagakabouros found even Pyke worthy, and he escaped."
+    },
+    {
+      "start": 461.37,
+      "end": 463.62,
+      "text": "Something enormous was coming."
+    },
+    {
+      "start": 464.02,
+      "end": 467.0,
+      "text": "Soon an unlikely crew stood together."
+    },
+    {
+      "start": 467.4,
+      "end": 473.32,
+      "text": "Illaoi, Sarah, Braum, the swordsman Yasuo, and the fox spirit Ahri."
+    },
+    {
+      "start": 473.72,
+      "end": 478.82,
+      "text": "Even Pyke joined them, because Nagakabouros had quieted the voices in his head."
+    },
+    {
+      "start": 479.22,
+      "end": 481.68,
+      "text": "Their enemy was the worst of all."
+    },
+    {
+      "start": 482.08,
+      "end": 485.14,
+      "text": "Gangplank had made a deal with Thresh."
+    },
+    {
+      "start": 485.54,
+      "end": 494.83,
+      "text": "He had raided a Buhru temple, stolen sacred artifacts, and helped awaken Viego, the Ruined King, the source of the Black Mist itself."
+    },
+    {
+      "start": 495.23,
+      "end": 501.02,
+      "text": "So Illaoi sailed to the Shadow Isles with her enemies and her allies alike."
+    },
+    {
+      "start": 501.42,
+      "end": 503.89,
+      "text": "They fought through Thresh's fortress."
+    },
+    {
+      "start": 504.29,
+      "end": 509.57,
+      "text": "They faced Viego, who possessed Gangplank's body and left him to hold them back."
+    },
+    {
+      "start": 509.97,
+      "end": 518.94,
+      "text": "Then, at an ancient forge, they called on Nagakabouros herself to cleanse a corrupted amulet, the one weapon that could hold Viego."
+    },
+    {
+      "start": 519.34,
+      "end": 522.91,
+      "text": "Nagakabouros sent an avatar to test them first."
+    },
+    {
+      "start": 523.31,
+      "end": 526.42,
+      "text": "They passed, and the amulet was cleansed."
+    },
+    {
+      "start": 526.82,
+      "end": 530.81,
+      "text": "On the way back, Illaoi finally told Sarah the truth."
+    },
+    {
+      "start": 531.21,
+      "end": 533.79,
+      "text": "She was the one who had saved Gangplank."
+    },
+    {
+      "start": 534.19,
+      "end": 537.48,
+      "text": "In Bilgewater, the crew faced Viego together."
+    },
+    {
+      "start": 537.88,
+      "end": 540.47,
+      "text": "They weakened him with his own memories."
+    },
+    {
+      "start": 540.87,
+      "end": 545.35,
+      "text": "Sarah turned the amulet on him and nearly fell to his corruption."
+    },
+    {
+      "start": 545.75,
+      "end": 547.47,
+      "text": "Her friends pulled her back."
+    },
+    {
+      "start": 547.87,
+      "end": 551.96,
+      "text": "And Viego was trapped inside the amulet, screaming."
+    },
+    {
+      "start": 552.36,
+      "end": 554.66,
+      "text": "Sarah trusted Illaoi with it."
+    },
+    {
+      "start": 555.06,
+      "end": 558.02,
+      "text": "Illaoi refused to simply hide it."
+    },
+    {
+      "start": 558.42,
+      "end": 567.21,
+      "text": "She carried the screaming lockbox to the Shadow Isles, searching for Yorick, the gravekeeper, the last of the brotherhood that made it."
+    },
+    {
+      "start": 567.61,
+      "end": 571.63,
+      "text": "Together they planned to destroy it in volcanic fire."
+    },
+    {
+      "start": 572.03,
+      "end": 573.91,
+      "text": "But they were betrayed."
+    },
+    {
+      "start": 574.31,
+      "end": 579.05,
+      "text": "A servant of Thresh seized the amulet and carried it back to his master."
+    },
+    {
+      "start": 579.45,
+      "end": 584.54,
+      "text": "And from that theft, Viego would one day break free and threaten the whole world."
+    },
+    {
+      "start": 584.94,
+      "end": 587.85,
+      "text": "So where does Illaoi stand now?"
+    },
+    {
+      "start": 588.25,
+      "end": 591.04,
+      "text": "In Bilgewater, where she chose to be."
+    },
+    {
+      "start": 591.44,
+      "end": 596.11,
+      "text": "Between two rivals, Sarah and Gangplank, who still fight over the city."
+    },
+    {
+      "start": 596.51,
+      "end": 600.53,
+      "text": "Between the living and the Mist that always returns."
+    },
+    {
+      "start": 600.93,
+      "end": 603.17,
+      "text": "But she never stood still."
+    },
+    {
+      "start": 603.57,
+      "end": 606.77,
+      "text": "That is her whole faith, and her whole life."
+    },
+    {
+      "start": 607.17,
+      "end": 611.28,
+      "text": "So the next time your life feels stuck, remember her question."
+    },
+    {
+      "start": 611.68,
+      "end": 613.44,
+      "text": "Not, who will save you."
+    },
+    {
+      "start": 613.84,
+      "end": 616.29,
+      "text": "But, what are you going to do about it?"
+    },
+    {
+      "start": 616.69,
+      "end": 619.87,
+      "text": "Because the universe is waiting for you to move."
+    }
+  ]
+}

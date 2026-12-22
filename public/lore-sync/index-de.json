@@ -1,0 +1,1386 @@
+[
+  {
+    "champion": "Aatrox",
+    "language": "german",
+    "duration": 656.34,
+    "segments": 17,
+    "file": "Aatrox/Aatrox-german-pure.mp3",
+    "timestamps": "Aatrox-de.json"
+  },
+  {
+    "champion": "Ahri",
+    "language": "german",
+    "duration": 906.56,
+    "segments": 33,
+    "file": "Ahri/Ahri-german-pure.mp3",
+    "timestamps": "Ahri-de.json"
+  },
+  {
+    "champion": "Akali",
+    "language": "german",
+    "duration": 637.89,
+    "segments": 27,
+    "file": "Akali/Akali-german-pure.mp3",
+    "timestamps": "Akali-de.json"
+  },
+  {
+    "champion": "Akshan",
+    "language": "german",
+    "duration": 599.88,
+    "segments": 18,
+    "file": "Akshan/Akshan-german-pure.mp3",
+    "timestamps": "Akshan-de.json"
+  },
+  {
+    "champion": "Alistar",
+    "language": "german",
+    "duration": 621.76,
+    "segments": 21,
+    "file": "Alistar/Alistar-german-pure.mp3",
+    "timestamps": "Alistar-de.json"
+  },
+  {
+    "champion": "Ambessa",
+    "language": "german",
+    "duration": 631.3,
+    "segments": 45,
+    "file": "Ambessa/Ambessa-german-pure.mp3",
+    "timestamps": "Ambessa-de.json"
+  },
+  {
+    "champion": "Amumu",
+    "language": "german",
+    "duration": 607.5,
+    "segments": 58,
+    "file": "Amumu/Amumu-german-pure.mp3",
+    "timestamps": "Amumu-de.json"
+  },
+  {
+    "champion": "Anivia",
+    "language": "german",
+    "duration": 656.8,
+    "segments": 15,
+    "file": "Anivia/Anivia-german-pure.mp3",
+    "timestamps": "Anivia-de.json"
+  },
+  {
+    "champion": "Annie",
+    "language": "german",
+    "duration": 617.52,
+    "segments": 15,
+    "file": "Annie/Annie-german-pure.mp3",
+    "timestamps": "Annie-de.json"
+  },
+  {
+    "champion": "Aphelios",
+    "language": "german",
+    "duration": 651.49,
+    "segments": 15,
+    "file": "Aphelios/Aphelios-german-pure.mp3",
+    "timestamps": "Aphelios-de.json"
+  },
+  {
+    "champion": "Ashe",
+    "language": "german",
+    "duration": 672.82,
+    "segments": 25,
+    "file": "Ashe/Ashe-german-pure.mp3",
+    "timestamps": "Ashe-de.json"
+  },
+  {
+    "champion": "AurelionSol",
+    "language": "german",
+    "duration": 595.11,
+    "segments": 22,
+    "file": "AurelionSol/AurelionSol-german-pure.mp3",
+    "timestamps": "AurelionSol-de.json"
+  },
+  {
+    "champion": "Aurora",
+    "language": "german",
+    "duration": 699.56,
+    "segments": 176,
+    "file": "Aurora/Aurora-german-pure.mp3",
+    "timestamps": "Aurora-de.json"
+  },
+  {
+    "champion": "Azir",
+    "language": "german",
+    "duration": 679.78,
+    "segments": 36,
+    "file": "Azir/Azir-german-pure.mp3",
+    "timestamps": "Azir-de.json"
+  },
+  {
+    "champion": "Bard",
+    "language": "german",
+    "duration": 668.08,
+    "segments": 14,
+    "file": "Bard/Bard-german-pure.mp3",
+    "timestamps": "Bard-de.json"
+  },
+  {
+    "champion": "Belveth",
+    "language": "german",
+    "duration": 650.59,
+    "segments": 30,
+    "file": "Belveth/Belveth-german-pure.mp3",
+    "timestamps": "Belveth-de.json"
+  },
+  {
+    "champion": "Blitzcrank",
+    "language": "german",
+    "duration": 570.7,
+    "segments": 28,
+    "file": "Blitzcrank/Blitzcrank-german-pure.mp3",
+    "timestamps": "Blitzcrank-de.json"
+  },
+  {
+    "champion": "Brand",
+    "language": "german",
+    "duration": 623.81,
+    "segments": 16,
+    "file": "Brand/Brand-german-pure.mp3",
+    "timestamps": "Brand-de.json"
+  },
+  {
+    "champion": "Braum",
+    "language": "german",
+    "duration": 646.91,
+    "segments": 147,
+    "file": "Braum/Braum-german-pure.mp3",
+    "timestamps": "Braum-de.json"
+  },
+  {
+    "champion": "Briar",
+    "language": "german",
+    "duration": 507.24,
+    "segments": 27,
+    "file": "Briar/Briar-german-pure.mp3",
+    "timestamps": "Briar-de.json"
+  },
+  {
+    "champion": "Caitlyn",
+    "language": "german",
+    "duration": 627.41,
+    "segments": 25,
+    "file": "Caitlyn/Caitlyn-german-pure.mp3",
+    "timestamps": "Caitlyn-de.json"
+  },
+  {
+    "champion": "Camille",
+    "language": "german",
+    "duration": 641.76,
+    "segments": 39,
+    "file": "Camille/Camille-german-pure.mp3",
+    "timestamps": "Camille-de.json"
+  },
+  {
+    "champion": "Cassiopeia",
+    "language": "german",
+    "duration": 622.06,
+    "segments": 172,
+    "file": "Cassiopeia/Cassiopeia-german-pure.mp3",
+    "timestamps": "Cassiopeia-de.json"
+  },
+  {
+    "champion": "Chogath",
+    "language": "german",
+    "duration": 612.67,
+    "segments": 19,
+    "file": "Chogath/Chogath-german-pure.mp3",
+    "timestamps": "Chogath-de.json"
+  },
+  {
+    "champion": "Corki",
+    "language": "german",
+    "duration": 619.98,
+    "segments": 13,
+    "file": "Corki/Corki-german-pure.mp3",
+    "timestamps": "Corki-de.json"
+  },
+  {
+    "champion": "Darius",
+    "language": "german",
+    "duration": 625.8,
+    "segments": 20,
+    "file": "Darius/Darius-german-pure.mp3",
+    "timestamps": "Darius-de.json"
+  },
+  {
+    "champion": "Diana",
+    "language": "german",
+    "duration": 642.24,
+    "segments": 24,
+    "file": "Diana/Diana-german-pure.mp3",
+    "timestamps": "Diana-de.json"
+  },
+  {
+    "champion": "DrMundo",
+    "language": "german",
+    "duration": 511.04,
+    "segments": 33,
+    "file": "DrMundo/DrMundo-german-pure.mp3",
+    "timestamps": "DrMundo-de.json"
+  },
+  {
+    "champion": "Draven",
+    "language": "german",
+    "duration": 620.73,
+    "segments": 12,
+    "file": "Draven/Draven-german-pure.mp3",
+    "timestamps": "Draven-de.json"
+  },
+  {
+    "champion": "Ekko",
+    "language": "german",
+    "duration": 599.46,
+    "segments": 17,
+    "file": "Ekko/Ekko-german-pure.mp3",
+    "timestamps": "Ekko-de.json"
+  },
+  {
+    "champion": "Elise",
+    "language": "german",
+    "duration": 606.84,
+    "segments": 35,
+    "file": "Elise/Elise-german-pure.mp3",
+    "timestamps": "Elise-de.json"
+  },
+  {
+    "champion": "Evelynn",
+    "language": "german",
+    "duration": 604.66,
+    "segments": 17,
+    "file": "Evelynn/Evelynn-german-pure.mp3",
+    "timestamps": "Evelynn-de.json"
+  },
+  {
+    "champion": "Ezreal",
+    "language": "german",
+    "duration": 607.66,
+    "segments": 72,
+    "file": "Ezreal/Ezreal-german-pure.mp3",
+    "timestamps": "Ezreal-de.json"
+  },
+  {
+    "champion": "Fiddlesticks",
+    "language": "german",
+    "duration": 647.32,
+    "segments": 13,
+    "file": "Fiddlesticks/Fiddlesticks-german-pure.mp3",
+    "timestamps": "Fiddlesticks-de.json"
+  },
+  {
+    "champion": "Fiora",
+    "language": "german",
+    "duration": 582.78,
+    "segments": 36,
+    "file": "Fiora/Fiora-german-pure.mp3",
+    "timestamps": "Fiora-de.json"
+  },
+  {
+    "champion": "Fizz",
+    "language": "german",
+    "duration": 627.06,
+    "segments": 23,
+    "file": "Fizz/Fizz-german-pure.mp3",
+    "timestamps": "Fizz-de.json"
+  },
+  {
+    "champion": "Galio",
+    "language": "german",
+    "duration": 638.26,
+    "segments": 49,
+    "file": "Galio/Galio-german-pure.mp3",
+    "timestamps": "Galio-de.json"
+  },
+  {
+    "champion": "Gangplank",
+    "language": "german",
+    "duration": 613.65,
+    "segments": 35,
+    "file": "Gangplank/Gangplank-german-pure.mp3",
+    "timestamps": "Gangplank-de.json"
+  },
+  {
+    "champion": "Garen",
+    "language": "german",
+    "duration": 661.42,
+    "segments": 16,
+    "file": "Garen/Garen-german-pure.mp3",
+    "timestamps": "Garen-de.json"
+  },
+  {
+    "champion": "Gnar",
+    "language": "german",
+    "duration": 586.32,
+    "segments": 21,
+    "file": "Gnar/Gnar-german-pure.mp3",
+    "timestamps": "Gnar-de.json"
+  },
+  {
+    "champion": "Gragas",
+    "language": "german",
+    "duration": 657.77,
+    "segments": 33,
+    "file": "Gragas/Gragas-german-pure.mp3",
+    "timestamps": "Gragas-de.json"
+  },
+  {
+    "champion": "Graves",
+    "language": "german",
+    "duration": 644.19,
+    "segments": 157,
+    "file": "Graves/Graves-german-pure.mp3",
+    "timestamps": "Graves-de.json"
+  },
+  {
+    "champion": "Gwen",
+    "language": "german",
+    "duration": 626.86,
+    "segments": 31,
+    "file": "Gwen/Gwen-german-pure.mp3",
+    "timestamps": "Gwen-de.json"
+  },
+  {
+    "champion": "Hecarim",
+    "language": "german",
+    "duration": 669.35,
+    "segments": 18,
+    "file": "Hecarim/Hecarim-german-pure.mp3",
+    "timestamps": "Hecarim-de.json"
+  },
+  {
+    "champion": "Heimerdinger",
+    "language": "german",
+    "duration": 683.62,
+    "segments": 26,
+    "file": "Heimerdinger/Heimerdinger-german-pure.mp3",
+    "timestamps": "Heimerdinger-de.json"
+  },
+  {
+    "champion": "Hwei",
+    "language": "german",
+    "duration": 666.22,
+    "segments": 198,
+    "file": "Hwei/Hwei-german-pure.mp3",
+    "timestamps": "Hwei-de.json"
+  },
+  {
+    "champion": "Illaoi",
+    "language": "german",
+    "duration": 658.54,
+    "segments": 153,
+    "file": "Illaoi/Illaoi-german-pure.mp3",
+    "timestamps": "Illaoi-de.json"
+  },
+  {
+    "champion": "Irelia",
+    "language": "german",
+    "duration": 600.51,
+    "segments": 28,
+    "file": "Irelia/Irelia-german-pure.mp3",
+    "timestamps": "Irelia-de.json"
+  },
+  {
+    "champion": "Ivern",
+    "language": "german",
+    "duration": 538.48,
+    "segments": 24,
+    "file": "Ivern/Ivern-german-pure.mp3",
+    "timestamps": "Ivern-de.json"
+  },
+  {
+    "champion": "Janna",
+    "language": "german",
+    "duration": 629.1,
+    "segments": 36,
+    "file": "Janna/Janna-german-pure.mp3",
+    "timestamps": "Janna-de.json"
+  },
+  {
+    "champion": "JarvanIV",
+    "language": "german",
+    "duration": 646.31,
+    "segments": 20,
+    "file": "JarvanIV/JarvanIV-german-pure.mp3",
+    "timestamps": "JarvanIV-de.json"
+  },
+  {
+    "champion": "Jax",
+    "language": "german",
+    "duration": 688.11,
+    "segments": 183,
+    "file": "Jax/Jax-german-pure.mp3",
+    "timestamps": "Jax-de.json"
+  },
+  {
+    "champion": "Jayce",
+    "language": "german",
+    "duration": 554.56,
+    "segments": 24,
+    "file": "Jayce/Jayce-german-pure.mp3",
+    "timestamps": "Jayce-de.json"
+  },
+  {
+    "champion": "Jhin",
+    "language": "german",
+    "duration": 632.89,
+    "segments": 17,
+    "file": "Jhin/Jhin-german-pure.mp3",
+    "timestamps": "Jhin-de.json"
+  },
+  {
+    "champion": "Jinx",
+    "language": "german",
+    "duration": 650.56,
+    "segments": 11,
+    "file": "Jinx/Jinx-german-pure.mp3",
+    "timestamps": "Jinx-de.json"
+  },
+  {
+    "champion": "KSante",
+    "language": "german",
+    "duration": 601.11,
+    "segments": 28,
+    "file": "KSante/KSante-german-pure.mp3",
+    "timestamps": "KSante-de.json"
+  },
+  {
+    "champion": "Kaisa",
+    "language": "german",
+    "duration": 620.96,
+    "segments": 42,
+    "file": "Kaisa/Kaisa-german-pure.mp3",
+    "timestamps": "Kaisa-de.json"
+  },
+  {
+    "champion": "Kalista",
+    "language": "german",
+    "duration": 667.84,
+    "segments": 171,
+    "file": "Kalista/Kalista-german-pure.mp3",
+    "timestamps": "Kalista-de.json"
+  },
+  {
+    "champion": "Karma",
+    "language": "german",
+    "duration": 688.55,
+    "segments": 162,
+    "file": "Karma/Karma-german-pure.mp3",
+    "timestamps": "Karma-de.json"
+  },
+  {
+    "champion": "Karthus",
+    "language": "german",
+    "duration": 634.79,
+    "segments": 20,
+    "file": "Karthus/Karthus-german-pure.mp3",
+    "timestamps": "Karthus-de.json"
+  },
+  {
+    "champion": "Kassadin",
+    "language": "german",
+    "duration": 634.74,
+    "segments": 31,
+    "file": "Kassadin/Kassadin-german-pure.mp3",
+    "timestamps": "Kassadin-de.json"
+  },
+  {
+    "champion": "Katarina",
+    "language": "german",
+    "duration": 598.07,
+    "segments": 28,
+    "file": "Katarina/Katarina-german-pure.mp3",
+    "timestamps": "Katarina-de.json"
+  },
+  {
+    "champion": "Kayle",
+    "language": "german",
+    "duration": 644.76,
+    "segments": 31,
+    "file": "Kayle/Kayle-german-pure.mp3",
+    "timestamps": "Kayle-de.json"
+  },
+  {
+    "champion": "Kayn",
+    "language": "german",
+    "duration": 611.34,
+    "segments": 42,
+    "file": "Kayn/Kayn-german-pure.mp3",
+    "timestamps": "Kayn-de.json"
+  },
+  {
+    "champion": "Kennen",
+    "language": "german",
+    "duration": 671.25,
+    "segments": 21,
+    "file": "Kennen/Kennen-german-pure.mp3",
+    "timestamps": "Kennen-de.json"
+  },
+  {
+    "champion": "Khazix",
+    "language": "german",
+    "duration": 694.22,
+    "segments": 167,
+    "file": "Khazix/Khazix-german-pure.mp3",
+    "timestamps": "Khazix-de.json"
+  },
+  {
+    "champion": "Kindred",
+    "language": "german",
+    "duration": 619.16,
+    "segments": 13,
+    "file": "Kindred/Kindred-german-pure.mp3",
+    "timestamps": "Kindred-de.json"
+  },
+  {
+    "champion": "Kled",
+    "language": "german",
+    "duration": 632.04,
+    "segments": 22,
+    "file": "Kled/Kled-german-pure.mp3",
+    "timestamps": "Kled-de.json"
+  },
+  {
+    "champion": "KogMaw",
+    "language": "german",
+    "duration": 585.45,
+    "segments": 18,
+    "file": "KogMaw/KogMaw-german-pure.mp3",
+    "timestamps": "KogMaw-de.json"
+  },
+  {
+    "champion": "Leblanc",
+    "language": "german",
+    "duration": 630.48,
+    "segments": 17,
+    "file": "Leblanc/Leblanc-german-pure.mp3",
+    "timestamps": "Leblanc-de.json"
+  },
+  {
+    "champion": "LeeSin",
+    "language": "german",
+    "duration": 626.78,
+    "segments": 16,
+    "file": "LeeSin/LeeSin-german-pure.mp3",
+    "timestamps": "LeeSin-de.json"
+  },
+  {
+    "champion": "Leona",
+    "language": "german",
+    "duration": 613.78,
+    "segments": 16,
+    "file": "Leona/Leona-german-pure.mp3",
+    "timestamps": "Leona-de.json"
+  },
+  {
+    "champion": "Lillia",
+    "language": "german",
+    "duration": 651.37,
+    "segments": 148,
+    "file": "Lillia/Lillia-german-pure.mp3",
+    "timestamps": "Lillia-de.json"
+  },
+  {
+    "champion": "Lissandra",
+    "language": "german",
+    "duration": 641.21,
+    "segments": 22,
+    "file": "Lissandra/Lissandra-german-pure.mp3",
+    "timestamps": "Lissandra-de.json"
+  },
+  {
+    "champion": "Locke",
+    "language": "german",
+    "duration": 629.81,
+    "segments": 31,
+    "file": "Locke/Locke-german-pure.mp3",
+    "timestamps": "Locke-de.json"
+  },
+  {
+    "champion": "Lucian",
+    "language": "german",
+    "duration": 646.2,
+    "segments": 29,
+    "file": "Lucian/Lucian-german-pure.mp3",
+    "timestamps": "Lucian-de.json"
+  },
+  {
+    "champion": "Lulu",
+    "language": "german",
+    "duration": 596.81,
+    "segments": 23,
+    "file": "Lulu/Lulu-german-pure.mp3",
+    "timestamps": "Lulu-de.json"
+  },
+  {
+    "champion": "Lux",
+    "language": "german",
+    "duration": 670.88,
+    "segments": 21,
+    "file": "Lux/Lux-german-pure.mp3",
+    "timestamps": "Lux-de.json"
+  },
+  {
+    "champion": "Malphite",
+    "language": "german",
+    "duration": 683.92,
+    "segments": 177,
+    "file": "Malphite/Malphite-german-pure.mp3",
+    "timestamps": "Malphite-de.json"
+  },
+  {
+    "champion": "Malzahar",
+    "language": "german",
+    "duration": 610.44,
+    "segments": 27,
+    "file": "Malzahar/Malzahar-german-pure.mp3",
+    "timestamps": "Malzahar-de.json"
+  },
+  {
+    "champion": "Maokai",
+    "language": "german",
+    "duration": 623.91,
+    "segments": 118,
+    "file": "Maokai/Maokai-german-pure.mp3",
+    "timestamps": "Maokai-de.json"
+  },
+  {
+    "champion": "MasterYi",
+    "language": "german",
+    "duration": 609.58,
+    "segments": 33,
+    "file": "MasterYi/MasterYi-german-pure.mp3",
+    "timestamps": "MasterYi-de.json"
+  },
+  {
+    "champion": "Mel",
+    "language": "german",
+    "duration": 664.96,
+    "segments": 41,
+    "file": "Mel/Mel-german-pure.mp3",
+    "timestamps": "Mel-de.json"
+  },
+  {
+    "champion": "Milio",
+    "language": "german",
+    "duration": 650.62,
+    "segments": 21,
+    "file": "Milio/Milio-german-pure.mp3",
+    "timestamps": "Milio-de.json"
+  },
+  {
+    "champion": "MissFortune",
+    "language": "german",
+    "duration": 665.57,
+    "segments": 49,
+    "file": "MissFortune/MissFortune-german-pure.mp3",
+    "timestamps": "MissFortune-de.json"
+  },
+  {
+    "champion": "MonkeyKing",
+    "language": "german",
+    "duration": 615.55,
+    "segments": 38,
+    "file": "MonkeyKing/MonkeyKing-german-pure.mp3",
+    "timestamps": "MonkeyKing-de.json"
+  },
+  {
+    "champion": "Mordekaiser",
+    "language": "german",
+    "duration": 660.63,
+    "segments": 41,
+    "file": "Mordekaiser/Mordekaiser-german-pure.mp3",
+    "timestamps": "Mordekaiser-de.json"
+  },
+  {
+    "champion": "Morgana",
+    "language": "german",
+    "duration": 674.57,
+    "segments": 21,
+    "file": "Morgana/Morgana-german-pure.mp3",
+    "timestamps": "Morgana-de.json"
+  },
+  {
+    "champion": "Naafiri",
+    "language": "german",
+    "duration": 633.74,
+    "segments": 19,
+    "file": "Naafiri/Naafiri-german-pure.mp3",
+    "timestamps": "Naafiri-de.json"
+  },
+  {
+    "champion": "Nami",
+    "language": "german",
+    "duration": 618.17,
+    "segments": 170,
+    "file": "Nami/Nami-german-pure.mp3",
+    "timestamps": "Nami-de.json"
+  },
+  {
+    "champion": "Nasus",
+    "language": "german",
+    "duration": 675.86,
+    "segments": 28,
+    "file": "Nasus/Nasus-german-pure.mp3",
+    "timestamps": "Nasus-de.json"
+  },
+  {
+    "champion": "Nautilus",
+    "language": "german",
+    "duration": 625.88,
+    "segments": 22,
+    "file": "Nautilus/Nautilus-german-pure.mp3",
+    "timestamps": "Nautilus-de.json"
+  },
+  {
+    "champion": "Neeko",
+    "language": "german",
+    "duration": 646.82,
+    "segments": 20,
+    "file": "Neeko/Neeko-german-pure.mp3",
+    "timestamps": "Neeko-de.json"
+  },
+  {
+    "champion": "Nidalee",
+    "language": "german",
+    "duration": 641.83,
+    "segments": 57,
+    "file": "Nidalee/Nidalee-german-pure.mp3",
+    "timestamps": "Nidalee-de.json"
+  },
+  {
+    "champion": "Nilah",
+    "language": "german",
+    "duration": 612.6,
+    "segments": 17,
+    "file": "Nilah/Nilah-german-pure.mp3",
+    "timestamps": "Nilah-de.json"
+  },
+  {
+    "champion": "Nocturne",
+    "language": "german",
+    "duration": 645.31,
+    "segments": 19,
+    "file": "Nocturne/Nocturne-german-pure.mp3",
+    "timestamps": "Nocturne-de.json"
+  },
+  {
+    "champion": "Nunu",
+    "language": "german",
+    "duration": 651.83,
+    "segments": 34,
+    "file": "Nunu/Nunu-german-pure.mp3",
+    "timestamps": "Nunu-de.json"
+  },
+  {
+    "champion": "Olaf",
+    "language": "german",
+    "duration": 638.2,
+    "segments": 32,
+    "file": "Olaf/Olaf-german-pure.mp3",
+    "timestamps": "Olaf-de.json"
+  },
+  {
+    "champion": "Orianna",
+    "language": "german",
+    "duration": 623.47,
+    "segments": 16,
+    "file": "Orianna/Orianna-german-pure.mp3",
+    "timestamps": "Orianna-de.json"
+  },
+  {
+    "champion": "Ornn",
+    "language": "german",
+    "duration": 636.5,
+    "segments": 26,
+    "file": "Ornn/Ornn-german-pure.mp3",
+    "timestamps": "Ornn-de.json"
+  },
+  {
+    "champion": "Pantheon",
+    "language": "german",
+    "duration": 666.29,
+    "segments": 19,
+    "file": "Pantheon/Pantheon-german-pure.mp3",
+    "timestamps": "Pantheon-de.json"
+  },
+  {
+    "champion": "Poppy",
+    "language": "german",
+    "duration": 674.52,
+    "segments": 155,
+    "file": "Poppy/Poppy-german-pure.mp3",
+    "timestamps": "Poppy-de.json"
+  },
+  {
+    "champion": "Pyke",
+    "language": "german",
+    "duration": 732.44,
+    "segments": 224,
+    "file": "Pyke/Pyke-german-pure.mp3",
+    "timestamps": "Pyke-de.json"
+  },
+  {
+    "champion": "Qiyana",
+    "language": "german",
+    "duration": 686.72,
+    "segments": 173,
+    "file": "Qiyana/Qiyana-german-pure.mp3",
+    "timestamps": "Qiyana-de.json"
+  },
+  {
+    "champion": "Quinn",
+    "language": "german",
+    "duration": 653.4,
+    "segments": 24,
+    "file": "Quinn/Quinn-german-pure.mp3",
+    "timestamps": "Quinn-de.json"
+  },
+  {
+    "champion": "Rakan",
+    "language": "german",
+    "duration": 645.06,
+    "segments": 21,
+    "file": "Rakan/Rakan-german-pure.mp3",
+    "timestamps": "Rakan-de.json"
+  },
+  {
+    "champion": "Rammus",
+    "language": "german",
+    "duration": 573.44,
+    "segments": 35,
+    "file": "Rammus/Rammus-german-pure.mp3",
+    "timestamps": "Rammus-de.json"
+  },
+  {
+    "champion": "RekSai",
+    "language": "german",
+    "duration": 524.21,
+    "segments": 18,
+    "file": "RekSai/RekSai-german-pure.mp3",
+    "timestamps": "RekSai-de.json"
+  },
+  {
+    "champion": "Rell",
+    "language": "german",
+    "duration": 624.24,
+    "segments": 14,
+    "file": "Rell/Rell-german-pure.mp3",
+    "timestamps": "Rell-de.json"
+  },
+  {
+    "champion": "Renata",
+    "language": "german",
+    "duration": 673.12,
+    "segments": 15,
+    "file": "Renata/Renata-german-pure.mp3",
+    "timestamps": "Renata-de.json"
+  },
+  {
+    "champion": "Renekton",
+    "language": "german",
+    "duration": 653.04,
+    "segments": 45,
+    "file": "Renekton/Renekton-german-pure.mp3",
+    "timestamps": "Renekton-de.json"
+  },
+  {
+    "champion": "Rengar",
+    "language": "german",
+    "duration": 628.58,
+    "segments": 37,
+    "file": "Rengar/Rengar-german-pure.mp3",
+    "timestamps": "Rengar-de.json"
+  },
+  {
+    "champion": "Riven",
+    "language": "german",
+    "duration": 639.33,
+    "segments": 23,
+    "file": "Riven/Riven-german-pure.mp3",
+    "timestamps": "Riven-de.json"
+  },
+  {
+    "champion": "Rumble",
+    "language": "german",
+    "duration": 692.86,
+    "segments": 140,
+    "file": "Rumble/Rumble-german-pure.mp3",
+    "timestamps": "Rumble-de.json"
+  },
+  {
+    "champion": "Ryze",
+    "language": "german",
+    "duration": 671.31,
+    "segments": 14,
+    "file": "Ryze/Ryze-german-pure.mp3",
+    "timestamps": "Ryze-de.json"
+  },
+  {
+    "champion": "Samira",
+    "language": "german",
+    "duration": 681.96,
+    "segments": 27,
+    "file": "Samira/Samira-german-pure.mp3",
+    "timestamps": "Samira-de.json"
+  },
+  {
+    "champion": "Sejuani",
+    "language": "german",
+    "duration": 652.94,
+    "segments": 26,
+    "file": "Sejuani/Sejuani-german-pure.mp3",
+    "timestamps": "Sejuani-de.json"
+  },
+  {
+    "champion": "Senna",
+    "language": "german",
+    "duration": 632.5,
+    "segments": 26,
+    "file": "Senna/Senna-german-pure.mp3",
+    "timestamps": "Senna-de.json"
+  },
+  {
+    "champion": "Seraphine",
+    "language": "german",
+    "duration": 571.96,
+    "segments": 42,
+    "file": "Seraphine/Seraphine-german-pure.mp3",
+    "timestamps": "Seraphine-de.json"
+  },
+  {
+    "champion": "Sett",
+    "language": "german",
+    "duration": 651.08,
+    "segments": 20,
+    "file": "Sett/Sett-german-pure.mp3",
+    "timestamps": "Sett-de.json"
+  },
+  {
+    "champion": "Shaco",
+    "language": "german",
+    "duration": 589.18,
+    "segments": 15,
+    "file": "Shaco/Shaco-german-pure.mp3",
+    "timestamps": "Shaco-de.json"
+  },
+  {
+    "champion": "Shen",
+    "language": "german",
+    "duration": 661.79,
+    "segments": 26,
+    "file": "Shen/Shen-german-pure.mp3",
+    "timestamps": "Shen-de.json"
+  },
+  {
+    "champion": "Shyvana",
+    "language": "german",
+    "duration": 623.52,
+    "segments": 23,
+    "file": "Shyvana/Shyvana-german-pure.mp3",
+    "timestamps": "Shyvana-de.json"
+  },
+  {
+    "champion": "Singed",
+    "language": "german",
+    "duration": 627.5,
+    "segments": 18,
+    "file": "Singed/Singed-german-pure.mp3",
+    "timestamps": "Singed-de.json"
+  },
+  {
+    "champion": "Sion",
+    "language": "german",
+    "duration": 657.45,
+    "segments": 177,
+    "file": "Sion/Sion-german-pure.mp3",
+    "timestamps": "Sion-de.json"
+  },
+  {
+    "champion": "Sivir",
+    "language": "german",
+    "duration": 645.92,
+    "segments": 22,
+    "file": "Sivir/Sivir-german-pure.mp3",
+    "timestamps": "Sivir-de.json"
+  },
+  {
+    "champion": "Skarner",
+    "language": "german",
+    "duration": 649.6,
+    "segments": 10,
+    "file": "Skarner/Skarner-german-pure.mp3",
+    "timestamps": "Skarner-de.json"
+  },
+  {
+    "champion": "Smolder",
+    "language": "german",
+    "duration": 496.57,
+    "segments": 16,
+    "file": "Smolder/Smolder-german-pure.mp3",
+    "timestamps": "Smolder-de.json"
+  },
+  {
+    "champion": "Sona",
+    "language": "german",
+    "duration": 585.28,
+    "segments": 19,
+    "file": "Sona/Sona-german-pure.mp3",
+    "timestamps": "Sona-de.json"
+  },
+  {
+    "champion": "Soraka",
+    "language": "german",
+    "duration": 638.66,
+    "segments": 21,
+    "file": "Soraka/Soraka-german-pure.mp3",
+    "timestamps": "Soraka-de.json"
+  },
+  {
+    "champion": "Swain",
+    "language": "german",
+    "duration": 580.31,
+    "segments": 39,
+    "file": "Swain/Swain-german-pure.mp3",
+    "timestamps": "Swain-de.json"
+  },
+  {
+    "champion": "Sylas",
+    "language": "german",
+    "duration": 656.42,
+    "segments": 27,
+    "file": "Sylas/Sylas-german-pure.mp3",
+    "timestamps": "Sylas-de.json"
+  },
+  {
+    "champion": "Syndra",
+    "language": "german",
+    "duration": 599.62,
+    "segments": 21,
+    "file": "Syndra/Syndra-german-pure.mp3",
+    "timestamps": "Syndra-de.json"
+  },
+  {
+    "champion": "TahmKench",
+    "language": "german",
+    "duration": 631.33,
+    "segments": 14,
+    "file": "TahmKench/TahmKench-german-pure.mp3",
+    "timestamps": "TahmKench-de.json"
+  },
+  {
+    "champion": "Taliyah",
+    "language": "german",
+    "duration": 512.88,
+    "segments": 19,
+    "file": "Taliyah/Taliyah-german-pure.mp3",
+    "timestamps": "Taliyah-de.json"
+  },
+  {
+    "champion": "Talon",
+    "language": "german",
+    "duration": 640.37,
+    "segments": 20,
+    "file": "Talon/Talon-german-pure.mp3",
+    "timestamps": "Talon-de.json"
+  },
+  {
+    "champion": "Taric",
+    "language": "german",
+    "duration": 657.33,
+    "segments": 46,
+    "file": "Taric/Taric-german-pure.mp3",
+    "timestamps": "Taric-de.json"
+  },
+  {
+    "champion": "Teemo",
+    "language": "german",
+    "duration": 667.44,
+    "segments": 13,
+    "file": "Teemo/Teemo-german-pure.mp3",
+    "timestamps": "Teemo-de.json"
+  },
+  {
+    "champion": "Thresh",
+    "language": "german",
+    "duration": 654.99,
+    "segments": 47,
+    "file": "Thresh/Thresh-german-pure.mp3",
+    "timestamps": "Thresh-de.json"
+  },
+  {
+    "champion": "Tristana",
+    "language": "german",
+    "duration": 546.59,
+    "segments": 17,
+    "file": "Tristana/Tristana-german-pure.mp3",
+    "timestamps": "Tristana-de.json"
+  },
+  {
+    "champion": "Trundle",
+    "language": "german",
+    "duration": 708.41,
+    "segments": 167,
+    "file": "Trundle/Trundle-german-pure.mp3",
+    "timestamps": "Trundle-de.json"
+  },
+  {
+    "champion": "Tryndamere",
+    "language": "german",
+    "duration": 641.77,
+    "segments": 40,
+    "file": "Tryndamere/Tryndamere-german-pure.mp3",
+    "timestamps": "Tryndamere-de.json"
+  },
+  {
+    "champion": "TwistedFate",
+    "language": "german",
+    "duration": 644.89,
+    "segments": 34,
+    "file": "TwistedFate/TwistedFate-german-pure.mp3",
+    "timestamps": "TwistedFate-de.json"
+  },
+  {
+    "champion": "Twitch",
+    "language": "german",
+    "duration": 635.31,
+    "segments": 21,
+    "file": "Twitch/Twitch-german-pure.mp3",
+    "timestamps": "Twitch-de.json"
+  },
+  {
+    "champion": "Udyr",
+    "language": "german",
+    "duration": 639.81,
+    "segments": 27,
+    "file": "Udyr/Udyr-german-pure.mp3",
+    "timestamps": "Udyr-de.json"
+  },
+  {
+    "champion": "Urgot",
+    "language": "german",
+    "duration": 515.69,
+    "segments": 30,
+    "file": "Urgot/Urgot-german-pure.mp3",
+    "timestamps": "Urgot-de.json"
+  },
+  {
+    "champion": "Varus",
+    "language": "german",
+    "duration": 633.1,
+    "segments": 16,
+    "file": "Varus/Varus-german-pure.mp3",
+    "timestamps": "Varus-de.json"
+  },
+  {
+    "champion": "Vayne",
+    "language": "german",
+    "duration": 654.48,
+    "segments": 28,
+    "file": "Vayne/Vayne-german-pure.mp3",
+    "timestamps": "Vayne-de.json"
+  },
+  {
+    "champion": "Veigar",
+    "language": "german",
+    "duration": 639.5,
+    "segments": 31,
+    "file": "Veigar/Veigar-german-pure.mp3",
+    "timestamps": "Veigar-de.json"
+  },
+  {
+    "champion": "Velkoz",
+    "language": "german",
+    "duration": 661.05,
+    "segments": 25,
+    "file": "Velkoz/Velkoz-german-pure.mp3",
+    "timestamps": "Velkoz-de.json"
+  },
+  {
+    "champion": "Vex",
+    "language": "german",
+    "duration": 624.51,
+    "segments": 25,
+    "file": "Vex/Vex-german-pure.mp3",
+    "timestamps": "Vex-de.json"
+  },
+  {
+    "champion": "Vi",
+    "language": "german",
+    "duration": 548.06,
+    "segments": 22,
+    "file": "Vi/Vi-german-pure.mp3",
+    "timestamps": "Vi-de.json"
+  },
+  {
+    "champion": "Viego",
+    "language": "german",
+    "duration": 630.63,
+    "segments": 27,
+    "file": "Viego/Viego-german-pure.mp3",
+    "timestamps": "Viego-de.json"
+  },
+  {
+    "champion": "Viktor",
+    "language": "german",
+    "duration": 677.83,
+    "segments": 89,
+    "file": "Viktor/Viktor-german-pure.mp3",
+    "timestamps": "Viktor-de.json"
+  },
+  {
+    "champion": "Vladimir",
+    "language": "german",
+    "duration": 626.98,
+    "segments": 130,
+    "file": "Vladimir/Vladimir-german-pure.mp3",
+    "timestamps": "Vladimir-de.json"
+  },
+  {
+    "champion": "Volibear",
+    "language": "german",
+    "duration": 673.16,
+    "segments": 30,
+    "file": "Volibear/Volibear-german-pure.mp3",
+    "timestamps": "Volibear-de.json"
+  },
+  {
+    "champion": "Warwick",
+    "language": "german",
+    "duration": 716.98,
+    "segments": 210,
+    "file": "Warwick/Warwick-german-pure.mp3",
+    "timestamps": "Warwick-de.json"
+  },
+  {
+    "champion": "Xayah",
+    "language": "german",
+    "duration": 643.84,
+    "segments": 16,
+    "file": "Xayah/Xayah-german-pure.mp3",
+    "timestamps": "Xayah-de.json"
+  },
+  {
+    "champion": "Xerath",
+    "language": "german",
+    "duration": 662.44,
+    "segments": 22,
+    "file": "Xerath/Xerath-german-pure.mp3",
+    "timestamps": "Xerath-de.json"
+  },
+  {
+    "champion": "XinZhao",
+    "language": "german",
+    "duration": 562.56,
+    "segments": 26,
+    "file": "XinZhao/XinZhao-german-pure.mp3",
+    "timestamps": "XinZhao-de.json"
+  },
+  {
+    "champion": "Yasuo",
+    "language": "german",
+    "duration": 897.87,
+    "segments": 33,
+    "file": "Yasuo/Yasuo-german-pure.mp3",
+    "timestamps": "Yasuo-de.json"
+  },
+  {
+    "champion": "Yone",
+    "language": "german",
+    "duration": 880.65,
+    "segments": 30,
+    "file": "Yone/Yone-german-pure.mp3",
+    "timestamps": "Yone-de.json"
+  },
+  {
+    "champion": "Yorick",
+    "language": "german",
+    "duration": 605.16,
+    "segments": 15,
+    "file": "Yorick/Yorick-german-pure.mp3",
+    "timestamps": "Yorick-de.json"
+  },
+  {
+    "champion": "Yunara",
+    "language": "german",
+    "duration": 721.82,
+    "segments": 189,
+    "file": "Yunara/Yunara-german-pure.mp3",
+    "timestamps": "Yunara-de.json"
+  },
+  {
+    "champion": "Yuumi",
+    "language": "german",
+    "duration": 613.52,
+    "segments": 169,
+    "file": "Yuumi/Yuumi-german-pure.mp3",
+    "timestamps": "Yuumi-de.json"
+  },
+  {
+    "champion": "Zaahen",
+    "language": "german",
+    "duration": 653.95,
+    "segments": 25,
+    "file": "Zaahen/Zaahen-german-pure.mp3",
+    "timestamps": "Zaahen-de.json"
+  },
+  {
+    "champion": "Zac",
+    "language": "german",
+    "duration": 560.93,
+    "segments": 17,
+    "file": "Zac/Zac-german-pure.mp3",
+    "timestamps": "Zac-de.json"
+  },
+  {
+    "champion": "Zed",
+    "language": "german",
+    "duration": 659.68,
+    "segments": 25,
+    "file": "Zed/Zed-german-pure.mp3",
+    "timestamps": "Zed-de.json"
+  },
+  {
+    "champion": "Zeri",
+    "language": "german",
+    "duration": 579.33,
+    "segments": 25,
+    "file": "Zeri/Zeri-german-pure.mp3",
+    "timestamps": "Zeri-de.json"
+  },
+  {
+    "champion": "Ziggs",
+    "language": "german",
+    "duration": 640.38,
+    "segments": 23,
+    "file": "Ziggs/Ziggs-german-pure.mp3",
+    "timestamps": "Ziggs-de.json"
+  },
+  {
+    "champion": "Zilean",
+    "language": "german",
+    "duration": 663.99,
+    "segments": 15,
+    "file": "Zilean/Zilean-german-pure.mp3",
+    "timestamps": "Zilean-de.json"
+  },
+  {
+    "champion": "Zoe",
+    "language": "german",
+    "duration": 575.04,
+    "segments": 21,
+    "file": "Zoe/Zoe-german-pure.mp3",
+    "timestamps": "Zoe-de.json"
+  },
+  {
+    "champion": "Zyra",
+    "language": "german",
+    "duration": 605.54,
+    "segments": 187,
+    "file": "Zyra/Zyra-german-pure.mp3",
+    "timestamps": "Zyra-de.json"
+  }
+]

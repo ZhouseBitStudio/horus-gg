@@ -58,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'lol-pc',
-      labelAr: 'لول بي سي',
+      labelAr: 'LoL PC',
       labelEn: 'LoL PC',
       activeClass: 'bg-[#8c661c]/15 text-[#a67c28] ring-1 ring-[#8c661c]/30',
       icon: <BrandMark brand="lol-pc" className="w-4 h-4" />,

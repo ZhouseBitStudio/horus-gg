@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://horus-gg.horusgg.workers.dev/sitemap.xml
+Sitemap: https://sobekgg.com/sitemap.xml

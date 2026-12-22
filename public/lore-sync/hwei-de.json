@@ -1,0 +1,997 @@
+{
+  "champion": "Hwei",
+  "language": "german",
+  "duration": 666.22,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.66,
+      "text": "Stell dir einen Maler vor, der die Welt in Farben sieht, die sonst niemand sehen kann."
+    },
+    {
+      "start": 6.06,
+      "end": 13.34,
+      "text": "Ein gewöhnlicher Baum wird vor seinen Augen zu einem riesigen Wesen, und das Meer zu einer lebenden Bestie."
+    },
+    {
+      "start": 13.74,
+      "end": 19.33,
+      "text": "Wenn er seinen Pinsel hebt, werden seine eigenen Gefühle zu Farbe auf der Leinwand."
+    },
+    {
+      "start": 19.73,
+      "end": 24.62,
+      "text": "Und wer vor seinem Gemälde steht, kann alles fühlen, was er gefühlt hat."
+    },
+    {
+      "start": 25.02,
+      "end": 29.75,
+      "text": "Das ist Hwei, ein Maler von einer ruhigen Insel in Ionia."
+    },
+    {
+      "start": 30.15,
+      "end": 34.75,
+      "text": "Seine Augen wechseln die Farbe mit jedem Gefühl, das durch sein Herz geht."
+    },
+    {
+      "start": 35.15,
+      "end": 39.75,
+      "text": "Aber was geschieht, wenn dieser Künstler aufhört, sich zurückzuhalten?"
+    },
+    {
+      "start": 40.15,
+      "end": 44.28,
+      "text": "Und welche Wahrheit verbirgt er hinter seinen ruhigen Gemälden?"
+    },
+    {
+      "start": 44.68,
+      "end": 47.04,
+      "text": "Hwei wurde auf Koyehn geboren."
+    },
+    {
+      "start": 47.44,
+      "end": 51.48,
+      "text": "Es ist eine kleine Insel im Nordwesten von Ionia."
+    },
+    {
+      "start": 51.88,
+      "end": 55.72,
+      "text": "Und in der Mitte von allem stand der Tempel von Koyehn."
+    },
+    {
+      "start": 56.12,
+      "end": 59.07,
+      "text": "Dieser Tempel war in ganz Ionia berühmt."
+    },
+    {
+      "start": 59.47,
+      "end": 61.81,
+      "text": "Er war eine Schule für Kunst."
+    },
+    {
+      "start": 62.21,
+      "end": 64.95,
+      "text": "Hwei war dort kein normaler Schüler."
+    },
+    {
+      "start": 65.35,
+      "end": 68.33,
+      "text": "Sein voller Name ist Lukai Hwei."
+    },
+    {
+      "start": 68.73,
+      "end": 72.61,
+      "text": "Er wurde geboren, um eines Tages den Tempel zu erben."
+    },
+    {
+      "start": 73.01,
+      "end": 75.04,
+      "text": "Aber es gab ein Problem."
+    },
+    {
+      "start": 75.44,
+      "end": 78.26,
+      "text": "Hwei sah die Welt nicht wie andere Menschen."
+    },
+    {
+      "start": 78.66,
+      "end": 81.79,
+      "text": "Seit seiner Kindheit war sein Geist voller Visionen."
+    },
+    {
+      "start": 82.19,
+      "end": 85.12,
+      "text": "Er wusste, dass diese Dinge nicht echt waren."
+    },
+    {
+      "start": 85.52,
+      "end": 87.87,
+      "text": "Aber für ihn fühlten sie sich wahr an."
+    },
+    {
+      "start": 88.27,
+      "end": 89.58,
+      "text": "Also malte er sie."
+    },
+    {
+      "start": 89.98,
+      "end": 92.72,
+      "text": "Er malte seine Träume am Tag."
+    },
+    {
+      "start": 93.12,
+      "end": 97.05,
+      "text": "Er malte eine Welt, größer und wilder als das Leben."
+    },
+    {
+      "start": 97.45,
+      "end": 100.11,
+      "text": "Sogar seine Augen zeigten, was er fühlte."
+    },
+    {
+      "start": 100.51,
+      "end": 103.38,
+      "text": "Ihre Farbe veränderte sich mit seiner Stimmung."
+    },
+    {
+      "start": 103.78,
+      "end": 106.34,
+      "text": "Hwei konnte seine Worte verbergen."
+    },
+    {
+      "start": 106.74,
+      "end": 109.54,
+      "text": "Aber er konnte sein Herz nie ganz verbergen."
+    },
+    {
+      "start": 109.94,
+      "end": 112.6,
+      "text": "Im Tempel lernte er die Malmagie."
+    },
+    {
+      "start": 113.0,
+      "end": 116.12,
+      "text": "Das ist eine seltene und gefährliche Kunst."
+    },
+    {
+      "start": 116.52,
+      "end": 119.05,
+      "text": "Ein Maler benutzt nicht nur Farbe."
+    },
+    {
+      "start": 119.45,
+      "end": 121.6,
+      "text": "Er legt Gefühl in die Farbe."
+    },
+    {
+      "start": 122.0,
+      "end": 125.01,
+      "text": "Dann erreicht dieses Gefühl die Menschen, die es sehen."
+    },
+    {
+      "start": 125.41,
+      "end": 128.05,
+      "text": "Darum hatte der Tempel strenge Regeln."
+    },
+    {
+      "start": 128.45,
+      "end": 130.12,
+      "text": "Kontrolle war alles."
+    },
+    {
+      "start": 130.52,
+      "end": 132.51,
+      "text": "Gleichgewicht war alles."
+    },
+    {
+      "start": 132.91,
+      "end": 138.87,
+      "text": "Wenn ein Maler seine Kunst nicht kontrollieren konnte, wurde er für immer von Koyehn fortgeschickt."
+    },
+    {
+      "start": 139.27,
+      "end": 143.2,
+      "text": "Die Meister sagten Hwei, er solle der Tradition folgen."
+    },
+    {
+      "start": 143.6,
+      "end": 144.75,
+      "text": "Hwei hörte zu."
+    },
+    {
+      "start": 145.15,
+      "end": 147.53,
+      "text": "Zumindest versuchte er zuzuhören."
+    },
+    {
+      "start": 147.93,
+      "end": 150.99,
+      "text": "Aber in ihm wuchs eine Frage immer weiter."
+    },
+    {
+      "start": 151.39,
+      "end": 154.68,
+      "text": "Was passiert, wenn ich aufhöre, mich zurückzuhalten?"
+    },
+    {
+      "start": 155.08,
+      "end": 158.89,
+      "text": "Was ist meine Kunst wirklich, wenn ich sie atmen lasse?"
+    },
+    {
+      "start": 159.29,
+      "end": 163.92,
+      "text": "Eines Tages, als er noch jung war, gab er eine Vorführung für die Meister."
+    },
+    {
+      "start": 164.32,
+      "end": 167.3,
+      "text": "Er wählte, das Meer von Koyehn zu malen."
+    },
+    {
+      "start": 167.7,
+      "end": 170.46,
+      "text": "Seine Kontrolle begann zu entgleiten."
+    },
+    {
+      "start": 170.86,
+      "end": 173.66,
+      "text": "Gefühl stürmte durch ihn wie ein Sturm."
+    },
+    {
+      "start": 174.06,
+      "end": 176.9,
+      "text": "Und statt aufzuhören, gab Hwei sich ihm hin."
+    },
+    {
+      "start": 177.3,
+      "end": 180.36,
+      "text": "Er ergab sich der Schönheit seiner eigenen Schöpfung."
+    },
+    {
+      "start": 180.76,
+      "end": 182.73,
+      "text": "Seine Sicht wurde schwarz."
+    },
+    {
+      "start": 183.13,
+      "end": 186.36,
+      "text": "Das Letzte, woran er sich erinnerte, waren die Meister."
+    },
+    {
+      "start": 186.76,
+      "end": 190.18,
+      "text": "Sie sahen aus wie Männer, die in seinem Meer ertranken."
+    },
+    {
+      "start": 190.58,
+      "end": 193.53,
+      "text": "Als Hwei aufwachte, waren Tage vergangen."
+    },
+    {
+      "start": 193.93,
+      "end": 196.04,
+      "text": "Die Meister waren am Leben."
+    },
+    {
+      "start": 196.44,
+      "end": 198.26,
+      "text": "Aber sie waren wütend."
+    },
+    {
+      "start": 198.66,
+      "end": 200.81,
+      "text": "Aber sie warnten ihn deutlich."
+    },
+    {
+      "start": 201.21,
+      "end": 203.82,
+      "text": "Seine Gabe war eine Verantwortung."
+    },
+    {
+      "start": 204.22,
+      "end": 208.07,
+      "text": "Wenn er wieder die Kontrolle verlor, konnten Menschen verletzt werden."
+    },
+    {
+      "start": 208.47,
+      "end": 211.61,
+      "text": "Nach diesem Tag veränderte sich Hwei äußerlich."
+    },
+    {
+      "start": 212.01,
+      "end": 216.56,
+      "text": "Aber nachts, wenn niemand zusah, kam ein anderer Hwei heraus."
+    },
+    {
+      "start": 216.96,
+      "end": 220.13,
+      "text": "Im Geheimen malte er, was er wirklich sah."
+    },
+    {
+      "start": 220.53,
+      "end": 223.03,
+      "text": "Er war fasziniert von seiner Macht."
+    },
+    {
+      "start": 223.43,
+      "end": 225.49,
+      "text": "Und er hatte auch Angst vor ihr."
+    },
+    {
+      "start": 225.89,
+      "end": 227.99,
+      "text": "Also lebte er zwei Leben."
+    },
+    {
+      "start": 228.39,
+      "end": 230.31,
+      "text": "Ein Leben für den Tempel."
+    },
+    {
+      "start": 230.71,
+      "end": 233.3,
+      "text": "Und ein Leben für die Wahrheit in ihm."
+    },
+    {
+      "start": 233.7,
+      "end": 237.13,
+      "text": "Dann, eines Sommers, kam ein Besucher nach Koyehn."
+    },
+    {
+      "start": 237.53,
+      "end": 239.74,
+      "text": "Sein Name war Khada Jhin."
+    },
+    {
+      "start": 240.14,
+      "end": 242.33,
+      "text": "Jhin war auch ein Künstler."
+    },
+    {
+      "start": 242.73,
+      "end": 245.88,
+      "text": "Aber er war nicht wie die Maler des Tempels."
+    },
+    {
+      "start": 246.28,
+      "end": 249.68,
+      "text": "Und hinter seiner ruhigen Stimme war etwas Dunkles."
+    },
+    {
+      "start": 250.08,
+      "end": 252.37,
+      "text": "Hwei wurde sein Führer auf der Insel."
+    },
+    {
+      "start": 252.77,
+      "end": 255.79,
+      "text": "Aber Hwei respektierte Jhins Talent."
+    },
+    {
+      "start": 256.19,
+      "end": 261.94,
+      "text": "Zum ersten Mal fühlte er sich einem anderen Künstler nahe, der tief dachte, wie er."
+    },
+    {
+      "start": 262.34,
+      "end": 265.7,
+      "text": "Aber Hwei verbarg immer noch seine wahren Gemälde."
+    },
+    {
+      "start": 266.1,
+      "end": 268.6,
+      "text": "Er zeigte Jhin nur die sicheren."
+    },
+    {
+      "start": 269.0,
+      "end": 274.26,
+      "text": "In der letzten Nacht, bevor Jhin gehen sollte, standen sie zusammen in einem Atelier."
+    },
+    {
+      "start": 274.66,
+      "end": 277.19,
+      "text": "Dann forderte Jhin ihn heraus."
+    },
+    {
+      "start": 277.59,
+      "end": 281.7,
+      "text": "Er sagte, Hweis öffentliche Kunst sei eine Aufführung."
+    },
+    {
+      "start": 282.1,
+      "end": 284.94,
+      "text": "Er sagte, Hwei verberge etwas."
+    },
+    {
+      "start": 285.34,
+      "end": 287.9,
+      "text": "Er bat darum, das echte Gemälde zu sehen."
+    },
+    {
+      "start": 288.3,
+      "end": 289.74,
+      "text": "Die Wahrheit davon."
+    },
+    {
+      "start": 290.14,
+      "end": 292.51,
+      "text": "Hwei versuchte, es zu leugnen."
+    },
+    {
+      "start": 292.91,
+      "end": 295.31,
+      "text": "Aber seine Augen verrieten ihn."
+    },
+    {
+      "start": 295.71,
+      "end": 299.42,
+      "text": "All diese Jahre des Zurückhaltens stiegen auf einmal auf."
+    },
+    {
+      "start": 299.82,
+      "end": 302.74,
+      "text": "Seine Fantasie flehte darum, frei zu sein."
+    },
+    {
+      "start": 303.14,
+      "end": 305.25,
+      "text": "Also malte Hwei schließlich."
+    },
+    {
+      "start": 305.65,
+      "end": 308.08,
+      "text": "Er malte alles in seinem Inneren."
+    },
+    {
+      "start": 308.48,
+      "end": 311.12,
+      "text": "Die Nacht wurde lebendig mit Farbe."
+    },
+    {
+      "start": 311.52,
+      "end": 313.51,
+      "text": "Gefühl überflutete ihn."
+    },
+    {
+      "start": 313.91,
+      "end": 318.16,
+      "text": "Zum ersten Mal in seinem Leben fühlte sich Hwei wirklich gesehen."
+    },
+    {
+      "start": 318.56,
+      "end": 319.87,
+      "text": "Und wirklich frei."
+    },
+    {
+      "start": 320.27,
+      "end": 322.04,
+      "text": "Jhin sah sich alles an."
+    },
+    {
+      "start": 322.44,
+      "end": 324.11,
+      "text": "Dann verabschiedete er sich."
+    },
+    {
+      "start": 324.51,
+      "end": 329.63,
+      "text": "Er sagte, er werde morgen weiterziehen, um die Lotusblüten blühen zu sehen."
+    },
+    {
+      "start": 330.03,
+      "end": 332.52,
+      "text": "Hwei verstand diese Worte nicht."
+    },
+    {
+      "start": 332.92,
+      "end": 334.12,
+      "text": "Noch nicht."
+    },
+    {
+      "start": 334.52,
+      "end": 337.64,
+      "text": "Bei Tagesanbruch wachte er mit Entsetzen auf."
+    },
+    {
+      "start": 338.04,
+      "end": 342.24,
+      "text": "Zuerst waren vier historische Gemälde zerstört worden."
+    },
+    {
+      "start": 342.64,
+      "end": 345.12,
+      "text": "Dann kam etwas weit Schlimmeres."
+    },
+    {
+      "start": 345.52,
+      "end": 349.25,
+      "text": "Vier Körper waren wie ein Kunstwerk angeordnet worden."
+    },
+    {
+      "start": 349.65,
+      "end": 351.51,
+      "text": "Es waren die vier Meister."
+    },
+    {
+      "start": 351.91,
+      "end": 357.43,
+      "text": "Dieselben vier Meister, die Hwei als junger Mann fast mit seinem Meer getötet hätte."
+    },
+    {
+      "start": 357.83,
+      "end": 360.67,
+      "text": "Und dann begann der Tempel selbst zu brennen."
+    },
+    {
+      "start": 361.07,
+      "end": 364.85,
+      "text": "Feuer brach aus seinen vier untersten Stockwerken hervor."
+    },
+    {
+      "start": 365.25,
+      "end": 366.88,
+      "text": "Das war kein Unfall."
+    },
+    {
+      "start": 367.28,
+      "end": 369.4,
+      "text": "Das war eine Aufführung."
+    },
+    {
+      "start": 369.8,
+      "end": 374.51,
+      "text": "Mitten in den Flammen fühlte Hwei etwas, das er nur ungern zugab."
+    },
+    {
+      "start": 374.91,
+      "end": 377.31,
+      "text": "Die Luft schien voller Farbe zu sein."
+    },
+    {
+      "start": 377.71,
+      "end": 380.98,
+      "text": "Sein Geist verwandelte das Unglück in Bilder."
+    },
+    {
+      "start": 381.38,
+      "end": 386.41,
+      "text": "Und er verstand in diesem schrecklichen Moment, was seine Kunst werden konnte."
+    },
+    {
+      "start": 386.81,
+      "end": 388.49,
+      "text": "Sie konnte zerstören."
+    },
+    {
+      "start": 388.89,
+      "end": 390.77,
+      "text": "Sie konnte quälen."
+    },
+    {
+      "start": 391.17,
+      "end": 395.86,
+      "text": "Sie konnte Schmerz in Schönheit verwandeln, und Schönheit in Schmerz."
+    },
+    {
+      "start": 396.26,
+      "end": 398.31,
+      "text": "Er fühlte Entsetzen."
+    },
+    {
+      "start": 398.71,
+      "end": 401.79,
+      "text": "Und tief in sich fühlte er auch Faszination."
+    },
+    {
+      "start": 402.19,
+      "end": 404.64,
+      "text": "Das erschreckte ihn mehr als das Feuer."
+    },
+    {
+      "start": 405.04,
+      "end": 407.08,
+      "text": "Der Tempel fiel in Trümmer."
+    },
+    {
+      "start": 407.48,
+      "end": 410.11,
+      "text": "Hwei war sein einziger Überlebender."
+    },
+    {
+      "start": 410.51,
+      "end": 413.47,
+      "text": "Am Tag trauerte er mit den Menschen der Insel."
+    },
+    {
+      "start": 413.87,
+      "end": 416.73,
+      "text": "Nachts kehrte er allein zur Asche zurück."
+    },
+    {
+      "start": 417.13,
+      "end": 419.67,
+      "text": "Dort malte er wieder und wieder."
+    },
+    {
+      "start": 420.07,
+      "end": 423.87,
+      "text": "Seine Palette nahm die Form des Wappens von Koyehn an."
+    },
+    {
+      "start": 424.27,
+      "end": 427.41,
+      "text": "Dasselbe Wappen, das er über seinem Herzen trug."
+    },
+    {
+      "start": 427.81,
+      "end": 431.35,
+      "text": "Und eines Nachts fand er unter den Trümmern etwas."
+    },
+    {
+      "start": 431.75,
+      "end": 432.72,
+      "text": "Eine Falle."
+    },
+    {
+      "start": 433.12,
+      "end": 435.79,
+      "text": "Eine Falle in Form einer Lotusblüte."
+    },
+    {
+      "start": 436.19,
+      "end": 439.04,
+      "text": "Plötzlich ergaben Jhins letzte Worte Sinn."
+    },
+    {
+      "start": 439.44,
+      "end": 441.94,
+      "text": "Die Lotusblüten blühen zu sehen."
+    },
+    {
+      "start": 442.34,
+      "end": 444.05,
+      "text": "Der freundliche Gast."
+    },
+    {
+      "start": 444.45,
+      "end": 446.15,
+      "text": "Der brillante Künstler."
+    },
+    {
+      "start": 446.55,
+      "end": 450.01,
+      "text": "Der einzige Mann, der nach Hweis Wahrheit gefragt hatte."
+    },
+    {
+      "start": 450.41,
+      "end": 453.22,
+      "text": "Er war derjenige, der das getan hatte."
+    },
+    {
+      "start": 453.62,
+      "end": 456.3,
+      "text": "Denn ein Teil von ihm verstand Jhin."
+    },
+    {
+      "start": 456.7,
+      "end": 463.09,
+      "text": "Ein Teil von ihm hatte dieselbe Dunkelheit und dieselbe grenzenlose Kunst in sich selbst gesehen."
+    },
+    {
+      "start": 463.49,
+      "end": 465.82,
+      "text": "Nun hatte Hwei eine Wahl."
+    },
+    {
+      "start": 466.22,
+      "end": 468.41,
+      "text": "Er konnte auf Koyehn bleiben."
+    },
+    {
+      "start": 468.81,
+      "end": 472.01,
+      "text": "Oder er konnte gehen und nach Antworten suchen."
+    },
+    {
+      "start": 472.41,
+      "end": 474.01,
+      "text": "Er wählte zu gehen."
+    },
+    {
+      "start": 474.41,
+      "end": 477.22,
+      "text": "Er nahm nur seinen Pinsel und seine Palette."
+    },
+    {
+      "start": 477.62,
+      "end": 480.82,
+      "text": "Und er ging weg von der Insel, die ihn aufgezogen hatte."
+    },
+    {
+      "start": 481.22,
+      "end": 484.27,
+      "text": "Seitdem ist Hwei durch Ionia gewandert."
+    },
+    {
+      "start": 484.67,
+      "end": 486.4,
+      "text": "Er sucht nach Verbrechern."
+    },
+    {
+      "start": 486.8,
+      "end": 491.76,
+      "text": "Er sucht nach den Menschen, die anderen wehtun und sich vor der Gerechtigkeit verstecken."
+    },
+    {
+      "start": 492.16,
+      "end": 495.02,
+      "text": "Und er stellt sie mit seiner Kunst zur Rede."
+    },
+    {
+      "start": 495.42,
+      "end": 497.71,
+      "text": "Aber er sucht auch nach ihren Opfern."
+    },
+    {
+      "start": 498.11,
+      "end": 500.88,
+      "text": "Für sie können seine Gemälde Trost bringen."
+    },
+    {
+      "start": 501.28,
+      "end": 505.31,
+      "text": "Eines Nachts fand er einen Mann in seiner eigenen Waffenkammer."
+    },
+    {
+      "start": 505.71,
+      "end": 508.01,
+      "text": "Dieser Mann stellte Waffen her."
+    },
+    {
+      "start": 508.41,
+      "end": 514.8,
+      "text": "Klingen aus noxianischem Stahl, mit Können gefertigt, gemacht, um zu verstümmeln und zu töten."
+    },
+    {
+      "start": 515.2,
+      "end": 518.16,
+      "text": "Hwei füllte den Raum mit gemaltem Feuer."
+    },
+    {
+      "start": 518.56,
+      "end": 523.09,
+      "text": "Es brannte mit dem Schmerz jeder Wunde, die diese Waffen verursacht hatten."
+    },
+    {
+      "start": 523.49,
+      "end": 525.05,
+      "text": "Der Mann krümmte sich."
+    },
+    {
+      "start": 525.45,
+      "end": 526.51,
+      "text": "Er flehte."
+    },
+    {
+      "start": 526.91,
+      "end": 530.79,
+      "text": "Und Hwei zog Antworten aus ihm heraus, Frage für Frage."
+    },
+    {
+      "start": 531.19,
+      "end": 534.73,
+      "text": "Aber er hielt seine Kunst davon ab, den Mann zu zerstören."
+    },
+    {
+      "start": 535.13,
+      "end": 538.04,
+      "text": "Das gemalte Feuer kletterte die Wände hinauf."
+    },
+    {
+      "start": 538.44,
+      "end": 540.73,
+      "text": "Es verbrannte sie nie wirklich."
+    },
+    {
+      "start": 541.13,
+      "end": 543.08,
+      "text": "War das Gerechtigkeit?"
+    },
+    {
+      "start": 543.48,
+      "end": 545.67,
+      "text": "Oder war das Grausamkeit?"
+    },
+    {
+      "start": 546.07,
+      "end": 548.9,
+      "text": "Hwei trägt diese Frage immer noch mit sich."
+    },
+    {
+      "start": 549.3,
+      "end": 553.04,
+      "text": "Ein anderes Mal brachte eine Frau ihn über unruhiges Wasser."
+    },
+    {
+      "start": 553.44,
+      "end": 556.67,
+      "text": "Sie war gezwungen worden, Verbrecher zu befördern."
+    },
+    {
+      "start": 557.07,
+      "end": 560.17,
+      "text": "Ihre Dunkelheit hatte den Kanal selbst vergiftet."
+    },
+    {
+      "start": 560.57,
+      "end": 563.04,
+      "text": "Das Wasser war rau und krank."
+    },
+    {
+      "start": 563.44,
+      "end": 565.79,
+      "text": "Die Frau trug Schuld in ihrem Herzen."
+    },
+    {
+      "start": 566.19,
+      "end": 567.78,
+      "text": "Hwei fühlte es."
+    },
+    {
+      "start": 568.18,
+      "end": 570.83,
+      "text": "Also malte er etwas Sanftes."
+    },
+    {
+      "start": 571.23,
+      "end": 574.31,
+      "text": "Langsam fanden ihre Hände ihren Rhythmus wieder."
+    },
+    {
+      "start": 574.71,
+      "end": 577.92,
+      "text": "Langsam erinnerte sie sich an freundlichere Tage."
+    },
+    {
+      "start": 578.32,
+      "end": 582.55,
+      "text": "Und als sie das Ufer erreichten, war das Wasser ruhig geworden."
+    },
+    {
+      "start": 582.95,
+      "end": 585.88,
+      "text": "An diesem Tag bestrafte seine Kunst nicht."
+    },
+    {
+      "start": 586.28,
+      "end": 587.41,
+      "text": "Sie heilte."
+    },
+    {
+      "start": 587.81,
+      "end": 590.54,
+      "text": "Also, wer ist Hwei wirklich?"
+    },
+    {
+      "start": 590.94,
+      "end": 594.24,
+      "text": "Ist er der freundliche Erbe eines friedlichen Tempels?"
+    },
+    {
+      "start": 594.64,
+      "end": 599.07,
+      "text": "Oder ist er der unerbittliche Künstler, der aus der Asche aufstieg?"
+    },
+    {
+      "start": 599.47,
+      "end": 601.86,
+      "text": "Die Wahrheit ist, er ist beides."
+    },
+    {
+      "start": 602.26,
+      "end": 605.21,
+      "text": "So ist auch die Dunkelheit, die Jhin versteht."
+    },
+    {
+      "start": 605.61,
+      "end": 608.54,
+      "text": "Hwei läuft vor dieser Dunkelheit nicht davon."
+    },
+    {
+      "start": 608.94,
+      "end": 610.37,
+      "text": "Er starrt sie an."
+    },
+    {
+      "start": 610.77,
+      "end": 611.9,
+      "text": "Er malt sie."
+    },
+    {
+      "start": 612.3,
+      "end": 617.83,
+      "text": "Er versucht, sie in etwas zu verwandeln, das Menschen hilft, statt sie zu zerstören."
+    },
+    {
+      "start": 618.23,
+      "end": 620.75,
+      "text": "Und immer noch treibt eine Frage ihn voran."
+    },
+    {
+      "start": 621.15,
+      "end": 622.54,
+      "text": "Warum, Jhin?"
+    },
+    {
+      "start": 622.94,
+      "end": 624.32,
+      "text": "Warum Koyehn?"
+    },
+    {
+      "start": 624.72,
+      "end": 625.8,
+      "text": "Warum ich?"
+    },
+    {
+      "start": 626.2,
+      "end": 627.7,
+      "text": "Hwei will Antworten."
+    },
+    {
+      "start": 628.1,
+      "end": 630.07,
+      "text": "Er will einen Abschluss."
+    },
+    {
+      "start": 630.47,
+      "end": 633.88,
+      "text": "Er folgt Spuren von Jhin durch die Schatten von Ionia."
+    },
+    {
+      "start": 634.28,
+      "end": 638.87,
+      "text": "Jeder Schritt bringt ihn näher an den Mann, der sein Leben aufgerissen hatte."
+    },
+    {
+      "start": 639.27,
+      "end": 642.13,
+      "text": "Und jeder Schritt prüft sein eigenes Herz."
+    },
+    {
+      "start": 642.53,
+      "end": 646.8,
+      "text": "Denn wenn sie sich endlich wieder begegnen, was wird Hwei malen?"
+    },
+    {
+      "start": 647.2,
+      "end": 649.28,
+      "text": "Wird er Gnade malen?"
+    },
+    {
+      "start": 649.68,
+      "end": 651.59,
+      "text": "Wird er Rache malen?"
+    },
+    {
+      "start": 651.99,
+      "end": 655.89,
+      "text": "Oder wird er etwas malen, das keiner von ihnen je gesehen hat?"
+    },
+    {
+      "start": 656.29,
+      "end": 658.79,
+      "text": "Hwei geht diesen Weg heute immer noch."
+    },
+    {
+      "start": 659.19,
+      "end": 661.51,
+      "text": "Er lässt alles auf der Leinwand."
+    },
+    {
+      "start": 661.91,
+      "end": 666.22,
+      "text": "Und das gefährlichste Gemälde seines Lebens ist immer noch unvollendet."
+    }
+  ]
+}

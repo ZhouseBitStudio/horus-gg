@@ -78,10 +78,10 @@ export const HorusTeamsIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) =
   </svg>
 );
 
-/** صناع المحتوى — Horus Broadcast Crest */
+/** صناع المحتوى — Streaming Video Camera */
 export const HorusCreatorsIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    <polygon points="12 3 21 8.5 18 19.5 6 19.5 3 8.5" />
-    <polygon points="10.2 9.5 15.5 12.5 10.2 15.5" fill="currentColor" stroke="none" />
+    <rect x="2.5" y="6" width="13.5" height="12" rx="2" />
+    <path d="M16 10.2l5.5-3.2v10L16 13.8z" />
   </svg>
 );

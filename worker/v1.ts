@@ -308,7 +308,7 @@ export async function handleV1Request(request: Request, url: URL, env: V1Env): P
   if (pathname === '/api/v1/openapi.json') {
     return v1Json({
       openapi: '3.0.3',
-      info: { title: 'HORUS GG API', version: '1.0.0' },
+      info: { title: 'SOBEK GG API', version: '1.0.0' },
       paths: {
         '/api/v1/health': { get: { summary: 'Health check' } },
         '/api/v1/status': { get: { summary: 'Data source freshness status' } },

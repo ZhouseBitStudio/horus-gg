@@ -3,11 +3,18 @@
   "name": "horus-gg",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-10",
+  "workers_dev": true,
   "previews": {},
   "observability": {
     "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 0.1,
+      "persist": true,
+      "invocation_logs": true
+    },
     "traces": {
-      "enabled": true
+      "enabled": false
     }
   },
   "assets": {
@@ -32,12 +39,28 @@
       "database_id": "9c855fb9-54f4-4522-ba1a-88545c56595f"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "LORE_AUDIO",
+      "bucket_name": "horus-lore-audio"
+    }
+  ],
   "vars": {
     "VAPID_PUBLIC_KEY": "BIG913_Bw2cadCsdVoIKQOTq7GcBsSIoEdWjVOzwz0z2oro3BrmTeQfyECWuO39JZ1kjMCHFGJ3dba62gBE7ROQ"
   },
   "triggers": {
     "crons": [
-      "*/2 * * * *"
+      "*/10 * * * *"
     ]
-  }
+  },
+  "routes": [
+    {
+      "pattern": "sobekgg.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.sobekgg.com",
+      "custom_domain": true
+    }
+  ]
 }

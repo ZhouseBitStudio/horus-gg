@@ -1,4 +1,3 @@
-import { navigateRoute } from '../utils/navigation';
 import { matchesSearch } from '../utils/searchMatch';
 import React, { useMemo } from 'react';
 import { BrandMark } from './GameBrandIcon';
@@ -27,7 +26,30 @@ import { getItemIcon } from '../data/cdn';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { seriesScore } from '../utils/matchState';
 import { LEAKS_DATA } from '../data/leaksData';
-import { PATCH_TIMELINE } from '../data/patchHistoryData';
+// Keep the Home patch strip lightweight instead of importing the entire 460 KB patch+champion bundle
+const HOME_PATCH_SUMMARIES = [
+  {
+    id: 'wr-8-0',
+    patch: '8.0',
+    date: 'ديسمبر 2026',
+    headlineAr: 'تحديث 8.0: إطلاق «سوق الكنوز» ونظام جوائز جديد مع مظهر نادر مجاني كل شهر',
+    headlineEn: 'Patch 8.0: Treasure Mall launch, a new reward track, and a free Rare skin every month',
+  },
+  {
+    id: 'lol-26-24',
+    patch: '26.24',
+    date: 'ديسمبر 2026',
+    headlineAr: 'آخر تحديث لعام 2026: تغييرات الأبطال والأدوات ونمط Mayhem',
+    headlineEn: 'Final 2026 patch: champion, item, and Mayhem updates',
+  },
+  {
+    id: 'wr-7-3h',
+    patch: '7.3h',
+    date: 'ديسمبر 2026',
+    headlineAr: 'توازن الأبطال والأدوات وتعديل تعويذة الانتقال الآني',
+    headlineEn: 'Champion and item balance; Teleport adjustment',
+  },
+] as const;
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { getGameColors } from '../utils/gameColors';
 import {
@@ -46,6 +68,9 @@ import type { SearchSuggestion } from './GlobalSearchView';
 const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ logo, name, size = 32 }) => {
   const [failed, setFailed] = React.useState(false);
   const resolvedLogo = logo || crestUrlForTeam(name);
+  React.useEffect(() => {
+    setFailed(false);
+  }, [resolvedLogo]);
   const initials =
     (name || '')
       .replace(/[^\p{L}\p{N} ]+/gu, ' ')
@@ -64,8 +89,8 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
         height: size,
         borderRadius: Math.round(size / 4),
         padding: Math.max(3, Math.round(size * 0.1)),
-        backgroundColor: '#e7e7ea',
-        boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.45)',
+        backgroundColor: 'rgba(100, 116, 139, 0.34)',
+        boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.14)',
       }}
     >
       {showLogo ? (
@@ -79,11 +104,11 @@ const CrestTile: React.FC<{ logo?: string; name: string; size?: number }> = ({ l
           className="w-full h-full object-contain"
           // A pure white crest would vanish on a light tile, so every logo keeps
           // a thin dark contour; a black crest keeps the light tile behind it.
-          style={{ filter: 'drop-shadow(0 0 1px rgba(0,0,0,0.55)) drop-shadow(0 1px 1px rgba(0,0,0,0.35))' }}
+          style={{ filter: 'drop-shadow(0 1px 1.5px rgba(0,0,0,0.35))' }}
           onError={() => setFailed(true)}
         />
       ) : (
-        <span className="font-black leading-none" style={{ color: '#3f3f46', fontSize: Math.round(size * 0.32) }}>
+        <span className="font-black leading-none" style={{ color: '#0f172a', fontSize: Math.round(size * 0.32) }}>
           {initials}
         </span>
       )}
@@ -219,8 +244,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       return 3;
     };
     const upcoming = matchCenter.upcoming
-      .map((m, i) => ({ m, i, r: nearness(m.timeLabel) }))
-      .sort((a, b) => a.r - b.r || a.i - b.i)
+      .map((m, i) => {
+        const ts = m.startsAt ? Date.parse(m.startsAt) : Number.POSITIVE_INFINITY;
+        return { m, i, ts: Number.isFinite(ts) ? ts : Number.POSITIVE_INFINITY, r: nearness(m.timeLabel) };
+      })
+      .sort((a, b) => a.ts - b.ts || a.r - b.r || a.i - b.i)
       .map((x) => x.m)
       .slice(0, 4);
     return { homeSpotlight: upcoming, spotlightMode: 'upcoming' as const };
@@ -249,19 +277,19 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
   }, [q, creators]);
 
   return (
-    <div className="pb-12 space-y-10 sm:space-y-12">
-      {/* 1. Grand Cinematic Varus Hero */}
-      <section className="relative min-h-[300px] sm:min-h-[420px] flex items-end overflow-hidden">
+    <div className="pb-10 space-y-7 sm:space-y-8">
+      {/* 1. Compact Editorial Esports Hero */}
+      <section className="relative min-h-[320px] sm:min-h-[420px] lg:min-h-[480px] flex items-end overflow-hidden border-b" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}>
         <img
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          width={900}
-          height={531}
-          src="/hero/varus-hero.webp"
-          alt="Varus — HORUS GG"
-          className={`absolute inset-0 w-full h-full object-cover object-[70%_20%] sm:object-[65%_20%] ${
-            theme === 'dark' ? 'opacity-80' : 'opacity-90'
+          width={1215}
+          height={717}
+          src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Renekton_0.jpg"
+          alt="Renekton — SOBEK GG"
+          className={`absolute inset-0 w-full h-full object-cover object-[62%_22%] ${
+            theme === 'dark' ? 'opacity-60' : 'opacity-70'
           }`}
         />
         <div
@@ -269,8 +297,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           style={{
             background:
               theme === 'light'
-                ? 'linear-gradient(180deg, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0.58) 72%, rgba(15,23,42,0.72) 100%)'
-                : 'linear-gradient(180deg, rgba(3,4,6,0.22) 0%, rgba(3,4,6,0.58) 65%, #030406 100%)',
+                ? 'linear-gradient(180deg, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0.62) 65%, rgba(15,23,42,0.9) 100%)'
+                : 'linear-gradient(180deg, rgba(5,7,10,0.28) 0%, rgba(5,7,10,0.66) 62%, #05070a 100%)',
           }}
         />
         <div
@@ -278,27 +306,23 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           style={{
             background:
               lang !== 'en'
-                ? theme === 'light'
-                  ? 'linear-gradient(270deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(270deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.45) 50%, transparent 100%)'
-                : theme === 'light'
-                  ? 'linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.45) 50%, transparent 100%)'
-                  : 'linear-gradient(90deg, rgba(3,4,6,0.88) 0%, rgba(3,4,6,0.45) 50%, transparent 100%)',
+                ? 'linear-gradient(270deg, rgba(5,7,10,0.9) 0%, rgba(5,7,10,0.48) 46%, rgba(5,7,10,0.12) 100%)'
+                : 'linear-gradient(90deg, rgba(5,7,10,0.9) 0%, rgba(5,7,10,0.48) 46%, rgba(5,7,10,0.12) 100%)',
           }}
         />
 
-        <div className="relative z-10 page-wrap py-10 sm:py-14 space-y-5">
-          <div className={`space-y-1.5 max-w-2xl ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
-            <h1 dir="ltr" className="font-display text-3xl sm:text-5xl font-black tracking-wider uppercase leading-none text-white inline-flex items-baseline gap-2">
-              <span>HORUS</span>
+        <div className="relative z-10 page-wrap py-7 sm:py-9 space-y-4">
+          <div className={`space-y-1 max-w-2xl ${lang !== 'en' ? 'text-right' : 'text-left'}`}>
+            <h1 dir="ltr" className="font-display text-2xl sm:text-4xl font-black tracking-tight uppercase leading-none text-white inline-flex items-baseline gap-1.5">
+              <span>SOBEK</span>
               <span style={{ color: 'var(--brand-gold)' }}>GG</span>
             </h1>
-            <p className="text-xs sm:text-sm font-medium leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            <p className="text-xs sm:text-sm font-medium leading-relaxed text-slate-300">
               {t3(
                 lang,
-                'منصة الرياضات الإلكترونية للأبطال والأدوات وبطولات Riot',
-                'منصة الرياضات الإلكترونية للأبطال والأدوات وبطولات Riot',
-                'Esports Hub for Champions, Items & Riot Leagues'
+                'دليل اللاعب العربي لـ League of Legends وWild Rift وVALORANT — بيلدات، أبطال، وبطولات.',
+                'دليل اللاعب العربي لـ League of Legends وWild Rift وVALORANT — بيلدات، أبطال، وبطولات.',
+                'Builds, champions, agents, items, and esports coverage for LoL, Wild Rift & VALORANT.'
               )}
             </p>
           </div>
@@ -335,10 +359,10 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     theme === 'light'
                       ? {
                           backgroundColor: '#ffffff',
-                          color: '#0f172a',
+                          color: '#f1f5f9',
                         }
                       : {
-                          backgroundColor: '#0f131a',
+                          backgroundColor: '#0a0e15',
                           color: '#ffffff',
                         }
                   }
@@ -558,7 +582,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         >
                           {m.status === 'live' ? '● LIVE' : time || date}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold opacity-85" style={{ color: gameAccent }}>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: m.game === 'lol-pc' ? '#e5c175' : gameAccent }}>
                           <BrandMark brand={m.game} className={m.game === 'wild-rift' ? 'w-4 h-3 shrink-0' : 'w-3 h-3 shrink-0'} />
                           <span>{gameLabel}</span>
                         </span>
@@ -596,32 +620,24 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </div>
           ) : (
             <div
-              className="rounded-2xl border px-4 py-7 sm:py-9 text-center space-y-3.5"
-              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+              className="rounded-md border px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"
+              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
             >
-              <span
-                className="mx-auto w-12 h-12 rounded-2xl grid place-items-center"
-                style={{ backgroundColor: 'rgba(205,174,110,0.12)', color: 'var(--amber-text)' }}
-              >
-                <CalendarDays className="w-6 h-6" />
-              </span>
-              <div className="space-y-1">
-                <div className="text-sm sm:text-base font-black">
-                  {lang !== 'en' ? 'مفيش مباريات دلوقتي' : 'No matches right now'}
-                </div>
-                <p className="text-xs max-w-md mx-auto" style={{ color: 'var(--text-secondary)' }}>
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <CalendarDays className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
+                <span>
                   {lang !== 'en'
-                    ? 'مفيش مباريات مباشرة أو قادمة مسجلة. أول ما تتنشر هتظهر هنا تلقائياً.'
-                    : 'No live or upcoming matches on record. They appear here automatically once scheduled.'}
-                </p>
+                    ? 'لا توجد مباريات مباشرة أو قادمة حالياً.'
+                    : 'No live or upcoming matches scheduled right now.'}
+                </span>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('esports')}
-                className="inline-flex items-center gap-2 min-h-10 px-4 rounded-full text-xs font-extrabold cursor-pointer hover:opacity-90"
-                style={{ backgroundColor: 'var(--amber-text)', color: '#0b0f14' }}
+                className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline cursor-pointer shrink-0"
+                style={{ color: 'var(--brand-gold)' }}
               >
-                <Trophy className="w-4 h-4" />
+                <Trophy className="w-3.5 h-3.5" />
                 {lang !== 'en' ? 'تصفح البطولات' : 'Browse tournaments'}
               </button>
             </div>
@@ -670,7 +686,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 img: '/hero/zaahen-card.webp',
                 accent: getGameColors('lol-pc', theme).accent,
                 tag: 'PC MOBA',
-                tagAr: t3(lang, 'لعبة حاسوب', 'لعبة بي سي', 'PC MOBA'),
+                tagAr: t3(lang, 'لعبة كمبيوتر', 'لعبة كمبيوتر', 'PC MOBA'),
               },
               {
                 id: 'valorant' as NavSection,
@@ -684,18 +700,23 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   `${totalAgentsCount || '30+'} Agents, Lineups & Crosshairs`
                 ),
                 subEn: `${totalAgentsCount || '30+'} Agents, Lineups & Crosshairs`,
-                img: '/agents/add6443a-41bd-e414-f6ad-e58d267f4e95.webp',
-                imgFallback: 'https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png',
+                img: '/hero/valorant-card.webp',
+                imgFallback: 'https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png',
+                imgPos: 'object-center',
                 accent: getGameColors('valorant', theme).accent,
                 tag: 'TACTICAL FPS',
                 tagAr: 'تصويب تكتيكي',
               },
             ].map((g) => (
-              <div
+              <a
                 key={g.id}
-                onClick={() => onNavigate(g.id)}
-                className="group relative min-h-[210px] rounded-md overflow-hidden text-start cursor-pointer"
-                style={{ backgroundColor: '#0f131a' }}
+                href={g.id === 'valorant' ? '/valorant/agents' : `/${g.id}/all`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(g.id);
+                }}
+                className="group relative h-[180px] sm:h-[200px] rounded-xl overflow-hidden flex items-end justify-start border transition-all duration-200 hover:border-white/25"
+                style={{ backgroundColor: '#0a0e15', borderColor: 'rgba(255,255,255,0.08)' }}
               >
                 <img
                   src={g.img}
@@ -705,78 +726,14 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   }}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top opacity-65 group-hover:opacity-80 group-hover:scale-[1.03] transition-all duration-300"
+                  className={`absolute inset-0 w-full h-full object-cover ${(g as { imgPos?: string }).imgPos || 'object-top'} opacity-70 group-hover:opacity-85 group-hover:scale-[1.03] transition-all duration-300`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-[#0b0e14]/65 to-transparent" />
-                <div className="relative z-10 h-full p-5 flex flex-col justify-between gap-4">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="eyebrow-label uppercase"
-                      style={{ color: 'rgba(255,255,255,0.55)' }}
-                    >
-                      {lang !== 'en' ? g.tagAr : g.tag}
-                    </span>
-                  </div>
-                  <div className="space-y-3">
-                    <div>
-                      <h3 className="text-2xl font-black text-white flex items-center gap-2.5">
-                        <BrandMark brand={g.brand} className={g.brand === 'wild-rift' ? 'w-12 h-9 shrink-0' : 'w-7 h-7 shrink-0'} />
-                        <a
-                          href={g.id === 'valorant' ? '/valorant/agents' : `/${g.id}/all`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onNavigate(g.id);
-                          }}
-                          className="hover:text-[var(--amber-text)] transition-colors focus-visible:underline"
-                        >
-                          {lang !== 'en' ? g.titleAr : g.titleEn}
-                        </a>
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-200 mt-1">{lang !== 'en' ? g.subAr : g.subEn}</p>
-                    </div>
-                    {/* Game-Specific Clean Inline Links (Not Pill Buttons) */}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 border-t border-white/15 text-xs font-bold text-slate-200">
-                      {(g.id === 'wild-rift' || g.id === 'lol-pc') && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              navigateRoute(`/items/${g.id}`);
-                            }}
-                            className="min-h-[44px] px-1.5 inline-flex items-center hover:text-[var(--amber-text)] hover:underline cursor-pointer transition-colors"
-                          >
-                            {lang !== 'en' ? 'الأدوات' : 'Items'}
-                          </button>
-                          <span aria-hidden="true" className="text-white/30">•</span>
-                        </>
-                      )}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigateRoute(`/esports/tournaments/${g.id}`);
-                        }}
-                        className="min-h-[44px] px-1.5 inline-flex items-center hover:text-[var(--amber-text)] hover:underline cursor-pointer transition-colors"
-                      >
-                        {lang !== 'en' ? 'البطولات والفرق' : 'Esports'}
-                      </button>
-                      <span aria-hidden="true" className="text-white/30">•</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigateRoute(`/streamers/${g.id}`);
-                        }}
-                        className="min-h-[44px] px-1.5 inline-flex items-center hover:text-[var(--amber-text)] hover:underline cursor-pointer transition-colors"
-                      >
-                        {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                <h3 className="relative z-10 p-5 text-xl sm:text-2xl font-black text-white flex items-center gap-2.5 drop-shadow-md">
+                  <BrandMark brand={g.brand} className={g.brand === 'wild-rift' ? 'w-11 h-8 shrink-0' : 'w-7 h-7 shrink-0'} />
+                  <span>{lang !== 'en' ? g.titleAr : g.titleEn}</span>
+                </h3>
+              </a>
             ))}
           </div>
         </section>
@@ -786,7 +743,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
           <section className="space-y-3.5">
             {/* The section action sits with its heading, not pinned to the far
                 edge of the page: at this width the two ends read as unrelated. */}
-            <div className="flex items-center justify-start gap-3 flex-wrap">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
               <h2 className="text-[20px] font-bold flex items-center gap-2">
                 <HorusTeamsIcon className="w-5 h-5" />
                 <span>{lang !== 'en' ? 'أبرز الفرق' : 'Featured Teams'}</span>
@@ -803,27 +760,26 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 {lang !== 'en' ? 'كل الفرق' : 'All Teams'}
               </a>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {teamsList.map((tm) => {
                 const mainGame = tm.games[0];
-                const gLabel = mainGame === 'valorant' ? (lang !== 'en' ? 'فالورانت' : 'VALORANT') : mainGame === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : (lang !== 'en' ? 'لول بي سي' : 'LoL PC');
+                const gLabel = mainGame === 'valorant' ? (lang !== 'en' ? 'فالورانت' : 'VALORANT') : mainGame === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : 'LoL PC';
                 return (
                   <a
                     key={tm.id}
                     href={`/esports/tournaments/${mainGame}/profile/${encodeURIComponent(tm.id)}`}
-                    className="px-4 py-3 min-h-[52px] flex items-center justify-between gap-3 text-start cursor-pointer hover:bg-white/[0.03] transition-colors border-b"
-                    style={{ borderColor: 'var(--border-subtle)' }}
+                    className="riot-panel px-4 py-3.5 min-h-[60px] flex items-center justify-between gap-3 text-start cursor-pointer transition-transform duration-150 hover:-translate-y-0.5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {(crestUrlForTeam(tm.name) || tm.avatarUrl) && (
                         <img
                           loading="lazy"
                           decoding="async"
-                          width={32}
-                          height={32}
+                          width={36}
+                          height={36}
                           src={crestUrlForTeam(tm.name) || tm.avatarUrl}
                           alt=""
-                          className="w-8 h-8 rounded-lg object-cover shrink-0"
+                          className="w-9 h-9 rounded-lg object-contain bg-white/[0.06] p-1 ring-1 ring-white/10 shrink-0"
                           onError={(e) => {
                             const img = e.currentTarget;
                             img.style.display = 'none';
@@ -833,7 +789,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         />
                       )}
                       <span
-                        className="w-8 h-8 rounded-lg text-xs font-semibold items-center justify-center shrink-0"
+                        className="w-9 h-9 rounded-lg text-xs font-black items-center justify-center shrink-0"
                         style={{
                           display: (crestUrlForTeam(tm.name) || tm.avatarUrl) ? 'none' : 'flex',
                           backgroundColor: 'var(--bg-muted)',
@@ -874,7 +830,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang !== 'en'
-                  ? 'كل أدوات وايلد ريفت ولول بي سي بصفحات مخصصة تعرض الخصائص ومكونات كل أداة.'
+                  ? 'كل أدوات Wild Rift وLoL PC بصفحات مخصصة تعرض الخصائص ومكونات كل أداة.'
                   : 'Every Wild Rift & LoL PC item with dedicated pages, stats, and component trees.'}
               </p>
             </div>
@@ -909,7 +865,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                 {lang !== 'en'
-                  ? 'اكتشف صناع محتوى لول بي سي ووايلد ريفت وفالورانت مع المفضلة والترتيب الأبجدي.'
+                  ? 'اكتشف صناع محتوى LoL PC وWild Rift وVALORANT مع المفضلة والترتيب الأبجدي.'
                   : 'Explore LoL PC, Wild Rift & Valorant creators with favorites and A-Z sorting.'}
               </p>
             </div>
@@ -942,7 +898,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 </h2>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'جدول البطولات الكبرى في لول بي سي وفالورانت ووايلد ريفت'
+                    ? 'جدول البطولات الكبرى في LoL PC وVALORANT وWild Rift'
                     : 'Major championships schedule across LoL PC, Valorant, and Wild Rift'}
                 </p>
               </div>
@@ -988,7 +944,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
               <div className="riot-panel divide-y overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
                 {homeDisplayedTournaments.map((t) => {
                   const gameBadge =
-                    lang !== 'en' ? (t.game === 'lol-pc' ? 'لول بي سي' : t.game === 'wild-rift' ? 'وايلد ريفت' : 'فالورانت') : (t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? 'Wild Rift' : 'VALORANT');
+                    t.game === 'lol-pc' ? 'LoL PC' : t.game === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : (lang !== 'en' ? 'فالورانت' : 'VALORANT');
                   const gameColor = getGameColors(t.game, theme).accent;
                   const statusLabel =
                     t.status === 'ongoing'
@@ -1097,7 +1053,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
           {homeNewsTab === 'patches' ? (
             <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-              {PATCH_TIMELINE.slice(0, 3).map((p) => (
+              {HOME_PATCH_SUMMARIES.map((p) => (
                 <button
                   key={p.id}
                   onClick={() => onNavigate('wild-rift')}

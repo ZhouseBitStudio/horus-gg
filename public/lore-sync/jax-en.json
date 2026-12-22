@@ -1,0 +1,922 @@
+{
+  "champion": "Jax",
+  "language": "english",
+  "duration": 657.21,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.86,
+      "text": "People laugh when they first see Jax."
+    },
+    {
+      "start": 3.26,
+      "end": 7.47,
+      "text": "He walks into battle carrying what looks like a lamppost."
+    },
+    {
+      "start": 7.87,
+      "end": 12.05,
+      "text": "But why would a master of arms choose a weapon like that?"
+    },
+    {
+      "start": 12.45,
+      "end": 16.82,
+      "text": "And why does the laughter stop so quickly once the fighting starts?"
+    },
+    {
+      "start": 17.22,
+      "end": 20.39,
+      "text": "Is the lamppost only a heavy joke?"
+    },
+    {
+      "start": 20.79,
+      "end": 25.38,
+      "text": "Or is there a story behind that light that Jax never likes to tell?"
+    },
+    {
+      "start": 25.78,
+      "end": 30.25,
+      "text": "It begins with a boy who grew up in a land ruled by others."
+    },
+    {
+      "start": 30.65,
+      "end": 35.46,
+      "text": "His full name was Saijax Cail-Rynx Kohari Icath'un."
+    },
+    {
+      "start": 35.86,
+      "end": 40.39,
+      "text": "He grew up in Icathia, a land ruled by the empire of Shurima."
+    },
+    {
+      "start": 40.79,
+      "end": 43.73,
+      "text": "Icathia had once been proud and free."
+    },
+    {
+      "start": 44.13,
+      "end": 46.55,
+      "text": "It had its own Mage King."
+    },
+    {
+      "start": 46.95,
+      "end": 50.17,
+      "text": "It had its own elite guards, called the Kohari."
+    },
+    {
+      "start": 50.57,
+      "end": 53.58,
+      "text": "Those guards swore their lives to their king."
+    },
+    {
+      "start": 53.98,
+      "end": 59.38,
+      "text": "But Shurima came with armies, and with legendary warriors called the Ascended."
+    },
+    {
+      "start": 59.78,
+      "end": 62.07,
+      "text": "The Mage King fell in battle."
+    },
+    {
+      "start": 62.47,
+      "end": 65.38,
+      "text": "His Kohari kept their oath in the hardest way."
+    },
+    {
+      "start": 65.78,
+      "end": 68.3,
+      "text": "They took their own lives beside him."
+    },
+    {
+      "start": 68.7,
+      "end": 72.0,
+      "text": "Then Shurima paraded their bodies through the city."
+    },
+    {
+      "start": 72.4,
+      "end": 75.44,
+      "text": "It was a warning to anyone who dreamed of freedom."
+    },
+    {
+      "start": 75.84,
+      "end": 79.38,
+      "text": "Jax's father saw that cruelty with his own eyes."
+    },
+    {
+      "start": 79.78,
+      "end": 81.27,
+      "text": "He never forgot it."
+    },
+    {
+      "start": 81.67,
+      "end": 86.21,
+      "text": "And as his son grew, he passed that burning resentment to him."
+    },
+    {
+      "start": 86.61,
+      "end": 90.79,
+      "text": "So tell me, what does a boy do with anger like that?"
+    },
+    {
+      "start": 91.19,
+      "end": 93.54,
+      "text": "Jax turned it into discipline."
+    },
+    {
+      "start": 93.94,
+      "end": 97.07,
+      "text": "He studied weapons with masters from Shurima."
+    },
+    {
+      "start": 97.47,
+      "end": 100.71,
+      "text": "He also learned from the elders of his own clan."
+    },
+    {
+      "start": 101.11,
+      "end": 103.87,
+      "text": "Sword, spear, staff, bow."
+    },
+    {
+      "start": 104.27,
+      "end": 107.61,
+      "text": "If a hand could hold it, Jax learned how to kill with it."
+    },
+    {
+      "start": 108.01,
+      "end": 110.88,
+      "text": "He became a master of arms."
+    },
+    {
+      "start": 111.28,
+      "end": 114.25,
+      "text": "But mastery could not free his home."
+    },
+    {
+      "start": 114.65,
+      "end": 118.75,
+      "text": "For that, Icathia needed something stronger than steel."
+    },
+    {
+      "start": 119.15,
+      "end": 123.2,
+      "text": "And one day, the earth itself seemed to offer it."
+    },
+    {
+      "start": 123.6,
+      "end": 128.31,
+      "text": "A huge earthquake struck Saabera, a coastal province of Icathia."
+    },
+    {
+      "start": 128.71,
+      "end": 130.75,
+      "text": "The ground split open."
+    },
+    {
+      "start": 131.15,
+      "end": 135.74,
+      "text": "Deep below, the Icathian mages found something dark."
+    },
+    {
+      "start": 136.14,
+      "end": 137.79,
+      "text": "Something ancient."
+    },
+    {
+      "start": 138.19,
+      "end": 139.74,
+      "text": "Something hungry."
+    },
+    {
+      "start": 140.14,
+      "end": 143.19,
+      "text": "Jax was ordered to guard those mages."
+    },
+    {
+      "start": 143.59,
+      "end": 146.71,
+      "text": "So he saw the truth before almost anyone else."
+    },
+    {
+      "start": 147.11,
+      "end": 149.93,
+      "text": "The guards could barely hold this power back."
+    },
+    {
+      "start": 150.33,
+      "end": 155.0,
+      "text": "They used long staves topped with braziers of conjured elemental fire."
+    },
+    {
+      "start": 155.4,
+      "end": 157.96,
+      "text": "That fire could hurt the darkness."
+    },
+    {
+      "start": 158.36,
+      "end": 160.27,
+      "text": "But only just."
+    },
+    {
+      "start": 160.67,
+      "end": 163.4,
+      "text": "The mages gave the power a name."
+    },
+    {
+      "start": 163.8,
+      "end": 165.82,
+      "text": "They called it the Void."
+    },
+    {
+      "start": 166.22,
+      "end": 170.32,
+      "text": "Now, here is the question that decided everything."
+    },
+    {
+      "start": 170.72,
+      "end": 175.4,
+      "text": "Was this a weapon, or was it a disaster waiting for permission?"
+    },
+    {
+      "start": 175.8,
+      "end": 179.99,
+      "text": "The ruling council of Icathia saw only a chance."
+    },
+    {
+      "start": 180.39,
+      "end": 184.15,
+      "text": "At last, they had something that might defeat the Ascended."
+    },
+    {
+      "start": 184.55,
+      "end": 187.06,
+      "text": "At last, they could throw off Shurima."
+    },
+    {
+      "start": 187.46,
+      "end": 189.78,
+      "text": "Jax saw something else."
+    },
+    {
+      "start": 190.18,
+      "end": 194.48,
+      "text": "A true weapons master knows one rule above all others."
+    },
+    {
+      "start": 194.88,
+      "end": 197.94,
+      "text": "Never trust a weapon you do not understand."
+    },
+    {
+      "start": 198.34,
+      "end": 201.48,
+      "text": "And never raise a weapon you cannot control."
+    },
+    {
+      "start": 201.88,
+      "end": 206.69,
+      "text": "He later regretted that he had not killed the mages on the road from Saabera."
+    },
+    {
+      "start": 207.09,
+      "end": 210.13,
+      "text": "That regret would follow him for thousands of years."
+    },
+    {
+      "start": 210.53,
+      "end": 213.37,
+      "text": "Because the council did not listen."
+    },
+    {
+      "start": 213.77,
+      "end": 216.39,
+      "text": "They crowned a new Mage King."
+    },
+    {
+      "start": 216.79,
+      "end": 219.14,
+      "text": "They rebuilt the Kohari."
+    },
+    {
+      "start": 219.54,
+      "end": 223.47,
+      "text": "And Jax, despite his fear, was among the first to join."
+    },
+    {
+      "start": 223.87,
+      "end": 227.16,
+      "text": "Why would he join a plan he believed was doomed?"
+    },
+    {
+      "start": 227.56,
+      "end": 230.4,
+      "text": "Because his people were finally rising."
+    },
+    {
+      "start": 230.8,
+      "end": 233.53,
+      "text": "Because the oath still lived in him."
+    },
+    {
+      "start": 233.93,
+      "end": 238.34,
+      "text": "And because if Icathia was going to fight, he would stand in front."
+    },
+    {
+      "start": 238.74,
+      "end": 240.8,
+      "text": "At first, it worked."
+    },
+    {
+      "start": 241.2,
+      "end": 244.05,
+      "text": "That is what makes this story so cruel."
+    },
+    {
+      "start": 244.45,
+      "end": 246.82,
+      "text": "Icathia won early battles."
+    },
+    {
+      "start": 247.22,
+      "end": 249.67,
+      "text": "Jax fought on the front lines."
+    },
+    {
+      "start": 250.07,
+      "end": 252.96,
+      "text": "He even killed one of the Ascended in battle."
+    },
+    {
+      "start": 253.36,
+      "end": 255.24,
+      "text": "Think about that for a moment."
+    },
+    {
+      "start": 255.64,
+      "end": 258.55,
+      "text": "These were the empire's legendary warriors."
+    },
+    {
+      "start": 258.95,
+      "end": 261.99,
+      "text": "And an Icathian guard brought one down."
+    },
+    {
+      "start": 262.39,
+      "end": 266.82,
+      "text": "The corpse was paraded through the liberated city of Bai-Zhek."
+    },
+    {
+      "start": 267.22,
+      "end": 271.16,
+      "text": "For once, Icathia was not the one being warned."
+    },
+    {
+      "start": 271.56,
+      "end": 274.09,
+      "text": "For once, Icathia was cheering."
+    },
+    {
+      "start": 274.49,
+      "end": 277.4,
+      "text": "But Shurima still had more Ascended."
+    },
+    {
+      "start": 277.8,
+      "end": 282.28,
+      "text": "And soon, the full Ascended Host came for Icathia itself."
+    },
+    {
+      "start": 282.68,
+      "end": 286.93,
+      "text": "Jax and his fellow Kohari took their place on the front line."
+    },
+    {
+      "start": 287.33,
+      "end": 291.42,
+      "text": "The armies tore the earth beneath them into mud and blood."
+    },
+    {
+      "start": 291.82,
+      "end": 295.88,
+      "text": "Then the mages and priests decided the moment had come."
+    },
+    {
+      "start": 296.28,
+      "end": 298.41,
+      "text": "They unleashed the Void."
+    },
+    {
+      "start": 298.81,
+      "end": 301.93,
+      "text": "At first, it must have looked like victory."
+    },
+    {
+      "start": 302.33,
+      "end": 304.28,
+      "text": "Shuriman soldiers died."
+    },
+    {
+      "start": 304.68,
+      "end": 307.26,
+      "text": "Even Ascended were unmade."
+    },
+    {
+      "start": 307.66,
+      "end": 310.3,
+      "text": "But the Void does not choose sides."
+    },
+    {
+      "start": 310.7,
+      "end": 313.5,
+      "text": "It does not know friend from enemy."
+    },
+    {
+      "start": 313.9,
+      "end": 315.94,
+      "text": "It only consumes."
+    },
+    {
+      "start": 316.34,
+      "end": 319.23,
+      "text": "Icathians died beside Shurimans."
+    },
+    {
+      "start": 319.63,
+      "end": 321.22,
+      "text": "Walls collapsed."
+    },
+    {
+      "start": 321.62,
+      "end": 325.75,
+      "text": "Thousands were swallowed into cold, silent nothing."
+    },
+    {
+      "start": 326.15,
+      "end": 329.02,
+      "text": "In moments, Icathia was lost."
+    },
+    {
+      "start": 329.42,
+      "end": 330.78,
+      "text": "Not conquered."
+    },
+    {
+      "start": 331.18,
+      "end": 332.41,
+      "text": "Not occupied."
+    },
+    {
+      "start": 332.81,
+      "end": 333.46,
+      "text": "Erased."
+    },
+    {
+      "start": 333.86,
+      "end": 338.57,
+      "text": "Jax survived, and that survival was its own punishment."
+    },
+    {
+      "start": 338.97,
+      "end": 342.8,
+      "text": "He rode to the ruined crater where the Void had been summoned."
+    },
+    {
+      "start": 343.2,
+      "end": 345.3,
+      "text": "He had one plan left."
+    },
+    {
+      "start": 345.7,
+      "end": 349.41,
+      "text": "The old Kohari had fallen on their swords for their king."
+    },
+    {
+      "start": 349.81,
+      "end": 351.14,
+      "text": "He would do the same."
+    },
+    {
+      "start": 351.54,
+      "end": 355.84,
+      "text": "But before he could end his life, he saw something in the wreckage."
+    },
+    {
+      "start": 356.24,
+      "end": 358.59,
+      "text": "A discarded brazier stave."
+    },
+    {
+      "start": 358.99,
+      "end": 361.55,
+      "text": "One of the staves from Saabera."
+    },
+    {
+      "start": 361.95,
+      "end": 364.9,
+      "text": "And its elemental fire was still burning."
+    },
+    {
+      "start": 365.3,
+      "end": 370.25,
+      "text": "In the middle of total destruction, one small light refused to die."
+    },
+    {
+      "start": 370.65,
+      "end": 373.21,
+      "text": "That light changed his decision."
+    },
+    {
+      "start": 373.61,
+      "end": 375.78,
+      "text": "He picked up the stave."
+    },
+    {
+      "start": 376.18,
+      "end": 379.16,
+      "text": "He left the ruins of his homeland behind him."
+    },
+    {
+      "start": 379.56,
+      "end": 382.57,
+      "text": "And he gave that flame a name in his heart."
+    },
+    {
+      "start": 382.97,
+      "end": 385.46,
+      "text": "The last light of Icathia."
+    },
+    {
+      "start": 385.86,
+      "end": 388.43,
+      "text": "From that day, Saijax was gone."
+    },
+    {
+      "start": 388.83,
+      "end": 392.74,
+      "text": "Grieving and ashamed, he abandoned his old name."
+    },
+    {
+      "start": 393.14,
+      "end": 395.36,
+      "text": "He became only Jax."
+    },
+    {
+      "start": 395.76,
+      "end": 397.91,
+      "text": "He became a wanderer."
+    },
+    {
+      "start": 398.31,
+      "end": 402.57,
+      "text": "He traveled across the known world, and beyond every map."
+    },
+    {
+      "start": 402.97,
+      "end": 407.66,
+      "text": "Carrying the elemental fire stretched his life far beyond normal limits."
+    },
+    {
+      "start": 408.06,
+      "end": 410.91,
+      "text": "His people were already long-lived."
+    },
+    {
+      "start": 411.31,
+      "end": 413.34,
+      "text": "Jax lived longer still."
+    },
+    {
+      "start": 413.74,
+      "end": 415.07,
+      "text": "Centuries passed."
+    },
+    {
+      "start": 415.47,
+      "end": 417.66,
+      "text": "Empires rose and fell."
+    },
+    {
+      "start": 418.06,
+      "end": 421.94,
+      "text": "But there was a catch, and it was a painful one."
+    },
+    {
+      "start": 422.34,
+      "end": 426.9,
+      "text": "The farther he traveled from Icathia, the lower the flame burned."
+    },
+    {
+      "start": 427.3,
+      "end": 429.81,
+      "text": "At times, it nearly went out."
+    },
+    {
+      "start": 430.21,
+      "end": 432.54,
+      "text": "Do you understand what that meant?"
+    },
+    {
+      "start": 432.94,
+      "end": 435.65,
+      "text": "He could not simply run from his past."
+    },
+    {
+      "start": 436.05,
+      "end": 439.11,
+      "text": "The light tied him to the place of his failure."
+    },
+    {
+      "start": 439.51,
+      "end": 442.16,
+      "text": "And to the duty he still owed."
+    },
+    {
+      "start": 442.56,
+      "end": 446.68,
+      "text": "The last surviving Ascended had halted the advance of the Void."
+    },
+    {
+      "start": 447.08,
+      "end": 449.94,
+      "text": "But halted is not defeated."
+    },
+    {
+      "start": 450.34,
+      "end": 453.15,
+      "text": "The threat remained, waiting in the dark."
+    },
+    {
+      "start": 453.55,
+      "end": 455.77,
+      "text": "So Jax made a new oath."
+    },
+    {
+      "start": 456.17,
+      "end": 458.81,
+      "text": "He would rebuild the Kohari."
+    },
+    {
+      "start": 459.21,
+      "end": 461.33,
+      "text": "Not for a king this time."
+    },
+    {
+      "start": 461.73,
+      "end": 463.4,
+      "text": "For the whole world."
+    },
+    {
+      "start": 463.8,
+      "end": 471.02,
+      "text": "He would search for warriors strong enough, brave enough, and steady enough to stand beside him when the darkness returned."
+    },
+    {
+      "start": 471.42,
+      "end": 474.29,
+      "text": "And how does a man test warriors?"
+    },
+    {
+      "start": 474.69,
+      "end": 476.19,
+      "text": "Jax fights them."
+    },
+    {
+      "start": 476.59,
+      "end": 479.02,
+      "text": "Again, and again, and again."
+    },
+    {
+      "start": 479.42,
+      "end": 483.44,
+      "text": "That is why you may find him in the strangest places."
+    },
+    {
+      "start": 483.84,
+      "end": 488.5,
+      "text": "Once, in Demacia, he sat cross-legged in the middle of a bridge."
+    },
+    {
+      "start": 488.9,
+      "end": 491.5,
+      "text": "His lamppost rested on his knees."
+    },
+    {
+      "start": 491.9,
+      "end": 494.58,
+      "text": "He calmly ate a hard-boiled egg."
+    },
+    {
+      "start": 494.98,
+      "end": 500.14,
+      "text": "Warriors waited at the end of the bridge, arguing over who would face him next."
+    },
+    {
+      "start": 500.54,
+      "end": 503.04,
+      "text": "One by one, they came."
+    },
+    {
+      "start": 503.44,
+      "end": 505.79,
+      "text": "One by one, they fell."
+    },
+    {
+      "start": 506.19,
+      "end": 508.32,
+      "text": "He teased them while he fought."
+    },
+    {
+      "start": 508.72,
+      "end": 513.34,
+      "text": "He dodged, parried, and knocked them down with bruising, precise strikes."
+    },
+    {
+      "start": 513.74,
+      "end": 516.1,
+      "text": "It looked like arrogance."
+    },
+    {
+      "start": 516.5,
+      "end": 518.28,
+      "text": "In part, it was."
+    },
+    {
+      "start": 518.68,
+      "end": 522.78,
+      "text": "Jax loves a real challenge, and he rarely finds one."
+    },
+    {
+      "start": 523.18,
+      "end": 526.73,
+      "text": "But look deeper, and the bridge was an audition."
+    },
+    {
+      "start": 527.13,
+      "end": 529.38,
+      "text": "He was not guarding a road."
+    },
+    {
+      "start": 529.78,
+      "end": 533.52,
+      "text": "He was looking for people who could face a real monster."
+    },
+    {
+      "start": 533.92,
+      "end": 538.69,
+      "text": "At the end of that day, Fiora of House Laurent came to duel him herself."
+    },
+    {
+      "start": 539.09,
+      "end": 542.1,
+      "text": "She was one of Demacia's finest blades."
+    },
+    {
+      "start": 542.5,
+      "end": 545.79,
+      "text": "At last, Jax had someone worth his full attention."
+    },
+    {
+      "start": 546.19,
+      "end": 549.01,
+      "text": "We do not know how that duel ended."
+    },
+    {
+      "start": 549.41,
+      "end": 551.87,
+      "text": "We only know both survived."
+    },
+    {
+      "start": 552.27,
+      "end": 555.32,
+      "text": "And that, for Jax, was already rare."
+    },
+    {
+      "start": 555.72,
+      "end": 560.14,
+      "text": "For centuries, he has fought beings of great skill, courage, and power."
+    },
+    {
+      "start": 560.54,
+      "end": 565.52,
+      "text": "Yet none have fully convinced him that they can march against the coming darkness."
+    },
+    {
+      "start": 565.92,
+      "end": 567.94,
+      "text": "Is he too demanding?"
+    },
+    {
+      "start": 568.34,
+      "end": 574.21,
+      "text": "Or does he simply know, better than anyone alive, what the Void really is?"
+    },
+    {
+      "start": 574.61,
+      "end": 577.73,
+      "text": "He watched it erase his home in moments."
+    },
+    {
+      "start": 578.13,
+      "end": 581.88,
+      "text": "He will not send unready warriors to die for his hope."
+    },
+    {
+      "start": 582.28,
+      "end": 584.33,
+      "text": "So he keeps searching."
+    },
+    {
+      "start": 584.73,
+      "end": 586.25,
+      "text": "He keeps testing."
+    },
+    {
+      "start": 586.65,
+      "end": 588.78,
+      "text": "He keeps carrying the light."
+    },
+    {
+      "start": 589.18,
+      "end": 592.03,
+      "text": "Do not mistake his jokes for peace."
+    },
+    {
+      "start": 592.43,
+      "end": 596.23,
+      "text": "The fall of Icathia still fills Jax with doubt."
+    },
+    {
+      "start": 596.63,
+      "end": 599.2,
+      "text": "He wonders what he should have done."
+    },
+    {
+      "start": 599.6,
+      "end": 602.68,
+      "text": "He wonders if he could have stopped the mages."
+    },
+    {
+      "start": 603.08,
+      "end": 606.95,
+      "text": "He wonders if survival was courage, or cowardice."
+    },
+    {
+      "start": 607.35,
+      "end": 609.99,
+      "text": "But one thing has never changed."
+    },
+    {
+      "start": 610.39,
+      "end": 614.76,
+      "text": "When the final battle comes, Jax will stand against the Void."
+    },
+    {
+      "start": 615.16,
+      "end": 617.58,
+      "text": "Even if he has to stand alone."
+    },
+    {
+      "start": 617.98,
+      "end": 620.76,
+      "text": "Today, he has no fixed home."
+    },
+    {
+      "start": 621.16,
+      "end": 626.62,
+      "text": "He is a mercenary, a wanderer, and the self-styled Grandmaster at Arms."
+    },
+    {
+      "start": 627.02,
+      "end": 630.12,
+      "text": "But his real title is heavier than that."
+    },
+    {
+      "start": 630.52,
+      "end": 633.76,
+      "text": "He is the only survivor of the Kohari."
+    },
+    {
+      "start": 634.16,
+      "end": 642.34,
+      "text": "He is a man who lost his kingdom, his name, and his purpose, and then built a new purpose out of a single flame."
+    },
+    {
+      "start": 642.74,
+      "end": 647.34,
+      "text": "So the next time you see that lamppost, do not laugh too quickly."
+    },
+    {
+      "start": 647.74,
+      "end": 649.69,
+      "text": "That is not a lamp."
+    },
+    {
+      "start": 650.09,
+      "end": 657.21,
+      "text": "That is the last light of Icathia, still burning in the hands of the man who refuses to let his people be forgotten."
+    }
+  ]
+}

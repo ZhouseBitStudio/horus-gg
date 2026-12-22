@@ -1,0 +1,872 @@
+{
+  "champion": "Qiyana",
+  "language": "german",
+  "duration": 686.72,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.35,
+      "text": "Tief in einem Dschungel, den die Welt kaum finden kann, steht eine Stadt aus Stein, Gärten und Elementarmagie."
+    },
+    {
+      "start": 7.75,
+      "end": 12.05,
+      "text": "Dort wurde ein Mädchen geboren, mit neun älteren Schwestern vor ihr."
+    },
+    {
+      "start": 12.45,
+      "end": 16.9,
+      "text": "Von ihrem ersten Tag an war sie die Zehnte in der Thronfolge."
+    },
+    {
+      "start": 17.3,
+      "end": 22.6,
+      "text": "Ihre Schwestern wurden auf die Rituale, die Ehre und die Zukunft vorbereitet."
+    },
+    {
+      "start": 23.0,
+      "end": 27.55,
+      "text": "Qiyana sah aus der Ferne zu und stellte sich eine einzige Frage."
+    },
+    {
+      "start": 27.95,
+      "end": 29.78,
+      "text": "Wo ist mein Platz?"
+    },
+    {
+      "start": 30.18,
+      "end": 33.93,
+      "text": "Dann begann sie, die alte Magie ihres Volkes zu lernen."
+    },
+    {
+      "start": 34.33,
+      "end": 40.32,
+      "text": "Und ein kleines Kind schaffte in wenigen Wochen, womit ältere Prinzessinnen seit Jahren kämpften."
+    },
+    {
+      "start": 40.72,
+      "end": 45.68,
+      "text": "Wenn die Stärkste als Letzte geboren wird, wie lange soll sie warten müssen?"
+    },
+    {
+      "start": 46.08,
+      "end": 50.7,
+      "text": "Ihre Heimat ist Ixtal, ein altes Land, tief im Dschungel verborgen."
+    },
+    {
+      "start": 51.1,
+      "end": 55.85,
+      "text": "Die meisten Menschen in Runeterra wissen nicht einmal, dass es wirklich existiert."
+    },
+    {
+      "start": 56.25,
+      "end": 57.89,
+      "text": "Das ist kein Zufall."
+    },
+    {
+      "start": 58.29,
+      "end": 63.49,
+      "text": "Seit Jahrhunderten nutzten seine Herrscher mächtige Magie, um ihre Grenzen zu verbergen."
+    },
+    {
+      "start": 63.89,
+      "end": 71.24,
+      "text": "Im Herzen von Ixtal steht Ixaocan, eine große Stadt aus Stein, Gärten und Elementarmagie."
+    },
+    {
+      "start": 71.64,
+      "end": 79.21,
+      "text": "Seine Herrscher sind die Yun Tal, Meister der Erde, des Wassers, der Pflanzen und der anderen Kräfte der Natur."
+    },
+    {
+      "start": 79.61,
+      "end": 83.1,
+      "text": "Qiyana wurde in diese Herrscherfamilie hineingeboren."
+    },
+    {
+      "start": 83.5,
+      "end": 86.79,
+      "text": "Ihre Eltern hielten den hohen Sitz der Yun Tal."
+    },
+    {
+      "start": 87.19,
+      "end": 89.91,
+      "text": "Aber sie hatte neun ältere Schwestern."
+    },
+    {
+      "start": 90.31,
+      "end": 92.71,
+      "text": "Neun Namen standen vor ihrem."
+    },
+    {
+      "start": 93.11,
+      "end": 96.17,
+      "text": "Von Geburt an war die Botschaft also klar."
+    },
+    {
+      "start": 96.57,
+      "end": 99.92,
+      "text": "Du wirst wichtig sein, aber du wirst niemals herrschen."
+    },
+    {
+      "start": 100.32,
+      "end": 104.26,
+      "text": "Ihre Eltern bereiteten die älteren Mädchen auf das Führen vor."
+    },
+    {
+      "start": 104.66,
+      "end": 108.08,
+      "text": "Sie erhielten die Rituale, die Ehre und die Zukunft."
+    },
+    {
+      "start": 108.48,
+      "end": 110.93,
+      "text": "Qiyana sah aus der Ferne zu."
+    },
+    {
+      "start": 111.33,
+      "end": 114.02,
+      "text": "Und sie stellte sich immer wieder eine Frage."
+    },
+    {
+      "start": 114.42,
+      "end": 116.29,
+      "text": "Wo ist mein Platz?"
+    },
+    {
+      "start": 116.69,
+      "end": 119.18,
+      "text": "Mit sieben Jahren fand sie die Antwort."
+    },
+    {
+      "start": 119.58,
+      "end": 124.05,
+      "text": "Da begann sie, die alte Elementarmagie von Ixtal zu lernen."
+    },
+    {
+      "start": 124.45,
+      "end": 128.55,
+      "text": "Für die meisten Schüler dauern allein die Grundlagen Jahre."
+    },
+    {
+      "start": 128.95,
+      "end": 133.41,
+      "text": "Einige ihrer älteren Schwestern kämpften nach langer Zeit noch immer damit."
+    },
+    {
+      "start": 133.81,
+      "end": 138.17,
+      "text": "Qiyana beherrschte fortgeschrittene Techniken in nur wenigen Wochen."
+    },
+    {
+      "start": 138.57,
+      "end": 143.28,
+      "text": "Ein kleines Kind tat, was erwachsene Prinzessinnen noch immer nicht konnten."
+    },
+    {
+      "start": 143.68,
+      "end": 147.62,
+      "text": "Eine nach der anderen überholte sie jede Schwester an Können."
+    },
+    {
+      "start": 148.02,
+      "end": 150.77,
+      "text": "Und mit jedem Sieg wuchs ihre Wut."
+    },
+    {
+      "start": 151.17,
+      "end": 153.26,
+      "text": "Jetzt konnte sie es klar sehen."
+    },
+    {
+      "start": 153.66,
+      "end": 157.51,
+      "text": "Ihre Eltern verschwendeten ihre Zeit mit schwächeren Erbinnen."
+    },
+    {
+      "start": 157.91,
+      "end": 163.66,
+      "text": "Ihre Schwestern wurden für die großen Rituale ausgewählt, die Ixtal vor der Welt verbargen."
+    },
+    {
+      "start": 164.06,
+      "end": 169.82,
+      "text": "Also begann sie, Streit anzufangen und die Leute zu zwingen zuzugeben, was sie schon wusste."
+    },
+    {
+      "start": 170.22,
+      "end": 173.08,
+      "text": "Bald zielte sie auf das größte Ziel von allen."
+    },
+    {
+      "start": 173.48,
+      "end": 175.87,
+      "text": "Ihre älteste Schwester, Inessa."
+    },
+    {
+      "start": 176.27,
+      "end": 180.48,
+      "text": "Inessa war die direkte Erbin, zwölf Jahre älter als Qiyana."
+    },
+    {
+      "start": 180.88,
+      "end": 184.5,
+      "text": "Ihre Streits wurden schlimmer, als sie älter wurden."
+    },
+    {
+      "start": 184.9,
+      "end": 187.06,
+      "text": "Worte wurden zu Drohungen."
+    },
+    {
+      "start": 187.46,
+      "end": 190.32,
+      "text": "Drohungen wurden zu einer Herausforderung."
+    },
+    {
+      "start": 190.72,
+      "end": 196.58,
+      "text": "Qiyana sagte, sie sollten es in einem rituellen Kampf klären, vor ganz Ixaocan."
+    },
+    {
+      "start": 196.98,
+      "end": 201.28,
+      "text": "Die Siegerin würde beweisen, wer es wirklich verdiente, ihren Eltern zu folgen."
+    },
+    {
+      "start": 201.68,
+      "end": 206.78,
+      "text": "Inessa nahm an, sicher, dass sie Qiyana etwas Bescheidenheit beibringen würde."
+    },
+    {
+      "start": 207.18,
+      "end": 208.86,
+      "text": "Das war ihr Fehler."
+    },
+    {
+      "start": 209.26,
+      "end": 213.6,
+      "text": "Als der Kampf endete, stand Qiyana ohne einen Kratzer da."
+    },
+    {
+      "start": 214.0,
+      "end": 216.67,
+      "text": "Und Inessa würde nie wieder gehen können."
+    },
+    {
+      "start": 217.07,
+      "end": 222.22,
+      "text": "Die Thronerbin war von der jüngsten Schwester gebrochen worden, vor der ganzen Stadt."
+    },
+    {
+      "start": 222.62,
+      "end": 225.77,
+      "text": "Jetzt würde Qiyana doch sicher ihren Platz einnehmen."
+    },
+    {
+      "start": 226.17,
+      "end": 226.68,
+      "text": "Richtig?"
+    },
+    {
+      "start": 227.08,
+      "end": 227.58,
+      "text": "Falsch."
+    },
+    {
+      "start": 227.98,
+      "end": 232.17,
+      "text": "Ihre Eltern waren wütend, und sie verweigerten ihr den Preis."
+    },
+    {
+      "start": 232.57,
+      "end": 237.8,
+      "text": "Die Tradition sagte, sie war die Zehnte in der Reihe, und die Zehnte würde sie bleiben."
+    },
+    {
+      "start": 238.2,
+      "end": 241.32,
+      "text": "Aber das Duell hatte etwas anderes verändert."
+    },
+    {
+      "start": 241.72,
+      "end": 244.57,
+      "text": "Ganz Ixaocan kannte nun ihre Macht."
+    },
+    {
+      "start": 244.97,
+      "end": 247.09,
+      "text": "Endlich respektierten die Leute sie."
+    },
+    {
+      "start": 247.49,
+      "end": 250.3,
+      "text": "Und dieser Respekt wurde wie eine Droge."
+    },
+    {
+      "start": 250.7,
+      "end": 252.13,
+      "text": "Sie brauchte mehr."
+    },
+    {
+      "start": 252.53,
+      "end": 259.52,
+      "text": "Sie wollte, dass ganz Ixtal stolz an ihrer Seite steht, und dann wollte sie, dass die Welt ihren Platz kennt."
+    },
+    {
+      "start": 259.92,
+      "end": 262.42,
+      "text": "Aber Ixtal versteckte sich noch immer."
+    },
+    {
+      "start": 262.82,
+      "end": 267.11,
+      "text": "Außerhalb des Dschungels schnitten fremde Bergleute in seine Grenzen."
+    },
+    {
+      "start": 267.51,
+      "end": 274.32,
+      "text": "Sie rissen Bäume aus und verwundeten das Land, während die großen Meister von Ixaocan nichts taten."
+    },
+    {
+      "start": 274.72,
+      "end": 277.44,
+      "text": "Für Qiyana war das beschämend."
+    },
+    {
+      "start": 277.84,
+      "end": 281.65,
+      "text": "Warum sich verstecken, wenn man stärker ist als alle anderen?"
+    },
+    {
+      "start": 282.05,
+      "end": 286.38,
+      "text": "Sie trat mit einem einfachen Plan vor ihre Eltern und ihren Hof."
+    },
+    {
+      "start": 286.78,
+      "end": 288.6,
+      "text": "Vertreibt die Bergleute."
+    },
+    {
+      "start": 289.0,
+      "end": 290.78,
+      "text": "Stellt das Land wieder her."
+    },
+    {
+      "start": 291.18,
+      "end": 293.41,
+      "text": "Zeigt der Welt, was Ixtal kann."
+    },
+    {
+      "start": 293.81,
+      "end": 295.85,
+      "text": "Ihre Eltern sagten Nein."
+    },
+    {
+      "start": 296.25,
+      "end": 300.45,
+      "text": "Kontakt mit Fremden würde Hass, Krieg und Krankheit bringen."
+    },
+    {
+      "start": 300.85,
+      "end": 305.85,
+      "text": "Er könnte die Sicherheit zerstören, die ihre Familie seit Jahrhunderten beschützt hatte."
+    },
+    {
+      "start": 306.25,
+      "end": 307.8,
+      "text": "Qiyana hörte sie an."
+    },
+    {
+      "start": 308.2,
+      "end": 310.71,
+      "text": "Dann widersetzte sie sich ihnen vollständig."
+    },
+    {
+      "start": 311.11,
+      "end": 314.17,
+      "text": "Sie griff die Mine selbst an und zerstörte sie."
+    },
+    {
+      "start": 314.57,
+      "end": 317.83,
+      "text": "Sie tötete jeden Bergmann dort, außer einen."
+    },
+    {
+      "start": 318.23,
+      "end": 320.53,
+      "text": "Warum einen Mann verschonen?"
+    },
+    {
+      "start": 320.93,
+      "end": 322.96,
+      "text": "Weil sie einen Boten wollte."
+    },
+    {
+      "start": 323.36,
+      "end": 331.93,
+      "text": "Sie wollte, dass er voller Angst nach Piltover zurückläuft und allen von der großen Elementalistin erzählt, die ihre Mine zerstört hatte."
+    },
+    {
+      "start": 332.33,
+      "end": 337.44,
+      "text": "Zurück in Ixaocan nahm sie stolz die Verantwortung für das Gemetzel auf sich."
+    },
+    {
+      "start": 337.84,
+      "end": 339.99,
+      "text": "Ihre Eltern waren empört."
+    },
+    {
+      "start": 340.39,
+      "end": 345.9,
+      "text": "Händler aus Piltover schickten bereits mehr Bergleute und bewaffnete Männer in den Dschungel."
+    },
+    {
+      "start": 346.3,
+      "end": 353.42,
+      "text": "Ihr Angriff hatte genau die Gefahr angezogen, die sie fürchteten, also ließen sie ihre eigene Tochter einsperren."
+    },
+    {
+      "start": 353.82,
+      "end": 356.46,
+      "text": "Dann geschah etwas Unerwartetes."
+    },
+    {
+      "start": 356.86,
+      "end": 361.04,
+      "text": "Mehrere Elementalisten des Hofes sprachen zu ihrer Verteidigung."
+    },
+    {
+      "start": 361.44,
+      "end": 364.57,
+      "text": "Ihr Talent, sagten sie, war unerhört."
+    },
+    {
+      "start": 364.97,
+      "end": 368.04,
+      "text": "Es wäre dumm, eine solche Macht wegzusperren."
+    },
+    {
+      "start": 368.44,
+      "end": 374.23,
+      "text": "Ihre Eltern ließen sie frei, aber zuerst musste sie ihren Älteren wieder Treue schwören."
+    },
+    {
+      "start": 374.63,
+      "end": 378.61,
+      "text": "Sie musste auch versprechen, nie wieder einem Fremden zu begegnen."
+    },
+    {
+      "start": 379.01,
+      "end": 381.0,
+      "text": "Qiyana gab das Versprechen."
+    },
+    {
+      "start": 381.4,
+      "end": 383.78,
+      "text": "Glaubt ihr, sie meinte es ernst?"
+    },
+    {
+      "start": 384.18,
+      "end": 386.57,
+      "text": "Ihr nächster Schritt gibt euch die Antwort."
+    },
+    {
+      "start": 386.97,
+      "end": 391.71,
+      "text": "Ein kleines Dorf namens Tikras hatte gerade seinen Präfekten verloren."
+    },
+    {
+      "start": 392.11,
+      "end": 398.41,
+      "text": "Fremde hatten ihn getötet, als er versuchte, eine ihrer Maschinen davon abzuhalten, die Bäume zu fällen."
+    },
+    {
+      "start": 398.81,
+      "end": 401.2,
+      "text": "Qiyana sah eine Gelegenheit."
+    },
+    {
+      "start": 401.6,
+      "end": 407.51,
+      "text": "Tikras brauchte eine starke Statthalterin, jemanden, der den Bergleuten entgegentreten konnte."
+    },
+    {
+      "start": 407.91,
+      "end": 409.09,
+      "text": "Jemanden wie sie."
+    },
+    {
+      "start": 409.49,
+      "end": 412.46,
+      "text": "Sie reiste mit ihrem Diener Bayal dorthin."
+    },
+    {
+      "start": 412.86,
+      "end": 418.22,
+      "text": "Mit ihrer Ringklinge, dem Ohmlatl, öffnete sie einen geheimen Weg durch den Dschungel."
+    },
+    {
+      "start": 418.62,
+      "end": 422.54,
+      "text": "Hinter ihr schlossen sich die Pflanzen wieder und verbargen den Weg."
+    },
+    {
+      "start": 422.94,
+      "end": 428.57,
+      "text": "Die Ältesten begrüßten sie mit Respekt, und sie bot sich als ihre neue Präfektin an."
+    },
+    {
+      "start": 428.97,
+      "end": 430.73,
+      "text": "Dann kam die Beleidigung."
+    },
+    {
+      "start": 431.13,
+      "end": 433.35,
+      "text": "Tikras hatte bereits eine."
+    },
+    {
+      "start": 433.75,
+      "end": 438.08,
+      "text": "Es war ihre Schwester Mara, nur ein Jahr älter als Qiyana."
+    },
+    {
+      "start": 438.48,
+      "end": 441.28,
+      "text": "Qiyana sagte ihr, sie solle zurücktreten."
+    },
+    {
+      "start": 441.68,
+      "end": 446.14,
+      "text": "Sie fragte, was geschehen würde, wenn die Bergleute Tikras fänden."
+    },
+    {
+      "start": 446.54,
+      "end": 449.33,
+      "text": "Mara sagte, sie würde es verteidigen."
+    },
+    {
+      "start": 449.73,
+      "end": 452.12,
+      "text": "Qiyana antwortete vor allen."
+    },
+    {
+      "start": 452.52,
+      "end": 455.19,
+      "text": "Du würdest sterben, und alle hier auch."
+    },
+    {
+      "start": 455.59,
+      "end": 457.19,
+      "text": "Ich kann sie beschützen."
+    },
+    {
+      "start": 457.59,
+      "end": 460.68,
+      "text": "Aber Mara versteckte sich hinter dem Gesetz."
+    },
+    {
+      "start": 461.08,
+      "end": 464.96,
+      "text": "Solange sie fähig war zu regieren, gehörte die Position ihr."
+    },
+    {
+      "start": 465.36,
+      "end": 467.33,
+      "text": "Die Ältesten stimmten zu."
+    },
+    {
+      "start": 467.73,
+      "end": 473.13,
+      "text": "Also wandte sich Qiyana einer erbeuteten Maschine aus Piltover auf dem Platz zu."
+    },
+    {
+      "start": 473.53,
+      "end": 477.66,
+      "text": "Sie wirbelte ihr Ohmlatl und rief die Elemente um sie herum."
+    },
+    {
+      "start": 478.06,
+      "end": 480.14,
+      "text": "Eis schloss die Maschine ein."
+    },
+    {
+      "start": 480.54,
+      "end": 482.4,
+      "text": "Felsen schlugen auf sie ein."
+    },
+    {
+      "start": 482.8,
+      "end": 484.98,
+      "text": "Ranken rissen sie auseinander."
+    },
+    {
+      "start": 485.38,
+      "end": 488.33,
+      "text": "Ihr denkt, ihr habt bereits jemanden wie mich."
+    },
+    {
+      "start": 488.73,
+      "end": 491.04,
+      "text": "Aber es gibt niemanden wie mich."
+    },
+    {
+      "start": 491.44,
+      "end": 493.66,
+      "text": "Es war noch immer nicht genug."
+    },
+    {
+      "start": 494.06,
+      "end": 498.23,
+      "text": "Die Ältesten lehnten sie ab, und das Gesetz hatte wieder gesprochen."
+    },
+    {
+      "start": 498.63,
+      "end": 501.37,
+      "text": "Also verließ Qiyana Tikras schweigend."
+    },
+    {
+      "start": 501.77,
+      "end": 506.45,
+      "text": "Sie öffnete den geheimen Weg und ging zurück in Richtung Ixaocan."
+    },
+    {
+      "start": 506.85,
+      "end": 510.02,
+      "text": "Zuerst verdeckte sie den Weg hinter sich, wie sie es sollte."
+    },
+    {
+      "start": 510.42,
+      "end": 514.16,
+      "text": "Aber sobald sie außer Sicht des Dorfes war, hörte sie auf."
+    },
+    {
+      "start": 514.56,
+      "end": 519.24,
+      "text": "Sie ließ ihn offen, frei im Sonnenlicht, damit ihn jeder finden konnte."
+    },
+    {
+      "start": 519.64,
+      "end": 522.7,
+      "text": "Bayal bemerkte es, und er hatte Angst."
+    },
+    {
+      "start": 523.1,
+      "end": 525.7,
+      "text": "Was, wenn jemand das Dorf findet?"
+    },
+    {
+      "start": 526.1,
+      "end": 528.06,
+      "text": "Qiyana antwortete kalt."
+    },
+    {
+      "start": 528.46,
+      "end": 529.97,
+      "text": "Mach dir keine Sorgen."
+    },
+    {
+      "start": 530.37,
+      "end": 533.5,
+      "text": "Ich bin sicher, die neue Präfektin wird es verteidigen."
+    },
+    {
+      "start": 533.9,
+      "end": 537.66,
+      "text": "Am nächsten Morgen wachte sie vom Klang des Weinens auf."
+    },
+    {
+      "start": 538.06,
+      "end": 542.51,
+      "text": "Mara stand vor ihrer Tür, zerkratzt, zitternd und in Tränen."
+    },
+    {
+      "start": 542.91,
+      "end": 547.41,
+      "text": "Die Bergleute hatten Tikras gefunden und dem Erdboden gleichgemacht."
+    },
+    {
+      "start": 547.81,
+      "end": 550.11,
+      "text": "Die Hälfte seiner Leute war tot."
+    },
+    {
+      "start": 550.51,
+      "end": 553.39,
+      "text": "Die andere Hälfte versteckte sich in den Ruinen."
+    },
+    {
+      "start": 553.79,
+      "end": 556.22,
+      "text": "Mara war nur knapp entkommen."
+    },
+    {
+      "start": 556.62,
+      "end": 558.7,
+      "text": "Und was tat Qiyana?"
+    },
+    {
+      "start": 559.1,
+      "end": 563.67,
+      "text": "Sie umarmte ihre Schwester und verbarg ihr Lächeln über Maras Schulter."
+    },
+    {
+      "start": 564.07,
+      "end": 569.92,
+      "text": "Sie sagte, sie habe nur versucht, sie zu beschützen, weil es gefährlich sei, Präfektin zu sein."
+    },
+    {
+      "start": 570.32,
+      "end": 574.94,
+      "text": "Gebrochen sagte Mara endlich die Worte, die Qiyana hören wollte."
+    },
+    {
+      "start": 575.34,
+      "end": 577.43,
+      "text": "Ich hätte auf dich hören sollen."
+    },
+    {
+      "start": 577.83,
+      "end": 579.85,
+      "text": "Du hättest sie vernichtet."
+    },
+    {
+      "start": 580.25,
+      "end": 582.99,
+      "text": "Du solltest Präfektin von Tikras sein."
+    },
+    {
+      "start": 583.39,
+      "end": 587.87,
+      "text": "In Qiyanas Kopf hatten die Toten von Tikras bewiesen, dass sie recht hatte."
+    },
+    {
+      "start": 588.27,
+      "end": 590.25,
+      "text": "Wo steht sie also jetzt?"
+    },
+    {
+      "start": 590.65,
+      "end": 593.39,
+      "text": "Sie ist noch immer die Zehnte in der Reihe."
+    },
+    {
+      "start": 593.79,
+      "end": 600.41,
+      "text": "Das Gesetz hat sich nicht geändert, ihre Eltern herrschen noch immer, und ihre Schwestern stehen noch immer vor ihr."
+    },
+    {
+      "start": 600.81,
+      "end": 603.19,
+      "text": "Aber etwas anderes verändert sich."
+    },
+    {
+      "start": 603.59,
+      "end": 607.64,
+      "text": "Immer mehr Menschen in Ixaocan bewundern und unterstützen sie."
+    },
+    {
+      "start": 608.04,
+      "end": 613.0,
+      "text": "Sie sehen ihre Stärke, und sie fragen sich, ob die Tradition ihre Nation zurückhält."
+    },
+    {
+      "start": 613.4,
+      "end": 615.83,
+      "text": "Qiyana hat ihre Entscheidung getroffen."
+    },
+    {
+      "start": 616.23,
+      "end": 620.7,
+      "text": "Sie wird die Leiter der Thronfolge mit allen nötigen Mitteln hinaufsteigen."
+    },
+    {
+      "start": 621.1,
+      "end": 625.89,
+      "text": "Indem sie immer wieder beweist, dass niemand sonst tun kann, was sie tut."
+    },
+    {
+      "start": 626.29,
+      "end": 628.31,
+      "text": "Sie will nicht nur eine Stadt."
+    },
+    {
+      "start": 628.71,
+      "end": 634.54,
+      "text": "Sie will ein Reich, in dem Ixtal sich nicht mehr versteckt, und sie selbst seine Kaiserin ist."
+    },
+    {
+      "start": 634.94,
+      "end": 636.84,
+      "text": "Ist sie eine Heldin?"
+    },
+    {
+      "start": 637.24,
+      "end": 641.82,
+      "text": "Sie will ihr Land beschützen und ihre Leute stolz statt ängstlich machen."
+    },
+    {
+      "start": 642.22,
+      "end": 644.34,
+      "text": "Aber seht euch den Preis an."
+    },
+    {
+      "start": 644.74,
+      "end": 647.31,
+      "text": "Eine Schwester, die nie wieder gehen wird."
+    },
+    {
+      "start": 647.71,
+      "end": 651.74,
+      "text": "Bergleute, die abgeschlachtet wurden, um eine Botschaft zu senden."
+    },
+    {
+      "start": 652.14,
+      "end": 657.2,
+      "text": "Ein Dorf, das offen dem Tod überlassen wurde, damit sie einen Streit gewinnen konnte."
+    },
+    {
+      "start": 657.6,
+      "end": 660.11,
+      "text": "Qiyana nennt all das Stärke."
+    },
+    {
+      "start": 660.51,
+      "end": 663.34,
+      "text": "Und vielleicht hat sie in einer Sache recht."
+    },
+    {
+      "start": 663.74,
+      "end": 665.97,
+      "text": "Es gibt wirklich niemanden wie sie."
+    },
+    {
+      "start": 666.37,
+      "end": 669.29,
+      "text": "Die einzige Frage, die bleibt, ist diese."
+    },
+    {
+      "start": 669.69,
+      "end": 674.33,
+      "text": "Wenn sie endlich nach dem Thron greift, wird Ixtal mit ihr aufsteigen?"
+    },
+    {
+      "start": 674.73,
+      "end": 680.05,
+      "text": "Oder wird es das Nächste sein, das sie opfert, um zu beweisen, dass sie ihn verdient hat?"
+    },
+    {
+      "start": 680.45,
+      "end": 683.32,
+      "text": "Eines Tages wird der Dschungel antworten müssen."
+    },
+    {
+      "start": 683.72,
+      "end": 686.72,
+      "text": "Und Qiyana wird nicht ruhig auf diesen Tag warten."
+    }
+  ]
+}

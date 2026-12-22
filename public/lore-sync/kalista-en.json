@@ -1,0 +1,862 @@
+{
+  "champion": "Kalista",
+  "language": "english",
+  "duration": 634.03,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.44,
+      "text": "Imagine a general an entire kingdom trusts."
+    },
+    {
+      "start": 3.84,
+      "end": 8.04,
+      "text": "She protects the king, and she stands between him and every danger."
+    },
+    {
+      "start": 8.44,
+      "end": 14.05,
+      "text": "But if the king himself asked her to act against her honor, what would she choose?"
+    },
+    {
+      "start": 14.45,
+      "end": 20.04,
+      "text": "This is the story of Kalista, and this time, loyalty will face a true test."
+    },
+    {
+      "start": 20.44,
+      "end": 24.95,
+      "text": "More than a thousand years ago, there was a kingdom called Camavor."
+    },
+    {
+      "start": 25.35,
+      "end": 28.46,
+      "text": "Kalista was born into its royal family."
+    },
+    {
+      "start": 28.86,
+      "end": 31.56,
+      "text": "She was the niece of King Viego."
+    },
+    {
+      "start": 31.96,
+      "end": 35.25,
+      "text": "They were close in age, almost like brother and sister."
+    },
+    {
+      "start": 35.65,
+      "end": 38.84,
+      "text": "But Viego was never ready to rule."
+    },
+    {
+      "start": 39.24,
+      "end": 43.78,
+      "text": "He was proud. He was careless. And he hated responsibility."
+    },
+    {
+      "start": 44.18,
+      "end": 47.39,
+      "text": "So Kalista became the strength he did not have."
+    },
+    {
+      "start": 47.79,
+      "end": 53.2,
+      "text": "She led his armies. She protected his throne. She lived by one rule."
+    },
+    {
+      "start": 53.6,
+      "end": 55.49,
+      "text": "Honor above everything."
+    },
+    {
+      "start": 55.89,
+      "end": 58.96,
+      "text": "Viego cared about one person more than his kingdom."
+    },
+    {
+      "start": 59.36,
+      "end": 60.89,
+      "text": "His queen, Isolde."
+    },
+    {
+      "start": 61.29,
+      "end": 63.83,
+      "text": "She was a seamstress who became a queen."
+    },
+    {
+      "start": 64.23,
+      "end": 66.71,
+      "text": "Kalista loved her like a sister."
+    },
+    {
+      "start": 67.11,
+      "end": 71.7,
+      "text": "Two men stood near Kalista, and both would shape her fate."
+    },
+    {
+      "start": 72.1,
+      "end": 75.67,
+      "text": "The first was Hecarim, commander of the Iron Order."
+    },
+    {
+      "start": 76.07,
+      "end": 80.1,
+      "text": "He was proud, ambitious, and hungry for glory."
+    },
+    {
+      "start": 80.5,
+      "end": 85.29,
+      "text": "To secure his knights for Viego, Kalista was promised to him in marriage."
+    },
+    {
+      "start": 85.69,
+      "end": 88.91,
+      "text": "The second man was Ledros, a loyal commander."
+    },
+    {
+      "start": 89.31,
+      "end": 91.49,
+      "text": "He truly loved Kalista."
+    },
+    {
+      "start": 91.89,
+      "end": 96.61,
+      "text": "Once, he tried to give her a silver pendant, carved with two roses."
+    },
+    {
+      "start": 97.01,
+      "end": 98.47,
+      "text": "She refused it."
+    },
+    {
+      "start": 98.87,
+      "end": 101.16,
+      "text": "Not because she felt nothing."
+    },
+    {
+      "start": 101.56,
+      "end": 105.64,
+      "text": "Because she believed her duty left no room for a quiet life."
+    },
+    {
+      "start": 106.04,
+      "end": 107.79,
+      "text": "Remember that pendant."
+    },
+    {
+      "start": 108.19,
+      "end": 111.01,
+      "text": "It will matter long after both of them are dead."
+    },
+    {
+      "start": 111.41,
+      "end": 114.11,
+      "text": "Then came the day everything broke."
+    },
+    {
+      "start": 114.51,
+      "end": 117.99,
+      "text": "Enemies of Camavor sent an assassin for Viego."
+    },
+    {
+      "start": 118.39,
+      "end": 121.32,
+      "text": "The blade was meant for the king's heart."
+    },
+    {
+      "start": 121.72,
+      "end": 123.43,
+      "text": "Kalista moved faster."
+    },
+    {
+      "start": 123.83,
+      "end": 127.2,
+      "text": "She knocked the weapon aside and saved his life."
+    },
+    {
+      "start": 127.6,
+      "end": 130.08,
+      "text": "But the blade was poisoned."
+    },
+    {
+      "start": 130.48,
+      "end": 133.64,
+      "text": "And as it turned, it cut Isolde's arm."
+    },
+    {
+      "start": 134.04,
+      "end": 137.09,
+      "text": "One small wound. That was all it took."
+    },
+    {
+      "start": 137.49,
+      "end": 140.65,
+      "text": "The poison began to kill the queen slowly."
+    },
+    {
+      "start": 141.05,
+      "end": 144.98,
+      "text": "Doctors failed. Priests failed. Every cure failed."
+    },
+    {
+      "start": 145.38,
+      "end": 148.28,
+      "text": "Viego was losing his mind with grief."
+    },
+    {
+      "start": 148.68,
+      "end": 153.18,
+      "text": "So he sent Kalista across the world to find a way to save Isolde."
+    },
+    {
+      "start": 153.58,
+      "end": 156.21,
+      "text": "Hecarim took her place beside the king."
+    },
+    {
+      "start": 156.61,
+      "end": 158.77,
+      "text": "Kalista searched for months."
+    },
+    {
+      "start": 159.17,
+      "end": 162.9,
+      "text": "Scholars, healers, and mystics all said no."
+    },
+    {
+      "start": 163.3,
+      "end": 167.16,
+      "text": "Until she heard about a place that sounded like a legend."
+    },
+    {
+      "start": 167.56,
+      "end": 169.11,
+      "text": "The Blessed Isles."
+    },
+    {
+      "start": 169.51,
+      "end": 174.05,
+      "text": "An island kingdom hidden behind pale, shining mist."
+    },
+    {
+      "start": 174.45,
+      "end": 177.19,
+      "text": "Kalista sailed into that mist."
+    },
+    {
+      "start": 177.59,
+      "end": 181.68,
+      "text": "The guardians of Helia, the island capital, could have turned her away."
+    },
+    {
+      "start": 182.08,
+      "end": 185.07,
+      "text": "Instead, they saw why she had come."
+    },
+    {
+      "start": 185.47,
+      "end": 188.33,
+      "text": "She came begging for mercy, not power."
+    },
+    {
+      "start": 188.73,
+      "end": 190.77,
+      "text": "So they let her pass."
+    },
+    {
+      "start": 191.17,
+      "end": 193.87,
+      "text": "They told her about the Waters of Life."
+    },
+    {
+      "start": 194.27,
+      "end": 197.99,
+      "text": "If Isolde still lived, the waters could heal her."
+    },
+    {
+      "start": 198.39,
+      "end": 200.48,
+      "text": "But there was a condition."
+    },
+    {
+      "start": 200.88,
+      "end": 203.93,
+      "text": "Kalista had to bring the queen to them."
+    },
+    {
+      "start": 204.33,
+      "end": 207.03,
+      "text": "And she had to keep the islands secret."
+    },
+    {
+      "start": 207.43,
+      "end": 212.0,
+      "text": "They gave her a talisman so she could find her way back through the mist."
+    },
+    {
+      "start": 212.4,
+      "end": 214.14,
+      "text": "She finally had hope."
+    },
+    {
+      "start": 214.54,
+      "end": 217.26,
+      "text": "But hope arrived too late."
+    },
+    {
+      "start": 217.66,
+      "end": 221.83,
+      "text": "When Kalista returned to Camavor, Isolde was already dead."
+    },
+    {
+      "start": 222.23,
+      "end": 226.18,
+      "text": "And Viego was no longer the man she had left behind."
+    },
+    {
+      "start": 226.58,
+      "end": 230.3,
+      "text": "He had locked himself away with his queen's rotting body."
+    },
+    {
+      "start": 230.7,
+      "end": 234.47,
+      "text": "He refused to bury her. He refused to accept the truth."
+    },
+    {
+      "start": 234.87,
+      "end": 240.02,
+      "text": "When Kalista told him the cure could not help the dead, he called her a traitor."
+    },
+    {
+      "start": 240.42,
+      "end": 244.81,
+      "text": "The woman who had crossed the world for him was thrown into a cell."
+    },
+    {
+      "start": 245.21,
+      "end": 248.9,
+      "text": "She had failed Isolde. Now her king hated her for it."
+    },
+    {
+      "start": 249.3,
+      "end": 251.31,
+      "text": "Then Hecarim came to her."
+    },
+    {
+      "start": 251.71,
+      "end": 253.61,
+      "text": "He spoke like a friend."
+    },
+    {
+      "start": 254.01,
+      "end": 257.45,
+      "text": "He told her to lead them to the Blessed Isles."
+    },
+    {
+      "start": 257.85,
+      "end": 262.16,
+      "text": "Let Viego hear the truth from the masters of Helia themselves."
+    },
+    {
+      "start": 262.56,
+      "end": 265.81,
+      "text": "Maybe then he would finally let Isolde rest."
+    },
+    {
+      "start": 266.21,
+      "end": 267.53,
+      "text": "Kalista agreed."
+    },
+    {
+      "start": 267.93,
+      "end": 270.86,
+      "text": "She broke her promise to protect the islands."
+    },
+    {
+      "start": 271.26,
+      "end": 274.43,
+      "text": "But she did it to save what was left of her king."
+    },
+    {
+      "start": 274.83,
+      "end": 279.77,
+      "text": "Hecarim wanted something else. Glory. Power. A place in history."
+    },
+    {
+      "start": 280.17,
+      "end": 285.55,
+      "text": "So Viego sailed to Helia with his army, and with Isolde's corpse."
+    },
+    {
+      "start": 285.95,
+      "end": 289.22,
+      "text": "The masters met them and refused to let them pass."
+    },
+    {
+      "start": 289.62,
+      "end": 292.77,
+      "text": "Death is final. The dead must stay dead."
+    },
+    {
+      "start": 293.17,
+      "end": 296.69,
+      "text": "To break that law would break the balance of the world."
+    },
+    {
+      "start": 297.09,
+      "end": 299.85,
+      "text": "Viego exploded with rage."
+    },
+    {
+      "start": 300.25,
+      "end": 304.25,
+      "text": "He ordered Kalista to kill everyone who stood in their way."
+    },
+    {
+      "start": 304.65,
+      "end": 308.7,
+      "text": "And for the first time in her life, Kalista refused her king."
+    },
+    {
+      "start": 309.1,
+      "end": 310.93,
+      "text": "She turned to Hecarim."
+    },
+    {
+      "start": 311.33,
+      "end": 313.87,
+      "text": "She called on him to stand with her."
+    },
+    {
+      "start": 314.27,
+      "end": 317.22,
+      "text": "His answer was a spear through her back."
+    },
+    {
+      "start": 317.62,
+      "end": 320.75,
+      "text": "The man promised to marry her had betrayed her."
+    },
+    {
+      "start": 321.15,
+      "end": 323.57,
+      "text": "His Iron Order joined him."
+    },
+    {
+      "start": 323.97,
+      "end": 327.09,
+      "text": "Spear after spear tore through her armor."
+    },
+    {
+      "start": 327.49,
+      "end": 331.27,
+      "text": "Ledros and the soldiers loyal to Kalista fought beside her."
+    },
+    {
+      "start": 331.67,
+      "end": 333.4,
+      "text": "They were too few."
+    },
+    {
+      "start": 333.8,
+      "end": 337.73,
+      "text": "Kalista watched the people who trusted her die around her."
+    },
+    {
+      "start": 338.13,
+      "end": 341.22,
+      "text": "With her final breath, she swore vengeance."
+    },
+    {
+      "start": 341.62,
+      "end": 346.24,
+      "text": "While Kalista lay dying, Viego forced his way to the Waters of Life."
+    },
+    {
+      "start": 346.64,
+      "end": 349.7,
+      "text": "A keeper named Erlok Grael guided him there."
+    },
+    {
+      "start": 350.1,
+      "end": 353.22,
+      "text": "You know him now by another name. Thresh."
+    },
+    {
+      "start": 353.62,
+      "end": 357.54,
+      "text": "Viego placed Isolde's body in the sacred water."
+    },
+    {
+      "start": 357.94,
+      "end": 361.27,
+      "text": "Isolde returned, but not as the woman he loved."
+    },
+    {
+      "start": 361.67,
+      "end": 365.55,
+      "text": "She came back in pain, confusion, and rage."
+    },
+    {
+      "start": 365.95,
+      "end": 369.7,
+      "text": "She took Viego's own blade and drove it through his heart."
+    },
+    {
+      "start": 370.1,
+      "end": 374.68,
+      "text": "The magic of the waters and the magic of the sword collided."
+    },
+    {
+      "start": 375.08,
+      "end": 379.04,
+      "text": "And the Blessed Isles died in a single scream."
+    },
+    {
+      "start": 379.44,
+      "end": 381.88,
+      "text": "The white mist turned black."
+    },
+    {
+      "start": 382.28,
+      "end": 385.1,
+      "text": "The barrier between life and death shattered."
+    },
+    {
+      "start": 385.5,
+      "end": 388.7,
+      "text": "Everyone on the islands was trapped between worlds."
+    },
+    {
+      "start": 389.1,
+      "end": 392.5,
+      "text": "The Blessed Isles became the Shadow Isles."
+    },
+    {
+      "start": 392.9,
+      "end": 395.36,
+      "text": "And Kalista opened her eyes again."
+    },
+    {
+      "start": 395.76,
+      "end": 397.72,
+      "text": "She was no longer alive."
+    },
+    {
+      "start": 398.12,
+      "end": 401.18,
+      "text": "She was a wraith, bound to the Black Mist."
+    },
+    {
+      "start": 401.58,
+      "end": 405.78,
+      "text": "Her armor was ruined. Spectral spears pierced her body."
+    },
+    {
+      "start": 406.18,
+      "end": 409.26,
+      "text": "But the worst wound was inside her."
+    },
+    {
+      "start": 409.66,
+      "end": 414.79,
+      "text": "She felt betrayal and rage, and slowly forgot everything else."
+    },
+    {
+      "start": 415.19,
+      "end": 416.56,
+      "text": "Centuries passed."
+    },
+    {
+      "start": 416.96,
+      "end": 421.08,
+      "text": "Kalista's memories faded like names on old stone."
+    },
+    {
+      "start": 421.48,
+      "end": 426.2,
+      "text": "Even Hecarim, the man who killed her, became a shadow in her mind."
+    },
+    {
+      "start": 426.6,
+      "end": 429.3,
+      "text": "But the thirst for revenge never faded."
+    },
+    {
+      "start": 429.7,
+      "end": 431.93,
+      "text": "It only grew stronger."
+    },
+    {
+      "start": 432.33,
+      "end": 436.48,
+      "text": "And the betrayed across Runeterra learned how to call her."
+    },
+    {
+      "start": 436.88,
+      "end": 438.6,
+      "text": "There is a ritual."
+    },
+    {
+      "start": 439.0,
+      "end": 443.27,
+      "text": "A person who has been betrayed makes an effigy of the traitor."
+    },
+    {
+      "start": 443.67,
+      "end": 446.77,
+      "text": "They speak the betrayer's name three times."
+    },
+    {
+      "start": 447.17,
+      "end": 449.83,
+      "text": "They drive three nails into the figure."
+    },
+    {
+      "start": 450.23,
+      "end": 452.31,
+      "text": "Then Kalista comes."
+    },
+    {
+      "start": 452.71,
+      "end": 456.26,
+      "text": "Cold fills the room, and Kalista stands before them."
+    },
+    {
+      "start": 456.66,
+      "end": 459.59,
+      "text": "But she does not offer justice for free."
+    },
+    {
+      "start": 459.99,
+      "end": 462.37,
+      "text": "Her price is a soul."
+    },
+    {
+      "start": 462.77,
+      "end": 466.83,
+      "text": "The one who calls her must pledge their blood and their spirit."
+    },
+    {
+      "start": 467.23,
+      "end": 471.13,
+      "text": "Then they take her spear, and drive it into their own heart."
+    },
+    {
+      "start": 471.53,
+      "end": 474.54,
+      "text": "They die, and their soul rises beside her."
+    },
+    {
+      "start": 474.94,
+      "end": 478.33,
+      "text": "From that moment, their cause becomes her cause."
+    },
+    {
+      "start": 478.73,
+      "end": 481.86,
+      "text": "She hunts the betrayer, and she never stops."
+    },
+    {
+      "start": 482.26,
+      "end": 486.81,
+      "text": "And when the vengeance is done, the soul that called her does not go free."
+    },
+    {
+      "start": 487.21,
+      "end": 488.78,
+      "text": "It becomes part of her."
+    },
+    {
+      "start": 489.18,
+      "end": 492.52,
+      "text": "That is why Kalista speaks as we, not I."
+    },
+    {
+      "start": 492.92,
+      "end": 495.49,
+      "text": "She is no longer one woman."
+    },
+    {
+      "start": 495.89,
+      "end": 501.73,
+      "text": "She is a choir of the betrayed, and every new soul buries the real Kalista deeper."
+    },
+    {
+      "start": 502.13,
+      "end": 505.29,
+      "text": "But one man refused to forget her."
+    },
+    {
+      "start": 505.69,
+      "end": 508.3,
+      "text": "Ledros also died on Helia."
+    },
+    {
+      "start": 508.7,
+      "end": 510.91,
+      "text": "He also became a wraith."
+    },
+    {
+      "start": 511.31,
+      "end": 514.5,
+      "text": "Yet his love and his guilt kept his mind alive."
+    },
+    {
+      "start": 514.9,
+      "end": 517.48,
+      "text": "For centuries, he searched for Kalista."
+    },
+    {
+      "start": 517.88,
+      "end": 521.04,
+      "text": "He carried the silver pendant she had refused in life."
+    },
+    {
+      "start": 521.44,
+      "end": 524.41,
+      "text": "When he showed it to her, something changed."
+    },
+    {
+      "start": 524.81,
+      "end": 527.5,
+      "text": "For a brief moment, she remembered."
+    },
+    {
+      "start": 527.9,
+      "end": 530.91,
+      "text": "She saw him. Truly saw him."
+    },
+    {
+      "start": 531.31,
+      "end": 534.25,
+      "text": "Then the voices inside her pulled her back."
+    },
+    {
+      "start": 534.65,
+      "end": 537.84,
+      "text": "Thresh watched this pain and enjoyed it."
+    },
+    {
+      "start": 538.24,
+      "end": 545.12,
+      "text": "He stole the pendant, returned it, and mocked Ledros, who was always close, and always too late."
+    },
+    {
+      "start": 545.52,
+      "end": 549.97,
+      "text": "In the end, Ledros tried one final, desperate plan."
+    },
+    {
+      "start": 550.37,
+      "end": 553.1,
+      "text": "He named himself as a betrayer."
+    },
+    {
+      "start": 553.5,
+      "end": 556.73,
+      "text": "He claimed he had failed Kalista when she died."
+    },
+    {
+      "start": 557.13,
+      "end": 562.24,
+      "text": "He offered himself to her vengeance, hoping her spear would set them both free."
+    },
+    {
+      "start": 562.64,
+      "end": 564.81,
+      "text": "Kalista struck him down."
+    },
+    {
+      "start": 565.21,
+      "end": 569.62,
+      "text": "And as he faded into the mist, she remembered him again."
+    },
+    {
+      "start": 570.02,
+      "end": 572.46,
+      "text": "But it was not enough."
+    },
+    {
+      "start": 572.86,
+      "end": 575.31,
+      "text": "The Black Mist still held them."
+    },
+    {
+      "start": 575.71,
+      "end": 578.27,
+      "text": "Ledros understood at last."
+    },
+    {
+      "start": 578.67,
+      "end": 581.25,
+      "text": "He could not save Kalista alone."
+    },
+    {
+      "start": 581.65,
+      "end": 584.01,
+      "text": "The curse itself had to end."
+    },
+    {
+      "start": 584.41,
+      "end": 588.62,
+      "text": "So he threw the pendant away, and Thresh claimed it for his lantern."
+    },
+    {
+      "start": 589.02,
+      "end": 593.34,
+      "text": "Ledros now fights to end the Ruination that made them monsters."
+    },
+    {
+      "start": 593.74,
+      "end": 595.2,
+      "text": "And Kalista?"
+    },
+    {
+      "start": 595.6,
+      "end": 598.48,
+      "text": "She still walks the Black Mist."
+    },
+    {
+      "start": 598.88,
+      "end": 601.2,
+      "text": "She still answers the betrayed."
+    },
+    {
+      "start": 601.6,
+      "end": 605.56,
+      "text": "She still collects souls, one broken promise at a time."
+    },
+    {
+      "start": 605.96,
+      "end": 611.75,
+      "text": "Somewhere deep inside the Spear of Vengeance, the loyal general may still exist."
+    },
+    {
+      "start": 612.15,
+      "end": 617.7,
+      "text": "The woman who refused to murder innocents, and loved the man she could never choose."
+    },
+    {
+      "start": 618.1,
+      "end": 622.07,
+      "text": "But every soul she takes makes her voice harder to hear."
+    },
+    {
+      "start": 622.47,
+      "end": 628.35,
+      "text": "So if you are ever betrayed, and you whisper her name in the dark, be careful."
+    },
+    {
+      "start": 628.75,
+      "end": 631.08,
+      "text": "Kalista will come for your enemy."
+    },
+    {
+      "start": 631.48,
+      "end": 634.03,
+      "text": "But she will not leave without you."
+    }
+  ]
+}

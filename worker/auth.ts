@@ -157,6 +157,27 @@ async function loadUserData(db: D1Database, userId: string): Promise<UserCloudDa
   };
 }
 
+const AUTH_RATE_WINDOW_MS = 60_000;
+const AUTH_RATE_MAX = 12;
+const authRateMap = new Map<string, number[]>();
+
+function checkAuthRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const prev = (authRateMap.get(ip) || []).filter((t) => now - t < AUTH_RATE_WINDOW_MS);
+  if (prev.length >= AUTH_RATE_MAX) {
+    authRateMap.set(ip, prev);
+    return false;
+  }
+  prev.push(now);
+  authRateMap.set(ip, prev);
+  if (authRateMap.size > 500) {
+    for (const [k, v] of authRateMap) {
+      if (v.every((t) => now - t >= AUTH_RATE_WINDOW_MS)) authRateMap.delete(k);
+    }
+  }
+  return true;
+}
+
 export async function handleAuthRequest(
   request: Request,
   pathname: string,
@@ -239,7 +260,7 @@ export async function handleAuthRequest(
       name?: string;
     } | null;
     const email = (profile?.email || '').trim().toLowerCase();
-    if (!profileRes.ok || !email) {
+    if (!profileRes.ok || !email || profile?.email_verified !== true) {
       return redirectWithError('google_profile_failed');
     }
     if (await isEmailBanned(db, email)) {
@@ -303,6 +324,10 @@ export async function handleAuthRequest(
   }
 
   if (pathname === '/api/auth/register' && request.method === 'POST') {
+    const ip = request.headers.get('cf-connecting-ip') || 'anon';
+    if (!checkAuthRateLimit(ip)) {
+      return authJson({ ok: false, error: 'Too many requests. Please wait a minute.' }, 429);
+    }
     const body = (await request.json().catch(() => null)) as {
       email?: string;
       username?: string;
@@ -366,6 +391,10 @@ export async function handleAuthRequest(
   }
 
   if (pathname === '/api/auth/login' && request.method === 'POST') {
+    const ip = request.headers.get('cf-connecting-ip') || 'anon';
+    if (!checkAuthRateLimit(ip)) {
+      return authJson({ ok: false, error: 'Too many login attempts. Please wait a minute.' }, 429);
+    }
     const body = (await request.json().catch(() => null)) as { email?: string; password?: string } | null;
     const email = (body?.email || '').trim().toLowerCase();
     const password = body?.password || '';

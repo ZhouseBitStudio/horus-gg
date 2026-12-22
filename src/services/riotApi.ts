@@ -404,7 +404,7 @@ export async function fetchTwitchOpenLiveStreams(
   for (let i = 0; i < list.length; i += 20) {
     const chunk = list.slice(i, i + 20);
     try {
-      const res = await fetch(`/api/twitch-live-open?slugs=${encodeURIComponent(chunk.join(','))}`);
+      const res = await fetch(`/api/twitch-live-open?slugs=${encodeURIComponent(chunk.join(','))}&v=2`);
       if (!res.ok) continue;
       const ct = res.headers.get('content-type') || '';
       if (!ct.includes('application/json')) continue;
@@ -453,7 +453,7 @@ export async function fetchKickLiveStreams(
   const list = [...new Set(slugs.filter(Boolean).map((s) => s.toLowerCase()))];
   if (list.length === 0) return {};
   try {
-    const res = await fetch(`/api/kick-live?slugs=${encodeURIComponent(list.join(','))}`);
+    const res = await fetch(`/api/kick-live?slugs=${encodeURIComponent(list.join(','))}&v=2`);
     if (!res.ok) return {};
     const ct = res.headers.get('content-type') || '';
     if (!ct.includes('application/json')) return {};

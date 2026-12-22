@@ -226,7 +226,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   React.useEffect(() => {
     if (!activeAgent) return;
     const previous = document.title;
-    document.title = `${activeAgent.displayName} — VALORANT | HORUS GG`;
+    document.title = `${activeAgent.displayName} — VALORANT | SOBEK GG`;
     return () => {
       document.title = previous;
     };
@@ -1028,7 +1028,27 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
 
       {/* MAPS (Live from Valorant-API) */}
       {subTab === 'maps' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="space-y-4">
+          <div
+            className="rounded-xl border p-3.5 text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+          >
+            <span>
+              <strong style={{ color: 'var(--text-primary)' }}>
+                {lang !== 'en' ? 'تصنيف الخرائط:' : 'Map Breakdown:'}
+              </strong>{' '}
+              {lang !== 'en'
+                ? '13 قياسية • 5 TDM • 5 Skirmish • The Range • Gauntlet'
+                : '13 Standard • 5 TDM • 5 Skirmish • The Range • Gauntlet'}
+            </span>
+            <span className="shrink-0">
+              <strong className="text-[var(--game-val-text)]">
+                {lang !== 'en' ? 'البول التنافسي (7):' : 'Competitive Pool (7):'}
+              </strong>{' '}
+              <bdi dir="ltr">Abyss, Bind, Corrode, Haven, Lotus, Summit, Sunset</bdi>
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {maps
             .filter((m, i, arr) => arr.findIndex((x) => x.displayName === m.displayName) === i)
             .filter(
@@ -1075,6 +1095,7 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                 )}
               </div>
             ))}
+          </div>
         </div>
       )}
 

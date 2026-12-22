@@ -1,0 +1,772 @@
+{
+  "champion": "Illaoi",
+  "language": "german",
+  "duration": 658.54,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.95,
+      "text": "In Bilgewater, wenn der Nebel sich dem Hafen nähert,"
+    },
+    {
+      "start": 4.35,
+      "end": 7.78,
+      "text": "rennen die meisten Menschen hinter verschlossene Türen."
+    },
+    {
+      "start": 8.18,
+      "end": 10.88,
+      "text": "Aber eine Frau geht direkt auf ihn zu."
+    },
+    {
+      "start": 11.28,
+      "end": 15.04,
+      "text": "Ein gewaltiges goldenes Idol ruht auf ihrer Schulter."
+    },
+    {
+      "start": 15.44,
+      "end": 17.75,
+      "text": "Und ihr Lachen steigt über die Wellen."
+    },
+    {
+      "start": 18.15,
+      "end": 19.8,
+      "text": "Das ist Illaoi."
+    },
+    {
+      "start": 20.2,
+      "end": 22.91,
+      "text": "Sie wird dich nicht fragen, wer du bist."
+    },
+    {
+      "start": 23.31,
+      "end": 26.11,
+      "text": "Sie wird fragen, was du wirklich begehrst."
+    },
+    {
+      "start": 26.51,
+      "end": 28.93,
+      "text": "Und wenn du nicht antworten kannst..."
+    },
+    {
+      "start": 29.33,
+      "end": 32.85,
+      "text": "warum könnte deine eigene Seele zur Prüfung werden?"
+    },
+    {
+      "start": 33.25,
+      "end": 38.52,
+      "text": "Illaoi stammt von den Buhru, dem einheimischen Volk der Serpent Isles."
+    },
+    {
+      "start": 38.92,
+      "end": 42.97,
+      "text": "Bilgewater, die Piratenstadt, liegt auf denselben Inseln."
+    },
+    {
+      "start": 43.37,
+      "end": 46.78,
+      "text": "Aber die Buhru sehen darin keine Stadt des Ruhms."
+    },
+    {
+      "start": 47.18,
+      "end": 50.44,
+      "text": "Für sie ist es eine schmutzige Gosse, voller Fremder."
+    },
+    {
+      "start": 50.84,
+      "end": 56.1,
+      "text": "Ihre heilige Heimat ist die Insel Buhru selbst, mit ihren goldenen Tempeln."
+    },
+    {
+      "start": 56.5,
+      "end": 60.28,
+      "text": "Dort wuchs Illaoi im Glauben an Nagakabouros auf."
+    },
+    {
+      "start": 60.68,
+      "end": 67.64,
+      "text": "Seeleute nennen dieses legendäre Wesen den Großen Kraken, die Mutterschlange oder die Bärtige Dame."
+    },
+    {
+      "start": 68.04,
+      "end": 73.26,
+      "text": "Sie ist die Herrin des Lebens, der Meeresstürme und vor allem der Bewegung."
+    },
+    {
+      "start": 73.66,
+      "end": 76.77,
+      "text": "Ihr Glaube ruht auf drei einfachen Wahrheiten."
+    },
+    {
+      "start": 77.17,
+      "end": 81.47,
+      "text": "Jeder Geist wurde geboren, um dem Universum zu dienen."
+    },
+    {
+      "start": 81.87,
+      "end": 86.1,
+      "text": "Das Verlangen wurde mit Absicht in jedes lebende Wesen gelegt."
+    },
+    {
+      "start": 86.5,
+      "end": 92.99,
+      "text": "Und das Universum bewegt sich nur auf sein Schicksal zu, wenn Lebewesen dem folgen, was sie verlangen."
+    },
+    {
+      "start": 93.39,
+      "end": 96.31,
+      "text": "Verlangen ist in diesem Glauben keine Sünde."
+    },
+    {
+      "start": 96.71,
+      "end": 98.79,
+      "text": "Stillstand ist die Sünde."
+    },
+    {
+      "start": 99.19,
+      "end": 102.01,
+      "text": "Bequemlichkeit kann zu einem Käfig werden."
+    },
+    {
+      "start": 102.41,
+      "end": 104.88,
+      "text": "Angst kann zu einer Kette werden."
+    },
+    {
+      "start": 105.28,
+      "end": 110.58,
+      "text": "Und ein Leben, das sich weigert, sich zu bewegen, blockiert das ganze Universum."
+    },
+    {
+      "start": 110.98,
+      "end": 114.06,
+      "text": "Illaoi wurde für etwas viel Schwereres ausgewählt."
+    },
+    {
+      "start": 114.46,
+      "end": 117.96,
+      "text": "Sie wurde die Wahrheitsbringerin von Nagakabouros."
+    },
+    {
+      "start": 118.36,
+      "end": 123.16,
+      "text": "Die stärkste und angesehenste Wahrheitsbringerin seit hundert Generationen."
+    },
+    {
+      "start": 123.56,
+      "end": 128.92,
+      "text": "Ihre Aufgabe war es, den Fluss des Universums mit ihren eigenen Händen zu befreien."
+    },
+    {
+      "start": 129.32,
+      "end": 131.8,
+      "text": "Diese Aufgabe hatte zwei Seiten."
+    },
+    {
+      "start": 132.2,
+      "end": 136.35,
+      "text": "Zuerst war sie die Speerspitze im Krieg gegen den Untod."
+    },
+    {
+      "start": 136.75,
+      "end": 140.66,
+      "text": "Die Toten der Shadow Isles bewegen sich nicht vorwärts."
+    },
+    {
+      "start": 141.06,
+      "end": 146.24,
+      "text": "Sie klammern sich fest, sie hungern, und sie ziehen die Lebenden in den Stillstand."
+    },
+    {
+      "start": 146.64,
+      "end": 149.25,
+      "text": "Für Illaoi ist das ein Gräuel."
+    },
+    {
+      "start": 149.65,
+      "end": 155.76,
+      "text": "Wenn der Black Mist während einer Harrowing hereinrollt, versteckt sie sich nicht hinter Tempelmauern."
+    },
+    {
+      "start": 156.16,
+      "end": 161.76,
+      "text": "Sie tritt seinen stärksten Geistern frontal entgegen, und sie treibt den Nebel zurück."
+    },
+    {
+      "start": 162.16,
+      "end": 166.07,
+      "text": "Zweitens musste sie Menschen mit großem Potenzial aufsuchen."
+    },
+    {
+      "start": 166.47,
+      "end": 168.08,
+      "text": "Und sie musste sie prüfen."
+    },
+    {
+      "start": 168.48,
+      "end": 174.29,
+      "text": "Ihre Waffe ist das Auge von Nagakabouros, eine gewaltige goldene Statue."
+    },
+    {
+      "start": 174.69,
+      "end": 177.96,
+      "text": "Sie trägt es, wie andere Menschen einen Rucksack tragen."
+    },
+    {
+      "start": 178.36,
+      "end": 181.71,
+      "text": "Damit reißt sie den Geist eines Menschen aus seinem Körper."
+    },
+    {
+      "start": 182.11,
+      "end": 186.0,
+      "text": "Dann muss dieser Mensch stehen und für seinen eigenen Wert kämpfen."
+    },
+    {
+      "start": 186.4,
+      "end": 190.21,
+      "text": "Nur der Wille zu leben, und der Wille, sich zu bewegen."
+    },
+    {
+      "start": 190.61,
+      "end": 193.7,
+      "text": "Diejenigen, die scheitern, werden ausgelöscht."
+    },
+    {
+      "start": 194.1,
+      "end": 199.76,
+      "text": "Diejenigen, die überleben, finden oft endlich den Mut, ihrem wahren Schicksal zu folgen."
+    },
+    {
+      "start": 200.16,
+      "end": 203.51,
+      "text": "Aber hier brach Illaoi mit ihrem eigenen Volk."
+    },
+    {
+      "start": 203.91,
+      "end": 208.54,
+      "text": "Auf dem Höhepunkt ihrer Macht verließ sie die goldenen Tempel von Buhru."
+    },
+    {
+      "start": 208.94,
+      "end": 211.56,
+      "text": "Sie ging, um in Bilgewater zu leben."
+    },
+    {
+      "start": 211.96,
+      "end": 214.94,
+      "text": "Der Piratenstadt, die ihr Volk verachtete."
+    },
+    {
+      "start": 215.34,
+      "end": 217.97,
+      "text": "Die anderen Priester waren wütend."
+    },
+    {
+      "start": 218.37,
+      "end": 220.46,
+      "text": "Illaoi sah es anders."
+    },
+    {
+      "start": 220.86,
+      "end": 225.52,
+      "text": "Wenn das Universum irgendwo blockiert war, dann war es dort blockiert."
+    },
+    {
+      "start": 225.92,
+      "end": 231.19,
+      "text": "Bilgewater war voller Menschen mit gewaltigem Verlangen und gewaltiger Angst."
+    },
+    {
+      "start": 231.59,
+      "end": 236.89,
+      "text": "Also blieb sie, und sie wurde seine raue, lachende, furchterregende Wächterin."
+    },
+    {
+      "start": 237.29,
+      "end": 241.42,
+      "text": "Es gab einen Mann in Bilgewater, der sie vor all dem kannte."
+    },
+    {
+      "start": 241.82,
+      "end": 242.69,
+      "text": "Gangplank."
+    },
+    {
+      "start": 243.09,
+      "end": 249.96,
+      "text": "Lange bevor er die Stadt als ihr gefürchteter Piratenkönig beherrschte, waren er und Illaoi Liebende."
+    },
+    {
+      "start": 250.36,
+      "end": 255.51,
+      "text": "Aber als Illaoi zur Wahrheitsbringerin ausgewählt wurde, beendete sie es."
+    },
+    {
+      "start": 255.91,
+      "end": 261.3,
+      "text": "Sie wählte die große Macht, der sie diente, statt des Lebens, das sie mit ihm hätte haben können."
+    },
+    {
+      "start": 261.7,
+      "end": 264.52,
+      "text": "Zehn Jahre vergingen, ohne dass sie sich sahen."
+    },
+    {
+      "start": 264.92,
+      "end": 274.36,
+      "text": "In diesen Jahren wurde Gangplank zu einem Monster aus Kontrolle und Grausamkeit, geformt von dem Hass, den sein Vater in ihn hineingeprügelt hatte."
+    },
+    {
+      "start": 274.76,
+      "end": 278.52,
+      "text": "Dann, in einer einzigen Nacht, verlor er alles."
+    },
+    {
+      "start": 278.92,
+      "end": 289.18,
+      "text": "Sarah Fortune, die Frau, die als Miss Fortune bekannt ist, zerstörte sein Schiff, zerschlug seine Macht und ließ ihn gebrochen und für tot gehalten zurück."
+    },
+    {
+      "start": 289.58,
+      "end": 293.32,
+      "text": "Die Buhru zogen seinen ruinierten Körper aus dem Meer."
+    },
+    {
+      "start": 293.72,
+      "end": 296.35,
+      "text": "Und Gangplank kroch zu Illaoi."
+    },
+    {
+      "start": 296.75,
+      "end": 300.92,
+      "text": "Er flehte sie an, mit den Häuptlingen der Buhru zu sprechen."
+    },
+    {
+      "start": 301.32,
+      "end": 304.46,
+      "text": "Er flehte sie an, ihm seine Stadt zurückzugeben."
+    },
+    {
+      "start": 304.86,
+      "end": 308.0,
+      "text": "Was tat die Frau, die ihn einst geliebt hatte?"
+    },
+    {
+      "start": 308.4,
+      "end": 310.09,
+      "text": "Sie gab ihm nichts."
+    },
+    {
+      "start": 310.49,
+      "end": 311.72,
+      "text": "Kein Mitleid."
+    },
+    {
+      "start": 312.12,
+      "end": 313.15,
+      "text": "Keinen Trost."
+    },
+    {
+      "start": 313.55,
+      "end": 314.37,
+      "text": "Keine Versprechen."
+    },
+    {
+      "start": 314.77,
+      "end": 317.82,
+      "text": "Sie fragte ihn, was er dagegen zu tun gedenke."
+    },
+    {
+      "start": 318.22,
+      "end": 322.59,
+      "text": "Und Illaoi kannte die Wahrheit, der sie jahrelang ausgewichen war."
+    },
+    {
+      "start": 322.99,
+      "end": 327.04,
+      "text": "Sie hatte ihre Aufgabe ignoriert, weil sie ihn geliebt hatte."
+    },
+    {
+      "start": 327.44,
+      "end": 330.47,
+      "text": "Gangplank hatte schon lange aufgehört, sich zu bewegen."
+    },
+    {
+      "start": 330.87,
+      "end": 334.14,
+      "text": "Er hatte in Hass und Selbstmitleid vor sich hin gefault."
+    },
+    {
+      "start": 334.54,
+      "end": 338.54,
+      "text": "Also tat sie das Schwerste, was eine Liebende tun kann."
+    },
+    {
+      "start": 338.94,
+      "end": 340.1,
+      "text": "Sie prüfte ihn."
+    },
+    {
+      "start": 340.5,
+      "end": 344.82,
+      "text": "Das Auge von Nagakabouros riss seinen Geist aus seinem Körper."
+    },
+    {
+      "start": 345.22,
+      "end": 351.0,
+      "text": "Seine Seele stand vor ihr, brennend blau, flackernd durch die Leben, die er gelebt hatte."
+    },
+    {
+      "start": 351.4,
+      "end": 356.51,
+      "text": "Illaoi und die Macht von Nagakabouros schlugen diesen Geist immer wieder nieder."
+    },
+    {
+      "start": 356.91,
+      "end": 358.09,
+      "text": "Gangplank schrie."
+    },
+    {
+      "start": 358.49,
+      "end": 359.61,
+      "text": "Er blutete."
+    },
+    {
+      "start": 360.01,
+      "end": 361.78,
+      "text": "Er zerbrach beinahe."
+    },
+    {
+      "start": 362.18,
+      "end": 365.7,
+      "text": "Aber am Ende, mit seiner letzten Kraft, stand er auf."
+    },
+    {
+      "start": 366.1,
+      "end": 368.81,
+      "text": "Er ging zurück in seinen eigenen Geist."
+    },
+    {
+      "start": 369.21,
+      "end": 372.51,
+      "text": "Und er erklärte, dass er wieder König sein werde."
+    },
+    {
+      "start": 372.91,
+      "end": 374.45,
+      "text": "Er hatte bestanden."
+    },
+    {
+      "start": 374.85,
+      "end": 378.37,
+      "text": "Also befahl Illaoi ihrem Volk, ihn zu unterstützen."
+    },
+    {
+      "start": 378.77,
+      "end": 383.84,
+      "text": "Die Buhru pflegten ihn gesund und gaben ihm einen neuen Arm aus Eisen."
+    },
+    {
+      "start": 384.24,
+      "end": 387.48,
+      "text": "Sie hatte den Mann, den sie liebte, nicht gerettet."
+    },
+    {
+      "start": 387.88,
+      "end": 390.51,
+      "text": "Sie hatte ihn gezwungen, sich selbst zu retten."
+    },
+    {
+      "start": 390.91,
+      "end": 393.99,
+      "text": "Kurz darauf kam der Black Mist für die Stadt."
+    },
+    {
+      "start": 394.39,
+      "end": 401.77,
+      "text": "Eine Harrowing wie keine andere, angeführt von Hecarim, dem Schatten des Krieges, und dem Kettenwärter Thresh."
+    },
+    {
+      "start": 402.17,
+      "end": 407.46,
+      "text": "Illaoi hatte Sarah Fortune gewarnt und ihr einen Korallenanhänger gegeben."
+    },
+    {
+      "start": 407.86,
+      "end": 415.44,
+      "text": "Dann rannten die Überlebenden zu Illaois Tempel, und Sarah drückte diesen Anhänger an die Tür und rief ihren Namen."
+    },
+    {
+      "start": 415.84,
+      "end": 420.2,
+      "text": "Hecarim brach trotzdem durch, zermalmte Männer und stahl Seelen."
+    },
+    {
+      "start": 420.6,
+      "end": 423.7,
+      "text": "Drinnen rief Illaoi Nagakabouros an."
+    },
+    {
+      "start": 424.1,
+      "end": 429.26,
+      "text": "Licht strömte aus dem Tempel und riss die gefangenen Seelen aus dem Nebel frei."
+    },
+    {
+      "start": 429.66,
+      "end": 433.39,
+      "text": "Dann tat Illaoi etwas, das niemand erwartet hatte."
+    },
+    {
+      "start": 433.79,
+      "end": 436.75,
+      "text": "Sie bot Hecarim Freiheit vom Untod an."
+    },
+    {
+      "start": 437.15,
+      "end": 442.06,
+      "text": "Für einen Moment zeigte das Licht den jungen Ritter, der er einst gewesen war."
+    },
+    {
+      "start": 442.46,
+      "end": 444.64,
+      "text": "Er lehnte ab, und er griff an."
+    },
+    {
+      "start": 445.04,
+      "end": 446.86,
+      "text": "Sarah stoppte den Schlag."
+    },
+    {
+      "start": 447.26,
+      "end": 453.21,
+      "text": "Und das Licht der Mutterschlange breitete sich über Bilgewater aus, bis sich der Nebel zurückzog."
+    },
+    {
+      "start": 453.61,
+      "end": 456.12,
+      "text": "Illaoi hatte die Stadt gerettet."
+    },
+    {
+      "start": 456.52,
+      "end": 459.96,
+      "text": "Aber sie wusste, dass der Nebel zurückkehren würde."
+    },
+    {
+      "start": 460.36,
+      "end": 462.0,
+      "text": "Er kehrt immer zurück."
+    },
+    {
+      "start": 462.4,
+      "end": 464.69,
+      "text": "Er kehrte mit einem König zurück."
+    },
+    {
+      "start": 465.09,
+      "end": 470.73,
+      "text": "Sarah fürchtete eine weitere Harrowing und kam zu Illaoi, um Hilfe zu suchen."
+    },
+    {
+      "start": 471.13,
+      "end": 478.25,
+      "text": "Nagakabouros gab Illaoi eine Vision vom Bloodharbor Ripper, dem ertrunkenen Mörder namens Pyke."
+    },
+    {
+      "start": 478.65,
+      "end": 481.77,
+      "text": "Illaoi jagte ihn und stellte ihn auf die Probe."
+    },
+    {
+      "start": 482.17,
+      "end": 487.26,
+      "text": "Zu ihrem Schock fand Nagakabouros sogar Pyke würdig, und er entkam."
+    },
+    {
+      "start": 487.66,
+      "end": 489.47,
+      "text": "Etwas Gewaltiges kam."
+    },
+    {
+      "start": 489.87,
+      "end": 492.84,
+      "text": "Bald stand eine unwahrscheinliche Mannschaft zusammen."
+    },
+    {
+      "start": 493.24,
+      "end": 498.89,
+      "text": "Illaoi, Sarah, Braum, der Schwertkämpfer Yasuo und der Fuchsgeist Ahri."
+    },
+    {
+      "start": 499.29,
+      "end": 505.73,
+      "text": "Sogar Pyke schloss sich ihnen an, weil Nagakabouros die Stimmen in seinem Kopf zum Schweigen gebracht hatte."
+    },
+    {
+      "start": 506.13,
+      "end": 508.7,
+      "text": "Ihr Feind war der schlimmste von allen."
+    },
+    {
+      "start": 509.1,
+      "end": 512.3,
+      "text": "Gangplank hatte einen Handel mit Thresh geschlossen."
+    },
+    {
+      "start": 512.7,
+      "end": 523.51,
+      "text": "Er hatte einen Tempel der Buhru überfallen, heilige Artefakte gestohlen und geholfen, Viego zu erwecken, den Ruined King, die Quelle des Black Mist selbst."
+    },
+    {
+      "start": 523.91,
+      "end": 530.48,
+      "text": "Also segelte Illaoi mit ihren Feinden und ihren Verbündeten gleichermaßen zu den Shadow Isles."
+    },
+    {
+      "start": 530.88,
+      "end": 533.77,
+      "text": "Sie kämpften sich durch die Festung von Thresh."
+    },
+    {
+      "start": 534.17,
+      "end": 539.9,
+      "text": "Sie stellten sich Viego, der Gangplanks Körper besaß und ihn zurückließ, um sie aufzuhalten."
+    },
+    {
+      "start": 540.3,
+      "end": 550.1,
+      "text": "Dann, an einer uralten Schmiede, riefen sie Nagakabouros selbst an, um ein verdorbenes Amulett zu reinigen, die eine Waffe, die Viego halten konnte."
+    },
+    {
+      "start": 550.5,
+      "end": 554.83,
+      "text": "Nagakabouros sandte zuerst einen Avatar, um sie zu prüfen."
+    },
+    {
+      "start": 555.23,
+      "end": 558.58,
+      "text": "Sie bestanden, und das Amulett wurde gereinigt."
+    },
+    {
+      "start": 558.98,
+      "end": 562.65,
+      "text": "Auf dem Rückweg sagte Illaoi Sarah endlich die Wahrheit."
+    },
+    {
+      "start": 563.05,
+      "end": 565.96,
+      "text": "Sie war es, die Gangplank gerettet hatte."
+    },
+    {
+      "start": 566.36,
+      "end": 570.56,
+      "text": "In Bilgewater stellte sich die Mannschaft Viego gemeinsam."
+    },
+    {
+      "start": 570.96,
+      "end": 574.13,
+      "text": "Sie schwächten ihn mit seinen eigenen Erinnerungen."
+    },
+    {
+      "start": 574.53,
+      "end": 580.14,
+      "text": "Sarah richtete das Amulett gegen ihn und fiel beinahe seiner Verdorbenheit zum Opfer."
+    },
+    {
+      "start": 580.54,
+      "end": 582.73,
+      "text": "Ihre Freunde zogen sie zurück."
+    },
+    {
+      "start": 583.13,
+      "end": 586.29,
+      "text": "Und Viego wurde schreiend im Amulett gefangen."
+    },
+    {
+      "start": 586.69,
+      "end": 589.11,
+      "text": "Sarah vertraute Illaoi damit."
+    },
+    {
+      "start": 589.51,
+      "end": 592.46,
+      "text": "Illaoi weigerte sich, es einfach zu verstecken."
+    },
+    {
+      "start": 592.86,
+      "end": 601.78,
+      "text": "Sie trug die schreiende Schatulle zu den Shadow Isles und suchte nach Yorick, dem Totengräber, dem Letzten der Bruderschaft, die es gemacht hatte."
+    },
+    {
+      "start": 602.18,
+      "end": 606.5,
+      "text": "Gemeinsam planten sie, es in vulkanischem Feuer zu zerstören."
+    },
+    {
+      "start": 606.9,
+      "end": 608.78,
+      "text": "Aber sie wurden verraten."
+    },
+    {
+      "start": 609.18,
+      "end": 614.2,
+      "text": "Ein Diener von Thresh ergriff das Amulett und trug es zu seinem Herrn zurück."
+    },
+    {
+      "start": 614.6,
+      "end": 620.53,
+      "text": "Und durch diesen Diebstahl würde Viego eines Tages frei brechen und die ganze Welt bedrohen."
+    },
+    {
+      "start": 620.93,
+      "end": 623.49,
+      "text": "Wo steht Illaoi also jetzt?"
+    },
+    {
+      "start": 623.89,
+      "end": 626.52,
+      "text": "In Bilgewater, wo sie sein wollte."
+    },
+    {
+      "start": 626.92,
+      "end": 631.99,
+      "text": "Zwischen zwei Rivalen, Sarah und Gangplank, die noch immer um die Stadt kämpfen."
+    },
+    {
+      "start": 632.39,
+      "end": 636.22,
+      "text": "Zwischen den Lebenden und dem Nebel, der immer zurückkehrt."
+    },
+    {
+      "start": 636.62,
+      "end": 638.87,
+      "text": "Aber sie stand niemals still."
+    },
+    {
+      "start": 639.27,
+      "end": 642.89,
+      "text": "Das ist ihr ganzer Glaube, und ihr ganzes Leben."
+    },
+    {
+      "start": 643.29,
+      "end": 649.01,
+      "text": "Wenn sich dein Leben also das nächste Mal festgefahren anfühlt, erinnere dich an ihre Frage."
+    },
+    {
+      "start": 649.41,
+      "end": 651.3,
+      "text": "Nicht, wer dich retten wird."
+    },
+    {
+      "start": 651.7,
+      "end": 654.22,
+      "text": "Sondern, was du dagegen tun wirst?"
+    },
+    {
+      "start": 654.62,
+      "end": 658.54,
+      "text": "Denn das Universum wartet darauf, dass du dich bewegst."
+    }
+  ]
+}

@@ -94,9 +94,18 @@ export function buildGlobalSearchMatches(
     });
   }
 
-  // 3. Items (Wild Rift + LoL PC)
+  // 3. Items (Wild Rift + LoL PC) — deduplicated across WR/LoL by normalized English name
+  const seenWrItems = new Set<string>();
   const wrMatches = Object.values(WILD_RIFT_ITEMS_DB)
-    .filter((it) => matchesSearch(it.name, rawQuery) || matchesSearch(it.nameAr, rawQuery))
+    .filter((it) => {
+      const k = (it.name || '').trim().toLowerCase();
+      if (!k || seenWrItems.has(k)) return false;
+      if (matchesSearch(it.name, rawQuery) || matchesSearch(it.nameAr, rawQuery)) {
+        seenWrItems.add(k);
+        return true;
+      }
+      return false;
+    })
     .slice(0, limitPerGroup);
   for (const it of wrMatches) {
     results.push({
@@ -112,9 +121,11 @@ export function buildGlobalSearchMatches(
   let lolItemCount = 0;
   for (const [id, info] of Object.entries(allItems)) {
     if (lolItemCount >= limitPerGroup) break;
-    if (!info.name || seenLolItems.has(info.name)) continue;
+    if (!info.name) continue;
+    const dedupeKey = (info.nameEn || info.name).trim().toLowerCase();
+    if (seenLolItems.has(dedupeKey)) continue;
     if (matchesSearch(info.name, rawQuery) || matchesSearch(info.nameEn || '', rawQuery)) {
-      seenLolItems.add(info.name);
+      seenLolItems.add(dedupeKey);
       lolItemCount++;
       results.push({
         id: `lol-item-${id}`,
@@ -280,7 +291,13 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
           <span>{lang !== 'en' ? 'العودة للرئيسية' : 'Back to Home'}</span>
         </a>
         <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? `${results.length} نتيجة مطابقة` : `${results.length} matching results`}
+          {query.trim()
+            ? lang !== 'en'
+              ? `${results.length} نتيجة مطابقة`
+              : `${results.length} matching results`
+            : lang !== 'en'
+              ? 'اكتب للبحث'
+              : 'Type to search'}
         </div>
       </div>
 

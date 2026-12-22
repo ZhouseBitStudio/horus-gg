@@ -344,7 +344,7 @@ export const WR_ITEM_AR_NAMES: Record<string, string> = {
   'dead-mans-plate': 'درع الرجل الميت',
   'deaths-dance': 'رقصة الموت (Death\'s Dance)',
   'diadem-of-songs': 'إكليل الأغاني',
-  'divine-sunderer': 'المقسم الإلهي (Divine Sunderer)',
+  'divine-sunderer': 'المقسم السماوي (Divine Sunderer)',
   'dusk-and-dawn': 'الغسق والفجر (Dusk and Dawn)',
   'duskblade-of-draktharr': 'نصل الغسق (Duskblade)',
   'echoes-of-helia': 'أصداء هيليا',

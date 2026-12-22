@@ -1,7 +1,8 @@
 import { navigateRoute } from '../utils/navigation';
 import React, { useEffect, useRef, useState } from 'react';
-import { History, Loader2, Maximize2, Mic, Minimize2, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
+import { Check, Copy, History, ImagePlus, Loader2, Maximize2, MessageSquare, Mic, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
+import { MatchAnalyzerPanel, type MatchAnalysisResult } from './MatchAnalyzerPanel';
 import type { Lang } from '../types';
 import { INITIAL_CREATORS } from '../data/creatorsData';
 import { fetchKickLiveStreams, fetchTwitchOpenLiveStreams, type LiveTwitchStreamInfo } from '../services/riotApi';
@@ -25,6 +26,9 @@ interface CoachMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
+  matchAnalysis?: MatchAnalysisResult;
+  matchNote?: string;
+  matchPreviewUrl?: string;
 }
 
 interface CoachModalProps {
@@ -32,6 +36,7 @@ interface CoachModalProps {
   onClose: () => void;
   expanded?: boolean;
   dockSide?: 'left' | 'right';
+  audioPlayerOpen?: boolean;
   onToggleExpand?: () => void;
   lang: Lang;
   defaultGame?: CoachGameScope;
@@ -72,6 +77,8 @@ interface CoachThread {
   title: string;
   game: CoachGameScope;
   messages: CoachMessage[];
+  matchAnalysis?: MatchAnalysisResult;
+  matchNote?: string;
   updatedAt: number;
 }
 
@@ -439,6 +446,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   onClose,
   expanded,
   dockSide = 'right',
+  audioPlayerOpen = false,
   onToggleExpand,
   lang,
   defaultGame = 'all',
@@ -465,11 +473,26 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     else setInternalExpanded((v) => !v);
   };
   const [showHistory, setShowHistory] = useState(false);
+  // Always open Sobek AI on the Chat view first (both small floating icon & full /horus-ai page).
+  // Image Analyzer is a feature launched from inside the chat and saved back into the thread.
+  const [panelMode, setPanelMode] = useState<'chat' | 'analyze'>('chat');
+  const [activeMatchAnalysis, setActiveMatchAnalysis] = useState<MatchAnalysisResult | null>(() => {
+    const initial = loadSavedThreads();
+    return initial[0]?.matchAnalysis || null;
+  });
+  const [activeMatchNote, setActiveMatchNote] = useState<string>(() => {
+    const initial = loadSavedThreads();
+    return initial[0]?.matchNote || '';
+  });
+  const [viewingAnalysis, setViewingAnalysis] = useState<MatchAnalysisResult | null>(null);
+  const [viewingPreviewUrl, setViewingPreviewUrl] = useState<string | null>(null);
+  const [analyzerKey, setAnalyzerKey] = useState(0);
   const [matchesSnapshot, setMatchesSnapshot] = useState<CoachMatchesSnapshot | null>(null);
   const [recording, setRecording] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [feedbackMap, setFeedbackMap] = useState<Record<string, 'up' | 'down'>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const speechRecRef = useRef<{ stop: () => void; abort?: () => void } | null>(null);
@@ -631,21 +654,52 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     if (SR) {
       try {
         const sr = new SR();
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
         sr.lang = lang === 'ar' ? 'ar-EG' : 'en-US';
         sr.interimResults = true;
-        sr.continuous = true;
+        // On Android/iOS Chrome, continuous=true causes cumulative duplicate transcripts
+        // inside event.results; single-utterance mode + deduping fixes repetition cleanly.
+        sr.continuous = !isMobile;
         const baseInput = input.trim();
         let fellBack = false;
         speechRecRef.current = sr;
         setRecording(true);
+        const mergeUniqueTranscript = (acc: string, chunk: string): string => {
+          const a = acc.trim();
+          const b = chunk.trim();
+          if (!b) return a;
+          if (!a) return b;
+          if (b.startsWith(a)) return b;
+          if (a.endsWith(b)) return a;
+          const aWords = a.split(/\s+/);
+          const bWords = b.split(/\s+/);
+          const maxOverlap = Math.min(aWords.length, bWords.length);
+          for (let len = maxOverlap; len > 0; len--) {
+            const tail = aWords.slice(-len).join(' ').toLowerCase();
+            const head = bWords.slice(0, len).join(' ').toLowerCase();
+            if (tail === head) {
+              return [...aWords, ...bWords.slice(len)].join(' ');
+            }
+          }
+          return `${a} ${b}`;
+        };
         sr.onresult = (ev) => {
           if (speechRecRef.current !== sr) return;
-          let spoken = '';
+          let finalText = '';
+          let interimText = '';
           for (let i = 0; i < ev.results.length; i++) {
-            spoken += ev.results[i][0].transcript;
+            const res = ev.results[i];
+            const text = (res?.[0]?.transcript || '').trim();
+            if (!text) continue;
+            if (res.isFinal) {
+              finalText = mergeUniqueTranscript(finalText, text);
+            } else {
+              interimText = text;
+            }
           }
-          const cleanSpoken = spoken.trim();
-          setInput(baseInput ? `${baseInput} ${cleanSpoken}`.trim() : cleanSpoken);
+          const combined = mergeUniqueTranscript(finalText, interimText).trim();
+          if (!combined) return;
+          setInput(baseInput ? `${baseInput} ${combined}`.trim() : combined);
         };
         sr.onerror = (ev) => {
           speechRecRef.current = null;
@@ -695,6 +749,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             title: makeThreadTitle(messages, lang === 'ar' ? 'محادثة جديدة' : 'New chat'),
             game,
             messages: messages.slice(-40),
+            ...(activeMatchAnalysis ? { matchAnalysis: activeMatchAnalysis } : {}),
+            ...(activeMatchNote ? { matchNote: activeMatchNote } : {}),
             updatedAt: Date.now(),
           };
           next = [updatedThread, ...prev.filter((t) => t.id !== activeThreadId)].slice(0, 25);
@@ -710,17 +766,25 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     } catch {
       // Ignore storage quota errors
     }
-  }, [messages, activeThreadId, game, lang]);
+  }, [messages, activeThreadId, game, lang, activeMatchAnalysis, activeMatchNote]);
 
   const startNewChat = () => {
     setActiveThreadId(`t-${Date.now()}`);
     setMessages([]);
-    setShowHistory(false);
+    setActiveMatchAnalysis(null);
+    setActiveMatchNote('');
+    setViewingAnalysis(null);
+    setPanelMode('chat');
+    if (!isExpanded) setShowHistory(false);
   };
 
   const selectThread = (thread: CoachThread) => {
     setActiveThreadId(thread.id);
     setMessages(thread.messages);
+    setActiveMatchAnalysis(thread.matchAnalysis || null);
+    setActiveMatchNote(thread.matchNote || '');
+    setViewingAnalysis(null);
+    setPanelMode('chat');
     setGame(thread.game || defaultGame);
     setShowHistory(false);
   };
@@ -744,10 +808,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       if (remaining[0]) {
         setActiveThreadId(remaining[0].id);
         setMessages(remaining[0].messages);
+        setActiveMatchAnalysis(remaining[0].matchAnalysis || null);
+        setActiveMatchNote(remaining[0].matchNote || '');
         setGame(remaining[0].game || defaultGame);
       } else {
         setActiveThreadId(`t-${Date.now()}`);
         setMessages([]);
+        setActiveMatchAnalysis(null);
+        setActiveMatchNote('');
       }
     }
   };
@@ -773,10 +841,10 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   }, [open, matchesSnapshot]);
 
   useEffect(() => {
-    if (scrollRef.current) {
+    if (open && scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, loading]);
+  }, [open, messages, loading]);
 
 
 
@@ -876,7 +944,22 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       const baseContext = buildCoachContext(text, game, lang, activeMatches, historyText, liveStreamStatus);
       const profileLine = getPlayerProfileLine();
       const currentPageLine = `[USER CURRENT PAGE]: path="${window.location.pathname}" title="${document.title}"`;
-      const context = [currentPageLine, profileLine, baseContext].filter(Boolean).join('\n');
+      let analyzedMatchBlock = '';
+      const threadMatches = messages.filter((m) => Boolean(m.matchAnalysis)).slice(-3);
+      if (threadMatches.length > 0) {
+        analyzedMatchBlock = threadMatches
+          .map(
+            (m, i) =>
+              `[MATCH #${i + 1} IN THIS CHAT THREAD]:\n${JSON.stringify(m.matchAnalysis)}${
+                m.matchNote ? `\nPlayer note: ${m.matchNote}` : ''
+              }`
+          )
+          .join('\n\n');
+        analyzedMatchBlock = `[ALL ANALYZED MATCH SCREENSHOTS IN THIS CHAT THREAD — COMPARE OR REFERENCE ANY OF THEM WHEN ASKED]:\n${analyzedMatchBlock}`;
+      } else if (activeMatchAnalysis) {
+        analyzedMatchBlock = `[ANALYZED MATCH SCREENSHOT IN THIS CHAT THREAD]:\n${JSON.stringify(activeMatchAnalysis)}${activeMatchNote ? `\nPlayer note: ${activeMatchNote}` : ''}`;
+      }
+      const context = [currentPageLine, profileLine, analyzedMatchBlock, baseContext].filter(Boolean).join('\n');
       const res = await fetch('/api/coach', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -897,8 +980,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       };
       const rawReplyText = json.reply?.trim() ||
         (lang === 'ar'
-          ? 'حورس مشغول ثانية، جرب تسأل تاني يا بطل!'
-          : 'Horus is catching a breath — try asking again!');
+          ? 'سوبك مشغول ثانية، جرب تسأل تاني يا بطل!'
+          : 'Sobek is catching a breath — try asking again!');
       const replyText = lang === 'ar'
         ? rawReplyText.replace(/[\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
         : rawReplyText;
@@ -936,13 +1019,22 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     };
   }, [open, isExpanded]);
 
+  useEffect(() => {
+    if (!open || !isExpanded) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open, isExpanded]);
+
   if (!open) return null;
 
   return (
     <div
-      role="dialog"
-      aria-modal={isExpanded}
-      aria-label={lang === 'ar' ? 'حورس — كوتش الألعاب' : 'Horus — Mini AI Coach'}
+      role={isExpanded ? 'region' : 'dialog'}
+      aria-modal={isExpanded ? undefined : false}
+      aria-label={lang === 'ar' ? 'سوبك — كوتش الألعاب' : 'Sobek — Mini AI Coach'}
       onWheel={(e) => {
         e.stopPropagation();
         const el = scrollRef.current;
@@ -952,158 +1044,265 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       }}
       className={
         isExpanded
-          ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-xl border shadow-2xl overscroll-contain'
-          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
+          ? 'fixed inset-x-0 bottom-0 top-[57px] z-[48] flex flex-col overflow-hidden overscroll-contain'
+          : `animate-horus-popup fixed ${
+              audioPlayerOpen
+                ? 'bottom-[208px] lg:bottom-[144px] h-[min(450px,calc(100dvh-276px))] lg:h-[min(460px,calc(100dvh-208px))]'
+                : 'bottom-[138px] lg:bottom-[76px] h-[min(450px,calc(100dvh-210px))] lg:h-[min(460px,calc(100dvh-140px))]'
+            } ${dockSide === 'left' ? 'left-4' : 'right-4'} z-50 w-[calc(100vw-32px)] max-w-[340px] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
       }
       style={{
-        backgroundColor: 'var(--bg-base)',
+        backgroundColor: isExpanded ? '#0d0d0d' : 'var(--bg-base)',
         borderColor: 'var(--border-subtle)',
         color: 'var(--text-primary)',
         overscrollBehavior: 'contain',
+        ...(isExpanded
+          ? {}
+          : {
+              transformOrigin:
+                dockSide === 'left' ? '24px calc(100% + 12px)' : 'calc(100% - 24px) calc(100% + 12px)',
+              boxShadow: '0 18px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(217, 168, 78, 0.14)',
+            }),
       }}
     >
       {!isExpanded && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute -bottom-2 ${dockSide === 'left' ? 'left-5' : 'right-5'} w-3.5 h-3.5 rotate-45 border-b border-e`}
+          className={`pointer-events-none absolute -bottom-[7px] ${dockSide === 'left' ? 'left-[17px]' : 'right-[17px]'} w-3.5 h-3.5 rotate-45 border-b border-r`}
           style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)' }}
         />
       )}
-      {/* Compact Header */}
+      {/* Single Clean Top Toolbar (replaces stacked double bar on desktop) */}
       <div
-        className="px-3.5 py-2.5 border-b flex items-center justify-between gap-2 shrink-0"
-        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+        dir={lang === 'ar' ? 'rtl' : 'ltr'}
+        className="relative z-10 px-3 sm:px-4 h-12 border-b flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar"
+        style={{ borderColor: 'rgba(255,255,255,0.07)', backgroundColor: isExpanded ? '#0d0d0d' : '#0a0a0a' }}
       >
-        <div className="flex items-center gap-2 min-w-0">
-          <img
-            src={BRAND_MARK}
-            alt={lang === 'ar' ? 'حورس' : 'Horus'}
-            width={24}
-            height={24}
-            className="w-6 h-6 rounded-md object-contain shrink-0"
-          />
-          <div className="min-w-0">
-            <div className="font-display font-black text-xs sm:text-sm flex items-center gap-1.5">
-              <span>{lang === 'ar' ? 'حورس' : 'Horus'}</span>
-              <span
-                className="px-1.5 py-0.5 rounded text-[9px] font-bold"
-                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
-              >
-                {lang === 'ar' ? 'كوتش الألعاب' : 'Coach'}
-              </span>
-              <Sparkles className="w-3 h-3 shrink-0" style={{ color: 'var(--accent-blue)' }} />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-2 min-w-0 shrink-0">
           <button
             type="button"
             onClick={() => setShowHistory((v) => !v)}
             title={lang === 'ar' ? 'سجل المحادثات' : 'Chat History'}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
+            className={isExpanded ? 'h-8 px-2.5 rounded-lg hover:bg-white/[0.06] cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold transition-colors' : 'h-8 w-8 rounded-lg hover:bg-white/[0.06] cursor-pointer flex items-center justify-center'}
             style={{
-              color: showHistory ? 'var(--brand-gold)' : 'var(--text-secondary)',
-              backgroundColor: showHistory ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
+              color: showHistory ? '#ffffff' : 'var(--text-secondary)',
+              backgroundColor: showHistory ? 'rgba(255,255,255,0.08)' : 'transparent',
             }}
           >
-            <History className="w-3.5 h-3.5" />
+            <History className="w-4 h-4" />
+            {isExpanded && <span className="hidden md:inline">{lang === 'ar' ? 'السجل' : 'History'}</span>}
           </button>
-          <button
-            type="button"
-            onClick={startNewChat}
-            title={lang === 'ar' ? 'محادثة جديدة' : 'New chat'}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            <Plus className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={toggleExpanded}
-            title={isExpanded ? (lang === 'ar' ? 'تصغير النافذة' : 'Compact view') : (lang === 'ar' ? 'فتح الشات كامل' : 'Full chat view')}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
-            style={{ color: isExpanded ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
-          >
-            {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-          </button>
+
+          {!isExpanded && (
+            <div className="flex items-center gap-1.5 min-w-0">
+              <img
+                src={BRAND_MARK}
+                alt={lang === 'ar' ? 'سوبك' : 'Sobek'}
+                width={20}
+                height={20}
+                className="w-5 h-5 object-contain shrink-0"
+              />
+              <span className="font-display font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>
+                {lang === 'ar' ? 'سوبك AI' : 'Sobek AI'}
+              </span>
+            </div>
+          )}
+
+          {isExpanded && panelMode === 'analyze' && (
+            <button
+              type="button"
+              onClick={() => {
+                setViewingAnalysis(null);
+                setPanelMode('chat');
+              }}
+              className="h-8 px-3 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 hover:bg-white/[0.08]"
+              style={{ color: 'var(--text-primary)', backgroundColor: 'rgba(255,255,255,0.06)' }}
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>{lang === 'ar' ? 'رجوع للشات' : 'Back to chat'}</span>
+            </button>
+          )}
+
+          {isExpanded && panelMode !== 'analyze' && (
+            <div className="hidden sm:flex items-center gap-1 bg-white/[0.04] p-0.5 rounded-lg border border-white/[0.06] shrink-0">
+              {(
+                [
+                  { id: 'all', ar: 'الكل', en: 'All', color: '#e5e7eb' },
+                  { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: '#14d8c4' },
+                  { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: '#d9a84e' },
+                  { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: '#ff4655' },
+                ] as const
+              ).map((g) => {
+                const active = game === g.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => setGame(g.id)}
+                    className="px-2.5 py-1 rounded-md text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: active ? 'rgba(255,255,255,0.1)' : 'transparent',
+                      color: active ? g.color : 'var(--text-secondary)',
+                    }}
+                  >
+                    {lang === 'ar' ? g.ar : g.en}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          {(!isExpanded || !showHistory) && (
+            <button
+              type="button"
+              onClick={startNewChat}
+              title={lang === 'ar' ? 'محادثة جديدة' : 'New chat'}
+              className={isExpanded ? 'h-8 px-2.5 rounded-lg hover:bg-white/[0.06] cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold border border-white/[0.08]' : 'h-8 w-8 rounded-lg hover:bg-white/[0.06] cursor-pointer flex items-center justify-center'}
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <Plus className="w-3.5 h-3.5" />
+              {isExpanded && <span className="hidden sm:inline">{lang === 'ar' ? 'جديد' : 'New'}</span>}
+            </button>
+          )}
+          {!isExpanded && (
+            <button
+              type="button"
+              onClick={toggleExpanded}
+              title={lang === 'ar' ? 'فتح كصفحة كاملة' : 'Open full page'}
+              className="h-8 w-8 rounded-lg hover:bg-white/[0.06] cursor-pointer flex items-center justify-center"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+            </button>
+          )}
           <button
             type="button"
             onClick={onClose}
-            aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
+            aria-label={isExpanded ? (lang === 'ar' ? 'رجوع للموقع' : 'Back to site') : (lang === 'ar' ? 'إغلاق' : 'Close')}
+            className={isExpanded ? 'h-8 px-2.5 rounded-lg hover:bg-white/[0.06] cursor-pointer inline-flex items-center gap-1 text-xs font-semibold' : 'h-8 w-8 rounded-lg hover:bg-white/[0.06] cursor-pointer flex items-center justify-center'}
             style={{ color: 'var(--text-secondary)' }}
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
+            {isExpanded && <span className="hidden sm:inline">{lang === 'ar' ? 'إغلاق' : 'Close'}</span>}
           </button>
         </div>
       </div>
 
-      {/* Compact Game Tabs */}
-      <div
-        className="px-3 flex items-center gap-3.5 border-b shrink-0 overflow-x-auto no-scrollbar"
-        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
-      >
-        {(
-          [
-            { id: 'all', ar: 'الكل', en: 'All', color: 'var(--brand-gold)' },
-            { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: '#10c5b5' },
-            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: '#c8aa6b' },
-            { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: '#9b1c28' },
-          ] as const
-        ).map((g) => {
-          const active = game === g.id;
-          return (
-            <button
-              key={g.id}
-              type="button"
-              onClick={() => setGame(g.id)}
-              className="py-1.5 text-[11px] font-extrabold whitespace-nowrap cursor-pointer border-b-2 transition-colors"
-              style={{
-                borderColor: active ? g.color : 'transparent',
-                color: active ? g.color : 'var(--text-secondary)',
-              }}
-            >
-              {lang === 'ar' ? g.ar : g.en}
-            </button>
-          );
-        })}
-      </div>
+      {/* Mobile-only compact game pills when full page */}
+      {isExpanded && panelMode !== 'analyze' && (
+        <div
+          dir={lang === 'ar' ? 'rtl' : 'ltr'}
+          className="sm:hidden px-3 py-1.5 flex items-center gap-1.5 border-b shrink-0 overflow-x-auto no-scrollbar"
+          style={{ borderColor: 'rgba(255,255,255,0.06)', backgroundColor: '#0d0d0d' }}
+        >
+          {(
+            [
+              { id: 'all', ar: 'الكل', en: 'All', color: '#e5e7eb' },
+              { id: 'wild-rift', ar: 'Wild Rift', en: 'Wild Rift', color: '#14d8c4' },
+              { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC', color: '#d9a84e' },
+              { id: 'valorant', ar: 'VALORANT', en: 'VALORANT', color: '#ff4655' },
+            ] as const
+          ).map((g) => {
+            const active = game === g.id;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => setGame(g.id)}
+                className="px-2.5 py-1 rounded-md text-[11px] font-bold whitespace-nowrap cursor-pointer transition-colors"
+                style={{
+                  backgroundColor: active ? 'rgba(255,255,255,0.1)' : 'transparent',
+                  color: active ? g.color : 'var(--text-secondary)',
+                }}
+              >
+                {lang === 'ar' ? g.ar : g.en}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
-      {/* Main Body: Left History Sidebar (pushes content, never overlays) + Chat Area */}
-      <div dir="ltr" className="flex-1 min-h-0 flex overflow-hidden">
-        {(showHistory || isExpanded) && (
+      {isExpanded && panelMode === 'analyze' ? (
+        <MatchAnalyzerPanel
+          key={`analyzer-${activeThreadId}-${analyzerKey}`}
+          lang={lang}
+          game={game}
+          initialAnalysis={viewingAnalysis}
+          initialPreviewUrl={viewingPreviewUrl}
+          onAnalyzeAnother={() => {
+            setViewingAnalysis(null);
+            setViewingPreviewUrl(null);
+            setAnalyzerKey((k) => k + 1);
+          }}
+          onAnalysisSaved={(result, noteText, savedPreviewUrl) => {
+            setActiveMatchAnalysis(result);
+            setActiveMatchNote(noteText);
+            setViewingAnalysis(result);
+            if (savedPreviewUrl) setViewingPreviewUrl(savedPreviewUrl);
+            const summaryLine =
+              result.summary?.trim() ||
+              (lang === 'ar'
+                ? 'تم تحليل صورة الماتش وحفظ البيانات بالكامل داخل المحادثة.'
+                : 'Match screenshot analyzed and saved to this conversation.');
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: `u-match-${Date.now()}`,
+                role: 'user',
+                content:
+                  noteText.trim() ||
+                  (lang === 'ar' ? 'حلّل صورة الماتش دي' : 'Analyze this match screenshot'),
+              },
+              {
+                id: `a-match-${Date.now() + 1}`,
+                role: 'assistant',
+                content: summaryLine,
+                matchAnalysis: result,
+                matchNote: noteText,
+                ...(savedPreviewUrl ? { matchPreviewUrl: savedPreviewUrl } : {}),
+              },
+            ]);
+          }}
+          onAskInChat={(summaryPrompt) => {
+            setViewingAnalysis(null);
+            setPanelMode('chat');
+            setInput(summaryPrompt);
+          }}
+        />
+      ) : (
+      <>
+      {/* Main Body: RTL-aware ChatGPT Sidebar + Chat Column */}
+      <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="relative flex-1 min-h-0 flex overflow-hidden">
+        {showHistory && (
           <aside
-            dir={lang === 'ar' ? 'rtl' : 'ltr'}
-            className={`${
-              showHistory
-                ? isExpanded
-                  ? 'flex w-52 sm:w-64'
-                  : 'flex w-44 sm:w-48'
-                : 'hidden md:flex md:w-64'
-            } flex-col border-r shrink-0 overflow-hidden transition-all duration-200`}
+            className={
+              isExpanded
+                ? 'flex w-72 flex-col border-e shrink-0 overflow-hidden'
+                : 'absolute inset-y-0 start-0 z-20 flex w-64 max-w-[84%] flex-col border-e shadow-2xl overflow-hidden'
+            }
             style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-subtle)',
+              backgroundColor: '#141414',
+              borderColor: 'rgba(255,255,255,0.08)',
             }}
           >
-            <div className="p-2.5 border-b flex items-center justify-between gap-2" style={{ borderColor: 'var(--border-subtle)' }}>
-              <span className="text-[11px] font-extrabold" style={{ color: 'var(--brand-gold)' }}>
-                {lang === 'ar' ? 'سجل المحادثات (على جهازك)' : 'Local Chat History'}
-              </span>
+            <div className="p-3 border-b" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
               <button
                 type="button"
                 onClick={startNewChat}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-extrabold cursor-pointer hover:opacity-85"
-                style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
+                className="w-full h-10 px-3.5 rounded-xl border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] text-[13px] font-bold flex items-center justify-between cursor-pointer transition-colors"
+                style={{ color: 'var(--text-primary)' }}
               >
-                <Plus className="w-3 h-3" />
-                <span>{lang === 'ar' ? 'جديد' : 'New'}</span>
+                <span className="inline-flex items-center gap-2">
+                  <Plus className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
+                  <span>{lang === 'ar' ? 'محادثة جديدة' : 'New chat'}</span>
+                </span>
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto p-2 space-y-1">
+            <div className="flex-1 overflow-y-auto p-2.5 space-y-1">
               {threads.length === 0 ? (
-                <div className="text-[11px] p-2 text-center" style={{ color: 'var(--text-secondary)' }}>
+                <div className="text-xs p-4 text-center" style={{ color: 'var(--text-secondary)' }}>
                   {lang === 'ar' ? 'مفيش محادثات محفوظة لسه.' : 'No saved chats yet.'}
                 </div>
               ) : (
@@ -1118,28 +1317,28 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') selectThread(t);
                       }}
-                      className="group px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors hover:bg-white/[0.06]"
+                      className="group px-3 py-2.5 rounded-xl flex items-center justify-between gap-2.5 cursor-pointer transition-colors hover:bg-white/[0.06]"
                       style={{
-                        backgroundColor: active ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
-                        borderInlineStart: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
+                        backgroundColor: active ? 'rgba(255,255,255,0.09)' : 'transparent',
                       }}
                     >
-                      <div className="min-w-0 flex-1">
-                        <div className="text-[11px] font-bold truncate" style={{ color: active ? 'var(--brand-gold)' : 'var(--text-primary)' }}>
-                          {t.title}
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="text-[13px] font-semibold truncate flex items-center gap-1.5" style={{ color: active ? '#ffffff' : '#d4d4d8' }}>
+                          {t.matchAnalysis && <ImagePlus className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--brand-gold)' }} />}
+                          <span className="truncate">{t.title}</span>
                         </div>
-                        <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
-                          {t.messages.length} {lang === 'ar' ? 'رسائل' : 'msgs'}
+                        <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                          {t.messages.length} {lang === 'ar' ? 'رسائل' : 'messages'}
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={(e) => deleteThread(t.id, e)}
                         title={lang === 'ar' ? 'حذف' : 'Delete'}
-                        className="p-1 rounded opacity-60 hover:opacity-100 hover:bg-white/10 cursor-pointer shrink-0"
+                        className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-white/10 cursor-pointer shrink-0 transition-opacity"
                         style={{ color: 'var(--text-secondary)' }}
                       >
-                        <Trash2 className="w-3 h-3" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   );
@@ -1149,33 +1348,50 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           </aside>
         )}
 
+        {/* Chat Column: Messages + Composer strictly scoped away from History Sidebar */}
+        <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {/* Messages */}
         <div
           ref={scrollRef}
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
-          className="flex-1 min-w-0 overflow-y-auto overscroll-y-contain touch-pan-y p-3 space-y-3"
+          className="flex-1 min-w-0 overflow-y-auto overscroll-y-contain touch-pan-y px-3 sm:px-5 py-4"
           style={{ overscrollBehavior: 'contain' }}
         >
+        <div className={isExpanded ? 'max-w-3xl w-full mx-auto h-full flex flex-col gap-3.5' : 'h-full flex flex-col gap-2.5'}>
         {messages.length === 0 ? (
-          <div className="space-y-3 py-1">
-            <div
-              className="rounded-lg p-3 text-xs leading-relaxed"
-              style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
-            >
-              {lang === 'ar'
-                ? 'أهلاً يا بطل! أنا حورس، هنا عشان أذاكر معاك أي بطل، بيلد، آيتم، تريكة، أو خطة لعب. اسألني في أي حاجة!'
-                : 'Hey! I’m Horus, your mini esports study buddy. Ask me about any champion, build, item, trick, or matchup!'}
+          <div className={`flex flex-col items-center justify-center text-center my-auto ${isExpanded ? 'py-10 gap-5' : 'py-4 gap-3.5'}`}>
+            <div className="flex flex-col items-center gap-2">
+              <img
+                src={BRAND_MARK}
+                alt={lang === 'ar' ? 'سوبك' : 'Sobek'}
+                width={isExpanded ? 44 : 34}
+                height={isExpanded ? 44 : 34}
+                className={isExpanded ? 'w-11 h-11 object-contain' : 'w-[34px] h-[34px] object-contain'}
+              />
+              <h2 className={isExpanded ? 'text-lg sm:text-xl font-black' : 'text-sm font-black'} style={{ color: 'var(--text-primary)' }}>
+                {lang === 'ar' ? 'أهلاً، تحب نراجع إيه النهارده؟' : 'What should we review today?'}
+              </h2>
+              <p className={isExpanded ? 'text-xs max-w-md leading-relaxed' : 'text-[11px] leading-relaxed'} style={{ color: 'var(--text-secondary)' }}>
+                {lang === 'ar'
+                  ? 'اسألني في أي بطل أو بيلد أو كاونتر، أو اضغط أيقونة الصورة بالأسفل لتحليل ماتش كامل.'
+                  : 'Ask about any champion, build, or counter — or tap the image icon below to analyze a match.'}
+              </p>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className={isExpanded ? 'grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-xl' : 'flex flex-col gap-1.5 w-full'}>
               {QUICK_PROMPTS[game].map((qp, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => sendMessage(lang === 'ar' ? qp.ar : qp.en)}
-                  className="px-2.5 py-1.5 rounded-md text-[11px] font-semibold cursor-pointer transition-colors hover:bg-white/[0.08]"
+                  className={
+                    isExpanded
+                      ? 'px-3.5 py-2.5 rounded-lg border text-xs font-semibold text-start cursor-pointer transition-colors hover:bg-white/[0.05]'
+                      : 'px-3 py-2 rounded-lg border text-[11px] font-semibold text-start cursor-pointer transition-colors hover:bg-white/[0.05]'
+                  }
                   style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    color: 'var(--text-secondary)',
+                    backgroundColor: '#141414',
+                    borderColor: 'rgba(255,255,255,0.08)',
+                    color: 'var(--text-primary)',
                   }}
                 >
                   {lang === 'ar' ? qp.ar : qp.en}
@@ -1193,18 +1409,26 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             >
               <div
                 dir={msgDir}
-                className="max-w-[88%] rounded-lg px-3 py-2 text-xs leading-relaxed break-words"
+                className={
+                  m.role === 'user'
+                    ? isExpanded
+                      ? 'max-w-[78%] rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed break-words'
+                      : 'max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed break-words'
+                    : isExpanded
+                    ? 'max-w-[96%] py-1 text-[14px] leading-[1.8] break-words'
+                    : 'max-w-[94%] py-0.5 text-xs leading-relaxed break-words'
+                }
                 style={{
                   textAlign: msgDir === 'rtl' ? 'right' : 'left',
                   ...(m.role === 'user'
                     ? {
-                        backgroundColor: 'var(--brand-gold)',
-                        color: 'var(--on-brand)',
-                        fontWeight: 600,
+                        backgroundColor: '#262626',
+                        color: '#f5f5f5',
+                        fontWeight: 500,
                       }
                     : {
-                        backgroundColor: 'var(--bg-surface)',
-                        color: 'var(--text-primary)',
+                        backgroundColor: 'transparent',
+                        color: '#e5e5e5',
                       }),
                 }}
               >
@@ -1228,8 +1452,65 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                       }
                     )
                   : m.content}
+                {m.matchAnalysis && (
+                  <div
+                    className="mt-2.5 rounded-lg border p-2.5 space-y-2"
+                    style={{
+                      backgroundColor: 'rgba(217, 168, 78, 0.06)',
+                      borderColor: 'rgba(217, 168, 78, 0.25)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-black" style={{ color: 'var(--brand-gold)' }}>
+                        <ImagePlus className="w-3.5 h-3.5" />
+                        <span>
+                          {m.matchAnalysis.detectedGame || (lang === 'ar' ? 'تحليل ماتش' : 'Match Analysis')}
+                          {m.matchAnalysis.screenType ? ` • ${m.matchAnalysis.screenType}` : ''}
+                        </span>
+                      </span>
+                      {m.matchAnalysis.mvpPlayer && (
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/[0.06]" style={{ color: 'var(--text-primary)' }}>
+                          MVP: {m.matchAnalysis.mvpPlayer}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setViewingAnalysis(m.matchAnalysis || null);
+                        setViewingPreviewUrl(m.matchPreviewUrl || null);
+                        setAnalyzerKey((k) => k + 1);
+                        setPanelMode('analyze');
+                        if (!isExpanded) toggleExpanded();
+                      }}
+                      className="h-7 px-2.5 rounded-md text-[11px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90"
+                      style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      <span>{lang === 'ar' ? 'عرض التقرير كامل' : 'View full report'}</span>
+                    </button>
+                  </div>
+                )}
                 {m.role === 'assistant' && (
                   <div className="mt-1.5 flex items-center justify-end gap-1">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(m.content);
+                          setCopiedId(m.id);
+                          setTimeout(() => setCopiedId((prev) => (prev === m.id ? null : prev)), 1600);
+                        } catch {
+                          // ignore clipboard errors
+                        }
+                      }}
+                      aria-label={lang === 'ar' ? 'نسخ الإجابة' : 'Copy answer'}
+                      title={lang === 'ar' ? 'نسخ' : 'Copy'}
+                      className="p-1 rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
+                      style={{ color: copiedId === m.id ? '#34d399' : 'var(--text-secondary)' }}
+                    >
+                      {copiedId === m.id ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                    </button>
                     <button
                       type="button"
                       onClick={() => {
@@ -1264,11 +1545,11 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         {loading && (
           <div className="flex items-center gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
             <Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: 'var(--brand-gold)' }} />
-            <span>{lang === 'ar' ? 'حورس بيفكر ويجهزلك الرد...' : 'Horus is thinking...'}</span>
+            <span>{lang === 'ar' ? 'سوبك بيفكر ويجهزلك الرد...' : 'Sobek is thinking...'}</span>
           </div>
         )}
         </div>
-      </div>
+        </div>
 
       {/* Input */}
       {voiceError && (
@@ -1283,51 +1564,82 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         </div>
       )}
       <form
+        dir={lang === 'ar' ? 'rtl' : 'ltr'}
         onSubmit={(e) => {
           e.preventDefault();
           sendMessage();
         }}
-        className="p-2.5 border-t flex items-center gap-2 shrink-0"
-        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+        className={isExpanded ? 'px-3 sm:px-5 pb-4 pt-3 shrink-0' : 'px-2.5 pb-2.5 pt-2 shrink-0'}
+        style={{
+          background: isExpanded
+            ? 'linear-gradient(to top, #0d0d0d 72%, rgba(13,13,13,0))'
+            : 'var(--bg-base)',
+        }}
       >
+        <div
+          className={`${isExpanded ? 'max-w-3xl px-2.5 py-2' : 'px-2 py-1.5'} w-full mx-auto flex items-center gap-1.5 rounded-3xl border`}
+          style={{ backgroundColor: '#1f1f1f', borderColor: 'rgba(255,255,255,0.1)' }}
+        >
         <input
           type="text"
           dir={input.trim() ? detectTextDir(input) : lang === 'ar' ? 'rtl' : 'ltr'}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          aria-label={lang === 'ar' ? 'اسأل حورس' : 'Ask Horus'}
+          aria-label={lang === 'ar' ? 'اسأل سوبك' : 'Ask Sobek'}
           placeholder={
             recording
               ? lang === 'ar'
-                ? 'بيسمعك حورس... اضغط المايك للإيقاف'
+                ? 'بيسمعك سوبك... اضغط المايك للإيقاف'
                 : 'Listening... tap mic to stop'
               : transcribing
               ? lang === 'ar'
                 ? 'جاري تحويل الصوت...'
                 : 'Transcribing voice...'
               : lang === 'ar'
-              ? 'اسأل حورس...'
-              : 'Ask Horus...'
+              ? 'اسأل سوبك...'
+              : 'Ask Sobek...'
           }
-          className="flex-1 h-9 px-2.5 rounded-md text-xs outline-none"
+          className="flex-1 min-w-0 h-8 px-2.5 text-xs sm:text-sm outline-none bg-transparent"
           style={{
-            backgroundColor: 'var(--bg-base)',
             color: 'var(--text-primary)',
           }}
         />
+        <button
+          type="button"
+          onClick={() => {
+            setViewingAnalysis(null);
+            setViewingPreviewUrl(null);
+            setAnalyzerKey((k) => k + 1);
+            setPanelMode('analyze');
+            if (!isExpanded) toggleExpanded();
+          }}
+          aria-label={lang === 'ar' ? 'تحليل ماتش بالصورة' : 'Analyze match screenshot'}
+          title={
+            lang === 'ar'
+              ? isExpanded
+                ? 'تحليل ماتش بالصورة'
+                : 'فتح تحليل الصورة في الشات الكبير'
+              : isExpanded
+              ? 'Analyze match screenshot'
+              : 'Open image analyzer in full chat'
+          }
+          className="h-8 w-8 rounded-full font-bold text-xs inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors hover:bg-white/[0.1]"
+          style={{ color: 'var(--brand-gold)', backgroundColor: 'rgba(217, 168, 78, 0.1)' }}
+        >
+          <ImagePlus className="w-4 h-4" />
+        </button>
         <button
           type="button"
           onClick={toggleVoiceRecord}
           disabled={loading || transcribing}
           aria-label={recording ? (lang === 'ar' ? 'إيقاف التسجيل' : 'Stop recording') : (lang === 'ar' ? 'اسأل بالصوت' : 'Voice input')}
           title={recording ? (lang === 'ar' ? 'إيقاف وإرسال' : 'Stop & send') : (lang === 'ar' ? 'اسأل بالصوت' : 'Voice input')}
-          className={`h-9 px-2.5 rounded-md font-bold text-xs inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-45 ${
-            recording ? 'animate-pulse' : 'hover:bg-white/[0.08]'
+          className={`h-8 w-8 rounded-full font-bold text-xs inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors disabled:opacity-45 ${
+            recording ? 'animate-pulse' : 'hover:bg-white/[0.1]'
           }`}
           style={{
-            backgroundColor: recording ? 'rgba(239, 68, 68, 0.2)' : 'var(--bg-base)',
-            color: recording ? '#f87171' : 'var(--brand-gold)',
-            border: recording ? '1px solid rgba(239, 68, 68, 0.5)' : '1px solid var(--border-subtle)',
+            backgroundColor: recording ? 'rgba(239, 68, 68, 0.2)' : 'transparent',
+            color: recording ? '#f87171' : 'var(--text-secondary)',
           }}
         >
           {transcribing ? (
@@ -1335,19 +1647,29 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           ) : recording ? (
             <Square className="w-3.5 h-3.5" />
           ) : (
-            <Mic className="w-3.5 h-3.5" />
+            <Mic className="w-4 h-4" />
           )}
         </button>
         <button
           type="submit"
           disabled={loading || !input.trim()}
           aria-label={lang === 'ar' ? 'إرسال' : 'Send'}
-          className="h-9 px-3 rounded-md font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer disabled:opacity-45"
+          className="h-8 w-8 rounded-full font-extrabold text-xs inline-flex items-center justify-center shrink-0 cursor-pointer disabled:opacity-35 transition-opacity"
           style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
         >
           <Send className="w-3.5 h-3.5" />
         </button>
+      </div>
       </form>
+      <p className="px-3 pb-2 text-center text-[10px] opacity-60" style={{ color: 'var(--text-secondary)' }}>
+        {lang === 'ar'
+          ? 'الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي على أخطاء — راجع صفحة البطل للتفاصيل الدقيقة.'
+          : 'AI-generated answers may contain mistakes — verify details on the champion page.'}
+      </p>
+        </div>
+      </div>
+      </>
+      )}
     </div>
   );
 };

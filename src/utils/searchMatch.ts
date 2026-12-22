@@ -17,6 +17,8 @@ const normalize = (value: string): string =>
     .replace(/[ىئ]/g, 'ي')
     .replace(/ؤ/g, 'و')
     .replace(/ة/g, 'ه')
+    .replace(/ڤ/g, 'ف')
+    .replace(/غ/g, 'ج')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 

@@ -51,6 +51,10 @@ const GlossaryView = lazy(() =>
   import('./components/GlossaryView').then((m) => ({ default: m.GlossaryView }))
 );
 
+const TipsGuideView = lazy(() =>
+  import('./components/TipsGuideView').then((m) => ({ default: m.TipsGuideView }))
+);
+
 const PlayerView = lazy(() =>
   import('./components/PlayerView').then((m) => ({ default: m.PlayerView }))
 );
@@ -59,12 +63,6 @@ const CreatorsHubView = lazy(() =>
 );
 const ItemsEncyclopediaTab = lazy(() =>
   import('./components/ItemsEncyclopediaTab').then((m) => ({ default: m.ItemsEncyclopediaTab }))
-);
-const NewsResultsView = lazy(() =>
-  import('./components/NewsResultsView').then((m) => ({ default: m.NewsResultsView }))
-);
-const LeagueStandingsView = lazy(() =>
-  import('./components/LeagueStandingsView').then((m) => ({ default: m.LeagueStandingsView }))
 );
 const MatchDetailView = lazy(() =>
   import('./components/MatchDetailView').then((m) => ({ default: m.MatchDetailView }))
@@ -83,12 +81,11 @@ const VALID_SECTIONS: NavSection[] = [
   'leaks',
   'lore',
   'glossary',
+  'tips',
   'player',
   'esports',
   'teams',
   'matches',
-  'news',
-  'standings',
   'match-detail',
   'streamers',
   'search',
@@ -107,6 +104,8 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   if (head0 === 'matches') return 'matches';
   if (head0 === 'match') return 'match-detail';
   if (head0 === 'glossary' || head0 === 'terms') return 'glossary';
+  if (head0 === 'tips' || head0 === 'tricks') return 'tips';
+  if (head0 === 'sobek-ai' || head0 === 'horus-ai') return 'home';
   if (head0 === 'player') return 'player';
   // Old links called this page creators; it has always been the streamers page.
   if (head0 === 'creators') return 'streamers';
@@ -125,7 +124,7 @@ export function App() {
     // A path-based deep link whose first segment is not a section is a wrong
     // address: show the not-found view instead of pretending it is home.
     const seg = (window.location.pathname || '/').split('/').filter(Boolean)[0] || '';
-    const legacy = ['tools', 'terms', 'creators', 'player', 'matches', 'glossary'];
+    const legacy = ['tools', 'terms', 'creators', 'player', 'matches', 'glossary', 'tips', 'tricks', 'horus-ai'];
     if (seg && !VALID_SECTIONS.includes(seg as NavSection) && !legacy.includes(seg)) return 'not-found';
     return 'home';
   });
@@ -544,7 +543,7 @@ export function App() {
       runLiveStreamsSync,
       activeSection === 'streamers' ? 200 : 4500
     );
-    const streamInterval = window.setInterval(runLiveStreamsSync, 120000);
+    const streamInterval = window.setInterval(runLiveStreamsSync, 60000);
 
     return () => {
       active = false;
@@ -800,30 +799,31 @@ export function App() {
 
   useEffect(() => {
     const titles: Record<NavSection, { ar: string; en: string }> = {
-      home: { ar: 'HORUS GG | حورس GG — منصة الرياضات الإلكترونية', en: 'HORUS GG — Esports & Gaming Hub' },
-      'wild-rift': { ar: 'أبطال وايلد ريفت وبيلداتهم | HORUS GG', en: 'Wild Rift Champions & Builds | HORUS GG' },
-      'lol-pc': { ar: 'أبطال LoL PC وبيلداتهم | HORUS GG', en: 'League of Legends Champions & Builds | HORUS GG' },
-      items: { ar: 'موسوعة الأدوات | HORUS GG', en: 'Items Encyclopedia | HORUS GG' },
-      valorant: { ar: 'عملاء وأسلحة فالورانت | HORUS GG', en: 'VALORANT Agents & Weapons | HORUS GG' },
-      leaks: { ar: 'التسريبات والتحديثات القادمة | HORUS GG', en: 'Upcoming Leaks & Updates | HORUS GG' },
-      lore: { ar: 'رونتيرا: القصة والعوالم | HORUS GG', en: 'Runeterra: Story & Worlds | HORUS GG' },
-      glossary: { ar: 'المصطلحات | HORUS GG', en: 'Esports Glossary | HORUS GG' },
-      player: { ar: 'لاعب | HORUS GG', en: 'Player | HORUS GG' },
-      esports: { ar: 'البطولات | HORUS GG', en: 'Esports Tournaments | HORUS GG' },
-      teams: { ar: 'الفرق والمنظمات | HORUS GG', en: 'Esports Teams | HORUS GG' },
-      matches: { ar: 'مباريات اليوم والبث المباشر | HORUS GG', en: 'Today Matches & Live Streams | HORUS GG' },
-      news: { ar: 'أخبار ونتائج البطولات | HORUS GG', en: 'Esports News & Results | HORUS GG' },
-      standings: { ar: 'ترتيب الدوريات | HORUS GG', en: 'League Standings | HORUS GG' },
-      'match-detail': { ar: 'تفاصيل المباراة | HORUS GG', en: 'Match Details | HORUS GG' },
-      streamers: { ar: 'صناع المحتوى | HORUS GG', en: 'Content Creators | HORUS GG' },
-      search: { ar: searchQuery ? `نتائج البحث: ${searchQuery} | HORUS GG` : 'البحث الشامل | HORUS GG', en: searchQuery ? `Search: ${searchQuery} | HORUS GG` : 'Global Search | HORUS GG' },
-      about: { ar: 'عن الموقع | HORUS GG', en: 'About | HORUS GG' },
-      contact: { ar: 'تواصل معنا | HORUS GG', en: 'Contact Us | HORUS GG' },
-      privacy: { ar: 'سياسة الخصوصية | HORUS GG', en: 'Privacy Policy | HORUS GG' },
-      settings: { ar: 'الإعدادات والتحكم | HORUS GG', en: 'Settings & Control Panel | HORUS GG' },
-      'not-found': { ar: 'الصفحة غير موجودة (404) | HORUS GG', en: 'Page Not Found (404) | HORUS GG' },
+      home: { ar: 'SOBEK GG | سوبك GG — منصة الرياضات الإلكترونية', en: 'SOBEK GG — Esports & Gaming Hub' },
+      'wild-rift': { ar: 'أبطال وايلد ريفت وبيلداتهم | SOBEK GG', en: 'Wild Rift Champions & Builds | SOBEK GG' },
+      'lol-pc': { ar: 'أبطال LoL PC وبيلداتهم | SOBEK GG', en: 'League of Legends Champions & Builds | SOBEK GG' },
+      items: { ar: 'موسوعة الأدوات | SOBEK GG', en: 'Items Encyclopedia | SOBEK GG' },
+      valorant: { ar: 'عملاء وأسلحة فالورانت | SOBEK GG', en: 'VALORANT Agents & Weapons | SOBEK GG' },
+      leaks: { ar: 'التسريبات والتحديثات القادمة | SOBEK GG', en: 'Upcoming Leaks & Updates | SOBEK GG' },
+      lore: { ar: 'رونتيرا: القصة والعوالم | SOBEK GG', en: 'Runeterra: Story & Worlds | SOBEK GG' },
+      glossary: { ar: 'المصطلحات | SOBEK GG', en: 'Esports Glossary | SOBEK GG' },
+      tips: { ar: 'النصائح والتريكات | SOBEK GG', en: 'Tips & Tricks Guide | SOBEK GG' },
+      player: { ar: 'لاعب | SOBEK GG', en: 'Player | SOBEK GG' },
+      esports: { ar: 'البطولات | SOBEK GG', en: 'Esports Tournaments | SOBEK GG' },
+      teams: { ar: 'الفرق والمنظمات | SOBEK GG', en: 'Esports Teams | SOBEK GG' },
+      matches: { ar: 'مباريات اليوم والبث المباشر | SOBEK GG', en: 'Today Matches & Live Streams | SOBEK GG' },
+      'match-detail': { ar: 'تفاصيل المباراة | SOBEK GG', en: 'Match Details | SOBEK GG' },
+      streamers: { ar: 'صناع المحتوى | SOBEK GG', en: 'Content Creators | SOBEK GG' },
+      search: { ar: searchQuery ? `نتائج البحث: ${searchQuery} | SOBEK GG` : 'البحث الشامل | SOBEK GG', en: searchQuery ? `Search: ${searchQuery} | SOBEK GG` : 'Global Search | SOBEK GG' },
+      about: { ar: 'عن الموقع | SOBEK GG', en: 'About | SOBEK GG' },
+      contact: { ar: 'تواصل معنا | SOBEK GG', en: 'Contact Us | SOBEK GG' },
+      privacy: { ar: 'سياسة الخصوصية | SOBEK GG', en: 'Privacy Policy | SOBEK GG' },
+      settings: { ar: 'الإعدادات والتحكم | SOBEK GG', en: 'Settings & Control Panel | SOBEK GG' },
+      'not-found': { ar: 'الصفحة غير موجودة (404) | SOBEK GG', en: 'Page Not Found (404) | SOBEK GG' },
     };
-    const t = titles[activeSection] || titles.home;
+    const t = ['/sobek-ai', '/horus-ai'].includes(window.location.pathname.toLowerCase())
+      ? { ar: 'سوبك AI — كوتش الألعاب وتحليل الماتشات | SOBEK GG', en: 'Sobek AI — Coach & Match Analyzer | SOBEK GG' }
+      : (titles[activeSection] || titles.home);
     document.title = lang !== 'en' ? t.ar : t.en;
 
     // Per-route social and search metadata. One sentence per page, the real
@@ -832,16 +832,17 @@ export function App() {
       home: { dAr: 'منصة عربية للرياضات الإلكترونية: أدلة الأبطال والأدوات والبيلدات، وبطولات ومباريات لول ووايلد ريفت وفالورانت، وصنّاع المحتوى.', dEn: 'An Arabic esports hub: champion and item guides, builds, tournaments and matches for League of Legends, Wild Rift and VALORANT, plus creators.', img: '/hero/wild-rift-card.webp' },
       'wild-rift': { dAr: 'أبطال وايلد ريفت ببيلداتهم وأدواتهم وتعاويذهم، مع حيل ونصائح لكل بطل.', dEn: 'Wild Rift champions with their builds, items, runes and tricks.', img: '/hero/wild-rift-card.webp' },
       'lol-pc': { dAr: 'أبطال ليج أوف ليجيندز بالبيلدات والأدوات والمهارات، وقصصهم الكاملة.', dEn: 'League of Legends champions with builds, items, abilities and full lore.', img: '/champs/Ahri.webp' },
-      items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/varus-hero.webp' },
+      items: { dAr: 'موسوعة أدوات وايلد ريفت ولول بي سي: خصائص كل أداة ومكوناتها والأبطال اللي تناسبهم.', dEn: 'Item encyclopedia for Wild Rift and League of Legends: stats, components and the champions each item suits.', img: '/hero/renekton-hero.webp' },
       valorant: { dAr: 'عملاء فالورانت وأسلحتهم، مع دليل لكل عميل ورماياته.', dEn: 'VALORANT agents and weapons with a guide and lineups for every agent.', img: '/hero/zaahen-card.webp' },
       esports: { dAr: 'سجل البطولات العالمية والإقليمية مع الأبطال والنتائج الموثقة لكل نسخة.', dEn: 'Tournament history with documented champions and results for every edition.', img: '/lore/regions/noxus-hero.webp' },
-      teams: { dAr: 'دليل الفرق والمنظمات في لول ووايلد ريفت وفالورانت، مع التشكيلات والألقاب.', dEn: 'Teams and organisations across League, Wild Rift and VALORANT with rosters and titles.', img: '/hero/varus-hero.webp' },
+      teams: { dAr: 'دليل الفرق والمنظمات في لول ووايلد ريفت وفالورانت، مع التشكيلات والألقاب.', dEn: 'Teams and organisations across League, Wild Rift and VALORANT with rosters and titles.', img: '/hero/renekton-hero.webp' },
       matches: { dAr: 'مباريات اليوم المباشرة والقادمة والنتائج السابقة لكل لعبة.', dEn: 'Today live and upcoming matches plus past results for each game.', img: '/hero/wild-rift-card.webp' },
       streamers: { dAr: 'صنّاع المحتوى العرب في الألعاب الثلاث، ومين شغال لايف دلوقتي.', dEn: 'Arabic creators across the three games, and who is live right now.', img: '/hero/zaahen-card.webp' },
       lore: { dAr: 'عوالم رونتيرا: الخريطة الرسمية، وحكاية كل منطقة وأبطالها.', dEn: 'The world of Runeterra: the official map, each region story and its champions.', img: '/lore/regions/ionia-hero.webp' },
       glossary: { dAr: 'شرح مصطلحات الرياضات الإلكترونية بالعربي، من الميتا للبلاي أوف.', dEn: 'Esports terms explained in Arabic, from meta to playoffs.', img: '/hero/wild-rift-card.webp' },
+      tips: { dAr: 'دليل عملي لـ 34 نصيحة وتريكة في League of Legends: إعدادات، جانجل، ماكرو، تيم فايت، وأيتمز.', dEn: 'A practical guide of 34 League of Legends tips: settings, jungle, macro, teamfights, and items.', img: '/hero/wild-rift-card.webp' },
       leaks: { dAr: 'التسريبات والتحديثات القادمة لألعاب Riot، مع مصدر لكل خبر.', dEn: 'Upcoming Riot leaks and patch previews with a source for each.', img: '/champs/Ahri.webp' },
-      about: { dAr: 'مين إحنا، وليه HORUS GG اتعملت، وإيه اللي بنقدمه.', dEn: 'Who we are, why HORUS GG exists, and what it offers.', img: '/hero/wild-rift-card.webp' },
+      about: { dAr: 'مين إحنا، وليه SOBEK GG اتعملت، وإيه اللي بنقدمه.', dEn: 'Who we are, why SOBEK GG exists, and what it offers.', img: '/hero/wild-rift-card.webp' },
       contact: { dAr: 'تواصل معنا للاقتراحات أو الإبلاغ عن خطأ أو التعاون.', dEn: 'Reach us with a suggestion, a correction or a partnership.', img: '/hero/wild-rift-card.webp' },
       privacy: { dAr: 'سياسة الخصوصية: إيه البيانات اللي بنحفظها وإزاي بنستخدمها.', dEn: 'Privacy policy: what we store and how we use it.', img: '/hero/wild-rift-card.webp' },
       search: { dAr: 'البحث الشامل في الأبطال والأدوات والبطولات وصنّاع المحتوى.', dEn: 'Global search across champions, items, tournaments and creators.', img: '/hero/wild-rift-card.webp' },
@@ -865,7 +866,7 @@ export function App() {
     put('property', 'og:title', document.title);
     put('property', 'og:description', desc);
     put('property', 'og:image', abs(meta.img));
-    put('property', 'og:image:alt', lang === 'en' ? 'HORUS GG' : 'حورس GG');
+    put('property', 'og:image:alt', lang === 'en' ? 'SOBEK GG' : 'سوبك GG');
     put('property', 'og:type', 'website');
     put('property', 'og:url', window.location.href);
     put('property', 'og:locale', lang === 'en' ? 'en_US' : 'ar_AR');
@@ -1109,14 +1110,14 @@ export function App() {
               className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-extrabold"
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
-              {lang !== 'en' ? '← العودة للرئيسية' : '← Back to Home'}
+              {lang !== 'en' ? '→ العودة للرئيسية' : '← Back to Home'}
             </a>
             <div className="riot-panel p-6 sm:p-8 space-y-4">
               <h1 className="font-black">
                 {activeSection === 'about'
                   ? lang !== 'en'
-                    ? 'عن منصة HORUS GG'
-                    : 'About HORUS GG'
+                    ? 'عن منصة SOBEK GG'
+                    : 'About SOBEK GG'
                   : activeSection === 'contact'
                     ? lang !== 'en'
                       ? 'تواصل معنا'
@@ -1126,11 +1127,21 @@ export function App() {
                       : 'Privacy Policy'}
               </h1>
               {activeSection === 'about' && (
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en'
-                    ? 'HORUS GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والتجهيزات (البيلدات) والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
-                    : 'HORUS GG is a bilingual esports and gaming platform dedicated to League of Legends PC, Wild Rift, and VALORANT—providing champion builds, items, live tournaments, matches, and content creators.'}
-                </p>
+                <div className="space-y-4">
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {lang !== 'en'
+                      ? 'SOBEK GG منصة عربية متخصصة في ألعاب Riot Games (League of Legends PC و Wild Rift و VALORANT)، تقدم بيانات الأبطال والتجهيزات (البيلدات) والأدوات والبطولات ومباريات اليوم وصناع المحتوى مجاناً بالكامل.'
+                      : 'SOBEK GG is a bilingual esports and gaming platform dedicated to League of Legends PC, Wild Rift, and VALORANT—providing champion builds, items, live tournaments, matches, and content creators.'}
+                  </p>
+                  <div className="pt-3 border-t space-y-2 text-xs leading-relaxed" dir="ltr" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                    <p>
+                      SOBEK GG was created under Riot Games&apos; &ldquo;Legal Jibber Jabber&rdquo; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
+                    </p>
+                    <p>
+                      SOBEK GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+                    </p>
+                  </div>
+                </div>
               )}
               {activeSection === 'contact' && (
                 <div className="space-y-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -1150,20 +1161,61 @@ export function App() {
                 </div>
               )}
               {activeSection === 'privacy' && (
-                <div className="space-y-3 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                <div className="space-y-4 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   <p>
                     {lang !== 'en'
-                      ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (مثل اللغة، المظهر، والمفضلة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك، ولا نبيع أو نشارك بياناتك لأغراض إعلانية.'
-                      : 'HORUS GG stores your preferences locally in your browser (language, theme, and favorites). If you optionally sign in (with email or Google), we only use your name and email to sync your favorites and settings, and we never sell or share your data for advertising.'}
+                      ? 'يحترم موقع SOBEK GG (sobekgg.com) خصوصيتك. توضّح هذه الصفحة أنواع البيانات التي نجمعها أو نخزّنها، وكيف نستخدمها لحماية تجربتك.'
+                      : 'SOBEK GG (sobekgg.com) respects your privacy. This policy explains what information we collect or store and how we use it.'}
                   </p>
-                  <p>
-                    {lang !== 'en'
-                      ? 'HORUS GG منصة مستقلة غير تابعة لـ Riot Games أو GRID، وغير معتمدة أو مدعومة منهما.'
-                      : 'HORUS GG is an independent platform not affiliated with, endorsed, or sponsored by Riot Games or GRID.'}
-                  </p>
-                  <div className="space-y-2 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>{lang !== 'en' ? 'إخلاء المسؤولية' : 'Disclaimer'}</h3>
-                    <p>{lang !== 'en' ? 'أُنشئ HORUS GG وفق سياسة «Legal Jibber Jabber» الخاصة بـRiot Games باستخدام أصول تملكها Riot Games. Riot Games لا تؤيد هذا المشروع ولا ترعاه.' : 'The title of your Project was created under Riot Games\' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.'}</p>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '1. التخزين المحلي والحسابات' : '1. Local Storage & Accounts'}
+                    </h3>
+                    <p>
+                      {lang !== 'en'
+                        ? 'يحفظ الموقع تفضيلاتك محلياً في متصفحك (اللغة، المظهر، المفضلة، سجل الكوتش، والكلمات المحفوظة). وفي حال اختيارك تسجيل الدخول (بالبريد الإلكتروني أو عبر Google OAuth)، نستخدم فقط اسمك وبريدك الإلكتروني لمزامنة مفضلتك وإعداداتك.'
+                        : 'SOBEK GG stores preferences locally in your browser (language, theme, favorites, coach history, and saved vocabulary). If you choose to sign in (via email or Google OAuth), we only use your name and email address to sync your favorites and settings.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '2. الإعلانات وملفات تعريف الارتباط (Google AdSense)' : '2. Advertising & Cookies (Google AdSense)'}
+                    </h3>
+                    <p>
+                      {lang !== 'en'
+                        ? 'قد نستخدم خدمة Google AdSense لعرض إعلانات على الموقع. تستخدم Google وملفات تعريف الارتباط (بما في ذلك ملفات تعريف ارتباط الطرف الثالث) لعرض إعلانات بناءً على زياراتك السابقة لهذا الموقع أو مواقع أخرى. يمكنك تعطيل الإعلانات المخصّصة في أي وقت عبر إعدادات إعلانات Google (adssettings.google.com) أو حذف ملفات تعريف الارتباط من إعدادات متصفحك.'
+                        : 'We may use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. You may opt out of personalized advertising by visiting Google Ads Settings (adssettings.google.com) or by managing cookies in your browser settings.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '3. التحليلات وخدمات الطرف الثالث' : '3. Analytics & Third-Party Services'}
+                    </h3>
+                    <p>
+                      {lang !== 'en'
+                        ? 'نستخدم تحليلات Cloudflare Web Analytics لقياس أداء الموقع وزياراته بشكل مجمّع دون تتبع هويتك الشخصية. كما يعتمد الموقع على خدمات خارجية مثل Cloudflare وYouTube وTwitch وKick وPandaScore وRiot Games API لجلب البيانات العامة والأصول الرسمية.'
+                        : 'We use Cloudflare Web Analytics to measure aggregate site performance and traffic without personally identifying visitors. We also integrate with third-party services such as Cloudflare, YouTube, Twitch, Kick, PandaScore, and the Riot Games API to display public game data and media.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '4. حذف البيانات والتواصل' : '4. Data Deletion & Contact'}
+                    </h3>
+                    <p>
+                      {lang !== 'en'
+                        ? 'يمكنك مسح بيانات المتصفح المحلية في أي وقت، كما يمكنك طلب حذف بيانات حسابك أو الاستفسار عن سياسة الخصوصية عبر صفحة «تواصل معنا».'
+                        : 'You may clear local browser storage at any time, and you may request deletion of your account data or ask privacy-related questions via our Contact page.'}
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {lang !== 'en' ? '5. إخلاء المسؤولية (Riot Games)' : '5. Disclaimer (Riot Games)'}
+                    </h3>
+                    <p>
+                      {lang !== 'en'
+                        ? 'أُنشئ SOBEK GG وفق سياسة «Legal Jibber Jabber» الخاصة بـ Riot Games باستخدام أصول تملكها Riot Games. Riot Games لا تؤيد هذا المشروع ولا ترعاه. SOBEK GG منصة مستقلة غير تابعة لـ Riot Games أو GRID.'
+                        : 'SOBEK GG was created under Riot Games\' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project. SOBEK GG is an independent platform not affiliated with Riot Games or GRID.'}
+                    </p>
                   </div>
                 </div>
               )}
@@ -1297,11 +1349,10 @@ export function App() {
         )}
 
         {activeSection === 'glossary' && <GlossaryView lang={lang} />}
+        {activeSection === 'tips' && <TipsGuideView lang={lang} />}
 
         {activeSection === 'player' && <PlayerView lang={lang} />}
 
-        {activeSection === 'news' && <NewsResultsView lang={lang} />}
-        {activeSection === 'standings' && <LeagueStandingsView lang={lang} />}
         {activeSection === 'match-detail' && <MatchDetailView lang={lang} />}
 
         {(activeSection === 'esports' || activeSection === 'matches' || activeSection === 'teams') && (
@@ -1415,80 +1466,37 @@ export function App() {
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-base)' }}
       >
         <div
-          className="page-wrap py-10 space-y-6 text-xs"
+          className="page-wrap py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] lg:pe-20"
           style={{ color: 'var(--text-secondary)' }}
         >
-          <div className="site-footer__columns grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 justify-start">
-                <img src={BRAND_MARK} alt="HORUS GG" width={24} height={24} draggable={false} className="w-6 h-6 shrink-0 object-contain select-none" />
-                <div dir="ltr" className="font-display font-black text-base tracking-wider leading-none" style={{ color: 'var(--text-primary)' }}>
-                  HORUS <span className="text-[var(--amber-text)]">GG</span>
-                </div>
-              </div>
-              <p className="leading-relaxed">
-                {lang === 'ar'
-                  ? 'منصة الرياضات الإلكترونية: الأبطال، التجهيزات، الأدوات، البطولات، وصنّاع المحتوى.'
-                  : 'Esports & Gaming Platform: Champions, Builds, Items, Tournaments & Content Creators.'}
-              </p>
-            </div>
-            <div className="space-y-2.5">
-              <div className="font-extrabold text-xs uppercase tracking-wider" style={{ color: 'var(--brand-gold)' }}>
-                {lang !== 'en' ? 'الأقسام الرئيسية' : 'Quick Links'}
-              </div>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/wild-rift/all" onClick={(e) => { e.preventDefault(); handleSelectSection('wild-rift'); }} className="hover:text-[#0284c7] transition-colors">
-                  {lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift'}
-                </a>
-                <a href="/lol-pc/all" onClick={(e) => { e.preventDefault(); handleSelectSection('lol-pc'); }} className="hover:text-[#cdae6e] transition-colors">
-                  {lang !== 'en' ? 'لول بي سي' : 'LoL PC'}
-                </a>
-                <a href="/items/wild-rift" onClick={(e) => { e.preventDefault(); handleSelectSection('items'); }} className="hover:text-[var(--amber-text)] transition-colors">
-                  {lang !== 'en' ? 'الأدوات' : 'Items'}
-                </a>
-                <a href="/valorant" onClick={(e) => { e.preventDefault(); handleSelectSection('valorant'); }} className="hover:text-[#ff4655] transition-colors">
-                  {lang !== 'en' ? 'فالورانت' : 'VALORANT'}
-                </a>
-                <a href="/esports/tournaments/all" onClick={(e) => { e.preventDefault(); handleSelectSection('esports'); }} className="hover:text-[var(--amber-text)] transition-colors">
-                  {lang !== 'en' ? 'البطولات' : 'Tournaments'}
-                </a>
-                <a href="/streamers/all" onClick={(e) => { e.preventDefault(); handleSelectSection('streamers'); }} className="hover:text-[var(--amber-text)] transition-colors">
-                  {lang !== 'en' ? 'صناع المحتوى' : 'Creators'}
-                </a>
-              </div>
-            </div>
-            <div className="space-y-2.5">
-              <div className="font-extrabold text-xs uppercase tracking-wider" style={{ color: 'var(--brand-gold)' }}>
-                {lang !== 'en' ? 'عن المنصة والتواصل' : 'Platform & Legal'}
-              </div>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors">
-                  {lang !== 'en' ? 'عن الموقع' : 'About'}
-                </a>
-                <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors">
-                  {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
-                </a>
-                <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
-                  {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy Policy'}
-                </a>
-                <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
-                  WhatsApp
-                </a>
-              </div>
-            </div>
+          <div className="flex items-center gap-2 font-semibold">
+            <img src={BRAND_MARK} alt="SOBEK GG" width={18} height={18} draggable={false} className="w-[18px] h-[18px] shrink-0 object-contain select-none" />
+            <span dir="ltr" className="font-display font-black text-xs tracking-wider" style={{ color: 'var(--text-primary)' }}>
+              SOBEK <span className="text-[var(--amber-text)]">GG</span>
+            </span>
+            <span className="opacity-50">© 2026</span>
           </div>
-          <div className="pt-5 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
-            <div className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
-              HORUS GG © 2026 — {lang !== 'en' ? 'منصة الرياضات الإلكترونية العربية' : 'Arabic Esports & Gaming Hub'}
-            </div>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('horus-open-support'))}
-              className="px-4 py-2 min-h-[38px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-extrabold cursor-pointer transition-colors"
-            >
-              {lang !== 'en' ? 'ادعم المنصة' : 'Support HORUS GG'}
-            </button>
-          </div>
+          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <a href="/about" onClick={(e) => { e.preventDefault(); handleSelectSection('about'); }} className="hover:text-[var(--amber-text)] transition-colors">
+              {lang !== 'en' ? 'عن الموقع' : 'About'}
+            </a>
+            <a href="/contact" onClick={(e) => { e.preventDefault(); handleSelectSection('contact'); }} className="hover:text-[var(--amber-text)] transition-colors">
+              {lang !== 'en' ? 'تواصل معنا' : 'Contact'}
+            </a>
+            <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
+              {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy'}
+            </a>
+            <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
+              WhatsApp
+            </a>
+          </nav>
+        </div>
+        <div
+          className="page-wrap pb-3 text-center text-[10px] leading-relaxed opacity-70 lg:pe-20 max-w-4xl mx-auto"
+          style={{ color: 'var(--text-secondary)' }}
+          dir="ltr"
+        >
+          SOBEK GG isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
         </div>
       </footer>
     </AppShell>

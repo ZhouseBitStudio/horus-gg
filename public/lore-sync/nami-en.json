@@ -1,0 +1,857 @@
+{
+  "champion": "Nami",
+  "language": "english",
+  "duration": 595.39,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.39,
+      "text": "Deep beneath the sea lies a village the sun never reaches."
+    },
+    {
+      "start": 4.79,
+      "end": 8.61,
+      "text": "Its people live under the protection of a single light."
+    },
+    {
+      "start": 9.01,
+      "end": 13.65,
+      "text": "One glowing stone stands between them and a hungry darkness."
+    },
+    {
+      "start": 14.05,
+      "end": 17.3,
+      "text": "But what happens when that light begins to weaken?"
+    },
+    {
+      "start": 17.7,
+      "end": 21.84,
+      "text": "Once every hundred years, a dreaded moment draws near."
+    },
+    {
+      "start": 22.24,
+      "end": 25.33,
+      "text": "A moment when someone must descend alone."
+    },
+    {
+      "start": 25.73,
+      "end": 30.23,
+      "text": "And young Nami watched the stone, wondering what the sea had planned for her."
+    },
+    {
+      "start": 30.63,
+      "end": 35.47,
+      "text": "Far beneath the waves, west of Mount Targon, live the Marai."
+    },
+    {
+      "start": 35.87,
+      "end": 38.29,
+      "text": "They are vastaya of the sea."
+    },
+    {
+      "start": 38.69,
+      "end": 43.24,
+      "text": "And they built their home in a place no sane creature would choose."
+    },
+    {
+      "start": 43.64,
+      "end": 47.11,
+      "text": "Near their village, deep below, there is a rift."
+    },
+    {
+      "start": 47.51,
+      "end": 50.9,
+      "text": "From that crack crawls a hungry darkness."
+    },
+    {
+      "start": 51.3,
+      "end": 54.51,
+      "text": "Creatures come out of it that want to end all life."
+    },
+    {
+      "start": 54.91,
+      "end": 57.89,
+      "text": "The Marai could not fight that darkness forever."
+    },
+    {
+      "start": 58.29,
+      "end": 61.25,
+      "text": "So they depended on a gift from the heavens."
+    },
+    {
+      "start": 61.65,
+      "end": 64.82,
+      "text": "In the center of their village stood a moonstone."
+    },
+    {
+      "start": 65.22,
+      "end": 67.79,
+      "text": "It shone with celestial magic."
+    },
+    {
+      "start": 68.19,
+      "end": 71.98,
+      "text": "Its strange light held the creatures of the abyss back."
+    },
+    {
+      "start": 72.38,
+      "end": 74.76,
+      "text": "But nothing burns forever."
+    },
+    {
+      "start": 75.16,
+      "end": 79.33,
+      "text": "About once every hundred years, the moonstone begins to fade."
+    },
+    {
+      "start": 79.73,
+      "end": 83.67,
+      "text": "And when it fades, someone has to pay the price of renewing it."
+    },
+    {
+      "start": 84.07,
+      "end": 86.94,
+      "text": "That someone is called the Tidecaller."
+    },
+    {
+      "start": 87.34,
+      "end": 91.22,
+      "text": "The Tidecaller must dive alone into the icy rift."
+    },
+    {
+      "start": 91.62,
+      "end": 94.21,
+      "text": "Down where the light dies."
+    },
+    {
+      "start": 94.61,
+      "end": 96.85,
+      "text": "Down where the monsters wait."
+    },
+    {
+      "start": 97.25,
+      "end": 101.82,
+      "text": "There, the Tidecaller must find an abyssal pearl and bring it back alive."
+    },
+    {
+      "start": 102.22,
+      "end": 105.16,
+      "text": "Then the Tidecaller rises to the shore."
+    },
+    {
+      "start": 105.56,
+      "end": 109.38,
+      "text": "A wanderer from Mount Targon is supposed to meet them there."
+    },
+    {
+      "start": 109.78,
+      "end": 112.84,
+      "text": "Darkness held back for another hundred years."
+    },
+    {
+      "start": 113.24,
+      "end": 118.38,
+      "text": "Long ago, the Marai sent groups of their strongest warriors into the rift."
+    },
+    {
+      "start": 118.78,
+      "end": 121.33,
+      "text": "That only made things worse."
+    },
+    {
+      "start": 121.73,
+      "end": 125.59,
+      "text": "The more of them entered, the stronger the monsters became."
+    },
+    {
+      "start": 125.99,
+      "end": 129.8,
+      "text": "It was as if the darkness fed on their energy."
+    },
+    {
+      "start": 130.2,
+      "end": 135.11,
+      "text": "One brave soul, carrying a legendary staff that can command the tides."
+    },
+    {
+      "start": 135.51,
+      "end": 137.36,
+      "text": "That was the ritual."
+    },
+    {
+      "start": 137.76,
+      "end": 141.74,
+      "text": "One life risked, so that everyone else could live."
+    },
+    {
+      "start": 142.14,
+      "end": 144.28,
+      "text": "Nami grew up hearing this story."
+    },
+    {
+      "start": 144.68,
+      "end": 147.81,
+      "text": "And from childhood, she wanted to be that one."
+    },
+    {
+      "start": 148.21,
+      "end": 152.12,
+      "text": "Nami was young, impulsive, and fiercely stubborn."
+    },
+    {
+      "start": 152.52,
+      "end": 154.28,
+      "text": "She was a strong fighter."
+    },
+    {
+      "start": 154.68,
+      "end": 158.87,
+      "text": "When she believed something was right, she would not bend."
+    },
+    {
+      "start": 159.27,
+      "end": 162.21,
+      "text": "Then, during her adolescence, it happened."
+    },
+    {
+      "start": 162.61,
+      "end": 167.28,
+      "text": "For the first time in a century, the moonstone began to dim."
+    },
+    {
+      "start": 167.68,
+      "end": 170.55,
+      "text": "The trial of the Tidecaller began."
+    },
+    {
+      "start": 170.95,
+      "end": 173.82,
+      "text": "Nami stepped forward, ready to prove herself."
+    },
+    {
+      "start": 174.22,
+      "end": 176.85,
+      "text": "And the elders said no."
+    },
+    {
+      "start": 177.25,
+      "end": 180.33,
+      "text": "They looked at her fire and saw danger."
+    },
+    {
+      "start": 180.73,
+      "end": 183.59,
+      "text": "So they chose Rasho instead."
+    },
+    {
+      "start": 183.99,
+      "end": 186.84,
+      "text": "Rasho was everything Nami was not."
+    },
+    {
+      "start": 187.24,
+      "end": 189.7,
+      "text": "He took the staff of the Tidecaller."
+    },
+    {
+      "start": 190.1,
+      "end": 192.59,
+      "text": "And he dove into the abyss."
+    },
+    {
+      "start": 192.99,
+      "end": 194.42,
+      "text": "One week passed."
+    },
+    {
+      "start": 194.82,
+      "end": 196.13,
+      "text": "Then another."
+    },
+    {
+      "start": 196.53,
+      "end": 198.53,
+      "text": "Then an entire month."
+    },
+    {
+      "start": 198.93,
+      "end": 203.33,
+      "text": "In all their history, no Tidecaller had ever failed to return."
+    },
+    {
+      "start": 203.73,
+      "end": 207.54,
+      "text": "Now the moonstone was growing weaker every day."
+    },
+    {
+      "start": 207.94,
+      "end": 209.83,
+      "text": "And the elders argued."
+    },
+    {
+      "start": 210.23,
+      "end": 214.64,
+      "text": "They waited, and they debated, while the light faded above them."
+    },
+    {
+      "start": 215.04,
+      "end": 218.83,
+      "text": "Nami watched this, and she could not stand it."
+    },
+    {
+      "start": 219.23,
+      "end": 221.17,
+      "text": "Someone had to go down there."
+    },
+    {
+      "start": 221.57,
+      "end": 224.52,
+      "text": "Someone had to finish what Rasho started."
+    },
+    {
+      "start": 224.92,
+      "end": 229.34,
+      "text": "Or the darkness would come up, and there would be no village left to argue in."
+    },
+    {
+      "start": 229.74,
+      "end": 232.03,
+      "text": "So she made her decision."
+    },
+    {
+      "start": 232.43,
+      "end": 235.2,
+      "text": "If no one else would go, it might as well be her."
+    },
+    {
+      "start": 235.6,
+      "end": 237.82,
+      "text": "She took her mother's bathystaff."
+    },
+    {
+      "start": 238.22,
+      "end": 241.06,
+      "text": "She plunged straight into the black."
+    },
+    {
+      "start": 241.46,
+      "end": 243.7,
+      "text": "The truth about Rasho."
+    },
+    {
+      "start": 244.1,
+      "end": 246.56,
+      "text": "He had not simply vanished."
+    },
+    {
+      "start": 246.96,
+      "end": 249.54,
+      "text": "The abyss had broken him."
+    },
+    {
+      "start": 249.94,
+      "end": 255.7,
+      "text": "The horrors of the rift had twisted and consumed the careful warrior the elders trusted."
+    },
+    {
+      "start": 256.1,
+      "end": 259.04,
+      "text": "Nami faced the thing that destroyed him."
+    },
+    {
+      "start": 259.44,
+      "end": 263.79,
+      "text": "She faced the hunger that had waited a hundred years for a visitor."
+    },
+    {
+      "start": 264.19,
+      "end": 267.07,
+      "text": "And somehow, she survived it."
+    },
+    {
+      "start": 267.47,
+      "end": 269.14,
+      "text": "Then Nami returned."
+    },
+    {
+      "start": 269.54,
+      "end": 272.09,
+      "text": "She carried the abyssal pearl."
+    },
+    {
+      "start": 272.49,
+      "end": 275.43,
+      "text": "She carried the fallen Tidecaller's staff."
+    },
+    {
+      "start": 275.83,
+      "end": 278.37,
+      "text": "And she carried something else."
+    },
+    {
+      "start": 278.77,
+      "end": 281.12,
+      "text": "A quiet horror in her eyes."
+    },
+    {
+      "start": 281.52,
+      "end": 286.89,
+      "text": "The look of someone who has seen what lives in the dark, and knows it is still there."
+    },
+    {
+      "start": 287.29,
+      "end": 289.85,
+      "text": "The elders were furious with her."
+    },
+    {
+      "start": 290.25,
+      "end": 293.48,
+      "text": "But they could not deny what she had done."
+    },
+    {
+      "start": 293.88,
+      "end": 297.85,
+      "text": "So they named her Tidecaller, officially, at last."
+    },
+    {
+      "start": 298.25,
+      "end": 302.04,
+      "text": "The girl they rejected had become the only hope they had."
+    },
+    {
+      "start": 302.44,
+      "end": 304.8,
+      "text": "Now only one step remained."
+    },
+    {
+      "start": 305.2,
+      "end": 307.42,
+      "text": "Nami rose to the surface."
+    },
+    {
+      "start": 307.82,
+      "end": 310.63,
+      "text": "She rode the tide toward the shore of Targon."
+    },
+    {
+      "start": 311.03,
+      "end": 314.05,
+      "text": "There, the stonebearer was supposed to be waiting."
+    },
+    {
+      "start": 314.45,
+      "end": 316.72,
+      "text": "But the shore was empty."
+    },
+    {
+      "start": 317.12,
+      "end": 320.04,
+      "text": "Only an elderly woman standing on the beach."
+    },
+    {
+      "start": 320.44,
+      "end": 324.95,
+      "text": "Her grandparents had witnessed the last exchange, a century before."
+    },
+    {
+      "start": 325.35,
+      "end": 328.63,
+      "text": "And she brought Nami the worst news imaginable."
+    },
+    {
+      "start": 329.03,
+      "end": 331.55,
+      "text": "There was no moonstone to trade."
+    },
+    {
+      "start": 331.95,
+      "end": 335.0,
+      "text": "Only one being could create such a stone."
+    },
+    {
+      "start": 335.4,
+      "end": 337.24,
+      "text": "The Aspect of the Moon."
+    },
+    {
+      "start": 337.64,
+      "end": 339.44,
+      "text": "Her name was Diana."
+    },
+    {
+      "start": 339.84,
+      "end": 342.59,
+      "text": "And Diana had fled Mount Targon."
+    },
+    {
+      "start": 342.99,
+      "end": 349.98,
+      "text": "The ritual was broken, not by her, but by a world that had changed while the Marai slept beneath the sea."
+    },
+    {
+      "start": 350.38,
+      "end": 351.88,
+      "text": "She refused."
+    },
+    {
+      "start": 352.28,
+      "end": 355.74,
+      "text": "She vowed to find the Aspect of the Moon herself."
+    },
+    {
+      "start": 356.14,
+      "end": 358.87,
+      "text": "The lives of her people depended on it."
+    },
+    {
+      "start": 359.27,
+      "end": 364.54,
+      "text": "So she used her staff to summon a pool of moving water beneath her fins."
+    },
+    {
+      "start": 364.94,
+      "end": 368.24,
+      "text": "And she did something no Marai had ever done."
+    },
+    {
+      "start": 368.64,
+      "end": 370.48,
+      "text": "She left the ocean."
+    },
+    {
+      "start": 370.88,
+      "end": 373.45,
+      "text": "She swam onto dry land."
+    },
+    {
+      "start": 373.85,
+      "end": 376.96,
+      "text": "She entered a human village at the foot of Mount Targon."
+    },
+    {
+      "start": 377.36,
+      "end": 382.13,
+      "text": "A woman with crimson eyes, swimming through the air on water she commanded."
+    },
+    {
+      "start": 382.53,
+      "end": 385.04,
+      "text": "Nami greeted them kindly."
+    },
+    {
+      "start": 385.44,
+      "end": 389.16,
+      "text": "She asked where she could find the Aspect of the Moon."
+    },
+    {
+      "start": 389.56,
+      "end": 397.28,
+      "text": "She warned them that without what the Aspect carried, a hungry darkness would devour her people, and perhaps the whole world."
+    },
+    {
+      "start": 397.68,
+      "end": 401.57,
+      "text": "Then their elder stepped forward, dressed in golden robes."
+    },
+    {
+      "start": 401.97,
+      "end": 405.76,
+      "text": "He asked if the moon was her friend or her foe."
+    },
+    {
+      "start": 406.16,
+      "end": 408.42,
+      "text": "Nami answered honestly."
+    },
+    {
+      "start": 408.82,
+      "end": 409.38,
+      "text": "Friend."
+    },
+    {
+      "start": 409.78,
+      "end": 412.49,
+      "text": "And the elder screamed one word."
+    },
+    {
+      "start": 412.89,
+      "end": 413.57,
+      "text": "Heretic."
+    },
+    {
+      "start": 413.97,
+      "end": 415.59,
+      "text": "Spears were raised."
+    },
+    {
+      "start": 415.99,
+      "end": 418.45,
+      "text": "The tips were set on fire."
+    },
+    {
+      "start": 418.85,
+      "end": 421.68,
+      "text": "Nami had never seen fire before."
+    },
+    {
+      "start": 422.08,
+      "end": 426.34,
+      "text": "To her, they looked like small, dancing spirits of light."
+    },
+    {
+      "start": 426.74,
+      "end": 429.72,
+      "text": "The elder ordered her to leave at once."
+    },
+    {
+      "start": 430.12,
+      "end": 431.77,
+      "text": "Nami refused."
+    },
+    {
+      "start": 432.17,
+      "end": 435.28,
+      "text": "She had looked into the mouth of darkness itself."
+    },
+    {
+      "start": 435.68,
+      "end": 438.39,
+      "text": "Their spears could not compare to that."
+    },
+    {
+      "start": 438.79,
+      "end": 441.79,
+      "text": "And she would not leave while her people were in danger."
+    },
+    {
+      "start": 442.19,
+      "end": 446.4,
+      "text": "She stepped forward and planted her staff in the ground."
+    },
+    {
+      "start": 446.8,
+      "end": 449.22,
+      "text": "One young man stumbled backward."
+    },
+    {
+      "start": 449.62,
+      "end": 453.49,
+      "text": "His burning spear fell beneath a cart of dry grass."
+    },
+    {
+      "start": 453.89,
+      "end": 456.76,
+      "text": "In moments, the cart was ablaze."
+    },
+    {
+      "start": 457.16,
+      "end": 460.01,
+      "text": "The fire leapt to the thatched roofs."
+    },
+    {
+      "start": 460.41,
+      "end": 462.96,
+      "text": "Soon the whole village was burning."
+    },
+    {
+      "start": 463.36,
+      "end": 466.12,
+      "text": "The people ran with buckets of water."
+    },
+    {
+      "start": 466.52,
+      "end": 468.91,
+      "text": "But Nami could help with water."
+    },
+    {
+      "start": 469.31,
+      "end": 472.43,
+      "text": "She raised her staff and called to the sea."
+    },
+    {
+      "start": 472.83,
+      "end": 474.41,
+      "text": "The ocean answered."
+    },
+    {
+      "start": 474.81,
+      "end": 477.9,
+      "text": "A wall of water rose above the village."
+    },
+    {
+      "start": 478.3,
+      "end": 482.91,
+      "text": "Instead, the wave twisted through the air like a great serpent."
+    },
+    {
+      "start": 483.31,
+      "end": 485.13,
+      "text": "It hunted every flame."
+    },
+    {
+      "start": 485.53,
+      "end": 489.81,
+      "text": "It coiled around the fire and squeezed until the light died."
+    },
+    {
+      "start": 490.21,
+      "end": 493.1,
+      "text": "The elder looked at her with new eyes."
+    },
+    {
+      "start": 493.5,
+      "end": 496.02,
+      "text": "And he gave her the answer she came for."
+    },
+    {
+      "start": 496.42,
+      "end": 497.0,
+      "text": "Ionia."
+    },
+    {
+      "start": 497.4,
+      "end": 501.23,
+      "text": "Look for the Aspect of the Moon there, across the sea."
+    },
+    {
+      "start": 501.63,
+      "end": 505.39,
+      "text": "The moon and the tide are like brother and sister."
+    },
+    {
+      "start": 505.79,
+      "end": 508.73,
+      "text": "Where the moon goes, the tide follows."
+    },
+    {
+      "start": 509.13,
+      "end": 513.89,
+      "text": "Before she left, the elder told her the name of those dancing lights."
+    },
+    {
+      "start": 514.29,
+      "end": 514.65,
+      "text": "Fire."
+    },
+    {
+      "start": 515.05,
+      "end": 516.27,
+      "text": "Nami smiled."
+    },
+    {
+      "start": 516.67,
+      "end": 517.85,
+      "text": "Fire, she said."
+    },
+    {
+      "start": 518.25,
+      "end": 519.7,
+      "text": "I like it."
+    },
+    {
+      "start": 520.1,
+      "end": 525.78,
+      "text": "And with that, she returned to the ocean, heading for a continent she had never seen."
+    },
+    {
+      "start": 526.18,
+      "end": 528.71,
+      "text": "That is where Nami stands now."
+    },
+    {
+      "start": 529.11,
+      "end": 530.34,
+      "text": "Still searching."
+    },
+    {
+      "start": 530.74,
+      "end": 533.46,
+      "text": "Still racing against a fading light."
+    },
+    {
+      "start": 533.86,
+      "end": 537.81,
+      "text": "Beneath the sea, the people she loves are waiting for her."
+    },
+    {
+      "start": 538.21,
+      "end": 542.81,
+      "text": "Among them are Tama and Loto, the two closest to her heart."
+    },
+    {
+      "start": 543.21,
+      "end": 545.37,
+      "text": "They do their part at home."
+    },
+    {
+      "start": 545.77,
+      "end": 547.41,
+      "text": "They believe in her."
+    },
+    {
+      "start": 547.81,
+      "end": 551.91,
+      "text": "And they know the burden she carries should never have been hers alone."
+    },
+    {
+      "start": 552.31,
+      "end": 554.47,
+      "text": "But Nami carries it anyway."
+    },
+    {
+      "start": 554.87,
+      "end": 559.52,
+      "text": "She is the first of her kind to walk, or swim, upon the land."
+    },
+    {
+      "start": 559.92,
+      "end": 562.53,
+      "text": "Every village is strange to her."
+    },
+    {
+      "start": 562.93,
+      "end": 564.67,
+      "text": "Every custom is new."
+    },
+    {
+      "start": 565.07,
+      "end": 572.58,
+      "text": "And somewhere ahead of her is Diana, the missing Aspect, the only one who can make the stone that saves the Marai."
+    },
+    {
+      "start": 572.98,
+      "end": 575.53,
+      "text": "The moonstone keeps dimming."
+    },
+    {
+      "start": 575.93,
+      "end": 577.97,
+      "text": "The darkness keeps waiting."
+    },
+    {
+      "start": 578.37,
+      "end": 581.19,
+      "text": "But remember who is coming for that stone."
+    },
+    {
+      "start": 581.59,
+      "end": 584.54,
+      "text": "Not the careful warrior the elders chose."
+    },
+    {
+      "start": 584.94,
+      "end": 590.14,
+      "text": "The stubborn girl who dove into the abyss when everyone else was still arguing."
+    },
+    {
+      "start": 590.54,
+      "end": 593.02,
+      "text": "The tide does not ask permission."
+    },
+    {
+      "start": 593.42,
+      "end": 595.39,
+      "text": "And neither does Nami."
+    }
+  ]
+}

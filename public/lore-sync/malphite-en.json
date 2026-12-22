@@ -1,0 +1,892 @@
+{
+  "champion": "Malphite",
+  "language": "english",
+  "duration": 652.35,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.43,
+      "text": "Imagine walking beside a mountain, and suddenly the mountain opens its eyes."
+    },
+    {
+      "start": 5.83,
+      "end": 10.61,
+      "text": "It is not a creature hiding behind the rock; the rock itself is moving."
+    },
+    {
+      "start": 11.01,
+      "end": 15.32,
+      "text": "Each step shakes the ground, and its voice is deeper than thunder."
+    },
+    {
+      "start": 15.72,
+      "end": 20.91,
+      "text": "Its name is Malphite, but that name does not explain what it truly is."
+    },
+    {
+      "start": 21.31,
+      "end": 24.99,
+      "text": "Where did a being made of living stone come from?"
+    },
+    {
+      "start": 25.39,
+      "end": 30.9,
+      "text": "Is he a guardian, a weapon, or a memory from an age older than kingdoms?"
+    },
+    {
+      "start": 31.3,
+      "end": 36.26,
+      "text": "And why does he stand so still, as if listening to something beneath his feet?"
+    },
+    {
+      "start": 36.66,
+      "end": 41.24,
+      "text": "To uncover that mystery, we must travel back thousands of years."
+    },
+    {
+      "start": 41.64,
+      "end": 46.91,
+      "text": "We must return to the empire of Shurima, before Malphite existed at all."
+    },
+    {
+      "start": 47.31,
+      "end": 51.94,
+      "text": "For more than two thousand years, Shurima ruled the known world."
+    },
+    {
+      "start": 52.34,
+      "end": 54.3,
+      "text": "No enemy could threaten it."
+    },
+    {
+      "start": 54.7,
+      "end": 57.98,
+      "text": "Its Ascended warriors were like living legends."
+    },
+    {
+      "start": 58.38,
+      "end": 62.2,
+      "text": "It seemed that nothing could ever bring Shurima down."
+    },
+    {
+      "start": 62.6,
+      "end": 64.82,
+      "text": "Then Icathia fell."
+    },
+    {
+      "start": 65.22,
+      "end": 69.24,
+      "text": "Icathia was a land that rebelled against Shurima."
+    },
+    {
+      "start": 69.64,
+      "end": 74.44,
+      "text": "In desperation, its people opened a door that should never have been opened."
+    },
+    {
+      "start": 74.84,
+      "end": 76.81,
+      "text": "They let in the Void."
+    },
+    {
+      "start": 77.21,
+      "end": 79.56,
+      "text": "The Void is not an army."
+    },
+    {
+      "start": 79.96,
+      "end": 83.4,
+      "text": "It is a hungry darkness from outside the world."
+    },
+    {
+      "start": 83.8,
+      "end": 86.8,
+      "text": "It does not want to rule Runeterra."
+    },
+    {
+      "start": 87.2,
+      "end": 89.2,
+      "text": "It wants to consume it."
+    },
+    {
+      "start": 89.6,
+      "end": 92.28,
+      "text": "And the terrible thing was this."
+    },
+    {
+      "start": 92.68,
+      "end": 96.9,
+      "text": "The more Shurima fought it, the stronger it seemed to grow."
+    },
+    {
+      "start": 97.3,
+      "end": 100.7,
+      "text": "The corruption spread from the ruins of Icathia."
+    },
+    {
+      "start": 101.1,
+      "end": 103.51,
+      "text": "It boiled across the land."
+    },
+    {
+      "start": 103.91,
+      "end": 108.14,
+      "text": "And at last, its tendrils reached the southern jungles of Ixtal."
+    },
+    {
+      "start": 108.54,
+      "end": 111.77,
+      "text": "Ixtal was a land of elemental magic."
+    },
+    {
+      "start": 112.17,
+      "end": 115.37,
+      "text": "And among them stood a man named Ne'Zuk."
+    },
+    {
+      "start": 115.77,
+      "end": 118.79,
+      "text": "Ne'Zuk was one of the Ascended Host."
+    },
+    {
+      "start": 119.19,
+      "end": 122.29,
+      "text": "He was an elemental mage of enormous power."
+    },
+    {
+      "start": 122.69,
+      "end": 126.23,
+      "text": "He was also a man of almost unmatched arrogance."
+    },
+    {
+      "start": 126.63,
+      "end": 129.45,
+      "text": "So he went before the emperor of Shurima."
+    },
+    {
+      "start": 129.85,
+      "end": 133.23,
+      "text": "And he made a promise no one else dared to make."
+    },
+    {
+      "start": 133.63,
+      "end": 138.24,
+      "text": "He said he would build a weapon strong enough to take the fight to the Void."
+    },
+    {
+      "start": 138.64,
+      "end": 143.37,
+      "text": "He would destroy it at the very place where it had first broken into the world."
+    },
+    {
+      "start": 143.77,
+      "end": 146.95,
+      "text": "For months, Ne'Zuk worked without rest."
+    },
+    {
+      "start": 147.35,
+      "end": 150.39,
+      "text": "The labor was described as inhuman."
+    },
+    {
+      "start": 150.79,
+      "end": 155.39,
+      "text": "And when he finally revealed his creation, it was not a sword."
+    },
+    {
+      "start": 155.79,
+      "end": 157.63,
+      "text": "It was a fortress."
+    },
+    {
+      "start": 158.03,
+      "end": 161.0,
+      "text": "A floating fortress made of living stone."
+    },
+    {
+      "start": 161.4,
+      "end": 163.62,
+      "text": "Its name was the Monolith."
+    },
+    {
+      "start": 164.02,
+      "end": 166.34,
+      "text": "It was the size of a city."
+    },
+    {
+      "start": 166.74,
+      "end": 171.0,
+      "text": "The greatest elemental mages kept it alive and held it in the sky."
+    },
+    {
+      "start": 171.4,
+      "end": 174.65,
+      "text": "Ixtali legendary warriors manned its walls."
+    },
+    {
+      "start": 175.05,
+      "end": 179.81,
+      "text": "Slowly, titanically, the Monolith glided toward Icathia."
+    },
+    {
+      "start": 180.21,
+      "end": 184.37,
+      "text": "Toward the howling darkness and the monsters it had made."
+    },
+    {
+      "start": 184.77,
+      "end": 189.19,
+      "text": "A city of living stone, flying to war against nothingness itself."
+    },
+    {
+      "start": 189.59,
+      "end": 193.32,
+      "text": "If Ne'Zuk was right, the Void would finally die."
+    },
+    {
+      "start": 193.72,
+      "end": 196.33,
+      "text": "The battle lasted for weeks."
+    },
+    {
+      "start": 196.73,
+      "end": 200.96,
+      "text": "Weeks of violence on a scale Runeterra had never seen."
+    },
+    {
+      "start": 201.36,
+      "end": 206.06,
+      "text": "Sorcery powerful enough to raze civilizations was unleashed."
+    },
+    {
+      "start": 206.46,
+      "end": 209.33,
+      "text": "Its living stone could heal itself."
+    },
+    {
+      "start": 209.73,
+      "end": 212.12,
+      "text": "But the Void fought back."
+    },
+    {
+      "start": 212.52,
+      "end": 215.61,
+      "text": "Its energies tore deep wounds into the fortress."
+    },
+    {
+      "start": 216.01,
+      "end": 219.12,
+      "text": "The living stone became pocked and scarred."
+    },
+    {
+      "start": 219.52,
+      "end": 222.53,
+      "text": "On its surface appeared an unnatural mineral."
+    },
+    {
+      "start": 222.93,
+      "end": 225.41,
+      "text": "The Ixtali had a word for it."
+    },
+    {
+      "start": 225.81,
+      "end": 226.59,
+      "text": "Malphite."
+    },
+    {
+      "start": 226.99,
+      "end": 228.99,
+      "text": "It meant bad stone."
+    },
+    {
+      "start": 229.39,
+      "end": 230.87,
+      "text": "Remember that word."
+    },
+    {
+      "start": 231.27,
+      "end": 234.37,
+      "text": "Because one day, it would become a name."
+    },
+    {
+      "start": 234.77,
+      "end": 237.91,
+      "text": "The fortress was pushed to the limit of its design."
+    },
+    {
+      "start": 238.31,
+      "end": 240.87,
+      "text": "It struggled to repair itself."
+    },
+    {
+      "start": 241.27,
+      "end": 244.37,
+      "text": "But even magic has a breaking point."
+    },
+    {
+      "start": 244.77,
+      "end": 249.24,
+      "text": "Ne'Zuk tried to rally his fellow Ascended for one last charge."
+    },
+    {
+      "start": 249.64,
+      "end": 252.93,
+      "text": "And in that moment, the unthinkable happened."
+    },
+    {
+      "start": 253.33,
+      "end": 255.84,
+      "text": "The Monolith sagged in the sky."
+    },
+    {
+      "start": 256.24,
+      "end": 258.7,
+      "text": "Then it crashed down to earth."
+    },
+    {
+      "start": 259.1,
+      "end": 262.27,
+      "text": "It smashed through the bedrock of Icathia."
+    },
+    {
+      "start": 262.67,
+      "end": 267.49,
+      "text": "And it tore the ground open, exposing the Void below to the sky above."
+    },
+    {
+      "start": 267.89,
+      "end": 271.75,
+      "text": "Much of the fortress was lost into that gaping maw."
+    },
+    {
+      "start": 272.15,
+      "end": 275.39,
+      "text": "It vanished into silent nothingness."
+    },
+    {
+      "start": 275.79,
+      "end": 278.54,
+      "text": "Only one Ascended survived."
+    },
+    {
+      "start": 278.94,
+      "end": 280.4,
+      "text": "Ne'Zuk himself."
+    },
+    {
+      "start": 280.8,
+      "end": 284.69,
+      "text": "He dragged himself from the wreckage of his greatest triumph."
+    },
+    {
+      "start": 285.09,
+      "end": 287.81,
+      "text": "Choking on ash, he fled for his life."
+    },
+    {
+      "start": 288.21,
+      "end": 291.15,
+      "text": "Was that the end of the Monolith?"
+    },
+    {
+      "start": 291.55,
+      "end": 292.79,
+      "text": "Not quite."
+    },
+    {
+      "start": 293.19,
+      "end": 296.02,
+      "text": "Some fragments of the fortress endured."
+    },
+    {
+      "start": 296.42,
+      "end": 299.43,
+      "text": "Scattered and broken, they tried to heal."
+    },
+    {
+      "start": 299.83,
+      "end": 303.55,
+      "text": "They tried to reform the whole they had once belonged to."
+    },
+    {
+      "start": 303.95,
+      "end": 306.44,
+      "text": "But the Void was still hungry."
+    },
+    {
+      "start": 306.84,
+      "end": 310.89,
+      "text": "Its endless hunger leached the life out of them, one by one."
+    },
+    {
+      "start": 311.29,
+      "end": 315.38,
+      "text": "They became inert shapes, clawing feebly in the dust."
+    },
+    {
+      "start": 315.78,
+      "end": 317.36,
+      "text": "Except one."
+    },
+    {
+      "start": 317.76,
+      "end": 320.25,
+      "text": "One single shard remained."
+    },
+    {
+      "start": 320.65,
+      "end": 323.57,
+      "text": "It lay buried deep beneath the surface."
+    },
+    {
+      "start": 323.97,
+      "end": 326.95,
+      "text": "Even the creatures of the abyss forgot it was there."
+    },
+    {
+      "start": 327.35,
+      "end": 331.55,
+      "text": "And in that darkness, slowly, it gathered strength."
+    },
+    {
+      "start": 331.95,
+      "end": 333.37,
+      "text": "It lived."
+    },
+    {
+      "start": 333.77,
+      "end": 336.29,
+      "text": "Century after century passed above it."
+    },
+    {
+      "start": 336.69,
+      "end": 341.07,
+      "text": "Until at last, after uncounted centuries, it awakened."
+    },
+    {
+      "start": 341.47,
+      "end": 344.21,
+      "text": "And it realized something terrible."
+    },
+    {
+      "start": 344.61,
+      "end": 346.17,
+      "text": "It was alone."
+    },
+    {
+      "start": 346.57,
+      "end": 349.26,
+      "text": "Everything it had been part of was gone."
+    },
+    {
+      "start": 349.66,
+      "end": 352.31,
+      "text": "Ne'Zuk was gone."
+    },
+    {
+      "start": 352.71,
+      "end": 356.67,
+      "text": "It had once been a piece of something greater than itself."
+    },
+    {
+      "start": 357.07,
+      "end": 360.99,
+      "text": "There was only a shard, in a world full of chaos."
+    },
+    {
+      "start": 361.39,
+      "end": 363.97,
+      "text": "That shard became Malphite."
+    },
+    {
+      "start": 364.37,
+      "end": 366.96,
+      "text": "The last shard of the Monolith."
+    },
+    {
+      "start": 367.36,
+      "end": 371.81,
+      "text": "Since that dark day, he has become a legend across Runeterra."
+    },
+    {
+      "start": 372.21,
+      "end": 375.64,
+      "text": "From the heights of Targon to the depths of Zaun."
+    },
+    {
+      "start": 376.04,
+      "end": 380.83,
+      "text": "Sometimes he is heard as a tectonic roar in the deepest caverns."
+    },
+    {
+      "start": 381.23,
+      "end": 385.36,
+      "text": "Sometimes he is only a quiet voice, humming to himself."
+    },
+    {
+      "start": 385.76,
+      "end": 389.91,
+      "text": "Perhaps so he can still remember the sounds of the world he once knew."
+    },
+    {
+      "start": 390.31,
+      "end": 394.91,
+      "text": "For thousands of years, Malphite has studied the balance of the elements."
+    },
+    {
+      "start": 395.31,
+      "end": 400.18,
+      "text": "He has used his tremendous strength to maintain order in a chaotic world."
+    },
+    {
+      "start": 400.58,
+      "end": 403.36,
+      "text": "But mortals make that very difficult."
+    },
+    {
+      "start": 403.76,
+      "end": 407.9,
+      "text": "They wake him from his long slumbers, again and again."
+    },
+    {
+      "start": 408.3,
+      "end": 411.89,
+      "text": "Their lives are brief, loud, and unpredictable."
+    },
+    {
+      "start": 412.29,
+      "end": 415.47,
+      "text": "Malphite endures them, patient as stone."
+    },
+    {
+      "start": 415.87,
+      "end": 419.08,
+      "text": "And all this time, he has been searching for something."
+    },
+    {
+      "start": 419.48,
+      "end": 422.22,
+      "text": "A cause worthy of the last of his kind."
+    },
+    {
+      "start": 422.62,
+      "end": 427.21,
+      "text": "The chaos of this world makes it hard for him to remember everything."
+    },
+    {
+      "start": 427.61,
+      "end": 430.0,
+      "text": "He knows he was part of something greater."
+    },
+    {
+      "start": 430.4,
+      "end": 435.73,
+      "text": "But the details slip through his grasp, like sand through fingers of rock."
+    },
+    {
+      "start": 436.13,
+      "end": 442.17,
+      "text": "In Zaun, deep inside a mine, miners were digging for a rich seam of hexite."
+    },
+    {
+      "start": 442.57,
+      "end": 444.98,
+      "text": "A woman named Shoorai led them."
+    },
+    {
+      "start": 445.38,
+      "end": 449.28,
+      "text": "But when the miners reached the end of the tunnel, they stopped."
+    },
+    {
+      "start": 449.68,
+      "end": 452.6,
+      "text": "The rock in front of them was wrong."
+    },
+    {
+      "start": 453.0,
+      "end": 455.35,
+      "text": "It was warm to the touch."
+    },
+    {
+      "start": 455.75,
+      "end": 458.07,
+      "text": "It was pitted and scarred."
+    },
+    {
+      "start": 458.47,
+      "end": 462.85,
+      "text": "Its color belonged to the deserts of Shurima, not to Zaun."
+    },
+    {
+      "start": 463.25,
+      "end": 465.56,
+      "text": "It had not been there the day before."
+    },
+    {
+      "start": 465.96,
+      "end": 469.03,
+      "text": "Shoorai ordered the miners to blast through it."
+    },
+    {
+      "start": 469.43,
+      "end": 472.59,
+      "text": "Then a voice boomed from all around them."
+    },
+    {
+      "start": 472.99,
+      "end": 476.26,
+      "text": "It sounded like tectonic plates grinding together."
+    },
+    {
+      "start": 476.66,
+      "end": 481.26,
+      "text": "It told them, quite politely, that it would not do that if it were them."
+    },
+    {
+      "start": 481.66,
+      "end": 483.24,
+      "text": "Shoorai stayed."
+    },
+    {
+      "start": 483.64,
+      "end": 487.51,
+      "text": "And in front of her, the rock wall began to move."
+    },
+    {
+      "start": 487.91,
+      "end": 490.86,
+      "text": "It reshaped itself into a face."
+    },
+    {
+      "start": 491.26,
+      "end": 493.85,
+      "text": "Thirty feet across, and twice as high."
+    },
+    {
+      "start": 494.25,
+      "end": 498.23,
+      "text": "Its eyes opened, glowing like liquid yellow quartz."
+    },
+    {
+      "start": 498.63,
+      "end": 502.23,
+      "text": "Malphite warned her that this rock was infested."
+    },
+    {
+      "start": 502.63,
+      "end": 504.72,
+      "text": "Creatures moved within it."
+    },
+    {
+      "start": 505.12,
+      "end": 508.64,
+      "text": "Beautiful in their own way, he said, but chaotic."
+    },
+    {
+      "start": 509.04,
+      "end": 513.72,
+      "text": "And if the miners broke the rock open, it would end badly for them."
+    },
+    {
+      "start": 514.12,
+      "end": 517.06,
+      "text": "Shoorai asked if he was a mountain spirit."
+    },
+    {
+      "start": 517.46,
+      "end": 519.11,
+      "text": "He was not sure."
+    },
+    {
+      "start": 519.51,
+      "end": 522.38,
+      "text": "He thought he had been part of one, once."
+    },
+    {
+      "start": 522.78,
+      "end": 524.86,
+      "text": "What are you, then, she asked."
+    },
+    {
+      "start": 525.26,
+      "end": 529.54,
+      "text": "And he answered with sorrow in his enormous voice."
+    },
+    {
+      "start": 529.94,
+      "end": 532.13,
+      "text": "A shard of a greater whole."
+    },
+    {
+      "start": 532.53,
+      "end": 535.28,
+      "text": "A servant of order, seeking purpose."
+    },
+    {
+      "start": 535.68,
+      "end": 537.28,
+      "text": "Call me Malphite."
+    },
+    {
+      "start": 537.68,
+      "end": 540.64,
+      "text": "He explained what was inside him."
+    },
+    {
+      "start": 541.04,
+      "end": 544.13,
+      "text": "Creatures that live only to consume."
+    },
+    {
+      "start": 544.53,
+      "end": 546.89,
+      "text": "Shoorai knew those creatures."
+    },
+    {
+      "start": 547.29,
+      "end": 551.12,
+      "text": "Growing up near lost Icathia, she had heard of them."
+    },
+    {
+      "start": 551.52,
+      "end": 554.97,
+      "text": "But she believed they lived only in the southern deserts."
+    },
+    {
+      "start": 555.37,
+      "end": 557.77,
+      "text": "Malphite told her the truth."
+    },
+    {
+      "start": 558.17,
+      "end": 559.47,
+      "text": "Once, perhaps."
+    },
+    {
+      "start": 559.87,
+      "end": 564.6,
+      "text": "But now they thread the crust of the world like the roots of a poisoned tree."
+    },
+    {
+      "start": 565.0,
+      "end": 569.09,
+      "text": "The Void is no longer trapped in one ruined land."
+    },
+    {
+      "start": 569.49,
+      "end": 572.08,
+      "text": "It is spreading beneath the whole world."
+    },
+    {
+      "start": 572.48,
+      "end": 574.76,
+      "text": "Malphite told her not to worry."
+    },
+    {
+      "start": 575.16,
+      "end": 578.26,
+      "text": "He had those creatures trapped inside his own body."
+    },
+    {
+      "start": 578.66,
+      "end": 580.65,
+      "text": "He would crush these ones."
+    },
+    {
+      "start": 581.05,
+      "end": 583.2,
+      "text": "But more would come."
+    },
+    {
+      "start": 583.6,
+      "end": 586.84,
+      "text": "So she should be wary of delving too deep."
+    },
+    {
+      "start": 587.24,
+      "end": 591.44,
+      "text": "Then his eyes closed, the tunnel shook, and he told her to go."
+    },
+    {
+      "start": 591.84,
+      "end": 595.24,
+      "text": "Shoorai left, and she lied to the baron."
+    },
+    {
+      "start": 595.64,
+      "end": 598.39,
+      "text": "She said the seam was played out."
+    },
+    {
+      "start": 598.79,
+      "end": 602.89,
+      "text": "And Malphite went back to his silent war beneath the earth."
+    },
+    {
+      "start": 603.29,
+      "end": 605.72,
+      "text": "Using his own body as a prison."
+    },
+    {
+      "start": 606.12,
+      "end": 610.03,
+      "text": "He is ancient, and he is tired of being woken."
+    },
+    {
+      "start": 610.43,
+      "end": 613.46,
+      "text": "He is patient, and he is lonely."
+    },
+    {
+      "start": 613.86,
+      "end": 617.08,
+      "text": "He half remembers the city he once was."
+    },
+    {
+      "start": 617.48,
+      "end": 620.42,
+      "text": "He fully remembers the enemy he was made to fight."
+    },
+    {
+      "start": 620.82,
+      "end": 625.25,
+      "text": "Because the drive Ne'Zuk built into the Monolith has never faded."
+    },
+    {
+      "start": 625.65,
+      "end": 628.96,
+      "text": "Malphite knows the darkness is rising again."
+    },
+    {
+      "start": 629.36,
+      "end": 633.58,
+      "text": "The Void is awakening to threaten all of Runeterra once more."
+    },
+    {
+      "start": 633.98,
+      "end": 638.08,
+      "text": "And when it comes, the last shard will rise to meet it."
+    },
+    {
+      "start": 638.48,
+      "end": 640.94,
+      "text": "He was never meant to stand alone."
+    },
+    {
+      "start": 641.34,
+      "end": 644.79,
+      "text": "But alone is how he will stand, if he must."
+    },
+    {
+      "start": 645.19,
+      "end": 649.14,
+      "text": "Because a mountain does not need permission to hold back the dark."
+    },
+    {
+      "start": 649.54,
+      "end": 652.35,
+      "text": "It only needs to remember why it was built."
+    }
+  ]
+}

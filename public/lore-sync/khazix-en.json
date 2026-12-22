@@ -1,0 +1,842 @@
+{
+  "champion": "Khazix",
+  "language": "english",
+  "duration": 648.1,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.71,
+      "text": "Imagine a jungle gone completely silent, with no sound but your own breathing."
+    },
+    {
+      "start": 6.11,
+      "end": 11.27,
+      "text": "In that darkness, something small and starving is watching you unseen."
+    },
+    {
+      "start": 11.67,
+      "end": 16.25,
+      "text": "That is Kha'Zix, a creature from a place beyond the world we know."
+    },
+    {
+      "start": 16.65,
+      "end": 21.12,
+      "text": "But strangely, he did not begin as the terror people fear now."
+    },
+    {
+      "start": 21.52,
+      "end": 26.19,
+      "text": "He began fragile, in a weak body that small prey could not satisfy."
+    },
+    {
+      "start": 26.59,
+      "end": 30.55,
+      "text": "So how could a creature like that survive, let alone grow?"
+    },
+    {
+      "start": 30.95,
+      "end": 36.61,
+      "text": "And what happens when he decides the weak are not enough, and hunts the dangerous instead?"
+    },
+    {
+      "start": 37.01,
+      "end": 39.55,
+      "text": "Kha'Zix comes from the Void."
+    },
+    {
+      "start": 39.95,
+      "end": 44.31,
+      "text": "The Void is not a country, and it is not a home."
+    },
+    {
+      "start": 44.71,
+      "end": 52.59,
+      "text": "It is a darkness beyond the world of Runeterra, a place of nothing that hates the fact that anything exists at all."
+    },
+    {
+      "start": 52.99,
+      "end": 56.35,
+      "text": "Its ancient masters are called the Watchers."
+    },
+    {
+      "start": 56.75,
+      "end": 64.26,
+      "text": "They could not easily enter reality themselves, so they shaped living weapons from matter and sent them into the world."
+    },
+    {
+      "start": 64.66,
+      "end": 67.62,
+      "text": "Those creatures are the Voidborn."
+    },
+    {
+      "start": 68.02,
+      "end": 73.05,
+      "text": "Each one was made to learn, to consume, and to prepare the way for an ending."
+    },
+    {
+      "start": 73.45,
+      "end": 76.74,
+      "text": "But Kha'Zix was given a sharper purpose than most."
+    },
+    {
+      "start": 77.14,
+      "end": 82.9,
+      "text": "He was made to find the strongest life he could, kill it, and take what made it strong."
+    },
+    {
+      "start": 83.3,
+      "end": 88.63,
+      "text": "When he first crossed into Runeterra, he was not the terror people fear now."
+    },
+    {
+      "start": 89.03,
+      "end": 90.92,
+      "text": "He was fragile."
+    },
+    {
+      "start": 91.32,
+      "end": 93.09,
+      "text": "He was starving."
+    },
+    {
+      "start": 93.49,
+      "end": 96.52,
+      "text": "And the first animals he found were far too small."
+    },
+    {
+      "start": 96.92,
+      "end": 98.7,
+      "text": "Think about that problem."
+    },
+    {
+      "start": 99.1,
+      "end": 105.51,
+      "text": "A creature built for endless evolution, trapped in a weak body, eating prey that gave him almost nothing."
+    },
+    {
+      "start": 105.91,
+      "end": 108.03,
+      "text": "Small kills kept him alive."
+    },
+    {
+      "start": 108.43,
+      "end": 111.08,
+      "text": "They did not make him grow fast enough."
+    },
+    {
+      "start": 111.48,
+      "end": 115.28,
+      "text": "So Kha'Zix made the choice that would define him."
+    },
+    {
+      "start": 115.68,
+      "end": 120.36,
+      "text": "If weak prey could not change him, he would hunt dangerous prey instead."
+    },
+    {
+      "start": 120.76,
+      "end": 126.71,
+      "text": "He would risk death, again and again, because staying weak was the only real failure."
+    },
+    {
+      "start": 127.11,
+      "end": 130.22,
+      "text": "That is where his story becomes frightening."
+    },
+    {
+      "start": 130.62,
+      "end": 133.77,
+      "text": "Most predators look for the easiest meal."
+    },
+    {
+      "start": 134.17,
+      "end": 136.91,
+      "text": "Kha'Zix looks for the hardest one."
+    },
+    {
+      "start": 137.31,
+      "end": 139.89,
+      "text": "With every kill, he fed."
+    },
+    {
+      "start": 140.29,
+      "end": 143.36,
+      "text": "With every feeding, his body changed."
+    },
+    {
+      "start": 143.76,
+      "end": 146.2,
+      "text": "His claws grew more deadly."
+    },
+    {
+      "start": 146.6,
+      "end": 148.26,
+      "text": "His shell hardened."
+    },
+    {
+      "start": 148.66,
+      "end": 150.2,
+      "text": "His speed sharpened."
+    },
+    {
+      "start": 150.6,
+      "end": 157.85,
+      "text": "He learned how to vanish from sight, how to strike from nowhere, and how to turn the fear of his victims into another weapon."
+    },
+    {
+      "start": 158.25,
+      "end": 162.29,
+      "text": "At first, he was little more than a mindless beast."
+    },
+    {
+      "start": 162.69,
+      "end": 165.52,
+      "text": "But his mind evolved with his body."
+    },
+    {
+      "start": 165.92,
+      "end": 168.41,
+      "text": "He began to plan his hunts."
+    },
+    {
+      "start": 168.81,
+      "end": 170.63,
+      "text": "He began to wait."
+    },
+    {
+      "start": 171.03,
+      "end": 177.6,
+      "text": "He began to understand terror, and to enjoy the moment when prey realized it was already dead."
+    },
+    {
+      "start": 178.0,
+      "end": 180.71,
+      "text": "Soon, he believed nothing could stop him."
+    },
+    {
+      "start": 181.11,
+      "end": 182.54,
+      "text": "Was he wrong?"
+    },
+    {
+      "start": 182.94,
+      "end": 185.92,
+      "text": "For a while, the jungle gave him no answer."
+    },
+    {
+      "start": 186.32,
+      "end": 189.41,
+      "text": "Creatures that were once hunters became food."
+    },
+    {
+      "start": 189.81,
+      "end": 193.89,
+      "text": "Packs that should have torn him apart became stepping stones."
+    },
+    {
+      "start": 194.29,
+      "end": 197.38,
+      "text": "Every victory taught his flesh a new lesson."
+    },
+    {
+      "start": 197.78,
+      "end": 200.41,
+      "text": "Every scar became an instruction."
+    },
+    {
+      "start": 200.81,
+      "end": 203.93,
+      "text": "If something was faster than him, he grew faster."
+    },
+    {
+      "start": 204.33,
+      "end": 208.48,
+      "text": "If something could reach him, he grew new ways to reach it first."
+    },
+    {
+      "start": 208.88,
+      "end": 211.75,
+      "text": "That is the horror of Kha'Zix."
+    },
+    {
+      "start": 212.15,
+      "end": 215.68,
+      "text": "You do not simply fight the monster in front of you."
+    },
+    {
+      "start": 216.08,
+      "end": 218.77,
+      "text": "You teach it how to kill you better next time."
+    },
+    {
+      "start": 219.17,
+      "end": 222.86,
+      "text": "But far away, another hunter had heard his name."
+    },
+    {
+      "start": 223.26,
+      "end": 229.75,
+      "text": "The Kiilash, a tribe of vastayan hunters, knew the creature in the jungle as an abomination."
+    },
+    {
+      "start": 230.15,
+      "end": 232.79,
+      "text": "Even their bravest could not bring it down."
+    },
+    {
+      "start": 233.19,
+      "end": 238.99,
+      "text": "They called it Kha'Zix, a name that means, in an old mortal tongue, you face yourself."
+    },
+    {
+      "start": 239.39,
+      "end": 240.86,
+      "text": "Remember that name."
+    },
+    {
+      "start": 241.26,
+      "end": 244.18,
+      "text": "It will matter more than either hunter understood."
+    },
+    {
+      "start": 244.58,
+      "end": 247.57,
+      "text": "The hunter sent after him was Rengar."
+    },
+    {
+      "start": 247.97,
+      "end": 256.21,
+      "text": "Rengar had been born small, the runt of his tribe, and his own father, the chieftain Ponjaf, had treated him as worthless."
+    },
+    {
+      "start": 256.61,
+      "end": 261.98,
+      "text": "He was exiled, erased, told in every way that his life did not count."
+    },
+    {
+      "start": 262.38,
+      "end": 265.21,
+      "text": "So Rengar taught himself to hunt."
+    },
+    {
+      "start": 265.61,
+      "end": 267.4,
+      "text": "He gathered trophies."
+    },
+    {
+      "start": 267.8,
+      "end": 270.38,
+      "text": "He covered his shame with scars."
+    },
+    {
+      "start": 270.78,
+      "end": 276.61,
+      "text": "And when he returned to his people, Ponjaf gave him one final price for acceptance."
+    },
+    {
+      "start": 277.01,
+      "end": 279.64,
+      "text": "Bring back the head of Kha'Zix."
+    },
+    {
+      "start": 280.04,
+      "end": 283.05,
+      "text": "Only then would Rengar belong again."
+    },
+    {
+      "start": 283.45,
+      "end": 286.39,
+      "text": "So this was never just a hunt for Rengar."
+    },
+    {
+      "start": 286.79,
+      "end": 288.43,
+      "text": "It was his name."
+    },
+    {
+      "start": 288.83,
+      "end": 290.21,
+      "text": "It was his home."
+    },
+    {
+      "start": 290.61,
+      "end": 293.3,
+      "text": "It was proof that he had ever existed."
+    },
+    {
+      "start": 293.7,
+      "end": 300.91,
+      "text": "And for Kha'Zix, though he did not know it yet, Rengar was about to become the most important meal of his life."
+    },
+    {
+      "start": 301.31,
+      "end": 304.82,
+      "text": "Rengar followed the wrongness through the rainforest."
+    },
+    {
+      "start": 305.22,
+      "end": 311.92,
+      "text": "He smelled it before he saw it, a sickly sweet scent that did not belong among living things."
+    },
+    {
+      "start": 312.32,
+      "end": 314.69,
+      "text": "Then he heard something dying."
+    },
+    {
+      "start": 315.09,
+      "end": 320.51,
+      "text": "A pack of jungle raptors, predators in their own right, was being torn apart."
+    },
+    {
+      "start": 320.91,
+      "end": 325.22,
+      "text": "From the trees, Rengar watched a shape move like smoke."
+    },
+    {
+      "start": 325.62,
+      "end": 332.04,
+      "text": "It was insect and beast and shell and claw, all joined in a way that made no sense."
+    },
+    {
+      "start": 332.44,
+      "end": 333.98,
+      "text": "Dark purple flesh."
+    },
+    {
+      "start": 334.38,
+      "end": 335.78,
+      "text": "Bladed limbs."
+    },
+    {
+      "start": 336.18,
+      "end": 339.6,
+      "text": "A body that the light itself seemed to avoid."
+    },
+    {
+      "start": 340.0,
+      "end": 343.61,
+      "text": "Rengar dropped silently behind it, knife ready."
+    },
+    {
+      "start": 344.01,
+      "end": 347.96,
+      "text": "One clean strike, and the exile would go home a hero."
+    },
+    {
+      "start": 348.36,
+      "end": 351.15,
+      "text": "But then his instinct screamed."
+    },
+    {
+      "start": 351.55,
+      "end": 353.19,
+      "text": "Something was wrong."
+    },
+    {
+      "start": 353.59,
+      "end": 356.22,
+      "text": "He hesitated for only a heartbeat."
+    },
+    {
+      "start": 356.62,
+      "end": 359.04,
+      "text": "That heartbeat saved his life."
+    },
+    {
+      "start": 359.44,
+      "end": 362.13,
+      "text": "Kha'Zix already knew he was there."
+    },
+    {
+      "start": 362.53,
+      "end": 366.16,
+      "text": "A claw sliced through the air where Rengar would have been."
+    },
+    {
+      "start": 366.56,
+      "end": 369.17,
+      "text": "The hunter had walked into the hunt."
+    },
+    {
+      "start": 369.57,
+      "end": 374.71,
+      "text": "What happened next shows why Kha'Zix is unlike any ordinary monster."
+    },
+    {
+      "start": 375.11,
+      "end": 376.78,
+      "text": "He saw the threat."
+    },
+    {
+      "start": 377.18,
+      "end": 378.91,
+      "text": "So he changed."
+    },
+    {
+      "start": 379.31,
+      "end": 383.96,
+      "text": "Right there, in the middle of the fight, new limbs burst from his back."
+    },
+    {
+      "start": 384.36,
+      "end": 387.85,
+      "text": "They opened into wet, hideous wings."
+    },
+    {
+      "start": 388.25,
+      "end": 390.19,
+      "text": "Rengar lunged anyway."
+    },
+    {
+      "start": 390.59,
+      "end": 391.75,
+      "text": "Too slow."
+    },
+    {
+      "start": 392.15,
+      "end": 397.18,
+      "text": "Kha'Zix knocked the knife from his hand, and Rengar made one human mistake."
+    },
+    {
+      "start": 397.58,
+      "end": 400.2,
+      "text": "His eyes followed the falling blade."
+    },
+    {
+      "start": 400.6,
+      "end": 402.18,
+      "text": "Only for an instant."
+    },
+    {
+      "start": 402.58,
+      "end": 405.09,
+      "text": "That instant was enough."
+    },
+    {
+      "start": 405.49,
+      "end": 407.13,
+      "text": "A claw flashed."
+    },
+    {
+      "start": 407.53,
+      "end": 410.59,
+      "text": "Pain exploded across Rengar's face."
+    },
+    {
+      "start": 410.99,
+      "end": 413.04,
+      "text": "His left eye was gone."
+    },
+    {
+      "start": 413.44,
+      "end": 418.05,
+      "text": "Now listen carefully, because this is the moment their bond was made."
+    },
+    {
+      "start": 418.45,
+      "end": 421.64,
+      "text": "Kha'Zix rose into the air on his new wings."
+    },
+    {
+      "start": 422.04,
+      "end": 425.37,
+      "text": "He held Rengar's eye up where the hunter could see it."
+    },
+    {
+      "start": 425.77,
+      "end": 428.41,
+      "text": "Then, slowly, he ate it."
+    },
+    {
+      "start": 428.81,
+      "end": 430.12,
+      "text": "Not in panic."
+    },
+    {
+      "start": 430.52,
+      "end": 432.28,
+      "text": "Not by accident."
+    },
+    {
+      "start": 432.68,
+      "end": 434.87,
+      "text": "He wanted Rengar to watch."
+    },
+    {
+      "start": 435.27,
+      "end": 438.79,
+      "text": "He wanted the hunter to understand that their roles had reversed."
+    },
+    {
+      "start": 439.19,
+      "end": 442.4,
+      "text": "Rengar was no longer the one collecting trophies."
+    },
+    {
+      "start": 442.8,
+      "end": 444.74,
+      "text": "He had become one."
+    },
+    {
+      "start": 445.14,
+      "end": 447.58,
+      "text": "But Rengar did not run."
+    },
+    {
+      "start": 447.98,
+      "end": 455.0,
+      "text": "Blinded, bleeding, and furious, he threw himself at the monster with nothing but his own claws and his roar."
+    },
+    {
+      "start": 455.4,
+      "end": 457.98,
+      "text": "And Kha'Zix, for the first time, bled."
+    },
+    {
+      "start": 458.38,
+      "end": 460.86,
+      "text": "Can you imagine what that meant to him?"
+    },
+    {
+      "start": 461.26,
+      "end": 466.56,
+      "text": "Until that day, every creature had been food, or a lesson, or both."
+    },
+    {
+      "start": 466.96,
+      "end": 471.11,
+      "text": "Now something had hurt him and refused to die."
+    },
+    {
+      "start": 471.51,
+      "end": 477.46,
+      "text": "They tore at each other for hours, hunter and monster, each chasing the other through the violence."
+    },
+    {
+      "start": 477.86,
+      "end": 479.6,
+      "text": "Neither would submit."
+    },
+    {
+      "start": 480.0,
+      "end": 481.66,
+      "text": "Neither could finish it."
+    },
+    {
+      "start": 482.06,
+      "end": 486.12,
+      "text": "At last, wounded and exhausted, they separated."
+    },
+    {
+      "start": 486.52,
+      "end": 489.35,
+      "text": "Rengar had failed to take the head."
+    },
+    {
+      "start": 489.75,
+      "end": 492.53,
+      "text": "Kha'Zix had failed to take the whole hunter."
+    },
+    {
+      "start": 492.93,
+      "end": 495.11,
+      "text": "Both were still alive."
+    },
+    {
+      "start": 495.51,
+      "end": 498.25,
+      "text": "And that failure changed them both forever."
+    },
+    {
+      "start": 498.65,
+      "end": 502.26,
+      "text": "Rengar returned to his father and learned the truth."
+    },
+    {
+      "start": 502.66,
+      "end": 508.75,
+      "text": "Ponjaf had sent him after Kha'Zix because Ponjaf himself was too afraid to face the creature."
+    },
+    {
+      "start": 509.15,
+      "end": 514.95,
+      "text": "Rengar called him a coward, killed him, and was named chieftain by the hunters who witnessed it."
+    },
+    {
+      "start": 515.35,
+      "end": 517.79,
+      "text": "Then he left it all behind."
+    },
+    {
+      "start": 518.19,
+      "end": 522.33,
+      "text": "The tribe, the title, the home he had wanted for so long."
+    },
+    {
+      "start": 522.73,
+      "end": 526.77,
+      "text": "None of it mattered beside the one hunt still unfinished."
+    },
+    {
+      "start": 527.17,
+      "end": 529.56,
+      "text": "He would find Kha'Zix again."
+    },
+    {
+      "start": 529.96,
+      "end": 534.12,
+      "text": "He would take his head, and this time he would not hesitate."
+    },
+    {
+      "start": 534.52,
+      "end": 535.84,
+      "text": "And Kha'Zix?"
+    },
+    {
+      "start": 536.24,
+      "end": 538.38,
+      "text": "He did not hide in shame."
+    },
+    {
+      "start": 538.78,
+      "end": 541.76,
+      "text": "He did not curse the creature that had wounded him."
+    },
+    {
+      "start": 542.16,
+      "end": 544.41,
+      "text": "He burned with anticipation."
+    },
+    {
+      "start": 544.81,
+      "end": 549.26,
+      "text": "At last, he had found prey that could match the strength of the Void."
+    },
+    {
+      "start": 549.66,
+      "end": 554.79,
+      "text": "At last, there was a kill that might push his evolution further than any before."
+    },
+    {
+      "start": 555.19,
+      "end": 558.59,
+      "text": "Rengar was no longer just another strong beast."
+    },
+    {
+      "start": 558.99,
+      "end": 560.43,
+      "text": "He was the equal."
+    },
+    {
+      "start": 560.83,
+      "end": 561.93,
+      "text": "The mirror."
+    },
+    {
+      "start": 562.33,
+      "end": 565.95,
+      "text": "The one meal Kha'Zix hungers for above all others."
+    },
+    {
+      "start": 566.35,
+      "end": 571.56,
+      "text": "Because if Kha'Zix can devour Rengar completely, what will he become?"
+    },
+    {
+      "start": 571.96,
+      "end": 573.23,
+      "text": "No one knows."
+    },
+    {
+      "start": 573.63,
+      "end": 576.12,
+      "text": "That is exactly why he wants it."
+    },
+    {
+      "start": 576.52,
+      "end": 579.24,
+      "text": "So where is Kha'Zix now?"
+    },
+    {
+      "start": 579.64,
+      "end": 580.95,
+      "text": "Still hunting."
+    },
+    {
+      "start": 581.35,
+      "end": 582.63,
+      "text": "Still changing."
+    },
+    {
+      "start": 583.03,
+      "end": 589.45,
+      "text": "Still moving through the wild places, searching for powerful creatures and for the one hunter who escaped him."
+    },
+    {
+      "start": 589.85,
+      "end": 593.99,
+      "text": "Every new kill makes him faster, sharper, and smarter."
+    },
+    {
+      "start": 594.39,
+      "end": 597.59,
+      "text": "Every new fight teaches his body a new answer."
+    },
+    {
+      "start": 597.99,
+      "end": 599.95,
+      "text": "He is not finished."
+    },
+    {
+      "start": 600.35,
+      "end": 606.93,
+      "text": "In truth, he may never be finished, because finished is the one thing his nature will not allow."
+    },
+    {
+      "start": 607.33,
+      "end": 611.38,
+      "text": "As long as something stronger exists, he has a reason to evolve."
+    },
+    {
+      "start": 611.78,
+      "end": 616.01,
+      "text": "As long as Rengar breathes, he has a target worthy of him."
+    },
+    {
+      "start": 616.41,
+      "end": 620.09,
+      "text": "Two hunters are still circling each other in the dark."
+    },
+    {
+      "start": 620.49,
+      "end": 623.23,
+      "text": "One hunts to prove he deserves a name."
+    },
+    {
+      "start": 623.63,
+      "end": 627.54,
+      "text": "The other hunts to erase that name and wear its strength."
+    },
+    {
+      "start": 627.94,
+      "end": 632.36,
+      "text": "And when they meet again, only one of them will walk away as the hunter."
+    },
+    {
+      "start": 632.76,
+      "end": 635.25,
+      "text": "The other will become part of him."
+    },
+    {
+      "start": 635.65,
+      "end": 643.89,
+      "text": "So if the jungle goes silent, and you feel unseen eyes measuring your fear, do not ask whether Kha'Zix has found you."
+    },
+    {
+      "start": 644.29,
+      "end": 648.1,
+      "text": "Ask whether you are strong enough to teach him something new."
+    }
+  ]
+}

@@ -1,0 +1,922 @@
+{
+  "champion": "Jax",
+  "language": "german",
+  "duration": 688.11,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.31,
+      "text": "Die Leute lachen, wenn sie Jax zum ersten Mal sehen."
+    },
+    {
+      "start": 3.71,
+      "end": 7.8,
+      "text": "Er geht in den Kampf mit etwas, das wie eine Straßenlaterne aussieht."
+    },
+    {
+      "start": 8.2,
+      "end": 11.76,
+      "text": "Aber warum wählt ein Waffenmeister eine solche Waffe?"
+    },
+    {
+      "start": 12.16,
+      "end": 16.56,
+      "text": "Und warum verstummt das Lachen so schnell, sobald der Kampf beginnt?"
+    },
+    {
+      "start": 16.96,
+      "end": 19.93,
+      "text": "Ist die Laterne nur ein schwerer Scherz?"
+    },
+    {
+      "start": 20.33,
+      "end": 24.75,
+      "text": "Oder steckt hinter diesem Licht eine Geschichte, die Jax nie gern erzählt?"
+    },
+    {
+      "start": 25.15,
+      "end": 29.91,
+      "text": "Sie beginnt mit einem Jungen in einem Land, das von anderen beherrscht wurde."
+    },
+    {
+      "start": 30.31,
+      "end": 35.03,
+      "text": "Sein voller Name war Saijax Cail-Rynx Kohari Icath'un."
+    },
+    {
+      "start": 35.43,
+      "end": 40.61,
+      "text": "Er wuchs in Icathia auf, einem Land, das vom Reich Shurima beherrscht wurde."
+    },
+    {
+      "start": 41.01,
+      "end": 44.3,
+      "text": "Icathia war einst stolz und frei gewesen."
+    },
+    {
+      "start": 44.7,
+      "end": 47.37,
+      "text": "Es hatte seinen eigenen Magierkönig."
+    },
+    {
+      "start": 47.77,
+      "end": 51.12,
+      "text": "Es hatte seine eigene Elitewache, die Kohari."
+    },
+    {
+      "start": 51.52,
+      "end": 54.49,
+      "text": "Diese Wächter schworen ihrem König ihr Leben."
+    },
+    {
+      "start": 54.89,
+      "end": 60.6,
+      "text": "Aber Shurima kam mit Armeen und mit legendären Kriegern, den Aufgestiegenen."
+    },
+    {
+      "start": 61.0,
+      "end": 63.26,
+      "text": "Der Magierkönig fiel im Kampf."
+    },
+    {
+      "start": 63.66,
+      "end": 67.34,
+      "text": "Seine Kohari hielten ihren Eid auf die härteste Weise."
+    },
+    {
+      "start": 67.74,
+      "end": 70.81,
+      "text": "Sie nahmen sich an seiner Seite selbst das Leben."
+    },
+    {
+      "start": 71.21,
+      "end": 74.63,
+      "text": "Dann ließ Shurima ihre Leichen durch die Stadt tragen."
+    },
+    {
+      "start": 75.03,
+      "end": 78.35,
+      "text": "Es war eine Warnung an alle, die von Freiheit träumten."
+    },
+    {
+      "start": 78.75,
+      "end": 83.22,
+      "text": "Der Vater von Jax sah diese Grausamkeit mit eigenen Augen."
+    },
+    {
+      "start": 83.62,
+      "end": 85.42,
+      "text": "Er vergaß sie nie."
+    },
+    {
+      "start": 85.82,
+      "end": 89.91,
+      "text": "Und als sein Sohn wuchs, gab er ihm diesen brennenden Groll weiter."
+    },
+    {
+      "start": 90.31,
+      "end": 94.1,
+      "text": "Also sag mir, was macht ein Junge mit solch einer Wut?"
+    },
+    {
+      "start": 94.5,
+      "end": 97.16,
+      "text": "Jax verwandelte sie in Disziplin."
+    },
+    {
+      "start": 97.56,
+      "end": 100.84,
+      "text": "Er studierte Waffen bei Meistern aus Shurima."
+    },
+    {
+      "start": 101.24,
+      "end": 104.51,
+      "text": "Er lernte auch von den Ältesten seines eigenen Clans."
+    },
+    {
+      "start": 104.91,
+      "end": 109.33,
+      "text": "Schwert, Speer, Stab, Bogen, und niemand konnte ihn aufhalten."
+    },
+    {
+      "start": 109.73,
+      "end": 114.36,
+      "text": "Wenn eine Hand es halten konnte, lernte Jax, wie man damit tötet."
+    },
+    {
+      "start": 114.76,
+      "end": 116.97,
+      "text": "Er wurde ein Meister der Waffen."
+    },
+    {
+      "start": 117.37,
+      "end": 120.7,
+      "text": "Aber Meisterschaft konnte seine Heimat nicht befreien."
+    },
+    {
+      "start": 121.1,
+      "end": 124.89,
+      "text": "Dafür brauchte Icathia etwas Stärkeres als Stahl."
+    },
+    {
+      "start": 125.29,
+      "end": 128.44,
+      "text": "Und eines Tages schien die Erde selbst es anzubieten."
+    },
+    {
+      "start": 128.84,
+      "end": 134.4,
+      "text": "Ein gewaltiges Erdbeben traf Saabera, eine Küstenprovinz von Icathia."
+    },
+    {
+      "start": 134.8,
+      "end": 136.45,
+      "text": "Der Boden riss auf."
+    },
+    {
+      "start": 136.85,
+      "end": 141.05,
+      "text": "Tief unten fanden die Magier von Icathia etwas Dunkles."
+    },
+    {
+      "start": 141.45,
+      "end": 143.11,
+      "text": "Etwas Uraltes."
+    },
+    {
+      "start": 143.51,
+      "end": 145.07,
+      "text": "Etwas Hungriges."
+    },
+    {
+      "start": 145.47,
+      "end": 148.61,
+      "text": "Jax bekam den Befehl, diese Magier zu bewachen."
+    },
+    {
+      "start": 149.01,
+      "end": 151.7,
+      "text": "So sah er die Wahrheit vor fast allen anderen."
+    },
+    {
+      "start": 152.1,
+      "end": 155.04,
+      "text": "Die Wächter konnten diese Macht kaum zurückhalten."
+    },
+    {
+      "start": 155.44,
+      "end": 161.26,
+      "text": "Sie benutzten lange Stäbe mit Feuerschalen aus beschworenem Elementarfeuer an der Spitze."
+    },
+    {
+      "start": 161.66,
+      "end": 164.43,
+      "text": "Dieses Feuer konnte der Dunkelheit schaden."
+    },
+    {
+      "start": 164.83,
+      "end": 166.19,
+      "text": "Aber nur knapp."
+    },
+    {
+      "start": 166.59,
+      "end": 169.19,
+      "text": "Die Magier gaben der Macht einen Namen."
+    },
+    {
+      "start": 169.59,
+      "end": 171.49,
+      "text": "Sie nannten sie die Leere."
+    },
+    {
+      "start": 171.89,
+      "end": 174.37,
+      "text": "Nun kommt die Frage, die alles entschied."
+    },
+    {
+      "start": 174.77,
+      "end": 180.29,
+      "text": "War das eine Waffe, oder war es eine Katastrophe, die nur auf Erlaubnis wartete?"
+    },
+    {
+      "start": 180.69,
+      "end": 184.67,
+      "text": "Der herrschende Rat von Icathia sah nur eine Chance."
+    },
+    {
+      "start": 185.07,
+      "end": 189.05,
+      "text": "Endlich hatten sie etwas, das die Aufgestiegenen besiegen könnte."
+    },
+    {
+      "start": 189.45,
+      "end": 192.0,
+      "text": "Endlich konnten sie Shurima abschütteln."
+    },
+    {
+      "start": 192.4,
+      "end": 194.47,
+      "text": "Jax sah etwas anderes."
+    },
+    {
+      "start": 194.87,
+      "end": 199.02,
+      "text": "Ein wahrer Waffenmeister kennt eine Regel über allen anderen."
+    },
+    {
+      "start": 199.42,
+      "end": 202.64,
+      "text": "Vertraue niemals einer Waffe, die du nicht verstehst."
+    },
+    {
+      "start": 203.04,
+      "end": 207.25,
+      "text": "Und erhebe niemals eine Waffe, die du nicht beherrschen kannst."
+    },
+    {
+      "start": 207.65,
+      "end": 213.21,
+      "text": "Später bereute er, dass er die Magier auf dem Weg von Saabera nicht getötet hatte."
+    },
+    {
+      "start": 213.61,
+      "end": 217.43,
+      "text": "Dieses Bedauern würde ihn Tausende von Jahren begleiten."
+    },
+    {
+      "start": 217.83,
+      "end": 220.12,
+      "text": "Denn der Rat hörte nicht zu."
+    },
+    {
+      "start": 220.52,
+      "end": 223.28,
+      "text": "Sie krönten einen neuen Magierkönig."
+    },
+    {
+      "start": 223.68,
+      "end": 226.24,
+      "text": "Sie bauten die Kohari neu auf."
+    },
+    {
+      "start": 226.64,
+      "end": 230.99,
+      "text": "Und Jax war trotz seiner Angst einer der Ersten, die sich anschlossen."
+    },
+    {
+      "start": 231.39,
+      "end": 237.18,
+      "text": "Warum sollte er sich einem Plan anschließen, der seiner Meinung nach zum Scheitern verurteilt war?"
+    },
+    {
+      "start": 237.58,
+      "end": 239.95,
+      "text": "Weil sein Volk sich endlich erhob."
+    },
+    {
+      "start": 240.35,
+      "end": 242.85,
+      "text": "Weil der Eid noch in ihm lebte."
+    },
+    {
+      "start": 243.25,
+      "end": 247.61,
+      "text": "Und weil er, wenn Icathia kämpfen würde, ganz vorne stehen würde."
+    },
+    {
+      "start": 248.01,
+      "end": 250.24,
+      "text": "Am Anfang funktionierte es."
+    },
+    {
+      "start": 250.64,
+      "end": 253.55,
+      "text": "Genau das macht diese Geschichte so grausam."
+    },
+    {
+      "start": 253.95,
+      "end": 256.54,
+      "text": "Icathia gewann die ersten Schlachten."
+    },
+    {
+      "start": 256.94,
+      "end": 259.47,
+      "text": "Jax kämpfte in den vordersten Reihen."
+    },
+    {
+      "start": 259.87,
+      "end": 262.97,
+      "text": "Er tötete im Kampf sogar einen der Aufgestiegenen."
+    },
+    {
+      "start": 263.37,
+      "end": 265.56,
+      "text": "Denk einen Moment darüber nach."
+    },
+    {
+      "start": 265.96,
+      "end": 268.8,
+      "text": "Das waren die legendären Krieger des Reichs."
+    },
+    {
+      "start": 269.2,
+      "end": 273.08,
+      "text": "Und ein Wächter aus Icathia brachte einen von ihnen zu Fall."
+    },
+    {
+      "start": 273.48,
+      "end": 277.52,
+      "text": "Die Leiche wurde durch die befreite Stadt Bai-Zhek getragen."
+    },
+    {
+      "start": 277.92,
+      "end": 282.59,
+      "text": "Zum ersten Mal war Icathia nicht derjenige, der gewarnt wurde."
+    },
+    {
+      "start": 282.99,
+      "end": 285.85,
+      "text": "Zum ersten Mal jubelte Icathia."
+    },
+    {
+      "start": 286.25,
+      "end": 289.31,
+      "text": "Aber Shurima hatte noch mehr Aufgestiegene."
+    },
+    {
+      "start": 289.71,
+      "end": 294.48,
+      "text": "Und bald kam das gesamte Heer der Aufgestiegenen für Icathia selbst."
+    },
+    {
+      "start": 294.88,
+      "end": 300.58,
+      "text": "Jax und seine Kameraden von den Kohari nahmen ihren Platz in der vordersten Reihe ein."
+    },
+    {
+      "start": 300.98,
+      "end": 305.22,
+      "text": "Die Armeen verwandelten die Erde unter ihnen in Schlamm und Blut."
+    },
+    {
+      "start": 305.62,
+      "end": 309.95,
+      "text": "Dann entschieden die Magier und Priester, dass der Moment gekommen war."
+    },
+    {
+      "start": 310.35,
+      "end": 312.48,
+      "text": "Sie entfesselten die Leere."
+    },
+    {
+      "start": 312.88,
+      "end": 316.1,
+      "text": "Am Anfang muss es wie ein Sieg ausgesehen haben."
+    },
+    {
+      "start": 316.5,
+      "end": 318.79,
+      "text": "Soldaten aus Shurima starben."
+    },
+    {
+      "start": 319.19,
+      "end": 321.89,
+      "text": "Sogar Aufgestiegene wurden ausgelöscht."
+    },
+    {
+      "start": 322.29,
+      "end": 324.88,
+      "text": "Aber die Leere wählt keine Seiten."
+    },
+    {
+      "start": 325.28,
+      "end": 328.49,
+      "text": "Sie kennt keinen Unterschied zwischen Freund und Feind."
+    },
+    {
+      "start": 328.89,
+      "end": 330.56,
+      "text": "Sie verschlingt nur."
+    },
+    {
+      "start": 330.96,
+      "end": 335.24,
+      "text": "Menschen aus Icathia starben neben Menschen aus Shurima."
+    },
+    {
+      "start": 335.64,
+      "end": 337.31,
+      "text": "Mauern stürzten ein."
+    },
+    {
+      "start": 337.71,
+      "end": 341.49,
+      "text": "Tausende wurden in kaltes, stilles Nichts verschluckt."
+    },
+    {
+      "start": 341.89,
+      "end": 345.04,
+      "text": "In wenigen Augenblicken war Icathia verloren."
+    },
+    {
+      "start": 345.44,
+      "end": 346.56,
+      "text": "Nicht erobert."
+    },
+    {
+      "start": 346.96,
+      "end": 348.15,
+      "text": "Nicht besetzt."
+    },
+    {
+      "start": 348.55,
+      "end": 349.29,
+      "text": "Ausgelöscht."
+    },
+    {
+      "start": 349.69,
+      "end": 353.99,
+      "text": "Jax überlebte, und dieses Überleben war seine eigene Strafe."
+    },
+    {
+      "start": 354.39,
+      "end": 359.01,
+      "text": "Er ritt zu dem zerstörten Krater, wo die Leere beschworen worden war."
+    },
+    {
+      "start": 359.41,
+      "end": 361.01,
+      "text": "Er hatte noch einen Plan."
+    },
+    {
+      "start": 361.41,
+      "end": 366.09,
+      "text": "Die alten Kohari hatten sich für ihren König in ihre Schwerter gestürzt."
+    },
+    {
+      "start": 366.49,
+      "end": 368.01,
+      "text": "Er würde dasselbe tun."
+    },
+    {
+      "start": 368.41,
+      "end": 372.99,
+      "text": "Aber bevor er sein Leben beenden konnte, sah er etwas in den Trümmern."
+    },
+    {
+      "start": 373.39,
+      "end": 376.66,
+      "text": "Einen weggeworfenen Stab mit einer Feuerschale."
+    },
+    {
+      "start": 377.06,
+      "end": 379.64,
+      "text": "Einen der Stäbe aus Saabera."
+    },
+    {
+      "start": 380.04,
+      "end": 383.18,
+      "text": "Und sein Elementarfeuer brannte noch immer."
+    },
+    {
+      "start": 383.58,
+      "end": 388.75,
+      "text": "Mitten in der völligen Zerstörung weigerte sich ein kleines Licht zu sterben."
+    },
+    {
+      "start": 389.15,
+      "end": 391.97,
+      "text": "Dieses Licht änderte seine Entscheidung."
+    },
+    {
+      "start": 392.37,
+      "end": 394.0,
+      "text": "Er hob den Stab auf."
+    },
+    {
+      "start": 394.4,
+      "end": 397.23,
+      "text": "Er ließ die Ruinen seiner Heimat hinter sich."
+    },
+    {
+      "start": 397.63,
+      "end": 401.32,
+      "text": "Und er gab dieser Flamme in seinem Herzen einen Namen."
+    },
+    {
+      "start": 401.72,
+      "end": 404.3,
+      "text": "Das letzte Licht von Icathia."
+    },
+    {
+      "start": 404.7,
+      "end": 407.49,
+      "text": "Von diesem Tag an war Saijax verschwunden."
+    },
+    {
+      "start": 407.89,
+      "end": 411.84,
+      "text": "Trauernd und voller Scham legte er seinen alten Namen ab."
+    },
+    {
+      "start": 412.24,
+      "end": 414.15,
+      "text": "Er wurde nur noch Jax."
+    },
+    {
+      "start": 414.55,
+      "end": 416.22,
+      "text": "Er wurde ein Wanderer."
+    },
+    {
+      "start": 416.62,
+      "end": 420.99,
+      "text": "Er reiste durch die bekannte Welt und über jede Karte hinaus."
+    },
+    {
+      "start": 421.39,
+      "end": 427.45,
+      "text": "Das Tragen des Elementarfeuers verlängerte sein Leben weit über normale Grenzen hinaus."
+    },
+    {
+      "start": 427.85,
+      "end": 430.61,
+      "text": "Sein Volk war schon lange langlebig."
+    },
+    {
+      "start": 431.01,
+      "end": 432.97,
+      "text": "Jax lebte noch länger."
+    },
+    {
+      "start": 433.37,
+      "end": 434.67,
+      "text": "Jahrhunderte vergingen."
+    },
+    {
+      "start": 435.07,
+      "end": 437.37,
+      "text": "Reiche stiegen auf und fielen."
+    },
+    {
+      "start": 437.77,
+      "end": 441.17,
+      "text": "Aber es gab einen Haken, und er war schmerzhaft."
+    },
+    {
+      "start": 441.57,
+      "end": 446.34,
+      "text": "Je weiter er sich von Icathia entfernte, desto schwächer brannte die Flamme."
+    },
+    {
+      "start": 446.74,
+      "end": 448.88,
+      "text": "Manchmal erlosch sie fast."
+    },
+    {
+      "start": 449.28,
+      "end": 451.86,
+      "text": "Verstehst du, was das bedeutete?"
+    },
+    {
+      "start": 452.26,
+      "end": 455.58,
+      "text": "Er konnte nicht einfach vor seiner Vergangenheit davonlaufen."
+    },
+    {
+      "start": 455.98,
+      "end": 459.32,
+      "text": "Das Licht band ihn an den Ort seines Versagens."
+    },
+    {
+      "start": 459.72,
+      "end": 462.35,
+      "text": "Und an die Pflicht, die er noch schuldete."
+    },
+    {
+      "start": 462.75,
+      "end": 468.22,
+      "text": "Die letzten überlebenden Aufgestiegenen hatten den Vormarsch der Leere aufgehalten."
+    },
+    {
+      "start": 468.62,
+      "end": 471.51,
+      "text": "Aber aufgehalten ist nicht besiegt."
+    },
+    {
+      "start": 471.91,
+      "end": 474.99,
+      "text": "Die Bedrohung blieb und wartete in der Dunkelheit."
+    },
+    {
+      "start": 475.39,
+      "end": 478.11,
+      "text": "Also schwor Jax einen neuen Eid."
+    },
+    {
+      "start": 478.51,
+      "end": 481.4,
+      "text": "Er würde die Kohari neu aufbauen."
+    },
+    {
+      "start": 481.8,
+      "end": 483.64,
+      "text": "Diesmal nicht für einen König."
+    },
+    {
+      "start": 484.04,
+      "end": 485.5,
+      "text": "Für die ganze Welt."
+    },
+    {
+      "start": 485.9,
+      "end": 494.62,
+      "text": "Er würde Krieger suchen, die stark genug, mutig genug und standhaft genug waren, an seiner Seite zu stehen, wenn die Dunkelheit zurückkehrte."
+    },
+    {
+      "start": 495.02,
+      "end": 497.6,
+      "text": "Und wie prüft ein Mann Krieger?"
+    },
+    {
+      "start": 498.0,
+      "end": 499.55,
+      "text": "Jax kämpft gegen sie."
+    },
+    {
+      "start": 499.95,
+      "end": 502.13,
+      "text": "Wieder und wieder und wieder."
+    },
+    {
+      "start": 502.53,
+      "end": 506.24,
+      "text": "Deshalb findet man ihn vielleicht an den seltsamsten Orten."
+    },
+    {
+      "start": 506.64,
+      "end": 511.88,
+      "text": "Einmal saß er in Demacia mit gekreuzten Beinen mitten auf einer Brücke."
+    },
+    {
+      "start": 512.28,
+      "end": 515.23,
+      "text": "Seine Straßenlaterne lag auf seinen Knien."
+    },
+    {
+      "start": 515.63,
+      "end": 518.29,
+      "text": "Er aß ruhig ein hartgekochtes Ei."
+    },
+    {
+      "start": 518.69,
+      "end": 524.68,
+      "text": "Krieger warteten am Ende der Brücke und stritten darüber, wer als Nächster gegen ihn antreten würde."
+    },
+    {
+      "start": 525.08,
+      "end": 527.1,
+      "text": "Einer nach dem anderen kamen sie."
+    },
+    {
+      "start": 527.5,
+      "end": 529.69,
+      "text": "Einer nach dem anderen fielen sie."
+    },
+    {
+      "start": 530.09,
+      "end": 532.87,
+      "text": "Er verspottete sie, während er kämpfte."
+    },
+    {
+      "start": 533.27,
+      "end": 538.3,
+      "text": "Er wich aus, parierte und schlug sie mit schmerzhaften, genauen Schlägen nieder."
+    },
+    {
+      "start": 538.7,
+      "end": 541.28,
+      "text": "Es sah nach Arroganz aus."
+    },
+    {
+      "start": 541.68,
+      "end": 543.46,
+      "text": "Zum Teil war es das auch."
+    },
+    {
+      "start": 543.86,
+      "end": 548.28,
+      "text": "Jax liebt eine echte Herausforderung, und er findet selten eine."
+    },
+    {
+      "start": 548.68,
+      "end": 552.76,
+      "text": "Aber wenn man genauer hinsieht, war die Brücke eine Prüfung."
+    },
+    {
+      "start": 553.16,
+      "end": 555.24,
+      "text": "Er bewachte keine Straße."
+    },
+    {
+      "start": 555.64,
+      "end": 559.59,
+      "text": "Er suchte Menschen, die sich einem echten Monster stellen konnten."
+    },
+    {
+      "start": 559.99,
+      "end": 565.3,
+      "text": "Am Ende jenes Tages kam Fiora vom Haus Laurent selbst, um gegen ihn zu kämpfen."
+    },
+    {
+      "start": 565.7,
+      "end": 568.81,
+      "text": "Sie war eine der besten Klingen von Demacia."
+    },
+    {
+      "start": 569.21,
+      "end": 573.38,
+      "text": "Endlich hatte Jax jemanden, der seine volle Aufmerksamkeit wert war."
+    },
+    {
+      "start": 573.78,
+      "end": 576.57,
+      "text": "Wir wissen nicht, wie dieser Kampf endete."
+    },
+    {
+      "start": 576.97,
+      "end": 579.63,
+      "text": "Wir wissen nur, dass beide überlebten."
+    },
+    {
+      "start": 580.03,
+      "end": 582.67,
+      "text": "Und das war für Jax schon selten."
+    },
+    {
+      "start": 583.07,
+      "end": 588.82,
+      "text": "Seit Jahrhunderten kämpft er gegen Wesen mit großem Können, Mut und großer Macht."
+    },
+    {
+      "start": 589.22,
+      "end": 594.95,
+      "text": "Doch keiner hat ihn vollständig davon überzeugt, dass er gegen die kommende Dunkelheit ziehen kann."
+    },
+    {
+      "start": 595.35,
+      "end": 597.08,
+      "text": "Verlangt er zu viel?"
+    },
+    {
+      "start": 597.48,
+      "end": 602.56,
+      "text": "Oder weiß er einfach besser als jeder andere Lebende, was die Leere wirklich ist?"
+    },
+    {
+      "start": 602.96,
+      "end": 607.42,
+      "text": "Er sah zu, wie sie seine Heimat in wenigen Augenblicken auslöschte."
+    },
+    {
+      "start": 607.82,
+      "end": 612.23,
+      "text": "Er wird keine unvorbereiteten Krieger für seine Hoffnung sterben lassen."
+    },
+    {
+      "start": 612.63,
+      "end": 614.11,
+      "text": "Also sucht er weiter."
+    },
+    {
+      "start": 614.51,
+      "end": 615.7,
+      "text": "Er prüft weiter."
+    },
+    {
+      "start": 616.1,
+      "end": 617.96,
+      "text": "Er trägt das Licht weiter."
+    },
+    {
+      "start": 618.36,
+      "end": 620.82,
+      "text": "Verwechsle seine Witze nicht mit Frieden."
+    },
+    {
+      "start": 621.22,
+      "end": 625.16,
+      "text": "Der Fall von Icathia erfüllt Jax noch immer mit Zweifel."
+    },
+    {
+      "start": 625.56,
+      "end": 627.86,
+      "text": "Er fragt sich, was er hätte tun sollen."
+    },
+    {
+      "start": 628.26,
+      "end": 631.43,
+      "text": "Er fragt sich, ob er die Magier hätte aufhalten können."
+    },
+    {
+      "start": 631.83,
+      "end": 635.85,
+      "text": "Er fragt sich, ob Überleben Mut war oder Feigheit."
+    },
+    {
+      "start": 636.25,
+      "end": 639.02,
+      "text": "Aber eine Sache hat sich nie geändert."
+    },
+    {
+      "start": 639.42,
+      "end": 643.82,
+      "text": "Wenn die letzte Schlacht kommt, wird Jax gegen die Leere stehen."
+    },
+    {
+      "start": 644.22,
+      "end": 646.57,
+      "text": "Selbst wenn er allein stehen muss."
+    },
+    {
+      "start": 646.97,
+      "end": 649.56,
+      "text": "Heute hat er kein festes Zuhause."
+    },
+    {
+      "start": 649.96,
+      "end": 655.3,
+      "text": "Er ist ein Söldner, ein Wanderer und der selbsternannte Großmeister der Waffen."
+    },
+    {
+      "start": 655.7,
+      "end": 658.96,
+      "text": "Aber sein wirklicher Titel ist schwerer als das."
+    },
+    {
+      "start": 659.36,
+      "end": 662.44,
+      "text": "Er ist der einzige Überlebende der Kohari."
+    },
+    {
+      "start": 662.84,
+      "end": 672.04,
+      "text": "Er ist ein Mann, der sein Königreich, seinen Namen und seinen Zweck verlor und dann aus einer einzigen Flamme einen neuen Zweck aufbaute."
+    },
+    {
+      "start": 672.44,
+      "end": 677.56,
+      "text": "Wenn du also das nächste Mal diese Straßenlaterne siehst, lache nicht zu schnell."
+    },
+    {
+      "start": 677.96,
+      "end": 679.55,
+      "text": "Das ist keine Lampe."
+    },
+    {
+      "start": 679.95,
+      "end": 688.11,
+      "text": "Das ist das letzte Licht von Icathia, das noch immer in den Händen des Mannes brennt, der sich weigert, sein Volk vergessen zu lassen."
+    }
+  ]
+}

@@ -1,0 +1,892 @@
+{
+  "champion": "Sion",
+  "language": "german",
+  "duration": 657.45,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.92,
+      "text": "Stell dir vor, du stehst auf einer Stadtmauer und siehst ein Heer näher kommen."
+    },
+    {
+      "start": 5.32,
+      "end": 8.86,
+      "text": "Dann siehst du einen einzigen Mann, der allen vorausgeht."
+    },
+    {
+      "start": 9.26,
+      "end": 13.27,
+      "text": "Er versteckt sich hinter keinem Schild und wartet auf keinen Befehl."
+    },
+    {
+      "start": 13.67,
+      "end": 16.86,
+      "text": "Seine Axt allein verrät jedem, wer da kommt."
+    },
+    {
+      "start": 17.26,
+      "end": 21.67,
+      "text": "Seine Verbündeten machen ihm Platz, und seine Feinde weichen zurück."
+    },
+    {
+      "start": 22.07,
+      "end": 26.83,
+      "text": "Was macht einen einzigen Krieger für ganze Heere so furchterregend?"
+    },
+    {
+      "start": 27.23,
+      "end": 31.61,
+      "text": "Ist es seine Kraft oder der Eid, den er seinen Vorfahren schwor?"
+    },
+    {
+      "start": 32.01,
+      "end": 35.87,
+      "text": "Ein einfacher Eid, der ihm aber keinen Ausweg ließ."
+    },
+    {
+      "start": 36.27,
+      "end": 41.3,
+      "text": "In Noxus bedeutete der Name Sion, dass die Schlacht wirklich begonnen hatte."
+    },
+    {
+      "start": 41.7,
+      "end": 45.3,
+      "text": "Er bedeutete auch, dass nichts vor ihm stehen bleiben würde."
+    },
+    {
+      "start": 45.7,
+      "end": 51.45,
+      "text": "Doch was geschieht, wenn ein Mann, der nie zurückweicht, auf einen Feind trifft, der keine Angst kennt?"
+    },
+    {
+      "start": 51.85,
+      "end": 57.55,
+      "text": "Dies ist der Anfang der Geschichte von Sion, dem Krieger, der keinen einzigen Schritt zurückwich."
+    },
+    {
+      "start": 57.95,
+      "end": 62.43,
+      "text": "Vor mehr als einem Jahrhundert war Sion ein Kriegsherr von Noxus."
+    },
+    {
+      "start": 62.83,
+      "end": 65.25,
+      "text": "Er war nicht für kluge Pläne berühmt."
+    },
+    {
+      "start": 65.65,
+      "end": 68.37,
+      "text": "Er war berühmt, weil nichts vor ihm stehen blieb."
+    },
+    {
+      "start": 68.77,
+      "end": 71.83,
+      "text": "Er stammte aus einer alten Kriegerkultur."
+    },
+    {
+      "start": 72.23,
+      "end": 76.82,
+      "text": "Diese Kultur war Teil von Noxus, seit das Reich gegründet worden war."
+    },
+    {
+      "start": 77.22,
+      "end": 80.99,
+      "text": "Und zu seiner Zeit war Sion der Letzte seiner Art."
+    },
+    {
+      "start": 81.39,
+      "end": 84.45,
+      "text": "Er hatte seinen Vorfahren einen Eid geschworen."
+    },
+    {
+      "start": 84.85,
+      "end": 88.2,
+      "text": "Im Kampf würde er niemals einen Schritt zurückweichen."
+    },
+    {
+      "start": 88.6,
+      "end": 93.31,
+      "text": "Und wenn seine Zeit käme, würde er den stolzen Tod eines Kriegers sterben."
+    },
+    {
+      "start": 93.71,
+      "end": 96.91,
+      "text": "Seine Methoden waren brutal, und sie wirkten."
+    },
+    {
+      "start": 97.31,
+      "end": 100.39,
+      "text": "Immer wieder errang er grausame Siege für Noxus."
+    },
+    {
+      "start": 100.79,
+      "end": 105.24,
+      "text": "Als ein Feind Noxus schließlich zurückdrängte, schockierte das alle."
+    },
+    {
+      "start": 105.64,
+      "end": 108.67,
+      "text": "Dieser Feind war Demacia, im Westen."
+    },
+    {
+      "start": 109.07,
+      "end": 113.45,
+      "text": "Demacianische Truppen trieben die noxianischen Kriegstrupps nach Osten."
+    },
+    {
+      "start": 113.85,
+      "end": 118.22,
+      "text": "Sie drängten sie hinter die Mauern einer Stadt namens Hvardis zurück."
+    },
+    {
+      "start": 118.62,
+      "end": 123.16,
+      "text": "Sion führte weit entfernt einen Feldzug, in den Argent Mountains."
+    },
+    {
+      "start": 123.56,
+      "end": 127.48,
+      "text": "Als die Nachricht ihn erreichte, wandte er sich wütend nach Süden."
+    },
+    {
+      "start": 127.88,
+      "end": 132.38,
+      "text": "Die Demacianer bereiteten sich nicht darauf vor, die Stadt zu belagern."
+    },
+    {
+      "start": 132.78,
+      "end": 135.9,
+      "text": "Sie hatten Noxus von ihren Ländern vertrieben."
+    },
+    {
+      "start": 136.3,
+      "end": 139.29,
+      "text": "Nun bereiteten sie sich darauf vor, nach Hause zu gehen."
+    },
+    {
+      "start": 139.69,
+      "end": 141.39,
+      "text": "Sion kümmerte das nicht."
+    },
+    {
+      "start": 141.79,
+      "end": 144.96,
+      "text": "Für ihn war es eine Beleidigung, sie gehen zu lassen."
+    },
+    {
+      "start": 145.36,
+      "end": 150.07,
+      "text": "Er bereitete seine Truppen darauf vor, sie für ihre Kühnheit zu bestrafen."
+    },
+    {
+      "start": 150.47,
+      "end": 155.05,
+      "text": "Doch der noxianische Kommandant von Hvardis wollte keinen weiteren Kampf."
+    },
+    {
+      "start": 155.45,
+      "end": 158.88,
+      "text": "Er hatte bereits mehrmals gegen die Demacianer verloren."
+    },
+    {
+      "start": 159.28,
+      "end": 163.7,
+      "text": "Er versteckte sich gern hinter den Mauern und ließ sie einfach fortgehen."
+    },
+    {
+      "start": 164.1,
+      "end": 166.58,
+      "text": "Sion sah das als Feigheit."
+    },
+    {
+      "start": 166.98,
+      "end": 170.39,
+      "text": "Also warf Sion den Kommandanten von den Stadtmauern."
+    },
+    {
+      "start": 170.79,
+      "end": 172.72,
+      "text": "Dann befahl er den Angriff."
+    },
+    {
+      "start": 173.12,
+      "end": 176.99,
+      "text": "Sion stürmte geradewegs durch die demacianischen Reihen."
+    },
+    {
+      "start": 177.39,
+      "end": 179.8,
+      "text": "Er suchte nicht irgendeinen Soldaten."
+    },
+    {
+      "start": 180.2,
+      "end": 183.5,
+      "text": "Er jagte ihren Anführer, König Jarvan den Ersten."
+    },
+    {
+      "start": 183.9,
+      "end": 188.14,
+      "text": "Sein eigener Kriegstrupp stürmte mit ihm, ohne Angst vor dem Tod."
+    },
+    {
+      "start": 188.54,
+      "end": 191.63,
+      "text": "Doch die Soldaten von Hvardis waren nicht wie sie."
+    },
+    {
+      "start": 192.03,
+      "end": 193.44,
+      "text": "Ihr Mut brach."
+    },
+    {
+      "start": 193.84,
+      "end": 198.34,
+      "text": "Sie rannten zurück in die Stadt und ließen Sion umzingelt zurück."
+    },
+    {
+      "start": 198.74,
+      "end": 201.91,
+      "text": "Einer nach dem anderen fielen seine vertrauten Krieger."
+    },
+    {
+      "start": 202.31,
+      "end": 204.07,
+      "text": "Bald war Sion allein."
+    },
+    {
+      "start": 204.47,
+      "end": 207.31,
+      "text": "Ein Dutzend Schwerter hatte ihn durchbohrt."
+    },
+    {
+      "start": 207.71,
+      "end": 210.81,
+      "text": "Zwanzig Armbrustbolzen steckten in seinem Körper."
+    },
+    {
+      "start": 211.21,
+      "end": 213.86,
+      "text": "Trotzdem bewegte er sich weiter vorwärts."
+    },
+    {
+      "start": 214.26,
+      "end": 217.2,
+      "text": "Trotzdem wich er keinen einzigen Schritt zurück."
+    },
+    {
+      "start": 217.6,
+      "end": 220.15,
+      "text": "Endlich erreichte er König Jarvan."
+    },
+    {
+      "start": 220.55,
+      "end": 223.33,
+      "text": "Ihr Kampf war brutal und kurz."
+    },
+    {
+      "start": 223.73,
+      "end": 227.61,
+      "text": "Und Jarvan war es, der den tödlichen Schlag versetzte."
+    },
+    {
+      "start": 228.01,
+      "end": 229.91,
+      "text": "Sion ließ seine Axt fallen."
+    },
+    {
+      "start": 230.31,
+      "end": 234.56,
+      "text": "Mit einem letzten Kraftausbruch riss er dem König die Krone herunter."
+    },
+    {
+      "start": 234.96,
+      "end": 237.95,
+      "text": "Dann schloss sich seine Hand um Jarvans Kehle."
+    },
+    {
+      "start": 238.35,
+      "end": 242.18,
+      "text": "Die Wachen des Königs stachen immer wieder auf Sion ein."
+    },
+    {
+      "start": 242.58,
+      "end": 244.79,
+      "text": "Sein Griff lockerte sich nicht."
+    },
+    {
+      "start": 245.19,
+      "end": 249.19,
+      "text": "Erst als Jarvan tot war, ließ Sion endlich los."
+    },
+    {
+      "start": 249.59,
+      "end": 252.48,
+      "text": "Erst dann erlaubte er dem Tod, ihn zu holen."
+    },
+    {
+      "start": 252.88,
+      "end": 256.72,
+      "text": "Er hatte seinen Eid bis zum allerletzten Moment gehalten."
+    },
+    {
+      "start": 257.12,
+      "end": 259.97,
+      "text": "Noxus trug seinen Körper in Ehren zurück."
+    },
+    {
+      "start": 260.37,
+      "end": 264.78,
+      "text": "Die Krone des demacianischen Königs war noch in seinem toten Griff."
+    },
+    {
+      "start": 265.18,
+      "end": 269.56,
+      "text": "Er wurde zur Immortal Bastion gebracht, dem Herzen des Reiches."
+    },
+    {
+      "start": 269.96,
+      "end": 274.32,
+      "text": "Dort errichtete Noxus ein riesiges Denkmal über seinem Grab."
+    },
+    {
+      "start": 274.72,
+      "end": 277.9,
+      "text": "Sion sollte für alle Zeit in Erinnerung bleiben."
+    },
+    {
+      "start": 278.3,
+      "end": 280.73,
+      "text": "Ein halbes Jahrhundert lang ruhte er."
+    },
+    {
+      "start": 281.13,
+      "end": 283.9,
+      "text": "Doch Reiche bleiben nicht für immer stark."
+    },
+    {
+      "start": 284.3,
+      "end": 288.55,
+      "text": "Die Vorherrschaft von Noxus verblasste in den Jahren nach seinem Tod."
+    },
+    {
+      "start": 288.95,
+      "end": 293.12,
+      "text": "Der Großgeneral, der damals herrschte, war Boram Darkwill."
+    },
+    {
+      "start": 293.52,
+      "end": 296.63,
+      "text": "Er wollte den verlorenen Ruhm des Reiches zurück."
+    },
+    {
+      "start": 297.03,
+      "end": 300.27,
+      "text": "Und er war bereit, fast jeden Preis dafür zu zahlen."
+    },
+    {
+      "start": 300.67,
+      "end": 304.07,
+      "text": "Darkwill hatte mächtige und geheime Verbündete."
+    },
+    {
+      "start": 304.47,
+      "end": 307.96,
+      "text": "Sie waren eine geheime Gruppe namens Black Rose."
+    },
+    {
+      "start": 308.36,
+      "end": 311.62,
+      "text": "Mit verbotener Magie öffneten sie Sions Grab."
+    },
+    {
+      "start": 312.02,
+      "end": 314.94,
+      "text": "Und sie brachten den lange toten Helden zurück."
+    },
+    {
+      "start": 315.34,
+      "end": 318.07,
+      "text": "Sion hatte sich seinen Tod verdient."
+    },
+    {
+      "start": 318.47,
+      "end": 321.54,
+      "text": "Niemand fragte ihn, ob er zurückkehren wollte."
+    },
+    {
+      "start": 321.94,
+      "end": 325.35,
+      "text": "Sie präsentierten ihn Darkwill einfach wie ein Geschenk."
+    },
+    {
+      "start": 325.75,
+      "end": 328.04,
+      "text": "Und Darkwill konnte nicht ablehnen."
+    },
+    {
+      "start": 328.44,
+      "end": 332.19,
+      "text": "Doch was zurückkehrte, war nicht der Mann, der gestorben war."
+    },
+    {
+      "start": 332.59,
+      "end": 337.02,
+      "text": "Sion kam zurück, getrieben von einem unnatürlichen Hunger nach Blut."
+    },
+    {
+      "start": 337.42,
+      "end": 339.36,
+      "text": "Er fühlte keinen Schmerz."
+    },
+    {
+      "start": 339.76,
+      "end": 341.91,
+      "text": "Er zeigte keine Zurückhaltung."
+    },
+    {
+      "start": 342.31,
+      "end": 346.51,
+      "text": "Er warf sich wie ein lebender Rammbock auf die Feinde von Noxus."
+    },
+    {
+      "start": 346.91,
+      "end": 349.17,
+      "text": "Alles vor ihm wurde zerstört."
+    },
+    {
+      "start": 349.57,
+      "end": 352.56,
+      "text": "Doch die Siege hatten einen schrecklichen Preis."
+    },
+    {
+      "start": 352.96,
+      "end": 355.16,
+      "text": "Sion ließ sich nicht kontrollieren."
+    },
+    {
+      "start": 355.56,
+      "end": 358.31,
+      "text": "Er tötete Freund und Feind ohne Reue."
+    },
+    {
+      "start": 358.71,
+      "end": 363.48,
+      "text": "Die Soldaten, die gezwungen waren, an seiner Seite zu kämpfen, begannen zu desertieren."
+    },
+    {
+      "start": 363.88,
+      "end": 367.23,
+      "text": "Schließlich musste selbst Darkwill die Wahrheit zugeben."
+    },
+    {
+      "start": 367.63,
+      "end": 370.62,
+      "text": "Die Waffe war zu gefährlich, um sie zu benutzen."
+    },
+    {
+      "start": 371.02,
+      "end": 373.77,
+      "text": "Er befahl, Sion erneut zu begraben."
+    },
+    {
+      "start": 374.17,
+      "end": 377.58,
+      "text": "Hunderte Krieger starben bei dem Versuch, ihn festzuhalten."
+    },
+    {
+      "start": 377.98,
+      "end": 380.33,
+      "text": "Endlich fesselten sie ihn mit Ketten."
+    },
+    {
+      "start": 380.73,
+      "end": 383.54,
+      "text": "Sie zerrten ihn zurück zur Immortal Bastion."
+    },
+    {
+      "start": 383.94,
+      "end": 387.29,
+      "text": "Und sie versiegelten ihn unter seiner riesigen Statue."
+    },
+    {
+      "start": 387.69,
+      "end": 393.19,
+      "text": "Ohne einen Kampf, von dem sie sich ernähren konnte, wandte sich die Blutmagie nach innen."
+    },
+    {
+      "start": 393.59,
+      "end": 397.26,
+      "text": "Sie füllte seinen Geist mit einer alles verzehrenden Wut."
+    },
+    {
+      "start": 397.66,
+      "end": 399.64,
+      "text": "Dort blieb er viele Jahre."
+    },
+    {
+      "start": 400.04,
+      "end": 402.6,
+      "text": "Weder lebendig noch wirklich tot."
+    },
+    {
+      "start": 403.0,
+      "end": 406.87,
+      "text": "In dieser Dunkelheit begann Sions Geist zu zerbrechen."
+    },
+    {
+      "start": 407.27,
+      "end": 410.1,
+      "text": "Seine Erinnerungen kamen in Bruchstücken."
+    },
+    {
+      "start": 410.5,
+      "end": 412.08,
+      "text": "Ein Schlachtfeld hier."
+    },
+    {
+      "start": 412.48,
+      "end": 413.84,
+      "text": "Ein Gesicht dort."
+    },
+    {
+      "start": 414.24,
+      "end": 418.24,
+      "text": "Manchmal stieg ein klarerer Gedanke durch den Wahnsinn auf."
+    },
+    {
+      "start": 418.64,
+      "end": 423.07,
+      "text": "Er erinnerte sich daran, einen König an der Kehle gehalten zu haben."
+    },
+    {
+      "start": 423.47,
+      "end": 427.52,
+      "text": "Er erinnerte sich daran, wie dieser letzte Herzschlag aufhörte."
+    },
+    {
+      "start": 427.92,
+      "end": 430.56,
+      "text": "Doch andere Erinnerungen blieben nicht."
+    },
+    {
+      "start": 430.96,
+      "end": 432.71,
+      "text": "Namen entglitten ihm."
+    },
+    {
+      "start": 433.11,
+      "end": 437.17,
+      "text": "Er konnte nicht immer sagen, wo er war oder wann er war."
+    },
+    {
+      "start": 437.57,
+      "end": 440.36,
+      "text": "Eine Warnung kehrte immer wieder zu ihm zurück."
+    },
+    {
+      "start": 440.76,
+      "end": 442.59,
+      "text": "Hüte dich vor den Raben."
+    },
+    {
+      "start": 442.99,
+      "end": 446.75,
+      "text": "Er klammerte sich an diese Worte wie ein Mann an ein Seil."
+    },
+    {
+      "start": 447.15,
+      "end": 448.99,
+      "text": "Doch wer hatte sie geflüstert?"
+    },
+    {
+      "start": 449.39,
+      "end": 451.67,
+      "text": "Und wovor warnten sie ihn?"
+    },
+    {
+      "start": 452.07,
+      "end": 454.02,
+      "text": "Er konnte sich nicht erinnern."
+    },
+    {
+      "start": 454.42,
+      "end": 457.06,
+      "text": "Etwas von Sion ist noch immer da drinnen."
+    },
+    {
+      "start": 457.46,
+      "end": 459.86,
+      "text": "Nur nicht genug, um ihn zu retten."
+    },
+    {
+      "start": 460.26,
+      "end": 464.82,
+      "text": "Als sein Grab sich erneut öffnete, hatte sich das Reich verändert."
+    },
+    {
+      "start": 465.22,
+      "end": 467.76,
+      "text": "Boram Darkwill war verschwunden."
+    },
+    {
+      "start": 468.16,
+      "end": 472.45,
+      "text": "Er war von einem General namens Jericho Swain gestürzt worden."
+    },
+    {
+      "start": 472.85,
+      "end": 475.88,
+      "text": "Doch Sion kümmerte sich kaum um all das."
+    },
+    {
+      "start": 476.28,
+      "end": 479.06,
+      "text": "Er brüllte und zerrte an seinen Fesseln."
+    },
+    {
+      "start": 479.46,
+      "end": 482.73,
+      "text": "Nur der Kampf konnte die Raserei in ihm beruhigen."
+    },
+    {
+      "start": 483.13,
+      "end": 485.56,
+      "text": "Also gab Swain ihm einen Kampf."
+    },
+    {
+      "start": 485.96,
+      "end": 489.44,
+      "text": "Sion wurde in einem eisernen Käfig angekettet."
+    },
+    {
+      "start": 489.84,
+      "end": 492.43,
+      "text": "Und er wurde zurück nach Hvardis gebracht."
+    },
+    {
+      "start": 492.83,
+      "end": 497.5,
+      "text": "Die Stadt, in der er vor mehr als einem Jahrhundert als Held gestorben war."
+    },
+    {
+      "start": 497.9,
+      "end": 502.15,
+      "text": "Unter Darkwills Herrschaft hatte sich Hvardis von Noxus losgesagt."
+    },
+    {
+      "start": 502.55,
+      "end": 505.83,
+      "text": "Nun sollte es für seine Rebellion bestraft werden."
+    },
+    {
+      "start": 506.23,
+      "end": 508.48,
+      "text": "Und Sion war die Strafe."
+    },
+    {
+      "start": 508.88,
+      "end": 512.35,
+      "text": "Als der Käfig sich öffnete, hielt er sich nicht zurück."
+    },
+    {
+      "start": 512.75,
+      "end": 515.81,
+      "text": "Er schlachtete die Verteidiger von Hvardis ab."
+    },
+    {
+      "start": 516.21,
+      "end": 518.95,
+      "text": "Er machte die Stadt dem Erdboden gleich."
+    },
+    {
+      "start": 519.35,
+      "end": 523.21,
+      "text": "Er lachte, während er ihre Türme mit bloßen Händen zerriss."
+    },
+    {
+      "start": 523.61,
+      "end": 527.8,
+      "text": "Andere Regionen, die Noxus verlassen hatten, hörten, was geschehen war."
+    },
+    {
+      "start": 528.2,
+      "end": 530.61,
+      "text": "Sie beugten aus Angst das Knie."
+    },
+    {
+      "start": 531.01,
+      "end": 532.85,
+      "text": "Dort steht Sion jetzt."
+    },
+    {
+      "start": 533.25,
+      "end": 537.61,
+      "text": "Er ist eine Bedrohung, die Noxus im Dunkeln angekettet hält."
+    },
+    {
+      "start": 538.01,
+      "end": 541.57,
+      "text": "Grobe Rüstung ist an sein verrottetes Fleisch geschraubt."
+    },
+    {
+      "start": 541.97,
+      "end": 546.08,
+      "text": "Seine Axt schwingt noch immer mit der Kraft des alten Kriegsherrn."
+    },
+    {
+      "start": 546.48,
+      "end": 550.5,
+      "text": "Doch zwischen diesen Schwüngen kämpft er darum, sich selbst zu erinnern."
+    },
+    {
+      "start": 550.9,
+      "end": 554.16,
+      "text": "Er erinnert sich nur an Bruchstücke seines Lebens."
+    },
+    {
+      "start": 554.56,
+      "end": 558.33,
+      "text": "Er erinnert sich noch weniger an alles seit seiner Rückkehr."
+    },
+    {
+      "start": 558.73,
+      "end": 563.31,
+      "text": "Wenn Tageslicht in sein sich öffnendes Grab flutet, begrüßt er es."
+    },
+    {
+      "start": 563.71,
+      "end": 567.13,
+      "text": "Denn es bedeutet eine Chance, seine Ketten abzuschütteln."
+    },
+    {
+      "start": 567.53,
+      "end": 571.17,
+      "text": "Eine Chance, seinen Hunger nach Blutvergießen zu stillen."
+    },
+    {
+      "start": 571.57,
+      "end": 577.14,
+      "text": "Eine Chance, den schreienden Wahnsinn in seinem Kopf für eine Weile zum Schweigen zu bringen."
+    },
+    {
+      "start": 577.54,
+      "end": 580.33,
+      "text": "Im Kampf wird der Lärm einfach."
+    },
+    {
+      "start": 580.73,
+      "end": 582.45,
+      "text": "Da ist ein Feind."
+    },
+    {
+      "start": 582.85,
+      "end": 584.66,
+      "text": "Da ist eine Axt."
+    },
+    {
+      "start": 585.06,
+      "end": 586.82,
+      "text": "Da ist Blut."
+    },
+    {
+      "start": 587.22,
+      "end": 592.37,
+      "text": "Und für einen Moment ergeben die zerbrochenen Stücke von Sion fast einen Sinn."
+    },
+    {
+      "start": 592.77,
+      "end": 595.53,
+      "text": "Doch wenn der Kampf endet, bleibt der Hunger."
+    },
+    {
+      "start": 595.93,
+      "end": 598.24,
+      "text": "Und die Ketten kehren immer zurück."
+    },
+    {
+      "start": 598.64,
+      "end": 602.18,
+      "text": "War Sion also ein Held oder ein Monster?"
+    },
+    {
+      "start": 602.58,
+      "end": 606.47,
+      "text": "Im Leben war er beides, und Noxus liebte ihn dafür."
+    },
+    {
+      "start": 606.87,
+      "end": 609.51,
+      "text": "Im Tod wurde er zu etwas Schlimmerem."
+    },
+    {
+      "start": 609.91,
+      "end": 612.76,
+      "text": "Nicht, weil er das Böse wählte."
+    },
+    {
+      "start": 613.16,
+      "end": 616.14,
+      "text": "Sondern weil sein Reich ihn nicht ruhen ließ."
+    },
+    {
+      "start": 616.54,
+      "end": 619.81,
+      "text": "Sie nahmen einen Mann, der in Ehre gestorben war."
+    },
+    {
+      "start": 620.21,
+      "end": 624.71,
+      "text": "Und sie machten ihn zu einer Sache, die nicht wieder in Ehre sterben kann."
+    },
+    {
+      "start": 625.11,
+      "end": 626.63,
+      "text": "Er hielt seinen Eid."
+    },
+    {
+      "start": 627.03,
+      "end": 628.76,
+      "text": "Er wich niemals zurück."
+    },
+    {
+      "start": 629.16,
+      "end": 631.52,
+      "text": "Er starb den Tod eines Kriegers."
+    },
+    {
+      "start": 631.92,
+      "end": 634.84,
+      "text": "Und trotzdem war es für Noxus nicht genug."
+    },
+    {
+      "start": 635.24,
+      "end": 639.26,
+      "text": "Nun wartet er im Dunkeln unter seiner eigenen Statue."
+    },
+    {
+      "start": 639.66,
+      "end": 642.69,
+      "text": "Er wartet darauf, dass das Grab sich öffnet."
+    },
+    {
+      "start": 643.09,
+      "end": 647.03,
+      "text": "Er wartet auf den nächsten Kampf, der seinen Geist übertönt."
+    },
+    {
+      "start": 647.43,
+      "end": 651.52,
+      "text": "Und wenn dieser Tag kommt, wird die Welt wieder vor ihm erzittern."
+    },
+    {
+      "start": 651.92,
+      "end": 654.3,
+      "text": "Denn der Krieg ist ewig."
+    },
+    {
+      "start": 654.7,
+      "end": 657.45,
+      "text": "Und Sion ist es auch, gegen seinen Willen."
+    }
+  ]
+}

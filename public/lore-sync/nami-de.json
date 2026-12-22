@@ -1,0 +1,857 @@
+{
+  "champion": "Nami",
+  "language": "german",
+  "duration": 618.17,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.36,
+      "text": "Tief unter dem Meer liegt ein Dorf, das die Sonne nie erreicht."
+    },
+    {
+      "start": 4.76,
+      "end": 8.65,
+      "text": "Seine Bewohner leben unter dem Schutz eines einzigen Lichts."
+    },
+    {
+      "start": 9.05,
+      "end": 13.97,
+      "text": "Ein leuchtender Stein steht zwischen ihnen und einer hungrigen Dunkelheit."
+    },
+    {
+      "start": 14.37,
+      "end": 18.01,
+      "text": "Aber was geschieht, wenn dieses Licht schwächer zu werden beginnt?"
+    },
+    {
+      "start": 18.41,
+      "end": 22.26,
+      "text": "Alle hundert Jahre naht ein gefürchteter Augenblick."
+    },
+    {
+      "start": 22.66,
+      "end": 26.54,
+      "text": "Ein Augenblick, in dem jemand allein hinabsteigen muss."
+    },
+    {
+      "start": 26.94,
+      "end": 33.0,
+      "text": "Und die junge Nami sah zum Stein hinauf und fragte sich, was das Meer für sie bereithielt."
+    },
+    {
+      "start": 33.4,
+      "end": 38.15,
+      "text": "Tief unter den Wellen, westlich von Mount Targon, leben die Marai."
+    },
+    {
+      "start": 38.55,
+      "end": 41.16,
+      "text": "Sie sind Vastaya des Meeres."
+    },
+    {
+      "start": 41.56,
+      "end": 47.14,
+      "text": "Und sie bauten ihr Zuhause an einem Ort, den kein vernünftiges Wesen wählen würde."
+    },
+    {
+      "start": 47.54,
+      "end": 51.6,
+      "text": "Nahe bei ihrem Dorf, tief unten, gibt es einen Riss."
+    },
+    {
+      "start": 52.0,
+      "end": 55.21,
+      "text": "Aus diesem Spalt kriecht eine hungrige Dunkelheit."
+    },
+    {
+      "start": 55.61,
+      "end": 59.71,
+      "text": "Kreaturen kommen daraus hervor, die alles Leben beenden wollen."
+    },
+    {
+      "start": 60.11,
+      "end": 63.98,
+      "text": "Die Marai konnten diese Dunkelheit nicht für immer bekämpfen."
+    },
+    {
+      "start": 64.38,
+      "end": 67.57,
+      "text": "Also waren sie auf ein Geschenk des Himmels angewiesen."
+    },
+    {
+      "start": 67.97,
+      "end": 71.17,
+      "text": "In der Mitte ihres Dorfes stand ein Mondstein."
+    },
+    {
+      "start": 71.57,
+      "end": 74.02,
+      "text": "Er leuchtete mit himmlischer Magie."
+    },
+    {
+      "start": 74.42,
+      "end": 78.44,
+      "text": "Sein seltsames Licht hielt die Kreaturen des Abgrunds zurück."
+    },
+    {
+      "start": 78.84,
+      "end": 80.82,
+      "text": "Aber nichts brennt für immer."
+    },
+    {
+      "start": 81.22,
+      "end": 85.59,
+      "text": "Etwa einmal alle hundert Jahre beginnt der Mondstein zu verblassen."
+    },
+    {
+      "start": 85.99,
+      "end": 90.33,
+      "text": "Und wenn er verblasst, muss jemand den Preis für seine Erneuerung zahlen."
+    },
+    {
+      "start": 90.73,
+      "end": 93.41,
+      "text": "Diese Person wird Tidecaller genannt."
+    },
+    {
+      "start": 93.81,
+      "end": 97.78,
+      "text": "Der Tidecaller muss allein in den eisigen Riss tauchen."
+    },
+    {
+      "start": 98.18,
+      "end": 101.15,
+      "text": "Hinunter dorthin, wo das Licht stirbt."
+    },
+    {
+      "start": 101.55,
+      "end": 104.47,
+      "text": "Hinunter dorthin, wo die Monster warten."
+    },
+    {
+      "start": 104.87,
+      "end": 110.47,
+      "text": "Dort muss der Tidecaller eine Perle des Abgrunds finden und lebend zurückbringen."
+    },
+    {
+      "start": 110.87,
+      "end": 113.97,
+      "text": "Dann steigt der Tidecaller zur Küste hinauf."
+    },
+    {
+      "start": 114.37,
+      "end": 117.7,
+      "text": "Ein Wanderer von Mount Targon soll ihn dort treffen."
+    },
+    {
+      "start": 118.1,
+      "end": 122.16,
+      "text": "Die Dunkelheit wird für weitere hundert Jahre zurückgehalten."
+    },
+    {
+      "start": 122.56,
+      "end": 128.09,
+      "text": "Vor langer Zeit schickten die Marai Gruppen ihrer stärksten Krieger in den Riss."
+    },
+    {
+      "start": 128.49,
+      "end": 130.86,
+      "text": "Das machte alles nur noch schlimmer."
+    },
+    {
+      "start": 131.26,
+      "end": 135.33,
+      "text": "Je mehr von ihnen hineingingen, desto stärker wurden die Monster."
+    },
+    {
+      "start": 135.73,
+      "end": 139.69,
+      "text": "Es war, als würde sich die Dunkelheit von ihrer Energie ernähren."
+    },
+    {
+      "start": 140.09,
+      "end": 145.61,
+      "text": "Eine mutige Seele, die einen legendären Stab trägt, der die Gezeiten beherrschen kann."
+    },
+    {
+      "start": 146.01,
+      "end": 147.94,
+      "text": "Das war das Ritual."
+    },
+    {
+      "start": 148.34,
+      "end": 152.51,
+      "text": "Ein Leben wurde riskiert, damit alle anderen leben konnten."
+    },
+    {
+      "start": 152.91,
+      "end": 155.22,
+      "text": "Nami wuchs mit dieser Geschichte auf."
+    },
+    {
+      "start": 155.62,
+      "end": 159.17,
+      "text": "Und schon als Kind wollte sie diese eine Person sein."
+    },
+    {
+      "start": 159.57,
+      "end": 163.26,
+      "text": "Nami war jung, impulsiv und äußerst stur."
+    },
+    {
+      "start": 163.66,
+      "end": 165.75,
+      "text": "Sie war eine starke Kämpferin."
+    },
+    {
+      "start": 166.15,
+      "end": 170.32,
+      "text": "Wenn sie glaubte, dass etwas richtig war, gab sie nicht nach."
+    },
+    {
+      "start": 170.72,
+      "end": 173.42,
+      "text": "Dann, in ihrer Jugend, geschah es."
+    },
+    {
+      "start": 173.82,
+      "end": 178.41,
+      "text": "Zum ersten Mal seit einem Jahrhundert begann der Mondstein schwächer zu werden."
+    },
+    {
+      "start": 178.81,
+      "end": 181.28,
+      "text": "Die Prüfung des Tidecaller begann."
+    },
+    {
+      "start": 181.68,
+      "end": 184.54,
+      "text": "Nami trat vor, bereit, sich zu beweisen."
+    },
+    {
+      "start": 184.94,
+      "end": 187.39,
+      "text": "Und die Ältesten sagten nein."
+    },
+    {
+      "start": 187.79,
+      "end": 191.0,
+      "text": "Sie sahen ihr Feuer und erkannten darin Gefahr."
+    },
+    {
+      "start": 191.4,
+      "end": 193.97,
+      "text": "Also wählten sie stattdessen Rasho."
+    },
+    {
+      "start": 194.37,
+      "end": 197.2,
+      "text": "Rasho war alles, was Nami nicht war."
+    },
+    {
+      "start": 197.6,
+      "end": 200.07,
+      "text": "Er nahm den Stab des Tidecaller."
+    },
+    {
+      "start": 200.47,
+      "end": 202.71,
+      "text": "Und er tauchte in den Abgrund."
+    },
+    {
+      "start": 203.11,
+      "end": 204.28,
+      "text": "Eine Woche verging."
+    },
+    {
+      "start": 204.68,
+      "end": 206.08,
+      "text": "Dann eine weitere."
+    },
+    {
+      "start": 206.48,
+      "end": 208.4,
+      "text": "Dann ein ganzer Monat."
+    },
+    {
+      "start": 208.8,
+      "end": 213.69,
+      "text": "In ihrer ganzen Geschichte war ein Tidecaller noch nie nicht zurückgekehrt."
+    },
+    {
+      "start": 214.09,
+      "end": 217.06,
+      "text": "Nun wurde der Mondstein jeden Tag schwächer."
+    },
+    {
+      "start": 217.46,
+      "end": 219.77,
+      "text": "Und die Ältesten stritten sich."
+    },
+    {
+      "start": 220.17,
+      "end": 224.65,
+      "text": "Sie warteten und diskutierten, während das Licht über ihnen verblasste."
+    },
+    {
+      "start": 225.05,
+      "end": 228.01,
+      "text": "Nami sah das und konnte es nicht ertragen."
+    },
+    {
+      "start": 228.41,
+      "end": 230.84,
+      "text": "Jemand musste dort hinuntergehen."
+    },
+    {
+      "start": 231.24,
+      "end": 234.35,
+      "text": "Jemand musste beenden, was Rasho begonnen hatte."
+    },
+    {
+      "start": 234.75,
+      "end": 240.51,
+      "text": "Oder die Dunkelheit würde heraufkommen, und es gäbe kein Dorf mehr, in dem man streiten konnte."
+    },
+    {
+      "start": 240.91,
+      "end": 242.65,
+      "text": "Also traf sie ihre Entscheidung."
+    },
+    {
+      "start": 243.05,
+      "end": 247.28,
+      "text": "Wenn sonst niemand gehen würde, konnte sie es genauso gut selbst tun."
+    },
+    {
+      "start": 247.68,
+      "end": 250.24,
+      "text": "Sie nahm den Bathystab ihrer Mutter."
+    },
+    {
+      "start": 250.64,
+      "end": 253.11,
+      "text": "Sie stürzte sich direkt ins Schwarz."
+    },
+    {
+      "start": 253.51,
+      "end": 255.67,
+      "text": "Die Wahrheit über Rasho."
+    },
+    {
+      "start": 256.07,
+      "end": 258.04,
+      "text": "Er war nicht einfach verschwunden."
+    },
+    {
+      "start": 258.44,
+      "end": 260.66,
+      "text": "Der Abgrund hatte ihn gebrochen."
+    },
+    {
+      "start": 261.06,
+      "end": 267.91,
+      "text": "Die Schrecken des Risses hatten den vorsichtigen Krieger, dem die Ältesten vertrauten, verdreht und verschlungen."
+    },
+    {
+      "start": 268.31,
+      "end": 271.47,
+      "text": "Nami stellte sich dem Ding, das ihn zerstört hatte."
+    },
+    {
+      "start": 271.87,
+      "end": 276.51,
+      "text": "Sie stellte sich dem Hunger, der hundert Jahre auf einen Besucher gewartet hatte."
+    },
+    {
+      "start": 276.91,
+      "end": 279.51,
+      "text": "Und irgendwie überlebte sie es."
+    },
+    {
+      "start": 279.91,
+      "end": 281.79,
+      "text": "Dann kehrte Nami zurück."
+    },
+    {
+      "start": 282.19,
+      "end": 284.89,
+      "text": "Sie trug die Perle des Abgrunds."
+    },
+    {
+      "start": 285.29,
+      "end": 288.51,
+      "text": "Sie trug den Stab des gefallenen Tidecaller."
+    },
+    {
+      "start": 288.91,
+      "end": 291.24,
+      "text": "Und sie trug noch etwas anderes."
+    },
+    {
+      "start": 291.64,
+      "end": 294.13,
+      "text": "Ein stilles Entsetzen in ihren Augen."
+    },
+    {
+      "start": 294.53,
+      "end": 300.94,
+      "text": "Den Blick von jemandem, der gesehen hat, was im Dunkeln lebt, und weiß, dass es noch immer da ist."
+    },
+    {
+      "start": 301.34,
+      "end": 303.93,
+      "text": "Die Ältesten waren wütend auf sie."
+    },
+    {
+      "start": 304.33,
+      "end": 307.2,
+      "text": "Aber sie konnten nicht leugnen, was sie getan hatte."
+    },
+    {
+      "start": 307.6,
+      "end": 311.36,
+      "text": "Also ernannten sie sie schließlich offiziell zum Tidecaller."
+    },
+    {
+      "start": 311.76,
+      "end": 316.12,
+      "text": "Das Mädchen, das sie abgelehnt hatten, war ihre einzige Hoffnung geworden."
+    },
+    {
+      "start": 316.52,
+      "end": 318.53,
+      "text": "Nun blieb nur noch ein Schritt."
+    },
+    {
+      "start": 318.93,
+      "end": 321.23,
+      "text": "Nami stieg zur Oberfläche hinauf."
+    },
+    {
+      "start": 321.63,
+      "end": 324.89,
+      "text": "Sie ritt auf der Gezeit zur Küste von Targon."
+    },
+    {
+      "start": 325.29,
+      "end": 328.02,
+      "text": "Dort sollte der Steinträger auf sie warten."
+    },
+    {
+      "start": 328.42,
+      "end": 330.24,
+      "text": "Aber die Küste war leer."
+    },
+    {
+      "start": 330.64,
+      "end": 333.36,
+      "text": "Nur eine alte Frau stand am Strand."
+    },
+    {
+      "start": 333.76,
+      "end": 338.69,
+      "text": "Ihre Großeltern hatten den letzten Austausch vor einem Jahrhundert miterlebt."
+    },
+    {
+      "start": 339.09,
+      "end": 343.62,
+      "text": "Und sie brachte Nami die schlimmste Nachricht, die man sich vorstellen kann."
+    },
+    {
+      "start": 344.02,
+      "end": 346.39,
+      "text": "Es gab keinen Mondstein zum Tauschen."
+    },
+    {
+      "start": 346.79,
+      "end": 349.96,
+      "text": "Nur ein Wesen konnte einen solchen Stein erschaffen."
+    },
+    {
+      "start": 350.36,
+      "end": 352.61,
+      "text": "Der Aspekt des Mondes."
+    },
+    {
+      "start": 353.01,
+      "end": 354.84,
+      "text": "Ihr Name war Diana."
+    },
+    {
+      "start": 355.24,
+      "end": 358.44,
+      "text": "Und Diana war von Mount Targon geflohen."
+    },
+    {
+      "start": 358.84,
+      "end": 367.01,
+      "text": "Das Ritual war zerbrochen, nicht durch sie, sondern durch eine Welt, die sich verändert hatte, während die Marai unter dem Meer schliefen."
+    },
+    {
+      "start": 367.41,
+      "end": 368.89,
+      "text": "Sie weigerte sich."
+    },
+    {
+      "start": 369.29,
+      "end": 372.89,
+      "text": "Sie schwor, den Aspekt des Mondes selbst zu finden."
+    },
+    {
+      "start": 373.29,
+      "end": 375.98,
+      "text": "Das Leben ihres Volkes hing davon ab."
+    },
+    {
+      "start": 376.38,
+      "end": 382.52,
+      "text": "Also benutzte sie ihren Stab, um eine Pfütze aus fließendem Wasser unter ihren Flossen zu beschwören."
+    },
+    {
+      "start": 382.92,
+      "end": 386.84,
+      "text": "Und sie tat etwas, was noch kein Marai je getan hatte."
+    },
+    {
+      "start": 387.24,
+      "end": 389.03,
+      "text": "Sie verließ den Ozean."
+    },
+    {
+      "start": 389.43,
+      "end": 391.04,
+      "text": "Sie schwamm an Land."
+    },
+    {
+      "start": 391.44,
+      "end": 395.52,
+      "text": "Sie betrat ein menschliches Dorf am Fuß von Mount Targon."
+    },
+    {
+      "start": 395.92,
+      "end": 401.34,
+      "text": "Eine Frau mit purpurroten Augen, die auf Wasser, das sie beherrschte, durch die Luft schwamm."
+    },
+    {
+      "start": 401.74,
+      "end": 403.99,
+      "text": "Nami begrüßte sie freundlich."
+    },
+    {
+      "start": 404.39,
+      "end": 408.0,
+      "text": "Sie fragte, wo sie den Aspekt des Mondes finden könne."
+    },
+    {
+      "start": 408.4,
+      "end": 416.53,
+      "text": "Sie warnte sie, dass ohne das, was der Aspekt trug, eine hungrige Dunkelheit ihr Volk und vielleicht die ganze Welt verschlingen würde."
+    },
+    {
+      "start": 416.93,
+      "end": 421.16,
+      "text": "Dann trat ihr Ältester vor, gekleidet in goldene Gewänder."
+    },
+    {
+      "start": 421.56,
+      "end": 425.52,
+      "text": "Er fragte, ob der Mond ihr Freund oder ihr Feind sei."
+    },
+    {
+      "start": 425.92,
+      "end": 427.98,
+      "text": "Nami antwortete ehrlich."
+    },
+    {
+      "start": 428.38,
+      "end": 428.97,
+      "text": "Freund."
+    },
+    {
+      "start": 429.37,
+      "end": 431.96,
+      "text": "Und der Älteste schrie ein einziges Wort."
+    },
+    {
+      "start": 432.36,
+      "end": 432.97,
+      "text": "Ketzerin."
+    },
+    {
+      "start": 433.37,
+      "end": 435.0,
+      "text": "Speere wurden erhoben."
+    },
+    {
+      "start": 435.4,
+      "end": 437.65,
+      "text": "Die Spitzen wurden angezündet."
+    },
+    {
+      "start": 438.05,
+      "end": 441.14,
+      "text": "Nami hatte noch nie zuvor Feuer gesehen."
+    },
+    {
+      "start": 441.54,
+      "end": 445.86,
+      "text": "Für sie sahen sie wie kleine, tanzende Geister aus Licht aus."
+    },
+    {
+      "start": 446.26,
+      "end": 448.83,
+      "text": "Der Älteste befahl ihr, sofort zu gehen."
+    },
+    {
+      "start": 449.23,
+      "end": 450.94,
+      "text": "Nami weigerte sich."
+    },
+    {
+      "start": 451.34,
+      "end": 454.7,
+      "text": "Sie hatte in den Mund der Dunkelheit selbst geblickt."
+    },
+    {
+      "start": 455.1,
+      "end": 457.73,
+      "text": "Ihre Speere konnten damit nicht mithalten."
+    },
+    {
+      "start": 458.13,
+      "end": 461.8,
+      "text": "Und sie würde nicht gehen, solange ihr Volk in Gefahr war."
+    },
+    {
+      "start": 462.2,
+      "end": 465.26,
+      "text": "Sie trat vor und steckte ihren Stab in den Boden."
+    },
+    {
+      "start": 465.66,
+      "end": 468.31,
+      "text": "Ein junger Mann stolperte rückwärts."
+    },
+    {
+      "start": 468.71,
+      "end": 473.13,
+      "text": "Sein brennender Speer fiel unter einen Wagen mit trockenem Gras."
+    },
+    {
+      "start": 473.53,
+      "end": 476.59,
+      "text": "In wenigen Augenblicken stand der Wagen in Flammen."
+    },
+    {
+      "start": 476.99,
+      "end": 479.78,
+      "text": "Das Feuer sprang auf die Strohdächer über."
+    },
+    {
+      "start": 480.18,
+      "end": 482.13,
+      "text": "Bald brannte das ganze Dorf."
+    },
+    {
+      "start": 482.53,
+      "end": 485.32,
+      "text": "Die Leute rannten mit Eimern voller Wasser."
+    },
+    {
+      "start": 485.72,
+      "end": 488.43,
+      "text": "Aber Nami konnte mit Wasser helfen."
+    },
+    {
+      "start": 488.83,
+      "end": 491.65,
+      "text": "Sie hob ihren Stab und rief das Meer."
+    },
+    {
+      "start": 492.05,
+      "end": 493.96,
+      "text": "Der Ozean antwortete."
+    },
+    {
+      "start": 494.36,
+      "end": 497.1,
+      "text": "Eine Wand aus Wasser erhob sich über dem Dorf."
+    },
+    {
+      "start": 497.5,
+      "end": 501.44,
+      "text": "Stattdessen wand sich die Welle wie eine große Schlange durch die Luft."
+    },
+    {
+      "start": 501.84,
+      "end": 503.68,
+      "text": "Sie jagte jede Flamme."
+    },
+    {
+      "start": 504.08,
+      "end": 508.31,
+      "text": "Sie schlang sich um das Feuer und drückte zu, bis das Licht starb."
+    },
+    {
+      "start": 508.71,
+      "end": 511.62,
+      "text": "Der Älteste sah sie mit neuen Augen an."
+    },
+    {
+      "start": 512.02,
+      "end": 514.82,
+      "text": "Und er gab ihr die Antwort, für die sie gekommen war."
+    },
+    {
+      "start": 515.22,
+      "end": 515.87,
+      "text": "Ionia."
+    },
+    {
+      "start": 516.27,
+      "end": 521.69,
+      "text": "Suche dort, auf der anderen Seite des Meeres, nach dem Aspekt des Mondes."
+    },
+    {
+      "start": 522.09,
+      "end": 525.84,
+      "text": "Der Mond und die Gezeit sind wie Bruder und Schwester."
+    },
+    {
+      "start": 526.24,
+      "end": 528.99,
+      "text": "Wohin der Mond geht, folgt die Gezeit."
+    },
+    {
+      "start": 529.39,
+      "end": 534.22,
+      "text": "Bevor sie ging, sagte der Älteste ihr den Namen dieser tanzenden Lichter."
+    },
+    {
+      "start": 534.62,
+      "end": 535.07,
+      "text": "Feuer."
+    },
+    {
+      "start": 535.47,
+      "end": 536.55,
+      "text": "Nami lächelte."
+    },
+    {
+      "start": 536.95,
+      "end": 538.2,
+      "text": "Feuer, sagte sie."
+    },
+    {
+      "start": 538.6,
+      "end": 539.66,
+      "text": "Das gefällt mir."
+    },
+    {
+      "start": 540.06,
+      "end": 546.81,
+      "text": "Und damit kehrte sie in den Ozean zurück und machte sich auf zu einem Kontinent, den sie noch nie gesehen hatte."
+    },
+    {
+      "start": 547.21,
+      "end": 549.14,
+      "text": "Dort steht Nami jetzt."
+    },
+    {
+      "start": 549.54,
+      "end": 551.18,
+      "text": "Immer noch auf der Suche."
+    },
+    {
+      "start": 551.58,
+      "end": 554.71,
+      "text": "Immer noch im Wettlauf gegen ein verblassendes Licht."
+    },
+    {
+      "start": 555.11,
+      "end": 558.37,
+      "text": "Unter dem Meer warten die Menschen, die sie liebt, auf sie."
+    },
+    {
+      "start": 558.77,
+      "end": 564.31,
+      "text": "Unter ihnen sind Tama und Loto, die beiden, die ihrem Herzen am nächsten stehen."
+    },
+    {
+      "start": 564.71,
+      "end": 566.96,
+      "text": "Sie tun zu Hause ihren Teil."
+    },
+    {
+      "start": 567.36,
+      "end": 568.79,
+      "text": "Sie glauben an sie."
+    },
+    {
+      "start": 569.19,
+      "end": 574.2,
+      "text": "Und sie wissen, dass die Last, die sie trägt, nie allein ihre hätte sein dürfen."
+    },
+    {
+      "start": 574.6,
+      "end": 576.75,
+      "text": "Aber Nami trägt sie trotzdem."
+    },
+    {
+      "start": 577.15,
+      "end": 581.48,
+      "text": "Sie ist die Erste ihrer Art, die auf dem Land geht oder schwimmt."
+    },
+    {
+      "start": 581.88,
+      "end": 584.08,
+      "text": "Jedes Dorf ist fremd für sie."
+    },
+    {
+      "start": 584.48,
+      "end": 586.39,
+      "text": "Jeder Brauch ist neu."
+    },
+    {
+      "start": 586.79,
+      "end": 594.79,
+      "text": "Und irgendwo vor ihr ist Diana, der vermisste Aspekt, die Einzige, die den Stein machen kann, der die Marai rettet."
+    },
+    {
+      "start": 595.19,
+      "end": 597.62,
+      "text": "Der Mondstein wird immer schwächer."
+    },
+    {
+      "start": 598.02,
+      "end": 600.14,
+      "text": "Die Dunkelheit wartet weiter."
+    },
+    {
+      "start": 600.54,
+      "end": 603.25,
+      "text": "Aber denk daran, wer für diesen Stein kommt."
+    },
+    {
+      "start": 603.65,
+      "end": 607.39,
+      "text": "Nicht der vorsichtige Krieger, den die Ältesten gewählt haben."
+    },
+    {
+      "start": 607.79,
+      "end": 613.05,
+      "text": "Das sture Mädchen, das in den Abgrund tauchte, als alle anderen noch stritten."
+    },
+    {
+      "start": 613.45,
+      "end": 616.07,
+      "text": "Die Gezeit bittet nicht um Erlaubnis."
+    },
+    {
+      "start": 616.47,
+      "end": 618.17,
+      "text": "Und Nami auch nicht."
+    }
+  ]
+}

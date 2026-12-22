@@ -1,0 +1,892 @@
+{
+  "champion": "Malphite",
+  "language": "german",
+  "duration": 683.92,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.52,
+      "text": "Stell dir vor, du gehst an einem Berg vorbei, und plötzlich öffnet der Berg seine Augen."
+    },
+    {
+      "start": 5.92,
+      "end": 11.36,
+      "text": "Es ist kein Wesen, das sich hinter dem Fels versteckt; der Fels selbst bewegt sich."
+    },
+    {
+      "start": 11.76,
+      "end": 16.49,
+      "text": "Jeder Schritt erschüttert den Boden, und seine Stimme ist tiefer als Donner."
+    },
+    {
+      "start": 16.89,
+      "end": 22.53,
+      "text": "Sein Name ist Malphite, aber dieser Name erklärt nicht, was er wirklich ist."
+    },
+    {
+      "start": 22.93,
+      "end": 26.02,
+      "text": "Woher kam ein Wesen aus lebendem Stein?"
+    },
+    {
+      "start": 26.42,
+      "end": 32.72,
+      "text": "Ist er ein Wächter, eine Waffe oder eine Erinnerung aus einer Zeit vor allen Königreichen?"
+    },
+    {
+      "start": 33.12,
+      "end": 37.76,
+      "text": "Und warum steht er so still, als würde er auf etwas unter seinen Füßen lauschen?"
+    },
+    {
+      "start": 38.16,
+      "end": 42.75,
+      "text": "Um dieses Geheimnis zu lüften, müssen wir Tausende von Jahren zurückreisen."
+    },
+    {
+      "start": 43.15,
+      "end": 48.18,
+      "text": "Wir müssen zurück ins Reich von Shurima, bevor es Malphite überhaupt gab."
+    },
+    {
+      "start": 48.58,
+      "end": 53.02,
+      "text": "Mehr als zweitausend Jahre lang beherrschte Shurima die bekannte Welt."
+    },
+    {
+      "start": 53.42,
+      "end": 55.29,
+      "text": "Kein Feind konnte es bedrohen."
+    },
+    {
+      "start": 55.69,
+      "end": 59.67,
+      "text": "Seine aufgestiegenen Krieger waren wie lebende Legenden."
+    },
+    {
+      "start": 60.07,
+      "end": 63.64,
+      "text": "Es schien, als könnte nichts Shurima jemals zu Fall bringen."
+    },
+    {
+      "start": 64.04,
+      "end": 65.98,
+      "text": "Dann fiel Icathia."
+    },
+    {
+      "start": 66.38,
+      "end": 70.58,
+      "text": "Icathia war ein Land, das sich gegen Shurima erhoben hatte."
+    },
+    {
+      "start": 70.98,
+      "end": 76.76,
+      "text": "In ihrer Verzweiflung öffneten seine Menschen eine Tür, die niemals hätte geöffnet werden dürfen."
+    },
+    {
+      "start": 77.16,
+      "end": 79.34,
+      "text": "Sie ließen die Leere herein."
+    },
+    {
+      "start": 79.74,
+      "end": 81.82,
+      "text": "Die Leere ist keine Armee."
+    },
+    {
+      "start": 82.22,
+      "end": 86.06,
+      "text": "Sie ist eine hungrige Dunkelheit von außerhalb der Welt."
+    },
+    {
+      "start": 86.46,
+      "end": 88.71,
+      "text": "Sie will Runeterra nicht beherrschen."
+    },
+    {
+      "start": 89.11,
+      "end": 90.67,
+      "text": "Sie will es verschlingen."
+    },
+    {
+      "start": 91.07,
+      "end": 93.76,
+      "text": "Und das Schreckliche war Folgendes."
+    },
+    {
+      "start": 94.16,
+      "end": 98.41,
+      "text": "Je mehr Shurima gegen sie kämpfte, desto stärker schien sie zu werden."
+    },
+    {
+      "start": 98.81,
+      "end": 103.41,
+      "text": "Die Verderbnis breitete sich von den Ruinen von Icathia aus."
+    },
+    {
+      "start": 103.81,
+      "end": 105.83,
+      "text": "Sie kochte über das Land hinweg."
+    },
+    {
+      "start": 106.23,
+      "end": 110.71,
+      "text": "Und schließlich erreichten ihre Ranken die südlichen Dschungel von Ixtal."
+    },
+    {
+      "start": 111.11,
+      "end": 114.39,
+      "text": "Ixtal war ein Land der Elementarmagie."
+    },
+    {
+      "start": 114.79,
+      "end": 118.11,
+      "text": "Und unter ihnen stand ein Mann namens Ne'Zuk."
+    },
+    {
+      "start": 118.51,
+      "end": 121.59,
+      "text": "Ne'Zuk gehörte zum Heer der Aufgestiegenen."
+    },
+    {
+      "start": 121.99,
+      "end": 125.82,
+      "text": "Er war ein Elementarmagier von gewaltiger Macht."
+    },
+    {
+      "start": 126.22,
+      "end": 130.2,
+      "text": "Er war auch ein Mann von fast beispielloser Arroganz."
+    },
+    {
+      "start": 130.6,
+      "end": 133.48,
+      "text": "Also trat er vor den Kaiser von Shurima."
+    },
+    {
+      "start": 133.88,
+      "end": 137.86,
+      "text": "Und er gab ein Versprechen, das kein anderer zu geben wagte."
+    },
+    {
+      "start": 138.26,
+      "end": 143.98,
+      "text": "Er sagte, er würde eine Waffe bauen, die stark genug wäre, den Kampf zur Leere zu tragen."
+    },
+    {
+      "start": 144.38,
+      "end": 149.95,
+      "text": "Er würde sie genau an dem Ort zerstören, an dem sie zuerst in die Welt eingebrochen war."
+    },
+    {
+      "start": 150.35,
+      "end": 153.5,
+      "text": "Monatelang arbeitete Ne'Zuk ohne Ruhe."
+    },
+    {
+      "start": 153.9,
+      "end": 156.64,
+      "text": "Die Arbeit wurde als unmenschlich beschrieben."
+    },
+    {
+      "start": 157.04,
+      "end": 161.62,
+      "text": "Und als er seine Schöpfung endlich enthüllte, war es kein Schwert."
+    },
+    {
+      "start": 162.02,
+      "end": 163.6,
+      "text": "Es war eine Festung."
+    },
+    {
+      "start": 164.0,
+      "end": 166.96,
+      "text": "Eine schwebende Festung aus lebendem Stein."
+    },
+    {
+      "start": 167.36,
+      "end": 169.76,
+      "text": "Ihr Name war der Monolith."
+    },
+    {
+      "start": 170.16,
+      "end": 172.46,
+      "text": "Sie war so groß wie eine Stadt."
+    },
+    {
+      "start": 172.86,
+      "end": 177.44,
+      "text": "Die größten Elementarmagier hielten sie am Leben und hielten sie am Himmel."
+    },
+    {
+      "start": 177.84,
+      "end": 181.51,
+      "text": "Legendäre Krieger aus Ixtal bemannten ihre Mauern."
+    },
+    {
+      "start": 181.91,
+      "end": 186.54,
+      "text": "Langsam, wie ein Titan, glitt der Monolith auf Icathia zu."
+    },
+    {
+      "start": 186.94,
+      "end": 191.25,
+      "text": "Auf die heulende Dunkelheit und die Monster zu, die sie erschaffen hatte."
+    },
+    {
+      "start": 191.65,
+      "end": 196.95,
+      "text": "Eine Stadt aus lebendem Stein, die in den Krieg gegen das Nichts selbst flog."
+    },
+    {
+      "start": 197.35,
+      "end": 201.45,
+      "text": "Wenn Ne'Zuk recht hatte, würde die Leere endlich sterben."
+    },
+    {
+      "start": 201.85,
+      "end": 203.78,
+      "text": "Die Schlacht dauerte Wochen."
+    },
+    {
+      "start": 204.18,
+      "end": 209.2,
+      "text": "Wochen der Gewalt in einem Ausmaß, wie Runeterra es noch nie gesehen hatte."
+    },
+    {
+      "start": 209.6,
+      "end": 215.22,
+      "text": "Zauberei, mächtig genug, um Zivilisationen auszulöschen, wurde entfesselt."
+    },
+    {
+      "start": 215.62,
+      "end": 218.68,
+      "text": "Ihr lebender Stein konnte sich selbst heilen."
+    },
+    {
+      "start": 219.08,
+      "end": 221.29,
+      "text": "Aber die Leere schlug zurück."
+    },
+    {
+      "start": 221.69,
+      "end": 224.67,
+      "text": "Ihre Energien rissen tiefe Wunden in die Festung."
+    },
+    {
+      "start": 225.07,
+      "end": 229.64,
+      "text": "Der lebende Stein wurde löchrig und von Narben gezeichnet."
+    },
+    {
+      "start": 230.04,
+      "end": 233.86,
+      "text": "Auf seiner Oberfläche erschien ein unnatürliches Mineral."
+    },
+    {
+      "start": 234.26,
+      "end": 237.17,
+      "text": "Die Menschen aus Ixtal hatten ein Wort dafür."
+    },
+    {
+      "start": 237.57,
+      "end": 238.43,
+      "text": "Malphite."
+    },
+    {
+      "start": 238.83,
+      "end": 241.23,
+      "text": "Es bedeutete schlechter Stein."
+    },
+    {
+      "start": 241.63,
+      "end": 243.49,
+      "text": "Merk dir dieses Wort."
+    },
+    {
+      "start": 243.89,
+      "end": 247.11,
+      "text": "Denn eines Tages würde es zu einem Namen werden."
+    },
+    {
+      "start": 247.51,
+      "end": 251.85,
+      "text": "Die Festung wurde an die Grenze dessen getrieben, wofür sie gebaut war."
+    },
+    {
+      "start": 252.25,
+      "end": 255.17,
+      "text": "Sie kämpfte darum, sich selbst zu reparieren."
+    },
+    {
+      "start": 255.57,
+      "end": 258.77,
+      "text": "Aber selbst Magie hat einen Punkt, an dem sie bricht."
+    },
+    {
+      "start": 259.17,
+      "end": 264.06,
+      "text": "Ne'Zuk versuchte, die anderen Aufgestiegenen zu einem letzten Angriff zu sammeln."
+    },
+    {
+      "start": 264.46,
+      "end": 267.96,
+      "text": "Und in diesem Moment geschah das Unvorstellbare."
+    },
+    {
+      "start": 268.36,
+      "end": 270.65,
+      "text": "Der Monolith sackte am Himmel ab."
+    },
+    {
+      "start": 271.05,
+      "end": 273.14,
+      "text": "Dann stürzte er auf die Erde."
+    },
+    {
+      "start": 273.54,
+      "end": 276.65,
+      "text": "Er durchschlug das Grundgestein von Icathia."
+    },
+    {
+      "start": 277.05,
+      "end": 282.4,
+      "text": "Und er riss den Boden auf, sodass die Leere darunter offen unter dem Himmel lag."
+    },
+    {
+      "start": 282.8,
+      "end": 287.14,
+      "text": "Ein großer Teil der Festung ging in diesem gähnenden Schlund verloren."
+    },
+    {
+      "start": 287.54,
+      "end": 290.22,
+      "text": "Er verschwand in stillem Nichts."
+    },
+    {
+      "start": 290.62,
+      "end": 293.0,
+      "text": "Nur ein Aufgestiegener überlebte."
+    },
+    {
+      "start": 293.4,
+      "end": 294.73,
+      "text": "Ne'Zuk selbst."
+    },
+    {
+      "start": 295.13,
+      "end": 299.14,
+      "text": "Er schleppte sich aus den Trümmern seines größten Triumphs."
+    },
+    {
+      "start": 299.54,
+      "end": 302.09,
+      "text": "An Asche würgend, floh er um sein Leben."
+    },
+    {
+      "start": 302.49,
+      "end": 305.08,
+      "text": "War das das Ende des Monolithen?"
+    },
+    {
+      "start": 305.48,
+      "end": 306.59,
+      "text": "Nicht ganz."
+    },
+    {
+      "start": 306.99,
+      "end": 309.85,
+      "text": "Einige Bruchstücke der Festung hielten durch."
+    },
+    {
+      "start": 310.25,
+      "end": 313.28,
+      "text": "Verstreut und zerbrochen versuchten sie zu heilen."
+    },
+    {
+      "start": 313.68,
+      "end": 317.98,
+      "text": "Sie versuchten, das Ganze neu zu formen, zu dem sie einst gehört hatten."
+    },
+    {
+      "start": 318.38,
+      "end": 321.2,
+      "text": "Aber die Leere war immer noch hungrig."
+    },
+    {
+      "start": 321.6,
+      "end": 326.36,
+      "text": "Ihr endloser Hunger saugte ihnen eines nach dem anderen das Leben aus."
+    },
+    {
+      "start": 326.76,
+      "end": 331.06,
+      "text": "Sie wurden zu leblosen Formen, die schwach im Staub kratzten."
+    },
+    {
+      "start": 331.46,
+      "end": 332.51,
+      "text": "Außer einem."
+    },
+    {
+      "start": 332.91,
+      "end": 335.45,
+      "text": "Ein einziges Bruchstück blieb übrig."
+    },
+    {
+      "start": 335.85,
+      "end": 338.57,
+      "text": "Es lag tief unter der Oberfläche begraben."
+    },
+    {
+      "start": 338.97,
+      "end": 342.59,
+      "text": "Selbst die Kreaturen des Abgrunds vergaßen, dass es da war."
+    },
+    {
+      "start": 342.99,
+      "end": 346.9,
+      "text": "Und in dieser Dunkelheit sammelte es langsam Kraft."
+    },
+    {
+      "start": 347.3,
+      "end": 348.11,
+      "text": "Es lebte."
+    },
+    {
+      "start": 348.51,
+      "end": 351.23,
+      "text": "Jahrhundert um Jahrhundert verging über ihm."
+    },
+    {
+      "start": 351.63,
+      "end": 355.68,
+      "text": "Bis es schließlich, nach unzähligen Jahrhunderten, erwachte."
+    },
+    {
+      "start": 356.08,
+      "end": 358.91,
+      "text": "Und es erkannte etwas Schreckliches."
+    },
+    {
+      "start": 359.31,
+      "end": 360.58,
+      "text": "Es war allein."
+    },
+    {
+      "start": 360.98,
+      "end": 364.34,
+      "text": "Alles, wovon es ein Teil gewesen war, war verschwunden."
+    },
+    {
+      "start": 364.74,
+      "end": 366.65,
+      "text": "Ne'Zuk war verschwunden."
+    },
+    {
+      "start": 367.05,
+      "end": 371.69,
+      "text": "Es war einst ein Stück von etwas Größerem als es selbst gewesen."
+    },
+    {
+      "start": 372.09,
+      "end": 376.02,
+      "text": "Es gab nur ein Bruchstück, in einer Welt voller Chaos."
+    },
+    {
+      "start": 376.42,
+      "end": 379.29,
+      "text": "Dieses Bruchstück wurde zu Malphite."
+    },
+    {
+      "start": 379.69,
+      "end": 382.21,
+      "text": "Das letzte Bruchstück des Monolithen."
+    },
+    {
+      "start": 382.61,
+      "end": 387.95,
+      "text": "Seit jenem dunklen Tag ist er in ganz Runeterra zu einer Legende geworden."
+    },
+    {
+      "start": 388.35,
+      "end": 392.18,
+      "text": "Von den Höhen von Targon bis in die Tiefen von Zaun."
+    },
+    {
+      "start": 392.58,
+      "end": 397.08,
+      "text": "Manchmal hört man ihn als tektonisches Brüllen in den tiefsten Höhlen."
+    },
+    {
+      "start": 397.48,
+      "end": 401.61,
+      "text": "Manchmal ist er nur eine leise Stimme, die vor sich hin summt."
+    },
+    {
+      "start": 402.01,
+      "end": 407.04,
+      "text": "Vielleicht, damit er sich noch an die Klänge der Welt erinnern kann, die er einst kannte."
+    },
+    {
+      "start": 407.44,
+      "end": 412.22,
+      "text": "Seit Tausenden von Jahren studiert Malphite das Gleichgewicht der Elemente."
+    },
+    {
+      "start": 412.62,
+      "end": 418.35,
+      "text": "Er hat seine gewaltige Kraft genutzt, um in einer chaotischen Welt Ordnung zu bewahren."
+    },
+    {
+      "start": 418.75,
+      "end": 421.4,
+      "text": "Aber Sterbliche machen das sehr schwer."
+    },
+    {
+      "start": 421.8,
+      "end": 424.86,
+      "text": "Sie wecken ihn immer wieder aus seinem langen Schlaf."
+    },
+    {
+      "start": 425.26,
+      "end": 428.57,
+      "text": "Ihre Leben sind kurz, laut und unberechenbar."
+    },
+    {
+      "start": 428.97,
+      "end": 431.97,
+      "text": "Malphite erträgt sie, geduldig wie Stein."
+    },
+    {
+      "start": 432.37,
+      "end": 435.34,
+      "text": "Und die ganze Zeit sucht er nach etwas."
+    },
+    {
+      "start": 435.74,
+      "end": 439.5,
+      "text": "Nach einer Sache, die des Letzten seiner Art würdig ist."
+    },
+    {
+      "start": 439.9,
+      "end": 444.47,
+      "text": "Das Chaos dieser Welt macht es ihm schwer, sich an alles zu erinnern."
+    },
+    {
+      "start": 444.87,
+      "end": 447.94,
+      "text": "Er weiß, dass er Teil von etwas Größerem war."
+    },
+    {
+      "start": 448.34,
+      "end": 453.02,
+      "text": "Aber die Einzelheiten entgleiten ihm, wie Sand durch Finger aus Fels."
+    },
+    {
+      "start": 453.42,
+      "end": 459.35,
+      "text": "In Zaun, tief in einer Mine, gruben Bergleute nach einer reichen Ader von Hexite."
+    },
+    {
+      "start": 459.75,
+      "end": 462.64,
+      "text": "Eine Frau namens Shoorai führte sie an."
+    },
+    {
+      "start": 463.04,
+      "end": 467.33,
+      "text": "Aber als die Bergleute das Ende des Tunnels erreichten, blieben sie stehen."
+    },
+    {
+      "start": 467.73,
+      "end": 470.01,
+      "text": "Der Fels vor ihnen war falsch."
+    },
+    {
+      "start": 470.41,
+      "end": 472.57,
+      "text": "Er war warm, wenn man ihn berührte."
+    },
+    {
+      "start": 472.97,
+      "end": 476.02,
+      "text": "Er war löchrig und von Narben gezeichnet."
+    },
+    {
+      "start": 476.42,
+      "end": 480.78,
+      "text": "Seine Farbe gehörte zu den Wüsten von Shurima, nicht nach Zaun."
+    },
+    {
+      "start": 481.18,
+      "end": 484.12,
+      "text": "Er war am Tag zuvor noch nicht da gewesen."
+    },
+    {
+      "start": 484.52,
+      "end": 489.12,
+      "text": "Shoorai befahl den Bergleuten, sich mit Sprengstoff hindurchzuarbeiten."
+    },
+    {
+      "start": 489.52,
+      "end": 492.7,
+      "text": "Dann dröhnte eine Stimme von überall um sie herum."
+    },
+    {
+      "start": 493.1,
+      "end": 497.11,
+      "text": "Sie klang, als würden tektonische Platten aneinander reiben."
+    },
+    {
+      "start": 497.51,
+      "end": 502.32,
+      "text": "Sie sagte ihnen ganz höflich, dass sie das an ihrer Stelle nicht tun würde."
+    },
+    {
+      "start": 502.72,
+      "end": 504.03,
+      "text": "Shoorai blieb."
+    },
+    {
+      "start": 504.43,
+      "end": 507.54,
+      "text": "Und vor ihr begann die Felswand, sich zu bewegen."
+    },
+    {
+      "start": 507.94,
+      "end": 510.42,
+      "text": "Sie formte sich zu einem Gesicht um."
+    },
+    {
+      "start": 510.82,
+      "end": 513.56,
+      "text": "Dreißig Fuß breit und doppelt so hoch."
+    },
+    {
+      "start": 513.96,
+      "end": 518.53,
+      "text": "Seine Augen öffneten sich und leuchteten wie flüssiger gelber Quarz."
+    },
+    {
+      "start": 518.93,
+      "end": 522.21,
+      "text": "Malphite warnte sie, dass dieser Fels befallen war."
+    },
+    {
+      "start": 522.61,
+      "end": 524.82,
+      "text": "Kreaturen bewegten sich in ihm."
+    },
+    {
+      "start": 525.22,
+      "end": 529.29,
+      "text": "Auf ihre eigene Art schön, sagte er, aber chaotisch."
+    },
+    {
+      "start": 529.69,
+      "end": 534.7,
+      "text": "Und wenn die Bergleute den Fels aufbrechen würden, würde es schlecht für sie enden."
+    },
+    {
+      "start": 535.1,
+      "end": 538.27,
+      "text": "Shoorai fragte, ob er ein Berggeist sei."
+    },
+    {
+      "start": 538.67,
+      "end": 540.45,
+      "text": "Er war sich nicht sicher."
+    },
+    {
+      "start": 540.85,
+      "end": 544.04,
+      "text": "Er glaubte, er sei einst Teil von einem gewesen."
+    },
+    {
+      "start": 544.44,
+      "end": 546.39,
+      "text": "Was bist du dann, fragte sie."
+    },
+    {
+      "start": 546.79,
+      "end": 550.63,
+      "text": "Und er antwortete mit Trauer in seiner gewaltigen Stimme."
+    },
+    {
+      "start": 551.03,
+      "end": 553.57,
+      "text": "Ein Bruchstück eines größeren Ganzen."
+    },
+    {
+      "start": 553.97,
+      "end": 557.7,
+      "text": "Ein Diener der Ordnung, auf der Suche nach einem Zweck."
+    },
+    {
+      "start": 558.1,
+      "end": 559.7,
+      "text": "Nenn mich Malphite."
+    },
+    {
+      "start": 560.1,
+      "end": 562.6,
+      "text": "Er erklärte, was in ihm war."
+    },
+    {
+      "start": 563.0,
+      "end": 566.2,
+      "text": "Kreaturen, die nur leben, um zu verschlingen."
+    },
+    {
+      "start": 566.6,
+      "end": 568.88,
+      "text": "Shoorai kannte diese Kreaturen."
+    },
+    {
+      "start": 569.28,
+      "end": 574.39,
+      "text": "Sie war in der Nähe des verlorenen Icathia aufgewachsen und hatte von ihnen gehört."
+    },
+    {
+      "start": 574.79,
+      "end": 578.76,
+      "text": "Aber sie glaubte, sie lebten nur in den südlichen Wüsten."
+    },
+    {
+      "start": 579.16,
+      "end": 581.7,
+      "text": "Malphite sagte ihr die Wahrheit."
+    },
+    {
+      "start": 582.1,
+      "end": 583.32,
+      "text": "Einst vielleicht."
+    },
+    {
+      "start": 583.72,
+      "end": 589.21,
+      "text": "Aber jetzt durchziehen sie die Kruste der Welt wie die Wurzeln eines vergifteten Baumes."
+    },
+    {
+      "start": 589.61,
+      "end": 593.66,
+      "text": "Die Leere ist nicht länger in einem zerstörten Land gefangen."
+    },
+    {
+      "start": 594.06,
+      "end": 596.8,
+      "text": "Sie breitet sich unter der ganzen Welt aus."
+    },
+    {
+      "start": 597.2,
+      "end": 600.5,
+      "text": "Malphite sagte ihr, sie solle sich keine Sorgen machen."
+    },
+    {
+      "start": 600.9,
+      "end": 604.8,
+      "text": "Er hatte diese Kreaturen in seinem eigenen Körper gefangen."
+    },
+    {
+      "start": 605.2,
+      "end": 607.45,
+      "text": "Er würde diese hier zerquetschen."
+    },
+    {
+      "start": 607.85,
+      "end": 609.7,
+      "text": "Aber mehr würden kommen."
+    },
+    {
+      "start": 610.1,
+      "end": 613.35,
+      "text": "Also sollte sie sich davor hüten, zu tief zu graben."
+    },
+    {
+      "start": 613.75,
+      "end": 618.68,
+      "text": "Dann schlossen sich seine Augen, der Tunnel bebte, und er sagte ihr, sie solle gehen."
+    },
+    {
+      "start": 619.08,
+      "end": 621.97,
+      "text": "Shoorai ging und log den Baron an."
+    },
+    {
+      "start": 622.37,
+      "end": 625.38,
+      "text": "Sie sagte, die Ader sei erschöpft."
+    },
+    {
+      "start": 625.78,
+      "end": 629.85,
+      "text": "Und Malphite kehrte zu seinem stillen Krieg unter der Erde zurück."
+    },
+    {
+      "start": 630.25,
+      "end": 633.87,
+      "text": "Er benutzte seinen eigenen Körper als Gefängnis."
+    },
+    {
+      "start": 634.27,
+      "end": 638.13,
+      "text": "Er ist uralt, und er ist es leid, geweckt zu werden."
+    },
+    {
+      "start": 638.53,
+      "end": 641.51,
+      "text": "Er ist geduldig, und er ist einsam."
+    },
+    {
+      "start": 641.91,
+      "end": 645.24,
+      "text": "Er erinnert sich halb an die Stadt, die er einst war."
+    },
+    {
+      "start": 645.64,
+      "end": 650.25,
+      "text": "Er erinnert sich vollständig an den Feind, gegen den er erschaffen wurde."
+    },
+    {
+      "start": 650.65,
+      "end": 655.98,
+      "text": "Denn der Antrieb, den Ne'Zuk in den Monolithen eingebaut hatte, ist nie verblasst."
+    },
+    {
+      "start": 656.38,
+      "end": 659.51,
+      "text": "Malphite weiß, dass die Dunkelheit wieder aufsteigt."
+    },
+    {
+      "start": 659.91,
+      "end": 664.08,
+      "text": "Die Leere erwacht, um ganz Runeterra erneut zu bedrohen."
+    },
+    {
+      "start": 664.48,
+      "end": 669.29,
+      "text": "Und wenn sie kommt, wird sich das letzte Bruchstück erheben, um ihr entgegenzutreten."
+    },
+    {
+      "start": 669.69,
+      "end": 672.41,
+      "text": "Er war nie dazu bestimmt, allein zu stehen."
+    },
+    {
+      "start": 672.81,
+      "end": 675.71,
+      "text": "Aber allein wird er stehen, wenn er muss."
+    },
+    {
+      "start": 676.11,
+      "end": 680.47,
+      "text": "Denn ein Berg braucht keine Erlaubnis, um die Dunkelheit zurückzuhalten."
+    },
+    {
+      "start": 680.87,
+      "end": 683.92,
+      "text": "Er muss sich nur daran erinnern, warum er gebaut wurde."
+    }
+  ]
+}

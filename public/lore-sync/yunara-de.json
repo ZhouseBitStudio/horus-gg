@@ -1,0 +1,952 @@
+{
+  "champion": "Yunara",
+  "language": "german",
+  "duration": 721.82,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.58,
+      "text": "Was wäre, wenn deine Eltern dich als kleines Kind einem Orden übergeben hätten, der keine Schwäche duldete?"
+    },
+    {
+      "start": 6.98,
+      "end": 12.84,
+      "text": "Im alten Ionia lernte Yunara, dass Gleichgewicht wichtiger war als Gefühle."
+    },
+    {
+      "start": 13.24,
+      "end": 17.49,
+      "text": "Aber was würde sie tun, wenn echte Gefahr ihre Heimat erreichte?"
+    },
+    {
+      "start": 17.89,
+      "end": 21.93,
+      "text": "Ihre Geschichte beginnt lange vor dem Ionia, das wir kennen."
+    },
+    {
+      "start": 22.33,
+      "end": 26.9,
+      "text": "Sie war noch ein Kind, als ihre Eltern sie dem Kinkou-Orden anvertrauten."
+    },
+    {
+      "start": 27.3,
+      "end": 32.98,
+      "text": "Die Kinkou bewachen das Gleichgewicht zwischen der sterblichen Welt und dem Geisterreich."
+    },
+    {
+      "start": 33.38,
+      "end": 35.24,
+      "text": "Drei Anführer leiten sie."
+    },
+    {
+      "start": 35.64,
+      "end": 37.91,
+      "text": "Das Auge der Dämmerung beobachtet."
+    },
+    {
+      "start": 38.31,
+      "end": 40.37,
+      "text": "Das Herz des Sturms lehrt."
+    },
+    {
+      "start": 40.77,
+      "end": 45.41,
+      "text": "Und die Faust der Schatten schlägt zu, wenn das Gleichgewicht gebrochen wird."
+    },
+    {
+      "start": 45.81,
+      "end": 48.29,
+      "text": "Yunara wuchs in diesen Regeln auf."
+    },
+    {
+      "start": 48.69,
+      "end": 51.74,
+      "text": "Sie lernte die Schwüre, bevor sie sie ganz verstand."
+    },
+    {
+      "start": 52.14,
+      "end": 53.49,
+      "text": "Folge dem Auge."
+    },
+    {
+      "start": 53.89,
+      "end": 56.36,
+      "text": "Suche die Weisheit des Herzens."
+    },
+    {
+      "start": 56.76,
+      "end": 59.54,
+      "text": "Vernichte jeden, der das Gleichgewicht bricht."
+    },
+    {
+      "start": 59.94,
+      "end": 62.65,
+      "text": "Schneide Schwäche und Verderbnis weg."
+    },
+    {
+      "start": 63.05,
+      "end": 65.18,
+      "text": "Diene keinen falschen Mächten."
+    },
+    {
+      "start": 65.58,
+      "end": 69.74,
+      "text": "Und lass niemals Gefühle dich davon abhalten, das Nötige zu tun."
+    },
+    {
+      "start": 70.14,
+      "end": 74.17,
+      "text": "Ihr Meister war Lao, selbst ein alter Faust der Schatten."
+    },
+    {
+      "start": 74.57,
+      "end": 76.21,
+      "text": "Er sprach nicht viel."
+    },
+    {
+      "start": 76.61,
+      "end": 79.47,
+      "text": "Aber jede seiner Lektionen hatte Gewicht."
+    },
+    {
+      "start": 79.87,
+      "end": 83.96,
+      "text": "Und als Yunara älter wurde, veränderten sich seine Lektionen."
+    },
+    {
+      "start": 84.36,
+      "end": 87.2,
+      "text": "Es ging nicht mehr nur um das Gleichgewicht."
+    },
+    {
+      "start": 87.6,
+      "end": 89.08,
+      "text": "Es ging um Krieg."
+    },
+    {
+      "start": 89.48,
+      "end": 92.53,
+      "text": "Denn etwas Schreckliches kam auf Ionia zu."
+    },
+    {
+      "start": 92.93,
+      "end": 96.76,
+      "text": "Weit entfernt waren Shurimas aufgestiegene Krieger gefallen."
+    },
+    {
+      "start": 97.16,
+      "end": 102.63,
+      "text": "Einst aufgestiegene Helden, waren sie nun die Darkin, unsterbliche Monster."
+    },
+    {
+      "start": 103.03,
+      "end": 106.2,
+      "text": "Und einige von ihnen erreichten die Ersten Lande."
+    },
+    {
+      "start": 106.6,
+      "end": 110.48,
+      "text": "In Ionia hielt man sie für kanmei, heilige Geister."
+    },
+    {
+      "start": 110.88,
+      "end": 113.01,
+      "text": "Darum bekam der Krieg seinen Namen."
+    },
+    {
+      "start": 113.41,
+      "end": 115.66,
+      "text": "Der Krieg der falschen Kanmei."
+    },
+    {
+      "start": 116.06,
+      "end": 118.9,
+      "text": "Aber Yunaras Orden kannte die Wahrheit."
+    },
+    {
+      "start": 119.3,
+      "end": 121.63,
+      "text": "Das waren keine heiligen Geister."
+    },
+    {
+      "start": 122.03,
+      "end": 126.62,
+      "text": "Es waren Gefallene, und ihre sterblichen Anhänger verehrten sie trotzdem."
+    },
+    {
+      "start": 127.02,
+      "end": 130.23,
+      "text": "Meister Lao warnte seine Schüler klar und deutlich."
+    },
+    {
+      "start": 130.63,
+      "end": 134.79,
+      "text": "Einem Darkin direkt gegenüberzutreten war sinnlos."
+    },
+    {
+      "start": 135.19,
+      "end": 138.19,
+      "text": "Sogar ihre menschlichen Diener waren gefährlich."
+    },
+    {
+      "start": 138.59,
+      "end": 143.21,
+      "text": "Aber einige junge Krieger hörten eine Herausforderung statt einer Warnung."
+    },
+    {
+      "start": 143.61,
+      "end": 146.16,
+      "text": "Sie gingen auf die Suche nach Ruhm."
+    },
+    {
+      "start": 146.56,
+      "end": 148.85,
+      "text": "Und sie fanden nur den Tod."
+    },
+    {
+      "start": 149.25,
+      "end": 153.14,
+      "text": "Dann kam die Nacht, die Yunara für immer veränderte."
+    },
+    {
+      "start": 153.54,
+      "end": 159.24,
+      "text": "Im Mondlicht sah sie einen Diener der Gefallenen, der sich hinter ihrem Meister versteckte."
+    },
+    {
+      "start": 159.64,
+      "end": 162.04,
+      "text": "Genau in Laos totem Winkel."
+    },
+    {
+      "start": 162.44,
+      "end": 166.16,
+      "text": "Sie bewegte sich durch die Schatten und streckte ihn nieder."
+    },
+    {
+      "start": 166.56,
+      "end": 169.59,
+      "text": "Lao drehte sich mit einem stolzen Lächeln um."
+    },
+    {
+      "start": 169.99,
+      "end": 173.32,
+      "text": "Dann sah er das Symbol auf der Kleidung des Toten."
+    },
+    {
+      "start": 173.72,
+      "end": 175.54,
+      "text": "Und das Lächeln starb."
+    },
+    {
+      "start": 175.94,
+      "end": 178.71,
+      "text": "Er verstand, was das Blut bedeutete."
+    },
+    {
+      "start": 179.11,
+      "end": 181.0,
+      "text": "Sie würde jetzt für sie kommen."
+    },
+    {
+      "start": 181.4,
+      "end": 185.63,
+      "text": "Die unsterbliche Feindin, die durch das Blut selbst wirkte."
+    },
+    {
+      "start": 186.03,
+      "end": 189.68,
+      "text": "Lao riss Yunara die blutigen Handschuhe von den Händen."
+    },
+    {
+      "start": 190.08,
+      "end": 193.12,
+      "text": "Er wischte das Blut auf seine eigenen Gewänder."
+    },
+    {
+      "start": 193.52,
+      "end": 195.91,
+      "text": "Er nahm das Omen auf sich."
+    },
+    {
+      "start": 196.31,
+      "end": 199.49,
+      "text": "Und seine Augen sagten seiner Schülerin nur eines."
+    },
+    {
+      "start": 199.89,
+      "end": 200.5,
+      "text": "Lauf."
+    },
+    {
+      "start": 200.9,
+      "end": 202.24,
+      "text": "Dann kam sie."
+    },
+    {
+      "start": 202.64,
+      "end": 207.33,
+      "text": "Lao stellte sich ihr entgegen, und sie fesselte ihn in einem Augenblick."
+    },
+    {
+      "start": 207.73,
+      "end": 211.49,
+      "text": "Yunara sah, was diese Kreatur mit Menschen tat."
+    },
+    {
+      "start": 211.89,
+      "end": 215.58,
+      "text": "Diesen Anblick würde sie für den Rest ihres Lebens tragen."
+    },
+    {
+      "start": 215.98,
+      "end": 218.62,
+      "text": "Und ihr Leben sollte sehr, sehr lang werden."
+    },
+    {
+      "start": 219.02,
+      "end": 223.61,
+      "text": "Aber warte. Wie kämpft man gegen einen Feind, der nicht sterben kann?"
+    },
+    {
+      "start": 224.01,
+      "end": 226.82,
+      "text": "Diese Frage hing über ganz Ionia."
+    },
+    {
+      "start": 227.22,
+      "end": 231.28,
+      "text": "Und die Antwort kam von dem letzten Ort, den jemand erwartete."
+    },
+    {
+      "start": 231.68,
+      "end": 233.66,
+      "text": "Von einem Darkin selbst."
+    },
+    {
+      "start": 234.06,
+      "end": 236.25,
+      "text": "Sein Name war Zaahen."
+    },
+    {
+      "start": 236.65,
+      "end": 240.33,
+      "text": "Er war ein Aufgestiegener, der sich geweigert hatte zu fallen."
+    },
+    {
+      "start": 240.73,
+      "end": 246.18,
+      "text": "Während seine Brüder und Schwestern zu Monstern wurden, behielt er seinen Verstand."
+    },
+    {
+      "start": 246.58,
+      "end": 248.36,
+      "text": "Er behielt seine Ehre."
+    },
+    {
+      "start": 248.76,
+      "end": 252.12,
+      "text": "Und er richtete seine Glefe gegen seine eigene Art."
+    },
+    {
+      "start": 252.52,
+      "end": 257.72,
+      "text": "Zaahen kam nicht als Eroberer nach Ionia, sondern als Verbündeter."
+    },
+    {
+      "start": 258.12,
+      "end": 261.32,
+      "text": "Er kannte das Geheimnis, das die Kinkou brauchten."
+    },
+    {
+      "start": 261.72,
+      "end": 265.64,
+      "text": "Ein Darkin konnte in seiner eigenen Waffe versiegelt werden."
+    },
+    {
+      "start": 266.04,
+      "end": 268.44,
+      "text": "Nicht getötet. Eingesperrt."
+    },
+    {
+      "start": 268.84,
+      "end": 271.6,
+      "text": "So entstand ein unmögliches Bündnis."
+    },
+    {
+      "start": 272.0,
+      "end": 275.67,
+      "text": "Die Kinkou von Ionia und ein guter Darkin."
+    },
+    {
+      "start": 276.07,
+      "end": 280.33,
+      "text": "Yunara, nun die Faust der Schatten, kämpfte an seiner Seite."
+    },
+    {
+      "start": 280.73,
+      "end": 283.87,
+      "text": "Neben ihr stand Kennen, das Herz des Sturms."
+    },
+    {
+      "start": 284.27,
+      "end": 288.34,
+      "text": "Gemeinsam jagten sie die falschen Mächte durch die Ersten Lande."
+    },
+    {
+      "start": 288.74,
+      "end": 291.75,
+      "text": "Sie verfolgten sie über verschneite Berge."
+    },
+    {
+      "start": 292.15,
+      "end": 294.79,
+      "text": "Sie stellten sich Armeen ihrer Anhänger."
+    },
+    {
+      "start": 295.19,
+      "end": 299.49,
+      "text": "Und einer nach dem anderen wurden die Darkin in ihre Waffen gebunden."
+    },
+    {
+      "start": 299.89,
+      "end": 301.64,
+      "text": "Der Krieg endete."
+    },
+    {
+      "start": 302.04,
+      "end": 305.29,
+      "text": "Ionia war gezeichnet, aber Ionia überlebte."
+    },
+    {
+      "start": 305.69,
+      "end": 309.35,
+      "text": "Man würde denken, die Geschichte endet dort, mit dem Sieg."
+    },
+    {
+      "start": 309.75,
+      "end": 311.12,
+      "text": "Das tut sie nicht."
+    },
+    {
+      "start": 311.52,
+      "end": 315.28,
+      "text": "Denn Zaahen hatte eine Angst, die er nicht abschütteln konnte."
+    },
+    {
+      "start": 315.68,
+      "end": 319.93,
+      "text": "Jeder Darkin, den er tötete, nahm ein Stück seiner Menschlichkeit."
+    },
+    {
+      "start": 320.33,
+      "end": 324.55,
+      "text": "Er spürte, wie er selbst zu einem der Monster wurde, die er jagte."
+    },
+    {
+      "start": 324.95,
+      "end": 328.0,
+      "text": "Also stellte er eine Bitte, die alle schockierte."
+    },
+    {
+      "start": 328.4,
+      "end": 329.78,
+      "text": "Versiegelt auch mich."
+    },
+    {
+      "start": 330.18,
+      "end": 334.25,
+      "text": "Er bat darum, in seiner eigenen Glefe eingesperrt zu werden."
+    },
+    {
+      "start": 334.65,
+      "end": 339.01,
+      "text": "Dann sollte die Glefe in den Tempel der Dämmerung gebracht werden."
+    },
+    {
+      "start": 339.41,
+      "end": 345.0,
+      "text": "Und der Tempel sollte ins Geisterreich geschickt werden, wo ihn kaum jemand erreichen konnte."
+    },
+    {
+      "start": 345.4,
+      "end": 347.62,
+      "text": "Jemand musste ihn bewachen."
+    },
+    {
+      "start": 348.02,
+      "end": 352.36,
+      "text": "Jemand musste auf der anderen Seite bei ihm bleiben, so lange es nötig war."
+    },
+    {
+      "start": 352.76,
+      "end": 356.21,
+      "text": "Yunara gab ihre Rolle als Faust der Schatten auf."
+    },
+    {
+      "start": 356.61,
+      "end": 359.34,
+      "text": "Stattdessen schwor sie einen neuen Schwur."
+    },
+    {
+      "start": 359.74,
+      "end": 361.76,
+      "text": "Sie würde den Tempel bewachen."
+    },
+    {
+      "start": 362.16,
+      "end": 367.28,
+      "text": "Großmeister Bhinan, das Auge der Dämmerung, sprach die letzten Worte zu ihr."
+    },
+    {
+      "start": 367.68,
+      "end": 372.31,
+      "text": "Von nun an musste Yunara selbst entscheiden, was weggeschnitten werden musste."
+    },
+    {
+      "start": 372.71,
+      "end": 375.49,
+      "text": "Ihr Urteil würde an die Stelle des Auges treten."
+    },
+    {
+      "start": 375.89,
+      "end": 378.91,
+      "text": "Dann ging der Tempel ins Geisterreich hinüber."
+    },
+    {
+      "start": 379.31,
+      "end": 382.02,
+      "text": "Und Yunara verschwand aus der Geschichte."
+    },
+    {
+      "start": 382.42,
+      "end": 386.21,
+      "text": "Wie ist es, tausend Jahre lang seine Pflicht zu erfüllen?"
+    },
+    {
+      "start": 386.61,
+      "end": 389.67,
+      "text": "Ihre eigenen Schriften überlebten, in Bruchstücken."
+    },
+    {
+      "start": 390.07,
+      "end": 392.12,
+      "text": "Und sie sind erschütternd."
+    },
+    {
+      "start": 392.52,
+      "end": 398.17,
+      "text": "Sie schrieb über azakana, niedere Dämonen, die wie Regen über ihr Dach kratzten."
+    },
+    {
+      "start": 398.57,
+      "end": 401.03,
+      "text": "Dreizehn warteten vor ihrem Tempel."
+    },
+    {
+      "start": 401.43,
+      "end": 409.08,
+      "text": "Sie vernichtete sie mit den Aion Er'na, leuchtenden Kugeln aus Geisterenergie, die wie Gebetsperlen um sie tanzten."
+    },
+    {
+      "start": 409.48,
+      "end": 413.74,
+      "text": "Sie schrieb über endloses Training, weil die Zeit nie ausging."
+    },
+    {
+      "start": 414.14,
+      "end": 416.95,
+      "text": "Sie lernte, mit dem Relikt zu tanzen."
+    },
+    {
+      "start": 417.35,
+      "end": 419.8,
+      "text": "Sie benutzte es als Trittsteine."
+    },
+    {
+      "start": 420.2,
+      "end": 424.55,
+      "text": "Sie badete in Geisterwassern und wurde schneller und stärker."
+    },
+    {
+      "start": 424.95,
+      "end": 428.05,
+      "text": "Sie vermisste sogar die heißen Quellen ihrer Heimat."
+    },
+    {
+      "start": 428.45,
+      "end": 430.75,
+      "text": "Und sie dachte an die Toten."
+    },
+    {
+      "start": 431.15,
+      "end": 434.11,
+      "text": "Am meisten dachte sie an Meister Lao."
+    },
+    {
+      "start": 434.51,
+      "end": 438.02,
+      "text": "An den Mann, der ihr Blutomen auf sich genommen hatte."
+    },
+    {
+      "start": 438.42,
+      "end": 442.5,
+      "text": "Sie fragte sich, ob Bhinans letzte Worte vom Himmel kamen."
+    },
+    {
+      "start": 442.9,
+      "end": 445.84,
+      "text": "Oder ob sie einfach das waren, was sie hören musste."
+    },
+    {
+      "start": 446.24,
+      "end": 448.22,
+      "text": "Spielt es eine Rolle, schrieb sie."
+    },
+    {
+      "start": 448.62,
+      "end": 450.38,
+      "text": "Ihr Glaube brach nicht."
+    },
+    {
+      "start": 450.78,
+      "end": 452.02,
+      "text": "Nicht an ihre Sache."
+    },
+    {
+      "start": 452.42,
+      "end": 454.1,
+      "text": "Und nicht an sich selbst."
+    },
+    {
+      "start": 454.5,
+      "end": 457.05,
+      "text": "Aber draußen drehte sich die Welt weiter."
+    },
+    {
+      "start": 457.45,
+      "end": 463.29,
+      "text": "Reiche stiegen auf und fielen. Noxus fiel in Ionia ein. Die Kinkou zerbrachen."
+    },
+    {
+      "start": 463.69,
+      "end": 465.92,
+      "text": "Yunara wusste nichts davon."
+    },
+    {
+      "start": 466.32,
+      "end": 470.43,
+      "text": "Sie kannte nur die Grenze ihres Tempels, die sie jeden Tag abschritt."
+    },
+    {
+      "start": 470.83,
+      "end": 473.83,
+      "text": "Und sie bemerkte etwas Beunruhigendes."
+    },
+    {
+      "start": 474.23,
+      "end": 476.84,
+      "text": "Die azakana wurden aktiver."
+    },
+    {
+      "start": 477.24,
+      "end": 479.47,
+      "text": "Als würde etwas sie anziehen."
+    },
+    {
+      "start": 479.87,
+      "end": 482.22,
+      "text": "Als würde seine Macht sich regen."
+    },
+    {
+      "start": 482.62,
+      "end": 487.16,
+      "text": "Dann, in einem Jahr, blühten die Geisterblüten wie nie zuvor."
+    },
+    {
+      "start": 487.56,
+      "end": 489.09,
+      "text": "Die Wyldbloom."
+    },
+    {
+      "start": 489.49,
+      "end": 495.24,
+      "text": "Blumen erschienen sogar außerhalb von Ionia, an Orten, wo sie nie wachsen sollten."
+    },
+    {
+      "start": 495.64,
+      "end": 500.7,
+      "text": "Der Schleier zwischen der sterblichen Welt und dem Geisterreich wurde dünn."
+    },
+    {
+      "start": 501.1,
+      "end": 504.86,
+      "text": "Dinge, die in eine Welt gehörten, glitten in die andere."
+    },
+    {
+      "start": 505.26,
+      "end": 508.07,
+      "text": "Und der Tempel der Dämmerung kehrte zurück."
+    },
+    {
+      "start": 508.47,
+      "end": 510.05,
+      "text": "Mit Yunara darin."
+    },
+    {
+      "start": 510.45,
+      "end": 514.37,
+      "text": "Stell dir vor, du trittst nach tausend Jahren wieder hinaus."
+    },
+    {
+      "start": 514.77,
+      "end": 518.45,
+      "text": "Die Festlichter. Die Fremden. Das veränderte Land."
+    },
+    {
+      "start": 518.85,
+      "end": 524.33,
+      "text": "Sie traf Kennen wieder, ihren alten Kollegen, nach all dieser Zeit noch am Leben."
+    },
+    {
+      "start": 524.73,
+      "end": 528.23,
+      "text": "Ihre erste Frage war einfach und verheerend."
+    },
+    {
+      "start": 528.63,
+      "end": 530.88,
+      "text": "Kennen, wie lange war ich weg?"
+    },
+    {
+      "start": 531.28,
+      "end": 537.85,
+      "text": "Sie traf auch Xin Zhao, einen Krieger aus Demacia, der in seine ionische Heimat zurückgekehrt war."
+    },
+    {
+      "start": 538.25,
+      "end": 543.7,
+      "text": "Gemeinsam kämpften sie gegen die azakana, die durch den zerbrochenen Schleier strömten."
+    },
+    {
+      "start": 544.1,
+      "end": 547.63,
+      "text": "Für einen Moment fühlte es sich fast wie früher an."
+    },
+    {
+      "start": 548.03,
+      "end": 551.49,
+      "text": "Eine Faust der Schatten, die Ionia noch einmal verteidigte."
+    },
+    {
+      "start": 551.89,
+      "end": 555.07,
+      "text": "Aber ihre eigentliche Pflicht war nie zu Ende."
+    },
+    {
+      "start": 555.47,
+      "end": 558.34,
+      "text": "Denn andere hatten von der Glefe erfahren."
+    },
+    {
+      "start": 558.74,
+      "end": 564.0,
+      "text": "Die Schwarze Rose, die schattige Kabale von Noxus, wollte ihre Macht."
+    },
+    {
+      "start": 564.4,
+      "end": 567.6,
+      "text": "LeBlanc und Vladimir bewegten sich im Geheimen."
+    },
+    {
+      "start": 568.0,
+      "end": 573.69,
+      "text": "Und sie entfesselten Atakhan, einen uralten Dämon, um die Waffe zu ergreifen."
+    },
+    {
+      "start": 574.09,
+      "end": 580.19,
+      "text": "Wenn Atakhan mit Zaahens Glefe verschmelzen würde, wäre das Ergebnis ein Albtraum."
+    },
+    {
+      "start": 580.59,
+      "end": 584.2,
+      "text": "Yunara und Xin Zhao kämpften, um ihn aufzuhalten."
+    },
+    {
+      "start": 584.6,
+      "end": 586.16,
+      "text": "Sie waren nicht genug."
+    },
+    {
+      "start": 586.56,
+      "end": 592.06,
+      "text": "Also traf Xin Zhao dieselbe Art von Entscheidung, die Yunara einst getroffen hatte."
+    },
+    {
+      "start": 592.46,
+      "end": 594.38,
+      "text": "Er griff selbst nach der Glefe."
+    },
+    {
+      "start": 594.78,
+      "end": 599.62,
+      "text": "Er bot seinen eigenen Körper an, damit Zaahen zurückkehren und kämpfen konnte."
+    },
+    {
+      "start": 600.02,
+      "end": 602.0,
+      "text": "Zaahen lehnte zuerst ab."
+    },
+    {
+      "start": 602.4,
+      "end": 605.46,
+      "text": "Er kannte die Gefahr besser als jeder andere."
+    },
+    {
+      "start": 605.86,
+      "end": 608.67,
+      "text": "Aber Xin Zhaos Wille brach nicht."
+    },
+    {
+      "start": 609.07,
+      "end": 615.88,
+      "text": "Und so ging der Darkin, der um sein Gefängnis gebeten hatte, wieder frei umher, im Körper eines Sterblichen."
+    },
+    {
+      "start": 616.28,
+      "end": 618.8,
+      "text": "Zaahen vernichtete Atakhan."
+    },
+    {
+      "start": 619.2,
+      "end": 621.39,
+      "text": "Aber Xin Zhao war fort."
+    },
+    {
+      "start": 621.79,
+      "end": 625.14,
+      "text": "Denk darüber nach, was das für Yunara bedeutete."
+    },
+    {
+      "start": 625.54,
+      "end": 629.36,
+      "text": "Tausend Jahre Wache, und die Tür öffnete sich trotzdem."
+    },
+    {
+      "start": 629.76,
+      "end": 635.13,
+      "text": "Ihr ältester Verbündeter war zurück und trug das Gesicht eines toten Freundes."
+    },
+    {
+      "start": 635.53,
+      "end": 637.75,
+      "text": "Sie hatte viel mit ihm zu besprechen."
+    },
+    {
+      "start": 638.15,
+      "end": 640.44,
+      "text": "Aber nicht dort. Nicht dann."
+    },
+    {
+      "start": 640.84,
+      "end": 644.16,
+      "text": "Und sie schuldete Xin Zhao eine letzte Pflicht."
+    },
+    {
+      "start": 644.56,
+      "end": 648.66,
+      "text": "Sie trug seinen Speer über die halbe Welt, nach Demacia."
+    },
+    {
+      "start": 649.06,
+      "end": 653.74,
+      "text": "Durch Dunkelheit und Albtraum ritt sie, um ihn seinem König zu überbringen."
+    },
+    {
+      "start": 654.14,
+      "end": 658.7,
+      "text": "Als Beweis für das, was er gegeben hatte, und was es gekostet hatte."
+    },
+    {
+      "start": 659.1,
+      "end": 661.67,
+      "text": "Wo steht Yunara also jetzt?"
+    },
+    {
+      "start": 662.07,
+      "end": 664.63,
+      "text": "Sie ist eine Frau außerhalb der Zeit."
+    },
+    {
+      "start": 665.03,
+      "end": 669.28,
+      "text": "Der Orden, dem sie diente, hat sich bis zur Unkenntlichkeit verändert."
+    },
+    {
+      "start": 669.68,
+      "end": 674.15,
+      "text": "Sie sieht Shen an, das gegenwärtige Auge, und sieht Zögern."
+    },
+    {
+      "start": 674.55,
+      "end": 679.79,
+      "text": "Sie sieht Akali an, die die Rolle der Faust aufgegeben hat, und sieht Stolz."
+    },
+    {
+      "start": 680.19,
+      "end": 682.79,
+      "text": "Aber hier ist, was sich nie verändert hat."
+    },
+    {
+      "start": 683.19,
+      "end": 684.06,
+      "text": "Ihr Schwur."
+    },
+    {
+      "start": 684.46,
+      "end": 689.06,
+      "text": "Sie glaubt immer noch, dass Ionia von Disharmonie gereinigt werden muss."
+    },
+    {
+      "start": 689.46,
+      "end": 693.95,
+      "text": "Sie glaubt immer noch, dass jemand entscheiden muss, was weggeschnitten wird."
+    },
+    {
+      "start": 694.35,
+      "end": 698.28,
+      "text": "Und jetzt muss sie die schwerste Frage von allen entscheiden."
+    },
+    {
+      "start": 698.68,
+      "end": 702.99,
+      "text": "Ist Zaahen noch der Verbündete, den sie tausend Jahre lang bewacht hat?"
+    },
+    {
+      "start": 703.39,
+      "end": 707.98,
+      "text": "Oder ist er der Feind geworden, der zu werden er immer gefürchtet hat?"
+    },
+    {
+      "start": 708.38,
+      "end": 711.43,
+      "text": "Sie warnte ihn einmal, auf ihre eigene Art."
+    },
+    {
+      "start": 711.83,
+      "end": 715.16,
+      "text": "Wenn er sich selbst verlieren würde, würde sie ihn aufhalten."
+    },
+    {
+      "start": 715.56,
+      "end": 718.3,
+      "text": "Tausend Jahre brachen ihren Glauben nicht."
+    },
+    {
+      "start": 718.7,
+      "end": 721.82,
+      "text": "Erwarte also nicht, dass die moderne Welt es tut."
+    }
+  ]
+}

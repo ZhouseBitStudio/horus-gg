@@ -1,0 +1,942 @@
+{
+  "champion": "Zyra",
+  "language": "english",
+  "duration": 585.58,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.16,
+      "text": "Imagine a strange bud waiting for you in a market."
+    },
+    {
+      "start": 3.56,
+      "end": 6.58,
+      "text": "Its leaves are dark red and curled tight."
+    },
+    {
+      "start": 6.98,
+      "end": 9.6,
+      "text": "An old florist watches you reach for it."
+    },
+    {
+      "start": 10.0,
+      "end": 13.09,
+      "text": "He quietly tells you to choose any other flower."
+    },
+    {
+      "start": 13.49,
+      "end": 16.3,
+      "text": "Why does this one frighten him so much?"
+    },
+    {
+      "start": 16.7,
+      "end": 19.39,
+      "text": "Look closer at the roots beneath it."
+    },
+    {
+      "start": 19.79,
+      "end": 22.89,
+      "text": "They are holding something pale and hard."
+    },
+    {
+      "start": 23.29,
+      "end": 26.33,
+      "text": "It does not look like a stone at all."
+    },
+    {
+      "start": 26.73,
+      "end": 30.56,
+      "text": "And still, the bud stays closed and silent."
+    },
+    {
+      "start": 30.96,
+      "end": 33.86,
+      "text": "Is it sleeping, or is it waiting?"
+    },
+    {
+      "start": 34.26,
+      "end": 36.57,
+      "text": "Waiting for what, exactly?"
+    },
+    {
+      "start": 36.97,
+      "end": 39.59,
+      "text": "In the jungle, people whisper one name."
+    },
+    {
+      "start": 39.99,
+      "end": 40.71,
+      "text": "Zyra."
+    },
+    {
+      "start": 41.11,
+      "end": 43.17,
+      "text": "But who is Zyra?"
+    },
+    {
+      "start": 43.57,
+      "end": 46.71,
+      "text": "And why do the thorns stir at her name?"
+    },
+    {
+      "start": 47.11,
+      "end": 53.58,
+      "text": "South of Kumungu, between the great rivers of eastern Shurima, there was a hidden jungle."
+    },
+    {
+      "start": 53.98,
+      "end": 56.97,
+      "text": "People later called it the Gardens of Zyr."
+    },
+    {
+      "start": 57.37,
+      "end": 60.28,
+      "text": "Elemental magic had changed the soil there."
+    },
+    {
+      "start": 60.68,
+      "end": 65.35,
+      "text": "It had twisted roots, vines, and flowers into something fierce."
+    },
+    {
+      "start": 65.75,
+      "end": 68.04,
+      "text": "The plants there ate flesh."
+    },
+    {
+      "start": 68.44,
+      "end": 71.7,
+      "text": "And when any creature came close, they struck."
+    },
+    {
+      "start": 72.1,
+      "end": 74.13,
+      "text": "Vines wrapped around legs."
+    },
+    {
+      "start": 74.53,
+      "end": 76.57,
+      "text": "Thorns tore through skin."
+    },
+    {
+      "start": 76.97,
+      "end": 79.99,
+      "text": "In that place, there was no single Zyra."
+    },
+    {
+      "start": 80.39,
+      "end": 83.12,
+      "text": "There were thousands of hungry plants."
+    },
+    {
+      "start": 83.52,
+      "end": 86.52,
+      "text": "Together, they were one living hunger."
+    },
+    {
+      "start": 86.92,
+      "end": 89.67,
+      "text": "In their own way, they were all Zyra."
+    },
+    {
+      "start": 90.07,
+      "end": 93.15,
+      "text": "And for a long time, food was never a problem."
+    },
+    {
+      "start": 93.55,
+      "end": 95.73,
+      "text": "Then the Rune Wars came."
+    },
+    {
+      "start": 96.13,
+      "end": 98.68,
+      "text": "Armies fought across Runeterra."
+    },
+    {
+      "start": 99.08,
+      "end": 102.2,
+      "text": "They fought for the keys of creation itself."
+    },
+    {
+      "start": 102.6,
+      "end": 105.72,
+      "text": "A small company of soldiers walked into the jungle."
+    },
+    {
+      "start": 106.12,
+      "end": 109.22,
+      "text": "They were led by an ambitious sorceress."
+    },
+    {
+      "start": 109.62,
+      "end": 112.5,
+      "text": "They were searching for a forgotten prize."
+    },
+    {
+      "start": 112.9,
+      "end": 115.46,
+      "text": "No one now remembers what it was."
+    },
+    {
+      "start": 115.86,
+      "end": 118.14,
+      "text": "Then the Gardens noticed them."
+    },
+    {
+      "start": 118.54,
+      "end": 120.84,
+      "text": "Spined tendrils lashed out."
+    },
+    {
+      "start": 121.24,
+      "end": 122.88,
+      "text": "They cut through armor."
+    },
+    {
+      "start": 123.28,
+      "end": 125.15,
+      "text": "They cut through flesh."
+    },
+    {
+      "start": 125.55,
+      "end": 128.75,
+      "text": "The soldiers fought back with swords and courage."
+    },
+    {
+      "start": 129.15,
+      "end": 131.74,
+      "text": "But how do you fight a forest?"
+    },
+    {
+      "start": 132.14,
+      "end": 134.73,
+      "text": "Soon, the soldiers knew they were dying."
+    },
+    {
+      "start": 135.13,
+      "end": 137.83,
+      "text": "So they turned to the sorceress."
+    },
+    {
+      "start": 138.23,
+      "end": 140.3,
+      "text": "She gathered her power."
+    },
+    {
+      "start": 140.7,
+      "end": 142.9,
+      "text": "Runic symbols burned in the air."
+    },
+    {
+      "start": 143.3,
+      "end": 146.66,
+      "text": "Then a single spark touched the swamp gas."
+    },
+    {
+      "start": 147.06,
+      "end": 149.26,
+      "text": "And the world exploded."
+    },
+    {
+      "start": 149.66,
+      "end": 152.49,
+      "text": "Fire and magic tore through the Gardens."
+    },
+    {
+      "start": 152.89,
+      "end": 154.12,
+      "text": "Soldiers died."
+    },
+    {
+      "start": 154.52,
+      "end": 155.99,
+      "text": "Plants died."
+    },
+    {
+      "start": 156.39,
+      "end": 158.79,
+      "text": "The sorceress died."
+    },
+    {
+      "start": 159.19,
+      "end": 163.28,
+      "text": "Miles of living jungle were wiped away in an instant."
+    },
+    {
+      "start": 163.68,
+      "end": 166.96,
+      "text": "The Gardens of Zyr became a dead place."
+    },
+    {
+      "start": 167.36,
+      "end": 170.07,
+      "text": "Above the ground, nothing lived."
+    },
+    {
+      "start": 170.47,
+      "end": 173.66,
+      "text": "But below the ground, something waited."
+    },
+    {
+      "start": 174.06,
+      "end": 175.44,
+      "text": "Centuries passed."
+    },
+    {
+      "start": 175.84,
+      "end": 180.06,
+      "text": "Deep under the soil, old magic settled and changed."
+    },
+    {
+      "start": 180.46,
+      "end": 183.58,
+      "text": "The energy of the explosion did not disappear."
+    },
+    {
+      "start": 183.98,
+      "end": 187.14,
+      "text": "Slowly, a seedpod began to swell."
+    },
+    {
+      "start": 187.54,
+      "end": 189.38,
+      "text": "It pulsed like a heart."
+    },
+    {
+      "start": 189.78,
+      "end": 192.29,
+      "text": "Then, one day, it opened."
+    },
+    {
+      "start": 192.69,
+      "end": 195.21,
+      "text": "A creature clawed her way out."
+    },
+    {
+      "start": 195.61,
+      "end": 198.11,
+      "text": "She was not fully a plant."
+    },
+    {
+      "start": 198.51,
+      "end": 200.69,
+      "text": "She was not fully human."
+    },
+    {
+      "start": 201.09,
+      "end": 204.37,
+      "text": "She was something new, and something ancient."
+    },
+    {
+      "start": 204.77,
+      "end": 207.73,
+      "text": "Her mind was full of broken memories."
+    },
+    {
+      "start": 208.13,
+      "end": 210.94,
+      "text": "She remembered the warmth of the sun."
+    },
+    {
+      "start": 211.34,
+      "end": 213.54,
+      "text": "She remembered the taste of rain."
+    },
+    {
+      "start": 213.94,
+      "end": 216.45,
+      "text": "She remembered words of power."
+    },
+    {
+      "start": 216.85,
+      "end": 219.82,
+      "text": "She remembered the pain of a hundred deaths."
+    },
+    {
+      "start": 220.22,
+      "end": 222.85,
+      "text": "But one name rose in her mind."
+    },
+    {
+      "start": 223.25,
+      "end": 223.91,
+      "text": "Zyra."
+    },
+    {
+      "start": 224.31,
+      "end": 228.34,
+      "text": "She called herself Zyra, without fully knowing why."
+    },
+    {
+      "start": 228.74,
+      "end": 231.73,
+      "text": "And with that name came one clear feeling."
+    },
+    {
+      "start": 232.13,
+      "end": 232.6,
+      "text": "Hunger."
+    },
+    {
+      "start": 233.0,
+      "end": 235.75,
+      "text": "Hunger that had waited for centuries."
+    },
+    {
+      "start": 236.15,
+      "end": 238.73,
+      "text": "So Zyra left the place of her birth."
+    },
+    {
+      "start": 239.13,
+      "end": 242.11,
+      "text": "She walked into the wild lands."
+    },
+    {
+      "start": 242.51,
+      "end": 245.52,
+      "text": "And everywhere she stepped, life followed her."
+    },
+    {
+      "start": 245.92,
+      "end": 248.43,
+      "text": "But it was not gentle life."
+    },
+    {
+      "start": 248.83,
+      "end": 251.37,
+      "text": "Plants hurled poisonous barbs."
+    },
+    {
+      "start": 251.77,
+      "end": 254.2,
+      "text": "Tendrils reached for anything warm."
+    },
+    {
+      "start": 254.6,
+      "end": 256.83,
+      "text": "Then Zyra met mortals again."
+    },
+    {
+      "start": 257.23,
+      "end": 259.47,
+      "text": "She saw fear in their eyes."
+    },
+    {
+      "start": 259.87,
+      "end": 262.59,
+      "text": "She saw how they treated the land."
+    },
+    {
+      "start": 262.99,
+      "end": 265.49,
+      "text": "And Zyra felt rage."
+    },
+    {
+      "start": 265.89,
+      "end": 268.89,
+      "text": "To her, humans were not masters of the world."
+    },
+    {
+      "start": 269.29,
+      "end": 271.41,
+      "text": "They were careless guests."
+    },
+    {
+      "start": 271.81,
+      "end": 274.38,
+      "text": "And worse, they were prey."
+    },
+    {
+      "start": 274.78,
+      "end": 276.61,
+      "text": "Food for her growing garden."
+    },
+    {
+      "start": 277.01,
+      "end": 279.35,
+      "text": "So she did not hide."
+    },
+    {
+      "start": 279.75,
+      "end": 282.71,
+      "text": "She wandered, unrooted and free."
+    },
+    {
+      "start": 283.11,
+      "end": 285.21,
+      "text": "She blighted farmland."
+    },
+    {
+      "start": 285.61,
+      "end": 288.12,
+      "text": "She overran whole settlements."
+    },
+    {
+      "start": 288.52,
+      "end": 291.72,
+      "text": "Warriors came to stop her, brave or foolish."
+    },
+    {
+      "start": 292.12,
+      "end": 294.03,
+      "text": "She crushed them."
+    },
+    {
+      "start": 294.43,
+      "end": 298.98,
+      "text": "And wherever she passed, she left botanical horrors behind."
+    },
+    {
+      "start": 299.38,
+      "end": 303.14,
+      "text": "But Zyra does not need to be present to kill."
+    },
+    {
+      "start": 303.54,
+      "end": 306.38,
+      "text": "That is the truly frightening part."
+    },
+    {
+      "start": 306.78,
+      "end": 309.06,
+      "text": "Her seeds can travel without her."
+    },
+    {
+      "start": 309.46,
+      "end": 312.56,
+      "text": "Her flowers can be carried by human hands."
+    },
+    {
+      "start": 312.96,
+      "end": 315.33,
+      "text": "Let me tell you about one flower."
+    },
+    {
+      "start": 315.73,
+      "end": 321.4,
+      "text": "In the market of Tonnika, a woman named Hatilly saw a strange bud."
+    },
+    {
+      "start": 321.8,
+      "end": 326.28,
+      "text": "It was tangled, dark, and wrapped in red withered leaves."
+    },
+    {
+      "start": 326.68,
+      "end": 328.8,
+      "text": "The old florist warned her."
+    },
+    {
+      "start": 329.2,
+      "end": 332.32,
+      "text": "He said it was a rare Night-Blooming Zychid."
+    },
+    {
+      "start": 332.72,
+      "end": 337.35,
+      "text": "He said it came from southern jungles where sunlight never touched the ground."
+    },
+    {
+      "start": 337.75,
+      "end": 340.51,
+      "text": "He tried to sell her safer flowers."
+    },
+    {
+      "start": 340.91,
+      "end": 342.65,
+      "text": "Roses from Ionia."
+    },
+    {
+      "start": 343.05,
+      "end": 344.29,
+      "text": "Pearls of the Moon."
+    },
+    {
+      "start": 344.69,
+      "end": 346.71,
+      "text": "Hatilly refused them all."
+    },
+    {
+      "start": 347.11,
+      "end": 349.0,
+      "text": "She wanted the rare one."
+    },
+    {
+      "start": 349.4,
+      "end": 353.31,
+      "text": "Then she noticed something hard and white in its roots."
+    },
+    {
+      "start": 353.71,
+      "end": 356.11,
+      "text": "The florist explained it calmly."
+    },
+    {
+      "start": 356.51,
+      "end": 359.41,
+      "text": "Zychids cling to foreign objects."
+    },
+    {
+      "start": 359.81,
+      "end": 362.74,
+      "text": "This one was grafted to a piece of bone."
+    },
+    {
+      "start": 363.14,
+      "end": 366.25,
+      "text": "She took it home as a gift for her husband, Cazworth."
+    },
+    {
+      "start": 366.65,
+      "end": 370.15,
+      "text": "He was opening a trading business in Kumangra."
+    },
+    {
+      "start": 370.55,
+      "end": 373.16,
+      "text": "She placed the plant on his desk."
+    },
+    {
+      "start": 373.56,
+      "end": 375.87,
+      "text": "That night, a petal opened."
+    },
+    {
+      "start": 376.27,
+      "end": 378.88,
+      "text": "Cazworth stayed in his study to work."
+    },
+    {
+      "start": 379.28,
+      "end": 380.77,
+      "text": "Hatilly went to bed."
+    },
+    {
+      "start": 381.17,
+      "end": 384.09,
+      "text": "He promised to wake her when the flower bloomed."
+    },
+    {
+      "start": 384.49,
+      "end": 388.47,
+      "text": "Later, Hatilly woke to something crawling on her ankle."
+    },
+    {
+      "start": 388.87,
+      "end": 391.25,
+      "text": "She thought it was an insect."
+    },
+    {
+      "start": 391.65,
+      "end": 393.18,
+      "text": "It was not."
+    },
+    {
+      "start": 393.58,
+      "end": 396.64,
+      "text": "A vine was weaving through her toes."
+    },
+    {
+      "start": 397.04,
+      "end": 398.87,
+      "text": "It was climbing her leg."
+    },
+    {
+      "start": 399.27,
+      "end": 402.08,
+      "text": "The vine came from under her bedroom door."
+    },
+    {
+      "start": 402.48,
+      "end": 405.72,
+      "text": "So she took a lantern and a pair of shears."
+    },
+    {
+      "start": 406.12,
+      "end": 408.52,
+      "text": "She followed the growth through the hall."
+    },
+    {
+      "start": 408.92,
+      "end": 413.34,
+      "text": "The closer she got to the study, the thicker the vines became."
+    },
+    {
+      "start": 413.74,
+      "end": 415.97,
+      "text": "Then she forced the door open."
+    },
+    {
+      "start": 416.37,
+      "end": 418.88,
+      "text": "The room was no longer a room."
+    },
+    {
+      "start": 419.28,
+      "end": 421.11,
+      "text": "It was a jungle."
+    },
+    {
+      "start": 421.51,
+      "end": 425.67,
+      "text": "And in the center lay an enormous closed bud."
+    },
+    {
+      "start": 426.07,
+      "end": 428.25,
+      "text": "Cazworth was still sitting in his chair."
+    },
+    {
+      "start": 428.65,
+      "end": 431.9,
+      "text": "But he was wrapped from head to toe in leaves."
+    },
+    {
+      "start": 432.3,
+      "end": 434.65,
+      "text": "Hatilly rushed to cut him free."
+    },
+    {
+      "start": 435.05,
+      "end": 437.63,
+      "text": "Every cut made the vines tighten."
+    },
+    {
+      "start": 438.03,
+      "end": 439.71,
+      "text": "Thorns pierced them both."
+    },
+    {
+      "start": 440.11,
+      "end": 443.42,
+      "text": "Blood fell, and new blossoms opened to feed."
+    },
+    {
+      "start": 443.82,
+      "end": 446.18,
+      "text": "She freed one of his hands."
+    },
+    {
+      "start": 446.58,
+      "end": 448.41,
+      "text": "It was pale."
+    },
+    {
+      "start": 448.81,
+      "end": 450.45,
+      "text": "It was cold."
+    },
+    {
+      "start": 450.85,
+      "end": 453.67,
+      "text": "Then the great bud began to open."
+    },
+    {
+      "start": 454.07,
+      "end": 456.61,
+      "text": "The smell of death filled the room."
+    },
+    {
+      "start": 457.01,
+      "end": 460.96,
+      "text": "Petals peeled back, red and green and black."
+    },
+    {
+      "start": 461.36,
+      "end": 465.88,
+      "text": "And where the center of the flower should have been, a woman appeared."
+    },
+    {
+      "start": 466.28,
+      "end": 468.53,
+      "text": "Her hair was red as blood."
+    },
+    {
+      "start": 468.93,
+      "end": 471.91,
+      "text": "Her skin was like living leaves."
+    },
+    {
+      "start": 472.31,
+      "end": 476.49,
+      "text": "Her eyes were narrow, like a panther watching prey."
+    },
+    {
+      "start": 476.89,
+      "end": 479.7,
+      "text": "Hatilly raised her shears like a dagger."
+    },
+    {
+      "start": 480.1,
+      "end": 482.67,
+      "text": "Zyra only smiled at the threat."
+    },
+    {
+      "start": 483.07,
+      "end": 485.99,
+      "text": "She thanked Hatilly for the lovely garden."
+    },
+    {
+      "start": 486.39,
+      "end": 489.46,
+      "text": "She said they needed more sustenance."
+    },
+    {
+      "start": 489.86,
+      "end": 492.93,
+      "text": "She said the soil had to become more fertile."
+    },
+    {
+      "start": 493.33,
+      "end": 495.36,
+      "text": "Then the air changed."
+    },
+    {
+      "start": 495.76,
+      "end": 498.12,
+      "text": "The smell of death vanished."
+    },
+    {
+      "start": 498.52,
+      "end": 501.47,
+      "text": "Sweet scents filled Hatilly's lungs."
+    },
+    {
+      "start": 501.87,
+      "end": 504.73,
+      "text": "And with those scents came a vision."
+    },
+    {
+      "start": 505.13,
+      "end": 507.78,
+      "text": "A world covered in colorful death."
+    },
+    {
+      "start": 508.18,
+      "end": 510.32,
+      "text": "Cities choked by vines."
+    },
+    {
+      "start": 510.72,
+      "end": 513.32,
+      "text": "Only the garden, growing forever."
+    },
+    {
+      "start": 513.72,
+      "end": 516.9,
+      "text": "Hatilly barely felt the thorns enter her flesh."
+    },
+    {
+      "start": 517.3,
+      "end": 519.44,
+      "text": "She was with the flowers now."
+    },
+    {
+      "start": 519.84,
+      "end": 522.09,
+      "text": "That is how Zyra spreads."
+    },
+    {
+      "start": 522.49,
+      "end": 523.77,
+      "text": "By beauty."
+    },
+    {
+      "start": 524.17,
+      "end": 525.88,
+      "text": "By curiosity."
+    },
+    {
+      "start": 526.28,
+      "end": 529.17,
+      "text": "By the human wish to own something rare."
+    },
+    {
+      "start": 529.57,
+      "end": 534.07,
+      "text": "Today, her strange plants are appearing along the rivers of Shurima."
+    },
+    {
+      "start": 534.47,
+      "end": 537.9,
+      "text": "Season after season, they spread slowly westward."
+    },
+    {
+      "start": 538.3,
+      "end": 540.68,
+      "text": "People pull them from the earth."
+    },
+    {
+      "start": 541.08,
+      "end": 542.61,
+      "text": "People burn them."
+    },
+    {
+      "start": 543.01,
+      "end": 545.68,
+      "text": "But the growth does not slow down."
+    },
+    {
+      "start": 546.08,
+      "end": 548.42,
+      "text": "So where is Zyra now?"
+    },
+    {
+      "start": 548.82,
+      "end": 550.94,
+      "text": "She is still wandering."
+    },
+    {
+      "start": 551.34,
+      "end": 553.86,
+      "text": "She is still feeding her children."
+    },
+    {
+      "start": 554.26,
+      "end": 557.69,
+      "text": "She is still turning living land into her garden."
+    },
+    {
+      "start": 558.09,
+      "end": 561.26,
+      "text": "No one truly knows her final purpose."
+    },
+    {
+      "start": 561.66,
+      "end": 564.55,
+      "text": "Maybe she wants a world with no mortals at all."
+    },
+    {
+      "start": 564.95,
+      "end": 567.64,
+      "text": "Or maybe hunger needs no purpose."
+    },
+    {
+      "start": 568.04,
+      "end": 570.83,
+      "text": "Maybe a garden simply grows."
+    },
+    {
+      "start": 571.23,
+      "end": 572.66,
+      "text": "So remember this."
+    },
+    {
+      "start": 573.06,
+      "end": 577.55,
+      "text": "If you ever see a flower that seems to watch you, step back."
+    },
+    {
+      "start": 577.95,
+      "end": 580.75,
+      "text": "If its roots are holding bone, run."
+    },
+    {
+      "start": 581.15,
+      "end": 585.58,
+      "text": "Because by the time Zyra blooms, the garden has already chosen you."
+    }
+  ]
+}

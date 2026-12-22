@@ -32,6 +32,7 @@ import type { DDragonChampionSummary } from '../services/riotApi';
 import { navigateRoute } from '../utils/navigation';
 import type { Lang } from '../types';
 import { StoryRelationshipCards } from './StoryRelationshipCards';
+import { ChampionFullStory } from './ChampionFullStory';
 import { getStoryRelationshipEntries } from '../utils/storyRelationshipEntries';
 
 interface RuneterraLoreViewProps {
@@ -104,6 +105,18 @@ const RegionEmblem: React.FC<{
     >
       {detail?.emblem ? (
         <LoreImage src={detail.emblem} alt="" className="w-full h-full object-contain" />
+      ) : id === 'void' ? (
+        <span
+          className="w-full h-full rounded-full flex items-center justify-center"
+          style={{
+            background: 'radial-gradient(circle, #06030b 38%, rgba(168,85,247,0.55) 72%, rgba(88,28,135,0.2) 100%)',
+          }}
+        >
+          <span
+            className="w-1/2 h-1/2 rounded-full border border-purple-400/70"
+            style={{ backgroundColor: '#050209' }}
+          />
+        </span>
       ) : (
         <span className="text-sm font-black" style={{ color }}>
           {shortRegionName(RUNETERRA_REGIONS[id]?.nameAr || id).slice(0, 1)}
@@ -117,10 +130,10 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   const ar = lang !== 'en';
   const [activeRegion, setActiveRegion] = useState<string>(() => {
     const path = typeof window !== 'undefined' ? window.location.pathname : '/lore';
-    const slug = path.match(/^\/lore\/([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase();
+    const slug = path.match(/^\/lore\/(?:region\/)?([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase();
     const storyId = path.match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1];
     const storyChampion = allChampions.find((champ) => champ.id.toLowerCase() === storyId?.toLowerCase());
-    return slug && RUNETERRA_REGIONS[slug]
+    return slug && (RUNETERRA_REGIONS[slug] || slug === 'runeterrans')
       ? slug
       : storyChampion
       ? getChampionLoreProfile(storyChampion.id, storyChampion.tags || [], storyChampion.name).region.id
@@ -132,7 +145,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   });
   const [storyReturnPath, setStoryReturnPath] = useState<string>(() => {
     const path = typeof window !== 'undefined' ? window.location.pathname : '/lore';
-    return /^\/lore\/[a-z0-9-]+\/?$/i.test(path) ? path : '/lore';
+    return /^\/lore\/(?:region\/)?[a-z0-9-]+\/?$/i.test(path) ? path : '/lore';
   });
   const [openEra, setOpenEra] = useState<number>(0);
   const [lightbox, setLightbox] = useState<WorldGalleryImage | null>(null);
@@ -223,13 +236,14 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
   };
 
   const selectRegion = (key: string, scroll = false) => {
-    if (!RUNETERRA_REGIONS[key]) return;
+    if (!RUNETERRA_REGIONS[key] && key !== 'runeterrans') return;
     setActiveRegion(key);
     setActiveChampId(null);
     navigateRoute(`/lore/${key}`);
     if (scroll) {
       window.setTimeout(() => {
-        document.getElementById('region-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const targetId = key === 'runeterrans' ? 'independent-stories' : 'region-detail';
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     }
   };
@@ -268,8 +282,8 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       }
       setActiveChampId(null);
       storyOpenedFromPage.current = false;
-      const slug = path.match(/^\/lore\/([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase();
-      if (slug && RUNETERRA_REGIONS[slug]) setActiveRegion(slug);
+      const slug = path.match(/^\/lore\/(?:region\/)?([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase();
+      if (slug && (RUNETERRA_REGIONS[slug] || slug === 'runeterrans')) setActiveRegion(slug);
       else if (/^\/lore\/?$/i.test(path)) setActiveRegion('ionia');
     };
     syncLoreRoute();
@@ -366,6 +380,148 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
       ]
     : [];
 
+  const urlStorySlug =
+    typeof window !== 'undefined'
+      ? window.location.pathname.match(/^\/lore\/champion\/([a-z0-9-]+)\/?$/i)?.[1] || null
+      : null;
+
+  // Never flash the Runeterra map while waiting for allChampions on a /lore/champion/<key> refresh!
+  if (urlStorySlug && (!activeChamp || !activeProfile) && allChampions.length === 0) {
+    return (
+      <div className="page-wrap py-6 sm:py-8 pb-20 space-y-6">
+        <div className="h-9 w-40 rounded-lg bg-white/[0.06] animate-pulse" />
+        <div className="h-56 sm:h-72 lg:h-[360px] rounded-2xl border border-white/[0.08] bg-white/[0.04] animate-pulse" />
+        <div className="riot-panel rounded-xl px-5 py-8 sm:px-9 space-y-4">
+          <div className="h-5 w-48 rounded bg-white/[0.08] animate-pulse" />
+          <div className="h-4 w-full rounded bg-white/[0.05] animate-pulse" />
+          <div className="h-4 w-11/12 rounded bg-white/[0.05] animate-pulse" />
+          <div className="h-4 w-4/5 rounded bg-white/[0.05] animate-pulse" />
+        </div>
+      </div>
+    );
+  }
+
+  // Dedicated calm full-page reading view (replaces the cramped popup modal)
+  if (activeChamp && activeProfile) {
+    return (
+      <div className="page-wrap py-6 sm:py-8 pb-20 space-y-6">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={closeChampionStory}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-extrabold cursor-pointer transition-colors hover:bg-white/[0.06]"
+            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(9,13,22,0.5)', color: 'var(--text-primary)' }}
+          >
+            <span>{ar ? '→ رجوع لعالم رونتيرا' : '← Back to Runeterra'}</span>
+          </button>
+          <span
+            className="px-3 py-1 rounded-full text-[11px] font-bold border"
+            style={{ borderColor: `${activeProfile.region.color}55`, color: activeProfile.region.color, backgroundColor: `${activeProfile.region.color}14` }}
+          >
+            {ar ? shortRegionName(activeProfile.region.nameAr) : activeProfile.region.nameEn}
+          </span>
+        </div>
+
+        {/* Full-width cinematic splash banner */}
+        <header
+          className="relative h-56 sm:h-72 lg:h-[360px] rounded-2xl overflow-hidden border"
+          style={{ borderColor: `${activeProfile.region.color}45`, backgroundColor: '#05080d' }}
+        >
+          <LoreImage
+            src={getChampSplash(activeChamp.id)}
+            alt={activeChamp.name}
+            className="absolute inset-0 w-full h-full object-cover object-top"
+            fallback={activeChamp.name.slice(0, 1)}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(180deg, rgba(9,13,22,0.08) 0%, rgba(9,13,22,0.45) 55%, rgba(9,13,22,0.96) 100%)' }}
+          />
+          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end gap-4">
+            <LoreImage
+              src={getChampIcon(activeChamp.id)}
+              alt=""
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 object-cover shrink-0 shadow-xl"
+              style={{ borderColor: `${activeProfile.region.color}dd` }}
+              fallback={activeChamp.name.slice(0, 1)}
+            />
+            <div className="min-w-0 space-y-1">
+              <h1 className="text-3xl sm:text-4xl font-black leading-tight text-white">
+                {activeChamp.name}
+              </h1>
+              <p className="text-xs sm:text-sm leading-relaxed max-w-2xl" style={{ color: 'rgba(241,245,249,0.85)' }}>
+                {ar ? activeProfile.summaryAr : activeProfile.summaryEn}
+              </p>
+            </div>
+          </div>
+        </header>
+
+        {/* Full story flowing comfortably down the page */}
+        <ChampionFullStory
+          championKey={activeChamp.id}
+          championName={activeChamp.name}
+          accentColor={activeProfile.region.color}
+          lang={ar ? 'ar' : 'en'}
+          defaultExpanded
+          fallback={
+            ar && activeArchiveStory && !CHAMPION_LORE_STORIES[activeChamp.id] ? (
+              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${activeProfile.region.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
+                <div className="pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <h4 className="text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{activeArchiveStory.titleAr}</h4>
+                  <p className="text-xs font-bold mt-1" style={{ color: 'var(--brand-gold)' }}>{activeArchiveStory.epithetAr}</p>
+                </div>
+                {activeArchiveStory.paragraphsAr.map((paragraph, index) => (
+                  <p key={index} className="text-[15px] leading-[2.05] max-w-[72ch] mx-auto" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
+                ))}
+              </article>
+            ) : CHAMPION_LORE_STORIES[activeChamp.id] ? (
+              <article className="rounded-2xl border p-5 sm:p-8 space-y-5" style={{ borderColor: `${activeProfile.region.color}55`, backgroundColor: 'rgba(9,13,22,0.72)' }}>
+                <h4 className="text-base font-black flex items-center gap-2"><BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />{ar ? `حكاية ${activeChamp.name}` : `${activeChamp.name}’s story`}</h4>
+                {(['opening', 'turningPoint', 'present'] as const).map((part, index) => {
+                  const story = CHAMPION_LORE_STORIES[activeChamp.id];
+                  const copy = story[`${part}${ar ? 'Ar' : 'En'}`];
+                  const labelsAr = ['البداية', 'اللحظة الفاصلة', 'حكايته الآن'];
+                  const labelsEn = ['Where it begins', 'The turning point', 'Where the story stands'];
+                  return (
+                    <section key={part} className="space-y-2">
+                      <h5 className="text-xs font-black" style={{ color: activeProfile.region.color }}>{ar ? labelsAr[index] : labelsEn[index]}</h5>
+                      {copy.split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => (
+                        <p key={paragraphIndex} className="text-[15px] leading-[2.05] max-w-[72ch]" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
+                      ))}
+                    </section>
+                  );
+                })}
+              </article>
+            ) : null
+          }
+        />
+
+        {hasActiveRelationshipSection && (
+          <StoryRelationshipCards
+            entries={activeRelationshipEntries}
+            lang={ar ? 'ar' : 'en'}
+            onOpen={(id) => {
+              openChampionStory(id);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            accentColor={activeProfile?.region.color}
+          />
+        )}
+
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={closeChampionStory}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border text-xs font-extrabold cursor-pointer transition-colors hover:bg-white/[0.06]"
+            style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+          >
+            {ar ? '→ رجوع لعالم رونتيرا' : '← Back to Runeterra'}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="page-wrap flex flex-col py-6 sm:py-10 gap-7 sm:gap-10">
       {/* ───────────────────────── HERO ───────────────────────── */}
@@ -387,8 +543,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 const firstStory = archiveStoriesForSearch[0];
                 const champ = firstStory && allChampions.find((item) => loreNamesMatch(firstStory.id, item.id, item.name));
                 if (champ) openChampionStory(champ.id);
-                else if (archiveRegionSearch[0] && archiveRegionSearch[0] !== 'runeterrans') selectRegion(archiveRegionSearch[0], true);
-                else if (archiveRegionSearch[0] === 'runeterrans') scrollToId('independent-stories');
+                else if (archiveRegionSearch[0]) selectRegion(archiveRegionSearch[0], true);
               }}
               placeholder={ar ? 'دور على منطقة أو بطل أو حكاية…' : 'Search for a region, champion or story…'}
               aria-label={ar ? 'ابحث في قصص رونتيرا' : 'Search Runeterra stories'}
@@ -401,7 +556,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               {archiveRegionSearch.map((id) => {
                 const meta = RUNETERRA_REGIONS[id];
                 return (
-                  <button key={id} type="button" onClick={() => { setStoryQuery(''); id === 'runeterrans' ? scrollToId('independent-stories') : selectRegion(id, true); }} className="w-full text-start flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 cursor-pointer">
+                  <button key={id} type="button" onClick={() => { setStoryQuery(''); selectRegion(id, true); }} className="w-full text-start flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 cursor-pointer">
                     <RegionEmblem id={id} detail={RUNETERRA_REGION_DETAILS[id]} color={meta?.color || '#94a3b8'} size="sm" />
                     <span className="min-w-0"><span className="block text-sm font-black">{meta ? (ar ? shortRegionName(meta.nameAr) : meta.nameEn) : (ar ? 'المستقلون' : 'Runeterrans')}</span><span className="block text-[10px]" style={{ color: 'var(--text-secondary)' }}>{ar ? 'حكايات وأبطال' : 'Stories and champions'}</span></span>
                   </button>
@@ -517,20 +672,35 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
               );
             })}
 
-            {/* Bandle City is not on the material map */}
-            <button
-              type="button"
-              onClick={() => selectRegion('bandle', true)}
-              aria-pressed={activeRegion === 'bandle'}
-              className="absolute bottom-2.5 start-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[10px] font-black text-white cursor-pointer transition-colors hover:bg-black/70"
-              style={{
-                borderColor: activeRegion === 'bandle' ? RUNETERRA_REGIONS.bandle.color : 'rgba(255,255,255,0.28)',
-                backgroundColor: 'rgba(5,8,13,0.62)',
-              }}
-            >
-              <Sparkles className="w-3 h-3" style={{ color: RUNETERRA_REGIONS.bandle.color }} />
-              {ar ? 'باندل سيتي — عالم خارج الخريطة' : 'Bandle City — off the map'}
-            </button>
+            {/* Bandle City & World Roamers are not on the material map */}
+            <div className="absolute bottom-2.5 start-2.5 z-10 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-20px)]">
+              <button
+                type="button"
+                onClick={() => selectRegion('bandle', true)}
+                aria-pressed={activeRegion === 'bandle'}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[10px] font-black text-white cursor-pointer transition-colors hover:bg-black/70"
+                style={{
+                  borderColor: activeRegion === 'bandle' ? RUNETERRA_REGIONS.bandle.color : 'rgba(255,255,255,0.28)',
+                  backgroundColor: 'rgba(5,8,13,0.68)',
+                }}
+              >
+                <Sparkles className="w-3 h-3" style={{ color: RUNETERRA_REGIONS.bandle.color }} />
+                {ar ? 'باندل سيتي — عالم خارج الخريطة' : 'Bandle City — off the map'}
+              </button>
+              <button
+                type="button"
+                onClick={() => selectRegion('runeterrans', true)}
+                aria-pressed={activeRegion === 'runeterrans'}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[10px] font-black text-white cursor-pointer transition-colors hover:bg-black/70"
+                style={{
+                  borderColor: activeRegion === 'runeterrans' ? 'var(--brand-gold)' : 'rgba(255,255,255,0.28)',
+                  backgroundColor: 'rgba(5,8,13,0.68)',
+                }}
+              >
+                <Sparkles className="w-3 h-3" style={{ color: 'var(--brand-gold)' }} />
+                {ar ? 'العابرون بين العوالم' : 'World Roamers'}
+              </button>
+            </div>
             </div>
             <div className="absolute top-2 end-2 z-20 flex gap-1.5">
               <button type="button" onClick={() => zoomMap(0.35)} aria-label={ar ? 'تكبير الخريطة' : 'Zoom in'} className="w-10 h-10 rounded-xl border grid place-items-center text-white cursor-pointer" style={{ borderColor: 'rgba(255,255,255,.3)', backgroundColor: 'rgba(5,8,13,.78)' }}><ZoomIn className="w-4 h-4" /></button>
@@ -655,7 +825,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
                 </div>
               </article>
 
-              {world.gallery.length > 0 && (
+              {false && world.gallery.length > 0 && (
                 <article className="riot-panel mx-auto w-full max-w-4xl p-4 sm:p-5 space-y-4">
                   <h3 className="text-lg sm:text-xl font-black flex items-center gap-2"><ImageIcon className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />{ar ? `معرض ${regionLabel(activeRegion)}` : `${region.nameEn} gallery`}</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
@@ -744,7 +914,7 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
         </section>
       )}
 
-      {getArchiveChampionStories('runeterrans').length > 0 && (
+      {activeRegion === 'runeterrans' && getArchiveChampionStories('runeterrans').length > 0 && (
         <section id="independent-stories" className="order-4 riot-panel p-5 sm:p-6 space-y-4 scroll-mt-24">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
@@ -841,102 +1011,6 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
             : 'Choose a champion to read their story here, without leaving for the abilities page.'}
         </p>
       </section>
-
-      {/* ───────────────────────── CHAMPION LORE DIALOG ───────────────────────── */}
-      {activeChamp && activeProfile && (
-        <div
-          className="fixed inset-0 z-[70] overflow-y-auto overscroll-contain p-3 sm:p-6 flex items-start justify-center"
-          style={{ backgroundColor: 'rgba(3,6,12,0.84)' }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={ar ? `قصة ${activeChamp.name}` : `${activeChamp.name} story`}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeChampionStory();
-          }}
-        >
-          <div
-            className="w-full max-w-3xl rounded-3xl border overflow-hidden my-4"
-            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)' }}
-          >
-            <div className="relative h-56 sm:h-72 lg:h-[360px] bg-[#05080d]">
-              <LoreImage src={getChampSplash(activeChamp.id)} alt={activeChamp.name} className="absolute inset-0 w-full h-full object-contain object-center" fallback={activeChamp.name.slice(0, 1)} />
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,8,13,0.1) 0%, rgba(5,8,13,0.55) 55%, var(--bg-surface) 100%)' }} />
-              <button
-                type="button"
-                onClick={closeChampionStory}
-                aria-label={ar ? 'إغلاق قصة البطل' : 'Close champion story'}
-                className="absolute top-3 end-3 w-10 h-10 rounded-full flex items-center justify-center border cursor-pointer text-white"
-                style={{ backgroundColor: 'rgba(5,8,13,0.7)', borderColor: 'var(--border-strong)' }}
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end gap-3">
-                <LoreImage src={getChampIcon(activeChamp.id)} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 object-cover shrink-0" style={{ borderColor: `${activeProfile.region.color}cc` }} fallback={activeChamp.name.slice(0, 1)} />
-                <div className="min-w-0">
-                  <h3 className="text-2xl sm:text-3xl font-black leading-tight">{activeChamp.name}</h3>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 sm:p-6 space-y-5">
-              <article className="rounded-2xl border p-4" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}>
-                <h4 className="text-xs font-black mb-1.5" style={{ color: 'var(--brand-gold)' }}>{ar ? 'نبذة عن حكايته' : 'Story overview'}</h4>
-                <p className="text-sm leading-7" style={{ color: 'var(--text-primary)' }}>{ar ? activeProfile.summaryAr : activeProfile.summaryEn}</p>
-              </article>
-
-              {ar && activeArchiveStory && !CHAMPION_LORE_STORIES[activeChamp.id] ? (
-                <article className="rounded-2xl border p-4 sm:p-5 space-y-4" style={{ borderColor: `${activeProfile.region.color}66`, backgroundColor: 'var(--bg-muted)' }}>
-                  <div className="pb-3 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <h4 className="text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{activeArchiveStory.titleAr}</h4>
-                    <p className="text-xs font-bold mt-1" style={{ color: 'var(--brand-gold)' }}>{activeArchiveStory.epithetAr}</p>
-                  </div>
-                  {activeArchiveStory.paragraphsAr.map((paragraph, index) => (
-                    <p key={index} className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
-                  ))}
-                </article>
-              ) : CHAMPION_LORE_STORIES[activeChamp.id] ? (
-                <article className="rounded-2xl border p-4 sm:p-5 space-y-4" style={{ borderColor: `${activeProfile.region.color}66`, backgroundColor: 'var(--bg-muted)' }}>
-                  <h4 className="text-base font-black flex items-center gap-2"><BookOpen className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />{ar ? `حكاية ${activeChamp.name}` : `${activeChamp.name}’s story`}</h4>
-                  {(['opening', 'turningPoint', 'present'] as const).map((part, index) => {
-                    const story = CHAMPION_LORE_STORIES[activeChamp.id];
-                    const copy = story[`${part}${ar ? 'Ar' : 'En'}`];
-                    const labelsAr = ['البداية', 'اللحظة الفاصلة', 'حكايته الآن'];
-                    const labelsEn = ['Where it begins', 'The turning point', 'Where the story stands'];
-                    return (
-                      <section key={part} className="space-y-1.5">
-                        <h5 className="text-xs font-black" style={{ color: activeProfile.region.color }}>{ar ? labelsAr[index] : labelsEn[index]}</h5>
-                        {copy.split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => (
-                          <p key={paragraphIndex} className="text-sm leading-8" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
-                        ))}
-                      </section>
-                    );
-                  })}
-                </article>
-              ) : null}
-
-              {hasActiveRelationshipSection && activeChamp && (
-                <StoryRelationshipCards
-                  entries={activeRelationshipEntries}
-                  lang={ar ? 'ar' : 'en'}
-                  onOpen={openChampionStory}
-                  accentColor={activeProfile?.region.color}
-                />
-              )}
-
-              <div className="flex flex-wrap gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-                <button
-                  type="button"
-                  onClick={closeChampionStory}
-                  className="inline-flex items-center gap-2 min-h-[42px] px-4 rounded-xl border text-xs font-extrabold cursor-pointer"
-                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
-                >
-                  {ar ? 'رجوع للعالم' : 'Back to the world'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ───────────────────────── ARTWORK LIGHTBOX ───────────────────────── */}
       {lightbox && (

@@ -1,0 +1,817 @@
+{
+  "champion": "Karma",
+  "language": "german",
+  "duration": 688.55,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.81,
+      "text": "In einem kleinen Dorf im Hochland von Shon-Xan blickte ein stures Mädchen immer wieder über die Hügel."
+    },
+    {
+      "start": 7.21,
+      "end": 12.58,
+      "text": "Sie war sicher, dass die Welt viel größer war als der Ort, an dem sie geboren wurde."
+    },
+    {
+      "start": 12.98,
+      "end": 17.31,
+      "text": "Aber warum sah sie plötzlich Augenblicke, die sie nie erlebt hatte?"
+    },
+    {
+      "start": 17.71,
+      "end": 22.68,
+      "text": "Und warum kamen ihr die Stimmen in ihren Träumen so seltsam vertraut vor?"
+    },
+    {
+      "start": 23.08,
+      "end": 28.76,
+      "text": "Sie glaubte, mit ihr stimme etwas nicht, bis Fremde ins Dorf kamen und nach jemandem suchten."
+    },
+    {
+      "start": 29.16,
+      "end": 31.11,
+      "text": "Ihr Name war Darha."
+    },
+    {
+      "start": 31.51,
+      "end": 37.34,
+      "text": "Sie wuchs im nördlichen Hochland von Shon-Xan auf, in Ionia, den Ersten Landen."
+    },
+    {
+      "start": 37.74,
+      "end": 41.01,
+      "text": "Sie war stur, unabhängig und rastlos."
+    },
+    {
+      "start": 41.41,
+      "end": 43.42,
+      "text": "Dann begannen die Visionen."
+    },
+    {
+      "start": 43.82,
+      "end": 46.14,
+      "text": "Zuerst waren es nur kurze Bilder."
+    },
+    {
+      "start": 46.54,
+      "end": 51.84,
+      "text": "Aber die Bilder fühlten sich wie Erinnerungen an, und genau das war so beängstigend."
+    },
+    {
+      "start": 52.24,
+      "end": 56.68,
+      "text": "Sie gehörten ihr, und sie gehörten ihr nicht, zur gleichen Zeit."
+    },
+    {
+      "start": 57.08,
+      "end": 59.79,
+      "text": "Darha versteckte sie, so lange sie konnte."
+    },
+    {
+      "start": 60.19,
+      "end": 61.99,
+      "text": "Dann wurden sie stärker."
+    },
+    {
+      "start": 62.39,
+      "end": 66.08,
+      "text": "Die Stimmen füllten ihre Gedanken bei Tag und Nacht."
+    },
+    {
+      "start": 66.48,
+      "end": 69.48,
+      "text": "Sie wurde sicher, dass sie den Verstand verlor."
+    },
+    {
+      "start": 69.88,
+      "end": 75.81,
+      "text": "Man schickte sie zur Ruhe in die Heilungshütten, als könnte Stille heilen, was in ihr geschah."
+    },
+    {
+      "start": 76.21,
+      "end": 78.54,
+      "text": "Dann kamen Mönche in das Dorf."
+    },
+    {
+      "start": 78.94,
+      "end": 84.27,
+      "text": "Sie kamen vom Lasting Altar, einem Kloster, das in die Bergwand gehauen war."
+    },
+    {
+      "start": 84.67,
+      "end": 88.11,
+      "text": "Monate zuvor war ihr geistiger Anführer gestorben."
+    },
+    {
+      "start": 88.51,
+      "end": 90.49,
+      "text": "Sein Titel war Karma."
+    },
+    {
+      "start": 90.89,
+      "end": 96.17,
+      "text": "Seit Generationen war Karma das geistige Licht von Ionia gewesen."
+    },
+    {
+      "start": 96.57,
+      "end": 101.59,
+      "text": "Eine uralte Seele, die immer wieder in einem neuen Körper zurückkehrte."
+    },
+    {
+      "start": 101.99,
+      "end": 106.06,
+      "text": "Jede neue Karma trug die Erinnerungen aller Leben davor."
+    },
+    {
+      "start": 106.46,
+      "end": 109.75,
+      "text": "Nun suchten die Mönche nach der nächsten Wiedergeburt."
+    },
+    {
+      "start": 110.15,
+      "end": 112.05,
+      "text": "Sie prüften jeden im Dorf."
+    },
+    {
+      "start": 112.45,
+      "end": 113.95,
+      "text": "Sie fanden nichts."
+    },
+    {
+      "start": 114.35,
+      "end": 117.38,
+      "text": "Sie waren kurz davor, mit leeren Händen zu gehen."
+    },
+    {
+      "start": 117.78,
+      "end": 121.31,
+      "text": "Da warf sich Darha von ihrem Lager und rannte ihnen nach."
+    },
+    {
+      "start": 121.71,
+      "end": 122.79,
+      "text": "Sie weinte."
+    },
+    {
+      "start": 123.19,
+      "end": 125.87,
+      "text": "Sie erzählte ihnen von den Visionen."
+    },
+    {
+      "start": 126.27,
+      "end": 130.37,
+      "text": "Und dann sagte sie etwas, das sie wie angewurzelt stehen ließ."
+    },
+    {
+      "start": 130.77,
+      "end": 132.29,
+      "text": "Sie kannte ihre Stimmen."
+    },
+    {
+      "start": 132.69,
+      "end": 136.22,
+      "text": "Sie hatte sie schon gehört, mitten im Lärm in ihrem Kopf."
+    },
+    {
+      "start": 136.62,
+      "end": 138.87,
+      "text": "Die Mönche verstanden sofort."
+    },
+    {
+      "start": 139.27,
+      "end": 141.73,
+      "text": "Die Visionen waren kein Wahnsinn."
+    },
+    {
+      "start": 142.13,
+      "end": 146.23,
+      "text": "Es waren vergangene Leben, die in ein neues Gefäß strömten."
+    },
+    {
+      "start": 146.63,
+      "end": 149.91,
+      "text": "Dieses verängstigte Mädchen war ihre Karma."
+    },
+    {
+      "start": 150.31,
+      "end": 154.1,
+      "text": "In einem einzigen Moment endete Darhas altes Leben."
+    },
+    {
+      "start": 154.5,
+      "end": 157.22,
+      "text": "Sie sagte allem Lebewohl, was sie kannte."
+    },
+    {
+      "start": 157.62,
+      "end": 161.76,
+      "text": "Sie reiste zum Lasting Altar, um von den Mönchen zu lernen."
+    },
+    {
+      "start": 162.16,
+      "end": 166.49,
+      "text": "Über Jahre brachten sie ihr bei, diese uralte Seele zu erreichen."
+    },
+    {
+      "start": 166.89,
+      "end": 170.92,
+      "text": "Sie brachten ihr bei, tausenden früheren Wiedergeburten zuzuhören."
+    },
+    {
+      "start": 171.32,
+      "end": 173.75,
+      "text": "Und was sollte Karma sein?"
+    },
+    {
+      "start": 174.15,
+      "end": 176.28,
+      "text": "Eine Führerin zum Frieden."
+    },
+    {
+      "start": 176.68,
+      "end": 179.11,
+      "text": "Eine Lehrerin der Harmonie."
+    },
+    {
+      "start": 179.51,
+      "end": 184.3,
+      "text": "Seit sich jemand erinnern konnte, hatte Karma eine einfache Wahrheit gelehrt."
+    },
+    {
+      "start": 184.7,
+      "end": 187.85,
+      "text": "Jede böse Tat bringt ihre eigenen Folgen."
+    },
+    {
+      "start": 188.25,
+      "end": 190.69,
+      "text": "Also braucht das Böse keine Antwort."
+    },
+    {
+      "start": 191.09,
+      "end": 192.91,
+      "text": "Man schlägt nicht zurück."
+    },
+    {
+      "start": 193.31,
+      "end": 197.71,
+      "text": "Man bleibt im Gleichgewicht, und die Welt bringt sich selbst wieder in Ordnung."
+    },
+    {
+      "start": 198.11,
+      "end": 199.82,
+      "text": "Es war eine schöne Lehre."
+    },
+    {
+      "start": 200.22,
+      "end": 204.75,
+      "text": "Aber Darha stellte sie infrage, selbst während sie zu Karma wurde."
+    },
+    {
+      "start": 205.15,
+      "end": 207.52,
+      "text": "Ihre Anhänger waren verwirrt."
+    },
+    {
+      "start": 207.92,
+      "end": 213.55,
+      "text": "Wie konnte der lebendige Geist von Ionia an Ionias heiligster Lehre zweifeln?"
+    },
+    {
+      "start": 213.95,
+      "end": 216.09,
+      "text": "Die Antwort kam mit dem Krieg."
+    },
+    {
+      "start": 216.49,
+      "end": 218.95,
+      "text": "Noxus fiel in Ionia ein."
+    },
+    {
+      "start": 219.35,
+      "end": 222.17,
+      "text": "Kriegsbanden drangen ins Landesinnere vor."
+    },
+    {
+      "start": 222.57,
+      "end": 225.11,
+      "text": "Viele tausend Ionier wurden getötet."
+    },
+    {
+      "start": 225.51,
+      "end": 231.17,
+      "text": "Die Ersten Lande, so sehr an Gleichgewicht und Stille gewöhnt, ertranken in Blut."
+    },
+    {
+      "start": 231.57,
+      "end": 235.94,
+      "text": "Und Karma konnte spüren, wie die Macht in ihrer Seele anschwoll."
+    },
+    {
+      "start": 236.34,
+      "end": 239.14,
+      "text": "Und eine Frage ließ sie nicht mehr los."
+    },
+    {
+      "start": 239.54,
+      "end": 243.33,
+      "text": "Was bringt diese Macht, wenn sie niemals eingesetzt wird?"
+    },
+    {
+      "start": 243.73,
+      "end": 246.73,
+      "text": "Die Stimmen der Vergangenheit gaben ihr ihre Antwort."
+    },
+    {
+      "start": 247.13,
+      "end": 249.02,
+      "text": "Bleib am Lasting Altar."
+    },
+    {
+      "start": 249.42,
+      "end": 250.77,
+      "text": "Tröste dein Volk."
+    },
+    {
+      "start": 251.17,
+      "end": 253.37,
+      "text": "Lass den Konflikt vorbeigehen."
+    },
+    {
+      "start": 253.77,
+      "end": 256.36,
+      "text": "Antworte nicht mit Gewalt auf Gewalt."
+    },
+    {
+      "start": 256.76,
+      "end": 260.03,
+      "text": "Aber tief in ihr drängte eine andere Wahrheit dagegen."
+    },
+    {
+      "start": 260.43,
+      "end": 263.33,
+      "text": "Es war der Geist von Ionia selbst."
+    },
+    {
+      "start": 263.73,
+      "end": 266.66,
+      "text": "Und Ionia wollte nicht einfach nur ertragen."
+    },
+    {
+      "start": 267.06,
+      "end": 269.19,
+      "text": "Ionia wollte sich verteidigen."
+    },
+    {
+      "start": 269.59,
+      "end": 273.85,
+      "text": "Karma rang mit dieser Entscheidung, bis sie es nicht länger aushielt."
+    },
+    {
+      "start": 274.25,
+      "end": 276.62,
+      "text": "Dann tat sie das Undenkbare."
+    },
+    {
+      "start": 277.02,
+      "end": 280.1,
+      "text": "Sie ging zu einer noxianischen Kriegsfregatte."
+    },
+    {
+      "start": 280.5,
+      "end": 283.48,
+      "text": "Sie stand auf ihrem Deck, vor ihrem Kommandanten."
+    },
+    {
+      "start": 283.88,
+      "end": 286.64,
+      "text": "Und sie entfesselte ihren heiligen Zorn."
+    },
+    {
+      "start": 287.04,
+      "end": 290.79,
+      "text": "Das war kein einzelner, sorgfältig bemessener Schlag."
+    },
+    {
+      "start": 291.19,
+      "end": 295.77,
+      "text": "In einem einzigen Herzschlag zerstörte sie das ganze Schiff und seine Besatzung."
+    },
+    {
+      "start": 296.17,
+      "end": 298.82,
+      "text": "Aber die Mönche waren entsetzt."
+    },
+    {
+      "start": 299.22,
+      "end": 303.77,
+      "text": "Sie sagten ihr, sie habe die geistige Harmonie ihrer Heimat gebrochen."
+    },
+    {
+      "start": 304.17,
+      "end": 307.13,
+      "text": "Sie habe jede Karma vor ihr entehrt."
+    },
+    {
+      "start": 307.53,
+      "end": 313.1,
+      "text": "Sie habe ihre eigene unsterbliche Seele befleckt, und die Seelen ihrer Anhänger mit ihr."
+    },
+    {
+      "start": 313.5,
+      "end": 321.94,
+      "text": "Sie flehten sie an, kein weiteres Leid zuzufügen, selbst wenn das ein Leben in einsamer Meditation und Buße bedeutete."
+    },
+    {
+      "start": 322.34,
+      "end": 325.29,
+      "text": "Karma hob eine Hand und brachte sie zum Schweigen."
+    },
+    {
+      "start": 325.69,
+      "end": 328.26,
+      "text": "Sie konnte die Stimmen noch immer hören."
+    },
+    {
+      "start": 328.66,
+      "end": 331.26,
+      "text": "Aber jetzt wusste sie, was sie leitete."
+    },
+    {
+      "start": 331.66,
+      "end": 335.0,
+      "text": "Der Geist von Ionia, lebendig in ihrem Herzen."
+    },
+    {
+      "start": 335.4,
+      "end": 341.93,
+      "text": "Die Ersten Lande regten sich, um sich zu verteidigen, und sie würde nicht so tun, als wäre es anders."
+    },
+    {
+      "start": 342.33,
+      "end": 347.09,
+      "text": "Harmonie, das verstand sie, kommt manchmal nur zu einem hohen Preis."
+    },
+    {
+      "start": 347.49,
+      "end": 350.44,
+      "text": "Aber diese Entscheidung ließ sie nicht in Frieden."
+    },
+    {
+      "start": 350.84,
+      "end": 355.25,
+      "text": "Der Krieg mit Noxus endete, doch seine Wunden taten es nicht."
+    },
+    {
+      "start": 355.65,
+      "end": 357.65,
+      "text": "Ionia war gespalten."
+    },
+    {
+      "start": 358.05,
+      "end": 364.47,
+      "text": "Viele, die überlebt hatten, antworteten nun mit Gewalt auf Gewalt, sogar gegen ihre eigenen Nachbarn."
+    },
+    {
+      "start": 364.87,
+      "end": 369.42,
+      "text": "Und Karma reiste jahrelang durch das Land und entschuldigte sich."
+    },
+    {
+      "start": 369.82,
+      "end": 377.95,
+      "text": "Sie entschuldigte sich für den Verlust und für den Schmerz, der auf ihre Entscheidung folgte, den Krieg zu unterstützen und weiterzuführen."
+    },
+    {
+      "start": 378.35,
+      "end": 382.31,
+      "text": "Doch eines sagte sie klar, und sie nahm es niemals zurück."
+    },
+    {
+      "start": 382.71,
+      "end": 385.96,
+      "text": "Es tat ihr nicht leid, dass Ionia sich gewehrt hatte."
+    },
+    {
+      "start": 386.36,
+      "end": 391.77,
+      "text": "Eine Besucherin zeigte ihr, wie tief der Preis dafür gehen konnte, Karma zu sein."
+    },
+    {
+      "start": 392.17,
+      "end": 399.41,
+      "text": "Eine alte Frau namens Watai stieg zum Lasting Altar hinauf und stützte sich auf ein schmerzendes Knie."
+    },
+    {
+      "start": 399.81,
+      "end": 405.67,
+      "text": "Sechzig Jahre zuvor war sie mit dem Mann, den sie heiraten wollte, an denselben Ort gekommen."
+    },
+    {
+      "start": 406.07,
+      "end": 408.01,
+      "text": "Sein Name war Jakgri."
+    },
+    {
+      "start": 408.41,
+      "end": 411.55,
+      "text": "Er war die Karma, die vor Darha gekommen war."
+    },
+    {
+      "start": 411.95,
+      "end": 418.95,
+      "text": "Watai war zwei Monate mit ihm gereist und hatte von dem Leben geträumt, das sie nahe dem Kloster aufbauen würden."
+    },
+    {
+      "start": 419.35,
+      "end": 424.41,
+      "text": "Aber so weit weg von ihrer Heimat und ihrer Familie konnte sie nicht glücklich sein."
+    },
+    {
+      "start": 424.81,
+      "end": 428.0,
+      "text": "Und Jakgri konnte seine Pflicht nicht verlassen."
+    },
+    {
+      "start": 428.4,
+      "end": 435.03,
+      "text": "Also kehrte sie allein in ihr Dorf zurück, noch immer mit dem Jadering an der Hand, den er ihr gegeben hatte."
+    },
+    {
+      "start": 435.43,
+      "end": 440.01,
+      "text": "Nun trug eine junge Frau den Mantel mit den Zwillingsdrachen von Ionia."
+    },
+    {
+      "start": 440.41,
+      "end": 445.02,
+      "text": "Karma heilte Watais Bein mit einem Puls aus grünem Licht."
+    },
+    {
+      "start": 445.42,
+      "end": 447.97,
+      "text": "Aber Watai zog ihre Hand zurück."
+    },
+    {
+      "start": 448.37,
+      "end": 452.26,
+      "text": "Deine Magie kann nicht jeden Schmerz heilen, sagte sie."
+    },
+    {
+      "start": 452.66,
+      "end": 456.95,
+      "text": "Dann hielt Watai den Ring hoch und fragte, ob Karma ihn kenne."
+    },
+    {
+      "start": 457.35,
+      "end": 459.17,
+      "text": "Karma schnappte nach Luft."
+    },
+    {
+      "start": 459.57,
+      "end": 464.04,
+      "text": "Eine Erinnerung, die nicht ganz ihre eigene war, stieg an die Oberfläche."
+    },
+    {
+      "start": 464.44,
+      "end": 467.01,
+      "text": "Sie schloss die Augen und griff danach."
+    },
+    {
+      "start": 467.41,
+      "end": 470.28,
+      "text": "Als sie sie öffnete, leuchteten sie grün."
+    },
+    {
+      "start": 470.68,
+      "end": 472.12,
+      "text": "Watai, sagte sie."
+    },
+    {
+      "start": 472.52,
+      "end": 476.67,
+      "text": "Er ist in dir, flüsterte Watai und wagte kaum zu hoffen."
+    },
+    {
+      "start": 477.07,
+      "end": 480.84,
+      "text": "Er ist es, und er ist es nicht, antwortete Karma."
+    },
+    {
+      "start": 481.24,
+      "end": 483.49,
+      "text": "Seine Erinnerungen sind meine."
+    },
+    {
+      "start": 483.89,
+      "end": 487.01,
+      "text": "Watai legte den Ring in Karmas Handfläche."
+    },
+    {
+      "start": 487.41,
+      "end": 490.5,
+      "text": "Dann sprachen viele Stimmen wie eine einzige."
+    },
+    {
+      "start": 490.9,
+      "end": 494.18,
+      "text": "Jakgri hatte sie bis zum Ende seiner Tage geliebt."
+    },
+    {
+      "start": 494.58,
+      "end": 500.59,
+      "text": "Sein einziges Bedauern dabei, Karma zu werden, war, dass er sein Leben nicht mit ihr teilen konnte."
+    },
+    {
+      "start": 500.99,
+      "end": 503.4,
+      "text": "Aber er war niemals allein gewesen."
+    },
+    {
+      "start": 503.8,
+      "end": 506.63,
+      "text": "Der Geist von Ionia war immer bei ihm gewesen."
+    },
+    {
+      "start": 507.03,
+      "end": 510.96,
+      "text": "Und er wollte, dass sie den Ring behielt, wenn sie ihn noch wollte."
+    },
+    {
+      "start": 511.36,
+      "end": 513.94,
+      "text": "Watai steckte ihn sich wieder an den Finger."
+    },
+    {
+      "start": 514.34,
+      "end": 518.24,
+      "text": "Dann dankte Karma ihr, und Watai verstand nicht, warum."
+    },
+    {
+      "start": 518.64,
+      "end": 523.83,
+      "text": "Denn Jakgri hatte seit dem Angriff auf das Schiff nicht mehr mit Darha gesprochen."
+    },
+    {
+      "start": 524.23,
+      "end": 528.25,
+      "text": "Er war von ihr enttäuscht gewesen, und dann war er verstummt."
+    },
+    {
+      "start": 528.65,
+      "end": 530.87,
+      "text": "Watai hatte ihn zurückgebracht."
+    },
+    {
+      "start": 531.27,
+      "end": 534.81,
+      "text": "Also bat Karma sie, ein paar Tage am Altar zu bleiben."
+    },
+    {
+      "start": 535.21,
+      "end": 541.94,
+      "text": "Durch Karma hatte eine Liebe, getrennt durch Pflicht, Entfernung und Tod, ein ganzes Leben überdauert."
+    },
+    {
+      "start": 542.34,
+      "end": 545.4,
+      "text": "Aber die Trauer war noch nicht fertig mit Karma."
+    },
+    {
+      "start": 545.8,
+      "end": 549.69,
+      "text": "Jahre später erreichte eine neue Dunkelheit Ionia."
+    },
+    {
+      "start": 550.09,
+      "end": 557.28,
+      "text": "Viego, der Ruined King, war zurückgekehrt und suchte die verstreuten Stücke der Seele seiner toten Königin."
+    },
+    {
+      "start": 557.68,
+      "end": 561.87,
+      "text": "Sein Black Mist verdarb die Lebenden und weckte die Toten."
+    },
+    {
+      "start": 562.27,
+      "end": 568.15,
+      "text": "Karma verteidigte den Lasting Altar gegen den Mist, und eine Zeit lang hielt sie stand."
+    },
+    {
+      "start": 568.55,
+      "end": 576.96,
+      "text": "Sie hielt eines dieser Seelenstücke, eine silberne Blume, und wollte es dort verstecken, wo selbst der Mist es nicht erreichen konnte."
+    },
+    {
+      "start": 577.36,
+      "end": 582.79,
+      "text": "Irelia führte die Sentinels of Light zu ihr, damit sie es in Sicherheit bringen konnten."
+    },
+    {
+      "start": 583.19,
+      "end": 587.17,
+      "text": "Aber unterwegs fand der Mist den Riss in Karmas Herz."
+    },
+    {
+      "start": 587.57,
+      "end": 588.72,
+      "text": "Ihr Bedauern."
+    },
+    {
+      "start": 589.12,
+      "end": 594.64,
+      "text": "Das Bedauern, dass sie nicht mehr getan hatte, während Ionier bei der Invasion starben."
+    },
+    {
+      "start": 595.04,
+      "end": 598.4,
+      "text": "Viegos Verderbnis nährte sich von dieser Schuld."
+    },
+    {
+      "start": 598.8,
+      "end": 601.71,
+      "text": "Die Frau der tausend Leben begann zu fallen."
+    },
+    {
+      "start": 602.11,
+      "end": 607.6,
+      "text": "Sie gab die silberne Blume den Sentinels und sagte ihnen, sie sollten sie zurücklassen."
+    },
+    {
+      "start": 608.0,
+      "end": 614.99,
+      "text": "Dann nahm der Mist sie ganz, und der Geist von Ionia wurde zu einer Waffe in den Händen des Ruined King."
+    },
+    {
+      "start": 615.39,
+      "end": 621.2,
+      "text": "Irelia schloss sich den Sentinels an, um ihre Heimat zu retten und um Karma selbst zu retten."
+    },
+    {
+      "start": 621.6,
+      "end": 626.44,
+      "text": "Erst als Viego besiegt und eingesperrt war, brach seine Macht über sie."
+    },
+    {
+      "start": 626.84,
+      "end": 635.16,
+      "text": "Karma kam wieder zu sich, befreit vom Mist, und trug eine weitere Wunde, die kein heilendes Licht einfach auslöschen konnte."
+    },
+    {
+      "start": 635.56,
+      "end": 637.94,
+      "text": "Wo steht Karma also jetzt?"
+    },
+    {
+      "start": 638.34,
+      "end": 642.56,
+      "text": "Sie ist noch immer Darha, das sture Mädchen aus Shon-Xan."
+    },
+    {
+      "start": 642.96,
+      "end": 647.49,
+      "text": "Und sie ist noch immer tausende Leben, die in einer einzigen Seele sprechen."
+    },
+    {
+      "start": 647.89,
+      "end": 652.8,
+      "text": "Sie glaubt nicht länger, dass Frieden bedeutet, stillzustehen, während die Welt brennt."
+    },
+    {
+      "start": 653.2,
+      "end": 658.47,
+      "text": "Ihr Versprechen an Ionia ist härter als die alte Lehre, und ehrlicher."
+    },
+    {
+      "start": 658.87,
+      "end": 661.13,
+      "text": "Frieden, wenn er möglich ist."
+    },
+    {
+      "start": 661.53,
+      "end": 663.65,
+      "text": "Handeln, wenn es nötig ist."
+    },
+    {
+      "start": 664.05,
+      "end": 674.51,
+      "text": "Sie führt ihr gespaltenes Volk auf einen weiseren Weg und kennt den Preis jeder Entscheidung, weil sie ihn in mehr Leben bezahlt hat, als irgendjemand zählen kann."
+    },
+    {
+      "start": 674.91,
+      "end": 679.48,
+      "text": "Die Stimmen mögen für immer darüber streiten, was Karma sein sollte."
+    },
+    {
+      "start": 679.88,
+      "end": 682.87,
+      "text": "Aber Darha hat ihre Antwort schon gegeben."
+    },
+    {
+      "start": 683.27,
+      "end": 688.55,
+      "text": "Wenn Ionia sich verändert, wird sie sich mit ihm verändern, und sie wird nicht wegsehen."
+    }
+  ]
+}

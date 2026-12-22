@@ -1,0 +1,792 @@
+{
+  "champion": "Graves",
+  "language": "german",
+  "duration": 644.19,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.76,
+      "text": "In den Gassen von Bilgewater wuchs ein großer, sturer Junge namens Malcolm Graves schnell heran."
+    },
+    {
+      "start": 7.16,
+      "end": 12.61,
+      "text": "Rund um die Kais und Lagerhäuser lernte er, wie diese Stadt wirklich funktionierte."
+    },
+    {
+      "start": 13.01,
+      "end": 18.07,
+      "text": "Die Starken nahmen sich, was sie wollten, und die Klugen wussten, wann sie laufen mussten."
+    },
+    {
+      "start": 18.47,
+      "end": 22.86,
+      "text": "Aber Malcolm wollte nicht sein ganzes Leben in diesen Gassen verbringen."
+    },
+    {
+      "start": 23.26,
+      "end": 27.44,
+      "text": "Er wollte Geld, er wollte Aufregung, und er wollte raus."
+    },
+    {
+      "start": 27.84,
+      "end": 33.47,
+      "text": "Wie wurde also ein Junge von den Kais zu einem Namen, der in Stadt um Stadt gesucht wurde?"
+    },
+    {
+      "start": 33.87,
+      "end": 38.08,
+      "text": "Es beginnt hier, in einem Hafen, der niemandem Gnade zeigte."
+    },
+    {
+      "start": 38.48,
+      "end": 41.43,
+      "text": "Bilgewater ist keine freundliche Stadt."
+    },
+    {
+      "start": 41.83,
+      "end": 47.97,
+      "text": "Es ist ein Hafen für Piraten, Schmuggler, Monsterjäger und Menschen, die vor etwas davonlaufen."
+    },
+    {
+      "start": 48.37,
+      "end": 51.24,
+      "text": "Der junge Malcolm wuchs rund um seine Kais auf."
+    },
+    {
+      "start": 51.64,
+      "end": 53.99,
+      "text": "Er lernte sehr früh zwei Lektionen."
+    },
+    {
+      "start": 54.39,
+      "end": 55.68,
+      "text": "Wie man kämpft."
+    },
+    {
+      "start": 56.08,
+      "end": 57.59,
+      "text": "Und wie man stiehlt."
+    },
+    {
+      "start": 57.99,
+      "end": 62.21,
+      "text": "Nachts schleppte er illegale Ware von den Booten der Schmuggler hoch."
+    },
+    {
+      "start": 62.61,
+      "end": 66.49,
+      "text": "Tagsüber stellten stärkere Männer ihn als Schläger ein."
+    },
+    {
+      "start": 66.89,
+      "end": 69.71,
+      "text": "Er war groß, stur und schon gefährlich."
+    },
+    {
+      "start": 70.11,
+      "end": 72.81,
+      "text": "Aber die Gassen waren zu klein für ihn."
+    },
+    {
+      "start": 73.21,
+      "end": 74.48,
+      "text": "Er wollte Geld."
+    },
+    {
+      "start": 74.88,
+      "end": 76.63,
+      "text": "Er wollte Aufregung."
+    },
+    {
+      "start": 77.03,
+      "end": 79.45,
+      "text": "Und vor allem wollte er raus."
+    },
+    {
+      "start": 79.85,
+      "end": 85.4,
+      "text": "Also stahl Graves, als er kaum mehr als ein Jugendlicher war, eine Donnerbüchse."
+    },
+    {
+      "start": 85.8,
+      "end": 90.35,
+      "text": "Dann versteckte er sich an Bord eines Schiffs, das Bilgewater verließ."
+    },
+    {
+      "start": 90.75,
+      "end": 93.97,
+      "text": "Das Schiff brachte ihn zum shurimanischen Festland."
+    },
+    {
+      "start": 94.37,
+      "end": 98.2,
+      "text": "Von dort stahl, log und spielte er sich die Küste entlang."
+    },
+    {
+      "start": 98.6,
+      "end": 105.13,
+      "text": "Aber eines Nachts in Mudtown traf er an einem illegalen Kartentisch einen Mann, der alles veränderte."
+    },
+    {
+      "start": 105.53,
+      "end": 107.59,
+      "text": "Sein Name war Tobias."
+    },
+    {
+      "start": 107.99,
+      "end": 111.04,
+      "text": "Die Welt würde ihn später als Twisted Fate kennen."
+    },
+    {
+      "start": 111.44,
+      "end": 115.53,
+      "text": "Zuerst waren sie nur zwei Spieler, die einander abschätzten."
+    },
+    {
+      "start": 115.93,
+      "end": 119.0,
+      "text": "Aber jeder sah im anderen etwas Vertrautes."
+    },
+    {
+      "start": 119.4,
+      "end": 120.64,
+      "text": "Denselben Hunger."
+    },
+    {
+      "start": 121.04,
+      "end": 123.9,
+      "text": "Dieselbe rücksichtslose Liebe zur Gefahr."
+    },
+    {
+      "start": 124.3,
+      "end": 128.58,
+      "text": "Graves brachte die Muskelkraft, das Temperament und die Schrotflinte."
+    },
+    {
+      "start": 128.98,
+      "end": 133.42,
+      "text": "Twisted Fate brachte das Lächeln, die Silberzunge und die Karten."
+    },
+    {
+      "start": 133.82,
+      "end": 136.2,
+      "text": "Graves konnte eine Tür eintreten."
+    },
+    {
+      "start": 136.6,
+      "end": 140.25,
+      "text": "Twisted Fate konnte die Wachen überreden, sie zu öffnen."
+    },
+    {
+      "start": 140.65,
+      "end": 143.42,
+      "text": "Zusammen waren sie fast unaufhaltbar."
+    },
+    {
+      "start": 143.82,
+      "end": 147.29,
+      "text": "Was als Geschäft begann, wurde langsam zu Vertrauen."
+    },
+    {
+      "start": 147.69,
+      "end": 148.61,
+      "text": "Echtem Vertrauen."
+    },
+    {
+      "start": 149.01,
+      "end": 152.72,
+      "text": "Der Art, die zwei Kriminelle selten jemandem schenken."
+    },
+    {
+      "start": 153.12,
+      "end": 156.31,
+      "text": "Fast ein Jahrzehnt lang raubten sie sich durch die Welt."
+    },
+    {
+      "start": 156.71,
+      "end": 158.77,
+      "text": "Sie stahlen von den Reichen."
+    },
+    {
+      "start": 159.17,
+      "end": 160.91,
+      "text": "Sie betrogen die Toren."
+    },
+    {
+      "start": 161.31,
+      "end": 166.82,
+      "text": "Sie heuerten Mannschaften für einen Auftrag an und verrieten beim nächsten ihre Rivalen."
+    },
+    {
+      "start": 167.22,
+      "end": 171.71,
+      "text": "An den Grenzen von Noxus hetzten sie zwei Adelshäuser gegeneinander auf."
+    },
+    {
+      "start": 172.11,
+      "end": 176.29,
+      "text": "Dieser Kampf war nur Tarnung, um einen entführten Erben zu retten."
+    },
+    {
+      "start": 176.69,
+      "end": 181.03,
+      "text": "In Piltover taten sie etwas, das kein Dieb zuvor getan hatte."
+    },
+    {
+      "start": 181.43,
+      "end": 186.91,
+      "text": "Sie knackten den Clockwork Vault, einen Tresorraum, den man für unknackbar hielt."
+    },
+    {
+      "start": 187.31,
+      "end": 189.74,
+      "text": "Sie leerten ihn von seinen Schätzen."
+    },
+    {
+      "start": 190.14,
+      "end": 195.67,
+      "text": "Dann tricksten sie die Wachen aus, damit diese die Beute auf ihr gestohlenes Schiff luden."
+    },
+    {
+      "start": 196.07,
+      "end": 200.13,
+      "text": "Als irgendjemand es verstand, war das Paar längst verschwunden."
+    },
+    {
+      "start": 200.53,
+      "end": 205.77,
+      "text": "Alles, was blieb, war eine von Twisted Fates Karten, zurückgelassen wie eine Unterschrift."
+    },
+    {
+      "start": 206.17,
+      "end": 208.99,
+      "text": "Aber Glück ist ein grausamer Partner."
+    },
+    {
+      "start": 209.39,
+      "end": 211.96,
+      "text": "Es bleibt, solange das Gold fließt."
+    },
+    {
+      "start": 212.36,
+      "end": 215.83,
+      "text": "Dann verschwindet es, wenn man es am meisten braucht."
+    },
+    {
+      "start": 216.23,
+      "end": 218.72,
+      "text": "Ein Raubzug ging furchtbar schief."
+    },
+    {
+      "start": 219.12,
+      "end": 220.74,
+      "text": "Der Plan zerfiel."
+    },
+    {
+      "start": 221.14,
+      "end": 223.27,
+      "text": "Die Vollstrecker rückten näher."
+    },
+    {
+      "start": 223.67,
+      "end": 225.92,
+      "text": "Graves wurde lebend gefasst."
+    },
+    {
+      "start": 226.32,
+      "end": 228.52,
+      "text": "Und Twisted Fate rannte davon."
+    },
+    {
+      "start": 228.92,
+      "end": 232.94,
+      "text": "Von dort, wo Graves stand, gab es dafür nur ein Wort."
+    },
+    {
+      "start": 233.34,
+      "end": 233.98,
+      "text": "Verrat."
+    },
+    {
+      "start": 234.38,
+      "end": 237.89,
+      "text": "Graves wurde in ein Gefängnis namens Locker geworfen."
+    },
+    {
+      "start": 238.29,
+      "end": 241.1,
+      "text": "Schon der Name klang wie eine Warnung."
+    },
+    {
+      "start": 241.5,
+      "end": 244.98,
+      "text": "Dort ertrug er Jahre der Folter und Einzelhaft."
+    },
+    {
+      "start": 245.38,
+      "end": 248.05,
+      "text": "Wenn ich hier rauskomme, werde ich ihn finden."
+    },
+    {
+      "start": 248.45,
+      "end": 251.57,
+      "text": "Ein schwächerer Mann wäre vielleicht zerbrochen."
+    },
+    {
+      "start": 251.97,
+      "end": 253.91,
+      "text": "Graves tat das Gegenteil."
+    },
+    {
+      "start": 254.31,
+      "end": 256.32,
+      "text": "Sein Hass machte ihn härter."
+    },
+    {
+      "start": 256.72,
+      "end": 260.81,
+      "text": "Was Graves nicht wusste: Twisted Fate hatte versucht, ihn zu befreien."
+    },
+    {
+      "start": 261.21,
+      "end": 262.76,
+      "text": "Er war gescheitert."
+    },
+    {
+      "start": 263.16,
+      "end": 269.68,
+      "text": "Beschämt und unfähig, seinen Partner zu befreien, gab Tobias seinen alten Namen dem Fluss zurück."
+    },
+    {
+      "start": 270.08,
+      "end": 271.93,
+      "text": "Er wurde Twisted Fate."
+    },
+    {
+      "start": 272.33,
+      "end": 276.1,
+      "text": "Aber nichts davon erreichte die Zelle, in der Graves litt."
+    },
+    {
+      "start": 276.5,
+      "end": 280.27,
+      "text": "Für Graves sah Schweigen genau wie Verrat aus."
+    },
+    {
+      "start": 280.67,
+      "end": 286.19,
+      "text": "Als Graves sich endlich den Weg in die Freiheit erkämpfte, ging er nicht mit leeren Händen."
+    },
+    {
+      "start": 286.59,
+      "end": 290.48,
+      "text": "Er nahm die brandneue Schrotflinte des Gefängnisdirektors mit."
+    },
+    {
+      "start": 290.88,
+      "end": 293.81,
+      "text": "Diese Waffe wurde als Destiny bekannt."
+    },
+    {
+      "start": 294.21,
+      "end": 295.73,
+      "text": "Dann begann die Jagd."
+    },
+    {
+      "start": 296.13,
+      "end": 301.7,
+      "text": "Jede Straße, jedes Gerücht und jedes Kopfgeld führte ihn an einen Ort zurück."
+    },
+    {
+      "start": 302.1,
+      "end": 303.06,
+      "text": "Nach Hause."
+    },
+    {
+      "start": 303.46,
+      "end": 304.42,
+      "text": "Bilgewater."
+    },
+    {
+      "start": 304.82,
+      "end": 308.41,
+      "text": "Twisted Fate war dort, mit frischen Preisen auf seinem Kopf."
+    },
+    {
+      "start": 308.81,
+      "end": 310.87,
+      "text": "Graves kassierte nur zu gern."
+    },
+    {
+      "start": 311.27,
+      "end": 314.38,
+      "text": "Aber hier kommt die Wendung, die er nie kommen sah."
+    },
+    {
+      "start": 314.78,
+      "end": 317.45,
+      "text": "Jemand hatte ihr Wiedersehen arrangiert."
+    },
+    {
+      "start": 317.85,
+      "end": 324.13,
+      "text": "Sarah Fortune, die Kopfgeldjägerin, die als Miss Fortune bekannt ist, hatte ihren eigenen Plan."
+    },
+    {
+      "start": 324.53,
+      "end": 330.13,
+      "text": "Sie heuerte Twisted Fate über andere an, um sich in Gangplanks Lagerhaus zu schleichen."
+    },
+    {
+      "start": 330.53,
+      "end": 336.29,
+      "text": "Sein Auftrag war, einen purpurroten Dolch zu stehlen und ihn dann zurückzubringen."
+    },
+    {
+      "start": 336.69,
+      "end": 340.88,
+      "text": "Dann gab sie Graves einen Tipp, wo sein alter Partner sein würde."
+    },
+    {
+      "start": 341.28,
+      "end": 342.84,
+      "text": "Und es funktionierte."
+    },
+    {
+      "start": 343.24,
+      "end": 346.47,
+      "text": "Graves fand Twisted Fate in diesem Lagerhaus."
+    },
+    {
+      "start": 346.87,
+      "end": 351.15,
+      "text": "Jahre der Wut kamen durch den Lauf seiner Schrotflinte heraus."
+    },
+    {
+      "start": 351.55,
+      "end": 353.38,
+      "text": "Das Lagerhaus brannte."
+    },
+    {
+      "start": 353.78,
+      "end": 356.31,
+      "text": "Gangplanks Männer strömten auf die Straßen."
+    },
+    {
+      "start": 356.71,
+      "end": 363.09,
+      "text": "Und die beiden alten Partner kämpften gegeneinander, während Bilgewater um sie herum Feuer fing."
+    },
+    {
+      "start": 363.49,
+      "end": 366.9,
+      "text": "Gangplank war der Räuberkönig von Bilgewater."
+    },
+    {
+      "start": 367.3,
+      "end": 370.06,
+      "text": "Man bestahl ihn nicht und ging einfach davon."
+    },
+    {
+      "start": 370.46,
+      "end": 373.7,
+      "text": "Seine Männer fingen Graves und Twisted Fate beide."
+    },
+    {
+      "start": 374.1,
+      "end": 375.36,
+      "text": "Er folterte sie."
+    },
+    {
+      "start": 375.76,
+      "end": 382.94,
+      "text": "Dann bereitete er vor, sie vor der Stadt hinzurichten, an eine Kanone gekettet, die sie unter Wasser ziehen würde."
+    },
+    {
+      "start": 383.34,
+      "end": 388.97,
+      "text": "Aber während ihres Kampfes hatte Graves heimlich eine von Twisted Fates Karten genommen."
+    },
+    {
+      "start": 389.37,
+      "end": 394.8,
+      "text": "Jetzt, angekettet und dem Tod gegenüber, gab er seinem Partner eine letzte Chance."
+    },
+    {
+      "start": 395.2,
+      "end": 399.53,
+      "text": "Twisted Fate nutzte die Karte, um aus seinen Ketten zu entkommen."
+    },
+    {
+      "start": 399.93,
+      "end": 402.01,
+      "text": "Er schlug Gangplank selbst."
+    },
+    {
+      "start": 402.41,
+      "end": 408.19,
+      "text": "Aber Graves war noch gefesselt, und die Kanone zog ihn hinab auf den Grund des Meeres."
+    },
+    {
+      "start": 408.59,
+      "end": 410.62,
+      "text": "Was tat Twisted Fate also?"
+    },
+    {
+      "start": 411.02,
+      "end": 415.48,
+      "text": "Der Mann, von dem Graves glaubte, er habe ihn verlassen, sprang hinterher."
+    },
+    {
+      "start": 415.88,
+      "end": 419.3,
+      "text": "Er ertrank fast, als er versuchte, Graves zu befreien."
+    },
+    {
+      "start": 419.7,
+      "end": 422.59,
+      "text": "Dann rettete Graves ihn im Gegenzug."
+    },
+    {
+      "start": 422.99,
+      "end": 427.47,
+      "text": "Im selben Moment explodierte Miss Fortunes wahrer Plan über dem Hafen."
+    },
+    {
+      "start": 427.87,
+      "end": 433.61,
+      "text": "Gangplanks Flaggschiff, die Dead Pool, flog vor den Augen von Bilgewater auseinander."
+    },
+    {
+      "start": 434.01,
+      "end": 437.96,
+      "text": "Alle glaubten, der Räuberkönig sei in der Explosion gestorben."
+    },
+    {
+      "start": 438.36,
+      "end": 441.55,
+      "text": "Im Chaos überlebten Graves und Twisted Fate."
+    },
+    {
+      "start": 441.95,
+      "end": 446.93,
+      "text": "Und zum ersten Mal seit Jahren musste Graves sich einer härteren Wahrheit stellen."
+    },
+    {
+      "start": 447.33,
+      "end": 450.47,
+      "text": "Sein Partner war in jener Nacht davongerannt."
+    },
+    {
+      "start": 450.87,
+      "end": 453.24,
+      "text": "Diese Wunde war echt."
+    },
+    {
+      "start": 453.64,
+      "end": 456.11,
+      "text": "Aber er hatte auch versucht, zurückzukommen."
+    },
+    {
+      "start": 456.51,
+      "end": 462.0,
+      "text": "Und jetzt, als es am meisten zählte, hatte er Graves über sein eigenes Leben gewählt."
+    },
+    {
+      "start": 462.4,
+      "end": 466.24,
+      "text": "Vertrauen musste wieder aufgebaut werden, Auftrag für Auftrag."
+    },
+    {
+      "start": 466.64,
+      "end": 471.69,
+      "text": "Er hatte im Chaos auch Destiny verloren, also reiste das Paar nach Piltover."
+    },
+    {
+      "start": 472.09,
+      "end": 478.07,
+      "text": "Dort wurde eine neue doppelläufige Schrotflinte nach Graves' eigenen Vorgaben geschmiedet."
+    },
+    {
+      "start": 478.47,
+      "end": 479.48,
+      "text": "New Destiny."
+    },
+    {
+      "start": 479.88,
+      "end": 485.32,
+      "text": "Sie erledigten Aufträge in Piltover und Zaun, der Stadt oben und der Stadt unten."
+    },
+    {
+      "start": 485.72,
+      "end": 494.68,
+      "text": "In einer Bar in Piltover, blutend und sieben zu eins in der Unterzahl, lud Graves seine Schrotflinte und trat die Tür aus den Angeln."
+    },
+    {
+      "start": 495.08,
+      "end": 498.08,
+      "text": "Das war seine Antwort auf hoffnungslose Chancen."
+    },
+    {
+      "start": 498.48,
+      "end": 501.55,
+      "text": "Später rief Bilgewater sie wieder nach Hause."
+    },
+    {
+      "start": 501.95,
+      "end": 507.74,
+      "text": "Diesmal jagten sie die Abyssal Crown, einen Schatz, der tief unter den Wellen bewacht wurde."
+    },
+    {
+      "start": 508.14,
+      "end": 513.98,
+      "text": "Eine blinde Seehexe und die Schrecken, denen sie diente, hießen Diebe nicht willkommen."
+    },
+    {
+      "start": 514.38,
+      "end": 518.67,
+      "text": "Twisted Fate wusste, dass Graves noch Abstand zwischen ihnen hielt."
+    },
+    {
+      "start": 519.07,
+      "end": 522.47,
+      "text": "Also blieb er, als Weglaufen einfacher gewesen wäre."
+    },
+    {
+      "start": 522.87,
+      "end": 528.67,
+      "text": "Er riskierte sein Leben, um zu beweisen, dass er Graves nicht noch einmal zurücklassen würde."
+    },
+    {
+      "start": 529.07,
+      "end": 531.67,
+      "text": "Er gab die Krone sogar Graves."
+    },
+    {
+      "start": 532.07,
+      "end": 535.44,
+      "text": "Aber von einer Seehexe zu stehlen hat seinen Preis."
+    },
+    {
+      "start": 535.84,
+      "end": 542.19,
+      "text": "Miss Fortune fing das Paar und übergab es der Hexe, im Austausch für ihren eigenen Quartiermeister."
+    },
+    {
+      "start": 542.59,
+      "end": 548.68,
+      "text": "Dann, weil Loyalität in Bilgewater eine seltsame Sache ist, half sie ihnen heimlich zu entkommen."
+    },
+    {
+      "start": 549.08,
+      "end": 554.35,
+      "text": "Jahre vergingen, und die Partnerschaft wurde etwas Tieferes als eine Partnerschaft."
+    },
+    {
+      "start": 554.75,
+      "end": 562.72,
+      "text": "In einem Lagerhaus in Bilgewater, vom Boden bis zur Decke mit Sprengstoff gefüllt, stellte ein Waffenhändler ihnen eine Falle."
+    },
+    {
+      "start": 563.12,
+      "end": 567.29,
+      "text": "Ihr alter Bekannter Bombolini führte die andere Seite an."
+    },
+    {
+      "start": 567.69,
+      "end": 572.67,
+      "text": "Und mitten in diesem Wahnsinn verstand Bombolini, was viele übersehen hatten."
+    },
+    {
+      "start": 573.07,
+      "end": 576.41,
+      "text": "Diese beiden waren nicht nur Partner im Verbrechen."
+    },
+    {
+      "start": 576.81,
+      "end": 578.33,
+      "text": "Sie waren zusammen."
+    },
+    {
+      "start": 578.73,
+      "end": 581.61,
+      "text": "Sie entkamen auf die Art, wie sie immer entkamen."
+    },
+    {
+      "start": 582.01,
+      "end": 584.92,
+      "text": "Laut, übel und irgendwie lebendig."
+    },
+    {
+      "start": 585.32,
+      "end": 587.87,
+      "text": "Dort steht Malcolm Graves jetzt."
+    },
+    {
+      "start": 588.27,
+      "end": 594.11,
+      "text": "Er ist noch immer ein gesuchter Mann in fast jeder Stadt und jedem Reich, die er besucht hat."
+    },
+    {
+      "start": 594.51,
+      "end": 597.81,
+      "text": "Noch immer ein Söldner, ein Spieler und ein Dieb."
+    },
+    {
+      "start": 598.21,
+      "end": 600.06,
+      "text": "Noch immer schnell wütend."
+    },
+    {
+      "start": 600.46,
+      "end": 604.99,
+      "text": "Noch immer gebunden an seinen eigenen rauen Kodex krimineller Ehre."
+    },
+    {
+      "start": 605.39,
+      "end": 608.4,
+      "text": "Denn Destiny ist nie weit von seinen Händen."
+    },
+    {
+      "start": 608.8,
+      "end": 612.02,
+      "text": "Und Twisted Fate ist nie weit von seiner Seite."
+    },
+    {
+      "start": 612.42,
+      "end": 616.93,
+      "text": "Graves überlebte einst das Gefängnis, indem er von Rache träumte."
+    },
+    {
+      "start": 617.33,
+      "end": 621.5,
+      "text": "Jetzt überlebt er die Welt an der Seite des Mannes, den er töten wollte."
+    },
+    {
+      "start": 621.9,
+      "end": 623.71,
+      "text": "Das Gold ruft noch immer."
+    },
+    {
+      "start": 624.11,
+      "end": 625.96,
+      "text": "Die Karten fallen noch immer."
+    },
+    {
+      "start": 626.36,
+      "end": 633.09,
+      "text": "Und irgendwo in Bilgewater planen zwei alte Gesetzlose schon den nächsten unmöglichen Auftrag."
+    },
+    {
+      "start": 633.49,
+      "end": 637.79,
+      "text": "Denn für Malcolm Graves endet die Geschichte nie damit, wegzugehen."
+    },
+    {
+      "start": 638.19,
+      "end": 644.19,
+      "text": "Sie endet damit, beide Läufe zu laden, den Chancen zuzugrinsen und die nächste Tür einzutreten."
+    }
+  ]
+}

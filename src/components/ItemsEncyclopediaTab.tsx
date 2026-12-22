@@ -833,7 +833,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             <LayoutGrid className="w-3.5 h-3.5" />
             <span>
               {lang !== 'en'
-                ? game === 'wild-rift' ? 'كل أدوات وايلد ريفت' : 'كل أدوات لول بي سي'
+                ? game === 'wild-rift' ? 'كل أدوات Wild Rift' : 'كل أدوات LoL PC'
                 : game === 'wild-rift' ? 'All Wild Rift Items' : 'All LoL PC Items'}
             </span>
           </button>
@@ -867,7 +867,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   style={{ backgroundColor: `${accent}1f`, color: accentText }}
                 >
                   {lang !== 'en'
-                    ? game === 'wild-rift' ? 'أداة وايلد ريفت' : 'أداة لول بي سي'
+                    ? game === 'wild-rift' ? 'أداة Wild Rift' : 'أداة LoL PC'
                     : game === 'wild-rift' ? 'Wild Rift Item' : 'LoL PC Item'}
                 </span>
                 <span
@@ -930,43 +930,6 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
             </div>
           )}
 
-          {/* Prominent Pro Tip inside item details */}
-          <div
-            className="p-4 sm:p-5 rounded-2xl border space-y-2.5"
-            style={{
-              borderColor: 'color-mix(in srgb, var(--brand-gold) 45%, transparent)',
-              backgroundColor: 'color-mix(in srgb, var(--brand-gold) 8%, var(--bg-muted))',
-            }}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs sm:text-sm font-black" style={{ color: 'var(--brand-gold)' }}>
-                {lang !== 'en' ? 'تريكة الأداة — متى تشتريها؟' : 'Pro Tip — When & Why to Buy'}
-              </span>
-              <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? rec.rolesAr : rec.rolesEn}
-              </span>
-            </div>
-            <p className="text-sm leading-relaxed font-semibold" style={{ color: 'var(--text-primary)' }}>
-              {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
-            </p>
-            {rec.champs.length > 0 && rec.champs[0] !== 'All Champions' && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? 'ممتازة مع:' : 'Best on:'}
-                </span>
-                {rec.champs.map((ch) => (
-                  <span
-                    key={ch}
-                    className="px-2 py-0.5 rounded-full text-[11px] font-bold border"
-                    style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-                  >
-                    {ch}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
           {/* What it does: one block per passive, so long items stay readable */}
           <div className="space-y-3">
             <div className="text-xs font-extrabold uppercase" style={{ color: 'var(--text-secondary)' }}>
@@ -1006,6 +969,24 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Pro Tip sits cleanly below the item's core effect */}
+          <div
+            className="p-4 rounded-lg border space-y-2"
+            style={{
+              borderColor: 'var(--border-subtle)',
+              backgroundColor: 'var(--bg-muted)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-black" style={{ color: 'var(--brand-gold)' }}>
+                {lang !== 'en' ? 'تريكة الأداة — متى تشتريها؟' : 'Pro Tip — When & Why to Buy'}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+              {getItemProTip(selectedItem.name, lang, selectedItem.bestFor, selectedItem.from.length, selectedItem.into.length, selectedItem.id)}
+            </p>
           </div>
 
           {/* Interactive In-Game Crafting Tree (Builds Into & Builds From) */}
@@ -1442,17 +1423,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
 
       {/* Items Display: Grid or List View */}
       {viewMode === 'grid' ? (
-        // Icon-only square grid: every detail (name, price, stats, tip) lives in
-        // the hover tooltip, which is portaled so no card can clip it.
-        <div
-          className="grid gap-2"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(48px, 1fr))' }}
-        >
+        // Clean icon-only directory grid with perfect row alignment; full details live in the tooltip & detail view.
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(54px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-2 sm:gap-2.5">
           {visibleItems.map((it) => {
             const { badge, tip } = getItemCardStyle(it, lang);
             const iconSrc = it.iconUrl || getItemIcon(it.id, liveVersion);
-            // The tooltip already prints the English name, so drop the
-            // parenthetical from the Arabic one to avoid "X (Y) • Y".
             const arName = it.nameAr?.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || it.nameAr;
             return (
               <ItemTooltip
@@ -1467,25 +1442,33 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 customNoteEn={tip}
                 categoryLabel={lang !== 'en' ? badge.labelAr : badge.labelEn}
                 lang={lang}
+                className="w-full"
               >
                 <button
                   type="button"
                   onClick={(e) => {
-                    // The wrapper pins the tooltip on click; here a click should
-                    // just open the item page.
                     e.stopPropagation();
                     openItem(it, false);
                   }}
                   aria-label={lang !== 'en' && it.nameAr ? `${it.nameAr} (${it.name})` : it.name}
-                  className="cv-auto w-full aspect-square rounded-lg border overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                  className="cv-auto group relative w-full aspect-square rounded-lg overflow-hidden border cursor-pointer transition-transform duration-150 hover:scale-105 hover:z-10 focus-visible:outline-2 focus-visible:outline-[var(--brand-gold)]"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-subtle)',
+                  }}
                 >
                   {iconSrc ? (
-                    <img src={iconSrc} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    <img
+                      src={iconSrc}
+                      alt={it.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
                     <span
-                      className="flex h-full w-full items-center justify-center text-[10px] font-bold"
-                      style={{ color: 'var(--text-secondary)' }}
+                      className="w-full h-full flex items-center justify-center text-xs font-extrabold"
+                      style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
                     >
                       {it.name.slice(0, 2)}
                     </span>
@@ -1513,8 +1496,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     className="w-10 h-10 rounded-lg shrink-0"
                   />
                 )}
-                <div className="min-w-0 space-y-1">
-                  <div className="font-bold text-[13px] leading-tight">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="font-bold text-[13px] leading-tight truncate">
                     {lang !== 'en' && it.nameAr ? it.nameAr : it.name}
                   </div>
                   <div className="flex flex-wrap gap-1">
@@ -1531,7 +1514,8 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 </div>
               </div>
               <div
-                className="inline-flex items-center gap-1 text-xs font-bold shrink-0"
+                dir="ltr"
+                className="inline-flex items-center gap-1 text-xs font-bold tabular-nums shrink-0"
                 style={{ color: 'var(--brand-gold)' }}
               >
                 <Coins className="w-3.5 h-3.5" />

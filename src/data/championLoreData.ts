@@ -15,7 +15,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   ionia: {
     id: 'ionia',
     imageUrl: '/lore/regions/ionia-hero.webp',
-    nameAr: 'أيونيا (أيونيا)',
+    nameAr: 'أيونيا',
     nameEn: 'Ionia',
     color: '#ec4899',
     descAr: 'الأراضي الأولى — موطن التوازن الروحي والفنون القتالية والسحر القديم.',
@@ -24,7 +24,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   demacia: {
     id: 'demacia',
     imageUrl: '/lore/regions/demacia-hero.webp',
-    nameAr: 'ديماسيا (ديماسيا)',
+    nameAr: 'ديماسيا',
     nameEn: 'Demacia',
     color: '#facc15',
     descAr: 'مملكة الشرف والعدل والدروع المصنوعة من الـ بيتريكيت المضاد للسحر.',
@@ -33,7 +33,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   noxus: {
     id: 'noxus',
     imageUrl: '/lore/regions/noxus-hero.webp',
-    nameAr: 'نوكسوس (نوكسوس)',
+    nameAr: 'نوكسوس',
     nameEn: 'Noxus',
     color: '#ef4444',
     descAr: 'إمبراطورية توسعية تقدّس القوة والطموح وتضم كل من يثبت جدارته.',
@@ -42,16 +42,16 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   freljord: {
     id: 'freljord',
     imageUrl: '/lore/regions/freljord-hero.webp',
-    nameAr: 'فريليورد (فريليورد)',
+    nameAr: 'فريليورد',
     nameEn: 'Freljord',
     color: '#0284c7',
-    descAr: 'أرض الجليد الأبدي والقبائل المحاربة وآلهة الشمال الأسطورية.',
+    descAr: 'أرض الجليد الأبدي والقبائل المحاربة وأرواح الشمال الأسطورية.',
     descEn: 'Harsh frozen tundra ruled by warring tribes and ancient demigods.',
   },
   piltover: {
     id: 'piltover',
     imageUrl: '/lore/regions/piltover-hero.webp',
-    nameAr: 'بيلتوفر (بيلتوفر)',
+    nameAr: 'بيلتوفر',
     nameEn: 'Piltover',
     color: 'var(--amber-hover)',
     descAr: 'مدينة التقدم والاختراعات وتقنية الـ هيكستك.',
@@ -60,7 +60,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   zaun: {
     id: 'zaun',
     imageUrl: '/lore/regions/zaun-hero.webp',
-    nameAr: 'زون (زاون)',
+    nameAr: 'زاون',
     nameEn: 'Zaun',
     color: '#10b981',
     descAr: 'المدينة السفلية المليئة بالـ كيمتك والتجارب والنجاة وسط الدخان.',
@@ -69,16 +69,16 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   shurima: {
     id: 'shurima',
     imageUrl: '/lore/regions/shurima-hero.webp',
-    nameAr: 'شوريما (شوريما)',
+    nameAr: 'شوريما',
     nameEn: 'Shurima',
     color: '#d97706',
-    descAr: 'إمبراطورية الصحراء القديمة ومهد الصاعدين (الصاعدون) وقرص الشمس.',
+    descAr: 'إمبراطورية الصحراء القديمة ومهد الصاعدين وقرص الشمس.',
     descEn: 'Ancient desert empire of the Sun Disc and Ascended god-warriors.',
   },
   void: {
     id: 'void',
     imageUrl: '/lore/regions/void-hero.webp',
-    nameAr: 'الفراغ (الفراغ)',
+    nameAr: 'الفراغ',
     nameEn: 'The Void',
     color: '#a855f7',
     descAr: 'بُعد مظلم يلتهم كل ما في طريقه عبر مخلوقات متحولة لا تشبع.',
@@ -87,7 +87,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   shadowisles: {
     id: 'shadowisles',
     imageUrl: '/lore/regions/shadowisles-hero.webp',
-    nameAr: 'جزر الظلال (جزر الظلال)',
+    nameAr: 'جزر الظلال',
     nameEn: 'Shadow Isles',
     color: '#14b8a6',
     descAr: 'جزر ملعونة غارقة في الضباب الأسود منذ كارثة الـ الروينا.',
@@ -96,7 +96,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   bilgewater: {
     id: 'bilgewater',
     imageUrl: '/lore/regions/bilgewater-hero.webp',
-    nameAr: 'بيلج ووتر (بيلج ووتر)',
+    nameAr: 'بيلج ووتر',
     nameEn: 'Bilgewater',
     color: '#f97316',
     descAr: 'ميناء القراصنة وصائدي وحوش البحر حيث البقاء للأجرأ.',
@@ -105,7 +105,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   targon: {
     id: 'targon',
     imageUrl: '/lore/regions/targon-hero.webp',
-    nameAr: 'جبل تارغون (جبل تارغون)',
+    nameAr: 'جبل تارغون',
     nameEn: 'Mount Targon',
     color: '#818cf8',
     descAr: 'أعلى قمة في رونتيرا ومهبط الـ الأسبكت السماويين.',
@@ -114,7 +114,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   ixtal: {
     id: 'ixtal',
     imageUrl: '/lore/regions/ixtal-hero.webp',
-    nameAr: 'إيكستال (إيكستال)',
+    nameAr: 'إيكستال',
     nameEn: 'Ixtal',
     color: '#22c55e',
     descAr: 'غابات معزولة تحفظ أسرار السحر الأولي والعناصر الأربعة.',
@@ -123,7 +123,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   bandle: {
     id: 'bandle',
     imageUrl: '/lore/regions/bandle-hero.webp',
-    nameAr: 'باندل سيتي (مدينة باندل)',
+    nameAr: 'باندل سيتي',
     nameEn: 'Bandle City',
     color: '#f472b6',
     descAr: 'عالم اليوردل السحري المليء بالمقالب والألوان والبوابات.',
@@ -131,7 +131,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
   },
   runeterra: {
     id: 'runeterra',
-    nameAr: 'رونتيرا (رونتيرا)',
+    nameAr: 'رونتيرا',
     nameEn: 'Runeterra',
     color: '#94a3b8',
     descAr: 'كيانات وأساطير تتجول عبر قارات رونتيرا خارج حدود أي مملكة.',

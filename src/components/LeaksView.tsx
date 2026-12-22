@@ -50,9 +50,9 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   };
 
   const statusLabel = {
-    CONFIRMED: { ar: 'مؤكد رسمياً', en: 'Confirmed', color: 'var(--emerald-text)' },
-    DATAMINED: { ar: 'تسريب ملفات', en: 'Datamined', color: 'var(--amber-text)' },
-    RUMOR: { ar: 'إشاعة قوية', en: 'Rumor', color: 'var(--stat-mpen)' },
+    CONFIRMED: { ar: 'غير مؤكد', en: 'Unconfirmed', color: 'var(--amber-text)' },
+    DATAMINED: { ar: 'غير مؤكد (تسريب ملفات)', en: 'Unconfirmed (Datamined)', color: 'var(--amber-text)' },
+    RUMOR: { ar: 'غير مؤكد', en: 'Unconfirmed', color: 'var(--stat-mpen)' },
   };
 
   return (
@@ -77,7 +77,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
         <div className="flex items-center gap-5 shrink-0">
           {[
             { id: 'all', ar: 'الكل', en: 'All' },
-            { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC' },
+            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC' },
             { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
             { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
           ].map((g) => (

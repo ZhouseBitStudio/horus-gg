@@ -128,13 +128,13 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
 
 من آلاف السنين، تحالف ثلاث أخوات — أفاروسا وسيريلدا وليساندرا — اتكسر في حرب كارثية، والنتيجة كانت شتاء شبه دائم وحرب أهلية مستمرة. دلوقتي القبائل متقسمة: الأفاروسان بقيادة آشي بتحاول توحّدهم، والمخلب الشتوي بقيادة سيجواني عايزة تغزو وتاخد اللي هما شايفينه حقهم، وحراس الصقيع بقيادة ليساندرا عندهم أسرار قديمة.
 
-وفوق كل ده، في حكايات عن آلهة قديمة زي فوليبير وأورن وأنيفيا، ودم الـ Iceborn اللي بيمنح بعض البشر قوة الجليد. الوضع الحالي: الحرب راجعة، ومحدش هيعرف يهرب منها.`,
+وفوق كل ده، في حكايات عن أرواح قديمة أسطورية زي فوليبير وأورن وأنيفيا، ودم الـ Iceborn اللي بيمنح بعض البشر قوة الجليد. الوضع الحالي: الحرب راجعة، ومحدش هيعرف يهرب منها.`,
     summaryEn:
       'The Freljord is a brutal northern land of ice and snow ruled by rival tribes: Ashe’s Avarosans, Sejuani’s Winter’s Claw and Lissandra’s Frostguard. An ancient war between three sisters shattered the region and brought near-endless winter, while old gods and Iceborn blood still shape its fate.',
     facts: [
       { labelAr: 'الحكم', valueAr: 'قبائل وعشائر متنافسة', labelEn: 'Government', valueEn: 'Rival tribes and clans' },
       { labelAr: 'البيئة', valueAr: 'جليد وثلوج وجبال بركانية', labelEn: 'Environment', valueEn: 'Ice, snow and volcanic mountains' },
-      { labelAr: 'مصدر القوة', valueAr: 'الدم الجليدي (Iceborn) وآلهة قديمة', labelEn: 'Source of power', valueEn: 'Iceborn blood and old gods' },
+      { labelAr: 'مصدر القوة', valueAr: 'الدم الجليدي (Iceborn) وأرواح الشمال القديمة', labelEn: 'Source of power', valueEn: 'Iceborn blood and old gods' },
       { labelAr: 'الوضع الحالي', valueAr: 'حرب أهلية على وشك الانفجار', labelEn: 'Current situation', valueEn: 'Civil war on the horizon' },
     ],
     places: [
@@ -162,11 +162,11 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     facts: [
       { labelAr: 'الحكم', valueAr: 'مجلس من العائلات التجارية', labelEn: 'Government', valueEn: 'Council of merchant houses' },
       { labelAr: 'البيئة', valueAr: 'مدينة على الجروف بموانئ وبوابات بحرية', labelEn: 'Environment', valueEn: 'Cliffside city with sea-gates and harbours' },
-      { labelAr: 'مصدر القوة', valueAr: 'الـ هيكستك والعلوم والتجارة', labelEn: 'Source of power', valueEn: 'هيكستك, science and commerce' },
+      { labelAr: 'مصدر القوة', valueAr: 'الـ هيكستك والعلوم والتجارة', labelEn: 'Source of power', valueEn: 'Hextech, science and commerce' },
       { labelAr: 'الوضع الحالي', valueAr: 'انفجار اختراعات وتوتر مع زون', labelEn: 'Current situation', valueEn: 'Tech boom and rising tension with Zaun' },
     ],
     places: [
-      { nameAr: 'أكاديمية بيلتوفر', nameEn: 'The Academy', descAr: 'قلب العلم في المدينة، ومنها خرجت أعظم اختراعات الـ هيكستك.', descEn: 'The beating heart of Piltover science and هيكستك research.' },
+      { nameAr: 'أكاديمية بيلتوفر', nameEn: 'The Academy', descAr: 'قلب العلم في المدينة، ومنها خرجت أعظم اختراعات الـ هيكستك.', descEn: 'The beating heart of Piltover science and Hextech research.' },
       { nameAr: 'بوابات البحر', nameEn: 'The Sun Gates', descAr: 'بوابات ضخمة بتتحكم في حركة السفن والتجارة الداخلة للمدينة.', descEn: 'Colossal sea-gates controlling the trade fleets entering the city.' },
       { nameAr: 'قصر ميداردا', nameEn: 'House Medarda Estate', descAr: 'بيت من أقوى العائلات النبيلة وأكثرها نفوذًا في السياسة.', descEn: 'The estate of one of Piltover’s most powerful and political houses.' },
     ],
@@ -190,13 +190,13 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     facts: [
       { labelAr: 'الحكم', valueAr: 'أباطرة الكيماويات والعصابات', labelEn: 'Government', valueEn: 'Chem-barons and gangs' },
       { labelAr: 'البيئة', valueAr: 'وديان وصناعات ودخان وأنابيب', labelEn: 'Environment', valueEn: 'Canyons, industry, smog and pipework' },
-      { labelAr: 'مصدر القوة', valueAr: 'الـ كيمتك والسوق السوداء', labelEn: 'Source of power', valueEn: 'كيمتك and the black market' },
+      { labelAr: 'مصدر القوة', valueAr: 'الـ كيمتك والسوق السوداء', labelEn: 'Source of power', valueEn: 'Chemtech and the black market' },
       { labelAr: 'الوضع الحالي', valueAr: 'فوضى منظمة وتجارب خطيرة', labelEn: 'Current situation', valueEn: 'Organised chaos and dangerous experiments' },
     ],
     places: [
       { nameAr: 'الوادي العميق', nameEn: 'The Sump', descAr: 'أعمق وأخطر أجزاء زون، حيث تتراكم المخلفات السامة.', descEn: 'The deepest, most toxic level of the undercity.' },
       { nameAr: 'السوق الأسود', nameEn: 'The Black Market', descAr: 'أي حاجة ممكن تتشرى هنا... لو معاك التمن.', descEn: 'Almost anything can be bought here — if you can pay.' },
-      { nameAr: 'مصانع الكيمو', nameEn: 'كيمتك Refineries', descAr: 'قلب اقتصاد زون وموطن أخطر تجاربها.', descEn: 'The engines of Zaun’s economy and its most dangerous experiments.' },
+      { nameAr: 'مصانع الكيمو', nameEn: 'Chemtech Refineries', descAr: 'قلب اقتصاد زون وموطن أخطر تجاربها.', descEn: 'The engines of Zaun’s economy and its most dangerous experiments.' },
     ],
     startChampions: ['Jinx', 'Ekko', 'Viktor', 'Warwick'],
     startReasonAr: 'جينكس بتمثل الفوضى، وإيكو الأمل، وفيكتور الطموح، ووارويك ضحية التجارب.',
@@ -208,7 +208,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     map: { x: 54.4, y: 66.4 },
     taglineAr: 'إمبراطورية تحت الرمال... وشمس لسه بتشرق من جديد',
     taglineEn: 'An empire buried under the sands — and a sun rising again.',
-    summaryAr: `شوريما كانت أعظم حضارة في جنوب رونتيرا، إمبراطورية امتدت على قارة كاملة وحكمها محاربون خالدون اسمهم «الصاعدون» (Ascended)، اللي منحتهم قوة قرص الشمس أجسادًا إلهية. الإمبراطورية فرضت سلام طويل، وأي دولة تفكر تتمرد — زي إيكاثيا — كانت بتسحق بلا رحمة.
+    summaryAr: `شوريما كانت أعظم حضارة في جنوب رونتيرا، إمبراطورية امتدت على قارة كاملة وحكمها محاربون خالدون اسمهم «الصاعدون» (Ascended)، اللي منحتهم قوة قرص الشمس أجسادًا أسطورية خالدة. الإمبراطورية فرضت سلام طويل، وأي دولة تفكر تتمرد — زي إيكاثيا — كانت بتسحق بلا رحمة.
 
 بعد آلاف السنين من الازدهار، محاولة الإمبراطور أزير الأخيرة إنه يصعد للسماء فشلت بسبب خيانة زيراث، والنتيجة كانت انفجار قرص الشمس ودفن العاصمة تحت الرمال. الحضارة العظيمة بقت أسطورة، وأغلب أهل شوريما بقوا بدو ورحّالة وصيادين كنوز ومأجورين.
 
@@ -216,7 +216,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     summaryEn:
       'Shurima was once a continent-spanning empire ruled by the Ascended god-warriors, raised by the Sun Disc. Emperor Azir’s failed Ascension destroyed the capital and buried the empire in sand for millennia. Now nomads, treasure hunters and mercenaries roam the desert as whispers spread that Azir has returned.',
     facts: [
-      { labelAr: 'الحكم', valueAr: 'إمبراطورية إلهية قديمة بقيادة الصاعدين', labelEn: 'Government', valueEn: 'Ancient god-emperor and Ascended Host' },
+      { labelAr: 'الحكم', valueAr: 'إمبراطورية قديمة بقيادة الصاعدين', labelEn: 'Government', valueEn: 'Ancient god-emperor and Ascended Host' },
       { labelAr: 'البيئة', valueAr: 'صحراء واسعة وواحات وآثار', labelEn: 'Environment', valueEn: 'Vast deserts, oases and ruins' },
       { labelAr: 'مصدر القوة', valueAr: 'قرص الشمس + دم الصاعدين', labelEn: 'Source of power', valueEn: 'The Sun Disc and Ascended blood' },
       { labelAr: 'الوضع الحالي', valueAr: 'نهضة جديدة بقيادة أزير', labelEn: 'Current situation', valueEn: 'A new rise under Azir' },
@@ -238,7 +238,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     taglineEn: 'The highest mountain in the world — and the door to the heavens.',
     summaryAr: `جبل تارجون أعلى قمة في رونتيرا، مكان نائي جدًا وصعب الوصول ليه، بس أساطيره بتجذب الحالمين والمجانين والباحثين عن المجد. اللي بيقدر يوصل للقمة بيرجع غالبًا شخص تاني خالص: إما عينيه فضيت من اللي شافه، أو اتغيّر تمامًا لأنه اتحد مع كائن سماوي اسمه «Aspect».
 
-الـ Aspects قوى إلهية بتمثل مفاهيم زي الشمس والقمر والحرب والنجوم، وكل واحد بيختار بشر معينين يحملوا قوته. من هنا طلع الصراع القديم بين السولاري (عبدة الشمس) واللوناري (عبدة القمر)، وكذلك قبائل الراكور المحاربة.
+الـ Aspects قوى سماوية بتمثل مفاهيم زي الشمس والقمر والحرب والنجوم، وكل واحد بيختار بشر معينين يحملوا قوته. من هنا طلع الصراع القديم بين السولاري (أتباع الشمس) واللوناري (أتباع القمر)، وكذلك قبائل الراكور المحاربة.
 
 الوضع الحالي: تارجون لسه مكان مقدس ومغلق، بس اللي بيصعد القمة مش بيرجع زي ما كان أبدًا.`,
     summaryEn:
@@ -311,7 +311,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
       { nameAr: 'المرافئ العائمة', nameEn: 'The Floating Docks', descAr: 'أحياء كاملة مبنية فوق المراكب والعوامات.', descEn: 'Whole districts built over boats and pontoons.' },
     ],
     startChampions: ['MissFortune', 'Gangplank', 'Pyke', 'Illaoi'],
-    startReasonAr: 'ميس فورتشن بتطارد السلطة، وجانجبلاك ملك القراصنة السابق، وبايك ضحيته، وإيلاوي كاهنة الإله.',
+    startReasonAr: 'ميس فورتشن بتطارد السلطة، وجانجبلاك ملك القراصنة السابق، وبايك ضحيته، وإيلاوي كاهنة روح البحر العظيمة.',
     startReasonEn: 'Miss Fortune hunts power, Gangplank ruled before her, Pyke is his victim, and Illaoi speaks for a god.',
   },
   shadowisles: {

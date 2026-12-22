@@ -1,0 +1,872 @@
+{
+  "champion": "Qiyana",
+  "language": "english",
+  "duration": 654.61,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.44,
+      "text": "Deep in a jungle most of the world cannot find, stands a city of stone, gardens, and elemental magic."
+    },
+    {
+      "start": 7.84,
+      "end": 11.77,
+      "text": "There, a girl was born with nine older sisters ahead of her."
+    },
+    {
+      "start": 12.17,
+      "end": 15.37,
+      "text": "From her first day, she was tenth in line for the throne."
+    },
+    {
+      "start": 15.77,
+      "end": 20.32,
+      "text": "Her sisters were prepared for the rituals, the honor, and the future."
+    },
+    {
+      "start": 20.72,
+      "end": 24.86,
+      "text": "Qiyana watched from a distance, asking herself one question."
+    },
+    {
+      "start": 25.26,
+      "end": 27.08,
+      "text": "Where is my place?"
+    },
+    {
+      "start": 27.48,
+      "end": 31.22,
+      "text": "Then she began learning the ancient magic of her people."
+    },
+    {
+      "start": 31.62,
+      "end": 37.46,
+      "text": "And a small child started doing in weeks what older princesses had struggled with for years."
+    },
+    {
+      "start": 37.86,
+      "end": 42.11,
+      "text": "If the strongest is born last, how long should she have to wait?"
+    },
+    {
+      "start": 42.51,
+      "end": 47.14,
+      "text": "Her home is Ixtal, an ancient land hidden deep in the jungle."
+    },
+    {
+      "start": 47.54,
+      "end": 51.31,
+      "text": "Most people in Runeterra do not even know it is real."
+    },
+    {
+      "start": 51.71,
+      "end": 53.96,
+      "text": "That is no accident."
+    },
+    {
+      "start": 54.36,
+      "end": 59.02,
+      "text": "For centuries, its rulers used powerful magic to hide their borders."
+    },
+    {
+      "start": 59.42,
+      "end": 66.52,
+      "text": "At the heart of Ixtal stands Ixaocan, a great city of stone, gardens, and elemental magic."
+    },
+    {
+      "start": 66.92,
+      "end": 73.35,
+      "text": "Its rulers are the Yun Tal, masters of earth, water, plants, and the other forces of nature."
+    },
+    {
+      "start": 73.75,
+      "end": 76.86,
+      "text": "Qiyana was born into that ruling family."
+    },
+    {
+      "start": 77.26,
+      "end": 80.21,
+      "text": "Her parents held the high seat of the Yun Tal."
+    },
+    {
+      "start": 80.61,
+      "end": 83.31,
+      "text": "But she had nine older sisters."
+    },
+    {
+      "start": 83.71,
+      "end": 86.17,
+      "text": "Nine names stood before hers."
+    },
+    {
+      "start": 86.57,
+      "end": 89.37,
+      "text": "So from birth, the message was clear."
+    },
+    {
+      "start": 89.77,
+      "end": 93.73,
+      "text": "You will be important, but you will never rule."
+    },
+    {
+      "start": 94.13,
+      "end": 96.97,
+      "text": "Her parents prepared the older girls to lead."
+    },
+    {
+      "start": 97.37,
+      "end": 100.47,
+      "text": "They received the rituals, the honor, and the future."
+    },
+    {
+      "start": 100.87,
+      "end": 103.71,
+      "text": "Qiyana watched from a distance."
+    },
+    {
+      "start": 104.11,
+      "end": 107.14,
+      "text": "And she kept asking herself one question."
+    },
+    {
+      "start": 107.54,
+      "end": 109.55,
+      "text": "Where is my place?"
+    },
+    {
+      "start": 109.95,
+      "end": 112.9,
+      "text": "At seven years old, she found the answer."
+    },
+    {
+      "start": 113.3,
+      "end": 118.07,
+      "text": "That was when she began learning the ancient elemental magic of Ixtal."
+    },
+    {
+      "start": 118.47,
+      "end": 121.75,
+      "text": "For most students, the basics alone take years."
+    },
+    {
+      "start": 122.15,
+      "end": 126.63,
+      "text": "Some of her older sisters were still struggling after a long time."
+    },
+    {
+      "start": 127.03,
+      "end": 131.22,
+      "text": "Qiyana mastered advanced techniques in only a few weeks."
+    },
+    {
+      "start": 131.62,
+      "end": 136.18,
+      "text": "A small child was doing what grown princesses still could not do."
+    },
+    {
+      "start": 136.58,
+      "end": 139.75,
+      "text": "One by one, she passed every sister in skill."
+    },
+    {
+      "start": 140.15,
+      "end": 143.3,
+      "text": "And with every victory, her anger grew."
+    },
+    {
+      "start": 143.7,
+      "end": 146.14,
+      "text": "Now she could see it clearly."
+    },
+    {
+      "start": 146.54,
+      "end": 149.69,
+      "text": "Her parents were wasting their time on weaker heirs."
+    },
+    {
+      "start": 150.09,
+      "end": 155.28,
+      "text": "Her sisters were chosen for the grand rituals that hid Ixtal from the world."
+    },
+    {
+      "start": 155.68,
+      "end": 160.18,
+      "text": "So she started picking fights, forcing people to admit what she already knew."
+    },
+    {
+      "start": 160.58,
+      "end": 163.45,
+      "text": "Soon, she aimed at the biggest target of all."
+    },
+    {
+      "start": 163.85,
+      "end": 165.84,
+      "text": "Her eldest sister, Inessa."
+    },
+    {
+      "start": 166.24,
+      "end": 170.39,
+      "text": "Inessa was the immediate heir, twelve years older than Qiyana."
+    },
+    {
+      "start": 170.79,
+      "end": 173.63,
+      "text": "Their arguments grew worse as they grew older."
+    },
+    {
+      "start": 174.03,
+      "end": 176.08,
+      "text": "Words became threats."
+    },
+    {
+      "start": 176.48,
+      "end": 178.52,
+      "text": "Threats became a challenge."
+    },
+    {
+      "start": 178.92,
+      "end": 184.29,
+      "text": "Qiyana said they should settle it in ritual combat, in front of all of Ixaocan."
+    },
+    {
+      "start": 184.69,
+      "end": 188.99,
+      "text": "The winner would prove who truly deserved to succeed their parents."
+    },
+    {
+      "start": 189.39,
+      "end": 193.8,
+      "text": "Inessa accepted, certain she would teach Qiyana some humility."
+    },
+    {
+      "start": 194.2,
+      "end": 195.89,
+      "text": "That was her mistake."
+    },
+    {
+      "start": 196.29,
+      "end": 200.48,
+      "text": "When the fight ended, Qiyana stood without a scratch."
+    },
+    {
+      "start": 200.88,
+      "end": 203.52,
+      "text": "And Inessa would never walk again."
+    },
+    {
+      "start": 203.92,
+      "end": 209.61,
+      "text": "The heir to the throne had been broken by the youngest sister, before the whole city."
+    },
+    {
+      "start": 210.01,
+      "end": 213.44,
+      "text": "So surely now Qiyana would take her place."
+    },
+    {
+      "start": 213.84,
+      "end": 214.23,
+      "text": "Right?"
+    },
+    {
+      "start": 214.63,
+      "end": 215.22,
+      "text": "Wrong."
+    },
+    {
+      "start": 215.62,
+      "end": 219.64,
+      "text": "Her parents were furious, and they refused her the prize."
+    },
+    {
+      "start": 220.04,
+      "end": 224.61,
+      "text": "Tradition said she was tenth in line, and tenth she would stay."
+    },
+    {
+      "start": 225.01,
+      "end": 227.76,
+      "text": "But the duel had changed something else."
+    },
+    {
+      "start": 228.16,
+      "end": 230.83,
+      "text": "All of Ixaocan now knew her power."
+    },
+    {
+      "start": 231.23,
+      "end": 233.61,
+      "text": "At last, people respected her."
+    },
+    {
+      "start": 234.01,
+      "end": 237.17,
+      "text": "And that respect became like a drug."
+    },
+    {
+      "start": 237.57,
+      "end": 239.58,
+      "text": "She needed more."
+    },
+    {
+      "start": 239.98,
+      "end": 246.92,
+      "text": "She wanted all of Ixtal to stand proud beside her, and then she wanted the world to know its place."
+    },
+    {
+      "start": 247.32,
+      "end": 249.64,
+      "text": "But Ixtal was still hiding."
+    },
+    {
+      "start": 250.04,
+      "end": 254.41,
+      "text": "Outside the jungle, foreign miners were cutting into its borders."
+    },
+    {
+      "start": 254.81,
+      "end": 260.9,
+      "text": "They uprooted trees and scarred the land, while the great masters of Ixaocan did nothing."
+    },
+    {
+      "start": 261.3,
+      "end": 264.21,
+      "text": "To Qiyana, that was shameful."
+    },
+    {
+      "start": 264.61,
+      "end": 267.9,
+      "text": "Why hide, if you are stronger than everyone?"
+    },
+    {
+      "start": 268.3,
+      "end": 272.53,
+      "text": "She went before her parents and their court with a simple plan."
+    },
+    {
+      "start": 272.93,
+      "end": 274.79,
+      "text": "Drive off the miners."
+    },
+    {
+      "start": 275.19,
+      "end": 276.4,
+      "text": "Restore the land."
+    },
+    {
+      "start": 276.8,
+      "end": 279.4,
+      "text": "Show the world what Ixtal can do."
+    },
+    {
+      "start": 279.8,
+      "end": 281.51,
+      "text": "Her parents said no."
+    },
+    {
+      "start": 281.91,
+      "end": 286.48,
+      "text": "Contact with outlanders would bring hatred, war, and disease."
+    },
+    {
+      "start": 286.88,
+      "end": 291.28,
+      "text": "It could destroy the safety their family had protected for centuries."
+    },
+    {
+      "start": 291.68,
+      "end": 293.15,
+      "text": "Qiyana heard them."
+    },
+    {
+      "start": 293.55,
+      "end": 296.28,
+      "text": "Then she disobeyed them completely."
+    },
+    {
+      "start": 296.68,
+      "end": 300.52,
+      "text": "She attacked the mining site herself and destroyed it."
+    },
+    {
+      "start": 300.92,
+      "end": 303.74,
+      "text": "She killed every miner there, except one."
+    },
+    {
+      "start": 304.14,
+      "end": 306.1,
+      "text": "Why spare one man?"
+    },
+    {
+      "start": 306.5,
+      "end": 308.69,
+      "text": "Because she wanted a messenger."
+    },
+    {
+      "start": 309.09,
+      "end": 316.89,
+      "text": "She wanted him to run back to Piltover in fear, and tell everyone about the great elementalist who had ruined their mine."
+    },
+    {
+      "start": 317.29,
+      "end": 321.31,
+      "text": "Back in Ixaocan, she proudly took credit for the slaughter."
+    },
+    {
+      "start": 321.71,
+      "end": 324.06,
+      "text": "Her parents were enraged."
+    },
+    {
+      "start": 324.46,
+      "end": 329.73,
+      "text": "Piltovan merchants were already sending more miners and armed men into the jungle."
+    },
+    {
+      "start": 330.13,
+      "end": 335.96,
+      "text": "Her attack had drawn exactly the danger they feared, so they ordered their own daughter imprisoned."
+    },
+    {
+      "start": 336.36,
+      "end": 339.08,
+      "text": "Then something unexpected happened."
+    },
+    {
+      "start": 339.48,
+      "end": 343.48,
+      "text": "Several elementalists of the court spoke in her defense."
+    },
+    {
+      "start": 343.88,
+      "end": 346.98,
+      "text": "Her talent, they said, was unheard of."
+    },
+    {
+      "start": 347.38,
+      "end": 350.23,
+      "text": "It would be foolish to lock away such power."
+    },
+    {
+      "start": 350.63,
+      "end": 355.8,
+      "text": "Her parents released her, but first she had to swear loyalty to her elders again."
+    },
+    {
+      "start": 356.2,
+      "end": 360.86,
+      "text": "She also had to promise never to cross paths with an outlander again."
+    },
+    {
+      "start": 361.26,
+      "end": 362.91,
+      "text": "Qiyana made the promise."
+    },
+    {
+      "start": 363.31,
+      "end": 365.4,
+      "text": "Do you believe she meant it?"
+    },
+    {
+      "start": 365.8,
+      "end": 368.07,
+      "text": "Her next move gives you the answer."
+    },
+    {
+      "start": 368.47,
+      "end": 372.75,
+      "text": "A small village called Tikras had just lost its prefect."
+    },
+    {
+      "start": 373.15,
+      "end": 378.3,
+      "text": "Outlanders had killed him when he tried to stop one of their machines from felling the trees."
+    },
+    {
+      "start": 378.7,
+      "end": 381.07,
+      "text": "Qiyana saw an opportunity."
+    },
+    {
+      "start": 381.47,
+      "end": 385.78,
+      "text": "Tikras needed a strong governor, someone who could face the miners."
+    },
+    {
+      "start": 386.18,
+      "end": 387.6,
+      "text": "Someone like her."
+    },
+    {
+      "start": 388.0,
+      "end": 390.53,
+      "text": "She traveled there with her servant, Bayal."
+    },
+    {
+      "start": 390.93,
+      "end": 396.46,
+      "text": "With her ring-blade, the ohmlatl, she opened a secret path through the jungle."
+    },
+    {
+      "start": 396.86,
+      "end": 400.59,
+      "text": "Behind her, the plants closed again and hid the way."
+    },
+    {
+      "start": 400.99,
+      "end": 406.37,
+      "text": "The elders greeted her with respect, and she offered herself as their new prefect."
+    },
+    {
+      "start": 406.77,
+      "end": 409.12,
+      "text": "Then came the insult."
+    },
+    {
+      "start": 409.52,
+      "end": 411.18,
+      "text": "Tikras already had one."
+    },
+    {
+      "start": 411.58,
+      "end": 415.7,
+      "text": "It was her sister Mara, only one year older than Qiyana."
+    },
+    {
+      "start": 416.1,
+      "end": 418.66,
+      "text": "Qiyana told her to step down."
+    },
+    {
+      "start": 419.06,
+      "end": 422.35,
+      "text": "She asked what would happen if the miners found Tikras."
+    },
+    {
+      "start": 422.75,
+      "end": 425.03,
+      "text": "Mara said she would defend it."
+    },
+    {
+      "start": 425.43,
+      "end": 428.43,
+      "text": "Qiyana answered in front of everyone."
+    },
+    {
+      "start": 428.83,
+      "end": 432.12,
+      "text": "You would die, and so would everyone here."
+    },
+    {
+      "start": 432.52,
+      "end": 434.23,
+      "text": "I can protect them."
+    },
+    {
+      "start": 434.63,
+      "end": 437.09,
+      "text": "But Mara hid behind the law."
+    },
+    {
+      "start": 437.49,
+      "end": 441.48,
+      "text": "As long as she was capable of governing, the position was hers."
+    },
+    {
+      "start": 441.88,
+      "end": 443.67,
+      "text": "The elders agreed."
+    },
+    {
+      "start": 444.07,
+      "end": 448.59,
+      "text": "So Qiyana turned to a captured Piltovan machine in the plaza."
+    },
+    {
+      "start": 448.99,
+      "end": 453.08,
+      "text": "She spun her ohmlatl and called the elements around her."
+    },
+    {
+      "start": 453.48,
+      "end": 455.16,
+      "text": "Ice trapped the machine."
+    },
+    {
+      "start": 455.56,
+      "end": 457.09,
+      "text": "Rocks battered it."
+    },
+    {
+      "start": 457.49,
+      "end": 459.47,
+      "text": "Vines ripped it apart."
+    },
+    {
+      "start": 459.87,
+      "end": 462.31,
+      "text": "You think you already have someone like me."
+    },
+    {
+      "start": 462.71,
+      "end": 465.11,
+      "text": "But there is no one like me."
+    },
+    {
+      "start": 465.51,
+      "end": 467.71,
+      "text": "It still was not enough."
+    },
+    {
+      "start": 468.11,
+      "end": 471.95,
+      "text": "The elders refused her, and the law had spoken again."
+    },
+    {
+      "start": 472.35,
+      "end": 475.67,
+      "text": "So Qiyana left Tikras in silence."
+    },
+    {
+      "start": 476.07,
+      "end": 480.83,
+      "text": "She opened the secret path and walked back toward Ixaocan."
+    },
+    {
+      "start": 481.23,
+      "end": 484.95,
+      "text": "At first, she covered the path behind her, as she should."
+    },
+    {
+      "start": 485.35,
+      "end": 489.33,
+      "text": "But once she was out of sight of the village, she stopped."
+    },
+    {
+      "start": 489.73,
+      "end": 493.94,
+      "text": "She left it open, bare in the sunlight, for anyone to find."
+    },
+    {
+      "start": 494.34,
+      "end": 497.42,
+      "text": "Bayal noticed, and he was afraid."
+    },
+    {
+      "start": 497.82,
+      "end": 500.27,
+      "text": "What if someone finds the village?"
+    },
+    {
+      "start": 500.67,
+      "end": 502.92,
+      "text": "Qiyana answered coldly."
+    },
+    {
+      "start": 503.32,
+      "end": 505.08,
+      "text": "Do not worry."
+    },
+    {
+      "start": 505.48,
+      "end": 508.25,
+      "text": "I am sure the new prefect will defend it."
+    },
+    {
+      "start": 508.65,
+      "end": 512.03,
+      "text": "The next morning, she woke to the sound of crying."
+    },
+    {
+      "start": 512.43,
+      "end": 518.05,
+      "text": "Mara stood outside her door, scratched, shaking, and in tears."
+    },
+    {
+      "start": 518.45,
+      "end": 521.44,
+      "text": "The miners had found Tikras and leveled it."
+    },
+    {
+      "start": 521.84,
+      "end": 523.87,
+      "text": "Half of its people were dead."
+    },
+    {
+      "start": 524.27,
+      "end": 527.1,
+      "text": "The other half were hiding in the ruins."
+    },
+    {
+      "start": 527.5,
+      "end": 529.92,
+      "text": "Mara had barely escaped."
+    },
+    {
+      "start": 530.32,
+      "end": 532.79,
+      "text": "And what did Qiyana do?"
+    },
+    {
+      "start": 533.19,
+      "end": 536.97,
+      "text": "She hugged her sister, hiding her smile over Mara's shoulder."
+    },
+    {
+      "start": 537.37,
+      "end": 543.06,
+      "text": "She said she had only been trying to protect her, because being a prefect was dangerous."
+    },
+    {
+      "start": 543.46,
+      "end": 547.86,
+      "text": "Broken, Mara finally said the words Qiyana wanted to hear."
+    },
+    {
+      "start": 548.26,
+      "end": 550.16,
+      "text": "I should have listened."
+    },
+    {
+      "start": 550.56,
+      "end": 552.56,
+      "text": "You would have crushed them."
+    },
+    {
+      "start": 552.96,
+      "end": 555.67,
+      "text": "You should be prefect of Tikras."
+    },
+    {
+      "start": 556.07,
+      "end": 560.4,
+      "text": "In Qiyana's mind, the dead of Tikras had proved her right."
+    },
+    {
+      "start": 560.8,
+      "end": 563.0,
+      "text": "So where does she stand now?"
+    },
+    {
+      "start": 563.4,
+      "end": 565.61,
+      "text": "She is still tenth in line."
+    },
+    {
+      "start": 566.01,
+      "end": 571.69,
+      "text": "The law has not changed, her parents still rule, and her sisters still stand before her."
+    },
+    {
+      "start": 572.09,
+      "end": 574.84,
+      "text": "But something else is changing."
+    },
+    {
+      "start": 575.24,
+      "end": 579.8,
+      "text": "More and more people in Ixaocan admire and support her."
+    },
+    {
+      "start": 580.2,
+      "end": 584.87,
+      "text": "They see her strength, and they wonder if tradition is holding their nation back."
+    },
+    {
+      "start": 585.27,
+      "end": 587.42,
+      "text": "Qiyana has made her decision."
+    },
+    {
+      "start": 587.82,
+      "end": 592.08,
+      "text": "She will climb the ladder of succession by any means necessary."
+    },
+    {
+      "start": 592.48,
+      "end": 596.8,
+      "text": "By proving, again and again, that no one else can do what she does."
+    },
+    {
+      "start": 597.2,
+      "end": 599.87,
+      "text": "She does not only want a city."
+    },
+    {
+      "start": 600.27,
+      "end": 605.72,
+      "text": "She wants an empire, with Ixtal no longer hiding, and herself as its empress."
+    },
+    {
+      "start": 606.12,
+      "end": 608.18,
+      "text": "Is she a hero?"
+    },
+    {
+      "start": 608.58,
+      "end": 612.79,
+      "text": "She wants to protect her land and make her people proud instead of afraid."
+    },
+    {
+      "start": 613.19,
+      "end": 615.11,
+      "text": "But look at the price."
+    },
+    {
+      "start": 615.51,
+      "end": 618.07,
+      "text": "A sister who will never walk again."
+    },
+    {
+      "start": 618.47,
+      "end": 621.45,
+      "text": "Miners slaughtered to send a message."
+    },
+    {
+      "start": 621.85,
+      "end": 626.14,
+      "text": "A village left open to die, so she could win an argument."
+    },
+    {
+      "start": 626.54,
+      "end": 629.48,
+      "text": "Qiyana calls all of this strength."
+    },
+    {
+      "start": 629.88,
+      "end": 632.89,
+      "text": "And maybe she is right about one thing."
+    },
+    {
+      "start": 633.29,
+      "end": 635.65,
+      "text": "There really is no one like her."
+    },
+    {
+      "start": 636.05,
+      "end": 638.49,
+      "text": "The only question left is this."
+    },
+    {
+      "start": 638.89,
+      "end": 643.35,
+      "text": "When she finally reaches for the throne, will Ixtal rise with her?"
+    },
+    {
+      "start": 643.75,
+      "end": 647.99,
+      "text": "Or will it be the next thing she sacrifices to prove she deserved it?"
+    },
+    {
+      "start": 648.39,
+      "end": 651.26,
+      "text": "One day, the jungle will have to answer."
+    },
+    {
+      "start": 651.66,
+      "end": 654.61,
+      "text": "And Qiyana will not wait quietly for that day."
+    }
+  ]
+}

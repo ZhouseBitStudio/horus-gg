@@ -289,18 +289,18 @@ export function buildLiveCreatorsSummary(
   const lines: string[] = [];
   lines.push(
     liveList.length > 0
-      ? `[HORUS GG LIVE STREAMERS NOW (${liveList.length})]: ${liveList.join(' | ')}`
-      : '[HORUS GG LIVE STREAMERS NOW (0)]: لا يوجد أي صانع محتوى طالع لايف حالياً على Twitch أو Kick أو YouTube.'
+      ? `[SOBEK GG LIVE STREAMERS NOW (${liveList.length})]: ${liveList.join(' | ')}`
+      : '[SOBEK GG LIVE STREAMERS NOW (0)]: لا يوجد أي صانع محتوى طالع لايف حالياً على Twitch أو Kick أو YouTube.'
   );
   const offlineCombined = [...offlinePriority, ...offlineRest].slice(0, 28);
   if (offlineCombined.length > 0) {
-    lines.push(`[HORUS GG OFFLINE STREAMERS NOW]: ${offlineCombined.join(' | ')}`);
+    lines.push(`[SOBEK GG OFFLINE STREAMERS NOW]: ${offlineCombined.join(' | ')}`);
   }
   return lines.join('\n');
 }
 
 /**
- * Searches ALL HORUS GG datasets (champions, lore, abilities, builds, pro tricks,
+ * Searches ALL SOBEK GG datasets (champions, lore, abilities, builds, pro tricks,
  * items, runes, spells, VALORANT tricks/crosshairs, live/upcoming/past matches,
  * teams, creators, tournaments, glossary, patches) and returns grounded context.
  */
@@ -344,14 +344,14 @@ export function buildCoachContext(
     )
   ) {
     chunks.push(
-      '[HORUS GG TRIVIA]: آه، مؤسس موقع HORUS GG كان بيلعب بـ AP Varus Mid (فاروس AP ميد)! لو حد سأل ينفع يلعب بـ AP Varus، قوله آه مؤسس الموقع كان بيلعب بيه واشرحله بيلد AP Varus (Nashor\'s Tooth, Shadowflame, Rabadon\'s Deathcap, Zhonya\'s Hourglass + Hail of Blades + تفجير 3 Blight stacks بـ Q أو E) — ولا تذكر أي اسم شخصي.'
+      '[SOBEK GG TRIVIA]: آه، مؤسس موقع SOBEK GG كان بيلعب بـ AP Varus Mid (فاروس AP ميد)! لو حد سأل ينفع يلعب بـ AP Varus، قوله آه مؤسس الموقع كان بيلعب بيه واشرحله بيلد AP Varus (Nashor\'s Tooth, Shadowflame, Rabadon\'s Deathcap, Zhonya\'s Hourglass + Hail of Blades + تفجير 3 Blight stacks بـ Q أو E) — ولا تذكر أي اسم شخصي.'
     );
   }
 
-  const asksSiteFeatures = /موقع|فيتش|مزايا|مميزات|أعمل إيه|اعمل ايه|أقدر|اقدر|أقسام|اقسام|ستريمر|بث|لايف|تريكات|حيل|نصائح|تجهيزات|أدوات|ادوات|رونز|تعويذ|تحديثات|باتش|بطولات|آخر بطل|اخر بطل|features?|site|horus|streamers?|sections?|tricks|items|runes|spells|patches|latest champion/i.test(qLower);
+  const asksSiteFeatures = /موقع|فيتش|مزايا|مميزات|أعمل إيه|اعمل ايه|أقدر|اقدر|أقسام|اقسام|ستريمر|بث|لايف|تريكات|حيل|نصائح|تجهيزات|أدوات|ادوات|رونز|تعويذ|تحديثات|باتش|بطولات|آخر بطل|اخر بطل|features?|site|sobek|horus|streamers?|sections?|tricks|items|runes|spells|patches|latest champion/i.test(qLower);
   if (asksSiteFeatures) {
     chunks.push(
-      '[HORUS GG SITE PAGES & FEATURES]: ' +
+      '[SOBEK GG SITE PAGES & FEATURES]: ' +
         'الحيل والنصائح / التريكات: #/lol-pc/tricks (LoL PC) و #/wild-rift/tricks (Wild Rift) | ' +
         'التجهيزات والأدوات: #/items/lol-pc و #/items/wild-rift | ' +
         'شجرة الرونز: #/runes | ' +
@@ -392,11 +392,19 @@ export function buildCoachContext(
         chunks.push('[LIVE MATCHES NOW]: 0 live matches right now.');
       }
       if (upcomingMatches.length > 0) {
+        const sortedUpcoming = [...upcomingMatches].sort((a, b) => {
+          const ta = a.startsAt ? Date.parse(a.startsAt) : Number.POSITIVE_INFINITY;
+          const tb = b.startsAt ? Date.parse(b.startsAt) : Number.POSITIVE_INFINITY;
+          if (!Number.isFinite(ta) && !Number.isFinite(tb)) return 0;
+          if (!Number.isFinite(ta)) return 1;
+          if (!Number.isFinite(tb)) return -1;
+          return ta - tb;
+        });
         chunks.push(
-          `[UPCOMING MATCHES]: ` +
-            upcomingMatches
-              .slice(0, 5)
-              .map((m) => `${m.team1} vs ${m.team2} (${m.timeLabel}) - ${m.event} [${m.game}]`)
+          `[UPCOMING MATCHES (sorted chronologically across all games, nearest first)]: ` +
+            sortedUpcoming
+              .slice(0, 6)
+              .map((m) => `${m.team1} vs ${m.team2} (${m.timeLabel}${m.startsAt ? ` | ${m.startsAt.slice(0, 10)}` : ''}) - ${m.event} [${m.game}]`)
               .join(' | ')
         );
       }
@@ -749,7 +757,7 @@ export function buildCoachContext(
   if (/تسريب|تسريبات|ليكس|جاي|قادم|جديد|2027|leak|leaks|upcoming|new dawn|patch 8/i.test(qLower)) {
     for (const lk of LEAKS_DATA.filter((l) => game === 'all' || l.game === game).slice(0, 3)) {
       chunks.push(
-        `[HORUS GG Leak (${lk.status} | ${lang === 'ar' ? lk.etaAr : lk.etaEn})]: ${lang === 'ar' ? lk.titleAr : lk.titleEn} — ${lang === 'ar' ? lk.summaryAr : lk.summaryEn} | Highlights: ${(lang === 'ar' ? lk.highlightsAr : lk.highlightsEn).join(' ; ')} | SitePage: /leaks`
+        `[SOBEK GG Leak (${lk.status} | ${lang === 'ar' ? lk.etaAr : lk.etaEn})]: ${lang === 'ar' ? lk.titleAr : lk.titleEn} — ${lang === 'ar' ? lk.summaryAr : lk.summaryEn} | Highlights: ${(lang === 'ar' ? lk.highlightsAr : lk.highlightsEn).join(' ; ')} | SitePage: /leaks`
       );
     }
   }

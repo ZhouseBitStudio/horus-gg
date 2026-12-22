@@ -676,7 +676,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'ضد Vayne وCamille وFiora لا تكدس Armor فقط — اشترِ صحة (HP) مع Frozen Heart لتبطئ سرعة ضرباتهم.',
     proNoteEn: 'Against Vayne, Camille, or Fiora, build Health + Attack Speed slows (Frozen Heart) instead of stacking pure Armor.',
-    creatorCredit: 'HORUS GG Academy',
+    creatorCredit: 'SOBEK GG Academy',
     champNotes: {
       Vayne: { ar: 'تضرب True Damage بنسبة من صحة الخصم القصوى كل 3 ضربات (W — Silver Bolts).', en: 'Deals % max HP True Damage every 3rd attack via W (Silver Bolts).' },
       Camille: { ar: 'الضربة الثانية من Q (Precision Protocol) تتحول بالكامل إلى True Damage.', en: 'Second Q cast (Precision Protocol) converts damage into pure True Damage.' },
@@ -711,7 +711,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'لو فريقك كله ضرر جسدي (AD) ضد Malphite، وجود Black Cleaver مع بطل ضرر سحري أو حقيقي مثل Brand أو Gwen يحسم المواجهة.',
     proNoteEn: 'If your team is heavy AD into Malphite, combine Black Cleaver with magic/true damage carries like Brand or Gwen.',
-    creatorCredit: 'HORUS GG Academy',
+    creatorCredit: 'SOBEK GG Academy',
     champNotes: {
       Vayne: { ar: 'تكسر أي تانك بفضل % Max HP True Damage على W.', en: 'Melts any tank via % max HP True Damage on W.' },
       Fiora: { ar: 'تكسر التانكات في الـ 1v1 بنقاط الضعف والـ True Damage.', en: 'Shreds tanks in 1v1s with % max HP Vital True Damage.' },
@@ -744,7 +744,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'القطعة الرخيصة (800g) تعطيك نفس نسبة تقليل الشفاء (40%) فوراً بدون أن تؤخر باقي أدواتك الأساسية.',
     proNoteEn: 'The 800g component already gives the full 40% healing cut without delaying your core spikes.',
-    creatorCredit: 'HORUS GG Academy',
+    creatorCredit: 'SOBEK GG Academy',
     champNotes: {
       Aatrox: { ar: 'يشفي نفسه من كل ضرر مهاراته خاصة مع الـ R — يحتاج Anti-Heal مبكراً.', en: 'Heals massively off ability damage during R — buy Anti-Heal early.' },
       Soraka: { ar: 'تشفي فريقها باستمرار بـ W وR — تقليل الشفاء يضعف تأثيرها فوراً.', en: 'Sustains her whole team with W and R — Grievous Wounds cuts her output.' },
@@ -776,7 +776,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'ضد Lulu أو Karma مع Hypercarry، أداة Serpent\'s Fang تضيف قيمة ضرر تفوق أي أداة Lethality أخرى.',
     proNoteEn: 'Against Lulu or Karma comps, Serpent\'s Fang outperforms any other Lethality item in teamfights.',
-    creatorCredit: 'HORUS GG Academy',
+    creatorCredit: 'SOBEK GG Academy',
     champNotes: {
       Lulu: { ar: 'تمنح دروعاً بيضاء متكررة بـ E وأماناً للرامي — Serpent\'s Fang تكسر حمايتها.', en: 'Spams E shields on her carry — Serpent\'s Fang cuts them in half.' },
       Janna: { ar: 'درع E يرفع ضرر الرامي ويحميه — تكسيره يحرمها من ميزتها الأساسية.', en: 'E shield grants AD and protection — Serpent\'s Fang shuts it down.' },
@@ -807,7 +807,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'الـ Zhonya\'s تفيد فريقك لتفادي المهارات الحاسمة وشراء وقت لوصول حلفائك، وليس للهروب بعد فوات الأوان.',
     proNoteEn: 'Use Stasis to dodge key ultimates and buy time for cooldowns or teammates.',
-    creatorCredit: 'HORUS GG Academy',
+    creatorCredit: 'SOBEK GG Academy',
     champNotes: {
       Lissandra: { ar: 'تدخل بـ E+W+R لتثبيتك وتفجيرك — وتجمع R على نفسها مع Zhonya\'s لـ 5 ثوانٍ مناعة.', en: 'Engages with E+W+R burst and chains self-R into Zhonya\'s for 5s stasis.' },
       Zed: { ar: 'تفعيل Zhonya\'s قبل انفجار علامة R يلغي ضرر Death Mark بالكامل.', en: 'Stasis right before Death Mark pops completely negates the execute.' },
@@ -837,7 +837,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'القاعدة البسيطة: درع الخصم أقل من 100 = Lethality، فوق 120 = % Armor Pen.',
     proNoteEn: 'Simple rule: under 100 Armor = Lethality; over 120 Armor = % Armor Pen.',
-    creatorCredit: 'HORUS GG Academy'
+    creatorCredit: 'SOBEK GG Academy'
   },
   {
     id: 'trick-coach-level2-spike',
@@ -861,7 +861,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'لو وصل الخصم لفل 2 قبلك بـ 2 ثانية، تراجع للخلف فوراً ولا تلمس المينيون حتى تتساوى المستويات.',
     proNoteEn: 'If the enemy hits Level 2 first, immediately back off until the wave resets.',
-    creatorCredit: 'HORUS GG Coaching'
+    creatorCredit: 'SOBEK GG Coaching'
   },
   {
     id: 'trick-coach-slow-push-dive',
@@ -885,7 +885,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'أفضل وقت للـ Slow Push هو بعد تصفية الموجة أمام برجك — لا تدفع بسرعة في البداية حتى تتراكم الموجتان معاً.',
     proNoteEn: 'Never fast-shove from your own side when you want a big dive or free roam timer — let two waves stack first.',
-    creatorCredit: 'HORUS GG Coaching'
+    creatorCredit: 'SOBEK GG Coaching'
   },
   {
     id: 'trick-coach-jungle-tracking',
@@ -909,7 +909,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'في 80% من المباريات، الجنجلر يظهر في الجهة المعاكسة لبدايته بين الدقيقة 3:15 و3:30 — احترم هذا التوقيت دائماً.',
     proNoteEn: 'Respect the 3:15–3:30 gank window on the opposite side of where the enemy jungler started.',
-    creatorCredit: 'HORUS GG Coaching'
+    creatorCredit: 'SOBEK GG Coaching'
   },
   {
     id: 'trick-coach-trading-stance',
@@ -933,7 +933,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'اجعل الخصم يدفع ثمن كل Cannon Minion يأخذه — ضربة مجانية واحدة في كل موجة تصنع فرق 400 صحة خلال دقيقتين.',
     proNoteEn: 'Punish every cannon last-hit; one free trade per wave creates a massive HP lead within two minutes.',
-    creatorCredit: 'HORUS GG Coaching'
+    creatorCredit: 'SOBEK GG Coaching'
   },
   {
     id: 'trick-coach-cannon-recall',
@@ -957,7 +957,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'شراء قطعة جديدة والعودة للين في الوقت الصح أهم من البقاء في اللين بـ 1400 ذهب في جيبك بلا قوة قتالية!',
     proNoteEn: 'Spending 1300g on a clean reset beats staying in lane with unspent gold and low HP.',
-    creatorCredit: 'HORUS GG Coaching'
+    creatorCredit: 'SOBEK GG Coaching'
   },
   {
     id: 'trick-coach-prio-objectives',
@@ -981,7 +981,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'معظم الأخطاء في الرانك سببها بدء التنين قبل دفع الميد لين — ادفع الموجة أولاً ثم اذهب للهدف!',
     proNoteEn: 'Always push mid wave before starting Dragon or Baron so the enemy cannot contest for free.',
-    creatorCredit: 'HORUS GG Coaching'
+    creatorCredit: 'SOBEK GG Coaching'
   },
   {
     id: 'trick-coach-cheater-recall',
@@ -1005,7 +1005,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'تسمى "Cheater Recall" لأنك تأخذ أفضلية أداة وصحة كاملة بدون أن تضطر لقتل خصمك أو استخدام Teleport!',
     proNoteEn: 'You gain a permanent item and HP advantage without needing a kill or spending Teleport.',
-    creatorCredit: 'HORUS GG Challenger Lab'
+    creatorCredit: 'SOBEK GG Challenger Lab'
   },
   {
     id: 'trick-coach-tethering',
@@ -1029,7 +1029,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'حافظ على النقرات القصيرة القريبة من بطلك بالماوس ليكون رد فعلك أسرع دائماً.',
     proNoteEn: 'Keep clicks close to your champion so your directional reversal is instantaneous.',
-    creatorCredit: 'HORUS GG Challenger Lab'
+    creatorCredit: 'SOBEK GG Challenger Lab'
   },
   {
     id: 'trick-coach-parallel-bot',
@@ -1053,7 +1053,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'مثالية مع ثنائيات الضغط مثل Caitlyn + Lux أو Jinx + Nautilus أو Lucian + Nami.',
     proNoteEn: 'Deadly with duo lanes like Caitlyn + Lux, Jinx + Nautilus, or Lucian + Nami.',
-    creatorCredit: 'HORUS GG Challenger Lab'
+    creatorCredit: 'SOBEK GG Challenger Lab'
   },
   {
     id: 'trick-coach-cross-mapping',
@@ -1077,7 +1077,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'أسوأ قرار في السولو كيو هو الوصول متأخراً 5 ثوانٍ لمعركة انتهت بالفعل فتخسر التنين وتموت وتخسر التوب!',
     proNoteEn: 'Arriving 5 seconds late to a finished fight costs you both the objective and your side-lane lead.',
-    creatorCredit: 'HORUS GG Challenger Lab'
+    creatorCredit: 'SOBEK GG Challenger Lab'
   },
   {
     id: 'trick-coach-cooldown-punish',
@@ -1101,7 +1101,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'Zed بدون W أو Fizz بدون E في اللين يخسر أي قتال لمدة 16 ثانية كاملة — استغل كل ثانية منها.',
     proNoteEn: 'Zed without W or Fizz without E is completely vulnerable for ~16 seconds — punish immediately.',
-    creatorCredit: 'HORUS GG Challenger Lab'
+    creatorCredit: 'SOBEK GG Challenger Lab'
   },
   {
     id: 'trick-coach-fog-hovering',
@@ -1125,7 +1125,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'أثناء وجودك في الضباب يمكنك أيضاً وضع Ward عميقة أو كنس الوردات أو حماية الجنجلر مجاناً.',
     proNoteEn: 'Use those invisible seconds to drop deep vision, sweep wards, or shadow your jungler.',
-    creatorCredit: 'HORUS GG Challenger Lab'
+    creatorCredit: 'SOBEK GG Challenger Lab'
   },
   {
     id: 'trick-coach-break-freeze',
@@ -1149,7 +1149,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'الجنجلرز المحترفون يأتون لفك الـ Freeze بقدر ما يأتون للجانك — إنها مساعدة تنقذ اللين بالكامل.',
     proNoteEn: 'Helping a laner crash a frozen wave is often higher value than forcing a risky gank.',
-    creatorCredit: 'HORUS GG Challenger Lab'
+    creatorCredit: 'SOBEK GG Challenger Lab'
   },
   {
     id: 'trick-wr-true-damage',
@@ -1173,7 +1173,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'ضد Vayne وCamille وFiora لا تكدس Armor فقط — اشترِ صحة (HP) مع Frozen Heart لتبطئ سرعة ضرباتهم.',
     proNoteEn: 'Against Vayne, Camille, or Fiora, build Health + Attack Speed slows (Frozen Heart) instead of stacking pure Armor.',
-    creatorCredit: 'HORUS GG Wild Rift',
+    creatorCredit: 'SOBEK GG Wild Rift',
     champNotes: {
       Vayne: { ar: 'تضرب True Damage بنسبة من صحة الخصم القصوى كل 3 ضربات (المهارة 2 — Silver Bolts).', en: 'Deals % max HP True Damage every 3rd attack (Skill 2).' },
       Camille: { ar: 'الضربة الثانية من المهارة 1 تتحول بالكامل إلى True Damage.', en: 'Second Skill 1 cast converts damage into pure True Damage.' },
@@ -1207,7 +1207,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'في الماب السريع، شراء Serylda\'s Grudge أو Mortal Reminder كثالث أداة يمنع التانكات من إغلاق التيم فايت.',
     proNoteEn: 'Buying Mortal Reminder or Serylda\'s Grudge 3rd stops tanks from taking over mid-game teamfights.',
-    creatorCredit: 'HORUS GG Wild Rift',
+    creatorCredit: 'SOBEK GG Wild Rift',
     champNotes: {
       Vayne: { ar: 'تكسر أي تانك بفضل % Max HP True Damage على المهارة 2.', en: 'Melts any tank via % max HP True Damage on Skill 2.' },
       Fiora: { ar: 'تكسر التانكات في الـ 1v1 بنقاط الضعف والـ True Damage.', en: 'Shreds tanks in 1v1s with Vital True Damage.' },
@@ -1238,7 +1238,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'تذكر أن Anti-Heal لا يقلل الدروع البيضاء — فقط Serpent\'s Fang وOceanid\'s Trident تفعلان ذلك.',
     proNoteEn: 'Anti-Heal does not affect Shields — only Serpent\'s Fang and Oceanid\'s Trident cut them.',
-    creatorCredit: 'HORUS GG Wild Rift',
+    creatorCredit: 'SOBEK GG Wild Rift',
     champNotes: {
       Lulu: { ar: 'تمنح دروعاً بيضاء متكررة بالمهارة 3 — تتأثر مباشرة بأدوات Anti-Shield.', en: 'Spams Skill 3 shields — countered directly by Anti-Shield items.' },
       Janna: { ar: 'درع المهارة 3 يحمي الرامي ويزيد هجومه.', en: 'Skill 3 shield protects her ADC and boosts AD.' },
@@ -1269,7 +1269,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'الفرق الذهبي: Stasis تحميك من الضرر وتجمدك، بينما Quicksilver تحررك من الـ CC لتواصل القتال والهروب.',
     proNoteEn: 'Stasis blocks burst damage; Quicksilver breaks CC so you can keep moving and kiting.',
-    creatorCredit: 'HORUS GG Wild Rift',
+    creatorCredit: 'SOBEK GG Wild Rift',
     champNotes: {
       Zed: { ar: 'تفعيل Stasis قبل انفجار علامة الألتميت (Ult) يلغي الضرر بالكامل.', en: 'Stasis before Death Mark pops negates the burst.' },
       Lissandra: { ar: 'تدخل بالمهارة 3 + 2 + Ult — Stasis تنقذك أو تطيل صمودك عند اللعب بها.', en: 'Engages with Skill 3+2+Ult; Stasis denies the burst.' },
@@ -1298,7 +1298,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'خسارة موجة واحدة تساوي تأخراً أكبر في الخبرة والذهب — ادفع الموجة للبرج دائماً قبل الـ Recall.',
     proNoteEn: 'Always crash your wave into the enemy turret before recalling so you never lose XP.',
-    creatorCredit: 'HORUS GG Wild Rift'
+    creatorCredit: 'SOBEK GG Wild Rift'
   },
   {
     id: 'trick-champ-yasuo-walldash',
@@ -1322,7 +1322,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'تذكر أن الداش (المهارة 3) له كولداون منفصل لكل مينيون أو وحش — خطط لمسار هروبك عبر المينيونز قبل الدخول.',
     proNoteEn: 'Plan your exit minion before dashing in since Skill 3 has a per-target cooldown.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-fiora-vital-reset',
@@ -1346,7 +1346,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'حتى لو لم يكن لدى الخصم CC، إصابة الخصم بالمهارة 2 تبطئ سرعة ضرباته (Attack Speed) بنسبة 50% فتفوز بأي قتال 1v1.',
     proNoteEn: 'Even without blocking CC, landing Skill 2 cripples the enemy\'s Attack Speed by 50% in duels.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-thresh-hook-hide',
@@ -1370,7 +1370,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'الرمي على الخصم وهو يضرب Cannon Minion يرفع نسبة إصابة الـ Hook لأعلى درجة.',
     proNoteEn: 'Hook right as the enemy locks into their cannon minion last-hit animation.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-vayne-stealth',
@@ -1394,7 +1394,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'يمكنك استخدام المهارة 1 ثم المهارة 3 في زاوية مفاجئة لتثبيت الخصم على الجدار قبل أن يتوقع المسار.',
     proNoteEn: 'Tumble sideways before Condemn (Skill 3) to suddenly line up a wall stun angle.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-orianna-ball',
@@ -1418,7 +1418,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'الكرة المخبأة داخل الأدغال أو على جدار رفيع لا يراها الخصم بوضوح، مما يصنع مفاجأة Ult سهلة.',
     proNoteEn: 'Hiding the Ball inside wall geometry or unwarded brush conceals your Shockwave threat.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-zed-shadow',
@@ -1442,7 +1442,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'لو لعبت ضد Zed، وجّه مهارة الـ Stun خلف ظهرك مباشرةً لحظة اختفائه في R!',
     proNoteEn: 'Playing against Zed? Aim your stun directly behind your champion the instant he vanishes.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-jinx-chompers',
@@ -1466,7 +1466,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'قتلة واحدة أو هدم برج يفعل Passive (Get Excited!) ويعطيك سرعة حركة وهجوم جنونية — استغلها لقلب التيم فايت.',
     proNoteEn: 'One takedown or turret triggers Get Excited! — use the burst speed to kite and clean up the fight.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-morgana-shield',
@@ -1490,7 +1490,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'احتفظ بالمهارة 1 عندما يقترب القتلة من راميك — التهديد بوجودها يمنعهم من الدخول أصلاً.',
     proNoteEn: 'Hold Skill 1 defensively against divers; the threat of a 3-second root zones them off your carry.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-wr-darius',
@@ -1514,7 +1514,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'عند تفعيل 5 علامات على خصم واحد، كل ضربة عادية أو مهارة على أي خصم آخر تطبق 5 علامات فوراً!',
     proNoteEn: 'Once Noxian Might activates at 5 stacks, every attack applies full 5 stacks to all nearby enemies.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-wr-ahri',
@@ -1538,7 +1538,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'إصابة أقصى مدى للمهارة 1 يضرب الضرر السحري والحقيقي في نفس اللحظة تقريباً بدون أن يلحق الخصم الهروب.',
     proNoteEn: 'Hitting Skill 1 at max range triggers both the magic and true damage ticks almost simultaneously.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-champ-wr-leesin',
@@ -1562,7 +1562,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'بين كل مهارة ومهارة اضرب ضربة عادية واحدة أو اثنتين للاستفادة من الـ Passive واستعادة الطاقة بسرعة.',
     proNoteEn: 'Weave 1–2 basic attacks between skills to refund Energy and keep Attack Speed maxed.',
-    creatorCredit: 'HORUS GG Pro Lab'
+    creatorCredit: 'SOBEK GG Pro Lab'
   },
   {
     id: 'trick-insec',
@@ -1773,7 +1773,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'كاشف واحد عند الـ Raptors يغنيك عن كاشفين في النهر لأنه يكشف الجانب الآخر من الخريطة.',
     proNoteEn: 'A single Raptor ward reveals far more jungle pathing than a river bush ward.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-wards-control-sweeper',
@@ -1797,7 +1797,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'لا تهدر وقتك في تدمير كاشف الخصم المكشوف بكاشف التحكم أثناء القتال إذا كان ذلك سيعطيكم موقعًا سيئًا — رؤيته معطّلة بالفعل.',
     proNoteEn: 'A disabled ward covered by your Control Ward grants no vision; only clear it when safe.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-wr-wards-scryers',
@@ -1821,7 +1821,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'خريطة وايلد ريفت صغيرة؛ وضع الكاشف على حافة العشب يمنحك زاوية رؤية أوسع.',
     proNoteEn: 'Place wards on the outer edge of bushes for maximum sightline coverage.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-zed-weq-combo',
@@ -1843,7 +1843,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'وضع ظل W قبل رمي Q بعد الألت يضاعف ضرر الشوريكن الثلاثي.',
     proNoteEn: 'Placing W before throwing Q during R gives you a triple shuriken angle.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-ahri-eflash-combo',
@@ -1865,7 +1865,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'E ثم Flash أسرع من Flash ثم E ولا يعطي الخصم وقتاً للتفاعل.',
     proNoteEn: 'E before Flash buffers the cast and removes reaction time.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-leesin-insec',
@@ -1887,7 +1887,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'يمكنك أيضاً عمل R ثم وميض (Flash) فوراً لتوجيه زاوية الركلة بشكل أسرع.',
     proNoteEn: 'R-Flash redirects the kick angle instantly with no ward needed.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-lux-qer',
@@ -1908,7 +1908,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'انتظر تأكيد إصابة Q قبل استخدام R حتى لا تضيع الألت.',
     proNoteEn: 'Confirm Q lands before committing R.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-thresh-qflash',
@@ -1929,7 +1929,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     ],
     proNoteAr: 'استخدام E للخلف يقطع Dash معظم الأبطال مثل Tristana وLeona.',
     proNoteEn: 'Backward Flay interrupts most enemy dashes.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-sylas-combo',
@@ -1948,7 +1948,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['E1 -> E2 -> Q mid-pull -> weave passive autos -> W heal when low.'],
     proNoteAr: 'لا تستخدم W في بداية القتال وأنت بكامل صحتك؛ انتظر حتى تنخفض صحتك لزيادة الشفاء.',
     proNoteEn: 'Hold W until below 40% HP to maximize missing-health healing.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-akali-r1e1',
@@ -1967,7 +1967,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['R1 into instant E1 -> E2 -> Q + passive auto -> R2 execute.'],
     proNoteAr: 'تفعيل W بعد E2 يمنحك طاقة إضافية ووقتاً لتنفيذ الضربة الحاسمة بأمان.',
     proNoteEn: 'Drop W shroud after E2 to restore energy and reset targeting.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-katarina-ewqr',
@@ -1986,7 +1986,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['E onto target -> instant W -> Q -> R -> E onto Q dagger to chase.'],
     proNoteAr: 'كل قتل أو مساعدة يعيد شحن مهاراتك بـ 15 ثانية؛ تحرك فوراً للهدف التالي.',
     proNoteEn: 'Voracity resets cooldowns by 15s on takedowns—chain E resets immediately.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-syndra-qe',
@@ -2005,7 +2005,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Q -> instant E stun -> W -> Q -> R execute.'],
     proNoteAr: 'كلما زاد عدد الكرات على الأرض قبل R، تضاعف ضرر الألت.',
     proNoteEn: 'Spawn extra spheres before pressing R to maximize Unleashed Power orbs.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-orianna-qr',
@@ -2024,7 +2024,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Q (or E on engage ally) -> R Shockwave -> W -> Q.'],
     proNoteAr: 'إخفاء الكرة داخل جدار أو على بطل مثل Malphite/Jarvan يصعّب تفادي R.',
     proNoteEn: 'Ball-delivery on an engage teammate makes Shockwave nearly undodgeable.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-viktor-ewqr',
@@ -2043,7 +2043,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['W trap -> E laser -> Q + empowered auto -> R Chaos Storm.'],
     proNoteAr: 'R تقطع مهارات القنوات مثل ألت Katarina وMalzahar وMiss Fortune.',
     proNoteEn: 'Chaos Storm initial cast interrupts channeled abilities.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-yone-eq3r',
@@ -2062,7 +2062,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Stack Q3 -> E -> Q3 knockup -> instant R -> W + Q + autos -> E2 snapback.'],
     proNoteAr: 'E2 لا تعيدك فقط بل تنفّذ ضرراً حقيقياً بنسبة من كل الضرر الذي سببته أثناء E.',
     proNoteEn: 'E2 deals bonus true damage based on all damage dealt during Soul Unbound.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-talon-wqr',
@@ -2080,7 +2080,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['W -> Q mid-air -> R -> auto attack to proc Passive bleed.'],
     proNoteAr: 'استخدم E للقفز فوق الجدران والهروب فور القتل.',
     proNoteEn: 'Plan an un-used wall nearby for an instant E escape.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-fizz-rqwe',
@@ -2099,7 +2099,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['R -> Q + W auto as shark erupts -> E for burst or dodge.'],
     proNoteAr: 'يمكنك إخفاء حركة R بالضغط على Q ثم R مباشرة.',
     proNoteEn: 'Cast Q then R immediately to hide the shark cast animation.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-diana-qewr',
@@ -2118,7 +2118,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Q -> E reset -> W shield -> R Moonfall pull.'],
     proNoteAr: 'لا تدخل بـ E بدون إصابة Q أولاً إلا إذا كان معك وميض (Flash).',
     proNoteEn: 'Always land Q before E so Lunar Rush stays off cooldown.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-viego-wqa',
@@ -2137,7 +2137,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Charge W -> double auto -> Q -> double auto -> R execute into Possession.'],
     proNoteAr: 'ألقِ E على الجدار قبل الدخول لزيادة سرعة الهجوم والحركة.',
     proNoteEn: 'Cast E on a nearby wall before engaging for stealth and attack speed.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-kayn-qw',
@@ -2156,7 +2156,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['E through wall -> W -> Q + Smite -> R to dodge key abilities and reset cooldowns.'],
     proNoteAr: 'استخدم R لتفادي ألتات الخصم الحاسمة ثم اخرج بـ Q.',
     proNoteEn: 'Use Umbral Trespass to dodge lethal bursts and exit with Q.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-graves-eqr',
@@ -2175,7 +2175,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Auto -> instant E reload cancel -> Auto -> Q against wall -> R.'],
     proNoteAr: 'ضرب Q على الجدار يرتد ويفجرها في أقل من نصف ثانية.',
     proNoteEn: 'Q detonates instantly when it hits terrain.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-darius-ewq',
@@ -2194,7 +2194,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['E pull -> Auto -> W auto-reset -> Q outer edge -> R at 5 Hemorrhage stacks.'],
     proNoteAr: 'إلغاء حركة W بـ Q يجعل الخصم غير قادر على تفادي حافة الفأس.',
     proNoteEn: 'Buffer Q right after W slow so the outer blade hits cleanly.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-sett-ewr',
@@ -2213,7 +2213,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['E stun -> double auto -> Q reset -> W true damage center -> R slam.'],
     proNoteAr: 'يمكنك استخدام وميض (Flash) أثناء شحن W لتغيير مكان الضربة فجأة.',
     proNoteEn: 'Use W-Flash to reposition Haymaker’s true-damage center line.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-riven-fastq',
@@ -2232,7 +2232,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['E-R1 cancel -> W + Auto -> Q-Move-Auto x3 -> R2 Wind Slash.'],
     proNoteAr: 'إلغاء حركة Q بالنقر على الأرض يرفع ضررك بنسبة كبيرة في اللين.',
     proNoteEn: 'Issuing a move command during Q cuts the animation cleanly.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-fiora-qew',
@@ -2251,7 +2251,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Q vital -> Auto -> E1 slow -> E2 crit -> W Riposte key CC.'],
     proNoteAr: 'عند تفعيل R، اضرب العلامة الأقرب للجدار أولاً قبل أن يلتصق الخصم بالجدار.',
     proNoteEn: 'Hit the wall-side vital first during Grand Challenge.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-camille-eqr',
@@ -2270,7 +2270,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['E1-E2 stun -> Auto-Q1 -> W kite -> Q2 true damage (R to isolate).'],
     proNoteAr: 'يمكنك إلقاء W أثناء الطيران بـ E2 لتبطيء الخصم وضمان الإصابة.',
     proNoteEn: 'Cast W mid-E2 flight to guarantee the outer sweep.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-gwen-eqr',
@@ -2289,7 +2289,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Stack 4 autos -> E-Q center true damage -> W Mist -> weave R1-R2-R3.'],
     proNoteAr: 'لا تضغط Q بدون 4 Stacks؛ الفرق في الضرر الحقيقي ضخم.',
     proNoteEn: 'Always stack 4 autos before casting Q for maximum Snip Snip damage.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   {
     id: 'trick-irelia-eqr',
@@ -2308,7 +2308,7 @@ export const PRO_TRICKS: TrickEntry[] = [
     stepsEn: ['Hide E1 -> Q low minion -> E2 stun -> Q target -> R -> autos -> Q.'],
     proNoteAr: 'اجمع 4 Stacks من Passive قبل بدء القتال لتفوز في أي مواجهة.',
     proNoteEn: 'Keep 4 Ionian Fervor stacks before committing an all-in.',
-    creatorCredit: 'HORUS GG'
+    creatorCredit: 'SOBEK GG'
   },
   ...LOL_PC_CONTROL_TRICKS
 ];

@@ -1,0 +1,782 @@
+{
+  "champion": "Poppy",
+  "language": "english",
+  "duration": 639.52,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.77,
+      "text": "On a long road in Demacia, a small traveler walks with a giant hammer."
+    },
+    {
+      "start": 6.17,
+      "end": 10.99,
+      "text": "The hammer is taller than she is, and far too heavy for someone her size."
+    },
+    {
+      "start": 11.39,
+      "end": 15.93,
+      "text": "So why does she never put it down, not in rain, and not in danger?"
+    },
+    {
+      "start": 16.33,
+      "end": 19.32,
+      "text": "And who has she been keeping it for, all this time?"
+    },
+    {
+      "start": 19.72,
+      "end": 24.84,
+      "text": "Poppy is a yordle, a small magical being from Bandle City."
+    },
+    {
+      "start": 25.24,
+      "end": 29.49,
+      "text": "Most yordles love chaos, jokes, and sudden changes."
+    },
+    {
+      "start": 29.89,
+      "end": 31.77,
+      "text": "Poppy never did."
+    },
+    {
+      "start": 32.17,
+      "end": 33.74,
+      "text": "She wanted order."
+    },
+    {
+      "start": 34.14,
+      "end": 38.31,
+      "text": "She wanted a purpose that stayed still long enough for her to hold it."
+    },
+    {
+      "start": 38.71,
+      "end": 41.8,
+      "text": "Among her own people, that made her feel like a stranger."
+    },
+    {
+      "start": 42.2,
+      "end": 46.61,
+      "text": "So she left, and she went looking for a life that made sense."
+    },
+    {
+      "start": 47.01,
+      "end": 51.49,
+      "text": "Her search took her to western Valoran, in a time of fear and ruin."
+    },
+    {
+      "start": 51.89,
+      "end": 55.96,
+      "text": "The Rune Wars had broken lands and scattered families."
+    },
+    {
+      "start": 56.36,
+      "end": 61.01,
+      "text": "Refugees crossed the countryside in long, tired caravans."
+    },
+    {
+      "start": 61.41,
+      "end": 65.53,
+      "text": "They were searching for a place magic could not destroy again."
+    },
+    {
+      "start": 65.93,
+      "end": 72.83,
+      "text": "Poppy watched them from hiding, because humans did not know her kind, and she did not know if they would welcome her."
+    },
+    {
+      "start": 73.23,
+      "end": 76.04,
+      "text": "Then one caravan caught her eye."
+    },
+    {
+      "start": 76.44,
+      "end": 78.92,
+      "text": "These people were different."
+    },
+    {
+      "start": 79.32,
+      "end": 81.99,
+      "text": "They woke at the same time every morning."
+    },
+    {
+      "start": 82.39,
+      "end": 85.21,
+      "text": "They ate together at the same hour."
+    },
+    {
+      "start": 85.61,
+      "end": 90.02,
+      "text": "They raised their camp quickly, and they took it down just as quickly."
+    },
+    {
+      "start": 90.42,
+      "end": 92.33,
+      "text": "No magic held them together."
+    },
+    {
+      "start": 92.73,
+      "end": 93.87,
+      "text": "Discipline did."
+    },
+    {
+      "start": 94.27,
+      "end": 95.33,
+      "text": "Trust did."
+    },
+    {
+      "start": 95.73,
+      "end": 101.36,
+      "text": "Each person knew his place, and together they became stronger than any one of them alone."
+    },
+    {
+      "start": 101.76,
+      "end": 105.62,
+      "text": "To Poppy, that was more wonderful than magic."
+    },
+    {
+      "start": 106.02,
+      "end": 110.07,
+      "text": "At the center of that caravan stood its commander, Orlon."
+    },
+    {
+      "start": 110.47,
+      "end": 113.26,
+      "text": "He was not a giant of a man."
+    },
+    {
+      "start": 113.66,
+      "end": 117.7,
+      "text": "But when he walked through the camp, tired people stood straighter."
+    },
+    {
+      "start": 118.1,
+      "end": 122.8,
+      "text": "When someone wanted to give up, Orlon reminded him why they kept walking."
+    },
+    {
+      "start": 123.2,
+      "end": 126.95,
+      "text": "And on his back, he carried a massive battle hammer."
+    },
+    {
+      "start": 127.35,
+      "end": 131.45,
+      "text": "He swung it with a speed that should have been impossible."
+    },
+    {
+      "start": 131.85,
+      "end": 135.42,
+      "text": "Poppy followed him in secret, day after day."
+    },
+    {
+      "start": 135.82,
+      "end": 138.35,
+      "text": "She listened to his plans at night."
+    },
+    {
+      "start": 138.75,
+      "end": 142.81,
+      "text": "He wanted to go west, and build a permanent home for his people."
+    },
+    {
+      "start": 143.21,
+      "end": 147.42,
+      "text": "A home where anyone could belong, if he worked for the good of all."
+    },
+    {
+      "start": 147.82,
+      "end": 149.93,
+      "text": "Questions filled Poppy's head."
+    },
+    {
+      "start": 150.33,
+      "end": 151.67,
+      "text": "Who was this man?"
+    },
+    {
+      "start": 152.07,
+      "end": 154.54,
+      "text": "Where had he found such loyal people?"
+    },
+    {
+      "start": 154.94,
+      "end": 159.07,
+      "text": "And was there a place in his dream for a small yordle?"
+    },
+    {
+      "start": 159.47,
+      "end": 163.95,
+      "text": "For the first time in her life, she felt a real connection to a human."
+    },
+    {
+      "start": 164.35,
+      "end": 167.57,
+      "text": "So she made the bravest decision she had ever made."
+    },
+    {
+      "start": 167.97,
+      "end": 171.1,
+      "text": "She stepped out of hiding, and showed herself."
+    },
+    {
+      "start": 171.5,
+      "end": 174.25,
+      "text": "Orlon had as many questions as she did."
+    },
+    {
+      "start": 174.65,
+      "end": 177.67,
+      "text": "But surprise soon became trust."
+    },
+    {
+      "start": 178.07,
+      "end": 182.91,
+      "text": "He became her mentor, and she became one of his most devoted followers."
+    },
+    {
+      "start": 183.31,
+      "end": 187.94,
+      "text": "In training, Poppy was the only one brave enough to truly strike him."
+    },
+    {
+      "start": 188.34,
+      "end": 193.65,
+      "text": "She also questioned his orders, with a child's honesty, whenever something seemed wrong."
+    },
+    {
+      "start": 194.05,
+      "end": 197.2,
+      "text": "Orlon did not want blind obedience from her."
+    },
+    {
+      "start": 197.6,
+      "end": 200.98,
+      "text": "He wanted her heart, and he had it completely."
+    },
+    {
+      "start": 201.38,
+      "end": 205.65,
+      "text": "Together, they reached the land where a new nation would rise."
+    },
+    {
+      "start": 206.05,
+      "end": 207.93,
+      "text": "Its name was Demacia."
+    },
+    {
+      "start": 208.33,
+      "end": 213.96,
+      "text": "It was built in a forest of petricite, a pale stone that swallowed magic."
+    },
+    {
+      "start": 214.36,
+      "end": 219.71,
+      "text": "For refugees who had lost everything to magical war, it felt like a shield."
+    },
+    {
+      "start": 220.11,
+      "end": 223.17,
+      "text": "Poppy helped guard the young kingdom as it grew."
+    },
+    {
+      "start": 223.57,
+      "end": 226.59,
+      "text": "Orlon became beloved across Demacia."
+    },
+    {
+      "start": 226.99,
+      "end": 231.38,
+      "text": "People rarely saw him use his hammer in battle, but everyone knew it."
+    },
+    {
+      "start": 231.78,
+      "end": 234.64,
+      "text": "It became a symbol of the kingdom itself."
+    },
+    {
+      "start": 235.04,
+      "end": 238.0,
+      "text": "Some whispered it could level mountains."
+    },
+    {
+      "start": 238.4,
+      "end": 242.9,
+      "text": "But Poppy was a yordle, and yordles do not age like humans."
+    },
+    {
+      "start": 243.3,
+      "end": 244.96,
+      "text": "Orlon grew old."
+    },
+    {
+      "start": 245.36,
+      "end": 247.08,
+      "text": "His strength faded."
+    },
+    {
+      "start": 247.48,
+      "end": 251.88,
+      "text": "And one day, he lay on his deathbed, with Poppy beside him."
+    },
+    {
+      "start": 252.28,
+      "end": 254.63,
+      "text": "That is when he gave her the hammer."
+    },
+    {
+      "start": 255.03,
+      "end": 258.09,
+      "text": "But he did not give it to her as a gift."
+    },
+    {
+      "start": 258.49,
+      "end": 261.25,
+      "text": "He gave it to her as a burden."
+    },
+    {
+      "start": 261.65,
+      "end": 265.32,
+      "text": "Orlon told her a secret he had carried all his life."
+    },
+    {
+      "start": 265.72,
+      "end": 268.91,
+      "text": "The hammer had never truly belonged to him."
+    },
+    {
+      "start": 269.31,
+      "end": 273.35,
+      "text": "It was made for another warrior, the Hero of Demacia."
+    },
+    {
+      "start": 273.75,
+      "end": 276.75,
+      "text": "Only that hero could unlock its full power."
+    },
+    {
+      "start": 277.15,
+      "end": 281.24,
+      "text": "Only that hero could keep Demacia whole in its darkest hour."
+    },
+    {
+      "start": 281.64,
+      "end": 288.48,
+      "text": "With his last breaths, Orlon asked Poppy to find him, and place the hammer in his hands."
+    },
+    {
+      "start": 288.88,
+      "end": 291.25,
+      "text": "Poppy swore that she would."
+    },
+    {
+      "start": 291.65,
+      "end": 294.22,
+      "text": "She has kept that promise ever since."
+    },
+    {
+      "start": 294.62,
+      "end": 298.96,
+      "text": "Here is the tragedy, and the joke, and the heart of her story."
+    },
+    {
+      "start": 299.36,
+      "end": 303.25,
+      "text": "It never crossed Poppy's mind that she could be the hero."
+    },
+    {
+      "start": 303.65,
+      "end": 305.38,
+      "text": "She had strength."
+    },
+    {
+      "start": 305.78,
+      "end": 307.59,
+      "text": "She had courage."
+    },
+    {
+      "start": 307.99,
+      "end": 311.1,
+      "text": "She had loyalty that outlived the man she served."
+    },
+    {
+      "start": 311.5,
+      "end": 313.93,
+      "text": "But she had no ego at all."
+    },
+    {
+      "start": 314.33,
+      "end": 317.61,
+      "text": "In her mind, a hero had to look like a hero."
+    },
+    {
+      "start": 318.01,
+      "end": 320.69,
+      "text": "Tall, shining, and human."
+    },
+    {
+      "start": 321.09,
+      "end": 323.9,
+      "text": "Not small, stubborn, and blue."
+    },
+    {
+      "start": 324.3,
+      "end": 328.46,
+      "text": "So the search began, and it lasted for centuries."
+    },
+    {
+      "start": 328.86,
+      "end": 330.84,
+      "text": "Kings rose and fell."
+    },
+    {
+      "start": 331.24,
+      "end": 332.42,
+      "text": "Borders changed."
+    },
+    {
+      "start": 332.82,
+      "end": 338.62,
+      "text": "Generations of Demacians were born, grew old, and died, while Poppy kept walking."
+    },
+    {
+      "start": 339.02,
+      "end": 344.3,
+      "text": "Whenever she heard of a brave warrior, she went to see him with her own eyes."
+    },
+    {
+      "start": 344.7,
+      "end": 349.24,
+      "text": "Whenever she believed she had found the one, she offered him the hammer."
+    },
+    {
+      "start": 349.64,
+      "end": 353.03,
+      "text": "And again and again, it ended in disaster."
+    },
+    {
+      "start": 353.43,
+      "end": 355.89,
+      "text": "Some could not use its power."
+    },
+    {
+      "start": 356.29,
+      "end": 357.98,
+      "text": "Some died trying."
+    },
+    {
+      "start": 358.38,
+      "end": 364.22,
+      "text": "Each failure left guilt on Poppy's shoulders, and still she refused to stop."
+    },
+    {
+      "start": 364.62,
+      "end": 370.48,
+      "text": "One day, word reached her of crag beasts terrorizing a remote part of Demacia."
+    },
+    {
+      "start": 370.88,
+      "end": 376.63,
+      "text": "These were enormous creatures, with rocky hides that turned aside swords and spears."
+    },
+    {
+      "start": 377.03,
+      "end": 382.53,
+      "text": "Great warriors had gathered to face them, and Poppy hoped one of them might be the hero."
+    },
+    {
+      "start": 382.93,
+      "end": 387.61,
+      "text": "Then a beast attacked, towering over the fortress like a walking mountain."
+    },
+    {
+      "start": 388.01,
+      "end": 392.6,
+      "text": "In the chaos, one shining knight first led the civilians to safety."
+    },
+    {
+      "start": 393.0,
+      "end": 395.64,
+      "text": "Only then did he charge the monster."
+    },
+    {
+      "start": 396.04,
+      "end": 398.84,
+      "text": "His weapon shattered against its hide."
+    },
+    {
+      "start": 399.24,
+      "end": 400.95,
+      "text": "But he did not run."
+    },
+    {
+      "start": 401.35,
+      "end": 405.04,
+      "text": "Poppy saw his courage, and her heart leapt."
+    },
+    {
+      "start": 405.44,
+      "end": 407.01,
+      "text": "This had to be him."
+    },
+    {
+      "start": 407.41,
+      "end": 409.81,
+      "text": "She handed him Orlon's hammer."
+    },
+    {
+      "start": 410.21,
+      "end": 412.66,
+      "text": "He struck with everything he had."
+    },
+    {
+      "start": 413.06,
+      "end": 414.2,
+      "text": "Nothing happened."
+    },
+    {
+      "start": 414.6,
+      "end": 417.75,
+      "text": "The beast crushed him with one sweeping blow."
+    },
+    {
+      "start": 418.15,
+      "end": 420.06,
+      "text": "Another hero, dead."
+    },
+    {
+      "start": 420.46,
+      "end": 423.47,
+      "text": "Another promise, broken by her own hope."
+    },
+    {
+      "start": 423.87,
+      "end": 427.75,
+      "text": "Poppy wanted to grieve, but people were still in danger."
+    },
+    {
+      "start": 428.15,
+      "end": 430.4,
+      "text": "So she picked up the hammer herself."
+    },
+    {
+      "start": 430.8,
+      "end": 435.07,
+      "text": "And the small yordle did what the shining knight could not."
+    },
+    {
+      "start": 435.47,
+      "end": 438.69,
+      "text": "She fought the mountain, and she brought it down."
+    },
+    {
+      "start": 439.09,
+      "end": 442.3,
+      "text": "Afterward, she did not stay for praise."
+    },
+    {
+      "start": 442.7,
+      "end": 445.76,
+      "text": "She simply left, to continue the search."
+    },
+    {
+      "start": 446.16,
+      "end": 450.73,
+      "text": "She saves the village, then walks away, still looking for its savior."
+    },
+    {
+      "start": 451.13,
+      "end": 455.71,
+      "text": "Years later, she followed rumors of a mysterious monster slayer."
+    },
+    {
+      "start": 456.11,
+      "end": 462.73,
+      "text": "Wolves, wyverns, and bandits had fallen before him, and villages spoke his name with gratitude."
+    },
+    {
+      "start": 463.13,
+      "end": 467.7,
+      "text": "Poppy chased his trail for weeks, always one step behind."
+    },
+    {
+      "start": 468.1,
+      "end": 471.1,
+      "text": "Then she saw a festival held in his honor."
+    },
+    {
+      "start": 471.5,
+      "end": 477.65,
+      "text": "A great statue stood covered in the market square, and Poppy climbed a lamppost to see it revealed."
+    },
+    {
+      "start": 478.05,
+      "end": 479.88,
+      "text": "The cloth fell."
+    },
+    {
+      "start": 480.28,
+      "end": 487.37,
+      "text": "The slayer was seven feet tall, covered in heavy armor, with rippling muscles and two knots of fair hair."
+    },
+    {
+      "start": 487.77,
+      "end": 491.62,
+      "text": "In his hands was a massive hammer, just like hers."
+    },
+    {
+      "start": 492.02,
+      "end": 493.87,
+      "text": "Poppy stared in wonder."
+    },
+    {
+      "start": 494.27,
+      "end": 495.81,
+      "text": "He had to be the one."
+    },
+    {
+      "start": 496.21,
+      "end": 501.37,
+      "text": "Then a little girl pointed straight at Poppy, and cried that the slayer was here."
+    },
+    {
+      "start": 501.77,
+      "end": 505.82,
+      "text": "Her father laughed, and said that one was far too small."
+    },
+    {
+      "start": 506.22,
+      "end": 510.15,
+      "text": "Poppy turned around, certain the real slayer stood behind her."
+    },
+    {
+      "start": 510.55,
+      "end": 512.09,
+      "text": "No one was there."
+    },
+    {
+      "start": 512.49,
+      "end": 519.35,
+      "text": "The monster slayer the villages celebrated, the one who had saved their farms and their goats, was Poppy herself."
+    },
+    {
+      "start": 519.75,
+      "end": 523.34,
+      "text": "The statue was simply how humans imagined her deeds."
+    },
+    {
+      "start": 523.74,
+      "end": 527.94,
+      "text": "But Poppy looked at that giant, and she saw a stranger."
+    },
+    {
+      "start": 528.34,
+      "end": 533.11,
+      "text": "She left the festival at once, rushing to the next town, still hunting for herself."
+    },
+    {
+      "start": 533.51,
+      "end": 536.35,
+      "text": "That blindness is not stupidity."
+    },
+    {
+      "start": 536.75,
+      "end": 540.92,
+      "text": "It is humility so deep that it became a chain."
+    },
+    {
+      "start": 541.32,
+      "end": 547.69,
+      "text": "Poppy measures every warrior against Orlon's memory, and she always finds herself too small."
+    },
+    {
+      "start": 548.09,
+      "end": 552.3,
+      "text": "Yet when Demacia truly needs her, she never hesitates."
+    },
+    {
+      "start": 552.7,
+      "end": 559.81,
+      "text": "When the Ruined King Viego unleashed the Black Mist across Runeterra, the dead rose against the living."
+    },
+    {
+      "start": 560.21,
+      "end": 565.06,
+      "text": "Demacia's city came under attack, and Poppy stood at its defense."
+    },
+    {
+      "start": 565.46,
+      "end": 570.3,
+      "text": "Beside her fought Vayne, a hunter who trusted no magical creature."
+    },
+    {
+      "start": 570.7,
+      "end": 573.19,
+      "text": "That day, it did not matter."
+    },
+    {
+      "start": 573.59,
+      "end": 579.02,
+      "text": "Yordle and hunter saved each other's lives, and together they pushed back the undead."
+    },
+    {
+      "start": 579.42,
+      "end": 581.74,
+      "text": "So where is Poppy now?"
+    },
+    {
+      "start": 582.14,
+      "end": 583.17,
+      "text": "Still walking."
+    },
+    {
+      "start": 583.57,
+      "end": 589.16,
+      "text": "Still carrying a hammer that is heavier than it looks, and heavier than any weapon should be."
+    },
+    {
+      "start": 589.56,
+      "end": 595.62,
+      "text": "Still listening for rumors of a hero brave enough, kind enough, and stubborn enough to deserve it."
+    },
+    {
+      "start": 596.02,
+      "end": 599.16,
+      "text": "Demacia has changed since Orlon's dream."
+    },
+    {
+      "start": 599.56,
+      "end": 604.36,
+      "text": "It has grown proud, fearful, and divided, especially over magic."
+    },
+    {
+      "start": 604.76,
+      "end": 611.01,
+      "text": "But somewhere on its roads, its oldest guardian still believes in the promise it was built on."
+    },
+    {
+      "start": 611.41,
+      "end": 614.97,
+      "text": "That anyone who works for the good of all has a place there."
+    },
+    {
+      "start": 615.37,
+      "end": 618.54,
+      "text": "Maybe one day, someone will finally convince her."
+    },
+    {
+      "start": 618.94,
+      "end": 626.27,
+      "text": "Maybe one day, she will look at her own reflection, and understand what everyone she saves already sees."
+    },
+    {
+      "start": 626.67,
+      "end": 631.97,
+      "text": "Until then, the Hero of Demacia will keep searching for the Hero of Demacia."
+    },
+    {
+      "start": 632.37,
+      "end": 639.52,
+      "text": "And if danger comes to your village tonight, pray that a small shadow with a very large hammer is already on the road."
+    }
+  ]
+}

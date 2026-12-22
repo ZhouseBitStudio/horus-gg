@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { ArrowUpDown, Check, ChevronDown } from 'lucide-react';
 
 export interface SortOption<T extends string = string> {
   value: T;
@@ -90,18 +90,14 @@ export function SortDropdown<T extends string = string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={ariaLabel || label || 'Sort by'}
-        className="hidden sm:flex h-9 px-3 rounded-md border items-center gap-2 text-[13px] cursor-pointer transition-colors hover:bg-white/[0.03]"
+        className="hidden sm:flex h-8 px-2.5 rounded-md border items-center gap-1.5 text-xs cursor-pointer transition-colors hover:bg-white/[0.04]"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: open ? 'var(--border-strong)' : 'var(--border-subtle)',
           color: 'var(--text-primary)',
         }}
       >
-        {label && (
-          <span className="font-normal" style={{ color: 'var(--text-secondary)' }}>
-            {label}
-          </span>
-        )}
+        <ArrowUpDown className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-secondary)' }} />
         <span className="font-semibold whitespace-nowrap">{activeOption?.label}</span>
         <ChevronDown
           className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}

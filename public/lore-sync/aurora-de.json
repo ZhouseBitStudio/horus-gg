@@ -1,0 +1,887 @@
+{
+  "champion": "Aurora",
+  "language": "german",
+  "duration": 699.56,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.39,
+      "text": "In einem kleinen Dorf im Schnee der Freljord lachte ein Kind allein an einem leeren Ort."
+    },
+    {
+      "start": 6.79,
+      "end": 10.61,
+      "text": "Doch in ihren Augen war dieser Ort niemals wirklich leer."
+    },
+    {
+      "start": 11.01,
+      "end": 15.27,
+      "text": "Wer stand an ihrer Seite, und warum konnte sonst niemand ihn sehen?"
+    },
+    {
+      "start": 15.67,
+      "end": 21.34,
+      "text": "Dies ist die Geschichte von Aurora und der verborgenen Welt, die sie schon als Kind sah."
+    },
+    {
+      "start": 21.74,
+      "end": 25.74,
+      "text": "Die meisten Menschen in Runeterra kennen nur die materielle Welt."
+    },
+    {
+      "start": 26.14,
+      "end": 29.99,
+      "text": "Es ist die Welt aus Schnee, Stein, Hunger und Krieg."
+    },
+    {
+      "start": 30.39,
+      "end": 35.46,
+      "text": "Aber direkt daneben, nur hinter einem dünnen Schleier, liegt die Geisterwelt."
+    },
+    {
+      "start": 35.86,
+      "end": 37.61,
+      "text": "Sie ist lebendig."
+    },
+    {
+      "start": 38.01,
+      "end": 39.61,
+      "text": "Sie ist wunderschön."
+    },
+    {
+      "start": 40.01,
+      "end": 42.95,
+      "text": "Und im gefrorenen Norden ist sie wild."
+    },
+    {
+      "start": 43.35,
+      "end": 48.94,
+      "text": "Aurora wurde in Aamu geboren, einem abgelegenen Dorf tief in der Freljord."
+    },
+    {
+      "start": 49.34,
+      "end": 53.94,
+      "text": "Ihr Volk sind die Bryni, ein hasenähnlicher Stamm der Vastaya."
+    },
+    {
+      "start": 54.34,
+      "end": 58.79,
+      "text": "Sie sind ruhige Bauern, keine Krieger oder mächtigen Magier."
+    },
+    {
+      "start": 59.19,
+      "end": 66.0,
+      "text": "Über Generationen hinweg, weit weg von anderen Vastaya, wurde ihre alte Magie immer schwächer."
+    },
+    {
+      "start": 66.4,
+      "end": 71.0,
+      "text": "Aber Aurora war von dem Moment an anders, als sie geboren wurde."
+    },
+    {
+      "start": 71.4,
+      "end": 75.9,
+      "text": "Als Kind spielte sie mit kleinen Wesen, die sonst niemand sehen konnte."
+    },
+    {
+      "start": 76.3,
+      "end": 80.27,
+      "text": "Sie erkundete Orte, die für alle anderen leer aussahen."
+    },
+    {
+      "start": 80.67,
+      "end": 84.88,
+      "text": "Sie sprach und lachte mit unsichtbaren Freunden an ihrer Seite."
+    },
+    {
+      "start": 85.28,
+      "end": 88.22,
+      "text": "Sie war glücklich in dieser vermischten Welt."
+    },
+    {
+      "start": 88.62,
+      "end": 90.52,
+      "text": "Aber sie war auch einsam."
+    },
+    {
+      "start": 90.92,
+      "end": 96.95,
+      "text": "Denn wie teilt man den besten Teil seines Lebens, wenn niemand sonst ihn überhaupt sehen kann?"
+    },
+    {
+      "start": 97.35,
+      "end": 99.85,
+      "text": "Ihre eigenen Eltern verstanden sie nicht."
+    },
+    {
+      "start": 100.25,
+      "end": 103.29,
+      "text": "Sie hielten ihre Freunde für eingebildet."
+    },
+    {
+      "start": 103.69,
+      "end": 106.61,
+      "text": "Viele in Aamu dachten wahrscheinlich genauso."
+    },
+    {
+      "start": 107.01,
+      "end": 110.56,
+      "text": "Nur eine Person nahm sie wirklich so an, wie sie war."
+    },
+    {
+      "start": 110.96,
+      "end": 112.9,
+      "text": "Ihre Großtante Havu."
+    },
+    {
+      "start": 113.3,
+      "end": 117.29,
+      "text": "Havu hörte sich ihre Geschichten an und ermutigte ihre Neugier."
+    },
+    {
+      "start": 117.69,
+      "end": 122.19,
+      "text": "Sie zeigte ihr, dass Anderssein nichts war, was man verstecken musste."
+    },
+    {
+      "start": 122.59,
+      "end": 125.9,
+      "text": "So lernte Aurora, ihre eigene Gesellschaft zu genießen."
+    },
+    {
+      "start": 126.3,
+      "end": 129.41,
+      "text": "Und sie lernte, ihren eigenen Augen zu vertrauen."
+    },
+    {
+      "start": 129.81,
+      "end": 133.52,
+      "text": "Dieses Vertrauen veränderte alles, als sie älter wurde."
+    },
+    {
+      "start": 133.92,
+      "end": 136.87,
+      "text": "Denn Aurora verstand endlich die Wahrheit."
+    },
+    {
+      "start": 137.27,
+      "end": 141.2,
+      "text": "Ihre unsichtbaren Freunde waren überhaupt nicht eingebildet."
+    },
+    {
+      "start": 141.6,
+      "end": 143.17,
+      "text": "Sie waren Geister."
+    },
+    {
+      "start": 143.57,
+      "end": 149.22,
+      "text": "Ihre Augen konnten den Schleier zwischen der sterblichen Welt und der Geisterwelt durchdringen."
+    },
+    {
+      "start": 149.62,
+      "end": 155.69,
+      "text": "Was für alle anderen wie eine Welt aussah, waren für sie zwei miteinander verwobene Welten."
+    },
+    {
+      "start": 156.09,
+      "end": 160.47,
+      "text": "Und sie weigerte sich, dieses Wunder in ihrem Kopf eingeschlossen zu lassen."
+    },
+    {
+      "start": 160.87,
+      "end": 163.06,
+      "text": "Aurora begann zu studieren."
+    },
+    {
+      "start": 163.46,
+      "end": 167.77,
+      "text": "Sie beobachtete die Geister von Aamu und schrieb auf, was sie sah."
+    },
+    {
+      "start": 168.17,
+      "end": 173.71,
+      "text": "Sie hoffte, dass andere Menschen eines Tages die Welt so verstehen könnten, wie sie sie sah."
+    },
+    {
+      "start": 174.11,
+      "end": 177.05,
+      "text": "Niemand hatte ihr Magie beigebracht."
+    },
+    {
+      "start": 177.45,
+      "end": 180.63,
+      "text": "Die Bryni hatten keine Schule, die auf sie wartete."
+    },
+    {
+      "start": 181.03,
+      "end": 187.19,
+      "text": "Also brachte sie es sich selbst bei, durch Jahre voller Versuche, Fehler und sturer Geduld."
+    },
+    {
+      "start": 187.59,
+      "end": 190.64,
+      "text": "Sie baute ihr eigenes Zauberbuch, Stück für Stück."
+    },
+    {
+      "start": 191.04,
+      "end": 193.59,
+      "text": "Aber dann begann sich etwas zu verändern."
+    },
+    {
+      "start": 193.99,
+      "end": 197.0,
+      "text": "Immer mehr Geister tauchten rund um Aamu auf."
+    },
+    {
+      "start": 197.4,
+      "end": 200.33,
+      "text": "Und einige von ihnen fühlten sich falsch an."
+    },
+    {
+      "start": 200.73,
+      "end": 202.25,
+      "text": "Sie waren verloren."
+    },
+    {
+      "start": 202.65,
+      "end": 204.16,
+      "text": "Sie waren wild."
+    },
+    {
+      "start": 204.56,
+      "end": 210.91,
+      "text": "Sie waren vom Weg abgekommen, weil sterbliche Angelegenheiten das Gleichgewicht zwischen den Welten gestört hatten."
+    },
+    {
+      "start": 211.31,
+      "end": 215.78,
+      "text": "Stell dir vor, du wirst von zu Hause weggerissen, ohne einen Weg zurück."
+    },
+    {
+      "start": 216.18,
+      "end": 220.79,
+      "text": "Aurora konnte diesen Schmerz sehen, wenn sonst niemand ihn sehen konnte."
+    },
+    {
+      "start": 221.19,
+      "end": 223.74,
+      "text": "Also stellte sie eine einfache Frage."
+    },
+    {
+      "start": 224.14,
+      "end": 226.64,
+      "text": "Konnte sie ihnen helfen, nach Hause zu gehen?"
+    },
+    {
+      "start": 227.04,
+      "end": 228.51,
+      "text": "Sie forschte nach."
+    },
+    {
+      "start": 228.91,
+      "end": 230.18,
+      "text": "Sie hörte zu."
+    },
+    {
+      "start": 230.58,
+      "end": 234.63,
+      "text": "Sie suchte nach der Wurzel des Schmerzes jedes Geistes."
+    },
+    {
+      "start": 235.03,
+      "end": 238.51,
+      "text": "Und wenn sie sie fand, geschah etwas Wunderschönes."
+    },
+    {
+      "start": 238.91,
+      "end": 241.05,
+      "text": "Der Geist konnte zurückkehren."
+    },
+    {
+      "start": 241.45,
+      "end": 242.69,
+      "text": "Nicht mit Gewalt."
+    },
+    {
+      "start": 243.09,
+      "end": 245.26,
+      "text": "Nicht, indem sie ihn zerstörte."
+    },
+    {
+      "start": 245.66,
+      "end": 247.45,
+      "text": "Indem sie ihn verstand."
+    },
+    {
+      "start": 247.85,
+      "end": 249.94,
+      "text": "Das wurde Auroras Bestimmung."
+    },
+    {
+      "start": 250.34,
+      "end": 252.95,
+      "text": "Sie war keine Jägerin von Geistern."
+    },
+    {
+      "start": 253.35,
+      "end": 255.3,
+      "text": "Sie war ihre Heilerin."
+    },
+    {
+      "start": 255.7,
+      "end": 257.62,
+      "text": "Doch Aamu war klein."
+    },
+    {
+      "start": 258.02,
+      "end": 260.63,
+      "text": "Und die Fragen wurden größer als ihr Dorf."
+    },
+    {
+      "start": 261.03,
+      "end": 265.62,
+      "text": "Aurora wusste, dass echte Forschung bedeutete, ihr Zuhause zu verlassen."
+    },
+    {
+      "start": 266.02,
+      "end": 269.33,
+      "text": "Der Gedanke an Veränderung machte sie nervös."
+    },
+    {
+      "start": 269.73,
+      "end": 274.58,
+      "text": "Menschenmengen, laute Geräusche und lange Gespräche konnten sie überwältigen."
+    },
+    {
+      "start": 274.98,
+      "end": 278.1,
+      "text": "Aber die Geisterwelt gab ihr eine ruhige Zuflucht."
+    },
+    {
+      "start": 278.5,
+      "end": 281.77,
+      "text": "Und ihre Neugier war stärker als ihre Angst."
+    },
+    {
+      "start": 282.17,
+      "end": 287.9,
+      "text": "Also ließ sie Aamu hinter sich und ging in die gefrorene unbekannte Welt hinaus."
+    },
+    {
+      "start": 288.3,
+      "end": 292.2,
+      "text": "Dann kam die Begegnung, die ihre Reise für immer veränderte."
+    },
+    {
+      "start": 292.6,
+      "end": 299.99,
+      "text": "Auf ihren Reisen traf Aurora einen verlorenen Geist in der Gestalt eines monströsen, verdrehten Elchs."
+    },
+    {
+      "start": 300.39,
+      "end": 301.72,
+      "text": "Er war wild."
+    },
+    {
+      "start": 302.12,
+      "end": 303.54,
+      "text": "Er hatte Angst."
+    },
+    {
+      "start": 303.94,
+      "end": 306.6,
+      "text": "Er schlug mit blutbeflecktem Geweih um sich."
+    },
+    {
+      "start": 307.0,
+      "end": 309.69,
+      "text": "Jeder andere wäre vielleicht weggerannt."
+    },
+    {
+      "start": 310.09,
+      "end": 311.21,
+      "text": "Aurora blieb."
+    },
+    {
+      "start": 311.61,
+      "end": 314.81,
+      "text": "Langsam und geduldig beruhigte sie ihn."
+    },
+    {
+      "start": 315.21,
+      "end": 316.98,
+      "text": "Sie gewann sein Vertrauen."
+    },
+    {
+      "start": 317.38,
+      "end": 321.68,
+      "text": "Aber als sie versuchte, ihm so zu helfen wie den anderen, scheiterte sie."
+    },
+    {
+      "start": 322.08,
+      "end": 322.6,
+      "text": "Wieder."
+    },
+    {
+      "start": 323.0,
+      "end": 323.99,
+      "text": "Und wieder."
+    },
+    {
+      "start": 324.39,
+      "end": 328.98,
+      "text": "Der Schmerz dieses Geistes war tiefer als alles, was sie je gesehen hatte."
+    },
+    {
+      "start": 329.38,
+      "end": 333.5,
+      "text": "Also was tut man, wenn die eigene Gabe nicht genug ist?"
+    },
+    {
+      "start": 333.9,
+      "end": 336.07,
+      "text": "Aurora ließ ihn nicht im Stich."
+    },
+    {
+      "start": 336.47,
+      "end": 339.85,
+      "text": "Sie überzeugte den leidenden Elch, mit ihr zu reisen."
+    },
+    {
+      "start": 340.25,
+      "end": 344.64,
+      "text": "Sie nutzte ihre Kraft, um ihn sicher in der Geisterwelt zu verstecken."
+    },
+    {
+      "start": 345.04,
+      "end": 349.2,
+      "text": "Und sie versprach sich selbst, dass sie sein Geheimnis lösen würde."
+    },
+    {
+      "start": 349.6,
+      "end": 353.0,
+      "text": "Von diesem Moment an war das nicht mehr nur Forschung."
+    },
+    {
+      "start": 353.4,
+      "end": 355.09,
+      "text": "Es war eine Rettung."
+    },
+    {
+      "start": 355.49,
+      "end": 358.58,
+      "text": "Aurora suchte in der ganzen Freljord nach Hilfe."
+    },
+    {
+      "start": 358.98,
+      "end": 363.51,
+      "text": "Sie fand Geisterwanderer, Menschen, die Geister durch sich wirken lassen."
+    },
+    {
+      "start": 363.91,
+      "end": 365.69,
+      "text": "Sie mussten es doch wissen."
+    },
+    {
+      "start": 366.09,
+      "end": 367.63,
+      "text": "Sie wussten es nicht."
+    },
+    {
+      "start": 368.03,
+      "end": 370.52,
+      "text": "Aber sie wiesen sie auf einen Namen hin."
+    },
+    {
+      "start": 370.92,
+      "end": 371.42,
+      "text": "Udyr."
+    },
+    {
+      "start": 371.82,
+      "end": 374.91,
+      "text": "Der mächtigste Geisterwanderer in der Tundra."
+    },
+    {
+      "start": 375.31,
+      "end": 380.16,
+      "text": "Wenn irgendjemand mit ihrem Freund sprechen konnte, dann musste er es sein."
+    },
+    {
+      "start": 380.56,
+      "end": 383.0,
+      "text": "Udyr brauchte nur einen Blick."
+    },
+    {
+      "start": 383.4,
+      "end": 387.78,
+      "text": "Er erkannte die gewaltige Macht im Inneren des Elchs sofort."
+    },
+    {
+      "start": 388.18,
+      "end": 392.05,
+      "text": "Aber selbst Udyr konnte nicht mit ihm in Verbindung treten."
+    },
+    {
+      "start": 392.45,
+      "end": 394.6,
+      "text": "Der Geist war zu verloren."
+    },
+    {
+      "start": 395.0,
+      "end": 396.72,
+      "text": "Zu weit weg von sich selbst."
+    },
+    {
+      "start": 397.12,
+      "end": 399.99,
+      "text": "Udyr gab Aurora eine neue Richtung."
+    },
+    {
+      "start": 400.39,
+      "end": 402.35,
+      "text": "Hör auf, Sterbliche zu fragen."
+    },
+    {
+      "start": 402.75,
+      "end": 406.05,
+      "text": "Frag die uralten legendären Wesen selbst."
+    },
+    {
+      "start": 406.45,
+      "end": 409.27,
+      "text": "Also wählte Aurora den Großen Widder."
+    },
+    {
+      "start": 409.67,
+      "end": 412.68,
+      "text": "Ornn, den uralten Meister der Schmiede."
+    },
+    {
+      "start": 413.08,
+      "end": 415.86,
+      "text": "Aber Ornn zu finden war nicht einfach."
+    },
+    {
+      "start": 416.26,
+      "end": 419.33,
+      "text": "Aurora reiste weit durch Eis und Schnee."
+    },
+    {
+      "start": 419.73,
+      "end": 424.13,
+      "text": "Sie studierte die Artefakte seiner alten Anhänger, der Hearthblood."
+    },
+    {
+      "start": 424.53,
+      "end": 427.81,
+      "text": "Stück für Stück führte ihre Forschung sie nach Hearth-Home."
+    },
+    {
+      "start": 428.21,
+      "end": 430.03,
+      "text": "Und was fand sie dort?"
+    },
+    {
+      "start": 430.43,
+      "end": 431.13,
+      "text": "Ruinen."
+    },
+    {
+      "start": 431.53,
+      "end": 432.03,
+      "text": "Trümmer."
+    },
+    {
+      "start": 432.43,
+      "end": 435.6,
+      "text": "Eine große Siedlung, zerstört und leer."
+    },
+    {
+      "start": 436.0,
+      "end": 438.61,
+      "text": "Die meisten Menschen wären umgekehrt."
+    },
+    {
+      "start": 439.01,
+      "end": 441.05,
+      "text": "Aurora sah genauer hin."
+    },
+    {
+      "start": 441.45,
+      "end": 445.22,
+      "text": "Sie wusste, dass dieser Ort nicht so war, wie er aussah."
+    },
+    {
+      "start": 445.62,
+      "end": 449.95,
+      "text": "Also öffnete sie eine Tür zwischen den Welten und trat hindurch."
+    },
+    {
+      "start": 450.35,
+      "end": 453.4,
+      "text": "Auf der anderen Seite waren die Ruinen verschwunden."
+    },
+    {
+      "start": 453.8,
+      "end": 459.6,
+      "text": "Stattdessen stand sie in der großen Halle von Ornns Schmiede, lebendig durch loderndes Feuer."
+    },
+    {
+      "start": 460.0,
+      "end": 464.33,
+      "text": "Sie hatte das versteckte Zuhause eines legendären Wesens gefunden."
+    },
+    {
+      "start": 464.73,
+      "end": 468.01,
+      "text": "Jetzt musste sie ihn davon überzeugen, ihr zu helfen."
+    },
+    {
+      "start": 468.41,
+      "end": 471.38,
+      "text": "Und Ornn mag bekanntlich keine Besucher."
+    },
+    {
+      "start": 471.78,
+      "end": 474.27,
+      "text": "Zuerst war er nicht empfänglich."
+    },
+    {
+      "start": 474.67,
+      "end": 477.59,
+      "text": "Er wollte Ruhe und in Ruhe gelassen werden."
+    },
+    {
+      "start": 477.99,
+      "end": 482.51,
+      "text": "Aber Aurora drängte sich nicht mit Lärm und Forderungen hinein."
+    },
+    {
+      "start": 482.91,
+      "end": 483.7,
+      "text": "Sie blieb."
+    },
+    {
+      "start": 484.1,
+      "end": 485.29,
+      "text": "Sie half."
+    },
+    {
+      "start": 485.69,
+      "end": 490.44,
+      "text": "Sie räumte still seine vernachlässigten Hallen auf und ordnete sie neu."
+    },
+    {
+      "start": 490.84,
+      "end": 493.79,
+      "text": "Und langsam bemerkte Ornn etwas."
+    },
+    {
+      "start": 494.19,
+      "end": 499.5,
+      "text": "Diese seltsame kleine Hexe schätzte Einsamkeit und Ruhe, genau wie er."
+    },
+    {
+      "start": 499.9,
+      "end": 504.37,
+      "text": "Vertrauen wuchs zwischen zwei Menschen, die beide die Stille vorziehen."
+    },
+    {
+      "start": 504.77,
+      "end": 507.7,
+      "text": "Und dann sagte Ornn ihr endlich die Wahrheit."
+    },
+    {
+      "start": 508.1,
+      "end": 510.63,
+      "text": "Ihr Elchfreund hatte einen Namen."
+    },
+    {
+      "start": 511.03,
+      "end": 511.92,
+      "text": "Haestryr."
+    },
+    {
+      "start": 512.32,
+      "end": 515.61,
+      "text": "Vor langer Zeit nannte man ihn allgemein Hestrelk."
+    },
+    {
+      "start": 516.01,
+      "end": 518.43,
+      "text": "Und er war nicht nur ein Geist."
+    },
+    {
+      "start": 518.83,
+      "end": 521.1,
+      "text": "Er war einer von Ornns Geschwistern."
+    },
+    {
+      "start": 521.5,
+      "end": 525.66,
+      "text": "Ein mächtiges legendäres Wesen der alten Freljord."
+    },
+    {
+      "start": 526.06,
+      "end": 532.44,
+      "text": "Aber die Verehrung der uralten legendären Wesen war im Lauf der Zeitalter verblasst."
+    },
+    {
+      "start": 532.84,
+      "end": 538.62,
+      "text": "Und als die Menschen sie vergaßen, verloren viele dieser legendären Wesen ihre Identität."
+    },
+    {
+      "start": 539.02,
+      "end": 543.38,
+      "text": "Sie wurden zu verzerrten Schatten dessen, was sie einst gewesen waren."
+    },
+    {
+      "start": 543.78,
+      "end": 545.73,
+      "text": "Das war Haestryrs Wunde."
+    },
+    {
+      "start": 546.13,
+      "end": 549.2,
+      "text": "Er hatte nicht einfach den Weg nach Hause verloren."
+    },
+    {
+      "start": 549.6,
+      "end": 551.61,
+      "text": "Er hatte sich selbst verloren."
+    },
+    {
+      "start": 552.01,
+      "end": 558.55,
+      "text": "Ein legendäres Wesen, von der Welt vergessen, unfähig, sich an seinen eigenen Namen zu erinnern."
+    },
+    {
+      "start": 558.95,
+      "end": 562.01,
+      "text": "Aurora hatte versprochen, einem Freund zu helfen."
+    },
+    {
+      "start": 562.41,
+      "end": 567.74,
+      "text": "Jetzt verstand sie, dass sie versuchte, ein vergessenes legendäres Wesen zu retten."
+    },
+    {
+      "start": 568.14,
+      "end": 572.65,
+      "text": "Ornn konnte ihr Antworten geben, aber er konnte ihr keine Heilung geben."
+    },
+    {
+      "start": 573.05,
+      "end": 576.28,
+      "text": "Stattdessen erzählte er ihr von seinen anderen Geschwistern."
+    },
+    {
+      "start": 576.68,
+      "end": 585.76,
+      "text": "Er sprach von Ysjarn, dem Kryophönix, der das Land führt und beschützt und in einem ewigen Kreislauf stirbt und wiedergeboren wird."
+    },
+    {
+      "start": 586.16,
+      "end": 599.22,
+      "text": "Und obwohl es ihm wehtat, sprach er von Valhir, seinem Bruder, dessen unerbittlicher Sturm über die Freljord tobt, verzweifelt darauf aus, die Blutlust der Vorrijaard mit dem Regen des Krieges zu stillen."
+    },
+    {
+      "start": 599.62,
+      "end": 603.84,
+      "text": "Zwei legendäre Wesen, und beide gefährlich, sich ihnen zu nähern."
+    },
+    {
+      "start": 604.24,
+      "end": 608.5,
+      "text": "Bevor Aurora ging, tat Ornn etwas fast Unerhörtes."
+    },
+    {
+      "start": 608.9,
+      "end": 612.81,
+      "text": "Er schmiedete mit seinen eigenen Händen einen Zauberstab für sie."
+    },
+    {
+      "start": 613.21,
+      "end": 619.11,
+      "text": "Ein Geschenk der Freundschaft, von einem legendären Wesen, das selten jemandem etwas gibt."
+    },
+    {
+      "start": 619.51,
+      "end": 624.05,
+      "text": "Damit wurde ihre Kraft, Türen zwischen den Welten zu öffnen, stärker."
+    },
+    {
+      "start": 624.45,
+      "end": 628.36,
+      "text": "Sie war als unerwünschter Besuch in Hearth-Home angekommen."
+    },
+    {
+      "start": 628.76,
+      "end": 630.87,
+      "text": "Sie ging als Ornns Freundin."
+    },
+    {
+      "start": 631.27,
+      "end": 639.93,
+      "text": "Und sie kehrt immer noch zurück, um ihn zu besuchen, denn manche Freundschaften entstehen nicht durch große Reden, sondern durch gemeinsame Stille."
+    },
+    {
+      "start": 640.33,
+      "end": 643.02,
+      "text": "Jetzt bereist Aurora wieder die Freljord."
+    },
+    {
+      "start": 643.42,
+      "end": 649.07,
+      "text": "Sie bewegt sich durch Schnee in der materiellen Welt und durch Wunder in der Geisterwelt."
+    },
+    {
+      "start": 649.47,
+      "end": 653.46,
+      "text": "Sie hilft verlorenen Geistern, ihren Weg nach Hause zu finden."
+    },
+    {
+      "start": 653.86,
+      "end": 656.13,
+      "text": "Sie schreibt auf, was sie lernt."
+    },
+    {
+      "start": 656.53,
+      "end": 665.7,
+      "text": "Und sie sucht nach Ysjarn und Valhir, weil sie glaubt, dass die uralten legendären Wesen den Schlüssel zu Haestryrs Heilung besitzen."
+    },
+    {
+      "start": 666.1,
+      "end": 668.72,
+      "text": "Sie weiß noch nicht, ob sie ihn retten kann."
+    },
+    {
+      "start": 669.12,
+      "end": 676.03,
+      "text": "Sie weiß nicht, was der Meister des Sturms zu einer kleinen Hasenhexe sagen wird, die sich weigert aufzugeben."
+    },
+    {
+      "start": 676.43,
+      "end": 678.82,
+      "text": "Aber das hat sie noch nie aufgehalten."
+    },
+    {
+      "start": 679.22,
+      "end": 684.87,
+      "text": "Aurora begann als einsames Kind, das mit Freunden sprach, die niemand sehen konnte."
+    },
+    {
+      "start": 685.27,
+      "end": 691.43,
+      "text": "Jetzt geht sie zwischen zwei Welten und trägt die Hoffnung eines vergessenen legendären Wesens."
+    },
+    {
+      "start": 691.83,
+      "end": 699.56,
+      "text": "Und irgendwo in der Geisterwelt neben ihr wartet ein verdrehter Elch immer noch darauf, sich zu erinnern, wer er war."
+    }
+  ]
+}

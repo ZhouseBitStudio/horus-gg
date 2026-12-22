@@ -1,0 +1,452 @@
+{
+  "champion": "Viktor",
+  "language": "english",
+  "duration": 607.79,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.37,
+      "text": "Deep beneath Zaun, a sick boy breathed poisoned air and dreamed of fixing what was broken."
+    },
+    {
+      "start": 6.77,
+      "end": 11.16,
+      "text": "His body was failing, but his mind never stopped building."
+    },
+    {
+      "start": 11.56,
+      "end": 15.6,
+      "text": "Could science heal a person the way it healed a machine?"
+    },
+    {
+      "start": 16.0,
+      "end": 22.9,
+      "text": "Viktor was born to a poor family in the fissures beneath Zaun, where the air itself was poison."
+    },
+    {
+      "start": 23.3,
+      "end": 26.17,
+      "text": "It damaged his body year after year."
+    },
+    {
+      "start": 26.57,
+      "end": 33.37,
+      "text": "He walked with a limp, leaned on a cane, and carried a rare illness that was quietly shortening his life."
+    },
+    {
+      "start": 33.77,
+      "end": 39.64,
+      "text": "While other children ran and played, Viktor built small machines and clever devices."
+    },
+    {
+      "start": 40.04,
+      "end": 46.59,
+      "text": "One day, he followed his toy boat through the dirty waters of the Sump and found a hidden cave."
+    },
+    {
+      "start": 46.99,
+      "end": 52.7,
+      "text": "Inside was a secret laboratory, and inside it, a disgraced doctor named Singed."
+    },
+    {
+      "start": 53.1,
+      "end": 59.22,
+      "text": "Singed was keeping a creature named Rio alive, and Viktor helped him, until he saw the truth."
+    },
+    {
+      "start": 59.62,
+      "end": 65.44,
+      "text": "Rio was covered in tubes and implants, alive but trapped in constant pain."
+    },
+    {
+      "start": 65.84,
+      "end": 75.96,
+      "text": "The boy ran from that cave in tears, carrying a lesson for years: progress needs boundaries, and saving a life is not the same as torturing it."
+    },
+    {
+      "start": 76.36,
+      "end": 82.32,
+      "text": "Years later, his brilliance caught the eye of Professor Heimerdinger, a legend of Piltover."
+    },
+    {
+      "start": 82.72,
+      "end": 87.33,
+      "text": "Heimerdinger brought him to the Academy and later made him his assistant."
+    },
+    {
+      "start": 87.73,
+      "end": 97.34,
+      "text": "For the first time he had books, tools, and a real chance, though Piltover's students still saw only a poor Zaunite with no famous name."
+    },
+    {
+      "start": 97.74,
+      "end": 100.48,
+      "text": "His chance arrived as a disaster."
+    },
+    {
+      "start": 100.88,
+      "end": 108.77,
+      "text": "An explosion tore through the workshop of young inventor Jayce Talis, who had been experimenting with magic through science."
+    },
+    {
+      "start": 109.17,
+      "end": 119.37,
+      "text": "Sent to clear the danger, Viktor instead found Jayce's notes and one wild idea: what if magic could be controlled and given to ordinary people?"
+    },
+    {
+      "start": 119.77,
+      "end": 125.27,
+      "text": "At the trial, everyone else heard a criminal; Viktor heard a man who wanted to help the world."
+    },
+    {
+      "start": 125.67,
+      "end": 132.92,
+      "text": "So he saved the notes from destruction and went to find Jayce, arriving just as Jayce was about to take his own life."
+    },
+    {
+      "start": 133.32,
+      "end": 140.14,
+      "text": "Viktor stopped him with a simple promise: your work can make the world better, so let me help you finish it."
+    },
+    {
+      "start": 140.54,
+      "end": 149.63,
+      "text": "That night, the two outsiders stabilized the hextech crystals, broke into the Academy for Jayce's equipment, and proved the experiment worked."
+    },
+    {
+      "start": 150.03,
+      "end": 152.1,
+      "text": "Hextech was real."
+    },
+    {
+      "start": 152.5,
+      "end": 158.43,
+      "text": "They built wonders, above all the Hexgate, which moved ships across the world in moments."
+    },
+    {
+      "start": 158.83,
+      "end": 164.83,
+      "text": "Jayce became the famous Man of Progress, while Viktor stayed in the lab as his body weakened."
+    },
+    {
+      "start": 165.23,
+      "end": 167.87,
+      "text": "But their partnership began to crack."
+    },
+    {
+      "start": 168.27,
+      "end": 176.69,
+      "text": "On Progress Day, they wanted to show tools for workers: gauntlets for heavy labor and a mechanical claw for precise work."
+    },
+    {
+      "start": 177.09,
+      "end": 179.65,
+      "text": "Viktor wanted people to use them now."
+    },
+    {
+      "start": 180.05,
+      "end": 188.32,
+      "text": "Heimerdinger told them to wait ten years for safety, and Jayce, after promising Viktor otherwise, backed down at the last moment."
+    },
+    {
+      "start": 188.72,
+      "end": 196.48,
+      "text": "That same night a thief stole a hextech gemstone, fear spread through Piltover, and the Council gave Jayce a seat among them."
+    },
+    {
+      "start": 196.88,
+      "end": 204.14,
+      "text": "Jayce was pulled into politics, and Viktor was left with the lab and a diagnosis he feared: he was dying."
+    },
+    {
+      "start": 204.54,
+      "end": 206.8,
+      "text": "Viktor refused to accept it."
+    },
+    {
+      "start": 207.2,
+      "end": 214.7,
+      "text": "A vision in the Hexgate runes gave him an idea: what if hextech could learn and adapt like a living thing?"
+    },
+    {
+      "start": 215.1,
+      "end": 221.72,
+      "text": "So he built the hexcore, an adaptive matrix of runes meant to evolve toward any purpose."
+    },
+    {
+      "start": 222.12,
+      "end": 224.21,
+      "text": "For weeks it did nothing."
+    },
+    {
+      "start": 224.61,
+      "end": 230.47,
+      "text": "Then Viktor collapsed beside it, coughing blood, and his blood touched the device."
+    },
+    {
+      "start": 230.87,
+      "end": 235.18,
+      "text": "The hexcore woke up and began reacting to living matter."
+    },
+    {
+      "start": 235.58,
+      "end": 241.38,
+      "text": "Viktor believed it could cure him, maybe cure anyone, but every test on plants failed."
+    },
+    {
+      "start": 241.78,
+      "end": 245.1,
+      "text": "When Heimerdinger saw it, he demanded its destruction."
+    },
+    {
+      "start": 245.5,
+      "end": 250.71,
+      "text": "Running out of time, he returned to Singed, who never feared forbidden science."
+    },
+    {
+      "start": 251.11,
+      "end": 262.47,
+      "text": "Singed gave him shimmer, a substance that would force his body to accept the hexcore's changes, with a warning that self-experimentation could cost him his friends and his name."
+    },
+    {
+      "start": 262.87,
+      "end": 271.96,
+      "text": "Viktor still believed Jayce would understand, until he heard how Jayce now spoke about Zaun and saw plans to turn hextech into weapons."
+    },
+    {
+      "start": 272.36,
+      "end": 277.69,
+      "text": "His partner had changed, so Viktor kept the secret and experimented alone."
+    },
+    {
+      "start": 278.09,
+      "end": 279.36,
+      "text": "It worked."
+    },
+    {
+      "start": 279.76,
+      "end": 286.98,
+      "text": "His ruined leg became woven metal and living steel, and for the first time in his life, Viktor could run."
+    },
+    {
+      "start": 287.38,
+      "end": 291.13,
+      "text": "Of course he pushed further, even though he had no shimmer left."
+    },
+    {
+      "start": 291.53,
+      "end": 294.04,
+      "text": "This time he lost control."
+    },
+    {
+      "start": 294.44,
+      "end": 299.8,
+      "text": "His assistant Sky pulled him back from the hexcore, and it cost her everything."
+    },
+    {
+      "start": 300.2,
+      "end": 308.15,
+      "text": "When Viktor woke, Sky was ash, and only her notebook remained, filled with how much he had inspired her to become a scientist."
+    },
+    {
+      "start": 308.55,
+      "end": 312.29,
+      "text": "Viktor tried to destroy the hexcore and could not."
+    },
+    {
+      "start": 312.69,
+      "end": 316.94,
+      "text": "It had a will of its own now, and it weakened him when he resisted."
+    },
+    {
+      "start": 317.34,
+      "end": 325.16,
+      "text": "He scattered Sky's ashes and nearly ended his own life, until Jayce stopped him as Viktor once stopped Jayce."
+    },
+    {
+      "start": 325.56,
+      "end": 330.25,
+      "text": "Viktor made him swear an oath: promise me you will destroy the hexcore."
+    },
+    {
+      "start": 330.65,
+      "end": 333.61,
+      "text": "Then came the night that broke two cities."
+    },
+    {
+      "start": 334.01,
+      "end": 341.71,
+      "text": "The Council had just voted for peace with Zaun, with Viktor beside Jayce, when a rocket slammed into the chamber."
+    },
+    {
+      "start": 342.11,
+      "end": 345.13,
+      "text": "Viktor should have died in that blast."
+    },
+    {
+      "start": 345.53,
+      "end": 353.9,
+      "text": "Jayce refused to let him, and in desperation used the very thing he had sworn to destroy, fusing Viktor with the hexcore."
+    },
+    {
+      "start": 354.3,
+      "end": 358.54,
+      "text": "Viktor lived, but when he woke he was cold, not grateful."
+    },
+    {
+      "start": 358.94,
+      "end": 363.53,
+      "text": "His body was part machine, and his friend had broken his promise."
+    },
+    {
+      "start": 363.93,
+      "end": 370.64,
+      "text": "He ended their partnership, took his crutch and Sky's notebook, and walked down into Zaun alone."
+    },
+    {
+      "start": 371.04,
+      "end": 375.65,
+      "text": "He followed Sky's voice into the undercity's darkest corners."
+    },
+    {
+      "start": 376.05,
+      "end": 385.43,
+      "text": "There, shimmer addicts tried to rob him, but he placed his hand on a man's forehead and healed him: the addiction, the tumors, even his eyesight."
+    },
+    {
+      "start": 385.83,
+      "end": 392.34,
+      "text": "The broken people of Zaun knelt before him, not as a scientist, but as a savior."
+    },
+    {
+      "start": 392.74,
+      "end": 396.66,
+      "text": "He built a peaceful commune and healed everyone who came."
+    },
+    {
+      "start": 397.06,
+      "end": 399.66,
+      "text": "But there was a hidden price."
+    },
+    {
+      "start": 400.06,
+      "end": 409.18,
+      "text": "His followers became calm, too calm; their pain was gone, but so was much of their emotion, and they were becoming part of him."
+    },
+    {
+      "start": 409.58,
+      "end": 424.35,
+      "text": "Even a paralyzed councilor came for a cure; Viktor healed him and sent him to the Hexgate, where through his eyes he saw Jayce returned from somewhere terrible, warning that hextech was a curse, before Jayce killed the man with his hammer."
+    },
+    {
+      "start": 424.75,
+      "end": 433.12,
+      "text": "Soon after, Jinx and Vi brought their father Vander, transformed into the beast Warwick, begging Viktor to restore his mind."
+    },
+    {
+      "start": 433.52,
+      "end": 442.23,
+      "text": "Viktor entered his memories, saw a good man trapped inside a monster, and tried to save him, but his power was fading with every miracle."
+    },
+    {
+      "start": 442.63,
+      "end": 450.21,
+      "text": "Singed offered him Warwick's blood to complete his evolution, but Viktor refused to sacrifice Vander for his own survival."
+    },
+    {
+      "start": 450.61,
+      "end": 455.98,
+      "text": "That night, Jayce came to the commune and blasted a hole through Viktor's chest."
+    },
+    {
+      "start": 456.38,
+      "end": 468.04,
+      "text": "His followers screamed as one and fell lifeless, Noxian soldiers burned the commune, and as Viktor lay dying, watching through their eyes, he reached a terrible conclusion."
+    },
+    {
+      "start": 468.44,
+      "end": 471.55,
+      "text": "His healing had not failed; humanity had."
+    },
+    {
+      "start": 471.95,
+      "end": 479.72,
+      "text": "Rage, fear, hatred, even love: emotion itself was the disease, and removing it would end suffering forever."
+    },
+    {
+      "start": 480.12,
+      "end": 494.03,
+      "text": "Singed kept his broken body alive in a cocoon, and the Noxian general Ambessa made him a deal: she would take him to the Anomaly beneath the Hexgate, and he would give her an army of evolved soldiers."
+    },
+    {
+      "start": 494.43,
+      "end": 500.68,
+      "text": "Viktor agreed, accepted the transfusion of Warwick's blood, and the last of the man disappeared."
+    },
+    {
+      "start": 501.08,
+      "end": 513.33,
+      "text": "What rose was the Herald of the Arcane: tall, skeletal, metal woven like flesh, his followers reduced to puppets with no fear, love, or doubt, only his will."
+    },
+    {
+      "start": 513.73,
+      "end": 523.84,
+      "text": "He seized the Anomaly, defeated Jayce, rose to the top of the tower, and unleashed a storm that pulled people one by one into his hivemind."
+    },
+    {
+      "start": 524.24,
+      "end": 531.1,
+      "text": "Soon there would be no war, no pain, and no choice, only forced peace. He had won."
+    },
+    {
+      "start": 531.5,
+      "end": 542.2,
+      "text": "Then Ekko overloaded his time device and threw it at Viktor, shattering time and cracking the mask, and Jayce finally reached the friend buried inside the machine."
+    },
+    {
+      "start": 542.6,
+      "end": 548.03,
+      "text": "Jayce showed him the future his victory would create: a dead, silent wasteland."
+    },
+    {
+      "start": 548.43,
+      "end": 560.78,
+      "text": "There Viktor heard his own older self, full of regret, the same mysterious mage who had saved young Jayce in a snowstorm long ago and had spent lifetimes trying to undo his own triumph."
+    },
+    {
+      "start": 561.18,
+      "end": 568.93,
+      "text": "At last Viktor understood that perfection was a prison, and a world without emotion was a world without life."
+    },
+    {
+      "start": 569.33,
+      "end": 577.06,
+      "text": "So he reversed the Glorious Evolution, Jayce stayed beside him, and together they were pulled into the rune and gone."
+    },
+    {
+      "start": 577.46,
+      "end": 584.28,
+      "text": "Piltover presumed him dead, his records were mostly lost, and he became a question with no answer."
+    },
+    {
+      "start": 584.68,
+      "end": 586.68,
+      "text": "Where does he stand now?"
+    },
+    {
+      "start": 587.08,
+      "end": 593.02,
+      "text": "Unknown, vanished, perhaps destroyed with the hexcore, perhaps somewhere beyond time itself."
+    },
+    {
+      "start": 593.42,
+      "end": 600.13,
+      "text": "But one truth remains: Viktor never wanted power, only a world where nobody suffered as he had."
+    },
+    {
+      "start": 600.53,
+      "end": 607.79,
+      "text": "His tragedy is that he almost erased humanity to save it, and the most human thing he ever did was let it go."
+    }
+  ]
+}

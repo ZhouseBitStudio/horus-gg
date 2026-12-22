@@ -1,5 +1,3 @@
-import { splitTextWithEntities } from './coachItemMatcher';
-
 const MEMORY_KEY = 'horus_coach_memory_v1';
 
 export interface CoachPlayerMemory {
@@ -98,12 +96,6 @@ const TOPIC_PATTERNS: Array<[RegExp, string]> = [
 
 export function learnFromUserMessage(text: string): void {
   const mem = loadCoachMemory();
-  const segments = splitTextWithEntities(text);
-  for (const seg of segments) {
-    if (seg.type === 'champ') {
-      mem.champs[seg.champ.id] = (mem.champs[seg.champ.id] || 0) + 1;
-    }
-  }
   for (const [re, role] of ROLE_PATTERNS) {
     if (re.test(text)) mem.roles[role] = (mem.roles[role] || 0) + 1;
   }
@@ -113,6 +105,23 @@ export function learnFromUserMessage(text: string): void {
   if (/اختصر|بسرعة|ملخص|short|brief/i.test(text)) mem.styleHint = 'concise';
   if (/فصّل|بالتفصيل|شرح كامل|detailed|explain more/i.test(text)) mem.styleHint = 'detailed';
   saveCoachMemory(mem);
+  // Lazy-load the heavy champion/item entity matcher only when the user actually chats
+  void import('./coachItemMatcher')
+    .then(({ splitTextWithEntities }) => {
+      const segments = splitTextWithEntities(text);
+      let updated = false;
+      const latest = loadCoachMemory();
+      for (const seg of segments) {
+        if (seg.type === 'champ') {
+          latest.champs[seg.champ.id] = (latest.champs[seg.champ.id] || 0) + 1;
+          updated = true;
+        }
+      }
+      if (updated) saveCoachMemory(latest);
+    })
+    .catch(() => {
+      // ignore lazy chunk error
+    });
 }
 
 export function recordCoachFeedback(liked: boolean): void {

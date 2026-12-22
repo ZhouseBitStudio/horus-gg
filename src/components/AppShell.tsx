@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BRAND_MARK } from './brandMark';
-import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Globe, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText, Newspaper, Trophy } from 'lucide-react';
+import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Download, Globe, Lightbulb, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText } from 'lucide-react';
 import { subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 import { loginAccount, registerAccount, type AuthUser, type UserCloudData } from '../utils/authClient';
 const CoachModal = lazy(() =>
@@ -80,9 +80,29 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [welcomeBanner, setWelcomeBanner] = useState(false);
-  const [showCoachModal, setShowCoachModal] = useState(false);
-  const [coachFullPage, setCoachFullPage] = useState(false);
-  const [hasOpenedCoach, setHasOpenedCoach] = useState(false);
+  const [showCoachModal, setShowCoachModal] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.location.pathname.toLowerCase() === '/horus-ai';
+    } catch {
+      return false;
+    }
+  });
+  const [coachFullPage, setCoachFullPage] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.location.pathname.toLowerCase() === '/horus-ai';
+    } catch {
+      return false;
+    }
+  });
+  const [showHorusTip, setShowHorusTip] = useState(false);
+  const [horusTipText, setHorusTipText] = useState('');
+  const [hasOpenedCoach, setHasOpenedCoach] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.location.pathname.toLowerCase() === '/horus-ai';
+    } catch {
+      return false;
+    }
+  });
   const [fabHidden, setFabHidden] = useState<boolean>(() => {
     try {
       return localStorage.getItem('horus_fab_hidden_v1') === '1';
@@ -149,13 +169,20 @@ export const AppShell: React.FC<AppShellProps> = ({
       setAuthError(null);
       setShowAuthModal(true);
     };
+    const onAudioPlayerChange = (e: Event) => {
+      const open = Boolean((e as CustomEvent<{ open?: boolean }>).detail?.open);
+      setAudioPlayerOpen(open);
+    };
     window.addEventListener('horus:prefs-synced', onPrefsSynced);
     window.addEventListener('horus:open-auth-modal', onOpenAuthModal);
+    window.addEventListener('horus:audio-player-change', onAudioPlayerChange);
     return () => {
       window.removeEventListener('horus:prefs-synced', onPrefsSynced);
       window.removeEventListener('horus:open-auth-modal', onOpenAuthModal);
+      window.removeEventListener('horus:audio-player-change', onAudioPlayerChange);
     };
   }, []);
+  const [audioPlayerOpen, setAudioPlayerOpen] = useState(false);
   const [settingsNotifyOn, setSettingsNotifyOn] = useState<boolean>(() => {
     try {
       return typeof Notification !== 'undefined' && Notification.permission === 'granted' && localStorage.getItem('horus_live_notify_enabled') === '1';
@@ -194,6 +221,22 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [fabDragging, setFabDragging] = useState(false);
   const [fabMoved, setFabMoved] = useState(false);
   const [fabOverDismiss, setFabOverDismiss] = useState(false);
+  const [fabScrollHidden, setFabScrollHidden] = useState(false);
+  const lastScrollYRef = React.useRef(0);
+  React.useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      const delta = y - lastScrollYRef.current;
+      if (y > 180 && delta > 14) {
+        setFabScrollHidden(true);
+      } else if (delta < -10 || y <= 80) {
+        setFabScrollHidden(false);
+      }
+      lastScrollYRef.current = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const fabDragRef = React.useRef<{
     pointerId: number;
     startX: number;
@@ -226,21 +269,142 @@ export const AppShell: React.FC<AppShellProps> = ({
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+  useEffect(() => {
+    if (fabHidden || (showCoachModal && coachFullPage)) return;
+    const tipsAr = [
+      'تقدر تبعتلي سكرين شوت لأي ماتش وأحلل لك مين الغلطان وإيه البيلد الصح 📸',
+      'ضد فريق فيه هيل كتير؟ اشتري Anti-Heal بدري قبل ما الفايت يتصعب.',
+      'لو خسرت اللين، ركّز على الفارم تحت التاور وما تدخلش فايتات خسرانة.',
+      'تقدر تفتح سوبك AI وترفع سكرين شوت لأي ماتش نحلله بالكامل!',
+    ];
+    const tipsEn = [
+      'Upload a match screenshot in Sobek AI and I will break down mistakes & counter picks.',
+      'Facing heavy healing? Grab early Anti-Heal before mid-game fights.',
+      'You can paste any match screenshot directly into Sobek AI with Ctrl + V!',
+    ];
+    const TIPS = lang !== 'en' ? tipsAr : tipsEn;
+    try {
+      const lastTs = Number(localStorage.getItem('horus_fab_tip_ts_v1') || '0');
+      const hoursSince = (Date.now() - lastTs) / (1000 * 60 * 60);
+      if (hoursSince < 12) return;
+      const idx = Number(localStorage.getItem('horus_fab_tip_idx_v1') || '0') % TIPS.length;
+      const showTimer = window.setTimeout(() => {
+        setHorusTipText(TIPS[idx]);
+        setShowHorusTip(true);
+        try {
+          localStorage.setItem('horus_fab_tip_ts_v1', String(Date.now()));
+          localStorage.setItem('horus_fab_tip_idx_v1', String((idx + 1) % TIPS.length));
+        } catch {}
+      }, 2800);
+      const hideTimer = window.setTimeout(() => setShowHorusTip(false), 11500);
+      return () => {
+        window.clearTimeout(showTimer);
+        window.clearTimeout(hideTimer);
+      };
+    } catch {
+      return;
+    }
+  }, [fabHidden, showCoachModal, coachFullPage, lang]);
+
+  const isAiPath = (p: string) => {
+    const low = p.toLowerCase();
+    return low === '/sobek-ai' || low === '/horus-ai';
+  };
+
+  useEffect(() => {
+    const syncCoachRoute = () => {
+      if (isAiPath(window.location.pathname)) {
+        setHasOpenedCoach(true);
+        setCoachFullPage(true);
+        setShowCoachModal(true);
+        if (window.location.pathname.toLowerCase() === '/horus-ai') {
+          window.history.replaceState({}, '', '/sobek-ai');
+        }
+      }
+    };
+    syncCoachRoute();
+    window.addEventListener('popstate', syncCoachRoute);
+    return () => window.removeEventListener('popstate', syncCoachRoute);
+  }, []);
+
+  useEffect(() => {
+    if (isAiPath(window.location.pathname)) return;
+    setShowCoachModal(false);
+    setCoachFullPage(false);
+  }, [activeSection]);
+
   const openCoachFullPage = () => {
     setHasOpenedCoach(true);
     if (fabHidden) setFabHiddenPersist(false);
     if (showCoachModal && coachFullPage) {
       setShowCoachModal(false);
+      setCoachFullPage(false);
+      if (isAiPath(window.location.pathname)) {
+        window.history.pushState({}, '', '/');
+      }
     } else {
       setCoachFullPage(true);
       setShowCoachModal(true);
+      if (window.location.pathname.toLowerCase() !== '/sobek-ai') {
+        window.history.pushState({}, '', '/sobek-ai');
+      }
+      // Notify App router so the underlying view (e.g. lore story & its audio player)
+      // unmounts completely when Sobek AI opens as its own full page.
+      window.dispatchEvent(new PopStateEvent('popstate'));
     }
   };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
-  const [openSubGroup, setOpenSubGroup] = useState<'tools' | 'esports' | null>('tools');
   const drawerSearchInputRef = React.useRef<HTMLInputElement | null>(null);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<{
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  } | null>(null);
+  const [isAppInstalled, setIsAppInstalled] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(display-mode: standalone)').matches;
+  });
+  const [showIosInstallHint, setShowIosInstallHint] = useState(false);
+  const isIosSafari = React.useMemo(() => {
+    if (typeof navigator === 'undefined') return false;
+    const ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod/i.test(ua) && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+  }, []);
+
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e as unknown as {
+        prompt: () => Promise<void>;
+        userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+      });
+    };
+    const onAppInstalled = () => {
+      setDeferredInstallPrompt(null);
+      setIsAppInstalled(true);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (deferredInstallPrompt) {
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        setDeferredInstallPrompt(null);
+      }
+      return;
+    }
+    if (isIosSafari) {
+      setShowIosInstallHint((v) => !v);
+    }
+  };
   const [customBackdrop, setCustomBackdrop] = useState<{ img: string; glow?: string } | null>(null);
   const supportBtnRef = React.useRef<HTMLButtonElement | null>(null);
 
@@ -268,7 +432,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   }, []);
 
   React.useEffect(() => {
-    if (!showSupportModal && !mobileMenuOpen && !showAuthModal) return;
+    if (!showSupportModal && !mobileMenuOpen && !showAuthModal && !moreMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (showSupportModal) {
@@ -281,11 +445,14 @@ export const AppShell: React.FC<AppShellProps> = ({
         if (mobileMenuOpen) {
           setMobileMenuOpen(false);
         }
+        if (moreMenuOpen) {
+          setMoreMenuOpen(false);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showSupportModal, mobileMenuOpen, showAuthModal]);
+  }, [showSupportModal, mobileMenuOpen, showAuthModal, moreMenuOpen]);
 
   // The drawer and auth/support sheets cover the page; stop the page behind
   // them from scrolling on touch while they are open.
@@ -329,18 +496,17 @@ export const AppShell: React.FC<AppShellProps> = ({
     group?: 'tools' | 'esports';
   }[] = [
     { id: 'home', labelAr: 'الرئيسية', labelEn: 'OVERVIEW', icon: <HorusHomeIcon className="w-4 h-4" /> },
-    { id: 'wild-rift', labelAr: 'وايلد ريفت', labelEn: 'WILD RIFT', icon: <BrandMark brand="wild-rift" className="w-4 h-4" /> },
-    { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
+    { id: 'wild-rift', labelAr: 'وايلد ريفت', labelEn: 'WILD RIFT', icon: <BrandMark brand="wild-rift" className="w-6 h-4" /> },
+    { id: 'lol-pc', labelAr: 'LoL PC', labelEn: 'LoL PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
     { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <BrandMark brand="valorant" className="w-4 h-4" /> },
     { id: 'esports', labelAr: 'البطولات', labelEn: 'TOURNAMENTS', icon: <HorusTournamentsIcon className="w-4 h-4" /> },
     { id: 'streamers', labelAr: 'صنّاع المحتوى', labelEn: 'CREATORS', icon: <HorusCreatorsIcon className="w-4 h-4" /> },
     { id: 'items', labelAr: 'الأدوات', labelEn: 'ITEMS', icon: <Package className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'lore', labelAr: 'القصة والعوالم', labelEn: 'LORE', icon: <ScrollText className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'glossary', labelAr: 'المصطلحات', labelEn: 'GLOSSARY', icon: <BookOpen className="w-3.5 h-3.5" />, group: 'tools' },
+    { id: 'tips', labelAr: 'النصائح والتريكات', labelEn: 'TIPS & TRICKS', icon: <Lightbulb className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'leaks', labelAr: 'التسريبات', labelEn: 'LEAKS', icon: <Radio className="w-3.5 h-3.5" />, group: 'tools' },
     { id: 'matches', labelAr: 'المباريات', labelEn: 'MATCHES', icon: <HorusMatchesIcon className="w-4 h-4" />, group: 'esports' },
-    { id: 'news', labelAr: 'الأخبار والنتائج', labelEn: 'NEWS & RESULTS', icon: <Newspaper className="w-4 h-4" />, group: 'esports' },
-    { id: 'standings', labelAr: 'ترتيب الدوريات', labelEn: 'STANDINGS', icon: <Trophy className="w-4 h-4" />, group: 'esports' },
     { id: 'teams', labelAr: 'الفرق', labelEn: 'TEAMS', icon: <HorusTeamsIcon className="w-4 h-4" />, group: 'esports' },
   ];
   const primaryNavItems = navItems.filter((i) => !i.group);
@@ -387,7 +553,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           that edge looked lighter than the content below it. Static and hero-height
           means the fade finishes once, above the page content. */}
       {activeBackdrop && theme === 'dark' && (
-        <div className="absolute inset-x-0 top-0 h-screen pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[480px] sm:h-[520px] pointer-events-none z-0 overflow-hidden">
           <img
             key={activeBackdrop.img}
             src={activeBackdrop.img}
@@ -422,74 +588,84 @@ export const AppShell: React.FC<AppShellProps> = ({
         className="fixed top-0 inset-x-0 z-40 border-b"
         style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-subtle)' }}
       >
-        <div className="page-wrap h-14 lg:h-16 flex items-center justify-between gap-2 sm:gap-3">
-          {/* Start Cluster: Hamburger Menu (Right in Arabic RTL, Left in English LTR like YouTube) + Brand */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="page-wrap h-14 flex items-center justify-between gap-3">
+          {/* Start Cluster: Menu + Brand */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={lang !== 'en' ? 'القائمة والإعدادات' : 'Menu and Settings'}
               aria-expanded={mobileMenuOpen}
-              className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-lg cursor-pointer transition-colors shrink-0 hover:bg-white/[0.08]"
+              className="w-9 h-9 flex items-center justify-center rounded-md cursor-pointer transition-colors shrink-0 hover:bg-white/[0.06]"
               style={{
-                backgroundColor: mobileMenuOpen ? 'rgba(205, 174, 110, 0.16)' : 'transparent',
-                color: mobileMenuOpen ? 'var(--brand-gold)' : 'var(--text-primary)',
+                backgroundColor: mobileMenuOpen ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
+                color: mobileMenuOpen ? 'var(--brand-gold)' : 'var(--text-secondary)',
               }}
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-[18px] h-[18px]" />
             </button>
 
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
+                setShowCoachModal(false);
+                setCoachFullPage(false);
                 onSelectSection('home');
               }}
-              aria-label={lang !== 'en' ? 'HORUS GG الرئيسية' : 'HORUS GG Home'}
-              className="flex items-center gap-2 text-start shrink-0 cursor-pointer group min-h-[44px]" dir="ltr"
+              aria-label={lang !== 'en' ? 'SOBEK GG الرئيسية' : 'SOBEK GG Home'}
+              className="flex items-center gap-2 text-start shrink-0 cursor-pointer h-9" dir="ltr"
             >
               <img
                 src={BRAND_MARK}
                 alt=""
-                width={30}
-                height={30}
+                width={26}
+                height={26}
                 draggable={false}
-                className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 object-contain select-none"
+                className="w-6 h-6 shrink-0 object-contain select-none"
               />
-              <div className="leading-none">
-                <div className="font-display font-semibold text-sm sm:text-base tracking-widest uppercase leading-none">
-                  HORUS <span style={{ color: 'var(--brand-gold)' }}>GG</span>
-                </div>
-              </div>
+              <span className="font-display font-black text-sm sm:text-[15px] tracking-tight uppercase leading-none">
+                SOBEK <span style={{ color: 'var(--brand-gold)' }}>GG</span>
+              </span>
             </a>
           </div>
 
-          {/* Desktop Navigation — Clean Hairline Bar (3 color roles: neutral + brand gold indicator + single blue action) */}
+          {/* Desktop Navigation — Tabs with crisp BrandMark & Horus Icons */}
           <nav
             aria-label={lang !== 'en' ? 'التنقل الرئيسي' : 'Main Navigation'}
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0"
+            className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1 min-w-0"
           >
             {primaryNavItems.map((item) => {
               const active = activeSection === item.id;
-              const activeColors = getNavActiveColors(item.id);
               return (
                 <a
                   key={item.id}
                   href={getSectionHref(item.id)}
                   onClick={(e) => {
                     e.preventDefault();
+                    setShowCoachModal(false);
+                    setCoachFullPage(false);
                     onSelectSection(item.id);
                   }}
-                  className={`${item.id === 'esports' ? 'hidden xl:flex' : 'flex'} px-2 xl:px-3 py-2 min-h-[44px] rounded-md items-center gap-1 xl:gap-1.5 text-[11px] xl:text-xs font-semibold tracking-wide whitespace-nowrap transition-colors cursor-pointer shrink-0`}
+                  className={`${item.id === 'esports' ? 'hidden xl:inline-flex' : 'inline-flex'} relative h-full px-2.5 xl:px-3 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 border-b-2`}
                   style={{
-                    backgroundColor: active ? activeColors.bg : 'transparent',
-                    color: active ? activeColors.text : 'var(--text-secondary)',
+                    borderColor: active && !(showCoachModal && coachFullPage) ? 'var(--brand-gold)' : 'transparent',
+                    color: active && !(showCoachModal && coachFullPage) ? 'var(--text-primary)' : 'var(--text-secondary)',
                   }}
                 >
-                  <span className="relative inline-flex items-center justify-center">
+                  <span
+                    className="relative shrink-0 inline-flex items-center justify-center"
+                    style={{
+                      color: active && !(showCoachModal && coachFullPage) ? 'var(--brand-gold)' : 'inherit',
+                      opacity: active && !(showCoachModal && coachFullPage) ? 1 : 0.85,
+                    }}
+                  >
                     {item.icon}
                     {item.id === 'streamers' && hasLiveCreators && (
-                      <span className="absolute -top-0.5 -end-1 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                      <span
+                        aria-hidden
+                        className="absolute -top-1 -left-1 w-2 h-2 rounded-full bg-red-500 animate-pulse ring-[1.5px] ring-[#090d16]"
+                      />
                     )}
                   </span>
                   <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
@@ -498,127 +674,82 @@ export const AppShell: React.FC<AppShellProps> = ({
             })}
 
             {/* Organized Dropdown for Tools, Glossary, Leaks & Esports Hub */}
-            <div className="relative">
+            <div className="relative h-full flex items-center">
               <button
                 type="button"
                 onClick={() => setMoreMenuOpen((v) => !v)}
                 aria-expanded={moreMenuOpen}
                 aria-label={lang !== 'en' ? 'الأدوات والمزيد' : 'Tools & More'}
-                className="px-2 xl:px-3 py-2 min-h-[44px] rounded-lg flex items-center gap-1 text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer hover:bg-white/[0.06]"
+                className="h-full px-3 inline-flex items-center gap-1 text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 hover:text-[var(--text-primary)]"
                 style={{
-                  backgroundColor: isMoreActive ? 'var(--bg-elevated)' : 'transparent',
-                  color: isMoreActive ? 'var(--brand-gold)' : 'var(--text-secondary)',
+                  borderColor: isMoreActive ? 'var(--brand-gold)' : 'transparent',
+                  color: isMoreActive ? 'var(--text-primary)' : 'var(--text-secondary)',
                 }}
               >
-                <span>{lang !== 'en' ? 'الأدوات والمزيد' : 'Tools & More'}</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${moreMenuOpen ? 'rotate-180' : ''}`} />
+                <span>{lang !== 'en' ? 'المزيد' : 'More'}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-150 ${moreMenuOpen ? 'rotate-180' : ''}`} />
               </button>
               {moreMenuOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setMoreMenuOpen(false)} />
                   <div
-                    className="animate-horus-dropdown absolute top-full mt-2 end-0 z-50 w-64 rounded-xl p-2 border shadow-2xl space-y-1.5 backdrop-blur-xl"
+                    className="animate-horus-dropdown absolute top-full mt-2 end-0 z-50 w-60 rounded-xl p-2 border shadow-2xl space-y-0.5 backdrop-blur-xl"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenSubGroup((g) => (g === 'tools' ? null : 'tools'))}
-                      className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-extrabold cursor-pointer hover:bg-white/5"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      <span>{lang !== 'en' ? 'الأدوات والمصادر' : 'Tools & Guides'}</span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openSubGroup === 'tools' ? 'rotate-180' : ''}`} />
-                    </button>
-                    {openSubGroup === 'tools' && (
-                      <div className="space-y-0.5 ps-2 border-s ms-2" style={{ borderColor: 'var(--border-subtle)' }}>
-                        {toolsNavItems.map((item) => {
-                          const active = activeSection === item.id;
-                          return (
-                            <a
-                              key={item.id}
-                              href={getSectionHref(item.id)}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                onSelectSection(item.id);
-                                setMoreMenuOpen(false);
-                              }}
-                              className="w-full px-3 py-2 min-h-[38px] rounded-lg flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-white/5"
-                              style={{
-                                backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
-                                color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
-                              }}
-                            >
-                              <span
-                                className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
-                                style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--accent-blue)' }}
-                              >
-                                {item.icon}
-                              </span>
-                              <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
-                            </a>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => setOpenSubGroup((g) => (g === 'esports' ? null : 'esports'))}
-                      className="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-xs font-extrabold cursor-pointer hover:bg-white/5 border-t pt-2.5"
-                      style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
-                    >
-                      <span>{lang !== 'en' ? 'الرياضات والمباريات' : 'Esports & Matches'}</span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openSubGroup === 'esports' ? 'rotate-180' : ''}`} />
-                    </button>
-                    {openSubGroup === 'esports' && (
-                      <div className="space-y-0.5 ps-2 border-s ms-2" style={{ borderColor: 'var(--border-subtle)' }}>
-                        {esportsMoreNavItems.map((item) => {
-                          const active = activeSection === item.id;
-                          return (
-                            <a
-                              key={item.id}
-                              href={getSectionHref(item.id)}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                onSelectSection(item.id);
-                                setMoreMenuOpen(false);
-                              }}
-                              className="w-full px-3 py-2 min-h-[38px] rounded-lg flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-white/5"
-                              style={{
-                                backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
-                                color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
-                              }}
-                            >
-                              <span
-                                className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
-                                style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--accent-blue)' }}
-                              >
-                                {item.icon}
-                              </span>
-                              <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
-                            </a>
-                          );
-                        })}
-                      </div>
-                    )}
+                    {[...toolsNavItems, ...esportsMoreNavItems].map((item) => {
+                      const active = activeSection === item.id;
+                      return (
+                        <a
+                          key={item.id}
+                          href={getSectionHref(item.id)}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onSelectSection(item.id);
+                            setMoreMenuOpen(false);
+                          }}
+                          className="w-full px-3 py-2 min-h-[38px] rounded-lg flex items-center gap-2.5 text-xs font-semibold transition-colors hover:bg-white/5"
+                          style={{
+                            backgroundColor: active ? 'var(--bg-elevated)' : 'transparent',
+                            color: active ? 'var(--brand-gold)' : 'var(--text-primary)',
+                          }}
+                        >
+                          <span
+                            className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
+                            style={{ backgroundColor: 'var(--bg-muted)', color: active ? 'var(--brand-gold)' : 'var(--accent-blue)' }}
+                          >
+                            {item.icon}
+                          </span>
+                          <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
+                        </a>
+                      );
+                    })}
                   </div>
                 </>
               )}
             </div>
           </nav>
 
-          {/* Utility Cluster (Solid buttons, no glowing outer borders) */}
-          <div className="flex items-center gap-1 sm:gap-2 justify-end shrink-0">
+          {/* Utility Cluster — Minimal Flat Controls */}
+          <div className="flex items-center gap-1.5 justify-end shrink-0">
+            <button
+              type="button"
+              onClick={() => onSelectSection('search')}
+              aria-label={lang !== 'en' ? 'بحث' : 'Search'}
+              className="lg:hidden h-9 w-9 rounded-md flex items-center justify-center cursor-pointer transition-colors shrink-0 hover:bg-white/[0.06]"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              <Search className="w-4 h-4" />
+            </button>
             <button
               type="button"
               onClick={openCoachFullPage}
               aria-expanded={showCoachModal && coachFullPage}
-              aria-label={lang !== 'en' ? 'صفحة حورس AI الكاملة' : 'Horus AI Full Page'}
-              className="min-h-[34px] sm:min-h-[38px] px-2 sm:px-3.5 rounded-full flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors shrink-0 border hover:bg-white/[0.06]"
+              aria-label={lang !== 'en' ? 'صفحة سوبك AI الكاملة' : 'Sobek AI Full Page'}
+              className="h-9 px-2.5 sm:px-3 rounded-md flex items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors shrink-0 border hover:bg-white/[0.06]"
               style={{
-                backgroundColor: showCoachModal && coachFullPage ? 'rgba(205, 174, 110, 0.18)' : 'var(--bg-surface)',
-                borderColor: showCoachModal && coachFullPage ? 'var(--brand-gold)' : 'rgba(205, 174, 110, 0.35)',
-                color: 'var(--brand-gold)',
+                backgroundColor: showCoachModal && coachFullPage ? 'var(--bg-elevated)' : 'transparent',
+                borderColor: showCoachModal && coachFullPage ? 'var(--brand-gold)' : 'var(--border-subtle)',
+                color: showCoachModal && coachFullPage ? 'var(--brand-gold)' : 'var(--text-primary)',
               }}
             >
               <img
@@ -626,10 +757,63 @@ export const AppShell: React.FC<AppShellProps> = ({
                 alt=""
                 width={16}
                 height={16}
-                className="horus-ai-eye w-4 h-4 sm:w-[18px] sm:h-[18px] object-contain shrink-0"
+                draggable={false}
+                className="w-4 h-4 object-contain shrink-0 select-none"
               />
-              <span>{lang !== 'en' ? 'حورس AI' : 'Horus AI'}</span>
+              <span>{lang !== 'en' ? 'سوبك AI' : 'AI Coach'}</span>
             </button>
+            {!isAppInstalled && (deferredInstallPrompt || isIosSafari) && (
+              <button
+                type="button"
+                onClick={handleInstallApp}
+                aria-label={lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}
+                className="hidden sm:inline-flex h-9 px-2.5 rounded-md items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors border hover:bg-white/10 shrink-0"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--text-primary)',
+                  backgroundColor: 'var(--bg-elevated)',
+                }}
+              >
+                <Download className="w-3.5 h-3.5 shrink-0 text-[var(--brand-gold)]" />
+                <span className="hidden xl:inline">{lang !== 'en' ? 'تثبيت' : 'Install'}</span>
+              </button>
+            )}
+            <div className="relative group hidden sm:inline-flex shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowSupportModal(true)}
+                aria-label={lang !== 'en' ? 'ادعم المنصة' : 'Support SOBEK GG'}
+                className="inline-flex h-9 px-2.5 rounded-md items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors border hover:bg-amber-500/15"
+                style={{
+                  borderColor: 'rgba(217, 168, 78, 0.45)',
+                  color: 'var(--brand-gold)',
+                  backgroundColor: 'rgba(217, 168, 78, 0.08)',
+                }}
+              >
+                <Coffee className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden lg:inline">{lang !== 'en' ? 'ادعم المنصة' : 'Support'}</span>
+              </button>
+              <div
+                role="tooltip"
+                dir={lang !== 'en' ? 'rtl' : 'ltr'}
+                className="pointer-events-none absolute top-full end-0 mt-2.5 w-64 rounded-xl border p-3 shadow-2xl opacity-0 translate-y-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 z-50 text-start"
+                style={{
+                  backgroundColor: '#0e1422',
+                  borderColor: 'rgba(217, 168, 78, 0.4)',
+                  boxShadow: '0 16px 40px rgba(0, 0, 0, 0.6)',
+                }}
+              >
+                <div className="flex items-center gap-1.5 text-xs font-extrabold" style={{ color: 'var(--brand-gold)' }}>
+                  <Coffee className="w-3.5 h-3.5 shrink-0" />
+                  <span>{lang !== 'en' ? 'ساعدنا نخلّي المنصة مجانية' : 'Help keep SOBEK GG free'}</span>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  {lang !== 'en'
+                    ? 'المنصة مرفوعة على سيرفرات مدفوعة — دعمكم البسيط بيفرق معانا جدًا عشان نكمّل ونطوّر أكتر.'
+                    : 'We run on paid servers — your support helps us keep building and improving.'}
+                </p>
+              </div>
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -660,7 +844,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </header>
 
       {/* On phones, the game switcher stays in a compact second row under the app bar. */}
-      <nav className="mobile-game-switcher fixed top-14 inset-x-0 z-30 flex lg:hidden" aria-label={lang !== 'en' ? 'اختيار اللعبة' : 'Choose game'}>
+      <nav className={`mobile-game-switcher fixed top-14 inset-x-0 z-30 ${showCoachModal && coachFullPage ? 'hidden' : 'flex'} lg:hidden`} aria-label={lang !== 'en' ? 'اختيار اللعبة' : 'Choose game'}>
         {([
           { id: 'wild-rift' as const, ar: 'Wild Rift', en: 'Wild Rift', brand: 'wild-rift' as const },
           { id: 'lol-pc' as const, ar: 'LoL PC', en: 'LoL PC', brand: 'lol-pc' as const },
@@ -706,14 +890,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <div className="flex items-center gap-2.5" dir="ltr">
                   <img
                     src={BRAND_MARK}
-                    alt="HORUS GG"
+                    alt="SOBEK GG"
                     width={28}
                     height={28}
                     draggable={false}
                     className="w-7 h-7 shrink-0 object-contain select-none"
                   />
                   <span className="font-display font-semibold text-base tracking-wider uppercase">
-                    HORUS <span style={{ color: 'var(--brand-gold)' }}>GG</span>
+                    SOBEK <span style={{ color: 'var(--brand-gold)' }}>GG</span>
                   </span>
                 </div>
                 <button
@@ -807,13 +991,28 @@ export const AppShell: React.FC<AppShellProps> = ({
                       <span className="relative inline-flex items-center justify-center">
                         {item.icon}
                         {item.id === 'streamers' && hasLiveCreators && (
-                          <span className="absolute -top-0.5 -end-1 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                          <span className="absolute -top-1 -left-1 w-2 h-2 rounded-full bg-red-500 animate-pulse ring-[1.5px] ring-[#090d16]" />
                         )}
                       </span>
                       <span>{lang !== 'en' ? item.labelAr : item.labelEn}</span>
                     </a>
                   );
                 })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openCoachFullPage();
+                  }}
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-lg flex items-center gap-3 text-sm font-semibold cursor-pointer transition-colors text-start hover:bg-white/[0.05]"
+                  style={{
+                    backgroundColor: showCoachModal && coachFullPage ? 'var(--bg-elevated)' : 'transparent',
+                    color: showCoachModal && coachFullPage ? 'var(--brand-gold)' : 'var(--text-primary)',
+                  }}
+                >
+                  <img src={BRAND_MARK} alt="" width={16} height={16} className="w-4 h-4 object-contain shrink-0" />
+                  <span>{lang !== 'en' ? 'سوبك AI — الشات وتحليل الماتشات' : 'Sobek AI — Chat & Match Analyzer'}</span>
+                </button>
 
                 <div className="px-2 pt-3 pb-0.5 text-[10px] font-extrabold uppercase tracking-wider border-t mt-2" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
                   {lang !== 'en' ? 'الأدوات والمصادر' : 'Tools & Guides'}
@@ -938,6 +1137,37 @@ export const AppShell: React.FC<AppShellProps> = ({
                   )}
                 </button>
 
+                {!isAppInstalled && (deferredInstallPrompt || isIosSafari) && (
+                  <div className="mt-2">
+                    <button
+                      type="button"
+                      onClick={handleInstallApp}
+                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
+                      style={{
+                        backgroundColor: 'var(--bg-elevated)',
+                        borderColor: 'var(--border-strong)',
+                        color: 'var(--text-primary)',
+                      }}
+                    >
+                      <Download className="w-4 h-4 shrink-0 text-[var(--brand-gold)]" />
+                      <span className="min-w-0">
+                        <span className="block">{lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}</span>
+                        <span className="block text-[10.5px] font-medium mt-0.5 leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                          {lang !== 'en'
+                            ? 'افتح SOBEK GG مباشرة من الشاشة الرئيسية.'
+                            : 'Open SOBEK GG directly from your home screen.'}
+                        </span>
+                      </span>
+                    </button>
+                    {showIosInstallHint && isIosSafari && (
+                      <p className="mt-1.5 px-2 text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                        {lang !== 'en'
+                          ? 'على آيفون: اضغط زر المشاركة (Share) بالأسفل ثم اختر «إضافة إلى الشاشة الرئيسية».'
+                          : 'On iPhone: tap Share below, then choose "Add to Home Screen".'}
+                      </p>
+                    )}
+                  </div>
+                )}
                 <button
                   type="button"
                   onClick={() => {
@@ -952,7 +1182,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                   }}
                 >
                   <Coffee className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
-                  <span>{lang !== 'en' ? 'ادعمنا' : 'Support Us'}</span>
+                  <span className="min-w-0">
+                    <span className="block">{lang !== 'en' ? 'ادعم المنصة' : 'Support Us'}</span>
+                    <span className="block text-[10.5px] font-medium mt-0.5 leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                      {lang !== 'en'
+                        ? 'مرفوعة على سيرفرات مدفوعة — دعمكم يساعدنا نكمّل.'
+                        : 'Hosted on paid servers — your support keeps us going.'}
+                    </span>
+                  </span>
                 </button>
               </nav>
             </div>
@@ -969,12 +1206,12 @@ export const AppShell: React.FC<AppShellProps> = ({
           <img src={BRAND_MARK} alt="" width={28} height={28} className="horus-ai-eye w-7 h-7 object-contain shrink-0 mt-0.5" />
           <div className="min-w-0 flex-1 text-xs leading-relaxed">
             <div className="font-black text-sm mb-1" style={{ color: 'var(--brand-gold)' }}>
-              {lang !== 'en' ? 'أهلاً بك يا بطل مع حورس!' : 'Welcome, Champion, to HORUS GG!'}
+              {lang !== 'en' ? 'أهلاً بك يا بطل مع سوبك!' : 'Welcome, Champion, to SOBEK GG!'}
             </div>
             <p style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'أقدر أساعدك إزاي؟ أنا الكوتش بتاعك يا باشا, وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان حورس AI يجاوبك في أي وقت!'
-                : 'How can I help you today? I am your personal AI coach — explore champion guides, items, builds, live creators, esports tournaments, and ask Horus AI anytime!'}
+                ? 'أقدر أساعدك إزاي؟ أنا الكوتش بتاعك يا باشا, وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان سوبك AI يجاوبك في أي وقت!'
+                : 'How can I help you today? I am your personal AI coach — explore champion guides, items, builds, live creators, esports tournaments, and ask Sobek AI anytime!'}
             </p>
           </div>
           <button
@@ -992,7 +1229,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           modals (z-50) below the fixed header and bottom nav (z-40). */}
       <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-40 lg:pb-12">{children}</main>
 
-      <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 lg:hidden" aria-label={lang !== 'en' ? 'التنقل السفلي' : 'Bottom navigation'}>
+      <nav className={`app-bottom-nav fixed inset-x-0 bottom-0 z-40 ${showCoachModal && coachFullPage ? 'hidden' : 'grid'} grid-cols-5 lg:hidden`} aria-label={lang !== 'en' ? 'التنقل السفلي' : 'Bottom navigation'}>
         {([
           { id: 'home' as const, ar: 'الرئيسية', en: 'Home', icon: <HorusHomeIcon className="h-[18px] w-[18px]" /> },
           { id: 'matches' as const, ar: 'المباريات', en: 'Matches', icon: <HorusMatchesIcon className="h-[18px] w-[18px]" /> },
@@ -1028,7 +1265,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <span className="relative inline-flex items-center justify-center">
             <HorusCreatorsIcon className="h-[18px] w-[18px]" />
             {hasLiveCreators && (
-              <span className="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span className="absolute -top-1 -left-1 w-2 h-2 rounded-full bg-red-500 animate-pulse ring-[1.5px] ring-[#090d16]" />
             )}
           </span>
           <span>{lang !== 'en' ? 'صنّاع المحتوى' : 'Creators'}</span>
@@ -1056,7 +1293,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <div className="flex items-center gap-2">
                 <Coffee className="w-5 h-5" style={{ color: 'var(--accent-blue)' }} />
                 <h3 id="support-modal-title" className="text-lg font-bold">
-                  {lang !== 'en' ? 'ادعم منصة HORUS GG' : 'Support HORUS GG'}
+                  {lang !== 'en' ? 'ادعم منصة SOBEK GG' : 'Support SOBEK GG'}
                 </h3>
               </div>
               <button
@@ -1160,7 +1397,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <div className="text-[11px] mt-0.5 truncate" style={{ color: 'var(--text-secondary)' }}>
                     {authUser
                       ? authUser.email
-                      : (lang !== 'en' ? 'اختياري: احفظ مفضلتك وشات حورس بين أجهزتك' : 'Optional: sync favorites & Horus chats across devices')}
+                      : (lang !== 'en' ? 'اختياري: احفظ مفضلتك وشات سوبك بين أجهزتك' : 'Optional: sync favorites & Sobek chats across devices')}
                   </div>
                 </div>
                 <button
@@ -1180,10 +1417,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </button>
               </div>
 
-              {/* Floating Horus AI Icon toggle */}
+              {/* Floating Sobek AI Icon toggle */}
               <div className="p-3.5 rounded-xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                 <div className="min-w-0">
-                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'أيقونة حورس AI العائمة' : 'Floating Horus AI Icon'}</div>
+                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'أيقونة سوبك AI العائمة' : 'Floating Sobek AI Icon'}</div>
                   <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'إظهار أو إخفاء الأيقونة العائمة في الموقع' : 'Show or hide the floating AI button'}
                   </div>
@@ -1208,7 +1445,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               {/* Reset floating icon position */}
               <div className="p-3.5 rounded-xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                 <div className="min-w-0">
-                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'مكان أيقونة حورس' : 'Floating Icon Position'}</div>
+                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'مكان أيقونة سوبك' : 'Floating Icon Position'}</div>
                   <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'إرجاع الأيقونة للمكان الافتراضي أسفل اليمين' : 'Reset floating icon to bottom-right'}
                   </div>
@@ -1323,7 +1560,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={lang !== 'en' ? 'حساب حورس والمزامنة' : 'Horus Account & Sync'}
+            aria-label={lang !== 'en' ? 'حساب سوبك والمزامنة' : 'Sobek Account & Sync'}
             className="w-full max-w-md rounded-2xl border p-5 sm:p-6 space-y-4 shadow-2xl"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
@@ -1546,7 +1783,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       value={authUsername}
                       onChange={(e) => setAuthUsername(e.target.value)}
                       aria-label={lang !== 'en' ? 'اسم المستخدم' : 'Username'}
-                      placeholder={lang !== 'en' ? 'مثال: HorusPlayer' : 'e.g. HorusPlayer'}
+                      placeholder={lang !== 'en' ? 'مثال: SobekPlayer' : 'e.g. SobekPlayer'}
                       className="w-full px-3 py-2.5 rounded-xl border text-xs outline-none focus:border-amber-400"
                       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                     />
@@ -1608,8 +1845,8 @@ export const AppShell: React.FC<AppShellProps> = ({
 
                 <p className="text-[11px] text-center leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'الحساب اختياري 100% — تقدر تكمل تصفح الموقع بدون تسجيل، ولو سجلت هتتحفظ مفضلتك وشات حورس تلقائياً.'
-                    : '100% optional — browse freely without an account, or sign in to sync your favorites & Horus chats across devices.'}
+                    ? 'الحساب اختياري 100% — تقدر تكمل تصفح الموقع بدون تسجيل، ولو سجلت هتتحفظ مفضلتك وشات سوبك تلقائياً.'
+                    : '100% optional — browse freely without an account, or sign in to sync your favorites & Sobek chats across devices.'}
                 </p>
               </form>
               </div>
@@ -1638,6 +1875,52 @@ export const AppShell: React.FC<AppShellProps> = ({
           </span>
         </div>
       )}
+
+      {!fabHidden && !showCoachModal && showHorusTip && horusTipText && (() => {
+        const vw = typeof window !== 'undefined' ? window.innerWidth : 1024;
+        const vh = typeof window !== 'undefined' ? window.innerHeight : 768;
+        const safeFabY = audioPlayerOpen
+          ? Math.min(fabPos.y, Math.max(68, vh - (vw < 1024 ? 196 : 136)))
+          : fabPos.y;
+        const onLeft = fabPos.x + 24 < vw / 2;
+        const tipW = Math.min(220, vw - 84);
+        const leftPx = onLeft ? fabPos.x + 56 : Math.max(12, fabPos.x - tipW - 10);
+        const topPx = Math.max(68, Math.min(safeFabY + 2, vh - 140));
+        return (
+          <div
+            className="fixed z-[46] rounded-lg border px-2.5 py-2 text-[11px] leading-snug shadow-xl"
+            style={{
+              width: `${tipW}px`,
+              left: `${leftPx}px`,
+              top: `${topPx}px`,
+              backgroundColor: '#141414',
+              borderColor: 'rgba(217,168,78,0.32)',
+              color: '#f5f5f5',
+            }}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowHorusTip(false);
+                  openCoachFullPage();
+                }}
+                className="text-start cursor-pointer hover:opacity-90 flex-1 min-w-0"
+              >
+                {horusTipText}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowHorusTip(false)}
+                aria-label="Close tip"
+                className="text-zinc-400 hover:text-white cursor-pointer shrink-0 leading-none text-sm"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        );
+      })()}
 
       {!fabHidden && !(showCoachModal && coachFullPage) && (
         <button
@@ -1716,22 +1999,25 @@ export const AppShell: React.FC<AppShellProps> = ({
           }}
           title={
             showCoachModal
-              ? lang !== 'en' ? 'تصغير حورس AI' : 'Minimize Horus AI'
-              : lang !== 'en' ? 'حورس AI (اسحب للتحريك)' : 'Horus AI (Drag to move)'
+              ? lang !== 'en' ? 'تصغير سوبك AI' : 'Minimize Sobek AI'
+              : lang !== 'en' ? 'سوبك AI (اسحب للتحريك)' : 'Sobek AI (Drag to move)'
           }
           aria-label={
             showCoachModal
-              ? lang !== 'en' ? 'تصغير شات حورس AI' : 'Minimize Horus AI Chat'
-              : lang !== 'en' ? 'افتح شات حورس AI' : 'Open Horus AI Chat'
+              ? lang !== 'en' ? 'تصغير شات سوبك AI' : 'Minimize Sobek AI Chat'
+              : lang !== 'en' ? 'افتح شات سوبك AI' : 'Open Sobek AI Chat'
           }
-          className={`${fabDragging || showCoachModal ? '' : 'horus-ai-fab'} fixed z-[45] w-12 h-12 rounded-full flex items-center justify-center shadow-xl border cursor-grab active:cursor-grabbing select-none`}
+          className={`${fabDragging || showCoachModal ? '' : 'horus-ai-fab'} fixed z-[45] w-12 h-12 rounded-full flex items-center justify-center shadow-lg border cursor-grab active:cursor-grabbing select-none`}
           style={
             showCoachModal && !coachFullPage
               ? {
                   ...(typeof window !== 'undefined' && fabPos.x + 24 < window.innerWidth / 2
                     ? { left: '16px' }
                     : { right: '16px' }),
-                  bottom: typeof window !== 'undefined' && window.innerWidth < 1024 ? '78px' : '16px',
+                  bottom:
+                    typeof window !== 'undefined' && window.innerWidth < 1024
+                      ? audioPlayerOpen ? '148px' : '78px'
+                      : audioPlayerOpen ? '84px' : '16px',
                   touchAction: 'none',
                   transition: 'all 220ms cubic-bezier(0.22, 1, 0.36, 1)',
                   backgroundColor: 'rgba(205, 174, 110, 0.22)',
@@ -1740,9 +2026,19 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }
               : {
                   left: `${fabPos.x}px`,
-                  top: `${fabPos.y}px`,
+                  top: `${
+                    audioPlayerOpen && typeof window !== 'undefined'
+                      ? Math.min(
+                          fabPos.y,
+                          Math.max(68, window.innerHeight - (window.innerWidth < 1024 ? 196 : 136))
+                        )
+                      : fabPos.y
+                  }px`,
                   touchAction: 'none',
-                  transition: fabDragging ? 'none' : 'left 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  opacity: fabScrollHidden && !showCoachModal && !fabDragging ? 0 : 1,
+                  pointerEvents: fabScrollHidden && !showCoachModal && !fabDragging ? 'none' : 'auto',
+                  transform: fabScrollHidden && !showCoachModal && !fabDragging ? 'scale(0.85)' : 'scale(1)',
+                  transition: fabDragging ? 'none' : 'left 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, transform 200ms ease',
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--brand-gold)',
                 }
@@ -1750,7 +2046,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         >
           <img
             src={BRAND_MARK}
-            alt={lang !== 'en' ? 'حورس AI' : 'Horus AI'}
+            alt={lang !== 'en' ? 'سوبك AI' : 'Sobek AI'}
             width={28}
             height={28}
             draggable={false}
@@ -1763,10 +2059,30 @@ export const AppShell: React.FC<AppShellProps> = ({
         <Suspense fallback={null}>
           <CoachModal
             open={showCoachModal}
-            onClose={() => setShowCoachModal(false)}
+            onClose={() => {
+              setShowCoachModal(false);
+              setCoachFullPage(false);
+              if (isAiPath(window.location.pathname)) {
+                window.history.pushState({}, '', '/');
+              }
+            }}
             expanded={coachFullPage}
+            audioPlayerOpen={audioPlayerOpen}
             dockSide={typeof window !== 'undefined' && fabPos.x + 24 < window.innerWidth / 2 ? 'left' : 'right'}
-            onToggleExpand={() => setCoachFullPage((v) => !v)}
+            onToggleExpand={() => {
+              const next = !coachFullPage;
+              setCoachFullPage(next);
+              if (next) {
+                if (window.location.pathname.toLowerCase() !== '/sobek-ai') {
+                  window.history.pushState({}, '', '/sobek-ai');
+                }
+                // Unmount the underlying view so full-page Sobek AI stands alone
+                // and any story audio stops (saving its playback position).
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              } else if (isAiPath(window.location.pathname)) {
+                window.history.pushState({}, '', '/');
+              }
+            }}
             lang={lang}
             defaultGame={
               activeSection === 'valorant'

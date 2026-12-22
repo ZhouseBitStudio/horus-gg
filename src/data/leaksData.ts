@@ -16,7 +16,7 @@ export const LEAKS_DATA: LeakItem[] = [
   {
     id: 'leak-lol-next',
     game: 'lol-pc',
-    status: 'CONFIRMED',
+    status: 'RUMOR',
     etaAr: 'يناير 2027 (New Dawn)',
     etaEn: 'January 2027 (New Dawn)',
     titleAr: 'تحديث "League Next / New Dawn" — أكبر تغيير في تاريخ لول بي سي',
@@ -39,7 +39,7 @@ export const LEAKS_DATA: LeakItem[] = [
   {
     id: 'leak-wr-patch8',
     game: 'wild-rift',
-    status: 'CONFIRMED',
+    status: 'RUMOR',
     etaAr: '6 يناير 2027 — التحديث 8.0',
     etaEn: 'Jan 6, 2027 — Patch 8.0',
     titleAr: 'وصول Aphelios و Renata Glasc لوايلد ريفت + ثيم Shurima في التحديث 8.0',
@@ -85,7 +85,7 @@ export const LEAKS_DATA: LeakItem[] = [
   {
     id: 'leak-lol-locke',
     game: 'lol-pc',
-    status: 'CONFIRMED',
+    status: 'RUMOR',
     etaAr: 'متاح / آخر الموسم',
     etaEn: 'Late 2026',
     titleAr: 'البطل Locke (The Ashen Exorcist) ووقف إطلاق الأبطال الجدد مؤقتًا لأجل League Next',
