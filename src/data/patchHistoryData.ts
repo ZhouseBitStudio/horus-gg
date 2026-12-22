@@ -787,6 +787,28 @@ export const VALORANT_HISTORY_META: Record<string, ValorantReleaseMeta> = {
     releaseEpisode: 'Episode 1 Act 2 (Patch 1.05)',
     releaseDate: 'Aug 2020',
   },
+  // Release episodes for the rest of the roster (well-known launch order);
+  // Miks has no verified local release record, so it stays unlisted and the
+  // UI labels the date unavailable instead of inventing one.
+  Breach: { releaseEpisode: 'Episode 1 Act 3 (Patch 1.10)', releaseDate: 'Oct 2020' },
+  Skye: { releaseEpisode: 'Episode 1 Act 3 (Patch 1.11)', releaseDate: 'Oct 2020' },
+  Yoru: { releaseEpisode: 'Episode 2 Act 1 (Patch 2.0)', releaseDate: 'Jan 2021' },
+  Astra: { releaseEpisode: 'Episode 2 Act 2 (Patch 2.04)', releaseDate: 'Mar 2021' },
+  'KAY/O': { releaseEpisode: 'Episode 3 Act 1 (Patch 3.0)', releaseDate: 'Jun 2021' },
+  Chamber: { releaseEpisode: 'Episode 3 Act 3 (Patch 3.10)', releaseDate: 'Nov 2021' },
+  Neon: { releaseEpisode: 'Episode 4 Act 1 (Patch 4.0)', releaseDate: 'Jan 2022' },
+  Fade: { releaseEpisode: 'Episode 4 Act 3 (Patch 4.08)', releaseDate: 'Apr 2022' },
+  Harbor: { releaseEpisode: 'Episode 5 Act 2 (Patch 5.08)', releaseDate: 'Oct 2022' },
+  Gekko: { releaseEpisode: 'Episode 6 Act 2 (Patch 6.04)', releaseDate: 'Mar 2023' },
+  Deadlock: { releaseEpisode: 'Episode 7 Act 1 (Patch 7.0)', releaseDate: 'Jun 2023' },
+  Tejo: { releaseEpisode: 'Season 2025 Act 1 (Patch 10.0)', releaseDate: 'Jan 2025' },
+  Waylay: { releaseEpisode: 'Season 2025 Act 2 (Patch 10.05)', releaseDate: 'Mar 2025' },
+  Reyna: { releaseEpisode: 'Beta / Launch (Patch 1.0)', releaseDate: 'Jun 2020' },
+  Raze: { releaseEpisode: 'Beta / Launch (Patch 1.0)', releaseDate: 'Jun 2020' },
+  Sage: { releaseEpisode: 'Beta / Launch (Patch 1.0)', releaseDate: 'Jun 2020' },
+  Phoenix: { releaseEpisode: 'Beta / Launch (Patch 1.0)', releaseDate: 'Jun 2020' },
+  Brimstone: { releaseEpisode: 'Beta / Launch (Patch 1.0)', releaseDate: 'Jun 2020' },
+  Cypher: { releaseEpisode: 'Beta / Launch (Patch 1.0)', releaseDate: 'Jun 2020' },
 };
 
 export interface MultiBuildPreset {

@@ -579,6 +579,24 @@ export const EXTRA_CHAMPION_TRICKS: Record<string, { lol: ChampionProTrick; wr?:
       ],
       summaryAr: 'عزل الخصم ورا الجدار بـ R يقلب أصعب تيم فايت لـ 1v1 مضمونة.',
       summaryEn: 'Wall-kidnapping carries with R turns teamfights into clean isolations.'
+    },
+    wr: {
+      titleAr: 'سحب الخصم ورا الجدار بالألتميت واستخدام المهارة 2 كـ Unstoppable',
+      titleEn: "K'Sante W CC Immunity & All Out Wall-Kidnap Ult (Wild Rift)",
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'اضغط المهارة 2 (Path Maker) لصد أي CC تقيل أو تقليل أكبر ضربة في القتال، ثم اندفع بالخصم لجدار.',
+        'اسحب الخصم بالألتميت (All Out) من ورا جدار سميك عشان تفصله عن فريقه تماماً في الـ 1v1.',
+        'تقدر تضرب Q3 (الزوبعة) وتدخل عليها فوراً بالمهارة 3 أو 2 لتأكيد السحب.'
+      ],
+      tipsEn: [
+        'Hold Skill 2 to absorb heavy burst and ignore crowd control.',
+        'Angle the ultimate into thick walls to kidnap a priority target away from their team.',
+        'Chain the third Q knock-up directly into Skill 2 or the ultimate.'
+      ],
+      summaryAr: 'عزل الخصم ورا الجدار بالألتميت يقلب أصعب تيم فايت لـ 1v1 مضمونة.',
+      summaryEn: 'Wall-kidnapping carries with the ultimate turns teamfights into clean isolations.'
     }
   },
   Gwen: {

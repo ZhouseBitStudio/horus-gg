@@ -408,7 +408,7 @@ export const CHAMPION_VS_TIPS: Record<string, string[]> = {
   ],
   Ornn: [
     "W (Bellows Breath) بيتعنه ويحميه، وبعدها E (Searing Charge) بيصدمك في حيطة ويرفعك؛ ابعد عن الحيطة.",
-    "R (Call of the Forge God) بيجيلك عنبر من مكانين؛ استعد تشوفه وتتحرك لجنب في التانية.",
+    "الألتميت بيجيلك عنبر من مكانين؛ استعد تشوفه وتتحرك لجنب في التانية.",
   ],
   Pantheon: [
     "W (Shield Vault) بيثبتك ويقفز عليك، وبعدين E (Aegis Assault) بيصد الضربات من ناحية معينة؛ لف حواليه.",

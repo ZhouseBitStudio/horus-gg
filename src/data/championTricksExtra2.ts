@@ -19,6 +19,24 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       ],
       summaryAr: 'التحكم في زوايا E وإحياء الفريق يقلب أي تيم فايت خسران.',
       summaryEn: 'Clean E swing angles and Scoundrel revives swing losing fights.'
+    },
+    wr: {
+      titleAr: 'تريكة الدوران بالمهارة 3 وإلغاء الضربة التانية للـ Kite',
+      titleEn: 'Akshan Skill 3 Swing Angles & Double-Shot Cancel (Wild Rift)',
+      level: 'احترافي',
+      levelEn: 'Pro',
+      tipsAr: [
+        'اضرب ضربة عادية واحدة واتحرك فوراً (بدل ما تكمل التانية) لتاخد سرعة حركة عالية للـ Kite.',
+        'وجّه خطاف المهارة 3 على جدار بعيد عن الخصم عشان تدور بزاوية آمنة بدون ما تصطدم بالبطل وتقف.',
+        'اخطف إحياء حلفائك بقتل صاحب علامة Scoundrel قبل ما ينسحب في التيم فايت.'
+      ],
+      tipsEn: [
+        'Cancel your second passive auto by moving immediately for free bonus Move Speed.',
+        'Hook walls away from enemies so Skill 3 spins cleanly without body-blocking early.',
+        'Prioritize Scoundrel-marked enemies in teamfights to revive fallen allies.'
+      ],
+      summaryAr: 'التحكم في زوايا المهارة 3 وإحياء الفريق يقلب أي تيم فايت خسران.',
+      summaryEn: 'Clean swing angles and Scoundrel revives swing losing fights.'
     }
   },
   Alistar: {
@@ -1559,6 +1577,24 @@ export const EXTRA_CHAMPION_TRICKS_2: Record<string, { lol: ChampionProTrick; wr
       ],
       summaryAr: 'تريكة R2-W مع الـ Fear الجاهز تحسم التيم فايت في ثانية واحدة.',
       summaryEn: 'R2-into-W Fear engages and anti-dash Gloom procs shut down mobile teams.'
+    },
+    wr: {
+      titleAr: 'إيقاف كل الداشات بـ Passive Fear وكمبو الألتميت مع المهارة 2',
+      titleEn: 'Vex Anti-Dash Fear & Ult Recast + Skill 2 AoE Fear (Wild Rift)',
+      level: 'أساسي',
+      levelEn: 'Basic',
+      tipsAr: [
+        'لما الـ Fear (Doom) يبقى جاهز، اقرب بإعادة الألتميت وسط الفريق واضغط المهارة 2 فوراً لعمل Fear واسع صعب يتفادوه.',
+        'اضرب دايماً علامات Gloom اللي بتظهر على الخصم كل ما يعمل Dash لتصفر الـ Fear أسرع.',
+        'ما تصرفش الـ Fear على مينيونز لو جانجلر الخصم عنده Dash ومختفي.'
+      ],
+      tipsEn: [
+        'With Doom Fear ready, recast the ultimate into enemies and press Skill 2 immediately for an AoE Fear.',
+        'Detonate Gloom marks whenever dash champions jump to recharge Fear fast.',
+        'Hold Fear safely when enemy divers are nearby.'
+      ],
+      summaryAr: 'إعادة الألتميت مع المهارة 2 والـ Fear الجاهز تحسم التيم فايت في ثانية واحدة.',
+      summaryEn: 'Ult-recast into Skill 2 Fear and anti-dash Gloom procs shut down mobile teams.'
     }
   },
   Xayah: {

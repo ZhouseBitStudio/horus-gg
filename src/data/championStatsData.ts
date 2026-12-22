@@ -1481,3 +1481,24 @@ export function getWildRiftRunesCatalog(): WildRiftRuneEntry[] {
     .map(([name, entry]) => ({ name, keystone: entry.keystone, champions: [...entry.champions].sort() }))
     .sort((a, b) => b.champions.length - a.champions.length || a.name.localeCompare(b.name));
 }
+
+/**
+ * Norra is Wild Rift-exclusive: she exists in the official WR roster slug
+ * list, has local win/pick/ban stats above and an official image, but she is
+ * absent from the LoL PC champion feed the roster is built from, and no
+ * abilities/build were captured locally. This record carries only what is
+ * verified locally so the roster can merge her without invented data.
+ * Abilities and build still need a real capture before her page can be complete.
+ */
+export const NORRA_WILD_RIFT_CHAMPION = {
+  id: 'Norra',
+  name: 'Norra',
+  nameAr: 'نورا',
+  game: 'wild-rift' as const,
+  lane: 'Mid',
+  image:
+    'https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6a1ba2f0d1178b81cf869741e94e9453ffd3e69f-285x323.jpg?accountingTag=WR',
+  stats: WR_CHAMPION_STATS['Norra'] ?? null,
+  abilitiesCaptured: false,
+  buildCaptured: false,
+};

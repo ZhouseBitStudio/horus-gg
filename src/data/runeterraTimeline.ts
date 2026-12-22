@@ -46,7 +46,7 @@ export const RUNETERRA_TIMELINE: RuneterraEra[] = [
       'سقوط العاصمة حوّل شوريما لصحراء، وحكايتها بقت أسطورة لآلاف السنين لحد ما رجعت تظهر تاني.',
     ],
     detailsEn: [
-      'The Ascended were mortals transformed by the Sun Disc into immortal god-warriors, among them Nasus and Renekton.',
+      'The Ascended were mortals transformed by the Sun Disc into immortal great spirit-warriors, among them Nasus and Renekton.',
       'The capital’s fall turned Shurima into desert, and its story became myth for thousands of years.',
     ],
   },

@@ -426,14 +426,26 @@ export function getRuneTreeInfo(name: string): RuneTreeMeta | undefined {
   return undefined;
 }
 
+// Captured descriptions lost their numbers and kept the spacing around them
+// ("ضرر متكيف ."), which reads as a broken sentence. Normalise punctuation
+// spacing on the way out instead of editing every captured string.
+function cleanRuneDesc(text: string): string {
+  return text
+    .replace(/\s+([.،,:؛!?%])/g, '$1')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 export function getRuneDesc(name: string, lang: 'ar' | 'en' | 'eg'): string {
   if (!name) return '';
   const k = lang === 'en' ? 'en' : 'ar';
   const n = normRune(name);
-  if (RUNE_DESCRIPTIONS[n]) return RUNE_DESCRIPTIONS[n][k];
+  if (RUNE_DESCRIPTIONS[n]) return cleanRuneDesc(RUNE_DESCRIPTIONS[n][k]);
   for (const part of name.split(/[/+|·]/)) {
     const np = normRune(part.trim());
-    if (RUNE_DESCRIPTIONS[np]) return RUNE_DESCRIPTIONS[np][k];
+    if (RUNE_DESCRIPTIONS[np]) return cleanRuneDesc(RUNE_DESCRIPTIONS[np][k]);
   }
   return '';
 }

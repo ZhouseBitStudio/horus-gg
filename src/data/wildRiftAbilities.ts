@@ -3846,7 +3846,7 @@ export const WILD_RIFT_PROFILES: Record<string, WildRiftChampProfile> = {
       },
       {
         "slot": "4",
-        "nameEn": "CALL OF THE FORGE GOD",
+        "nameEn": "CALL OF THE FORGE great spirit",
         "nameAr": "نداء سيد المصهر",
         "descAr": "يستدعي أورن مخلوق طبيعة ضخمًا في موقع معين يندفع نحوه بسرعة متزايدة، ملحقًا الضرر بالأعداء الذين يدهسهم، كما يتم إبطاؤهم ويصابون بتأثير الوهن. يستطيع أورن إعادة إلقاء القدرة للاندفاع نحو المخلوق، بحيث يعيد توجيهه بالاتجاه الذي يصيبه منه، مما يجعل المخلوق يصيب أي عدو يدهسه ويطيح به في الهواء، فيلحق به الضرر ذاته ويصيبه بتأثير الوهن من جديد.",
         "descEn": "Ornn summons a massive elemental at a location which travels toward him with increasing speed. Enemies run over by the elemental take damage, are slowed and are made Brittle. Ornn can recast the ability to charge into the elemental, redirecting it in the direction he hits it, causing the elemental to affect any enemies it runs over to be knocked up, dealing the same damage and re-applying Brittle.",

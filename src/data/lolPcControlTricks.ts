@@ -32,7 +32,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'اختار مسكة واحدة والتزم بيها أسبوعين على الأقل؛ تغيير المسكة كل يوم بيخلي العضلة تبدأ من الأول.',
     proNoteEn: 'Pick one grip and stick with it for at least two weeks; switching grips daily resets your muscle memory.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-windows-mouse',
@@ -58,7 +58,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'القاعدة الذهبية: ثبّت الإحساس وما تغيروش كل ماتش. الإحساس لوحده مش بيكسب، بس عدم ثباته بيخليك تتدرب من الأول كل مرة.',
     proNoteEn: 'Golden rule: lock your sensitivity and stop changing it every game. Consistency beats chasing a magic number.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-mouse-sens',
@@ -84,7 +84,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'مفيش رقم سحري: اللعبة دي عن نقل المؤشر بدقة والضغط في مكانه، مش عن لفات 360 درجة زي الشوترز. اللي يريح إيدك ويخليك دقيق هو الصح.',
     proNoteEn: 'There is no magic number: League is about accurate cursor travel and timely clicks, not 360-degree aim. The right sensitivity is the one your hand controls cleanly.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-cursor-placement',
@@ -110,7 +110,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'المحترفين مش بس بيضغطوا أسرع منك، لكن المؤشر عندهم بيكون في المكان الصح قبل ما يحتاجوه بثانية.',
     proNoteEn: 'Pros do not just click faster; their cursor is already in the right spot a second before the click matters.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-click-discipline',
@@ -136,7 +136,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'اللاعب الشاطر بيضغط كليكات أقل من المبتدئ في المتوسط، لأن كل كليكة عنده ليها سبب.',
     proNoteEn: 'Good players actually average fewer clicks than beginners, because every click has a purpose.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-stop-hold',
@@ -162,7 +162,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'كتير من المبتدئين بيعملوا كليك يمين عشوائي عشان يوقفوا بطلك؛ S أسرع وأدق وبتحمي مسار الحركة.',
     proNoteEn: 'Many beginners spam right-clicks to stop; S is faster, exact, and does not mess up your movement path.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-mouse-buttons',
@@ -188,7 +188,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'مش لازم تستخدم كل الأزرار: زر واحد بس زاد سرعتك في الفلاش أو تفادي سكيلشوت يبقى مكسب كبير.',
     proNoteEn: 'You do not need every button: even one button that makes Flash or dodging faster is a real gain.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-ergonomics',
@@ -214,7 +214,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'ألم الرسغ أو تنميل الصوابع علامة تحذير؛ لو حسيت بيه استرح فوراً وما تضغطش على نفسك عشان ماتش كمان.',
     proNoteEn: 'Wrist pain or numb fingers is a warning sign; if you feel it, rest immediately instead of pushing for one more game.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
 
   // ===================== PC MOUSE MOVEMENT =====================
@@ -242,7 +242,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'الحركة بين الضربات بتخليك تتفادى سكيلشوتات وتاخد ضرر أقل، وبتعلّمك تكسب الفايتات بالحركة مش بالدمج بس.',
     proNoteEn: 'Moving between attacks dodges skillshots and reduces the damage you take, teaching you to win fights with movement, not just raw damage.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-attack-move',
@@ -268,7 +268,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'مفيش زر سحري يخلي الضرب على الأبطال فقط: دقة مكان المؤشر هي اللي بتحدد هدف الـAttack Move.',
     proNoteEn: 'There is no magic champion-only attack-move key: cursor placement determines the target.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-attack-move-cursor',
@@ -292,7 +292,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'الإعداد يساعدك تختار الهدف الأقرب للمؤشر، لكنه لا يضمن ضرب بطل لوحده وسط الوحدات.',
     proNoteEn: 'This helps you choose the unit nearest your cursor; it does not guarantee champion-only attacks.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-bind-amc-leftclick',
@@ -318,7 +318,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'مش كل المحترفين بيستخدموها؛ اللي يريحك ويديك نفس النتيجة بعد تدريب أفضل من تقليد إعدادات حد تاني.',
     proNoteEn: 'Not every pro uses it; whatever feels natural after real practice beats copying someone else\'s setup.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-target-champions',
@@ -342,7 +342,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'استخدمه للكليك المباشر، واطفِ الـtoggle بعد الفايت عشان ما تنساش إنه شغال.',
     proNoteEn: 'Use it for direct clicks, and turn the toggle off after the fight so you do not forget it is active.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-dodge-mouse',
@@ -368,7 +368,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'الحركة الجانبية بتخلي الخصم يستهلك مانا وكولداون على الفاضي، وفي اللين ده أهم من أي ضرر.',
     proNoteEn: 'Sidestepping makes enemies waste mana and cooldowns for nothing, which in lane is worth more than a bit of chip damage.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
 
   // ===================== PC CAMERA CONTROL =====================
@@ -396,7 +396,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'أغلب المحترفين بيلعبوا بكاميرا مفتوحة. عشان تتعود عليها، العب في Co-op vs AI ولف الكاميرا بنفسك ناحية اللين وأنت راجع.',
     proNoteEn: 'Most pros play with an unlocked camera. To learn it, play Co-op vs AI and pan the camera to your lane yourself while walking back.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-camera-keys',
@@ -422,7 +422,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'قبل ما تقرر تدخل فايت أو تهرب، لمحة سريعة على F2–F5 بتحكيلك مين عنده ألتميت ومين هيموت قبل ما توصل.',
     proNoteEn: 'Before you commit to a fight or run away, a quick glance through F2-F5 tells you who has their ultimate and who dies before you arrive.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
 
   // ===================== PC SETTINGS =====================
@@ -450,7 +450,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'أغلب أخطاء المبتدئين مش من السكيل نفسه لكن من Normal Cast اللي بيخلي الضغطة تحتاج كليكتين؛ ابدأ Quick Cast من أول يوم.',
     proNoteEn: 'Most beginner ability mistakes come from Normal Cast needing two inputs, not from the spell itself; start with Quick Cast from day one.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-buffer-cast',
@@ -476,7 +476,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'مفيد بشكل خاص للكومبوزات اللي فيها سكيل + فلاش أو أكتر من سكيل ورا بعض في نص ثانية.',
     proNoteEn: 'It shines in combos that chain a spell into Flash or several spells inside half a second.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-clamp-cast',
@@ -502,7 +502,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'إعداد صغير بس بيوفر ثواني في كل فايت، وساعات الثانية هي الفرق بين إنك تمسك الخصم أو يهرب.',
     proNoteEn: 'A tiny option that saves seconds every fight, and a second is often the difference between catching the enemy and watching them escape.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-auto-attack',
@@ -528,7 +528,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'قبل ما تقفله اتأكد إنك بتضغط كليك على الأعداء بنفسك؛ قفله مع إهمال الكليك هيخليك تخسر ضرر في الفايت.',
     proNoteEn: 'Before turning it off, be sure you issue attacks yourself; disabling it while forgetting to click costs you damage in fights.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-self-cast',
@@ -554,7 +554,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'أكبر فايدة للـ Self Cast في الدفاع: Kayle R أو Lissandra R على نفسك ممكن يكون الفرق بين الموت والنجاة في أقل من ثانية.',
     proNoteEn: 'Self Cast shines defensively: a self-cast Kayle R or Lissandra R can be the difference between dying and surviving in under a second.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-level-up',
@@ -580,7 +580,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'اللفل بالكيبورد أسرع بكتير من الماوس، وساعات بينقذك من موت في اللين لو لفّلت السكيل اللي محتاجه في نفس لحظة الهجوم.',
     proNoteEn: 'Keyboard level-ups are much faster than the mouse and can save you in lane when the fight starts the same second you hit level six.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-hud-settings',
@@ -606,7 +606,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'إعدادات الواجهة مش رفاهية: مؤشر واضح + مدى ضرب ظاهر + معلومات على الشاشة = أخطاء أقل.',
     proNoteEn: 'Interface settings are not cosmetic: a clear cursor, visible attack range, and readable info mean fewer mistakes.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-extra-interface',
@@ -632,7 +632,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'غيّر 3 أو 4 إعدادات بس وجربهم أسبوع؛ لو غيرت كل حاجة مرة واحدة مش هتعرف إيه اللي فادك.',
     proNoteEn: 'Change three or four settings and live with them for a week; changing everything at once makes it impossible to tell what helped.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-shop-hotkeys',
@@ -658,7 +658,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'أهم حاجة في الرجوع للشوب مش سرعة الشراء بس، لكن إنك تخلص قبل ما العدو يرجع للين أو يلحقك.',
     proNoteEn: 'The point of fast shopping is not speed alone; it is finishing before the enemy returns to lane or catches you.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-minimap-settings',
@@ -684,7 +684,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'المبتدئ بيبص على الميني ماب لما يسمع Ping بس؛ اللاعب الشاطر بيبص من نفسه عشان يلحق يهرب أو يشوف الفرصة.',
     proNoteEn: 'Beginners look at the minimap only after a ping; strong players check on their own so they can escape early or spot a play.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-video-settings',
@@ -710,7 +710,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'كل ما الفريمات ثابتة وأعلى، استجابة الضغطات والمؤشر بتبقى أدق، وده يفرق في اللحظات اللي محتاجة رد فعل سريع.',
     proNoteEn: 'The steadier and higher your frame rate, the more responsive your clicks and cursor feel in moments that demand quick reactions.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-visual-clarity',
@@ -736,7 +736,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'العين بتاخد ثانية تعرف فيها إيه اللي حصل في الفايت؛ الألوان والتنبيهات الواضحة بتختصر التانية دي.',
     proNoteEn: 'Your eyes need a second to parse a fight; clear colors and sharp audio cues shorten that second.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-f9-minimap-lock',
@@ -762,7 +762,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'إعدادات صغيرة زي دي بتمنع أخطاء تافهة بتخرب فايتات، وبتفرق أكتر من أي تريكة مش هتتقنها.',
     proNoteEn: 'Small fixes like these prevent silly mistakes that throw fights, and they matter more than any trick you have not mastered.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-hotkeys-cheatsheet',
@@ -788,7 +788,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'اطبع الورقة دي أو حطها قصادك أول 10 ماتشات؛ مش محتاج تحفظها كلها في يوم واحد.',
     proNoteEn: 'Keep this sheet in front of you for your first ten games; you do not need to memorise it in one day.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-wasd-mode',
@@ -814,7 +814,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'النمط ده مش إجباري؛ ميزته إنه بيريح اليد اللي بتتعب من كثرة كليكات اليمين، وعيبه إنه لسه جديد ومحتاج تعوّد.',
     proNoteEn: 'The scheme is optional: it spares your hand from endless right-clicks, but it is still new and takes adjustment.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
 
   // ===================== PC TRAINING =====================
@@ -842,7 +842,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'آخر ضربة على المينيون هي أهم تمرين ماوس في اللعبة: بيعلمك التوقيت والدقة وقرار "أضرب ولا أمشي".',
     proNoteEn: 'Last-hitting is the single best mouse drill in League: it trains timing, accuracy, and the decision to hit or step back.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-kiting-drill',
@@ -866,7 +866,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'الكايتينج الحقيقي مش ضغط أسرع، لكن إيقاع ثابت: ضربة، حركة، ضربة، حركة. ابدأ بطيء وخلي العضلة تحفظ.',
     proNoteEn: 'Kiting is not faster clicking; it is a steady rhythm: attack, move, attack, move. Start slow and let muscle memory build.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-skillshot-drill',
@@ -892,7 +892,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'التكرار على نفس السكيل 20 مرة بيبني ذاكرة عضلية أسرع من لعبه في ماتشات بس.',
     proNoteEn: 'Repeating one skillshot 20 times builds muscle memory faster than only throwing it in games.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-flash-combo-drill',
@@ -918,7 +918,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'الفلاش أغلى مورد عندك (كولداون 5 دقايق)؛ استخدامه في صورة غلط بسبب عدم التدريب ممكن يخسرك الماتش.',
     proNoteEn: 'Flash is your most expensive resource (a 5-minute cooldown); wasting it because you never practised it can cost you the game.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-tower-drill',
@@ -944,7 +944,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'قاعدة التاور: متدخلش إلا وانت حاسب عدد الضربات اللي هتاخدها وطالع منها؛ التاور بيضرب أقوى كل ما تفضل جواه أطول.',
     proNoteEn: 'Tower rule: never dive without counting the hits you will take and the exit path; the longer you stay under a turret, the more it hurts.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-dodge-drill',
@@ -970,7 +970,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'الاتجاه الغلط في الهروب هو لورا في نفس خط الخصم؛ الحركة الجانبية هي اللي بتخلي السكيل يعدي من جنبك.',
     proNoteEn: 'The wrong way to dodge is straight backward along the caster line; stepping sideways is what makes the skillshot miss.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-warmup-routine',
@@ -996,7 +996,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'تسخين 10 دقايق قبل الرانكد أحسن من أول ماتش وانت لسه نايم على إيدك؛ ده تقريباً ماتش كامل بس لصالحك.',
     proNoteEn: 'Ten minutes of warm-up before ranked beats spending your first game shaking off rust; it is basically one game invested in yourself.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
   {
     id: 'trick-pc-review',
@@ -1022,7 +1022,7 @@ const LOL_PC_CONTROL_TRICKS_SOURCE: TrickEntry[] = [
     ],
     proNoteAr: 'التحسن الحقيقي مش إحساسك في يوم خالص، لكن خط بياني بيتغير على مدى أسابيع.',
     proNoteEn: 'Real improvement is not how you feel on one day; it is a trend line that moves over weeks.',
-    creatorCredit: 'HORUS GG',
+    creatorCredit: 'SOBEK GG',
   },
 ];
 
