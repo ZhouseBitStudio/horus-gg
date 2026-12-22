@@ -540,6 +540,21 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {homeSpotlight.slice(0, 3).map((m) => {
                 const { date, time } = splitTimeLabel(m.timeLabel);
+                const cairoDate = m.startsAt && Number.isFinite(Date.parse(m.startsAt))
+                  ? new Date(m.startsAt).toLocaleDateString(lang !== 'en' ? 'ar-EG' : 'en-US', {
+                      timeZone: 'Africa/Cairo',
+                      day: 'numeric',
+                      month: 'short',
+                    })
+                  : date;
+                const cairoTime = m.startsAt && Number.isFinite(Date.parse(m.startsAt))
+                  ? new Date(m.startsAt).toLocaleTimeString('en-US', {
+                      timeZone: 'Africa/Cairo',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: true,
+                    })
+                  : time;
                 const gameLabel = m.game === 'valorant' ? 'VALORANT' : m.game === 'wild-rift' ? 'Wild Rift' : 'LoL';
                 const gameAccent = getGameColors(m.game).accent;
                 const score = m.status === 'upcoming' ? null : seriesScore(m);
@@ -549,43 +564,39 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
 
                 return (
                   <div key={m.id} className="py-3 sm:py-3.5">
-                    {/* Mobile header: Game + League + Status/Time */}
+                    {/* Mobile header: clear Game + Tournament Name */}
                     <div className="mb-2 flex items-center justify-between gap-2 text-[11px] sm:hidden">
                       <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold" style={{ color: 'var(--text-secondary)' }}>
                         <BrandMark brand={m.game} className={m.game === 'wild-rift' ? 'w-5 h-3.5 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
-                        <span className="font-bold text-slate-200">{gameLabel}</span>
+                        <span className="font-bold text-slate-200 shrink-0">{gameLabel}</span>
                         {m.event && (
                           <>
-                            <span className="opacity-40">•</span>
-                            <span className="truncate">{lang !== 'en' ? m.eventAr || m.event : m.event}</span>
+                            <span className="opacity-40 shrink-0">•</span>
+                            <bdi dir="auto" className="text-slate-200 font-semibold leading-snug">
+                              {lang !== 'en' ? m.eventAr || m.event : m.event}
+                            </bdi>
                           </>
                         )}
                       </span>
-                      <span
-                        dir="ltr"
-                        className={`shrink-0 text-[10px] font-extrabold ${
-                          m.status === 'live' ? 'text-red-400' : ''
-                        }`}
-                        style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}
-                      >
-                        {m.status === 'live' ? '● LIVE' : time || date}
-                      </span>
+                      {m.status === 'live' && (
+                        <span dir="ltr" className="shrink-0 text-[10px] font-extrabold text-red-400">
+                          ● LIVE
+                        </span>
+                      )}
                     </div>
 
                     {/* Matchup Row */}
-                    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:grid-cols-[88px_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
                       <div className="hidden sm:flex flex-col items-center justify-center text-center gap-0.5">
-                        <span
-                          dir="ltr"
-                          className={`text-[11px] font-extrabold ${m.status === 'live' ? 'text-red-400' : ''}`}
-                          style={m.status === 'live' ? undefined : { color: 'var(--text-secondary)' }}
-                        >
-                          {m.status === 'live' ? '● LIVE' : time || date}
-                        </span>
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: m.game === 'lol-pc' ? '#e5c175' : gameAccent }}>
                           <BrandMark brand={m.game} className={m.game === 'wild-rift' ? 'w-4 h-3 shrink-0' : 'w-3 h-3 shrink-0'} />
                           <span>{gameLabel}</span>
                         </span>
+                        {m.event && (
+                          <bdi dir="auto" className="text-[10px] leading-tight line-clamp-1" style={{ color: 'var(--text-secondary)' }}>
+                            {lang !== 'en' ? m.eventAr || m.event : m.event}
+                          </bdi>
+                        )}
                       </div>
 
                       <a
@@ -597,13 +608,33 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                         <CrestTile logo={m.team1Logo} name={m.team1} size={32} />
                       </a>
 
-                      <bdi
-                        dir="ltr"
-                        className="shrink-0 px-2 text-xs sm:text-sm font-extrabold tabular-nums"
-                        style={{ color: m.status === 'live' ? '#f87171' : 'var(--text-secondary)' }}
-                      >
-                        {centerLabel}
-                      </bdi>
+                      <div className="shrink-0 px-2 flex flex-col items-center justify-center text-center gap-0.5">
+                        <bdi
+                          dir="ltr"
+                          className="text-xs sm:text-sm font-extrabold tabular-nums leading-none"
+                          style={{ color: m.status === 'live' ? '#f87171' : 'var(--text-secondary)' }}
+                        >
+                          {centerLabel}
+                        </bdi>
+                        {m.status === 'live' ? (
+                          <span dir="ltr" className="text-[10px] font-extrabold text-red-400">
+                            ● LIVE
+                          </span>
+                        ) : (
+                          <>
+                            {cairoDate && (
+                              <bdi dir="auto" className="text-[10px] font-semibold tabular-nums leading-tight" style={{ color: 'var(--text-secondary)' }}>
+                                {cairoDate}
+                              </bdi>
+                            )}
+                            {cairoTime && (
+                              <bdi dir="ltr" className="text-[10px] font-bold tabular-nums leading-tight" style={{ color: 'var(--brand-gold)' }}>
+                                {cairoTime}
+                              </bdi>
+                            )}
+                          </>
+                        )}
+                      </div>
 
                       <a
                         href={teamProfileHash(m.team2, m.game)}

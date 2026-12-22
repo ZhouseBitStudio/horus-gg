@@ -3095,7 +3095,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     ? `تفاصيل مباراة ${m.team1} ضد ${m.team2}`
                     : `Match details: ${m.team1} vs ${m.team2}`
                 }
-                className="shrink-0 px-2 sm:px-3 text-center cursor-pointer"
+                className="shrink-0 px-2 sm:px-3 flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer"
               >
                 {m.status === 'upcoming' ? (
                   <span dir={lang !== 'en' ? 'rtl' : 'ltr'} className="font-bold text-[10px] sm:text-xs" style={{ color: 'var(--text-secondary)' }}>{lang !== 'en' ? 'ضد' : 'VS'}</span>
@@ -3114,6 +3114,25 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {lang !== 'en' ? 'ضد' : 'vs'}
                   </span>
                 )}
+                {m.status === 'upcoming' && m.startsAt && Number.isFinite(Date.parse(m.startsAt)) && (
+                  <>
+                    <bdi dir="auto" className="text-[10px] font-semibold tabular-nums leading-tight" style={{ color: 'var(--text-secondary)' }}>
+                      {new Date(m.startsAt).toLocaleDateString(lang !== 'en' ? 'ar-EG' : 'en-US', {
+                        timeZone: 'Africa/Cairo',
+                        day: 'numeric',
+                        month: 'short',
+                      })}
+                    </bdi>
+                    <bdi dir="ltr" className="text-[10px] font-bold tabular-nums leading-tight" style={{ color: 'var(--brand-gold)' }}>
+                      {new Date(m.startsAt).toLocaleTimeString('en-US', {
+                        timeZone: 'Africa/Cairo',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true,
+                      })}
+                    </bdi>
+                  </>
+                )}
               </button>
               <a
                 href={teamProfileHash(m.team2, m.game)}
@@ -3129,12 +3148,14 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 </bdi>
               </a>
             </div>
-            <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
+            <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1.5 text-[10.5px] text-center" style={{ color: 'var(--text-secondary)' }}>
               {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
-              <bdi dir="auto" className="break-words">{lang !== 'en' ? m.eventAr || m.event : m.event}</bdi>
-              <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
-              {m.status !== 'live' && m.timeLabel && (
-                <span className="shrink-0 opacity-70">{lang !== 'en' ? '(بتوقيت القاهرة)' : '(Cairo time)'}</span>
+              <bdi dir="auto" className="font-semibold text-slate-200 break-words">{lang !== 'en' ? m.eventAr || m.event : m.event}</bdi>
+              {m.status !== 'upcoming' && m.timeLabel && (
+                <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
+              )}
+              {m.status !== 'live' && (m.startsAt || m.timeLabel) && (
+                <span className="shrink-0 opacity-75">{lang !== 'en' ? '(بتوقيت القاهرة)' : '(Cairo time)'}</span>
               )}
               {m.status === 'upcoming' && countdownLabel(m.startsAt, lang) && (
                 <span className="shrink-0 font-bold" style={{ color: 'var(--brand-gold)' }}>
