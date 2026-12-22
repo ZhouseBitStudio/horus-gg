@@ -48,9 +48,21 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/streamers/all';
+  const rawUrl = (event.notification.data && event.notification.data.url) || '/streamers/all';
+  const safePath = typeof rawUrl === 'string' && rawUrl.startsWith('/') ? rawUrl : '/streamers/all';
+
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+    (async () => {
+      // Never dump the user onto a 404 page when tapping a notification.
+      let targetUrl = safePath;
+      try {
+        const probe = await fetch(safePath, { method: 'HEAD', cache: 'no-store' });
+        if (!probe.ok) targetUrl = '/streamers/all';
+      } catch {
+        targetUrl = '/streamers/all';
+      }
+
+      const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of clientList) {
         if ('focus' in client) {
           client.focus();
@@ -63,6 +75,6 @@ self.addEventListener('notificationclick', (event) => {
       if (self.clients.openWindow) {
         return self.clients.openWindow(targetUrl);
       }
-    })
+    })()
   );
 });
