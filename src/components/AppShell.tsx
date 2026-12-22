@@ -1353,26 +1353,16 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
 
             {/* PayPal (International) */}
-            <div className="p-4 rounded-xl border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
-                  {lang !== 'en' ? 'باي بال (دعم دولي — PayPal)' : 'PayPal (International)'}
-                </span>
-                <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? 'من خارج مصر' : 'Worldwide'}
-                </span>
-              </div>
-              <a
-                href="https://paypal.me/MostafaAdel939"
-                target="_blank"
-                rel="noopener noreferrer"
-                dir="ltr"
-                className="w-full py-2.5 min-h-[44px] rounded-lg bg-[#0070ba] hover:bg-[#005ea6] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
-              >
-                <span>PayPal.Me / MostafaAdel939</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            </div>
+            <a
+              href="https://paypal.me/MostafaAdel939"
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="w-full py-3 min-h-[44px] rounded-lg bg-[#0070ba] hover:bg-[#005ea6] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>PayPal</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
+            </a>
 
             {/* WhatsApp Direct */}
             <a
