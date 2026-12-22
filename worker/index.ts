@@ -3745,21 +3745,48 @@ export default {
     const emptyLiveMap = (): LiveMapResult => ({ liveMap: {} });
     // Each live handler takes its own query parameter name: twitch-live-open
     // reads `slugs`, kick-live reads `slugs`, youtube-live reads `handles`.
-    const [twRes, kickRes, ytRes] = await Promise.all([
-      twitchSlugs.length > 0
-        ? handleTwitchLiveOpen(new URL(`https://local/api/twitch-live-open?slugs=${encodeURIComponent(twitchSlugs.join(','))}`), env).then((r) => r.json() as Promise<LiveMapResult>).catch(emptyLiveMap)
-        : Promise.resolve(emptyLiveMap()),
-      kickSlugs.length > 0
-        ? handleKickLive(new URL(`https://local/api/kick-live?slugs=${encodeURIComponent(kickSlugs.join(','))}`)).then((r) => r.json() as Promise<LiveMapResult>).catch(emptyLiveMap)
-        : Promise.resolve(emptyLiveMap()),
-      ytHandles.length > 0
-        ? handleYouTubeLive(new URL(`https://local/api/youtube-live?handles=${encodeURIComponent(ytHandles.join(','))}`), env).then((r) => r.json() as Promise<LiveMapResult>).catch(emptyLiveMap)
-        : Promise.resolve(emptyLiveMap()),
+    const chunk = <T,>(arr: T[], size: number): T[][] => {
+      const out: T[][] = [];
+      for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+      return out;
+    };
+    const mergeMaps = (list: LiveMapResult[]): Record<string, { viewerCount: number; title?: string }> => {
+      const out: Record<string, { viewerCount: number; title?: string }> = {};
+      for (const item of list) Object.assign(out, item.liveMap || {});
+      return out;
+    };
+
+    const uniqueTw = [...new Set(twitchSlugs)];
+    const uniqueKick = [...new Set(kickSlugs)];
+    const uniqueYt = [...new Set(ytHandles)];
+
+    const [twResults, kickResults, ytResults] = await Promise.all([
+      Promise.all(
+        chunk(uniqueTw, 40).map((batch) =>
+          handleTwitchLiveOpen(new URL(`https://local/api/twitch-live-open?slugs=${encodeURIComponent(batch.join(','))}`), env)
+            .then((r) => r.json() as Promise<LiveMapResult>)
+            .catch(emptyLiveMap)
+        )
+      ),
+      Promise.all(
+        chunk(uniqueKick, 50).map((batch) =>
+          handleKickLive(new URL(`https://local/api/kick-live?slugs=${encodeURIComponent(batch.join(','))}`))
+            .then((r) => r.json() as Promise<LiveMapResult>)
+            .catch(emptyLiveMap)
+        )
+      ),
+      Promise.all(
+        chunk(uniqueYt, 20).map((batch) =>
+          handleYouTubeLive(new URL(`https://local/api/youtube-live?handles=${encodeURIComponent(batch.join(','))}`), env)
+            .then((r) => r.json() as Promise<LiveMapResult>)
+            .catch(emptyLiveMap)
+        )
+      ),
     ]);
 
-    const twMap: Record<string, { viewerCount: number; title?: string }> = twRes.liveMap || {};
-    const kickMap: Record<string, { viewerCount: number; title?: string }> = kickRes.liveMap || {};
-    const ytMap: Record<string, { viewerCount: number; title?: string }> = ytRes.liveMap || {};
+    const twMap = mergeMaps(twResults);
+    const kickMap = mergeMaps(kickResults);
+    const ytMap = mergeMaps(ytResults);
 
     type LiveStateEntry = { platform: string; liveAt: number; lastSeenAt?: number };
     let prevState: Record<string, LiveStateEntry> = {};

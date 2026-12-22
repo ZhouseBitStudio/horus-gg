@@ -137,7 +137,10 @@ export async function loadSiteBootstrap(): Promise<SiteBootstrapPayload | null> 
 
   const task = (async (): Promise<SiteBootstrapPayload | null> => {
     // Try R2 CDN first (0 Worker invocations!)
-    const fromR2 = await cachedJsonFetch<SiteBootstrapPayload>(R2_BOOTSTRAP_URL, 30 * 1000, {
+    // Minute bucket prevents Cloudflare's zone Browser Cache TTL (max-age=14400)
+    // from serving stale bootstrap data for hours in the same browser.
+    const r2Url = `${R2_BOOTSTRAP_URL}?m=${Math.floor(Date.now() / 60000)}`;
+    const fromR2 = await cachedJsonFetch<SiteBootstrapPayload>(r2Url, 30 * 1000, {
       timeoutMs: 3500,
     });
     if (fromR2 && fromR2.ok) {
