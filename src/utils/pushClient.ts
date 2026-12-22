@@ -16,7 +16,7 @@ export function getBrowserUnlockGuide(lang: 'ar' | 'en'): {
   siteHost: string;
 } {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-  const host = typeof window !== 'undefined' ? window.location.hostname : 'horus-gg.horusgg.workers.dev';
+  const host = typeof window !== 'undefined' ? window.location.hostname : 'sobekgg.com';
   const isAndroid = /Android/i.test(ua);
   const isIos = /iPad|iPhone|iPod/i.test(ua);
   const isSamsung = /SamsungBrowser/i.test(ua);
