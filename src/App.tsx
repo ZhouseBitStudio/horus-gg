@@ -1474,6 +1474,17 @@ export function App() {
             <span dir="ltr" className="font-display font-black text-xs tracking-wider" style={{ color: 'var(--text-primary)' }}>
               SOBEK <span className="text-[var(--amber-text)]">GG</span>
             </span>
+            <span
+              dir="ltr"
+              className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider leading-none border"
+              style={{
+                color: 'var(--brand-gold)',
+                borderColor: 'rgba(205,174,110,0.45)',
+                backgroundColor: 'rgba(205,174,110,0.12)',
+              }}
+            >
+              BETA
+            </span>
             <span className="opacity-50">© 2026</span>
           </div>
           <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">

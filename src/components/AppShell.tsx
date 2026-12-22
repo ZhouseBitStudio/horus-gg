@@ -761,6 +761,17 @@ export const AppShell: React.FC<AppShellProps> = ({
                 className="w-4 h-4 object-contain shrink-0 select-none"
               />
               <span>{lang !== 'en' ? 'سوبك AI' : 'AI Coach'}</span>
+              <span
+                dir="ltr"
+                className="px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider leading-none border"
+                style={{
+                  color: 'var(--brand-gold)',
+                  borderColor: 'rgba(205,174,110,0.45)',
+                  backgroundColor: 'rgba(205,174,110,0.12)',
+                }}
+              >
+                BETA
+              </span>
             </button>
             {!isAppInstalled && (deferredInstallPrompt || isIosSafari) && (
               <button

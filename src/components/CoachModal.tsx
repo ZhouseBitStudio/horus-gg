@@ -1101,6 +1101,17 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               <span className="font-display font-black text-sm truncate" style={{ color: 'var(--text-primary)' }}>
                 {lang === 'ar' ? 'سوبك AI' : 'Sobek AI'}
               </span>
+              <span
+                dir="ltr"
+                className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0 border"
+                style={{
+                  color: 'var(--brand-gold)',
+                  borderColor: 'rgba(205,174,110,0.45)',
+                  backgroundColor: 'rgba(205,174,110,0.12)',
+                }}
+              >
+                BETA
+              </span>
             </div>
           )}
 
@@ -1659,8 +1670,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       </form>
       <p className="px-3 pb-2 text-center text-[10px] opacity-60" style={{ color: 'var(--text-secondary)' }}>
         {lang === 'ar'
-          ? 'الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي على أخطاء — راجع صفحة البطل للتفاصيل الدقيقة.'
-          : 'AI-generated answers may contain mistakes — verify details on the champion page.'}
+          ? 'نسخة تجريبية (بيتا) — الإجابات مولّدة بالذكاء الاصطناعي وقد تحتوي على أخطاء، راجع صفحة البطل للتفاصيل الدقيقة.'
+          : 'Beta version — AI-generated answers may contain mistakes; verify details on the champion page.'}
       </p>
         </div>
       </div>
