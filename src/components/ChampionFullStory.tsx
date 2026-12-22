@@ -805,10 +805,10 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
           </div>
         )}
 
-        {/* Story prose — Spotify-Lyrics synced mode when timestamps JSON is loaded */}
+        {/* Story prose — clean flowing text synced to audio */}
         <div
           dir={activeIsAr ? 'rtl' : 'ltr'}
-          className={`space-y-4 ${activeIsAr ? 'text-right' : 'text-left'}`}
+          className={`space-y-2 ${activeIsAr ? 'text-right' : 'text-left'}`}
         >
           {syncSegments && syncSegments.length > 0 ? (
             syncSegments.map((seg, sIdx) => {
@@ -820,34 +820,17 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                   ref={(el) => {
                     segmentRefs.current[sIdx] = el;
                   }}
-                  className="group relative rounded-xl px-4 py-3 transition-all duration-300 border-s-2"
+                  className="group relative ps-3 pe-1 py-1.5 transition-colors duration-300 border-s-2"
                   style={{
-                    borderColor: isActive ? '#d9a84e' : sIdx === 0 ? 'rgba(217,168,78,0.45)' : 'transparent',
-                    backgroundColor: isActive ? 'rgba(217,168,78,0.11)' : 'transparent',
-                    boxShadow: isActive ? '0 0 0 1px rgba(217,168,78,0.2) inset' : 'none',
+                    borderColor: isActive ? '#d9a84e' : 'transparent',
+                    backgroundColor: isActive ? 'rgba(217,168,78,0.07)' : 'transparent',
                   }}
                 >
-                  <div className="mb-1.5 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleJumpToSegment(seg.start)}
-                      dir="ltr"
-                      title={activeIsAr ? 'اضغط لتشغيل الصوت من هنا' : 'Jump audio here'}
-                      className="inline-flex items-center gap-1.5 text-[10.5px] font-bold tabular-nums rounded-full px-2 py-0.5 cursor-pointer transition-colors"
-                      style={{
-                        color: isActive ? '#f3cf7a' : 'rgba(148,163,184,0.65)',
-                        backgroundColor: isActive ? 'rgba(217,168,78,0.16)' : 'rgba(255,255,255,0.03)',
-                      }}
-                    >
-                      <Play className="w-2.5 h-2.5 fill-current" />
-                      <span>{formatAudioTime(seg.start)}</span>
-                    </button>
-                  </div>
-
                   {activeIsAr ? (
                     <p
-                      className={`${bodyClass} cursor-pointer transition-colors duration-300`}
+                      className={`${bodyClass} max-w-none leading-relaxed cursor-pointer transition-colors duration-300`}
                       onClick={() => handleJumpToSegment(seg.start)}
+                      title="اضغط لتشغيل الصوت من هنا"
                       style={{
                         color: isActive ? '#ffffff' : activeSegIdx >= 0 ? 'rgba(203,213,225,0.72)' : '#d8dde6',
                         fontWeight: isActive ? 600 : 400,
@@ -856,9 +839,10 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
                       {seg.text}
                     </p>
                   ) : (
-                    <div className="space-y-2.5">
+                    <div className="space-y-2">
                       <p
-                        className={`${bodyClass} transition-colors duration-300`}
+                        className={`${bodyClass} max-w-none leading-relaxed cursor-pointer transition-colors duration-300`}
+                        onClick={() => handleJumpToSegment(seg.start)}
                         style={{
                           color: isActive ? '#ffffff' : activeSegIdx >= 0 ? 'rgba(203,213,225,0.72)' : '#d8dde6',
                           fontWeight: isActive ? 600 : 400,
