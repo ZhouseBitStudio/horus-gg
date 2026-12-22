@@ -176,6 +176,9 @@ interface UnifiedItem {
   id: string;
   name: string;
   nameAr?: string;
+  /** Honest availability tag, e.g. a PC item sitting in the Wild Rift list. */
+  noteAr?: string;
+  noteEn?: string;
   gold: number;
   tags: string[];
   stats: string[];
@@ -472,6 +475,30 @@ function getItemCardStyle(it: UnifiedItem, lang: Lang) {
   return { badge, coloredStats, shortSummary, tip };
 }
 
+// Arabic names in the data often repeat the English name in parentheses
+// ("الساطور الأسود (Black Cleaver)"); the English name is shown separately,
+// so strip the parenthetical everywhere the Arabic name is displayed.
+function cleanArName(nameAr: string | undefined, nameEn?: string): string | undefined {
+  if (!nameAr) return nameAr;
+  const cleaned = nameAr.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim();
+  return cleaned || nameEn || nameAr;
+}
+
+// Items in the Wild Rift catalog that are LoL PC items (tier-3 boot upgrades,
+// removed PC items, PC support-quest line). They stay visible but tagged as
+// unconfirmed for Wild Rift instead of being presented as current WR items
+// or silently deleted.
+const WR_UNCONFIRMED_PC_ITEMS = new Set([
+  'armored-advance', 'armorcrusher-boots', 'chainlaced-crushers', 'crimson-lucidity',
+  'gunmetal-greaves', 'immortal-treads', 'spellslingers-shoes',
+  'divine-sunderer', 'goredrinker', 'galeforce', 'duskblade-of-draktharr',
+  'radiant-virtue', 'hullbreaker', 'experimental-hexplate', 'hexoptics-c44',
+  'fiendhunter-bolts', 'yun-tal-wildarrows', 'dusk-and-dawn', 'bloodletters-curse',
+  'overlords-bloodmail', 'black-mist-scythe', 'bulwark-of-the-mountain',
+  'whispering-circlet', 'diadem-of-songs', 'bandleglass-mirror', 'verdant-barrier',
+  'hearthbound-axe', 'winged-moonplate', 'fated-ashes',
+]);
+
 export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
   game,
   lang,
@@ -564,7 +591,9 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         map.set(it.id, {
           id: it.id,
           name: it.name,
-          nameAr: WR_ITEM_AR_NAMES[it.id] || matched?.nameAr,
+          nameAr: cleanArName(WR_ITEM_AR_NAMES[it.id] || matched?.nameAr, it.name),
+          noteAr: WR_UNCONFIRMED_PC_ITEMS.has(it.id) ? 'غير مؤكدة في وايلد ريفت — أصلها LoL PC' : undefined,
+          noteEn: WR_UNCONFIRMED_PC_ITEMS.has(it.id) ? 'Unconfirmed in Wild Rift — LoL PC item' : undefined,
           gold: it.gold,
           tags: it.stats,
           stats: lang !== 'en' && ar ? ar.statsAr : it.stats,
@@ -583,7 +612,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           map.set(m.id, {
             id: m.id,
             name: m.name,
-            nameAr: m.nameAr,
+            nameAr: cleanArName(m.nameAr, m.name),
             gold: m.gold,
             tags: m.statsEn,
             stats: lang !== 'en' ? (arDb ? arDb.statsAr : m.statsAr) : m.statsEn,
@@ -622,7 +651,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           // Keep the English name as the canonical key (for pro tips, icons and
           // search) and the Riot Arabic name as the localized subtitle.
           name: lang !== 'en' ? it.nameEn || it.name : it.name,
-          nameAr: lang !== 'en' ? it.name : undefined,
+          nameAr: lang !== 'en' ? cleanArName(it.name, it.nameEn) : undefined,
           gold: it.gold?.total || 0,
           tags: it.tags || [],
           stats: ar ? ar.statsAr : parsed.stats,
@@ -723,10 +752,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           if (itemCatFilter === 'Completed') return it.category === 'completed';
           if (itemCatFilter === 'Boots') return it.category === 'boots';
           if (itemCatFilter === 'Basic') return it.category === 'basic';
-          if (itemCatFilter === 'Damage') return statsJoined.includes('attack damage') || statsJoined.includes('armor penetration');
-          if (itemCatFilter === 'SpellDamage') return statsJoined.includes('ability power') || statsJoined.includes('magic penetration');
-          if (itemCatFilter === 'Armor') return statsJoined.includes('armor') || statsJoined.includes('magic resistance') || statsJoined.includes('health');
-          if (itemCatFilter === 'AttackSpeed') return statsJoined.includes('attack speed') || statsJoined.includes('critical');
+          if (itemCatFilter === 'Damage') return it.category !== 'boots' && (statsJoined.includes('attack damage') || statsJoined.includes('armor penetration'));
+          if (itemCatFilter === 'SpellDamage') return it.category !== 'boots' && (statsJoined.includes('ability power') || statsJoined.includes('magic penetration'));
+          // Tank means actual defenses; health alone pulled in half the shop.
+          if (itemCatFilter === 'Armor') return it.category !== 'boots' && (statsJoined.includes('armor') || statsJoined.includes('magic resistance'));
+          if (itemCatFilter === 'AttackSpeed') return it.category !== 'boots' && (statsJoined.includes('attack speed') || statsJoined.includes('critical'));
           return true;
         })
         .sort((a, b) => {
@@ -746,9 +776,20 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         if (!it.gold?.purchasable && !it.tags?.includes('Trinket')) return false;
         if (it.maps && it.maps['11'] === false) return false;
         if (itemCatFilter === 'Basic') {
-          if (it.gold.total > 1300 || it.tags?.includes('Consumable') || it.tags?.includes('Trinket')) return false;
+          if (
+            it.gold.total > 1300 ||
+            it.tags?.includes('Consumable') ||
+            it.tags?.includes('Trinket') ||
+            it.tags?.includes('Boots') ||
+            it.tags?.includes('Jungle') ||
+            it.tags?.includes('GoldPer')
+          ) return false;
         } else if (itemCatFilter === 'Consumable') {
           if (!it.tags?.includes('Consumable') && !it.tags?.includes('Trinket') && !it.tags?.includes('Vision')) return false;
+          if (it.tags?.includes('Boots') || it.tags?.includes('Damage') || it.tags?.includes('SpellDamage')) return false;
+        } else if (itemCatFilter === 'Armor') {
+          // Tank tab: armor/MR items, not every health component.
+          if (!it.tags?.includes('Armor') && !it.tags?.includes('SpellBlock')) return false;
         } else if (itemCatFilter !== 'all' && !it.tags?.includes(itemCatFilter)) {
           return false;
         }
@@ -880,6 +921,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                   <Coins className="w-3 h-3" />
                   <span>{selectedItem.gold}</span>
                 </span>
+                {(lang !== 'en' ? selectedItem.noteAr : selectedItem.noteEn) && (
+                  <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-400">
+                    {lang !== 'en' ? selectedItem.noteAr : selectedItem.noteEn}
+                  </span>
+                )}
               </div>
               <h1 className="text-xl sm:text-2xl font-black leading-snug">
                 {lang !== 'en' && selectedItem.nameAr ? selectedItem.nameAr : selectedItem.name}
@@ -1446,14 +1492,14 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
         // the hover tooltip, which is portaled so no card can clip it.
         <div
           className="grid gap-2"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(48px, 1fr))' }}
+          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(92px, 1fr))' }}
         >
           {visibleItems.map((it) => {
             const { badge, tip } = getItemCardStyle(it, lang);
             const iconSrc = it.iconUrl || getItemIcon(it.id, liveVersion);
             // The tooltip already prints the English name, so drop the
             // parenthetical from the Arabic one to avoid "X (Y) • Y".
-            const arName = it.nameAr?.replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/, '').trim() || it.nameAr;
+            const arName = cleanArName(it.nameAr, it.name);
             return (
               <ItemTooltip
                 key={it.id}
@@ -1476,18 +1522,30 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                     e.stopPropagation();
                     openItem(it, false);
                   }}
-                  aria-label={lang !== 'en' && it.nameAr ? `${it.nameAr} (${it.name})` : it.name}
-                  className="cv-auto w-full aspect-square rounded-lg border overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                  aria-label={lang !== 'en' && arName ? `${arName} (${it.name})` : it.name}
+                  className="cv-auto w-full rounded-lg border overflow-hidden cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg flex flex-col items-center gap-1 p-2"
                   style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
                 >
                   {iconSrc ? (
-                    <img src={iconSrc} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    <img src={iconSrc} alt="" loading="lazy" decoding="async" className="w-12 h-12 rounded-md object-cover" />
                   ) : (
                     <span
-                      className="flex h-full w-full items-center justify-center text-[10px] font-bold"
+                      className="flex h-12 w-12 items-center justify-center text-[10px] font-bold"
                       style={{ color: 'var(--text-secondary)' }}
                     >
                       {it.name.slice(0, 2)}
+                    </span>
+                  )}
+                  <span className="text-[11px] font-bold leading-tight text-center break-words">
+                    {lang !== 'en' && arName ? arName : it.name}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[var(--amber-text)]">
+                    <Coins className="w-3 h-3" />
+                    {it.gold}
+                  </span>
+                  {(lang !== 'en' ? it.noteAr : it.noteEn) && (
+                    <span className="text-[9px] font-bold text-amber-400 text-center leading-tight">
+                      {lang !== 'en' ? 'غير مؤكدة في وايلد ريفت' : 'Unconfirmed in WR'}
                     </span>
                   )}
                 </button>
@@ -1516,6 +1574,11 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
                 <div className="min-w-0 space-y-1">
                   <div className="font-bold text-[13px] leading-tight">
                     {lang !== 'en' && it.nameAr ? it.nameAr : it.name}
+                    {(lang !== 'en' ? it.noteAr : it.noteEn) && (
+                      <span className="ms-2 text-[10px] font-bold text-amber-400">
+                        {lang !== 'en' ? it.noteAr : it.noteEn}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {it.stats.slice(0, 3).map((st, idx) => (

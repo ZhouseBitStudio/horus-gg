@@ -8,7 +8,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('push', (event) => {
   let data = {
-    title: 'HORUS GG — بث مباشر',
+    title: 'SOBEK GG — بث مباشر',
     body: 'أحد صناع المحتوى المفضلين طلع لايف الآن!',
     icon: '/logo.png',
     url: '/streamers/all',

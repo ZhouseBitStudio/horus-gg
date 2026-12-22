@@ -118,7 +118,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
           <div>
             <h1 className="text-lg sm:text-xl font-black">{isAr ? 'الإعدادات والتحكم' : 'Settings & Control Panel'}</h1>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              {isAr ? 'تخصيص الموقع، الحساب، الإشعارات، وأيقونة حورس' : 'Customize site, account, alerts, and Horus AI'}
+              {isAr ? 'تخصيص الموقع، الحساب، الإشعارات، وأيقونة سوبك' : 'Customize site, account, alerts, and Sobek AI'}
             </p>
           </div>
         </div>
@@ -209,7 +209,7 @@ export const SettingsAdminView: React.FC<SettingsAdminViewProps> = ({
         {/* Floating Horus Icon */}
         <div className="p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
           <div>
-            <div className="text-sm font-black">{isAr ? 'أيقونة حورس AI العائمة' : 'Floating Horus AI Icon'}</div>
+            <div className="text-sm font-black">{isAr ? 'أيقونة سوبك AI العائمة' : 'Floating Sobek AI Icon'}</div>
             <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
               {isAr ? 'إظهار/إخفاء الأيقونة أو إرجاعها لمكانها الافتراضي' : 'Show/hide or reset floating icon position'}
             </div>

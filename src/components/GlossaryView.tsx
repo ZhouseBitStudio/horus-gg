@@ -111,6 +111,14 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ lang }) => {
                         {t.ar}
                       </span>
                     )}
+                    {(t.category === 'valorant' || t.category === 'ingame') && (
+                      <span
+                        className="rounded-full border px-2 py-0.5 text-[10px] font-bold"
+                        style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                      >
+                        {t.category === 'valorant' ? 'VALORANT' : 'LoL PC / Wild Rift'}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                     {ar ? t.short : t.shortEn}

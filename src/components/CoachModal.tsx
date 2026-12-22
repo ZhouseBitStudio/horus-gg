@@ -1,6 +1,6 @@
 import { navigateRoute } from '../utils/navigation';
 import React, { useEffect, useRef, useState } from 'react';
-import { History, Loader2, Maximize2, Mic, Minimize2, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
+import { Check, Copy, History, Loader2, Maximize2, Mic, Minimize2, Plus, RotateCcw, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
 import type { Lang } from '../types';
 import { INITIAL_CREATORS } from '../data/creatorsData';
@@ -43,7 +43,7 @@ interface CoachModalProps {
 const QUICK_PROMPTS: Record<CoachGameScope, Array<{ ar: string; en: string }>> = {
   all: [
     { ar: 'إزاي أعمل Carry في الرانك؟', en: 'How do I carry solo queue?' },
-    { ar: 'تريكة وبيلد Yasuo', en: 'Yasuo pro tricks & build' },
+    { ar: 'تريكة وبيلد Yasuo في LoL PC', en: 'LoL PC Yasuo pro tricks & build' },
     { ar: 'إزاي أكسر التانكات؟', en: 'How do I counter tanks?' },
     { ar: 'تريكة Jump Peeking في VALORANT', en: 'VALORANT Jump Peeking trick' },
   ],
@@ -130,15 +130,38 @@ function loadSavedThreads(): CoachThread[] {
   }
 }
 
+const PRONOUN_LABELS = new Set([
+  'هي', 'هو', 'هم', 'هن', 'إياها', 'إياه',
+  'she', 'her', 'he', 'him', 'they', 'them', 'it', 'its',
+]);
+
 function renderBidiSafeText(val: string): React.ReactNode {
-  const tokens = val.split(/([A-Za-z][A-Za-z0-9'’.:+\- ]*[A-Za-z0-9]|[A-Za-z])/g);
+  // Isolate Latin runs, percents (52.6%), tiers (S+ / A-) and cooldowns (180s)
+  // so RTL rendering never flips them to %52.6 / +S / ث180.
+  const tokens = val.split(
+    /(\b[SABCDF][+-]\b|\d+(?:\.\d+)?%|\d+(?:\.\d+)?s\b|[A-Za-z][A-Za-z0-9'’.:+-]*(?: [A-Za-z][A-Za-z0-9'’.:+-]*)*)/g
+  );
   return tokens.map((tok, i) =>
-    /^[A-Za-z]/.test(tok) ? (
-      <bdi key={i} dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+    /^(?:[A-Za-z]|\d|[SABCDF][+-]$)/.test(tok) && /[A-Za-z0-9]/.test(tok) && tok.trim() ? (
+      <bdi key={i} dir="ltr" className="bidi-ltr">
         {tok}
       </bdi>
     ) : (
       <React.Fragment key={i}>{tok}</React.Fragment>
+    )
+  );
+}
+
+/** URL text with break opportunities after separators, never mid-domain. */
+function renderUrlText(url: string): React.ReactNode {
+  return url.split(/(\/|\.|-|_)/g).map((part, i) =>
+    part === '/' || part === '.' || part === '-' || part === '_' ? (
+      <React.Fragment key={i}>
+        {part}
+        <wbr />
+      </React.Fragment>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
     )
   );
 }
@@ -153,6 +176,10 @@ function renderPlainWithItems(
 ): React.ReactNode {
   const segments = splitTextWithEntities(text);
   return segments.map((seg, idx) => {
+    // A pronoun must stay a pronoun, never become a repeated entity chip.
+    if (seg.type !== 'text' && PRONOUN_LABELS.has(seg.label.trim().toLowerCase())) {
+      return <React.Fragment key={idx}>{seg.label}</React.Fragment>;
+    }
     if (seg.type === 'item') {
       return (
         <button
@@ -160,7 +187,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onClickItem(seg.item)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex min-h-8 items-center gap-1 px-2 py-0.5 mx-0.5 rounded border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(205, 174, 110, 0.12)',
@@ -171,7 +198,7 @@ function renderPlainWithItems(
         >
           <img
             src={seg.item.icon}
-            alt={seg.item.name}
+            alt=""
             width={15}
             height={15}
             loading="lazy"
@@ -188,7 +215,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectChamp(seg.champ)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex min-h-8 items-center gap-1 px-2 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(56, 189, 248, 0.10)',
@@ -199,7 +226,7 @@ function renderPlainWithItems(
         >
           <img
             src={seg.champ.icon}
-            alt={seg.champ.name}
+            alt=""
             width={16}
             height={16}
             loading="lazy"
@@ -216,7 +243,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectRune(seg.rune)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex min-h-8 items-center gap-1 px-2 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(16, 185, 129, 0.12)',
@@ -227,7 +254,7 @@ function renderPlainWithItems(
         >
           <img
             src={seg.rune.icon}
-            alt={seg.rune.name}
+            alt=""
             width={15}
             height={15}
             loading="lazy"
@@ -244,7 +271,7 @@ function renderPlainWithItems(
           type="button"
           dir="ltr"
           onClick={() => onSelectCreator(seg.creator)}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
+          className="inline-flex min-h-8 items-center gap-1 px-2 py-0.5 mx-0.5 rounded-full border align-middle cursor-pointer transition-colors hover:bg-white/[0.08]"
           style={{
             unicodeBidi: 'isolate',
             backgroundColor: 'rgba(168, 85, 247, 0.12)',
@@ -256,7 +283,7 @@ function renderPlainWithItems(
           {seg.creator.avatar && (
             <img
               src={seg.creator.avatar}
-              alt={seg.creator.name}
+              alt=""
               width={16}
               height={16}
               loading="lazy"
@@ -292,13 +319,14 @@ function renderInlineParts(
         <button
           key={idx}
           type="button"
+          dir="auto"
           onClick={() => {
             navigateRoute(mdHash[2]);
           }}
-          className="underline font-bold cursor-pointer hover:opacity-80"
+          className="underline font-bold cursor-pointer hover:opacity-80 bidi-isolate"
           style={{ color: 'var(--brand-gold)' }}
         >
-          {mdHash[1]}
+          {renderBidiSafeText(mdHash[1])}
         </button>
       );
     }
@@ -310,10 +338,12 @@ function renderInlineParts(
           href={mdLink[2]}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline font-bold hover:opacity-80"
+          dir="auto"
+          title={mdLink[2]}
+          className="underline font-bold hover:opacity-80 bidi-isolate"
           style={{ color: 'var(--accent-blue)' }}
         >
-          {mdLink[1]}
+          {/^https?:\/\//.test(mdLink[1]) ? renderUrlText(mdLink[1]) : renderBidiSafeText(mdLink[1])}
         </a>
       );
     }
@@ -324,10 +354,11 @@ function renderInlineParts(
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline font-semibold break-all hover:opacity-80"
+          dir="ltr"
+          className="coach-link underline font-semibold hover:opacity-80"
           style={{ color: 'var(--accent-blue)' }}
         >
-          {part}
+          {renderUrlText(part)}
         </a>
       );
     }
@@ -470,6 +501,32 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   const [transcribing, setTranscribing] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [feedbackMap, setFeedbackMap] = useState<Record<string, 'up' | 'down'>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [failedPrompt, setFailedPrompt] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const stoppedByUserRef = useRef(false);
+
+  const copyAnswer = async (message: CoachMessage) => {
+    try {
+      await navigator.clipboard.writeText(message.content);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = message.content;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    setCopiedId(message.id);
+    window.setTimeout(() => setCopiedId((id) => (id === message.id ? null : id)), 1800);
+  };
+
+  const stopGeneration = () => {
+    stoppedByUserRef.current = true;
+    abortRef.current?.abort();
+  };
   const scrollRef = useRef<HTMLDivElement>(null);
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const speechRecRef = useRef<{ stop: () => void; abort?: () => void } | null>(null);
@@ -773,14 +830,18 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   }, [open, matchesSnapshot]);
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages, loading]);
+    if (!open) return;
+    const raf = window.requestAnimationFrame(() => {
+      if (scrollRef.current) {
+        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [open, messages, loading, activeThreadId]);
 
 
 
-  const sendMessage = async (textOverride?: string) => {
+  const sendMessage = async (textOverride?: string, appendUser = true) => {
     const text = (textOverride ?? input).trim();
     if (!text || loading) return;
 
@@ -798,13 +859,17 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       setRecording(false);
     }
 
-    const userMsg: CoachMessage = {
-      id: `u-${Date.now()}`,
-      role: 'user',
-      content: text,
-    };
-    setMessages((prev) => [...prev, userMsg]);
+    if (appendUser) {
+      const userMsg: CoachMessage = {
+        id: `u-${Date.now()}`,
+        role: 'user',
+        content: text,
+      };
+      setMessages((prev) => [...prev, userMsg]);
+    }
     setInput('');
+    setFailedPrompt(null);
+    stoppedByUserRef.current = false;
     setLoading(true);
     learnFromUserMessage(text);
 
@@ -877,28 +942,38 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       const profileLine = getPlayerProfileLine();
       const currentPageLine = `[USER CURRENT PAGE]: path="${window.location.pathname}" title="${document.title}"`;
       const context = [currentPageLine, profileLine, baseContext].filter(Boolean).join('\n');
-      const res = await fetch('/api/coach', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          message: text,
-          game,
-          lang,
-          context,
-          history: messages.slice(-8).map((m) => ({ role: m.role, content: m.content })),
-        }),
-        // Generous enough for the provider fallback chain, which now keeps
-        // itself under a 20s server-side budget.
-        signal: AbortSignal.timeout(25000),
-      });
+      const controller = new AbortController();
+      abortRef.current = controller;
+      // Generous enough for the provider fallback chain, which now keeps
+      // itself under a 20s server-side budget. The same controller backs the
+      // stop button.
+      const timeout = window.setTimeout(() => controller.abort(), 25000);
+      let res: Response;
+      try {
+        res = await fetch('/api/coach', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            message: text,
+            game,
+            lang,
+            context,
+            history: messages.slice(-8).map((m) => ({ role: m.role, content: m.content })),
+          }),
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeout);
+        if (abortRef.current === controller) abortRef.current = null;
+      }
       const json = (await res.json()) as {
         ok?: boolean;
         reply?: string;
       };
       const rawReplyText = json.reply?.trim() ||
         (lang === 'ar'
-          ? 'حورس مشغول ثانية، جرب تسأل تاني يا بطل!'
-          : 'Horus is catching a breath — try asking again!');
+          ? 'سوبك مشغول ثانية، جرب تسأل تاني يا بطل!'
+          : 'Sobek is catching a breath — try asking again!');
       const replyText = lang === 'ar'
         ? rawReplyText.replace(/[\u2E80-\u2EFF\u2F00-\u2FDF\u3040-\u30FF\u3100-\u312F\u3130-\u318F\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g, '').replace(/[ \t]{2,}/g, ' ').trim()
         : rawReplyText;
@@ -911,15 +986,19 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         },
       ]);
     } catch {
+      setFailedPrompt(text);
       setMessages((prev) => [
         ...prev,
         {
           id: `e-${Date.now()}`,
           role: 'assistant',
-          content:
-            lang === 'ar'
-              ? 'في مشكلة بسيطة في الاتصال، جرب تاني بعد ثانية.'
-              : 'Quick connection hiccup — please try again.',
+          content: stoppedByUserRef.current
+            ? lang === 'ar'
+              ? 'وقفت الرد. تقدر تعيد المحاولة أو تسأل سؤال تاني.'
+              : 'Stopped. You can retry or ask something else.'
+            : lang === 'ar'
+            ? 'في مشكلة بسيطة في الاتصال، جرب تاني بعد ثانية.'
+            : 'Quick connection hiccup — please try again.',
         },
       ]);
     } finally {
@@ -942,7 +1021,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
     <div
       role="dialog"
       aria-modal={isExpanded}
-      aria-label={lang === 'ar' ? 'حورس — كوتش الألعاب' : 'Horus — Mini AI Coach'}
+      aria-label={lang === 'ar' ? 'سوبك — كوتش الألعاب' : 'Sobek — Mini AI Coach'}
       onWheel={(e) => {
         e.stopPropagation();
         const el = scrollRef.current;
@@ -953,7 +1032,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
       className={
         isExpanded
           ? 'fixed inset-2 sm:inset-5 lg:inset-8 z-50 flex flex-col overflow-hidden rounded-xl border shadow-2xl overscroll-contain'
-          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[65vh] lg:max-h-[72vh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
+          : `fixed bottom-[86px] lg:bottom-[76px] ${dockSide === 'left' ? 'left-3 sm:left-4' : 'right-3 sm:right-4'} z-50 w-[calc(100vw-24px)] sm:w-[370px] h-[440px] max-h-[calc(100dvh-110px)] lg:max-h-[72dvh] flex flex-col rounded-xl border shadow-2xl overscroll-contain`
       }
       style={{
         backgroundColor: 'var(--bg-base)',
@@ -977,14 +1056,14 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <img
             src={BRAND_MARK}
-            alt={lang === 'ar' ? 'حورس' : 'Horus'}
+            alt=""
             width={24}
             height={24}
             className="w-6 h-6 rounded-md object-contain shrink-0"
           />
           <div className="min-w-0">
             <div className="font-display font-black text-xs sm:text-sm flex items-center gap-1.5">
-              <span>{lang === 'ar' ? 'حورس' : 'Horus'}</span>
+              <span>{lang === 'ar' ? 'سوبك' : 'Sobek'}</span>
               <span
                 className="px-1.5 py-0.5 rounded text-[9px] font-bold"
                 style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
@@ -1001,7 +1080,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             type="button"
             onClick={() => setShowHistory((v) => !v)}
             title={lang === 'ar' ? 'سجل المحادثات' : 'Chat History'}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
+            aria-label={lang === 'ar' ? 'سجل المحادثات' : 'Chat History'}
+            aria-expanded={showHistory}
+            className="w-11 h-11 grid place-items-center rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{
               color: showHistory ? 'var(--brand-gold)' : 'var(--text-secondary)',
               backgroundColor: showHistory ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
@@ -1013,7 +1094,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             type="button"
             onClick={startNewChat}
             title={lang === 'ar' ? 'محادثة جديدة' : 'New chat'}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
+            aria-label={lang === 'ar' ? 'محادثة جديدة' : 'New chat'}
+            className="w-11 h-11 grid place-items-center rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{ color: 'var(--text-secondary)' }}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -1022,7 +1104,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             type="button"
             onClick={toggleExpanded}
             title={isExpanded ? (lang === 'ar' ? 'تصغير النافذة' : 'Compact view') : (lang === 'ar' ? 'فتح الشات كامل' : 'Full chat view')}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
+            aria-label={isExpanded ? (lang === 'ar' ? 'تصغير النافذة' : 'Compact view') : (lang === 'ar' ? 'فتح الشات كامل' : 'Full chat view')}
+            className="w-11 h-11 grid place-items-center rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{ color: isExpanded ? 'var(--brand-gold)' : 'var(--text-secondary)' }}
           >
             {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -1031,7 +1114,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
-            className="p-1.5 rounded-md hover:bg-white/[0.06] cursor-pointer"
+            className="w-11 h-11 grid place-items-center rounded-md hover:bg-white/[0.06] cursor-pointer"
             style={{ color: 'var(--text-secondary)' }}
           >
             <X className="w-3.5 h-3.5" />
@@ -1057,8 +1140,9 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             <button
               key={g.id}
               type="button"
+              aria-pressed={active}
               onClick={() => setGame(g.id)}
-              className="py-1.5 text-[11px] font-extrabold whitespace-nowrap cursor-pointer border-b-2 transition-colors"
+              className="min-h-11 shrink-0 px-1 py-1.5 text-[11px] font-extrabold whitespace-nowrap cursor-pointer border-b-2 transition-colors"
               style={{
                 borderColor: active ? g.color : 'transparent',
                 color: active ? g.color : 'var(--text-secondary)',
@@ -1094,7 +1178,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               <button
                 type="button"
                 onClick={startNewChat}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-extrabold cursor-pointer hover:opacity-85"
+                className="inline-flex min-h-11 items-center gap-1 px-2.5 py-1 rounded text-[10px] font-extrabold cursor-pointer hover:opacity-85"
                 style={{ backgroundColor: 'rgba(205, 174, 110, 0.16)', color: 'var(--brand-gold)' }}
               >
                 <Plus className="w-3 h-3" />
@@ -1112,31 +1196,31 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                   return (
                     <div
                       key={t.id}
-                      onClick={() => selectThread(t)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') selectThread(t);
-                      }}
-                      className="group px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors hover:bg-white/[0.06]"
+                      className="group rounded-lg flex items-stretch justify-between gap-1 transition-colors hover:bg-white/[0.06]"
                       style={{
                         backgroundColor: active ? 'rgba(205, 174, 110, 0.14)' : 'transparent',
                         borderInlineStart: active ? '2px solid var(--brand-gold)' : '2px solid transparent',
                       }}
                     >
-                      <div className="min-w-0 flex-1">
+                      <button
+                        type="button"
+                        onClick={() => selectThread(t)}
+                        aria-current={active ? 'true' : undefined}
+                        className="min-w-0 flex-1 min-h-11 px-2.5 py-2 text-start cursor-pointer"
+                      >
                         <div className="text-[11px] font-bold truncate" style={{ color: active ? 'var(--brand-gold)' : 'var(--text-primary)' }}>
                           {t.title}
                         </div>
                         <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>
                           {t.messages.length} {lang === 'ar' ? 'رسائل' : 'msgs'}
                         </div>
-                      </div>
+                      </button>
                       <button
                         type="button"
                         onClick={(e) => deleteThread(t.id, e)}
                         title={lang === 'ar' ? 'حذف' : 'Delete'}
-                        className="p-1 rounded opacity-60 hover:opacity-100 hover:bg-white/10 cursor-pointer shrink-0"
+                        aria-label={lang === 'ar' ? `حذف محادثة ${t.title}` : `Delete chat ${t.title}`}
+                        className="w-11 min-h-11 grid place-items-center rounded opacity-70 hover:opacity-100 hover:bg-white/10 cursor-pointer shrink-0"
                         style={{ color: 'var(--text-secondary)' }}
                       >
                         <Trash2 className="w-3 h-3" />
@@ -1163,8 +1247,13 @@ export const CoachModal: React.FC<CoachModalProps> = ({
               style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }}
             >
               {lang === 'ar'
-                ? 'أهلاً يا بطل! أنا حورس، هنا عشان أذاكر معاك أي بطل، بيلد، آيتم، تريكة، أو خطة لعب. اسألني في أي حاجة!'
-                : 'Hey! I’m Horus, your mini esports study buddy. Ask me about any champion, build, item, trick, or matchup!'}
+                ? 'أهلاً يا بطل! أنا سوبك، هنا عشان أذاكر معاك أي بطل، بيلد، آيتم، تريكة، أو خطة لعب. اسألني في أي حاجة!'
+                : 'Hey! I’m Sobek, your mini esports study buddy. Ask me about any champion, build, item, trick, or matchup!'}
+              <p className="mt-2 text-[10px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                {lang === 'ar'
+                  ? 'الردود مولّدة بالذكاء الاصطناعي وممكن تغلط، والبيانات ممكن ما تكونش على آخر باتش. اتأكد من صفحة البطل قبل ما تعتمد عليها. سجل المحادثات بيتحفظ على جهازك بس، وتقدر تحذفه من السجل.'
+                  : 'Replies are AI-generated and can be wrong, and data may not match the latest patch. Check the champion page before relying on an answer. Chat history is stored only on your device and can be deleted from history.'}
+              </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {QUICK_PROMPTS[game].map((qp, idx) => (
@@ -1172,7 +1261,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => sendMessage(lang === 'ar' ? qp.ar : qp.en)}
-                  className="px-2.5 py-1.5 rounded-md text-[11px] font-semibold cursor-pointer transition-colors hover:bg-white/[0.08]"
+                  className="min-h-11 px-3 py-1.5 rounded-md text-[11px] font-semibold cursor-pointer transition-colors hover:bg-white/[0.08]"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     color: 'var(--text-secondary)',
@@ -1232,15 +1321,24 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                   <div className="mt-1.5 flex items-center justify-end gap-1">
                     <button
                       type="button"
+                      onClick={() => void copyAnswer(m)}
+                      aria-label={copiedId === m.id ? (lang === 'ar' ? 'اتنسخت الإجابة' : 'Answer copied') : lang === 'ar' ? 'نسخ الإجابة' : 'Copy answer'}
+                      className="min-w-11 min-h-11 grid place-items-center rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
+                      style={{ color: copiedId === m.id ? '#34d399' : 'var(--text-secondary)' }}
+                    >
+                      {copiedId === m.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => {
                         setFeedbackMap((prev) => ({ ...prev, [m.id]: 'up' }));
                         recordCoachFeedback(true);
                       }}
                       aria-label={lang === 'ar' ? 'رد مفيد' : 'Helpful'}
-                      className="p-1 rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
+                      className="min-w-11 min-h-11 grid place-items-center rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
                       style={{ color: feedbackMap[m.id] === 'up' ? '#34d399' : 'var(--text-secondary)' }}
                     >
-                      <ThumbsUp className="w-3 h-3" />
+                      <ThumbsUp className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
@@ -1249,10 +1347,10 @@ export const CoachModal: React.FC<CoachModalProps> = ({
                         recordCoachFeedback(false);
                       }}
                       aria-label={lang === 'ar' ? 'يحتاج تحسين' : 'Needs improvement'}
-                      className="p-1 rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
+                      className="min-w-11 min-h-11 grid place-items-center rounded cursor-pointer transition-colors hover:bg-white/[0.08]"
                       style={{ color: feedbackMap[m.id] === 'down' ? '#f87171' : 'var(--text-secondary)' }}
                     >
-                      <ThumbsDown className="w-3 h-3" />
+                      <ThumbsDown className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 )}
@@ -1262,10 +1360,37 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           })
         )}
         {loading && (
-          <div className="flex items-center gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-            <Loader2 className="w-3.5 h-3.5 animate-spin" style={{ color: 'var(--brand-gold)' }} />
-            <span>{lang === 'ar' ? 'حورس بيفكر ويجهزلك الرد...' : 'Horus is thinking...'}</span>
+          <div role="status" aria-live="polite" className="flex flex-wrap items-center gap-2 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+            <Loader2 className="w-4 h-4 animate-spin shrink-0" style={{ color: 'var(--brand-gold)' }} />
+            <span>
+              {lang === 'ar' ? 'سوبك بيفكر ويجهزلك الرد' : 'Sobek is thinking'}
+              <span aria-hidden="true">
+                <span className="coach-thinking-dot">.</span>
+                <span className="coach-thinking-dot">.</span>
+                <span className="coach-thinking-dot">.</span>
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={stopGeneration}
+              className="inline-flex min-h-11 items-center gap-1.5 px-3 rounded-md border font-extrabold cursor-pointer hover:bg-white/[0.06]"
+              style={{ borderColor: 'var(--border-subtle)', color: 'var(--brand-gold)' }}
+            >
+              <Square className="w-3.5 h-3.5" />
+              {lang === 'ar' ? 'إيقاف' : 'Stop'}
+            </button>
           </div>
+        )}
+        {!loading && failedPrompt && (
+          <button
+            type="button"
+            onClick={() => void sendMessage(failedPrompt, false)}
+            className="inline-flex min-h-11 items-center gap-1.5 px-3 rounded-md border text-[11px] font-extrabold cursor-pointer hover:bg-white/[0.06]"
+            style={{ borderColor: 'var(--border-subtle)', color: 'var(--brand-gold)' }}
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            {lang === 'ar' ? 'إعادة المحاولة' : 'Retry'}
+          </button>
         )}
         </div>
       </div>
@@ -1277,7 +1402,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(239, 68, 68, 0.12)', color: '#fca5a5' }}
         >
           <span>{voiceError}</span>
-          <button type="button" onClick={() => setVoiceError(null)} className="cursor-pointer opacity-75 hover:opacity-100">
+          <button type="button" aria-label={lang === 'ar' ? 'إغلاق رسالة الخطأ' : 'Dismiss error'} onClick={() => setVoiceError(null)} className="w-11 h-11 grid place-items-center shrink-0 cursor-pointer opacity-75 hover:opacity-100">
             ×
           </button>
         </div>
@@ -1288,28 +1413,32 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           sendMessage();
         }}
         className="p-2.5 border-t flex items-center gap-2 shrink-0"
-        style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+        style={{
+          borderColor: 'var(--border-subtle)',
+          backgroundColor: 'var(--bg-surface)',
+          paddingBottom: 'calc(0.625rem + env(safe-area-inset-bottom, 0px))',
+        }}
       >
         <input
           type="text"
           dir={input.trim() ? detectTextDir(input) : lang === 'ar' ? 'rtl' : 'ltr'}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          aria-label={lang === 'ar' ? 'اسأل حورس' : 'Ask Horus'}
+          aria-label={lang === 'ar' ? 'اسأل سوبك' : 'Ask Sobek'}
           placeholder={
             recording
               ? lang === 'ar'
-                ? 'بيسمعك حورس... اضغط المايك للإيقاف'
+                ? 'بيسمعك سوبك... اضغط المايك للإيقاف'
                 : 'Listening... tap mic to stop'
               : transcribing
               ? lang === 'ar'
                 ? 'جاري تحويل الصوت...'
                 : 'Transcribing voice...'
               : lang === 'ar'
-              ? 'اسأل حورس...'
-              : 'Ask Horus...'
+              ? 'اسأل سوبك...'
+              : 'Ask Sobek...'
           }
-          className="flex-1 h-9 px-2.5 rounded-md text-xs outline-none"
+          className="flex-1 min-w-0 min-h-11 px-2.5 rounded-md text-xs outline-none"
           style={{
             backgroundColor: 'var(--bg-base)',
             color: 'var(--text-primary)',
@@ -1321,7 +1450,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           disabled={loading || transcribing}
           aria-label={recording ? (lang === 'ar' ? 'إيقاف التسجيل' : 'Stop recording') : (lang === 'ar' ? 'اسأل بالصوت' : 'Voice input')}
           title={recording ? (lang === 'ar' ? 'إيقاف وإرسال' : 'Stop & send') : (lang === 'ar' ? 'اسأل بالصوت' : 'Voice input')}
-          className={`h-9 px-2.5 rounded-md font-bold text-xs inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-45 ${
+          className={`min-h-11 min-w-11 px-2.5 rounded-md font-bold text-xs inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-45 ${
             recording ? 'animate-pulse' : 'hover:bg-white/[0.08]'
           }`}
           style={{
@@ -1342,7 +1471,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           type="submit"
           disabled={loading || !input.trim()}
           aria-label={lang === 'ar' ? 'إرسال' : 'Send'}
-          className="h-9 px-3 rounded-md font-extrabold text-xs inline-flex items-center gap-1 cursor-pointer disabled:opacity-45"
+          className="min-h-11 min-w-11 px-3 rounded-md font-extrabold text-xs inline-flex items-center justify-center gap-1 cursor-pointer disabled:opacity-45"
           style={{ backgroundColor: 'var(--brand-gold)', color: 'var(--on-brand)' }}
         >
           <Send className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 interface DragScrollRowProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -22,6 +22,42 @@ export const DragScrollRow: React.FC<DragScrollRowProps> = ({
     startScroll: number;
   }>({ active: false, moved: false, startX: 0, startScroll: 0 });
   const suppressClickUntil = useRef(0);
+  const [canScrollStart, setCanScrollStart] = useState(false);
+  const [canScrollEnd, setCanScrollEnd] = useState(false);
+  const lastActiveRef = useRef<Element | null>(null);
+
+  // Fade the edge that still hides content (see index.css), so a cut-off
+  // tab/filter reads as scrollable. RTL scrollLeft is negative in Chromium,
+  // hence Math.abs for the distance from the start edge.
+  const updateEdges = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const pos = Math.abs(el.scrollLeft);
+    setCanScrollStart(max > 4 && pos > 4);
+    setCanScrollEnd(max > 4 && pos < max - 4);
+  }, []);
+
+  useEffect(() => {
+    updateEdges();
+    const el = ref.current;
+    if (!el) return;
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateEdges) : null;
+    observer?.observe(el);
+    window.addEventListener('resize', updateEdges);
+    // Keep the active tab/filter visible instead of clipped off-strip.
+    const active = el.querySelector<HTMLElement>('[data-active="true"], [aria-selected="true"]');
+    if (active && active !== lastActiveRef.current) {
+      lastActiveRef.current = active;
+      active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    const raf = window.requestAnimationFrame(updateEdges);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', updateEdges);
+      window.cancelAnimationFrame(raf);
+    };
+  }, [children, updateEdges]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -81,7 +117,13 @@ export const DragScrollRow: React.FC<DragScrollRowProps> = ({
       onMouseDown={handleMouseDown}
       onClickCapture={handleClickCapture}
       onWheel={handleWheel}
+      onScroll={updateEdges}
+      onFocusCapture={(e) => {
+        (e.target as HTMLElement).scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      }}
       data-horus-drag-row=""
+      data-can-scroll-start={canScrollStart ? 'true' : 'false'}
+      data-can-scroll-end={canScrollEnd ? 'true' : 'false'}
       className={`overflow-x-auto no-scrollbar cursor-grab active:cursor-grabbing select-none ${className}`}
       style={{ touchAction: 'pan-x pan-y', ...style }}
       {...rest}

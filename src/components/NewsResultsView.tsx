@@ -42,7 +42,7 @@ export const NewsResultsView: React.FC<NewsResultsViewProps> = ({ lang }) => {
         <BackIcon className="h-4 w-4" />{rtl ? 'البطولات' : 'Tournaments'}
       </a>
       <header className="riot-panel p-5 sm:p-7">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--amber-text)]">HORUS GG • ESPORTS</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--amber-text)]">SOBEK GG • ESPORTS</p>
         <h1 className="mt-2">{rtl ? 'أخبار ونتائج البطولات' : 'Esports News & Results'}</h1>
         <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>{rtl ? 'نتائج موثقة من بيانات البطولات، مرتبة حسب تاريخ المباراة.' : 'Tournament results from the published competition data, grouped by match date.'}</p>
       </header>

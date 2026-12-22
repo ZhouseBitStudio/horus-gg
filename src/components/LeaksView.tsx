@@ -7,6 +7,42 @@ interface LeaksViewProps {
   lang: Lang;
 }
 
+// Data Dragon versions are numbered by season (16.24.1 = Season 16), while
+// the patch itself is named by year (26.24, see PATCH_TIMELINE 'lol-26-24'
+// with seasonAr 'الموسم 16'). Showing the raw Data Dragon version as the
+// patch number reads as a wrong/old patch, so convert for display:
+// season 15 -> patch 25.x (2025), season 16 -> patch 26.x (2026).
+function patchLabelFromDDragon(version: string): string {
+  const [majorRaw, minorRaw] = version.split('.');
+  const major = Number(majorRaw);
+  const minor = Number(minorRaw);
+  if (!Number.isFinite(major) || !Number.isFinite(minor)) return version;
+  return major >= 15 ? `${major + 10}.${minor}` : `${major}.${minor}`;
+}
+
+// Isolate Latin runs (names like "League Next / New Dawn", "Summoner's
+// Rift", numbers) inside Arabic text. Without isolation the bidi algorithm
+// reorders them around quotes/slashes and the phrase reads backwards.
+const LATIN_RUN = /[A-Za-z0-9]+(?:\.[0-9]+)?(?:['’][A-Za-z]+)?(?:(?:\s*[+\-/&]\s*|\s+)(?=[A-Za-z0-9])[A-Za-z0-9]+(?:\.[0-9]+)?(?:['’][A-Za-z]+)?)*/g;
+
+function renderMixedDirection(text: string): React.ReactNode {
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  LATIN_RUN.lastIndex = 0;
+  while ((match = LATIN_RUN.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    parts.push(
+      <bdi key={match.index} dir="ltr" className="tabular-nums">
+        {match[0]}
+      </bdi>
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
 export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   const [gameFilter, setGameFilter] = useState<'all' | 'lol-pc' | 'wild-rift' | 'valorant'>(() => {
     try {
@@ -50,9 +86,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
   };
 
   const statusLabel = {
-    CONFIRMED: { ar: 'مؤكد رسمياً', en: 'Confirmed', color: 'var(--emerald-text)' },
-    DATAMINED: { ar: 'تسريب ملفات', en: 'Datamined', color: 'var(--amber-text)' },
-    RUMOR: { ar: 'إشاعة قوية', en: 'Rumor', color: 'var(--stat-mpen)' },
+    UNCONFIRMED: { ar: 'غير مؤكد', en: 'Unconfirmed', color: 'var(--amber-text)' },
   };
 
   return (
@@ -68,8 +102,8 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
           </h1>
           <p className="text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {lang !== 'en'
-              ? 'الأبطال والعملاء الجدد، الخرائط، والتغييرات القادمة في لول ووايلد ريفت وفالورانت.'
-              : 'Confirmed roadmaps, datamines, and upcoming champions, agents and map changes.'}
+              ? 'تسريبات الأبطال والعملاء الجدد والخرائط والتغييرات القادمة في LoL PC ووايلد ريفت وفالورانت. كل اللي هنا غير مؤكد لحد ما يطلع إعلان رسمي.'
+              : 'Leaks about upcoming champions, agents, maps and changes. Everything here is unconfirmed until an official announcement.'}
           </p>
         </div>
 
@@ -77,7 +111,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
         <div className="flex items-center gap-5 shrink-0">
           {[
             { id: 'all', ar: 'الكل', en: 'All' },
-            { id: 'lol-pc', ar: 'لول بي سي', en: 'LoL PC' },
+            { id: 'lol-pc', ar: 'LoL PC', en: 'LoL PC' },
             { id: 'wild-rift', ar: 'وايلد ريفت', en: 'Wild Rift' },
             { id: 'valorant', ar: 'فالورانت', en: 'Valorant' },
           ].map((g) => (
@@ -97,10 +131,10 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
       </div>
 
       {/* Live patch versions: one dense strip, no pills */}
-      {liveVersions.length > 0 && (
+      {liveVersions.length > 1 && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 border-b text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
           <span className="font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--text-secondary)' }}>
-            {lang !== 'en' ? 'إصدارات Riot الرسمية' : 'Riot patch versions'}
+            {lang !== 'en' ? 'باتشات LoL PC الرسمية' : 'Official LoL PC patches'}
           </span>
           {liveVersions.map((ver, idx) => (
             <span
@@ -108,7 +142,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
               className="font-display tabular-nums"
               style={{ color: idx === 0 ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: idx === 0 ? 700 : 400 }}
             >
-              {ver}
+              <bdi dir="ltr">{patchLabelFromDDragon(ver)}</bdi>
               {idx === 0 ? (lang !== 'en' ? ' (الحالي)' : ' (live)') : ''}
             </span>
           ))}
@@ -130,16 +164,16 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
                 </span>
                 <span style={{ color: st.color }}>{lang !== 'en' ? st.ar : st.en}</span>
                 <span className="font-normal normal-case tracking-normal tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? item.etaAr : item.etaEn}
+                  {lang !== 'en' ? renderMixedDirection(item.etaAr) : item.etaEn}
                 </span>
               </div>
 
               <h2 className="text-lg sm:text-xl font-bold leading-snug mt-2 break-words">
-                {lang !== 'en' ? item.titleAr : item.titleEn}
+                {lang !== 'en' ? renderMixedDirection(item.titleAr) : item.titleEn}
               </h2>
 
               <p className="text-[13px] sm:text-sm leading-relaxed mt-1.5 max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
-                {lang !== 'en' ? item.summaryAr : item.summaryEn}
+                {lang !== 'en' ? renderMixedDirection(item.summaryAr) : item.summaryEn}
               </p>
 
               {highlights.length > 0 && (
@@ -147,7 +181,7 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
                   {highlights.map((hl, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed">
                       <span className="mt-[7px] w-2.5 h-px shrink-0" style={{ backgroundColor: 'var(--text-secondary)' }} />
-                      <span>{hl}</span>
+                      <span>{lang !== 'en' ? renderMixedDirection(hl) : hl}</span>
                     </li>
                   ))}
                 </ul>
@@ -159,8 +193,8 @@ export const LeaksView: React.FC<LeaksViewProps> = ({ lang }) => {
 
       <p className="text-[11px] pt-4 border-t leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
         {lang !== 'en'
-          ? 'يتم تحديث القسم فور صدور إعلانات Riot الرسمية أو تسريبات ملفات التحديثات.'
-          : 'Updated as official Riot announcements and verified datamines surface.'}
+          ? 'كل التسريبات هنا غير مؤكدة ومفيش رابط مصدر رسمي ليها. أي حاجة تطلع بإعلان رسمي هتتنقل لقسم التحديثات.'
+          : 'All leaks here are unconfirmed with no official source link. Anything officially announced moves to the updates section.'}
       </p>
     </div>
   );

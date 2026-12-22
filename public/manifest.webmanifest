@@ -1,18 +1,20 @@
 {
-  "name": "HORUS GG",
-  "short_name": "HORUS GG",
-  "description": "منصة الإيسبورتس والألعاب لبيلدات وأبطال Wild Rift و LoL PC و Valorant والبطولات وصناع المحتوى",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
   "background_color": "#090c11",
-  "theme_color": "#090c11",
+  "description": "منصة عربية للرياضات الإلكترونية: أبطال وبيلدات LoL PC ووايلد ريفت، عملاء وأسلحة فالورانت، بطولات ومباريات وصناع محتوى وقصص رونتيرا",
+  "dir": "rtl",
+  "display": "standalone",
   "icons": [
     {
-      "src": "/logo.png",
+      "purpose": "any maskable",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/logo.png",
+      "type": "image/png"
     }
-  ]
+  ],
+  "lang": "ar",
+  "name": "SOBEK GG — سوبك GG",
+  "scope": "/",
+  "short_name": "SOBEK GG",
+  "start_url": "/",
+  "theme_color": "#090c11"
 }

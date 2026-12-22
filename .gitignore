@@ -37,3 +37,7 @@ secrets/
 __pycache__/
 .cache/
 work/
+
+# Local lore audio (hosted on R2 in production; never commit mp3s)
+public/lore-audio/
+local-assets/

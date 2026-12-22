@@ -5,6 +5,85 @@ import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
 import { type DDragonChampionSummary, type DDragonItemInfo, type ValorantApiAgent, getDDragonChampSquare } from '../services/riotApi';
 import type { CreatorProfile, Lang, NavSection } from '../types';
 import { matchesSearch } from '../utils/searchMatch';
+import { isChampionInWildRift } from '../data/patchHistoryData';
+import { AGENT_ENGLISH_NAME_BY_UUID } from '../data/valorantData';
+
+// Arabic spellings people actually type for champions. The Arabic client
+// name does not always match them (Garen is جارين in chat), so search needs
+// these aliases on top of the official names.
+const CHAMPION_ARABIC_ALIASES: Record<string, string[]> = {
+  Garen: ['جارين', 'غارين'], Ahri: ['آهري', 'اهري', 'أهري'], Yasuo: ['ياسو'],
+  Yone: ['يوني', 'يون'], Lux: ['لوكس'], Jinx: ['جينكس'], LeeSin: ['لي سين', 'ليسين'],
+  Zed: ['زيد'], Katarina: ['كاتارينا'], Darius: ['داريوس'], Thresh: ['ثريش'],
+  Lulu: ['لولو'], Veigar: ['فيجار', 'فيغار'], Nasus: ['ناسوس'], Malphite: ['مالفيت', 'مالفايت'],
+  Amumu: ['أمومو', 'امومو'], Annie: ['آني', 'اني'], Brand: ['براند'], Morgana: ['مورجانا', 'مورغانا'],
+  Karma: ['كارما'], Sona: ['سونا'], Soraka: ['سوراكا'], Teemo: ['تيمو'], Fizz: ['فيز'],
+  Kassadin: ['كاسادين'], Akali: ['أكالي', 'اكالي'], Irelia: ['إيريليا', 'ايريليا'],
+  Riven: ['ريفن'], Fiora: ['فيورا'], Jax: ['جاكس'], Vayne: ['فاين'], Kaisa: ['كايسا'],
+  Ezreal: ['إزريال', 'ازريال'], Senna: ['سينا'], Pyke: ['بايك'], Nautilus: ['نوتيلوس'],
+  Leona: ['ليونا'], Diana: ['ديانا'], Galio: ['غاليو', 'جاليو'], Rammus: ['راموس'],
+  Sejuani: ['سيجواني'], Heimerdinger: ['هايمردينجر'], Viktor: ['فيكتور'], Azir: ['أزير', 'ازير'],
+  Sylas: ['سيلاس'], Viego: ['فييغو', 'فيجو'], Gwen: ['غوين', 'جوين'], Sett: ['سيت'],
+  Aatrox: ['آتروكس', 'اتروكس'], Alistar: ['أليستار'], Ashe: ['آش', 'اش'], Caitlyn: ['كيتلين'],
+  Camille: ['كاميل'], Corki: ['كوركي'], Draven: ['درايفن'], Ekko: ['إيكو', 'ايكو'],
+  Evelynn: ['إيفلين'], Gangplank: ['جانج بلانك'], Graves: ['جريفز'],
+  Hecarim: ['هيكاريم'], Illaoi: ['إيلاوي'], JarvanIV: ['جارفان'], Jayce: ['جايس'],
+  Jhin: ['جين'], Kayle: ['كايل'], Kayn: ['كاين'], Khazix: ['خازيكس'], Kindred: ['كيندرد'],
+  Leblanc: ['ليبلانك'], Lucian: ['لوسيان'], MasterYi: ['ماستر يي'], MissFortune: ['مس فورتشن', 'ميس فورتشن'],
+  Mordekaiser: ['موردكايزر'], Nami: ['نامي'], Nidalee: ['نيدالي'], Nilah: ['نيلا', 'نيلاه'],
+  Nocturne: ['نوكتورن'], Olaf: ['أولاف'], Orianna: ['أوريانا'], Ornn: ['أورن'],
+  Pantheon: ['بانثيون'], Poppy: ['بوبي'], Rakan: ['راكان'], Renekton: ['رينيكتون'],
+  Rengar: ['رينجار'], Ryze: ['رايز'], Samira: ['سميرة'], Seraphine: ['سيرافين'],
+  Shen: ['شين'], Shyvana: ['شيفانا'], Singed: ['سينجد'], Sion: ['سايون'], Sivir: ['سيفير'],
+  Smolder: ['سمولدر'], Swain: ['سوين'], Syndra: ['سيندرا'], Taliyah: ['تالياه'],
+  Talon: ['تالون'], Taric: ['تاريك'], Tristana: ['تريستانا'], Tryndamere: ['تريندامير'],
+  TwistedFate: ['توستد فيت'], Twitch: ['تويتش'], Urgot: ['أورغوت'], Varus: ['فاروس'],
+  Velkoz: ['فيلكوز'], Vex: ['فيكس'], Vi: ['فاي'], Vladimir: ['فلاديمير'], Volibear: ['فوليبير'],
+  Warwick: ['وارويك'], Wukong: ['ووكونج', 'وكونج'], MonkeyKing: ['ووكونج', 'وكونج'],
+  Xayah: ['زايا'], XinZhao: ['شين جاو'], Yuumi: ['يومي'], Zeri: ['زيري'], Ziggs: ['زيجز'],
+  Zilean: ['زيليان'], Zoe: ['زوي'], Zyra: ['زايرا'], Norra: ['نورا'],
+};
+
+const normalizeSearchText = (value: string): string =>
+  value
+    .toLowerCase()
+    .replace(/[\u064B-\u0652]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^a-z0-9\u0600-\u06FF]/g, '');
+
+function editDistance(a: string, b: string): number {
+  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      rows[i][j] = Math.min(
+        rows[i - 1][j] + 1,
+        rows[i][j - 1] + 1,
+        rows[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+  return rows[a.length][b.length];
+}
+
+// Substring match on normalised text, plus a small typo tolerance so
+// "garn" / "جارن" still finds Garen.
+function fuzzyMatches(candidate: string, rawQuery: string): boolean {
+  if (matchesSearch(candidate, rawQuery)) return true;
+  const c = normalizeSearchText(candidate);
+  const q = normalizeSearchText(rawQuery);
+  if (!c || !q) return false;
+  if (c.includes(q) || q.includes(c)) return true;
+  if (q.length >= 4 && Math.abs(c.length - q.length) <= 2) {
+    return editDistance(c, q) <= (q.length >= 7 ? 2 : 1);
+  }
+  return false;
+}
+
+const gameLabel = (game: string, lang: Lang): string =>
+  game === 'lol-pc' ? 'LoL PC' : game === 'wild-rift' ? (lang !== 'en' ? 'وايلد ريفت' : 'Wild Rift') : 'VALORANT';
 
 export interface SearchSuggestion {
   id: string;
@@ -48,21 +127,42 @@ export function buildGlobalSearchMatches(
   // 1. Champions
   const champMatches = allChampions
     .filter((c) =>
-      // nameEn covers "Wukong" while the Arabic UI shows "ووكونغ"; matchesSearch
-      // covers Arabic spelling variants like "وكونج" and small typos.
-      [c.name, c.nameEn, c.id, c.title]
+      [c.name, c.nameEn, c.id, c.title, ...(CHAMPION_ARABIC_ALIASES[c.id] || [])]
         .filter(Boolean)
-        .some((value) => matchesSearch(String(value), rawQuery))
+        .some((value) => fuzzyMatches(String(value), rawQuery))
     )
     .slice(0, limitPerGroup);
   for (const c of champMatches) {
+    // One result per game the champion actually exists in, each tagged with
+    // its game — never a merged "LoL PC / Wild Rift" entry.
     results.push({
-      id: `champ-${c.id}`,
+      id: `champ-lol-${c.id}`,
       category: 'champion',
-      title: c.name,
-      subtitle: lang !== 'en' ? 'بطل LoL PC / وايلد ريفت' : `Champion • ${c.title}`,
+      title: lang !== 'en' && c.nameEn && c.name !== c.nameEn ? `${c.name} (${c.nameEn})` : c.name,
+      subtitle: lang !== 'en' ? `بطل LoL PC${c.title ? ` • ${c.title}` : ''}` : `LoL PC champion • ${c.title}`,
       href: `/lol-pc/all/${c.id}`,
       image: getDDragonChampSquare('16.24.1', c.id),
+    });
+    if (isChampionInWildRift(c.id)) {
+      results.push({
+        id: `champ-wr-${c.id}`,
+        category: 'champion',
+        title: lang !== 'en' && c.nameEn && c.name !== c.nameEn ? `${c.name} (${c.nameEn})` : c.name,
+        subtitle: lang !== 'en' ? 'بطل وايلد ريفت' : 'Wild Rift champion',
+        href: `/wild-rift/all/${c.id}`,
+        image: getDDragonChampSquare('16.24.1', c.id),
+      });
+    }
+  }
+  // Norra is Wild Rift-exclusive and absent from the LoL PC champion feed,
+  // so she never appears in allChampions; surface her from local data.
+  if (!allChampions.some((c) => c.id === 'Norra') && fuzzyMatches('Norra نورا', rawQuery)) {
+    results.push({
+      id: 'champ-wr-Norra',
+      category: 'champion',
+      title: lang !== 'en' ? 'نورا (Norra)' : 'Norra',
+      subtitle: lang !== 'en' ? 'بطلة وايلد ريفت حصرية' : 'Wild Rift-exclusive champion',
+      href: '/wild-rift/all/Norra',
     });
   }
 
@@ -77,15 +177,18 @@ export function buildGlobalSearchMatches(
   const agentMatches = allAgents
     .filter(
       (a) =>
-        matchesSearch(a.displayName, rawQuery) ||
+        fuzzyMatches(a.displayName, rawQuery) ||
+        fuzzyMatches(AGENT_ENGLISH_NAME_BY_UUID[a.uuid] || '', rawQuery) ||
         matchesSearch(a.role?.displayName || '', rawQuery)
     )
     .slice(0, limitPerGroup);
   for (const a of agentMatches) {
+    const englishName = AGENT_ENGLISH_NAME_BY_UUID[a.uuid];
+    const displayName = englishName === 'Hush' || a.displayName === 'Hash' ? 'Hush' : a.displayName;
     results.push({
       id: `agent-${a.uuid}`,
       category: 'agent',
-      title: a.displayName,
+      title: lang !== 'en' && englishName && englishName !== displayName ? `${displayName} (${englishName})` : displayName,
       subtitle: lang !== 'en' ? `عميل VALORANT • ${a.role?.displayName || ''}` : `VALORANT Agent • ${a.role?.displayName || ''}`,
       // Every agent has its own page; the UUID resolves even when the API
       // returns localized display names.
@@ -146,11 +249,11 @@ export function buildGlobalSearchMatches(
       title: lang !== 'en' ? c.nameAr || c.name : c.name,
       subtitle: isTeam
         ? lang !== 'en'
-          ? `فريق إيسبورتس • ${c.handle}`
-          : `Esports Team • ${c.handle}`
+          ? `فريق ${c.games.map((g) => gameLabel(g, lang)).join(' / ')} • ${c.handle}`
+          : `${c.games.map((g) => gameLabel(g, lang)).join(' / ')} team • ${c.handle}`
         : lang !== 'en'
-          ? `صانع محتوى • ${c.handle}`
-          : `Content Creator • ${c.handle}`,
+          ? `صانع محتوى ${c.games.map((g) => gameLabel(g, lang)).join(' / ')} • ${c.handle}`
+          : `${c.games.map((g) => gameLabel(g, lang)).join(' / ')} creator • ${c.handle}`,
       href: isTeam
         ? `/esports/tournaments/${g}/profile/${encodeURIComponent(c.id)}`
         : `/streamers/${g}/${encodeURIComponent(c.id)}`,
@@ -193,7 +296,7 @@ export function buildGlobalSearchMatches(
       id: `tourney-${t.id}`,
       category: 'tournament',
       title: lang !== 'en' ? t.nameAr : t.nameEn,
-      subtitle: lang !== 'en' ? `بطولة ${t.year} • البطل: ${t.winner}` : `${t.year} Tournament • Winner: ${t.winner}`,
+      subtitle: lang !== 'en' ? `بطولة ${gameLabel(t.game, lang)} ${t.year} • البطل: ${t.winner}` : `${gameLabel(t.game, lang)} ${t.year} tournament • Winner: ${t.winner}`,
       href: `/esports/tournaments/${t.game}/${t.id}`,
     });
   }
@@ -279,9 +382,11 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
           <BackIcon className="w-4 h-4" />
           <span>{lang !== 'en' ? 'العودة للرئيسية' : 'Back to Home'}</span>
         </a>
-        <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-          {lang !== 'en' ? `${results.length} نتيجة مطابقة` : `${results.length} matching results`}
-        </div>
+        {query.trim() && (
+          <div className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+            {lang !== 'en' ? `${results.length} نتيجة مطابقة` : `${results.length} matching results`}
+          </div>
+        )}
       </div>
 
       <div className="riot-panel p-4 sm:p-5 space-y-4">
@@ -303,7 +408,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
               window.history.replaceState(null, '', next.trim() ? `/search/${encodeURIComponent(next.trim())}` : '/search');
             }}
             aria-label={lang !== 'en' ? 'بحث شامل في الموقع' : 'Search the whole site'}
-            placeholder={lang !== 'en' ? 'ابحث عن بطل، عميل، أداة، صانع محتوى، أو بطولة...' : 'Search champion, agent, item, creator, or tournament...'}
+            placeholder={lang !== 'en' ? 'ابحث عن بطل أو عميل أو أداة...' : 'Search champion, agent, or item...'}
             className="w-full py-3 ps-11 pe-4 rounded-xl text-sm outline-none border"
             style={{
               backgroundColor: 'var(--bg-muted)',

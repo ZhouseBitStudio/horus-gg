@@ -83,6 +83,10 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [showCoachModal, setShowCoachModal] = useState(false);
   const [coachFullPage, setCoachFullPage] = useState(false);
   const [hasOpenedCoach, setHasOpenedCoach] = useState(false);
+  const [fabScrollHidden, setFabScrollHidden] = useState(false);
+  const [showFabLabel, setShowFabLabel] = useState<boolean>(() => {
+    try { return localStorage.getItem('sobek_fab_seen_v1') !== '1'; } catch { return true; }
+  });
   const [fabHidden, setFabHidden] = useState<boolean>(() => {
     try {
       return localStorage.getItem('horus_fab_hidden_v1') === '1';
@@ -166,6 +170,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   const [settingsNotifyMsg, setSettingsNotifyMsg] = useState<string | null>(null);
   const toggleCoachPopup = () => {
     setHasOpenedCoach(true);
+    setShowFabLabel(false);
+    try { localStorage.setItem('sobek_fab_seen_v1', '1'); } catch { /* ignore */ }
     if (showCoachModal && !coachFullPage) {
       setShowCoachModal(false);
     } else {
@@ -228,6 +234,11 @@ export const AppShell: React.FC<AppShellProps> = ({
   }, []);
   const openCoachFullPage = () => {
     setHasOpenedCoach(true);
+    setShowFabLabel(false);
+    try { localStorage.setItem('sobek_fab_seen_v1', '1'); } catch { /* ignore */ }
+    if (window.location.pathname !== '/sobek-ai') {
+      window.history.pushState(null, '', '/sobek-ai');
+    }
     if (fabHidden) setFabHiddenPersist(false);
     if (showCoachModal && coachFullPage) {
       setShowCoachModal(false);
@@ -236,6 +247,48 @@ export const AppShell: React.FC<AppShellProps> = ({
       setShowCoachModal(true);
     }
   };
+  React.useEffect(() => {
+    const onOpenAi = () => {
+      setHasOpenedCoach(true);
+      setCoachFullPage(true);
+      setShowCoachModal(true);
+      setShowFabLabel(false);
+      try { localStorage.setItem('sobek_fab_seen_v1', '1'); } catch { /* ignore */ }
+    };
+    window.addEventListener('sobek:open-ai', onOpenAi);
+    return () => window.removeEventListener('sobek:open-ai', onOpenAi);
+  }, []);
+  // First visit: the labelled pill collapses to the round icon after a few
+  // seconds so it stops covering content even if never tapped.
+  React.useEffect(() => {
+    if (!showFabLabel) return;
+    const t = window.setTimeout(() => {
+      setShowFabLabel(false);
+      try { localStorage.setItem('sobek_fab_seen_v1', '1'); } catch { /* ignore */ }
+    }, 6000);
+    return () => window.clearTimeout(t);
+  }, [showFabLabel]);
+
+  // The floating button must never sit on top of the content being read:
+  // it slides away while scrolling down and returns on scroll up.
+  React.useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y > 40) setShowFabLabel(false);
+        if (y > 120 && y - lastY > 8) setFabScrollHidden(true);
+        else if (lastY - y > 8 || y <= 120) setFabScrollHidden(false);
+        lastY = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [openSubGroup, setOpenSubGroup] = useState<'tools' | 'esports' | null>('tools');
@@ -330,7 +383,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   }[] = [
     { id: 'home', labelAr: 'الرئيسية', labelEn: 'OVERVIEW', icon: <HorusHomeIcon className="w-4 h-4" /> },
     { id: 'wild-rift', labelAr: 'وايلد ريفت', labelEn: 'WILD RIFT', icon: <BrandMark brand="wild-rift" className="w-4 h-4" /> },
-    { id: 'lol-pc', labelAr: 'لول بي سي', labelEn: 'LEAGUE PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
+    { id: 'lol-pc', labelAr: 'LoL PC', labelEn: 'LoL PC', icon: <BrandMark brand="lol-pc" className="w-4 h-4" /> },
     { id: 'valorant', labelAr: 'فالورانت', labelEn: 'VALORANT', icon: <BrandMark brand="valorant" className="w-4 h-4" /> },
     { id: 'esports', labelAr: 'البطولات', labelEn: 'TOURNAMENTS', icon: <HorusTournamentsIcon className="w-4 h-4" /> },
     { id: 'streamers', labelAr: 'صنّاع المحتوى', labelEn: 'CREATORS', icon: <HorusCreatorsIcon className="w-4 h-4" /> },
@@ -441,7 +494,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 e.preventDefault();
                 onSelectSection('home');
               }}
-              aria-label={lang !== 'en' ? 'HORUS GG الرئيسية' : 'HORUS GG Home'}
+              aria-label={lang !== 'en' ? 'SOBEK GG الرئيسية' : 'SOBEK GG Home'}
               className="flex items-center gap-2 text-start shrink-0 cursor-pointer group min-h-[44px]" dir="ltr"
             >
               <img
@@ -454,7 +507,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               />
               <div className="leading-none">
                 <div className="font-display font-semibold text-sm sm:text-base tracking-widest uppercase leading-none">
-                  HORUS <span style={{ color: 'var(--brand-gold)' }}>GG</span>
+                  SOBEK <span style={{ color: 'var(--brand-gold)' }}>GG</span>
                 </div>
               </div>
             </a>
@@ -609,7 +662,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               type="button"
               onClick={openCoachFullPage}
               aria-expanded={showCoachModal && coachFullPage}
-              aria-label={lang !== 'en' ? 'صفحة حورس AI الكاملة' : 'Horus AI Full Page'}
+              aria-label={lang !== 'en' ? 'صفحة سوبك AI الكاملة' : 'Sobek AI Full Page'}
               className="min-h-[34px] sm:min-h-[38px] px-2 sm:px-3.5 rounded-full flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-colors shrink-0 border hover:bg-white/[0.06]"
               style={{
                 backgroundColor: showCoachModal && coachFullPage ? 'rgba(205, 174, 110, 0.18)' : 'var(--bg-surface)',
@@ -624,7 +677,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 height={16}
                 className="horus-ai-eye w-4 h-4 sm:w-[18px] sm:h-[18px] object-contain shrink-0"
               />
-              <span>{lang !== 'en' ? 'حورس AI' : 'Horus AI'}</span>
+              <span>{lang !== 'en' ? 'سوبك AI' : 'Sobek AI'}</span>
             </button>
             <button
               type="button"
@@ -702,14 +755,14 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <div className="flex items-center gap-2.5" dir="ltr">
                   <img
                     src={BRAND_MARK}
-                    alt="HORUS GG"
+                    alt="SOBEK GG"
                     width={28}
                     height={28}
                     draggable={false}
                     className="w-7 h-7 shrink-0 object-contain select-none"
                   />
                   <span className="font-display font-semibold text-base tracking-wider uppercase">
-                    HORUS <span style={{ color: 'var(--brand-gold)' }}>GG</span>
+                    SOBEK <span style={{ color: 'var(--brand-gold)' }}>GG</span>
                   </span>
                 </div>
                 <button
@@ -943,7 +996,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   className="w-full mt-2 px-3.5 py-2.5 min-h-[44px] rounded-lg border flex items-center gap-3 text-sm font-bold cursor-pointer transition-colors text-start hover:bg-white/[0.06]"
                   style={{
                     backgroundColor: 'var(--bg-elevated)',
-                    borderColor: 'rgba(245, 158, 11, 0.45)',
+                    borderColor: 'rgba(205, 174, 110, 0.45)',
                     color: 'var(--brand-gold)',
                   }}
                 >
@@ -965,12 +1018,12 @@ export const AppShell: React.FC<AppShellProps> = ({
           <img src={BRAND_MARK} alt="" width={28} height={28} className="horus-ai-eye w-7 h-7 object-contain shrink-0 mt-0.5" />
           <div className="min-w-0 flex-1 text-xs leading-relaxed">
             <div className="font-black text-sm mb-1" style={{ color: 'var(--brand-gold)' }}>
-              {lang !== 'en' ? 'أهلاً بك يا بطل مع حورس!' : 'Welcome, Champion, to HORUS GG!'}
+              {lang !== 'en' ? 'أهلاً بك يا بطل مع سوبك!' : 'Welcome, Champion, to SOBEK GG!'}
             </div>
             <p style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'أقدر أساعدك إزاي؟ أنا الكوتش بتاعك يا باشا, وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان حورس AI يجاوبك في أي وقت!'
-                : 'How can I help you today? I am your personal AI coach — explore champion guides, items, builds, live creators, esports tournaments, and ask Horus AI anytime!'}
+                ? 'أقدر أساعدك إزاي؟ أنا الكوتش بتاعك يا باشا, وتقدر تلاقي عندنا دليل الأبطال والأدوات، البيلدات، صنّاع المحتوى، البطولات والمباريات المباشرة، وكمان سوبك AI يجاوبك في أي وقت!'
+                : 'How can I help you today? I am your personal AI coach — explore champion guides, items, builds, live creators, esports tournaments, and ask Sobek AI anytime!'}
             </p>
           </div>
           <button
@@ -986,7 +1039,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* No z-index here: it created a stacking context that trapped in-page
           modals (z-50) below the fixed header and bottom nav (z-40). */}
-      <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-40 lg:pb-12">{children}</main>
+      <main id="main-content" tabIndex={-1} className="relative pt-[6.125rem] lg:pt-16 pb-40 lg:pb-24">{children}</main>
 
       <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 lg:hidden" aria-label={lang !== 'en' ? 'التنقل السفلي' : 'Bottom navigation'}>
         {([
@@ -995,7 +1048,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           { id: 'esports' as const, ar: 'البطولات', en: 'Tournaments', icon: <HorusTournamentsIcon className="h-[18px] w-[18px]" /> },
           { id: 'teams' as const, ar: 'الفرق', en: 'Teams', icon: <HorusTeamsIcon className="h-[18px] w-[18px]" /> },
         ]).map((item) => {
-          const active = activeSection === item.id || (item.id === 'esports' && activeSection === 'esports');
+          const active = activeSection === item.id;
           return (
             <a
               key={item.id}
@@ -1052,7 +1105,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <div className="flex items-center gap-2">
                 <Coffee className="w-5 h-5" style={{ color: 'var(--accent-blue)' }} />
                 <h3 id="support-modal-title" className="text-lg font-bold">
-                  {lang !== 'en' ? 'ادعم منصة HORUS GG' : 'Support HORUS GG'}
+                  {lang !== 'en' ? 'ادعم منصة SOBEK GG' : 'Support SOBEK GG'}
                 </h3>
               </div>
               <button
@@ -1092,7 +1145,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[var(--brand-gold)] hover:brightness-110 text-[var(--on-brand)] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedPhone ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedPhone ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الرقم' : 'Copy'}</span>
@@ -1105,7 +1158,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               href={`https://wa.me/2${supportPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 min-h-[44px] rounded-lg bg-[var(--amber-text)] hover:bg-[var(--amber-hover)] text-[#0b0e14] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 min-h-[44px] rounded-lg bg-[var(--brand-gold)] hover:brightness-110 text-[var(--on-brand)] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>
@@ -1156,7 +1209,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <div className="text-[11px] mt-0.5 truncate" style={{ color: 'var(--text-secondary)' }}>
                     {authUser
                       ? authUser.email
-                      : (lang !== 'en' ? 'اختياري: احفظ مفضلتك وشات حورس بين أجهزتك' : 'Optional: sync favorites & Horus chats across devices')}
+                      : (lang !== 'en' ? 'اختياري: احفظ مفضلتك وشات سوبك بين أجهزتك' : 'Optional: sync favorites & Sobek chats across devices')}
                   </div>
                 </div>
                 <button
@@ -1176,10 +1229,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </button>
               </div>
 
-              {/* Floating Horus AI Icon toggle */}
+              {/* Floating Sobek AI Icon toggle */}
               <div className="p-3.5 rounded-xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                 <div className="min-w-0">
-                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'أيقونة حورس AI العائمة' : 'Floating Horus AI Icon'}</div>
+                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'أيقونة سوبك AI العائمة' : 'Floating Sobek AI Icon'}</div>
                   <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'إظهار أو إخفاء الأيقونة العائمة في الموقع' : 'Show or hide the floating AI button'}
                   </div>
@@ -1204,7 +1257,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               {/* Reset floating icon position */}
               <div className="p-3.5 rounded-xl border flex items-center justify-between gap-3" style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}>
                 <div className="min-w-0">
-                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'مكان أيقونة حورس' : 'Floating Icon Position'}</div>
+                  <div className="text-xs font-extrabold">{lang !== 'en' ? 'مكان أيقونة سوبك' : 'Floating Icon Position'}</div>
                   <div className="text-[11px] mt-0.5" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'إرجاع الأيقونة للمكان الافتراضي أسفل اليمين' : 'Reset floating icon to bottom-right'}
                   </div>
@@ -1279,7 +1332,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   </button>
                 </div>
                 {settingsNotifyMsg && (
-                  <p className="text-[11px] leading-relaxed px-2.5 py-2 rounded-lg" style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)', color: 'var(--brand-gold)' }}>
+                  <p className="text-[11px] leading-relaxed px-2.5 py-2 rounded-lg" style={{ backgroundColor: 'rgba(205, 174, 110, 0.1)', color: 'var(--brand-gold)' }}>
                     {settingsNotifyMsg}
                   </p>
                 )}
@@ -1319,7 +1372,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={lang !== 'en' ? 'حساب حورس والمزامنة' : 'Horus Account & Sync'}
+            aria-label={lang !== 'en' ? 'حساب سوبك والمزامنة' : 'Sobek Account & Sync'}
             className="w-full max-w-md rounded-lg border p-5 sm:p-6 space-y-4"
             style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             onClick={(e) => e.stopPropagation()}
@@ -1542,7 +1595,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       value={authUsername}
                       onChange={(e) => setAuthUsername(e.target.value)}
                       aria-label={lang !== 'en' ? 'اسم المستخدم' : 'Username'}
-                      placeholder={lang !== 'en' ? 'مثال: HorusPlayer' : 'e.g. HorusPlayer'}
+                      placeholder={lang !== 'en' ? 'مثال: SobekPlayer' : 'e.g. SobekPlayer'}
                       className="w-full px-3 py-2.5 rounded-xl border text-xs outline-none focus:border-amber-400"
                       style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                     />
@@ -1604,8 +1657,8 @@ export const AppShell: React.FC<AppShellProps> = ({
 
                 <p className="text-[11px] text-center leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   {lang !== 'en'
-                    ? 'الحساب اختياري 100% — تقدر تكمل تصفح الموقع بدون تسجيل، ولو سجلت هتتحفظ مفضلتك وشات حورس تلقائياً.'
-                    : '100% optional — browse freely without an account, or sign in to sync your favorites & Horus chats across devices.'}
+                    ? 'الحساب اختياري 100% — تقدر تكمل تصفح الموقع بدون تسجيل، ولو سجلت هتتحفظ مفضلتك وشات سوبك تلقائياً.'
+                    : '100% optional — browse freely without an account, or sign in to sync your favorites & Sobek chats across devices.'}
                 </p>
               </form>
               </div>
@@ -1712,15 +1765,15 @@ export const AppShell: React.FC<AppShellProps> = ({
           }}
           title={
             showCoachModal
-              ? lang !== 'en' ? 'تصغير حورس AI' : 'Minimize Horus AI'
-              : lang !== 'en' ? 'حورس AI (اسحب للتحريك)' : 'Horus AI (Drag to move)'
+              ? lang !== 'en' ? 'تصغير سوبك AI' : 'Minimize Sobek AI'
+              : lang !== 'en' ? 'سوبك AI (اسحب للتحريك)' : 'Sobek AI (Drag to move)'
           }
           aria-label={
             showCoachModal
-              ? lang !== 'en' ? 'تصغير شات حورس AI' : 'Minimize Horus AI Chat'
-              : lang !== 'en' ? 'افتح شات حورس AI' : 'Open Horus AI Chat'
+              ? lang !== 'en' ? 'تصغير شات سوبك AI' : 'Minimize Sobek AI Chat'
+              : lang !== 'en' ? 'افتح شات سوبك AI' : 'Open Sobek AI Chat'
           }
-          className={`${fabDragging || showCoachModal ? '' : 'horus-ai-fab'} fixed z-[45] w-12 h-12 rounded-full flex items-center justify-center shadow-xl border cursor-grab active:cursor-grabbing select-none`}
+          className={`${fabDragging || showCoachModal ? '' : 'horus-ai-fab'} fixed z-[45] min-w-12 h-12 px-3 rounded-full flex items-center justify-center gap-2 shadow-xl border cursor-grab active:cursor-grabbing select-none ${fabScrollHidden && !showCoachModal && !fabDragging ? 'opacity-0 pointer-events-none translate-y-4' : 'opacity-100'}`}
           style={
             showCoachModal && !coachFullPage
               ? {
@@ -1738,7 +1791,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   left: `${fabPos.x}px`,
                   top: `${fabPos.y}px`,
                   touchAction: 'none',
-                  transition: fabDragging ? 'none' : 'left 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  transition: fabDragging ? 'none' : 'left 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, transform 200ms ease',
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--brand-gold)',
                 }
@@ -1746,12 +1799,17 @@ export const AppShell: React.FC<AppShellProps> = ({
         >
           <img
             src={BRAND_MARK}
-            alt={lang !== 'en' ? 'حورس AI' : 'Horus AI'}
+            alt={lang !== 'en' ? 'سوبك AI' : 'Sobek AI'}
             width={28}
             height={28}
             draggable={false}
             className="horus-ai-eye w-7 h-7 object-contain shrink-0 pointer-events-none"
           />
+          {showFabLabel && !showCoachModal && (
+            <span className="text-xs font-extrabold whitespace-nowrap pointer-events-none" style={{ color: 'var(--brand-gold)' }}>
+              {lang !== 'en' ? 'سوبك AI' : 'Sobek AI'}
+            </span>
+          )}
         </button>
       )}
 
@@ -1759,7 +1817,10 @@ export const AppShell: React.FC<AppShellProps> = ({
         <Suspense fallback={null}>
           <CoachModal
             open={showCoachModal}
-            onClose={() => setShowCoachModal(false)}
+            onClose={() => {
+              setShowCoachModal(false);
+              if (coachFullPage && window.location.pathname === '/sobek-ai') onSelectSection('home');
+            }}
             expanded={coachFullPage}
             dockSide={typeof window !== 'undefined' && fabPos.x + 24 < window.innerWidth / 2 ? 'left' : 'right'}
             onToggleExpand={() => setCoachFullPage((v) => !v)}

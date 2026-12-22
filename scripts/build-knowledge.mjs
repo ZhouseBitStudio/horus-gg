@@ -72,22 +72,22 @@ const { WR_CHAMPION_STATS } = loadTsModule('src/data/championStatsData.ts');
 const allChampionTricks = { ...CURATED_CHAMPION_TRICKS, ...EXTRA_CHAMPION_TRICKS, ...EXTRA_CHAMPION_TRICKS_2 };
 
 const sitePages = [
-  { route: '#/home', nameAr: 'الرئيسية', nameEn: 'Home' },
-  { route: '#/wild-rift/all', nameAr: 'أبطال وايلد ريفت وبيلداتهم', nameEn: 'Wild Rift Champions & Builds' },
-  { route: '#/wild-rift/tricks', nameAr: 'الحيل والنصائح (Wild Rift)', nameEn: 'Wild Rift Pro Tricks' },
-  { route: '#/lol-pc/all', nameAr: 'أبطال LoL PC وبيلداتهم', nameEn: 'LoL PC Champions & Builds' },
-  { route: '#/lol-pc/tricks', nameAr: 'الحيل والنصائح (LoL PC)', nameEn: 'LoL PC Pro Tricks' },
-  { route: '#/valorant', nameAr: 'فالورانت (العملاء، التريكات، التصويب)', nameEn: 'VALORANT Hub' },
-  { route: '#/items/wild-rift', nameAr: 'موسوعة أدوات وايلد ريفت', nameEn: 'Wild Rift Items' },
-  { route: '#/items/lol-pc', nameAr: 'موسوعة أدوات LoL PC', nameEn: 'LoL PC Items' },
-  { route: '#/runes', nameAr: 'شجرة الرونز', nameEn: 'Runes Tree' },
-  { route: '#/esports/matches', nameAr: 'المباريات المباشرة والقادمة والنتائج', nameEn: 'Esports Matches' },
-  { route: '#/esports/teams', nameAr: 'الفرق المصرية والعالمية', nameEn: 'Esports Teams' },
-  { route: '#/esports/tournaments', nameAr: 'البطولات', nameEn: 'Tournaments' },
-  { route: '#/streamers', nameAr: 'صناع المحتوى والستريمرز Live', nameEn: 'Creators & Live Streamers' },
-  { route: '#/patches', nameAr: 'التحديثات والباتشات', nameEn: 'Patches & Updates' },
-  { route: '#/glossary', nameAr: 'قاموس المصطلحات', nameEn: 'Esports Glossary' },
-  { route: '#/leaks', nameAr: 'التسريبات', nameEn: 'Leaks & Rumors' },
+  { route: 'https://sobekgg.com/home', nameAr: 'الرئيسية', nameEn: 'Home' },
+  { route: 'https://sobekgg.com/wild-rift/all', nameAr: 'أبطال وايلد ريفت وبيلداتهم', nameEn: 'Wild Rift Champions & Builds' },
+  { route: 'https://sobekgg.com/wild-rift/tricks', nameAr: 'الحيل والنصائح (Wild Rift)', nameEn: 'Wild Rift Pro Tricks' },
+  { route: 'https://sobekgg.com/lol-pc/all', nameAr: 'أبطال LoL PC وبيلداتهم', nameEn: 'LoL PC Champions & Builds' },
+  { route: 'https://sobekgg.com/lol-pc/tricks', nameAr: 'الحيل والنصائح (LoL PC)', nameEn: 'LoL PC Pro Tricks' },
+  { route: 'https://sobekgg.com/valorant', nameAr: 'فالورانت (العملاء، التريكات، التصويب)', nameEn: 'VALORANT Hub' },
+  { route: 'https://sobekgg.com/items/wild-rift', nameAr: 'موسوعة أدوات وايلد ريفت', nameEn: 'Wild Rift Items' },
+  { route: 'https://sobekgg.com/items/lol-pc', nameAr: 'موسوعة أدوات LoL PC', nameEn: 'LoL PC Items' },
+  { route: 'https://sobekgg.com/runes', nameAr: 'شجرة الرونز', nameEn: 'Runes Tree' },
+  { route: 'https://sobekgg.com/esports/matches', nameAr: 'المباريات المباشرة والقادمة والنتائج', nameEn: 'Esports Matches' },
+  { route: 'https://sobekgg.com/esports/teams', nameAr: 'الفرق المصرية والعالمية', nameEn: 'Esports Teams' },
+  { route: 'https://sobekgg.com/esports/tournaments', nameAr: 'البطولات', nameEn: 'Tournaments' },
+  { route: 'https://sobekgg.com/streamers', nameAr: 'صناع المحتوى والستريمرز Live', nameEn: 'Creators & Live Streamers' },
+  { route: 'https://sobekgg.com/patches', nameAr: 'التحديثات والباتشات', nameEn: 'Patches & Updates' },
+  { route: 'https://sobekgg.com/glossary', nameAr: 'قاموس المصطلحات', nameEn: 'Esports Glossary' },
+  { route: 'https://sobekgg.com/leaks', nameAr: 'التسريبات', nameEn: 'Leaks & Rumors' },
 ];
 
 const creators = INITIAL_CREATORS.map((c) => ({
@@ -99,15 +99,15 @@ const creators = INITIAL_CREATORS.map((c) => ({
   games: c.games,
   roleAr: c.roleBadgeAr || '',
   specialtyAr: c.specialtyAr || '',
-  route: c.kind === 'team' ? `#/esports/teams/${c.games[0] || 'lol-pc'}` : `#/streamers/${c.games[0] || 'lol-pc'}/${c.id}`,
+  route: c.kind === 'team' ? `https://sobekgg.com/esports/teams/${c.games[0] || 'lol-pc'}/profile/${c.id}` : `https://sobekgg.com/streamers/${c.games[0] || 'lol-pc'}/${c.id}`,
   platforms: c.platforms,
 }));
 
 const siteData = {
   generatedAt: new Date().toISOString(),
   platform: {
-    name: 'HORUS GG | حورس GG',
-    url: 'https://horus-gg.horusgg.workers.dev',
+    name: 'SOBEK GG | سوبك GG',
+    url: 'https://sobekgg.com',
     type: 'Free Egyptian Esports & Coaching Platform (No store, no paid products)',
     support: {
       vodafoneCash: '01092427971',
@@ -158,7 +158,7 @@ const teamsList = creators.filter((c) => c.kind === 'team');
 const streamersList = creators.filter((c) => c.kind !== 'team');
 
 const mdLines = [
-  '# HORUS GG — Complete Site Knowledge',
+  '# SOBEK GG — Complete Site Knowledge',
   '',
   `- **Platform**: ${siteData.platform.name} (${siteData.platform.url})`,
   `- **Type**: 100% Free Egyptian Esports & Coaching Platform (Wild Rift, LoL PC, VALORANT)`,
@@ -187,12 +187,12 @@ fs.writeFileSync(
 );
 
 const workerDigest = [
-  'HORUS GG is a 100% free Egyptian Esports & Coaching platform for Wild Rift, LoL PC, and VALORANT (no store/paid products; optional support via Vodafone Cash 01092427971 / WhatsApp).',
-  'Embedded HORUS GG knowledge base: 175 unique champion tricks & combos, 261 item pro tips, 207 Wild Rift items, 83 runes, 9 summoner spells, 72 pro macro tricks, 95 creators & esports teams, 70 tournaments, VALORANT tricks & pro crosshairs, live matches & live Twitch stream checks.',
-  'Top Egyptian orgs: Anubis Gaming (Arabian League 2026 Champions, #/esports/teams/lol-pc), Team RA\'AD.',
-  'Top Egyptian comedy/LoL creator: Mr Zar3a (#/streamers/lol-pc/creator-mrzar3a). LoL Facebook news creator: League of Shaheen (#/streamers/lol-pc/creator-shaheen).',
-  'Latest LoL PC champion: Zaahen (#/lol-pc/all/Zaahen).',
-  'Main pages: #/wild-rift/all, #/wild-rift/tricks, #/lol-pc/all, #/lol-pc/tricks, #/valorant, #/items/wild-rift, #/items/lol-pc, #/runes, #/esports/matches, #/esports/teams, #/esports/tournaments, #/streamers, #/patches, #/glossary.',
+  'SOBEK GG (sobekgg.com, formerly HORUS GG) is a 100% free Egyptian Esports & Coaching platform for Wild Rift, LoL PC, and VALORANT (no store/paid products; optional support via Vodafone Cash 01092427971 / WhatsApp).',
+  `Embedded SOBEK GG knowledge base: 173 LoL PC champions, 143 Wild Rift champions (plus Norra in site data), 30 VALORANT agents, champion tricks & combos, item pro tips, ${siteData.counts.wildRiftItems} Wild Rift items, runes, summoner spells, pro macro tricks, ${siteData.counts.creatorsAndTeams} creators & esports teams, ${siteData.counts.tournaments} tournaments, VALORANT tricks & pro crosshairs, live matches & live stream checks.`,
+  'Top Egyptian orgs: Anubis Gaming (Arabian League 2026 Champions, https://sobekgg.com/esports/teams/lol-pc), Team RA\'AD.',
+  'Top Egyptian comedy/LoL creator: Mr Zar3a / مستر زرعة (https://sobekgg.com/streamers/lol-pc/creator-mrzar3a). LoL Facebook esports news creator: League of Shaheen / ليج أوف شاهين by Hussein Shaheen (https://sobekgg.com/streamers/lol-pc/creator-leagueofshaheen).',
+  'Newest entities on the site (never deny them): Locke is the newest LoL PC champion, released after Zaahen (https://sobekgg.com/lol-pc/all/Locke, story https://sobekgg.com/lore/champion/Locke); Norra is a Wild Rift-exclusive champion in site data; Miks and Hush are VALORANT agents with full pages (https://sobekgg.com/valorant/agents/miks, https://sobekgg.com/valorant/agents/hush).',
+  'Main pages: https://sobekgg.com/sobek-ai, https://sobekgg.com/wild-rift/all, https://sobekgg.com/lol-pc/all, https://sobekgg.com/valorant, https://sobekgg.com/items/wild-rift, https://sobekgg.com/items/lol-pc, https://sobekgg.com/lore, https://sobekgg.com/esports/matches/all, https://sobekgg.com/esports/tournaments/all, https://sobekgg.com/esports/teams/all, https://sobekgg.com/streamers/all, https://sobekgg.com/glossary.',
 ].join(' ');
 
 fs.writeFileSync(

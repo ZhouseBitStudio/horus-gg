@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
 export interface SortOption<T extends string = string> {
@@ -25,6 +25,7 @@ export function SortDropdown<T extends string = string>({
 }: SortDropdownProps<T>) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const listboxId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -68,8 +69,9 @@ export function SortDropdown<T extends string = string>({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={ariaLabel || label || 'Sort by'}
-        className="sm:hidden h-8 ps-2.5 pe-2 rounded-full border flex items-center gap-1 text-[11.5px] font-semibold cursor-pointer transition-colors max-w-[168px]"
+        aria-label={`${ariaLabel || label || 'Sort by'}: ${activeOption?.label || ''}`}
+        aria-controls={`${listboxId}-mobile`}
+        className="sm:hidden min-h-11 ps-3 pe-2.5 rounded-full border flex items-center gap-1 text-[11.5px] font-semibold cursor-pointer transition-colors max-w-[168px]"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: open ? `${accent}66` : 'var(--border-subtle)',
@@ -89,8 +91,9 @@ export function SortDropdown<T extends string = string>({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={ariaLabel || label || 'Sort by'}
-        className="hidden sm:flex h-9 px-3 rounded-md border items-center gap-2 text-[13px] cursor-pointer transition-colors hover:bg-white/[0.03]"
+        aria-label={`${ariaLabel || label || 'Sort by'}: ${activeOption?.label || ''}`}
+        aria-controls={`${listboxId}-desktop`}
+        className="hidden sm:flex min-h-11 px-3 rounded-md border items-center gap-2 text-[13px] cursor-pointer transition-colors hover:bg-white/[0.03]"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: open ? 'var(--border-strong)' : 'var(--border-subtle)',
@@ -112,6 +115,7 @@ export function SortDropdown<T extends string = string>({
       {/* Desktop dropdown panel */}
       {open && (
         <div
+          id={`${listboxId}-desktop`}
           role="listbox"
           className="hidden sm:block absolute end-0 mt-1.5 min-w-[180px] rounded-md border p-1 shadow-xl z-50"
           style={{
@@ -128,7 +132,7 @@ export function SortDropdown<T extends string = string>({
                 role="option"
                 aria-selected={isSelected}
                 onClick={() => pick(opt.value)}
-                className="w-full px-2.5 py-1.5 rounded text-start text-[13px] flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-white/[0.05]"
+                className="w-full min-h-11 px-2.5 py-2 rounded text-start text-[13px] flex items-center justify-between gap-3 cursor-pointer transition-colors hover:bg-white/[0.05]"
                 style={{
                   backgroundColor: isSelected ? 'var(--bg-muted)' : 'transparent',
                   color: isSelected ? accent : 'var(--text-primary)',
@@ -173,7 +177,7 @@ export function SortDropdown<T extends string = string>({
                 {label ? label.replace(/:\s*$/, '') : ariaLabel || 'Sort by'}
               </span>
             </div>
-            <div role="listbox" className="max-h-[60vh] overflow-y-auto px-2 pb-1">
+            <div id={`${listboxId}-mobile`} role="listbox" className="max-h-[60vh] overflow-y-auto px-2 pb-1">
               {options.map((opt) => {
                 const isSelected = opt.value === value;
                 return (

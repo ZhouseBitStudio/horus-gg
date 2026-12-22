@@ -135,6 +135,7 @@ interface CreatorsHubViewProps {
   notifyCreatorIds?: string[];
   onSetNotifyCreator?: (id: string, enable: boolean) => void;
   onGameChange?: (game: 'all' | 'wild-rift' | 'lol-pc' | 'valorant') => void;
+  onTabChange?: (tab: 'tournaments' | 'teams' | 'matches') => void;
 }
 
 interface ActiveTeamProfile {
@@ -788,6 +789,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   notifyCreatorIds = [],
   onSetNotifyCreator,
   onGameChange,
+  onTabChange,
 }) => {
   const [mainTab, setMainTab] = useState<'tournaments' | 'teams' | 'matches' | 'creators'>(() => {
     if (mode === 'streamers') return 'creators';
@@ -1096,9 +1098,10 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
         }
       }
     } else {
-      document.title = `${activeProfile.name} | HORUS GG`;
+      document.title = `${activeProfile.name} | SOBEK GG`;
     }
-  }, [mainTab, activeProfile, mode, gameFilter, streamersShowAll, onGameChange]);
+    if (mode === 'esports' && mainTab !== 'creators') onTabChange?.(mainTab);
+  }, [mainTab, activeProfile, mode, gameFilter, streamersShowAll, onGameChange, onTabChange]);
 
   // Sync profile / tournament from URL hash on mount & Back/Forward
   React.useEffect(() => {
@@ -1215,7 +1218,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
     const list = TOURNAMENTS_DATA.filter((t) => {
       // Per-team title summaries are not tournaments: they live on the team page.
       if (t.teamAchievement) return false;
-      const matchGame = t.game === gameFilter;
+      const matchGame = streamersShowAll || t.game === gameFilter;
       const matchScope = scopeFilter === 'all' || t.scope === scopeFilter;
       if (!matchGame || !matchScope) return false;
       if (!q) return true;
@@ -1243,7 +1246,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       const yB = parseInt(b.year, 10) || 2024;
       return tournamentSort === 'oldest' ? yA - yB : yB - yA;
     });
-  }, [gameFilter, scopeFilter, q, tournamentSort, savedIds]);
+  }, [gameFilter, streamersShowAll, scopeFilter, q, tournamentSort, savedIds]);
 
   // A creator counts as live when any platform we list for them reports a live
   // stream, using the same maps the cards already use.
@@ -1311,7 +1314,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
   const filteredTeams = useMemo(() => {
     const list = creators.filter((c) => {
       if (c.kind !== 'team') return false;
-      if (!c.games.includes(gameFilter)) return false;
+      if (!streamersShowAll && !c.games.includes(gameFilter)) return false;
       if (!q) return true;
       return (
         matchesSearch(c.name, q) ||
@@ -1331,7 +1334,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
       if (rA !== rB) return rA - rB;
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
-  }, [creators, gameFilter, q, savedIds]);
+  }, [creators, gameFilter, streamersShowAll, q, savedIds]);
 
   const openTeamOrCreator = (teamName: string, fallbackLogo?: string) => {
     const clean = teamName.toLowerCase().trim();
@@ -2026,7 +2029,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                 ? lang !== 'en' ? 'ابحث عن بطولة أو فريق أو لاعب' : 'Search tournament, team, or player'
                 : mainTab === 'matches'
                   ? lang !== 'en' ? 'ابحث عن مباراة أو فريق أو بطولة' : 'Search match, team, or tournament'
-                  : lang !== 'en' ? 'ابحث في الفرق وصناع المحتوى' : 'Search teams and creators'
+                  : lang !== 'en' ? 'ابحث في صناع المحتوى' : 'Search teams and creators'
             }
             placeholder={
               mainTab === 'tournaments'
@@ -2273,7 +2276,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           });
         // The list stands on its own now: a tournament's detail only appears when
         // its own route is open, never as a side panel that bloats the list.
-        const activeTournament = TOURNAMENTS_DATA.find((t) => t.game === activeGame && t.id === selectedTournamentId) || null;
+        const activeTournament = TOURNAMENTS_DATA.find((t) => t.id === selectedTournamentId) || null;
         const tournamentBrand: BrandMarkName = activeGame === 'lol-pc' ? 'lol-pc' : activeGame === 'valorant' ? 'valorant' : 'wild-rift';
         const activeTournamentIsWorlds = Boolean(activeTournament && /worlds|world championship/i.test(activeTournament.nameEn));
         const activeSeriesEditions = activeTournament
@@ -2296,9 +2299,11 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                   style={{ borderColor: 'var(--border-subtle)', color: gameColor }}
                 >
                   <span>
-                    {lang !== 'en'
-                      ? `بطولات ${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'}`
-                      : `${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'} Tournaments`}
+                    {streamersShowAll
+                      ? (lang !== 'en' ? 'بطولات الألعاب الثلاث' : 'Tournaments — All Three Games')
+                      : lang !== 'en'
+                        ? `بطولات ${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'}`
+                        : `${activeGame === 'lol-pc' ? 'LoL PC' : activeGame === 'valorant' ? 'VALORANT' : 'Wild Rift'} Tournaments`}
                   </span>
                   <span>
                     {lang !== 'en'
@@ -2343,6 +2348,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                             )}
                             <span className="min-w-0">
                               <span className="mb-1 flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                                {streamersShowAll && <><span>{t.game === 'lol-pc' ? 'LoL PC' : t.game === 'valorant' ? 'VALORANT' : 'Wild Rift'}</span><span aria-hidden="true">·</span></>}
                                 <span>{t.scope === 'global' ? (lang !== 'en' ? 'عالمية' : 'Global') : t.scope === 'mena' ? 'MENA' : (lang !== 'en' ? 'إقليمية' : 'Regional')}</span>
                                 <span aria-hidden="true">·</span>
                                 <span>{lang !== 'en' ? `${series.editions.length} نسخة` : `${series.editions.length} editions`}</span>
@@ -2996,10 +3002,6 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             );
           });
 
-        // He follows MENA, Europe, Korea and China. Everything else stays on the
-        // page, it just sits below those instead of being what he sees first.
-        const OUR_REGION = /lec|emea|europe|vct emea|lck|korea|seoul|lpl|china|shanghai|chengdu|mena|middle east|resilience|gulf|saudi|egypt|arab|worlds|msi|masters|champions|first stand/i;
-        const isOurRegion = (m: EsportsMatchEntry) => OUR_REGION.test(m.event || '');
 
         const liveList = filterList(matchCenter.live);
         // Liveness is a fact about the whole match feed, not about the tab you
@@ -3009,8 +3011,16 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
           ? []
           : matchCenter.live.filter((m) => m.game !== gameFilter && isRealFixture(m));
         const GAME_TITLE: Record<string, string> = { 'lol-pc': 'LoL PC', 'wild-rift': 'Wild Rift', valorant: 'VALORANT' };
-        const upList = filterList(matchCenter.upcoming);
-        const resList = filterList(matchCenter.results);
+        const byStart = (a: EsportsMatchEntry, b: EsportsMatchEntry) => {
+          const ta = a.startsAt ? Date.parse(a.startsAt) : Number.NaN;
+          const tb = b.startsAt ? Date.parse(b.startsAt) : Number.NaN;
+          if (Number.isFinite(ta) && Number.isFinite(tb)) return ta - tb;
+          if (Number.isFinite(ta)) return -1;
+          if (Number.isFinite(tb)) return 1;
+          return 0;
+        };
+        const upList = [...filterList(matchCenter.upcoming)].sort(byStart);
+        const resList = [...filterList(matchCenter.results)].sort((a, b) => byStart(b, a));
         const activeList = matchSubTab === 'live' ? liveList : matchSubTab === 'upcoming' ? upList : resList;
 
         const renderRow = (m: EsportsMatchEntry) => (
@@ -3060,7 +3070,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     {lang !== 'en' ? 'النتيجة مش مسجلة' : 'No score recorded'}
                   </span>
                 ) : m.status === 'live' ? (
-                  <span className="font-display font-bold text-[13px] sm:text-sm tabular-nums whitespace-nowrap">0 <span style={{ color: 'var(--text-secondary)' }}>–</span> 0</span>
+                  <span className="text-[10px] font-extrabold text-red-400">{lang !== 'en' ? 'مباشر' : 'LIVE'}</span>
                 ) : (
                   <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--text-secondary)' }}>
                     {lang !== 'en' ? 'ضد' : 'vs'}
@@ -3084,7 +3094,8 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             <div className="flex flex-wrap items-baseline justify-center gap-x-2 mt-1 text-[10px] text-center" style={{ color: 'var(--text-secondary)' }}>
               {m.status === 'live' && <span className="w-1.5 h-1.5 rounded-full bg-red-500" />}
               <bdi dir="auto" className="break-words">{lang !== 'en' ? m.eventAr || m.event : m.event}</bdi>
-              <bdi dir="ltr" className="shrink-0 tabular-nums">{m.timeLabel}</bdi>
+              {streamersShowAll && <span className="shrink-0 font-bold">{m.game === 'lol-pc' ? 'LoL PC' : m.game === 'valorant' ? 'VALORANT' : 'Wild Rift'}</span>}
+              <bdi dir="ltr" className="shrink-0 tabular-nums">{m.startsAt && !/\b20\d{2}\b/.test(m.timeLabel) ? `${m.timeLabel} ${new Date(m.startsAt).getFullYear()}` : m.timeLabel}</bdi>
               {m.status === 'upcoming' && countdownLabel(m.startsAt, lang) && (
                 <span className="shrink-0 font-bold" style={{ color: 'var(--brand-gold)' }}>
                   {countdownLabel(m.startsAt, lang)}
@@ -3118,13 +3129,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             </div>
 
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              {activeList.filter(isOurRegion).map(renderRow)}
-              {activeList.some((m) => !isOurRegion(m)) && activeList.some(isOurRegion) && (
-                <div className="eyebrow-label pt-3 pb-1" style={{ color: 'var(--text-secondary)' }}>
-                  {lang !== 'en' ? 'مناطق تانية' : 'Other regions'}
-                </div>
-              )}
-              {activeList.filter((m) => !isOurRegion(m)).map(renderRow)}
+              {activeList.map(renderRow)}
               {activeList.length === 0 && (
                 <div className="py-10 text-center text-[13px] space-y-3" style={{ color: 'var(--text-secondary)' }}>
                   <div>
@@ -3271,7 +3276,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     </div>
 
                     <div className="text-center shrink-0 px-2">
-                      {selectedMatch.score1 !== undefined && selectedMatch.score2 !== undefined ? (
+                      {selectedMatch.score1 !== undefined && selectedMatch.score2 !== undefined && !(selectedMatch.status === 'completed' && Number(selectedMatch.score1) === 0 && Number(selectedMatch.score2) === 0 && !selectedMatch.winnerIndex) ? (
                         <div className="font-display font-black text-2xl sm:text-3xl tracking-wider">
                           {selectedMatch.score1} <span className="text-zinc-500">:</span> {selectedMatch.score2}
                         </div>
@@ -3342,7 +3347,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     const startMs = Date.parse(selectedMatch.startsAt);
                     if (!Number.isFinite(startMs)) return null;
                     const fmt = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-                    const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${selectedMatch.team1} vs ${selectedMatch.team2} — ${selectedMatch.event}`)}&dates=${fmt(startMs)}/${fmt(startMs + 2 * 3600 * 1000)}&details=${encodeURIComponent(`HORUS GG (${selectedMatch.game})`)}`;
+                    const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${selectedMatch.team1} vs ${selectedMatch.team2} — ${selectedMatch.event}`)}&dates=${fmt(startMs)}/${fmt(startMs + 2 * 3600 * 1000)}&details=${encodeURIComponent(`SOBEK GG (${selectedMatch.game})`)}`;
                     return (
                       <a
                         href={calUrl}
