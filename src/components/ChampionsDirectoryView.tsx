@@ -1469,17 +1469,17 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <div className="w-full sm:w-auto grid grid-cols-3 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز' : 'Win Rate'}</div>
-                    <div className={`text-sm sm:text-base font-black tabular-nums ${champStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                    <div dir="ltr" className={`text-sm sm:text-base font-black tabular-nums ${champStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>
                       {champStat.winRate.toFixed(1)}%
                     </div>
                   </div>
                   <div className="border-x border-white/10 px-1.5 min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'الاختيار' : 'Pick'}</div>
-                    <div className="text-sm sm:text-base font-black tabular-nums text-white">{champStat.pickRate.toFixed(1)}%</div>
+                    <div dir="ltr" className="text-sm sm:text-base font-black tabular-nums text-white">{champStat.pickRate.toFixed(1)}%</div>
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'البان' : 'Ban'}</div>
-                    <div className="text-sm sm:text-base font-black tabular-nums text-rose-400">{champStat.banRate.toFixed(1)}%</div>
+                    <div dir="ltr" className="text-sm sm:text-base font-black tabular-nums text-rose-400">{champStat.banRate.toFixed(1)}%</div>
                   </div>
                 </div>
               )}
@@ -1488,11 +1488,11 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                 <div className="w-full sm:w-auto grid grid-cols-2 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز — PC' : 'Win Rate — PC'}</div>
-                    <div className={`text-sm sm:text-base font-black tabular-nums ${pcChampionStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>{pcChampionStat.winRate.toFixed(1)}%</div>
+                    <div dir="ltr" className={`text-sm sm:text-base font-black tabular-nums ${pcChampionStat.winRate >= 50 ? 'text-emerald-400' : 'text-amber-400'}`}>{pcChampionStat.winRate.toFixed(1)}%</div>
                   </div>
                   <div className="border-s border-white/10 px-1.5 min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'التصنيف' : 'Tier'}</div>
-                    <div className="text-sm sm:text-base font-black tabular-nums text-white">{pcChampionStat.tier || '—'}</div>
+                    <div dir="ltr" className="text-sm sm:text-base font-black tabular-nums text-white">{pcChampionStat.tier || '—'}</div>
                   </div>
                 </div>
               )}

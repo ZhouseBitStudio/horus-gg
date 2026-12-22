@@ -696,12 +696,17 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                       <BackIcon className="w-4 h-4" />
                       <span>{lang !== 'en' ? 'العودة لكل الأسلحة' : 'Back to All Weapons'}</span>
                     </button>
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
-                      {activeWeapon.shopData?.cost
-                        ? `${activeWeapon.shopData.cost} ${lang !== 'en' ? 'كريدت' : 'Credits'}`
-                        : lang !== 'en'
-                        ? 'مجاني'
-                        : 'Free'}
+                    <span className="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)] inline-flex items-center gap-1">
+                      {activeWeapon.shopData?.cost ? (
+                        <>
+                          <bdi dir="ltr" className="tabular-nums">{activeWeapon.shopData.cost}</bdi>
+                          <span>{lang !== 'en' ? 'كريدت' : 'Credits'}</span>
+                        </>
+                      ) : lang !== 'en' ? (
+                        'مجاني'
+                      ) : (
+                        'Free'
+                      )}
                     </span>
                   </div>
 
@@ -975,12 +980,17 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                             {weaponCategoryLabel(w, lang)}
                           </div>
                         </div>
-                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)]">
-                          {w.shopData?.cost
-                            ? `${w.shopData.cost} ${lang !== 'en' ? 'كريدت' : 'Credits'}`
-                            : lang !== 'en'
-                            ? 'مجاني'
-                            : 'Free'}
+                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#9b1c28]/15 text-[var(--game-val-text)] inline-flex items-center gap-1 shrink-0">
+                          {w.shopData?.cost ? (
+                            <>
+                              <bdi dir="ltr" className="tabular-nums">{w.shopData.cost}</bdi>
+                              <span>{lang !== 'en' ? 'كريدت' : 'Credits'}</span>
+                            </>
+                          ) : lang !== 'en' ? (
+                            'مجاني'
+                          ) : (
+                            'Free'
+                          )}
                         </span>
                       </div>
 

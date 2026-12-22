@@ -67,6 +67,7 @@ export function redirectTarget(pathname: string): string | null {
   if (clean.startsWith('/wildrift/')) return `/wild-rift/${clean.slice('/wildrift/'.length)}`;
   if (clean.startsWith('/lol/champions/')) return `/lol-pc/all/${clean.slice('/lol/champions/'.length)}`;
   if (clean.startsWith('/tournaments/')) return `/esports/tournaments/${clean.slice('/tournaments/'.length)}`;
+  if (clean.startsWith('/lore/region/')) return `/lore/${clean.slice('/lore/region/'.length)}`;
   // Trailing slash on a real page -> canonical without slash.
   if (clean !== pathname && byPath.has(clean)) return clean;
   return null;
@@ -82,6 +83,11 @@ const esc = (s: string) =>
 export function seoEntryFor(pathname: string): SeoEntry | null {
   const direct = byPath.get(pathname);
   if (direct) return direct;
+  const loreRegion = /^\/lore\/region\/([^/]+)\/?$/i.exec(pathname);
+  if (loreRegion) {
+    const hit = byPath.get(`/lore/${loreRegion[1].toLowerCase()}`);
+    if (hit) return hit;
+  }
   const champ = /^\/(lol-pc|wild-rift)\/(?:all|builds|runes|items|spells|tricks|patches)\/([^/]+)$/.exec(pathname);
   if (champ) {
     const id = decodeURIComponent(champ[2]);
