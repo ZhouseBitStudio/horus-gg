@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BRAND_MARK } from './brandMark';
-import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Download, Globe, Lightbulb, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText } from 'lucide-react';
+import { Bell, BellOff, Check, ChevronDown, Cloud, Coffee, Copy, Download, ExternalLink, Globe, Lightbulb, LogOut, Menu, MessageCircle, Moon, Package, Radio, RotateCcw, Search, Settings, Sun, User, X, BookOpen, ScrollText } from 'lucide-react';
 import { subscribeToFavoriteLivePush, unsubscribeFromLivePush } from '../utils/pushClient';
 import { loginAccount, registerAccount, type AuthUser, type UserCloudData } from '../utils/authClient';
 const CoachModal = lazy(() =>
@@ -1322,8 +1322,8 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               {lang !== 'en'
-                ? 'المنصة مجانية 100% ومستمرة بدعمكم. تقدر تدعمنا عبر فودافون كاش أو تتواصل معنا مباشرة على واتساب:'
-                : '100% free Egyptian esports platform. Support us via Vodafone Cash or reach out directly on WhatsApp:'}
+                ? 'المنصة مجانية 100% ومستمرة بدعمكم. تقدر تدعمنا عبر فودافون كاش (داخل مصر) أو PayPal (من أي دولة)، أو تتواصل معنا على واتساب:'
+                : '100% free esports platform. Support us via Vodafone Cash (Egypt) or PayPal (worldwide), or reach out directly on WhatsApp:'}
             </p>
 
             {/* Vodafone Cash Box */}
@@ -1350,6 +1350,28 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <span>{copiedPhone ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الرقم' : 'Copy'}</span>
                 </button>
               </div>
+            </div>
+
+            {/* PayPal (International) */}
+            <div className="p-4 rounded-xl border space-y-3" style={{ backgroundColor: 'var(--bg-muted)', borderColor: 'var(--border-subtle)' }}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                  {lang !== 'en' ? 'باي بال (دعم دولي — PayPal)' : 'PayPal (International)'}
+                </span>
+                <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  {lang !== 'en' ? 'من خارج مصر' : 'Worldwide'}
+                </span>
+              </div>
+              <a
+                href="https://paypal.me/MostafaAdel939"
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="w-full py-2.5 min-h-[44px] rounded-lg bg-[#0070ba] hover:bg-[#005ea6] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>PayPal.Me / MostafaAdel939</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
             </div>
 
             {/* WhatsApp Direct */}
