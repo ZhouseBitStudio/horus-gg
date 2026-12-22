@@ -53,7 +53,7 @@ async function hkdfExpand(prk: PushBytes, info: Uint8Array, length: number): Pro
 async function signVapidJwt(
   audience: string,
   vapidPrivateJwk: JsonWebKey,
-  subject = 'mailto:contact@horus-gg.workers.dev'
+  subject = 'mailto:contact@sobekgg.com'
 ): Promise<string> {
   const enc = new TextEncoder();
   const header = bytesToB64Url(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
@@ -138,14 +138,18 @@ export async function sendWebPushNotification(
       headers: {
         'Content-Type': 'application/octet-stream',
         'Content-Encoding': 'aes128gcm',
-        TTL: '300',
+        TTL: '86400',
         Urgency: 'high',
         Authorization: `vapid t=${jwt}, k=${vapidPublicKey}`,
       },
       body,
     });
     if (res.status === 404 || res.status === 410) return 'expired';
-    return res.ok ? 'ok' : 'error';
+    if (!res.ok) {
+      console.warn('webPush rejected', res.status, audience);
+      return 'error';
+    }
+    return 'ok';
   } catch {
     return 'error';
   }

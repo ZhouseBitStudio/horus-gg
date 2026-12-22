@@ -3792,9 +3792,9 @@ export default {
           {
             title: `${c.name} طلع لايف الآن!`,
             body: `مباشر الآن على ${livePlatform} — اضغط للمشاهدة`,
-            icon: c.avatarUrl || '/logo.png',
+            icon: '/logo.png',
             url: targetUrl,
-            tag: `horus-live-${c.id}`,
+            tag: `sobek-live-${c.id}-${Math.floor(now / 60000)}`,
           },
           env.VAPID_PUBLIC_KEY,
           env.VAPID_PRIVATE_JWK
