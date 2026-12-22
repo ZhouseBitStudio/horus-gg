@@ -20,7 +20,12 @@ export const BrandMark: React.FC<{ brand: BrandMarkName; className?: string }> =
   const common = { className, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true as const };
 
   if (brand === 'youtube') {
-    return <svg {...common}><path fill={color} d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8Z"/><path fill="white" d="m9.6 15.5 6.3-3.5-6.3-3.5z"/></svg>;
+    return (
+      <svg {...common}>
+        <rect x="1" y="1" width="22" height="22" rx="5" fill={color} />
+        <path fill="white" d="M18.6 9.1a1.8 1.8 0 0 0-1.26-1.27C16.2 7.5 12 7.5 12 7.5s-4.2 0-5.34.33A1.8 1.8 0 0 0 5.4 9.1C5.1 10.25 5.1 12 5.1 12s0 1.75.3 2.9a1.8 1.8 0 0 0 1.26 1.27C7.8 16.5 12 16.5 12 16.5s4.2 0 5.34-.33a1.8 1.8 0 0 0 1.26-1.27c.3-1.15.3-2.9.3-2.9s0-1.75-.3-2.9ZM10.6 14.1V9.9L14.25 12l-3.65 2.1Z" />
+      </svg>
+    );
   }
   if (brand === 'facebook') {
     return (
@@ -34,7 +39,12 @@ export const BrandMark: React.FC<{ brand: BrandMarkName; className?: string }> =
     return <svg {...common}><image href="/brand/league-of-legends.svg" x="0" y="0" width="24" height="24" preserveAspectRatio="xMidYMid meet" /></svg>;
   }
   if (brand === 'twitch') {
-    return <svg {...common}><path fill={color} d="M4 2h18v13l-5 5h-4l-3 3v-3H5v-4H2V5zm1.7 2.2v10.5h3.1v3.1l3.1-3.1h4.8l3.1-3.1V4.2z"/><path fill={color} d="M12 6h1.8v5H12zm4.2 0H18v5h-1.8z"/></svg>;
+    return (
+      <svg {...common}>
+        <rect x="1" y="1" width="22" height="22" rx="5" fill={color} />
+        <path fill="white" d="M7 5.5h11v7.3l-2.9 2.9h-2.3l-1.9 1.9v-1.9H8.2L7 14.5v-9Zm1.4 1.3v6.8h2.2v1.6l1.6-1.6h2.7l1.8-1.8V6.8H8.4Zm4.1 1.6h1.2v3.3h-1.2V8.4Zm2.6 0h1.2v3.3h-1.2V8.4Z" />
+      </svg>
+    );
   }
   if (brand === 'valorant') {
     return <svg {...common}><path fill={color} d="M23.8 2.2a.25.25 0 0 0-.1.08L13.55 14.97c-.1.1-.03.28.12.27h7.31a.66.66 0 0 0 .55-.25l2.33-2.9a.72.72 0 0 0 .14-.5c0-3.07 0-6.15-.01-9.23.02-.1-.1-.2-.2-.16ZM.08 2.17C0 2.2 0 2.3 0 2.37v9.23a.68.68 0 0 0 .16.46l7.64 9.55c.12.15.31.25.5.25h7.37c.14.02.22-.18.12-.27L.4 2.35c-.08-.1-.17-.27-.32-.18Z"/></svg>;
@@ -43,7 +53,12 @@ export const BrandMark: React.FC<{ brand: BrandMarkName; className?: string }> =
     return <svg {...common}><image href="/brand/wild-rift-logo.png" x="0" y="0" width="24" height="24" preserveAspectRatio="xMidYMid meet" /></svg>;
   }
   if (brand === 'tiktok') {
-    return <svg {...common}><path fill={color} d="M19.6 7.2a6.8 6.8 0 0 1-4-1.3v8.3a6.6 6.6 0 1 1-5.7-6.5v3.5a3.2 3.2 0 1 0 2.2 3V0h3.5c.2 2.1 1.6 3.9 3.6 4.5.5.2 1 .3 1.5.3v2.4z"/></svg>;
+    return (
+      <svg {...common}>
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#111111" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+        <path fill="white" d="M16.1 8.9a3.9 3.9 0 0 1-2.3-.75v4.75a3.75 3.75 0 1 1-3.25-3.72v1.98a1.83 1.83 0 1 0 1.28 1.74V5.5h2a2.26 2.26 0 0 0 2.27 2.27v1.13Z" />
+      </svg>
+    );
   }
   if (brand === 'website') {
     return <svg {...common}><circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.8"/><path d="M3.5 12h17M12 3c2.2 2.4 3.2 5.4 3.2 9s-1 6.6-3.2 9c-2.2-2.4-3.2-5.4-3.2-9S9.8 5.4 12 3Z" stroke={color} strokeWidth="1.5"/></svg>;
@@ -51,7 +66,8 @@ export const BrandMark: React.FC<{ brand: BrandMarkName; className?: string }> =
   if (brand === 'kick') {
     return (
       <svg {...common}>
-        <path fill={color} d="M3 2h6v5h3V4h3V2h6v6h-3v3h-3v2h3v3h3v6h-6v-2h-3v-3H9v5H3V2z" />
+        <rect x="1" y="1" width="22" height="22" rx="5" fill="#0b0f0a" />
+        <path fill={color} d="M6.5 5.5h4v3.4h2v-1.7h2V5.5h3.2v4h-2v2h-2v1.1h2v2h2v3.9h-3.2v-1.7h-2v-1.7h-2v3.4h-4v-13Z" />
       </svg>
     );
   }

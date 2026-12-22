@@ -1647,43 +1647,49 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
             const { activeSet, activeList } = getCreatorLivePlatforms(activeProfile.platforms);
             const hasAnyLive = activeList.length > 0;
             return (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
-                {activeProfile.platforms.map((p, idx) => {
-                  const isPlatformLive = activeSet.has(p.platform);
-                  return (
-                    <a
-                      key={idx}
-                      href={p.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="relative h-12 w-full px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-all hover:brightness-110 hover:-translate-y-0.5 shadow-sm border border-transparent whitespace-nowrap"
-                      style={getPlatformButtonStyle(p.platform, isPlatformLive, hasAnyLive && !isPlatformLive)}
-                    >
-                      {getPlatformIcon(p.platform)}
-                      <span className="truncate">{p.label}</span>
-                      <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
-                      {isPlatformLive && (
-                        <span
-                          className="w-2 h-2 rounded-full animate-pulse shrink-0"
-                          style={{ backgroundColor: PLATFORM_LIVE_META[p.platform]?.color || '#ef4444' }}
-                        />
-                      )}
-                    </a>
-                  );
-                })}
-                {activeList.map((entry) => (
-                  <span
-                    key={entry.platform}
-                    className="h-12 w-full px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 whitespace-nowrap"
-                    style={{ backgroundColor: entry.bg, color: entry.text, boxShadow: `0 0 14px ${entry.color}66` }}
-                  >
-                    <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: entry.text }} />
-                    <span>{lang !== 'en' ? `مباشر على ${entry.platform}` : `LIVE on ${entry.platform}`}</span>
-                    {entry.info.viewerCount > 0 && (
-                      <bdi dir="ltr" className="font-display">• {entry.info.viewerCount.toLocaleString()}</bdi>
-                    )}
-                  </span>
-                ))}
+              <div className="space-y-3">
+                {activeList.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {activeList.map((entry) => (
+                      <span
+                        key={entry.platform}
+                        className="px-3 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5"
+                        style={{ backgroundColor: entry.bg, color: entry.text, boxShadow: `0 0 12px ${entry.color}66` }}
+                      >
+                        <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: entry.text }} />
+                        <span>{lang !== 'en' ? `مباشر على ${entry.platform}` : `LIVE on ${entry.platform}`}</span>
+                        {entry.info.viewerCount > 0 && (
+                          <bdi dir="ltr" className="font-display">• {entry.info.viewerCount.toLocaleString()}</bdi>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                  {activeProfile.platforms.map((p, idx) => {
+                    const isPlatformLive = activeSet.has(p.platform);
+                    return (
+                      <a
+                        key={idx}
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="relative h-12 w-full px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-all hover:brightness-110 hover:-translate-y-0.5 shadow-sm border border-transparent whitespace-nowrap"
+                        style={getPlatformButtonStyle(p.platform, isPlatformLive, hasAnyLive && !isPlatformLive)}
+                      >
+                        {getPlatformIcon(p.platform)}
+                        <span className="truncate">{p.label}</span>
+                        <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                        {isPlatformLive && (
+                          <span
+                            className="w-2 h-2 rounded-full animate-pulse shrink-0"
+                            style={{ backgroundColor: PLATFORM_LIVE_META[p.platform]?.color || '#ef4444' }}
+                          />
+                        )}
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             );
           })()}
