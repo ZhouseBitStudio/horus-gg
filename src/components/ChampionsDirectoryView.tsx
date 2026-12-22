@@ -48,6 +48,7 @@ import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { getWildRiftAbilityVideo } from '../data/wildRiftAbilityVideos';
 import { CHAMPION_VIDEOS } from '../data/videoGuidesData';
 import { getChampionTricks } from '../data/championTricksData';
+import { cachedJsonFetch } from '../utils/cachedFetch';
 import { getChampionLoreProfile } from '../data/championLoreData';
 import { CHAMPION_LORE_STORIES } from '../data/championLoreStories';
 import { ChampionFullStory } from './ChampionFullStory';
@@ -707,16 +708,15 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
   useEffect(() => {
     let mounted = true;
-    fetch('/api/champion-stats')
-      .then((r) => (r.ok && (r.headers.get('content-type') || '').includes('application/json') ? r.json() : null))
-      .then((d) => {
-        if (mounted && d?.ok && d?.stats && Object.keys(d.stats).length > 0) {
-          setLiveStatsMap(d.stats);
-        }
-      })
-      .catch(() => {
-        // local fallback already loaded via WR_CHAMPION_STATS
-      });
+    cachedJsonFetch<{ ok?: boolean; stats?: typeof liveStatsMap }>(
+      '/api/champion-stats',
+      15 * 60 * 1000,
+      { timeoutMs: 5000 }
+    ).then((d) => {
+      if (mounted && d?.ok && d?.stats && Object.keys(d.stats).length > 0) {
+        setLiveStatsMap(d.stats);
+      }
+    });
     return () => {
       mounted = false;
     };

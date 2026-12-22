@@ -6,6 +6,7 @@ import { teamAccent } from '../data/teamAccents';
 import { stripYearFromTitle } from './CreatorsHubView';
 import { crestUrlForTeam } from '../data/teamCrests';
 import { accentGradient } from '../data/crestAccent';
+import { cachedJsonFetch } from '../utils/cachedFetch';
 import type { Lang } from '../types';
 
 interface PlayerViewProps {
@@ -130,18 +131,13 @@ export const PlayerView: React.FC<PlayerViewProps> = ({ lang }) => {
   // Next fixtures for this team, from the same feed the matches page reads.
   useEffect(() => {
     let active = true;
-    fetch('/api/esports-matches')
-      .then((r) => r.json())
-      .then((json) => {
-        if (!active) return;
-        const upcoming: Fixture[] = (json?.upcoming || []).filter(
-          (m: Fixture) => norm(m.team1) === norm(team) || norm(m.team2) === norm(team)
-        );
-        setFixtures(upcoming.slice(0, 3));
-      })
-      .catch(() => {
-        if (active) setFixtures([]);
-      });
+    cachedJsonFetch<{ upcoming?: Fixture[] }>('/api/esports-matches', 5 * 60 * 1000, { timeoutMs: 4000 }).then((json) => {
+      if (!active) return;
+      const upcoming: Fixture[] = (json?.upcoming || []).filter(
+        (m: Fixture) => norm(m.team1) === norm(team) || norm(m.team2) === norm(team)
+      );
+      setFixtures(upcoming.slice(0, 3));
+    });
     return () => {
       active = false;
     };

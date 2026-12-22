@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy, History, ImagePlus, Loader2, Maximize2, MessageSquare, Mic, Plus, Send, Sparkles, Square, ThumbsDown, ThumbsUp, Trash2, X } from 'lucide-react';
 import { BRAND_MARK } from './brandMark';
 import { MatchAnalyzerPanel, type MatchAnalysisResult } from './MatchAnalyzerPanel';
+import { cachedJsonFetch } from '../utils/cachedFetch';
 import type { Lang } from '../types';
 import { INITIAL_CREATORS } from '../data/creatorsData';
 import { fetchKickLiveStreams, fetchTwitchOpenLiveStreams, type LiveTwitchStreamInfo } from '../services/riotApi';
@@ -826,18 +827,20 @@ export const CoachModal: React.FC<CoachModalProps> = ({
 
   useEffect(() => {
     if (!open || matchesSnapshot) return;
-    fetch('/api/esports-matches')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (j && j.ok) {
-          setMatchesSnapshot({
-            live: Array.isArray(j.live) ? j.live : [],
-            upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
-            results: Array.isArray(j.results) ? j.results : [],
-          });
-        }
-      })
-      .catch(() => {});
+    cachedJsonFetch<{
+      ok?: boolean;
+      live?: CoachMatchesSnapshot['live'];
+      upcoming?: CoachMatchesSnapshot['upcoming'];
+      results?: CoachMatchesSnapshot['results'];
+    }>('/api/esports-matches', 5 * 60 * 1000, { timeoutMs: 4000 }).then((j) => {
+      if (j && j.ok) {
+        setMatchesSnapshot({
+          live: Array.isArray(j.live) ? j.live : [],
+          upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
+          results: Array.isArray(j.results) ? j.results : [],
+        });
+      }
+    });
   }, [open, matchesSnapshot]);
 
   useEffect(() => {
@@ -883,26 +886,19 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         !activeMatches &&
         /match|live|score|schedule|result|upcoming|past|played|won|مبارا|ماتش|مباشر|لايف|قادم|نتيج|نتائج|اتلعب|هتتلعب|فاز|بطول|فرق|تيم/i.test(text)
       ) {
-        try {
-          const mRes = await fetch('/api/esports-matches', { signal: AbortSignal.timeout(3000) });
-          if (mRes.ok) {
-            const j = (await mRes.json()) as {
-              ok?: boolean;
-              live?: CoachMatchesSnapshot['live'];
-              upcoming?: CoachMatchesSnapshot['upcoming'];
-              results?: CoachMatchesSnapshot['results'];
-            };
-            if (j && j.ok) {
-              activeMatches = {
-                live: Array.isArray(j.live) ? j.live : [],
-                upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
-                results: Array.isArray(j.results) ? j.results : [],
-              };
-              setMatchesSnapshot(activeMatches);
-            }
-          }
-        } catch {
-          // ignore
+        const j = await cachedJsonFetch<{
+          ok?: boolean;
+          live?: CoachMatchesSnapshot['live'];
+          upcoming?: CoachMatchesSnapshot['upcoming'];
+          results?: CoachMatchesSnapshot['results'];
+        }>('/api/esports-matches', 5 * 60 * 1000, { timeoutMs: 3000 });
+        if (j && j.ok) {
+          activeMatches = {
+            live: Array.isArray(j.live) ? j.live : [],
+            upcoming: Array.isArray(j.upcoming) ? j.upcoming : [],
+            results: Array.isArray(j.results) ? j.results : [],
+          };
+          setMatchesSnapshot(activeMatches);
         }
       }
       let liveStreamStatus = '';

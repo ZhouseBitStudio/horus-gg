@@ -1,3 +1,4 @@
+import { cachedJsonFetch } from '../utils/cachedFetch';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { MENA_CRESTS } from '../../menaCrests';
 
@@ -214,19 +215,14 @@ const OFFICIAL_SCHEDULE_FALLBACK: LiveTournamentFeedItem[] = [
 export async function fetchLiveTournamentsFeed(): Promise<LiveTournamentFeedItem[]> {
   const events: LiveTournamentFeedItem[] = [];
 
-  // Read authenticated tournament data from the same-origin server endpoint.
-  try {
-    const apiRes = await fetch('/api/esports-tournaments', {
-      signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(5000) : undefined,
-    });
-    if (apiRes.ok && (apiRes.headers.get('content-type') || '').includes('application/json')) {
-      const json = (await apiRes.json()) as { events?: LiveTournamentFeedItem[] };
-      if (Array.isArray(json.events) && json.events.length > 0) {
-        events.push(...json.events);
-      }
-    }
-  } catch {
-    // Continue with the built-in tournament schedule.
+  // Read authenticated tournament data from the shared cached endpoint (10 min TTL).
+  const json = await cachedJsonFetch<{ events?: LiveTournamentFeedItem[] }>(
+    '/api/esports-tournaments',
+    10 * 60 * 1000,
+    { timeoutMs: 5000 }
+  );
+  if (json && Array.isArray(json.events) && json.events.length > 0) {
+    events.push(...json.events);
   }
 
   // Ensure upcoming and Wild Rift tournaments remain available when the API is down.
@@ -281,23 +277,16 @@ export async function fetchEsportsMatchCenter(): Promise<EsportsMatchCenterData>
   const upcoming: EsportsMatchEntry[] = [];
   const results: EsportsMatchEntry[] = [];
 
-  // Fetch match data through the same-origin worker endpoint.
-  try {
-    const apiRes = await fetch('/api/esports-matches', {
-      signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(5000) : undefined,
-    });
-    if (apiRes.ok && (apiRes.headers.get('content-type') || '').includes('application/json')) {
-      const json = (await apiRes.json()) as {
-        live?: EsportsMatchEntry[];
-        upcoming?: EsportsMatchEntry[];
-        results?: EsportsMatchEntry[];
-      };
-      if (Array.isArray(json.live)) live.push(...json.live);
-      if (Array.isArray(json.upcoming)) upcoming.push(...json.upcoming);
-      if (Array.isArray(json.results)) results.push(...json.results);
-    }
-  } catch {
-    // Curated results below keep the page useful when the worker is unavailable.
+  // Fetch match data through the shared cached worker endpoint (5 min TTL).
+  const json = await cachedJsonFetch<{
+    live?: EsportsMatchEntry[];
+    upcoming?: EsportsMatchEntry[];
+    results?: EsportsMatchEntry[];
+  }>('/api/esports-matches', 5 * 60 * 1000, { timeoutMs: 5000 });
+  if (json) {
+    if (Array.isArray(json.live)) live.push(...json.live);
+    if (Array.isArray(json.upcoming)) upcoming.push(...json.upcoming);
+    if (Array.isArray(json.results)) results.push(...json.results);
   }
 
   // Keep curated match results available when the worker is unavailable.
@@ -378,19 +367,15 @@ export async function fetchTwitchLiveStreams(): Promise<{
   configured: boolean;
   liveMap: Record<string, LiveTwitchStreamInfo>;
 }> {
-  try {
-    const res = await fetch('/api/twitch-live');
-    if (!res.ok) return { configured: false, liveMap: {} };
-    const ct = res.headers.get('content-type') || '';
-    if (!ct.includes('application/json')) return { configured: false, liveMap: {} };
-    const data = await res.json();
-    return {
-      configured: Boolean(data.configured),
-      liveMap: (data.liveMap || {}) as Record<string, LiveTwitchStreamInfo>,
-    };
-  } catch {
-    return { configured: false, liveMap: {} };
-  }
+  const data = await cachedJsonFetch<{
+    configured?: boolean;
+    liveMap?: Record<string, LiveTwitchStreamInfo>;
+  }>('/api/twitch-live', 2 * 60 * 1000, { timeoutMs: 5000 });
+  if (!data) return { configured: false, liveMap: {} };
+  return {
+    configured: Boolean(data.configured),
+    liveMap: (data.liveMap || {}) as Record<string, LiveTwitchStreamInfo>,
+  };
 }
 
 // Key-free Twitch live check: the channel page itself says whether it is live, so
