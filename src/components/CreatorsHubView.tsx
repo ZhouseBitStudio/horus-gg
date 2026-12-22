@@ -1665,21 +1665,34 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                     ))}
                   </div>
                 )}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                <div className="flex items-center gap-2 overflow-x-auto pb-1">
                   {activeProfile.platforms.map((p, idx) => {
                     const isPlatformLive = activeSet.has(p.platform);
+                    const shortLabel =
+                      lang !== 'en'
+                        ? p.platform === 'YouTube'
+                          ? 'يوتيوب'
+                          : p.platform === 'Twitch'
+                          ? 'تويتش'
+                          : p.platform === 'Kick'
+                          ? 'كيك'
+                          : p.platform === 'TikTok'
+                          ? 'تيك توك'
+                          : p.platform === 'Facebook'
+                          ? 'فيسبوك'
+                          : p.platform
+                        : p.platform;
                     return (
                       <a
                         key={idx}
                         href={p.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="relative h-12 w-full px-4 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 transition-all hover:brightness-110 hover:-translate-y-0.5 shadow-sm border border-transparent whitespace-nowrap"
+                        className="relative h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2 shrink-0 transition-all hover:brightness-110 shadow-sm border border-transparent whitespace-nowrap"
                         style={getPlatformButtonStyle(p.platform, isPlatformLive, hasAnyLive && !isPlatformLive)}
                       >
                         {getPlatformIcon(p.platform)}
-                        <span className="truncate">{p.label}</span>
-                        <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                        <span>{shortLabel}</span>
                         {isPlatformLive && (
                           <span
                             className="w-2 h-2 rounded-full animate-pulse shrink-0"
