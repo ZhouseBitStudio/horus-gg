@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "07cb189f0d1faf1da27160badb91d1a2c2bd7448",
+  "generatedFromCommit": "fabbb738ef6582f64ead1dd94385bb1d4af80dbb",
   "counts": {
     "dataFiles": 44,
     "tournaments": 73,
@@ -1376,7 +1376,7 @@
     "public/lore/regions/zaun-hero.webp": "3ea6eece108d0c81eefe1a091a3870623b3375117bd9e12084b47db4bf6f4d79",
     "public/manifest.webmanifest": "9f03d39a3c704abb4c8aacf35fe805b63aeb78e1bb9f8c910bd2df0e7e05da8b",
     "public/riot.txt": "c5c62cd6def37bfc9b7acf746aa852fa71a54776598d1aba144a638dc4490911",
-    "public/robots.txt": "8a89f67582246743345f3ee13e48291a07a910837d836e90142cc6faacc632ac",
+    "public/robots.txt": "949602e8fea1c779c9423111cf28ec7806974c0e5f3efa715261c33056f7aa78",
     "public/runes/absolute-focus.png": "9a5d5939216069427bcc33dcfe3879be8563c9a2ae6c40b248717520dd06f324",
     "public/runes/absorb-life.png": "2e172ffa8bfb07551dfd61ab076087623d11b0d47791f4babd783dc586e257a7",
     "public/runes/aery.png": "89fd9b48da8848cea8524976af25e46d7c76fed6323b1a43f486368ba9fda2a9",

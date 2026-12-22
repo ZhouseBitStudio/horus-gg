@@ -101,27 +101,13 @@ export function seoEntryFor(pathname: string): SeoEntry | null {
     const slug = decodeURIComponent(agent[1]).toLowerCase();
     const hit = byPath.get(`/valorant/agents/${slug}`);
     if (hit) return hit;
-    // Agent released after the last catalog regeneration: still give the
-    // page its own meta instead of the generic shell.
-    const name = agentSlug(slug) === 'kay-o' ? 'KAY/O' : slug.charAt(0).toUpperCase() + slug.slice(1);
-    return {
-      p: `/valorant/agents/${slug}`,
-      t: `${name} — قدرات ولود آوت فالورانت | SOBEK GG`,
-      d: `دليل العميل ${name} في فالورانت: الدور والقدرات ولود آوت الشراء ونصائح اللعب بالعربي على SOBEK GG.`,
-      k: 'valorant-agent', i: '/hero/zaahen-card.webp',
-      b: `صفحة العميل ${name} في فالورانت على SOBEK GG: القدرات، لود آوت الشراء الاقتصادي ونصف الشراء والكامل، وأفضل الخرائط.`,
-    };
+    return null;
   }
   const weapon = /^\/valorant\/weapons\/([^/]+)$/.exec(pathname);
   if (weapon) {
-    const name = decodeURIComponent(weapon[1]);
-    return {
-      p: `/valorant/weapons/${encodeURIComponent(name)}`,
-      t: `${name} — سلاح فالورانت: السعر والضرر | SOBEK GG`,
-      d: `سلاح ${name} في فالورانت: السعر، الضرر على الرأس والجسم والأرجل، معدل الإطلاق وحجم الخزنة، ومتى تشتريه.`,
-      k: 'valorant-weapon', i: '/hero/zaahen-card.webp',
-      b: `صفحة سلاح ${name} في فالورانت على SOBEK GG: السعر والضرر بكل مدى ومعدل الإطلاق وحجم الخزنة ونصائح الشراء الاقتصادي والكامل.`,
-    };
+    const hit = byPath.get(`/valorant/weapons/${decodeURIComponent(weapon[1])}`);
+    if (hit) return hit;
+    return null;
   }
   return null;
 }

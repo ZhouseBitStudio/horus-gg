@@ -7,7 +7,7 @@ import { sendWebPushNotification, type StoredPushSub } from './webPush';
 import { handleAuthRequest } from './auth';
 import { handleAdminRequest, listActiveAiProviders, recordAiProviderUsage } from './admin';
 import { getCoachPedagogyPrompt } from './coachPedagogy';
-import { buildSitemapXml, injectSeoMeta, redirectTarget as seoRedirectTarget } from './seo';
+import { buildSitemapXml, injectSeoMeta, isMissingDetail, redirectTarget as seoRedirectTarget } from './seo';
 
 function getRelevantTipsDigest(query: string): string {
   const q = String(query || '').toLowerCase();
@@ -3652,25 +3652,29 @@ export default {
       : 'public, max-age=604800, stale-while-revalidate=86400';
 
     const isHtmlResponse = isRoot || isSpaRoute || contentType.includes('text/html');
+    const missingDetail = isSpaRoute && isKnownAppPath ? await isMissingDetail(pathname) : false;
+    const isNotFound = isSpaRoute && (!isKnownAppPath || missingDetail);
     if (isHtmlResponse && request.method === 'GET') {
-      const injectedHtml = injectSeoMeta(await res.text(), pathname === '/index.html' ? '/' : pathname);
+      const injectedHtml = isNotFound
+        ? await res.text()
+        : injectSeoMeta(await res.text(), pathname === '/index.html' ? '/' : pathname);
       const htmlRes = new Response(injectedHtml, {
-        status: isSpaRoute && !isKnownAppPath ? 404 : res.status,
+        status: isNotFound ? 404 : res.status,
         headers: res.headers,
       });
       return withSecurityHeaders(htmlRes, {
         isHtml: true,
         cacheControl,
-        noIndex: isWorkersDevHost,
+        noIndex: isWorkersDevHost || isNotFound,
       });
     }
-    const shellRes = isSpaRoute && !isKnownAppPath
+    const shellRes = isNotFound
       ? new Response(res.body, { status: 404, headers: res.headers })
       : res;
     return withSecurityHeaders(shellRes, {
       isHtml: isHtmlResponse,
       cacheControl,
-      noIndex: isWorkersDevHost,
+      noIndex: isWorkersDevHost || isNotFound,
     });
     } catch {
       return withSecurityHeaders(

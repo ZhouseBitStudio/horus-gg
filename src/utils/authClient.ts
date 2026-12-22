@@ -1,3 +1,5 @@
+import { cachedJsonFetch } from './cachedFetch';
+
 export interface AuthUser {
   id: string;
   email: string;
@@ -36,14 +38,22 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export async function fetchAuthMe(): Promise<AuthResponse> {
+  // Cache /api/auth/me for 5 minutes per tab so anonymous visitors reloading
+  // pages don't hit the Worker on every navigation. Cleared on login/logout.
+  const cached = await cachedJsonFetch<AuthResponse>('/api/auth/me', 5 * 60 * 1000, { timeoutMs: 4000 });
+  return cached || { ok: false, user: null };
+}
+
+function clearAuthCache(): void {
   try {
-    return await requestJson<AuthResponse>('/api/auth/me', { method: 'GET' });
+    sessionStorage.removeItem('sobek_cf_v1:/api/auth/me');
   } catch {
-    return { ok: false, user: null };
+    // ignore
   }
 }
 
 export async function loginAccount(email: string, password: string): Promise<AuthResponse> {
+  clearAuthCache();
   return requestJson<AuthResponse>('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
@@ -56,6 +66,7 @@ export async function registerAccount(
   password: string,
   seedData?: Partial<UserCloudData>
 ): Promise<AuthResponse> {
+  clearAuthCache();
   return requestJson<AuthResponse>('/api/auth/register', {
     method: 'POST',
     body: JSON.stringify({ email, username, password, seedData }),
@@ -63,6 +74,7 @@ export async function registerAccount(
 }
 
 export async function logoutAccount(): Promise<{ ok: boolean }> {
+  clearAuthCache();
   try {
     return await requestJson<{ ok: boolean }>('/api/auth/logout', {
       method: 'POST',
@@ -85,13 +97,13 @@ export async function syncUserCloudData(data: Partial<UserCloudData>): Promise<{
 }
 
 export async function fetchSiteOverrides(): Promise<{ ok: boolean; creators: unknown[]; champions: unknown[] }> {
-  try {
-    return await requestJson<{ ok: boolean; creators: unknown[]; champions: unknown[] }>('/api/site-overrides', {
-      method: 'GET',
-    });
-  } catch {
-    return { ok: false, creators: [], champions: [] };
-  }
+  // Cache overrides for 10 minutes per tab to avoid repeated Worker + D1 reads.
+  const data = await cachedJsonFetch<{ ok: boolean; creators: unknown[]; champions: unknown[] }>(
+    '/api/site-overrides',
+    10 * 60 * 1000,
+    { timeoutMs: 4000 }
+  );
+  return data || { ok: false, creators: [], champions: [] };
 }
 
 export interface AdminOverviewData {
