@@ -230,7 +230,7 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
     Record<string, { text?: string; loading?: boolean; error?: boolean; open: boolean }>
   >({});
 
-  const audioSrc = slug ? `/api/lore-audio/${slug}/${storyLang}?v=2` : '';
+  const audioSrc = slug ? `https://audio.sobekgg.com/${slug}/${storyLang}.mp3` : '';
 
   useEffect(() => {
     setStoryLang(lang === 'en' ? 'en' : 'ar');
