@@ -1688,7 +1688,7 @@ export const CreatorsHubView: React.FC<CreatorsHubViewProps> = ({
                         href={p.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="relative h-11 w-full px-4 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-all hover:brightness-110 shadow-sm border border-transparent whitespace-nowrap"
+                        className="relative h-11 w-full px-4 rounded-xl text-sm font-bold inline-flex items-center justify-start gap-3 transition-all hover:brightness-110 shadow-sm border border-transparent whitespace-nowrap"
                         style={getPlatformButtonStyle(p.platform, isPlatformLive, hasAnyLive && !isPlatformLive)}
                       >
                         {getPlatformIcon(p.platform)}
