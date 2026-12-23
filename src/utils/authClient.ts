@@ -58,10 +58,13 @@ export async function fetchAuthMe(): Promise<AuthResponse> {
   let shouldCheck = false;
   try {
     const hasHint = localStorage.getItem(AUTH_HINT_KEY) === '1';
+    const hasCookieHint =
+      typeof document !== 'undefined' &&
+      /(?:^|;\s*)(horus_session|sobek_session|session|auth_hint)=/i.test(document.cookie || '');
     const isOAuthReturn =
       typeof window !== 'undefined' &&
-      /(?:[?&])(auth|code|login)=/i.test(window.location.search || '');
-    shouldCheck = hasHint || isOAuthReturn;
+      /(?:[?&])(auth|code|login|google|oauth|state|error)=/i.test(window.location.search || '');
+    shouldCheck = hasHint || hasCookieHint || isOAuthReturn;
   } catch {
     shouldCheck = true;
   }
