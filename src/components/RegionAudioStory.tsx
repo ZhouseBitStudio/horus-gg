@@ -1,5 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Pause, Play, Volume2 } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Headphones,
+  Pause,
+  Play,
+  RotateCcw,
+  RotateCw,
+  ScrollText,
+  Volume2,
+} from 'lucide-react';
 import type { Lang } from '../types';
 
 interface SyncSegment {
@@ -32,6 +42,7 @@ const REGION_R2_SLUGS: Record<string, string> = {
 };
 
 const AUDIO_BASE = 'https://audio.sobekgg.com/regions';
+const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2] as const;
 
 const formatTime = (sec: number): string => {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -57,21 +68,38 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
 }) => {
   const ar = lang !== 'en';
   const r2Slug = REGION_R2_SLUGS[regionId];
+
+  const [readerOpen, setReaderOpen] = useState(false);
   const [storyLang, setStoryLang] = useState<'ar' | 'en' | 'de'>(
     lang === 'en' ? 'en' : 'ar'
   );
   const [segments, setSegments] = useState<SyncSegment[] | null>(null);
   const [loading, setLoading] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState<(typeof PLAYBACK_RATES)[number]>(1);
+  const [autoScroll, setAutoScroll] = useState(true);
   const [audioError, setAudioError] = useState(false);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const activeSegRef = useRef<HTMLParagraphElement | null>(null);
 
   useEffect(() => {
     setStoryLang(lang === 'en' ? 'en' : 'ar');
   }, [lang]);
+
+  // Reset reader when switching region
+  useEffect(() => {
+    setReaderOpen(false);
+    setIsPlaying(false);
+    setCurrentTime(0);
+    setAudioError(false);
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  }, [regionId]);
 
   useEffect(() => {
     if (!r2Slug) {
@@ -80,7 +108,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
     }
     let cancelled = false;
     setLoading(true);
-    setPlaying(false);
+    setIsPlaying(false);
     setCurrentTime(0);
     setDuration(0);
     setAudioError(false);
@@ -112,6 +140,22 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
     };
   }, [r2Slug, storyLang]);
 
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.playbackRate = playbackRate;
+    }
+  }, [playbackRate]);
+
+  // Lock body scroll when full-page reader is open
+  useEffect(() => {
+    if (!readerOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [readerOpen]);
+
   const activeIndex = useMemo(() => {
     if (!segments || currentTime <= 0) return -1;
     for (let i = 0; i < segments.length; i += 1) {
@@ -123,15 +167,16 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
   }, [segments, currentTime]);
 
   useEffect(() => {
-    if (playing && activeIndex >= 0 && activeSegRef.current) {
-      activeSegRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (readerOpen && isPlaying && autoScroll && activeIndex >= 0 && activeSegRef.current) {
+      activeSegRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  }, [playing, activeIndex]);
+  }, [readerOpen, isPlaying, autoScroll, activeIndex]);
 
-  const togglePlay = () => {
+  const handleTogglePlay = () => {
     const el = audioRef.current;
     if (!el || !r2Slug) return;
     if (el.paused) {
+      el.playbackRate = playbackRate;
       el.play().catch(() => setAudioError(true));
     } else {
       el.pause();
@@ -146,168 +191,332 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
     }
   };
 
+  const skipBy = (delta: number) => {
+    const el = audioRef.current;
+    if (!el) return;
+    const next = Math.max(0, Math.min(duration || el.duration || 0, el.currentTime + delta));
+    el.currentTime = next;
+    setCurrentTime(next);
+  };
+
   const jumpTo = (sec: number) => {
     const el = audioRef.current;
     if (!el) return;
     el.currentTime = sec;
     setCurrentTime(sec);
     if (el.paused) {
+      el.playbackRate = playbackRate;
       el.play().catch(() => setAudioError(true));
     }
   };
 
+  const cycleRate = () => {
+    const idx = PLAYBACK_RATES.indexOf(playbackRate);
+    const next = PLAYBACK_RATES[(idx + 1) % PLAYBACK_RATES.length];
+    setPlaybackRate(next);
+  };
+
   const audioSrc = r2Slug ? `${AUDIO_BASE}/${r2Slug}/${storyLang}.mp3` : '';
+  const activeIsAr = storyLang === 'ar';
 
   return (
-    <article
-      className="riot-panel p-5 sm:p-6 space-y-5"
-      style={{ borderTop: `3px solid ${regionColor}` }}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-lg sm:text-xl font-black flex items-center gap-2">
-          <BookOpen className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
-          {ar ? `حكاية ${regionLabel} بالتفصيل` : `${regionLabel}: the story in detail`}
-        </h3>
+    <>
+      {/* Inline Region Summary Card with Button to Open Standalone Reader */}
+      <article
+        className="riot-panel p-5 sm:p-6 space-y-5"
+        style={{ borderTop: `3px solid ${regionColor}` }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg sm:text-xl font-black flex items-center gap-2">
+            <BookOpen className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
+            {ar ? `حكاية ${regionLabel} بالتفصيل` : `${regionLabel}: the story in detail`}
+          </h3>
 
-        {r2Slug && (
-          <div
-            className="inline-flex rounded-lg border p-0.5 text-xs font-bold"
-            style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
-          >
+          {r2Slug && (
             <button
               type="button"
-              onClick={() => setStoryLang('ar')}
-              className="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
-              style={{
-                backgroundColor: storyLang === 'ar' ? regionColor : 'transparent',
-                color: storyLang === 'ar' ? '#fff' : 'var(--text-secondary)',
-              }}
+              onClick={() => setReaderOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white cursor-pointer transition-transform active:scale-95"
+              style={{ backgroundColor: regionColor }}
             >
-              عربي
+              <Headphones className="w-4 h-4" />
+              <span>{ar ? 'افتح القصة الصوتية كاملة' : 'Open full audio story'}</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setStoryLang('en')}
-              className="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
-              style={{
-                backgroundColor: storyLang === 'en' ? regionColor : 'transparent',
-                color: storyLang === 'en' ? '#fff' : 'var(--text-secondary)',
-              }}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setStoryLang('de')}
-              className="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
-              style={{
-                backgroundColor: storyLang === 'de' ? regionColor : 'transparent',
-                color: storyLang === 'de' ? '#fff' : 'var(--text-secondary)',
-              }}
-            >
-              DE
-            </button>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
 
-      {r2Slug && !audioError && (
+        <div className="max-w-none space-y-4">
+          {fallbackParagraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className="text-sm sm:text-base leading-8 whitespace-pre-line"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </article>
+
+      {/* Dedicated Full-Page Story Reader (matches ChampionFullStory UX) */}
+      {readerOpen && r2Slug && (
         <div
-          className="rounded-xl border p-3 sm:p-4 flex flex-wrap items-center gap-3"
-          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+          className="fixed inset-0 z-50 overflow-y-auto"
+          style={{ backgroundColor: 'var(--bg-canvas)' }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={ar ? `قصة ${regionLabel}` : `${regionLabel} story`}
         >
           <audio
             ref={audioRef}
             src={audioSrc}
-            preload="none"
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
+            preload="metadata"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={() => setIsPlaying(false)}
             onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = playbackRate;
               const d = e.currentTarget.duration;
               if (Number.isFinite(d) && d > 0) setDuration(d);
             }}
             onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
             onError={() => setAudioError(true)}
           />
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-label={playing ? (ar ? 'إيقاف مؤقت' : 'Pause') : ar ? 'تشغيل القصة الصوتية' : 'Play story audio'}
-            className="w-10 h-10 rounded-full shrink-0 grid place-items-center text-white cursor-pointer transition-transform active:scale-95"
-            style={{ backgroundColor: regionColor }}
+
+          {/* Top Bar */}
+          <header
+            className="sticky top-0 z-30 border-b backdrop-blur-md"
+            style={{
+              backgroundColor: 'rgba(11,15,20,0.9)',
+              borderColor: 'var(--border-subtle)',
+            }}
           >
-            {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ms-0.5" />}
-          </button>
+            <div className="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (audioRef.current) audioRef.current.pause();
+                    setIsPlaying(false);
+                    setReaderOpen(false);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold cursor-pointer"
+                  style={{
+                    borderColor: 'var(--border-subtle)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <ArrowRight className={`w-4 h-4 ${ar ? '' : 'rotate-180'}`} />
+                  <span>{ar ? 'رجوع' : 'Back'}</span>
+                </button>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black uppercase tracking-wider" style={{ color: regionColor }}>
+                    {activeIsAr ? 'قصة المنطقة الصوتية' : storyLang === 'de' ? 'Regionsgeschichte' : 'Region Audio Story'}
+                  </p>
+                  <h2 className="text-sm sm:text-base font-black truncate">{regionLabel}</h2>
+                </div>
+              </div>
 
-          <div className="min-w-[160px] flex-1 space-y-1">
-            <div className="flex items-center justify-between text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
-              <span className="inline-flex items-center gap-1.5">
-                <Volume2 className="w-3.5 h-3.5" style={{ color: 'var(--brand-gold)' }} />
-                {ar ? 'استمع لحكاية المنطقة' : 'Listen to the region story'}
-              </span>
-              <span className="tabular-nums">
-                {formatTime(currentTime)} / {formatTime(duration)}
-              </span>
+              <div className="flex items-center gap-2">
+                {/* Auto-scroll toggle */}
+                <button
+                  type="button"
+                  onClick={() => setAutoScroll((v) => !v)}
+                  aria-pressed={autoScroll}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold cursor-pointer transition-colors"
+                  style={{
+                    borderColor: autoScroll ? 'rgba(217,168,78,0.55)' : 'rgba(255,255,255,0.14)',
+                    backgroundColor: autoScroll ? 'rgba(217,168,78,0.12)' : 'transparent',
+                    color: autoScroll ? '#f3cf7a' : 'var(--text-secondary)',
+                  }}
+                >
+                  <ScrollText className="w-3.5 h-3.5" />
+                  <span>
+                    {activeIsAr
+                      ? autoScroll
+                        ? 'تزامن تلقائي'
+                        : 'تزامن يدوي'
+                      : autoScroll
+                      ? 'Auto-scroll'
+                      : 'Scroll off'}
+                  </span>
+                </button>
+
+                {/* Language Switcher: AR / EN / DE */}
+                <div
+                  className="inline-flex rounded-lg border p-0.5 text-xs font-bold"
+                  style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-muted)' }}
+                >
+                  {(['ar', 'en', 'de'] as const).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setStoryLang(code)}
+                      className="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
+                      style={{
+                        backgroundColor: storyLang === code ? regionColor : 'transparent',
+                        color: storyLang === code ? '#fff' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {code === 'ar' ? 'عربي' : code.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-            <input
-              type="range"
-              min={0}
-              max={duration || 100}
-              step={0.5}
-              value={Math.min(currentTime, duration || 100)}
-              onChange={handleSeek}
-              className="w-full accent-amber-500 cursor-pointer h-1.5"
-              aria-label={ar ? 'تقديم أو تأخير الصوت' : 'Seek audio'}
-            />
-          </div>
-        </div>
-      )}
+          </header>
 
-      {segments ? (
-        <div
-          dir={storyLang === 'ar' ? 'rtl' : 'ltr'}
-          className="max-w-none space-y-2 text-sm sm:text-base leading-8"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {segments.map((seg, i) => {
-            const isActive = i === activeIndex;
-            return (
-              <p
-                key={`${seg.start}-${i}`}
-                ref={isActive ? activeSegRef : undefined}
-                onClick={() => jumpTo(seg.start)}
-                className="cursor-pointer rounded-md px-2 py-1 transition-colors hover:bg-white/5"
+          {/* Story Content */}
+          <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-40">
+            {audioError && (
+              <div
+                className="mb-4 rounded-xl border px-4 py-3 text-xs font-bold"
                 style={{
-                  backgroundColor: isActive ? `${regionColor}22` : 'transparent',
-                  color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  fontWeight: isActive ? 700 : 400,
+                  borderColor: 'rgba(239,68,68,0.4)',
+                  backgroundColor: 'rgba(239,68,68,0.1)',
+                  color: '#fca5a5',
                 }}
               >
-                {seg.text}
-              </p>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="max-w-none space-y-4">
-          {loading ? (
-            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              {ar ? 'جاري تحميل القصة...' : 'Loading story...'}
-            </p>
-          ) : (
-            fallbackParagraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className="text-sm sm:text-base leading-8 whitespace-pre-line"
+                {activeIsAr
+                  ? 'تعذر تحميل الصوت حاليًا، يمكنك متابعة القراءة.'
+                  : 'Audio could not be loaded right now; you can continue reading.'}
+              </div>
+            )}
+
+            {segments ? (
+              <div
+                dir={activeIsAr ? 'rtl' : 'ltr'}
+                className="max-w-none space-y-2 text-base sm:text-lg leading-9"
                 style={{ color: 'var(--text-primary)' }}
               >
-                {paragraph}
-              </p>
-            ))
-          )}
+                {segments.map((seg, i) => {
+                  const isActive = i === activeIndex;
+                  return (
+                    <p
+                      key={`${seg.start}-${i}`}
+                      ref={isActive ? activeSegRef : undefined}
+                      onClick={() => jumpTo(seg.start)}
+                      className="cursor-pointer rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white/5"
+                      style={{
+                        backgroundColor: isActive ? `${regionColor}28` : 'transparent',
+                        color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                        fontWeight: isActive ? 700 : 400,
+                      }}
+                    >
+                      {seg.text}
+                    </p>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="max-w-none space-y-4">
+                {loading ? (
+                  <p className="text-sm text-center py-10" style={{ color: 'var(--text-secondary)' }}>
+                    {activeIsAr ? 'جاري تحميل القصة...' : 'Loading story...'}
+                  </p>
+                ) : (
+                  fallbackParagraphs.map((paragraph, index) => (
+                    <p
+                      key={index}
+                      className="text-base sm:text-lg leading-9 whitespace-pre-line"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {paragraph}
+                    </p>
+                  ))
+                )}
+              </div>
+            )}
+          </main>
+
+          {/* Fixed Bottom Audio Bar (Play Button Centered) */}
+          <footer
+            className="fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md"
+            style={{
+              backgroundColor: 'rgba(11,15,20,0.95)',
+              borderColor: 'var(--border-subtle)',
+            }}
+          >
+            <div className="max-w-4xl mx-auto px-4 py-3 space-y-2">
+              {/* Progress Bar */}
+              <div className="flex items-center gap-3 text-[11px] font-bold tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                <span className="w-10 text-start">{formatTime(currentTime)}</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={duration || 100}
+                  step={0.5}
+                  value={Math.min(currentTime, duration || 100)}
+                  onChange={handleSeek}
+                  className="flex-1 accent-amber-500 cursor-pointer h-1.5"
+                  aria-label={activeIsAr ? 'تقديم أو تأخير الصوت' : 'Seek audio'}
+                />
+                <span className="w-10 text-end">{formatTime(duration)}</span>
+              </div>
+
+              {/* Controls Row: Center Play Button */}
+              <div className="grid grid-cols-3 items-center gap-2">
+                {/* Left: Audio indicator */}
+                <div className="flex items-center gap-1.5 text-xs font-bold truncate" style={{ color: 'var(--text-secondary)' }}>
+                  <Volume2 className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
+                  <span className="hidden sm:inline truncate">{regionLabel}</span>
+                </div>
+
+                {/* Center: Back 10s | Play/Pause | Forward 10s */}
+                <div className="flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => skipBy(-10)}
+                    aria-label={activeIsAr ? 'رجوع 10 ثواني' : 'Back 10 seconds'}
+                    className="w-9 h-9 rounded-full grid place-items-center cursor-pointer transition-colors hover:bg-white/10"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleTogglePlay}
+                    aria-label={isPlaying ? (activeIsAr ? 'إيقاف مؤقت' : 'Pause') : activeIsAr ? 'تشغيل' : 'Play'}
+                    className="w-12 h-12 rounded-full grid place-items-center text-white cursor-pointer shadow-lg transition-transform active:scale-95"
+                    style={{ backgroundColor: regionColor }}
+                  >
+                    {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ms-0.5" />}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => skipBy(10)}
+                    aria-label={activeIsAr ? 'تقديم 10 ثواني' : 'Forward 10 seconds'}
+                    className="w-9 h-9 rounded-full grid place-items-center cursor-pointer transition-colors hover:bg-white/10"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    <RotateCw className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Right: Speed Control */}
+                <div className="flex items-center justify-end">
+                  <button
+                    type="button"
+                    onClick={cycleRate}
+                    aria-label={activeIsAr ? 'تغيير سرعة التشغيل' : 'Change playback speed'}
+                    className="px-3 py-1.5 rounded-lg border text-xs font-extrabold tabular-nums cursor-pointer transition-colors"
+                    style={{
+                      borderColor: playbackRate === 1 ? 'rgba(255,255,255,0.16)' : 'rgba(217,168,78,0.55)',
+                      backgroundColor: playbackRate === 1 ? 'transparent' : 'rgba(217,168,78,0.12)',
+                      color: playbackRate === 1 ? 'var(--text-secondary)' : '#f3cf7a',
+                    }}
+                  >
+                    {playbackRate}x
+                  </button>
+                </div>
+              </div>
+            </div>
+          </footer>
         </div>
       )}
-    </article>
+    </>
   );
 };
