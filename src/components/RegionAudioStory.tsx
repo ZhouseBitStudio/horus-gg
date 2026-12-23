@@ -67,6 +67,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
   const [duration, setDuration] = useState(0);
   const [audioError, setAudioError] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const activeSegRef = useRef<HTMLParagraphElement | null>(null);
 
   useEffect(() => {
     setStoryLang(lang === 'en' ? 'en' : 'ar');
@@ -120,6 +121,12 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
     }
     return -1;
   }, [segments, currentTime]);
+
+  useEffect(() => {
+    if (playing && activeIndex >= 0 && activeSegRef.current) {
+      activeSegRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [playing, activeIndex]);
 
   const togglePlay = () => {
     const el = audioRef.current;
@@ -268,8 +275,9 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
             return (
               <p
                 key={`${seg.start}-${i}`}
+                ref={isActive ? activeSegRef : undefined}
                 onClick={() => jumpTo(seg.start)}
-                className="cursor-pointer rounded-md px-1.5 py-0.5 transition-colors"
+                className="cursor-pointer rounded-md px-2 py-1 transition-colors hover:bg-white/5"
                 style={{
                   backgroundColor: isActive ? `${regionColor}22` : 'transparent',
                   color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
