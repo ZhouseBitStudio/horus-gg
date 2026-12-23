@@ -33,6 +33,7 @@ import { navigateRoute } from '../utils/navigation';
 import type { Lang } from '../types';
 import { StoryRelationshipCards } from './StoryRelationshipCards';
 import { ChampionFullStory } from './ChampionFullStory';
+import { RegionAudioStory } from './RegionAudioStory';
 import { getStoryRelationshipEntries } from '../utils/storyRelationshipEntries';
 
 interface RuneterraLoreViewProps {
@@ -813,17 +814,13 @@ export const RuneterraLoreView: React.FC<RuneterraLoreViewProps> = ({ lang, allC
           </div>
 
           <div className="space-y-5 min-w-0">
-              <article className="riot-panel p-5 sm:p-6 space-y-5" style={{ borderTop: `3px solid ${region.color}` }}>
-                <h3 className="text-lg sm:text-xl font-black flex items-center gap-2">
-                  <BookOpen className="w-5 h-5" style={{ color: 'var(--brand-gold)' }} />
-                  {ar ? `حكاية ${regionLabel(activeRegion)} بالتفصيل` : `${region.nameEn}: the story in detail`}
-                </h3>
-                <div className="max-w-4xl space-y-4">
-                  {(ar ? detail.summaryAr : detail.summaryEn).split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
-                    <p key={index} className="text-sm sm:text-base leading-8 whitespace-pre-line" style={{ color: 'var(--text-primary)' }}>{paragraph}</p>
-                  ))}
-                </div>
-              </article>
+              <RegionAudioStory
+                regionId={activeRegion}
+                regionLabel={ar ? regionLabel(activeRegion) : region.nameEn}
+                regionColor={region.color}
+                lang={lang}
+                fallbackParagraphs={(ar ? detail.summaryAr : detail.summaryEn).split(/\n\s*\n/).filter(Boolean)}
+              />
 
               {false && world.gallery.length > 0 && (
                 <article className="riot-panel mx-auto w-full max-w-4xl p-4 sm:p-5 space-y-4">
