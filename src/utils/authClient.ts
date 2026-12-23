@@ -56,12 +56,13 @@ export async function fetchAuthMe(): Promise<AuthResponse> {
   // Skip calling /api/auth/me completely for anonymous visitors (99% of traffic)
   // unless they have signed in before or are returning from Google OAuth.
   let shouldCheck = false;
+  let isOAuthReturn = false;
   try {
     const hasHint = localStorage.getItem(AUTH_HINT_KEY) === '1';
     const hasCookieHint =
       typeof document !== 'undefined' &&
       /(?:^|;\s*)(horus_session|sobek_session|session|auth_hint)=/i.test(document.cookie || '');
-    const isOAuthReturn =
+    isOAuthReturn =
       typeof window !== 'undefined' &&
       /(?:[?&])(auth|code|login|google|oauth|state|error)=/i.test(window.location.search || '');
     shouldCheck = hasHint || hasCookieHint || isOAuthReturn;
@@ -70,6 +71,27 @@ export async function fetchAuthMe(): Promise<AuthResponse> {
   }
   if (!shouldCheck) {
     return { ok: true, user: null };
+  }
+
+  if (isOAuthReturn) {
+    try {
+      sessionStorage.removeItem('sobek_cf_v1:/api/auth/me');
+    } catch {
+      // ignore
+    }
+    try {
+      const freshRes = await fetch('/api/auth/me', {
+        credentials: 'same-origin',
+        cache: 'no-store',
+      });
+      const fresh = (await freshRes.json().catch(() => null)) as AuthResponse | null;
+      if (fresh?.user) {
+        setAuthHint(true);
+      }
+      return fresh || { ok: false, user: null };
+    } catch {
+      return { ok: false, user: null };
+    }
   }
 
   const cached = await cachedJsonFetch<AuthResponse>('/api/auth/me', 5 * 60 * 1000, { timeoutMs: 4000 });
