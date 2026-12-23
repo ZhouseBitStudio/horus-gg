@@ -57,7 +57,9 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
 }) => {
   const ar = lang !== 'en';
   const r2Slug = REGION_R2_SLUGS[regionId];
-  const [storyLang, setStoryLang] = useState<'ar' | 'en'>(ar ? 'ar' : 'en');
+  const [storyLang, setStoryLang] = useState<'ar' | 'en' | 'de'>(
+    lang === 'en' ? 'en' : 'ar'
+  );
   const [segments, setSegments] = useState<SyncSegment[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -186,6 +188,17 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
               }}
             >
               EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setStoryLang('de')}
+              className="px-2.5 py-1 rounded-md transition-colors cursor-pointer"
+              style={{
+                backgroundColor: storyLang === 'de' ? regionColor : 'transparent',
+                color: storyLang === 'de' ? '#fff' : 'var(--text-secondary)',
+              }}
+            >
+              DE
             </button>
           </div>
         )}
