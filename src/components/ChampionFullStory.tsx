@@ -1216,122 +1216,128 @@ export const ChampionFullStory: React.FC<ChampionFullStoryProps> = ({
               boxShadow: '0 -10px 30px rgba(0,0,0,0.55)',
             }}
           >
-            <div dir="ltr" className="max-w-4xl mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3 flex items-center gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={handleTogglePlay}
-                aria-label={
-                  isPlaying
-                    ? activeIsAr
-                      ? 'إيقاف القصة الصوتية'
-                      : 'Pause audio story'
-                    : activeIsAr
-                      ? 'تشغيل القصة الصوتية'
-                      : 'Play audio story'
-                }
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full shrink-0 flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
-                style={{
-                  backgroundColor: '#d9a84e',
-                  color: '#090d16',
-                }}
-              >
-                {isBuffering && isPlaying ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : isPlaying ? (
-                  <Pause className="w-4 h-4 fill-current" />
-                ) : (
-                  <Play className="w-4 h-4 fill-current ml-0.5" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleSkip(-10)}
-                title={activeIsAr ? 'رجوع 10 ثواني' : 'Back 10s'}
-                aria-label="Back 10 seconds"
-                className="hidden sm:inline-flex items-center justify-center px-1.5 py-1 rounded-md text-[10.5px] font-extrabold text-zinc-300 hover:text-white hover:bg-white/10 cursor-pointer tabular-nums shrink-0"
-              >
-                -10s
-              </button>
-
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span
-                    dir={activeIsAr ? 'rtl' : 'ltr'}
-                    className="inline-flex items-center gap-1.5 truncate text-zinc-100"
-                  >
-                    <Headphones className="w-3.5 h-3.5 shrink-0 text-[#d9a84e]" />
-                    <span className="truncate">
-                      {activeIsAr ? `قصة ${championName}` : `${championName} Story`}
-                    </span>
-                    <span
-                      className="shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase"
-                      style={{
-                        backgroundColor: 'rgba(217,168,78,0.16)',
-                        color: '#f3cf7a',
-                      }}
-                    >
-                      {activeIsAr ? 'AR' : storyLang === 'de' ? 'DE' : 'EN'}
-                    </span>
-                  </span>
-                  <span className="shrink-0 tabular-nums text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                    {formatAudioTime(displayedTime)} / {formatAudioTime(duration)}
-                  </span>
-                </div>
-
-                {/* Pixel-accurate pointer seek track (100% immune to RTL range quirks) */}
-                <div
-                  ref={seekBarRef}
-                  dir="ltr"
-                  role="slider"
-                  tabIndex={0}
-                  aria-label={activeIsAr ? 'تقديم أو تأخير الصوت' : 'Seek audio'}
-                  aria-valuemin={0}
-                  aria-valuemax={Math.round(duration)}
-                  aria-valuenow={Math.round(displayedTime)}
-                  onPointerDown={handleSeekPointerDown}
-                  onPointerMove={handleSeekPointerMove}
-                  onPointerUp={handleSeekPointerUp}
-                  onPointerCancel={handleSeekPointerCancel}
-                  onKeyDown={handleSeekKeyDown}
-                  className="relative h-6 flex items-center select-none touch-none cursor-pointer group"
+            <div dir="ltr" className="max-w-4xl mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3 space-y-2">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span
+                  dir={activeIsAr ? 'rtl' : 'ltr'}
+                  className="inline-flex items-center gap-1.5 truncate text-zinc-100"
                 >
-                  <div className="relative w-full h-1.5 group-hover:h-2 transition-all rounded-full bg-white/15 pointer-events-none">
-                    <div
-                      className="absolute top-0 bottom-0 left-0 rounded-full"
-                      style={{ width: `${progressPct}%`, backgroundColor: '#d9a84e' }}
-                    />
-                    <div
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-[#090d16] shadow transition-transform group-hover:scale-110"
-                      style={{ left: `${progressPct}%`, backgroundColor: '#f3cf7a' }}
-                    />
-                  </div>
+                  <Headphones className="w-3.5 h-3.5 shrink-0 text-[#d9a84e]" />
+                  <span className="truncate">
+                    {activeIsAr ? `قصة ${championName}` : `${championName} Story`}
+                  </span>
+                  <span
+                    className="shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase"
+                    style={{
+                      backgroundColor: 'rgba(217,168,78,0.16)',
+                      color: '#f3cf7a',
+                    }}
+                  >
+                    {activeIsAr ? 'AR' : storyLang === 'de' ? 'DE' : 'EN'}
+                  </span>
+                </span>
+                <span className="shrink-0 tabular-nums text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  {formatAudioTime(displayedTime)} / {formatAudioTime(duration)}
+                </span>
+              </div>
+
+              {/* Pixel-accurate pointer seek track (100% immune to RTL range quirks) */}
+              <div
+                ref={seekBarRef}
+                dir="ltr"
+                role="slider"
+                tabIndex={0}
+                aria-label={activeIsAr ? 'تقديم أو تأخير الصوت' : 'Seek audio'}
+                aria-valuemin={0}
+                aria-valuemax={Math.round(duration)}
+                aria-valuenow={Math.round(displayedTime)}
+                onPointerDown={handleSeekPointerDown}
+                onPointerMove={handleSeekPointerMove}
+                onPointerUp={handleSeekPointerUp}
+                onPointerCancel={handleSeekPointerCancel}
+                onKeyDown={handleSeekKeyDown}
+                className="relative h-5 flex items-center select-none touch-none cursor-pointer group"
+              >
+                <div className="relative w-full h-1.5 group-hover:h-2 transition-all rounded-full bg-white/15 pointer-events-none">
+                  <div
+                    className="absolute top-0 bottom-0 left-0 rounded-full"
+                    style={{ width: `${progressPct}%`, backgroundColor: '#d9a84e' }}
+                  />
+                  <div
+                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-[#090d16] shadow transition-transform group-hover:scale-110"
+                    style={{ left: `${progressPct}%`, backgroundColor: '#f3cf7a' }}
+                  />
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleSkip(10)}
-                title={activeIsAr ? 'تقديم 10 ثواني' : 'Forward 10s'}
-                aria-label="Forward 10 seconds"
-                className="hidden sm:inline-flex items-center justify-center px-1.5 py-1 rounded-md text-[10.5px] font-extrabold text-zinc-300 hover:text-white hover:bg-white/10 cursor-pointer tabular-nums shrink-0"
-              >
-                +10s
-              </button>
+              <div className="grid grid-cols-3 items-center gap-2">
+                <div />
 
-              <button
-                type="button"
-                onClick={handleCycleSpeed}
-                dir="ltr"
-                title={activeIsAr ? 'تغيير سرعة التشغيل' : 'Playback speed'}
-                className="shrink-0 px-2 py-1 rounded-md border text-[11px] font-extrabold tabular-nums cursor-pointer transition-colors hover:bg-white/[0.08]"
-                style={{
-                  borderColor: playbackRate === 1 ? 'rgba(255,255,255,0.16)' : 'rgba(217,168,78,0.55)',
-                  color: playbackRate === 1 ? 'var(--text-secondary)' : '#f3cf7a',
-                }}
-              >
-                {playbackRate}x
-              </button>
+                <div className="flex items-center justify-center gap-2.5 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleSkip(-5)}
+                    title={activeIsAr ? 'رجوع 5 ثواني' : 'Back 5s'}
+                    aria-label="Back 5 seconds"
+                    className="inline-flex items-center justify-center px-2 py-1 rounded-md text-[11px] font-extrabold text-zinc-300 hover:text-white hover:bg-white/10 cursor-pointer tabular-nums shrink-0"
+                  >
+                    -5s
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleTogglePlay}
+                    aria-label={
+                      isPlaying
+                        ? activeIsAr
+                          ? 'إيقاف القصة الصوتية'
+                          : 'Pause audio story'
+                        : activeIsAr
+                          ? 'تشغيل القصة الصوتية'
+                          : 'Play audio story'
+                    }
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full shrink-0 flex items-center justify-center transition-transform active:scale-95 cursor-pointer shadow-lg"
+                    style={{
+                      backgroundColor: '#d9a84e',
+                      color: '#090d16',
+                    }}
+                  >
+                    {isBuffering && isPlaying ? (
+                      <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
+                    ) : isPlaying ? (
+                      <Pause className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                    ) : (
+                      <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleSkip(5)}
+                    title={activeIsAr ? 'تقديم 5 ثواني' : 'Forward 5s'}
+                    aria-label="Forward 5 seconds"
+                    className="inline-flex items-center justify-center px-2 py-1 rounded-md text-[11px] font-extrabold text-zinc-300 hover:text-white hover:bg-white/10 cursor-pointer tabular-nums shrink-0"
+                  >
+                    +5s
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-end">
+                  <button
+                    type="button"
+                    onClick={handleCycleSpeed}
+                    dir="ltr"
+                    title={activeIsAr ? 'تغيير سرعة التشغيل' : 'Playback speed'}
+                    className="shrink-0 px-2.5 py-1 rounded-md border text-[11px] font-extrabold tabular-nums cursor-pointer transition-colors hover:bg-white/[0.08]"
+                    style={{
+                      borderColor: playbackRate === 1 ? 'rgba(255,255,255,0.16)' : 'rgba(217,168,78,0.55)',
+                      color: playbackRate === 1 ? 'var(--text-secondary)' : '#f3cf7a',
+                    }}
+                  >
+                    {playbackRate}x
+                  </button>
+                </div>
+              </div>
             </div>
           </div>,
           document.body
