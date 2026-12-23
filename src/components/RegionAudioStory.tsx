@@ -655,64 +655,61 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
               {segments ? (
                 <div
                   dir={activeIsAr ? 'rtl' : 'ltr'}
-                  className="max-w-none space-y-2 text-base sm:text-lg leading-9"
+                  className="max-w-none text-base sm:text-lg leading-[2.1] text-justify"
                 >
                   {segments.map((seg, i) => {
                     const isActive = i === activeIndex;
                     return (
-                      <div
-                        key={`${seg.start}-${i}`}
-                        ref={isActive ? activeSegRef : undefined}
-                        onClick={() => jumpTo(seg.start)}
-                        className="group cursor-pointer rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white/5"
-                        style={{
-                          backgroundColor: isActive ? 'rgba(217,168,78,0.16)' : 'transparent',
-                          color: isActive ? '#ffffff' : '#cbd5e1',
-                          fontWeight: isActive ? 700 : 400,
-                        }}
-                      >
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="flex-1">
-                            {activeIsAr
-                              ? seg.text
-                              : seg.text.split(/(\s+)/).map((tok, ti) =>
-                                  /^\s+$/.test(tok) ? (
-                                    tok
-                                  ) : (
-                                    <span
-                                      key={ti}
-                                      onClick={(e) => handleWordClick(tok, e)}
-                                      className="rounded px-0.5 hover:bg-[#d9a84e]/25 hover:text-[#f3cf7a] transition-colors"
-                                    >
-                                      {tok}
-                                    </span>
-                                  )
-                                )}
-                          </p>
+                      <React.Fragment key={`${seg.start}-${i}`}>
+                        <span
+                          ref={isActive ? (activeSegRef as React.RefObject<HTMLSpanElement | null>) : undefined}
+                          onClick={() => jumpTo(seg.start)}
+                          className="cursor-pointer rounded px-1 py-0.5 transition-colors hover:bg-white/10"
+                          style={{
+                            backgroundColor: isActive ? 'rgba(217,168,78,0.2)' : 'transparent',
+                            color: isActive ? '#ffffff' : '#d6dde6',
+                            fontWeight: isActive ? 700 : 400,
+                          }}
+                        >
+                          {activeIsAr
+                            ? seg.text
+                            : seg.text.split(/(\s+)/).map((tok, ti) =>
+                                /^\s+$/.test(tok) ? (
+                                  tok
+                                ) : (
+                                  <span
+                                    key={ti}
+                                    onClick={(e) => handleWordClick(tok, e)}
+                                    className="rounded px-0.5 hover:bg-[#d9a84e]/25 hover:text-[#f3cf7a] transition-colors"
+                                  >
+                                    {tok}
+                                  </span>
+                                )
+                              )}
                           {!activeIsAr && (
                             <button
                               type="button"
                               onClick={(e) => handleTranslateSegment(i, seg.text, e)}
                               title="ترجم الجملة"
-                              className="shrink-0 mt-1 p-1 rounded-md opacity-60 group-hover:opacity-100 hover:bg-white/10 text-[#d9a84e] cursor-pointer"
+                              className="inline-flex align-middle ms-1 p-0.5 rounded opacity-60 hover:opacity-100 hover:bg-white/10 text-[#d9a84e] cursor-pointer"
                             >
                               {translatingSeg === i ? (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                <Loader2 className="w-3 h-3 animate-spin" />
                               ) : (
-                                <Languages className="w-3.5 h-3.5" />
+                                <Languages className="w-3 h-3" />
                               )}
                             </button>
                           )}
-                        </div>
+                        </span>{' '}
                         {segTranslations[i] && (
-                          <p
+                          <span
                             dir="rtl"
-                            className="mt-1 text-sm font-medium text-[#f3cf7a] bg-white/[0.04] rounded-md px-2.5 py-1"
+                            className="inline-block mx-1 px-2 py-0.5 rounded text-sm font-medium text-[#f3cf7a] bg-white/[0.06]"
                           >
-                            {segTranslations[i]}
-                          </p>
+                            ({segTranslations[i]})
+                          </span>
                         )}
-                      </div>
+                      </React.Fragment>
                     );
                   })}
                 </div>
