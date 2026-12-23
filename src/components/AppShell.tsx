@@ -733,12 +733,17 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div className="flex items-center gap-1.5 justify-end shrink-0">
             <button
               type="button"
-              onClick={() => onSelectSection('search')}
-              aria-label={lang !== 'en' ? 'بحث' : 'Search'}
-              className="lg:hidden h-9 w-9 rounded-md flex items-center justify-center cursor-pointer transition-colors shrink-0 hover:bg-white/[0.06]"
-              style={{ color: 'var(--text-secondary)' }}
+              onClick={onToggleLang}
+              aria-label={lang !== 'en' ? 'Switch to English' : 'التبديل للعربية'}
+              title={lang !== 'en' ? 'English' : 'العربية'}
+              className="h-9 px-2.5 rounded-md flex items-center gap-1.5 text-xs font-extrabold cursor-pointer transition-colors shrink-0 border hover:bg-white/[0.06]"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+              }}
             >
-              <Search className="w-4 h-4" />
+              <Globe className="w-3.5 h-3.5" style={{ color: 'var(--brand-gold)' }} />
+              <span>{lang !== 'en' ? 'EN' : 'ع'}</span>
             </button>
             <button
               type="button"

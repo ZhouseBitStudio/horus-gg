@@ -192,7 +192,11 @@ export function App() {
   const [lang, setLang] = useState<Lang>(() => {
     try {
       const saved = localStorage.getItem('horus_lang');
-      return saved === 'en' ? 'en' : 'ar';
+      if (saved === 'en' || saved === 'ar') return saved;
+      const browserLang = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
+      if (browserLang.startsWith('en')) return 'en';
+      if (browserLang.startsWith('ar')) return 'ar';
+      return 'ar';
     } catch {
       return 'ar';
     }
