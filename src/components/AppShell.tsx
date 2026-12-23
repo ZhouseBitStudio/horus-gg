@@ -731,20 +731,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
           {/* Utility Cluster — Minimal Flat Controls */}
           <div className="flex items-center gap-1.5 justify-end shrink-0">
-            <button
-              type="button"
-              onClick={onToggleLang}
-              aria-label={lang !== 'en' ? 'Switch to English' : 'التبديل للعربية'}
-              title={lang !== 'en' ? 'English' : 'العربية'}
-              className="h-9 px-2.5 rounded-md flex items-center gap-1.5 text-xs font-extrabold cursor-pointer transition-colors shrink-0 border hover:bg-white/[0.06]"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <Globe className="w-3.5 h-3.5" style={{ color: 'var(--brand-gold)' }} />
-              <span>{lang !== 'en' ? 'EN' : 'ع'}</span>
-            </button>
+
             <button
               type="button"
               onClick={openCoachFullPage}
@@ -923,6 +910,44 @@ export const AppShell: React.FC<AppShellProps> = ({
                   aria-label={lang !== 'en' ? 'إغلاق القائمة' : 'Close menu'}
                 >
                   <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={onToggleLang}
+                  className="h-10 rounded-lg border flex items-center justify-center gap-2 text-xs font-extrabold cursor-pointer transition-colors hover:bg-white/[0.06]"
+                  style={{
+                    borderColor: 'var(--border-subtle)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <Globe className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
+                  <span>{lang !== 'en' ? 'English' : 'العربية'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  className="h-10 rounded-lg border flex items-center justify-center gap-2 text-xs font-extrabold cursor-pointer transition-colors hover:bg-white/[0.06]"
+                  style={{
+                    borderColor: 'var(--border-subtle)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  {theme === 'dark' ? (
+                    <>
+                      <Sun className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
+                      <span>{lang !== 'en' ? 'فاتح' : 'Light'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="w-4 h-4" style={{ color: 'var(--brand-gold)' }} />
+                      <span>{lang !== 'en' ? 'داكن' : 'Dark'}</span>
+                    </>
+                  )}
                 </button>
               </div>
 
