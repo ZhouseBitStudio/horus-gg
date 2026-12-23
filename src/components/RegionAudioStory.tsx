@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowRight,
   BookOpen,
@@ -258,11 +259,11 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
         </div>
       </article>
 
-      {/* Dedicated Full-Page Story Reader (matches ChampionFullStory UX) */}
-      {readerOpen && r2Slug && (
+      {/* Dedicated Full-Page Story Reader rendered in document.body portal to avoid z-index/stacking overlap */}
+      {readerOpen && r2Slug && createPortal(
         <div
-          className="fixed inset-0 z-50 overflow-y-auto"
-          style={{ backgroundColor: 'var(--bg-canvas)' }}
+          className="fixed inset-0 z-[9999] overflow-y-auto"
+          style={{ backgroundColor: '#0b0f14', color: '#f1f5f9' }}
           role="dialog"
           aria-modal="true"
           aria-label={ar ? `قصة ${regionLabel}` : `${regionLabel} story`}
@@ -515,7 +516,8 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
               </div>
             </div>
           </footer>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
