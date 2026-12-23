@@ -300,8 +300,12 @@ export async function handleAuthRequest(
       .run();
 
     const headers = new Headers();
-    headers.set('Location', `${url.origin}/`);
+    headers.set('Location', `${url.origin}/?auth=ok`);
     headers.append('Set-Cookie', makeSessionCookie(rawToken, Math.floor(SESSION_TTL_MS / 1000), isHttps));
+    headers.append(
+      'Set-Cookie',
+      `auth_hint=1; Path=/; SameSite=Lax; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}${isHttps ? '; Secure' : ''}`
+    );
     headers.append('Set-Cookie', clearStateCookie);
     return new Response(null, { status: 302, headers });
   }
