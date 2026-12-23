@@ -6,10 +6,7 @@ import {
   Headphones,
   Pause,
   Play,
-  RotateCcw,
-  RotateCw,
   ScrollText,
-  Volume2,
 } from 'lucide-react';
 import type { Lang } from '../types';
 
@@ -431,18 +428,78 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
             )}
           </main>
 
-          {/* Fixed Bottom Audio Bar (Play Button Centered) */}
+          {/* Fixed Bottom Audio Bar (matches ChampionFullStory design) */}
           <footer
-            className="fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-md"
+            className="fixed bottom-0 inset-x-0 z-[10000] border-t backdrop-blur-md"
+            role="region"
+            aria-label={activeIsAr ? `مشغل صوت قصة ${regionLabel}` : `${regionLabel} audio player`}
             style={{
-              backgroundColor: 'rgba(11,15,20,0.95)',
-              borderColor: 'var(--border-subtle)',
+              borderColor: 'rgba(217,168,78,0.38)',
+              backgroundColor: 'rgba(9,13,22,0.95)',
+              boxShadow: '0 -10px 30px rgba(0,0,0,0.55)',
             }}
           >
-            <div className="max-w-4xl mx-auto px-4 py-3 space-y-2">
-              {/* Progress Bar */}
-              <div className="flex items-center gap-3 text-[11px] font-bold tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                <span className="w-10 text-start">{formatTime(currentTime)}</span>
+            <div dir="ltr" className="max-w-4xl mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3 flex items-center gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                aria-label={
+                  isPlaying
+                    ? activeIsAr
+                      ? 'إيقاف القصة الصوتية'
+                      : 'Pause audio story'
+                    : activeIsAr
+                      ? 'تشغيل القصة الصوتية'
+                      : 'Play audio story'
+                }
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full shrink-0 flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
+                style={{
+                  backgroundColor: '#d9a84e',
+                  color: '#090d16',
+                }}
+              >
+                {isPlaying ? (
+                  <Pause className="w-4 h-4 fill-current" />
+                ) : (
+                  <Play className="w-4 h-4 fill-current ml-0.5" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => skipBy(-10)}
+                title={activeIsAr ? 'رجوع 10 ثواني' : 'Back 10s'}
+                aria-label="Back 10 seconds"
+                className="hidden sm:inline-flex items-center justify-center px-1.5 py-1 rounded-md text-[10.5px] font-extrabold text-zinc-300 hover:text-white hover:bg-white/10 cursor-pointer tabular-nums shrink-0"
+              >
+                -10s
+              </button>
+
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                  <span
+                    dir={activeIsAr ? 'rtl' : 'ltr'}
+                    className="inline-flex items-center gap-1.5 truncate text-zinc-100"
+                  >
+                    <Headphones className="w-3.5 h-3.5 shrink-0 text-[#d9a84e]" />
+                    <span className="truncate">
+                      {activeIsAr ? `قصة ${regionLabel}` : `${regionLabel} Story`}
+                    </span>
+                    <span
+                      className="shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase"
+                      style={{
+                        backgroundColor: 'rgba(217,168,78,0.16)',
+                        color: '#f3cf7a',
+                      }}
+                    >
+                      {activeIsAr ? 'AR' : storyLang === 'de' ? 'DE' : 'EN'}
+                    </span>
+                  </span>
+                  <span className="shrink-0 tabular-nums text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
+                </div>
+
                 <input
                   type="range"
                   min={0}
@@ -450,70 +507,34 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                   step={0.5}
                   value={Math.min(currentTime, duration || 100)}
                   onChange={handleSeek}
-                  className="flex-1 accent-amber-500 cursor-pointer h-1.5"
+                  className="w-full accent-[#d9a84e] cursor-pointer h-1.5"
                   aria-label={activeIsAr ? 'تقديم أو تأخير الصوت' : 'Seek audio'}
                 />
-                <span className="w-10 text-end">{formatTime(duration)}</span>
               </div>
 
-              {/* Controls Row: Center Play Button */}
-              <div className="grid grid-cols-3 items-center gap-2">
-                {/* Left: Audio indicator */}
-                <div className="flex items-center gap-1.5 text-xs font-bold truncate" style={{ color: 'var(--text-secondary)' }}>
-                  <Volume2 className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-gold)' }} />
-                  <span className="hidden sm:inline truncate">{regionLabel}</span>
-                </div>
+              <button
+                type="button"
+                onClick={() => skipBy(10)}
+                title={activeIsAr ? 'تقديم 10 ثواني' : 'Forward 10s'}
+                aria-label="Forward 10 seconds"
+                className="hidden sm:inline-flex items-center justify-center px-1.5 py-1 rounded-md text-[10.5px] font-extrabold text-zinc-300 hover:text-white hover:bg-white/10 cursor-pointer tabular-nums shrink-0"
+              >
+                +10s
+              </button>
 
-                {/* Center: Back 10s | Play/Pause | Forward 10s */}
-                <div className="flex items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => skipBy(-10)}
-                    aria-label={activeIsAr ? 'رجوع 10 ثواني' : 'Back 10 seconds'}
-                    className="w-9 h-9 rounded-full grid place-items-center cursor-pointer transition-colors hover:bg-white/10"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleTogglePlay}
-                    aria-label={isPlaying ? (activeIsAr ? 'إيقاف مؤقت' : 'Pause') : activeIsAr ? 'تشغيل' : 'Play'}
-                    className="w-12 h-12 rounded-full grid place-items-center text-white cursor-pointer shadow-lg transition-transform active:scale-95"
-                    style={{ backgroundColor: regionColor }}
-                  >
-                    {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ms-0.5" />}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => skipBy(10)}
-                    aria-label={activeIsAr ? 'تقديم 10 ثواني' : 'Forward 10 seconds'}
-                    className="w-9 h-9 rounded-full grid place-items-center cursor-pointer transition-colors hover:bg-white/10"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
-                    <RotateCw className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* Right: Speed Control */}
-                <div className="flex items-center justify-end">
-                  <button
-                    type="button"
-                    onClick={cycleRate}
-                    aria-label={activeIsAr ? 'تغيير سرعة التشغيل' : 'Change playback speed'}
-                    className="px-3 py-1.5 rounded-lg border text-xs font-extrabold tabular-nums cursor-pointer transition-colors"
-                    style={{
-                      borderColor: playbackRate === 1 ? 'rgba(255,255,255,0.16)' : 'rgba(217,168,78,0.55)',
-                      backgroundColor: playbackRate === 1 ? 'transparent' : 'rgba(217,168,78,0.12)',
-                      color: playbackRate === 1 ? 'var(--text-secondary)' : '#f3cf7a',
-                    }}
-                  >
-                    {playbackRate}x
-                  </button>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={cycleRate}
+                dir="ltr"
+                title={activeIsAr ? 'تغيير سرعة التشغيل' : 'Playback speed'}
+                className="shrink-0 px-2 py-1 rounded-md border text-[11px] font-extrabold tabular-nums cursor-pointer transition-colors hover:bg-white/[0.08]"
+                style={{
+                  borderColor: playbackRate === 1 ? 'rgba(255,255,255,0.16)' : 'rgba(217,168,78,0.55)',
+                  color: playbackRate === 1 ? 'var(--text-secondary)' : '#f3cf7a',
+                }}
+              >
+                {playbackRate}x
+              </button>
             </div>
           </footer>
         </div>,
