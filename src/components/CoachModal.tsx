@@ -9,7 +9,6 @@ import { INITIAL_CREATORS } from '../data/creatorsData';
 import { fetchKickLiveStreams, fetchTwitchOpenLiveStreams, type LiveTwitchStreamInfo } from '../services/riotApi';
 import {
   buildCoachContext,
-  type CoachWrLiveStat,
   buildLiveCreatorsSummary,
   findMatchedCreators,
   type CoachGameScope,
@@ -938,23 +937,8 @@ export const CoachModal: React.FC<CoachModalProps> = ({
         }
         liveStreamStatus = buildLiveCreatorsSummary(twMap, kMap, ytMap, matched);
       }
-      // Wild Rift numbers must match the champion pages, which read live
-      // bootstrap championStats. Fetch the same slice; on failure the
-      // context carries no WR numbers and the coach refuses the figure.
-      let wrLiveStats: Record<string, CoachWrLiveStat> | null = null;
-      if (game !== 'lol-pc' && game !== 'valorant') {
-        try {
-          const statsRes = await fetchBootstrapSlice<{
-            ok?: boolean;
-            stats?: Record<string, CoachWrLiveStat>;
-          }>('championStats', '/api/champion-stats', 15 * 60 * 1000, 3000);
-          if (statsRes?.ok && statsRes.stats) wrLiveStats = statsRes.stats;
-        } catch {
-          wrLiveStats = null;
-        }
-      }
-      const baseContext = buildCoachContext(text, game, lang, activeMatches, historyText, liveStreamStatus, wrLiveStats);
-      const profileLine = getPlayerProfileLine({ includeMains: messages.length > 0 });
+      const baseContext = buildCoachContext(text, game, lang, activeMatches, historyText, liveStreamStatus);
+      const profileLine = getPlayerProfileLine();
       const currentPageLine = `[USER CURRENT PAGE]: path="${window.location.pathname}" title="${document.title}"`;
       let analyzedMatchBlock = '';
       const threadMatches = messages.filter((m) => Boolean(m.matchAnalysis)).slice(-3);
@@ -1032,15 +1016,13 @@ export const CoachModal: React.FC<CoachModalProps> = ({
   }, [open, isExpanded]);
 
   useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (showHistory) setShowHistory(false);
-      else onClose();
+    if (!open || !isExpanded) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, showHistory, onClose]);
+  }, [open, isExpanded]);
 
   if (!open) return null;
 
@@ -1204,7 +1186,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={isExpanded ? (lang === 'ar' ? 'رجوع للموقع' : 'Back to site') : (lang === 'ar' ? 'إغلاق' : 'Close')}
-            className={isExpanded ? 'h-10 px-3 rounded-lg hover:bg-white/[0.06] cursor-pointer inline-flex items-center gap-1 text-xs font-semibold' : 'h-10 w-10 rounded-lg hover:bg-white/[0.06] cursor-pointer flex items-center justify-center'}
+            className={isExpanded ? 'h-8 px-2.5 rounded-lg hover:bg-white/[0.06] cursor-pointer inline-flex items-center gap-1 text-xs font-semibold' : 'h-8 w-8 rounded-lg hover:bg-white/[0.06] cursor-pointer flex items-center justify-center'}
             style={{ color: 'var(--text-secondary)' }}
           >
             <X className="w-4 h-4" />
@@ -1581,12 +1563,7 @@ export const CoachModal: React.FC<CoachModalProps> = ({
           style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(239, 68, 68, 0.12)', color: '#fca5a5' }}
         >
           <span>{voiceError}</span>
-          <button
-            type="button"
-            onClick={() => setVoiceError(null)}
-            aria-label={lang === 'ar' ? 'إغلاق' : 'Dismiss'}
-            className="cursor-pointer opacity-75 hover:opacity-100 h-8 w-8 shrink-0 flex items-center justify-center text-base leading-none rounded-md"
-          >
+          <button type="button" onClick={() => setVoiceError(null)} className="cursor-pointer opacity-75 hover:opacity-100">
             ×
           </button>
         </div>

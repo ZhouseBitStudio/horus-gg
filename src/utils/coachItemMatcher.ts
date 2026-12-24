@@ -445,34 +445,17 @@ for (const [arName, id, display] of ARABIC_CHAMP_ALIASES) {
   CHAMP_BY_LOWER.set(arName.toLowerCase(), { id, name: display, icon: getChampIcon(id) });
   CHAMP_ENTITY_NAMES.push(arName);
 }
-// Every VALORANT agent links to its own agent page (30 agents), not the
-// generic hub. Setup data only supplies icons for the agents it covers.
-const VALORANT_AGENT_SLUGS = [
-  'astra', 'breach', 'brimstone', 'chamber', 'clove', 'cypher', 'deadlock', 'fade',
-  'gekko', 'harbor', 'hush', 'iso', 'jett', 'kay-o', 'killjoy', 'miks', 'neon', 'omen',
-  'phoenix', 'raze', 'reyna', 'sage', 'skye', 'sova', 'tejo', 'veto', 'viper', 'vyse',
-  'waylay', 'yoru',
-];
-const setupIconByAgent = new Map(
-  VALORANT_SETUPS.filter((setup) => setup.agentUuid).map((setup) => [
-    setup.agent.toLowerCase(),
-    `/agents/${setup.agentUuid}.webp`,
-  ])
-);
-for (const slug of VALORANT_AGENT_SLUGS) {
-  const display = slug === 'kay-o' ? 'KAY/O' : slug.charAt(0).toUpperCase() + slug.slice(1);
+for (const setup of VALORANT_SETUPS) {
+  if (!setup.agentUuid) continue;
   const info: CoachChampInfo = {
-    id: display,
-    name: display,
-    icon: setupIconByAgent.get(display.toLowerCase()) || '/logo.png',
-    route: `/valorant/agents/${slug}`,
+    id: setup.agent,
+    name: setup.agent,
+    icon: `/agents/${setup.agentUuid}.webp`,
+    route: '/valorant',
   };
-  CHAMP_BY_LOWER.set(display.toLowerCase(), info);
-  CHAMP_ENTITY_NAMES.push(display);
+  CHAMP_BY_LOWER.set(setup.agent.toLowerCase(), info);
+  CHAMP_ENTITY_NAMES.push(setup.agent);
 }
-// Norra has no Wild Rift champion page on the site, so she is never
-// linkified as if she had one.
-CHAMP_BY_LOWER.delete('norra');
 
 const RUNE_BY_LOWER = new Map<string, CoachRuneInfo>();
 const RUNE_ENTITY_NAMES: string[] = [];
@@ -507,7 +490,7 @@ for (const c of INITIAL_CREATORS) {
   const info: CoachCreatorInfo = {
     id: c.id,
     name: c.name,
-    avatar: c.avatarUrl && !c.avatarUrl.startsWith('data:') ? c.avatarUrl : '',
+    avatar: c.avatarUrl || '',
     route,
     role: c.roleBadgeAr || c.roleBadgeEn || (c.kind === 'team' ? 'Esports Team' : 'Creator'),
   };

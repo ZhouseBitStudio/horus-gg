@@ -24,7 +24,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { getChampIcon, getItemIcon, getSpellIcon } from '../data/cdn';
-import { WR_CHAMPION_STATS, mergeWrChampionStats, type ChampionLiveStat, getChampionMatchups, getLiveChampionData } from '../data/championStatsData';
+import { WR_CHAMPION_STATS, type ChampionLiveStat, getChampionMatchups, getLiveChampionData } from '../data/championStatsData';
 import { findWildRiftBaseStats, getWildRiftBaseStats, type WildRiftChampionBaseStats } from '../data/wildRiftBaseStats';
 import {
   CHAMPION_HISTORY_META,
@@ -715,7 +715,7 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
       5000
     ).then((d) => {
       if (mounted && d?.ok && d?.stats && Object.keys(d.stats).length > 0) {
-        setLiveStatsMap(mergeWrChampionStats(d.stats));
+        setLiveStatsMap(d.stats);
       }
     });
     return () => {
@@ -1481,23 +1481,6 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
                   <div className="min-w-0">
                     <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'البان' : 'Ban'}</div>
                     <div dir="ltr" className="text-sm sm:text-base font-black tabular-nums text-rose-400">{champStat.banRate.toFixed(1)}%</div>
-                  </div>
-                </div>
-              )}
-
-              {game === 'wild-rift' && !champStat && (
-                <div className="w-full sm:w-auto grid grid-cols-3 text-center items-center gap-2 px-3.5 py-2.5 horus-btn-chamfer bg-black/60 backdrop-blur-md border border-white/10">
-                  <div className="min-w-0">
-                    <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'نسبة الفوز' : 'Win Rate'}</div>
-                    <div dir="ltr" className="text-sm sm:text-base font-black tabular-nums text-zinc-400">—</div>
-                  </div>
-                  <div className="border-x border-white/10 px-1.5 min-w-0">
-                    <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'الاختيار' : 'Pick'}</div>
-                    <div dir="ltr" className="text-sm sm:text-base font-black tabular-nums text-zinc-400">—</div>
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] text-zinc-400 truncate">{lang !== 'en' ? 'البان' : 'Ban'}</div>
-                    <div dir="ltr" className="text-sm sm:text-base font-black tabular-nums text-zinc-400">—</div>
                   </div>
                 </div>
               )}
@@ -3180,11 +3163,9 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight" dir="ltr">
               {game === 'wild-rift' ? 'Wild Rift' : 'LoL PC'}
             </h1>
-            {!(loadingChampions && filteredChampions.length === 0) && (
-              <span className="text-xs font-bold px-2 py-0.5 rounded-md border" style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
-                {filteredChampions.length}
-              </span>
-            )}
+            <span className="text-xs font-bold px-2 py-0.5 rounded-md border" style={{ color: 'var(--text-secondary)', borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}>
+              {filteredChampions.length}
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 mt-3 text-xs sm:text-sm font-extrabold">
             <button
@@ -3227,12 +3208,12 @@ export const ChampionsDirectoryView: React.FC<ChampionsDirectoryViewProps> = ({
 
         <DragScrollRow className="flex items-center gap-4 sm:gap-5 border-b w-full" style={{ borderColor: 'var(--border-subtle)' }}>
           {[
-            { id: 'all', ar: loadingChampions && filteredChampions.length === 0 ? 'الأبطال' : `الأبطال (${filteredChampions.length})`, en: loadingChampions && filteredChampions.length === 0 ? 'Champions' : `Champions (${filteredChampions.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'builds', ar: curatedBuilds.length ? t3(lang, `التجهيزات (${curatedBuilds.length})`, `البيلدات (${curatedBuilds.length})`, `Meta (${curatedBuilds.length})`) : t3(lang, 'التجهيزات', 'البيلدات', 'Meta'), en: curatedBuilds.length ? `Meta (${curatedBuilds.length})` : 'Meta', icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'all', ar: `الأبطال (${filteredChampions.length})`, en: `Champions (${filteredChampions.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'builds', ar: t3(lang, `التجهيزات (${curatedBuilds.length})`, `البيلدات (${curatedBuilds.length})`, `Meta (${curatedBuilds.length})`), en: `Meta (${curatedBuilds.length})`, icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'runes', ar: 'الرونز', en: 'Runes', icon: <Gem className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'items', ar: 'الأدوات', en: 'All Items', icon: <Package className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'spells', ar: 'التعاويذ', en: 'Spells', icon: <Zap className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'tricks', ar: gameTricks.length ? t3(lang, `حيل ونصائح (${gameTricks.length})`, `تريكات ونصايح (${gameTricks.length})`, `Tricks (${gameTricks.length})`) : t3(lang, 'حيل ونصائح', 'تريكات ونصايح', 'Tricks'), en: gameTricks.length ? `Tricks (${gameTricks.length})` : 'Tricks', icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'tricks', ar: t3(lang, `حيل ونصائح (${gameTricks.length})`, `تريكات ونصايح (${gameTricks.length})`, `Tricks (${gameTricks.length})`), en: `Tricks (${gameTricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5 shrink-0" /> },
           ].map((tab) => {
             const active = subTab === tab.id;

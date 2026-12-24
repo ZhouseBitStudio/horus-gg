@@ -67,18 +67,6 @@ function mapDisplayName(name: string, lang: Lang): string {
   return name === 'هايفن' ? 'هافن' : name;
 }
 
-// Map modes as returned by valorant-api: only the standard maps carry
-// callouts, so the rest are labelled by mode instead of looking unfinished.
-function mapModeLabel(englishName: string, lang: Lang): string {
-  const name = englishName.trim();
-  if (/^Skirmish/i.test(name)) return lang === 'en' ? 'Skirmish' : 'مناوشة (Skirmish)';
-  if (['District', 'Kasbah', 'Drift', 'Glitch', 'Piazza'].includes(name)) return 'TDM';
-  if (name === 'Basic Training') return lang === 'en' ? 'Training' : 'تدريب';
-  if (name === 'The Range') return lang === 'en' ? 'Practice Range' : 'ميدان تدريب';
-  if (name === 'Gauntlet') return 'Gauntlet';
-  return lang === 'en' ? 'Standard' : 'قياسية';
-}
-
 // valorant-api returns localized display names, while the curated history,
 // video guides and loadouts are keyed by the English agent name. Keep a stable
 // UUID -> English-name map so those lookups (and "newest" sorting) work in
@@ -268,10 +256,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
   const [selectedChromaIdx, setSelectedChromaIdx] = useState<number>(0);
   const [skinSearch, setSkinSearch] = useState<string>('');
   const [maps, setMaps] = useState<ValorantApiMap[]>([]);
-  const displayedMaps = useMemo(
-    () => maps.filter((m, i, arr) => arr.findIndex((x) => (x.displayNameEn || x.displayName) === (m.displayNameEn || m.displayName)) === i),
-    [maps]
-  );
   const [loadingExtra, setLoadingExtra] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const scrollBeforeWeaponRef = React.useRef<number>(0);
@@ -471,13 +455,13 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           {[
-            { id: 'agents', ar: allAgents.length ? `العملاء (${allAgents.length})` : 'العملاء', en: allAgents.length ? `Agents (${allAgents.length})` : 'Agents', icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'agents', ar: `العملاء (${allAgents.length})`, en: `Agents (${allAgents.length})`, icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
             // Counts appear once the lazy lists have loaded; "(0)" would read as
             // "no weapons/maps" while the request is still in flight.
             { id: 'weapons', ar: weapons.length ? `الأسلحة (${weapons.length})` : 'الأسلحة', en: weapons.length ? `Weapons (${weapons.length})` : 'Weapons', icon: <Swords className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'maps', ar: displayedMaps.length ? `الخرائط (${displayedMaps.length})` : 'الخرائط', en: displayedMaps.length ? `Maps (${displayedMaps.length})` : 'Maps', icon: <MapIcon className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'tricks', ar: tricks.length ? `الحيل (${tricks.length})` : 'الحيل', en: tricks.length ? `Tricks (${tricks.length})` : 'Tricks', icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
-            { id: 'crosshairs', ar: crosshairs.length ? `التصويب (${crosshairs.length})` : 'التصويب', en: crosshairs.length ? `Crosshairs (${crosshairs.length})` : 'Crosshairs', icon: <Crosshair className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'maps', ar: maps.length ? `الخرائط (${maps.length})` : 'الخرائط', en: maps.length ? `Maps (${maps.length})` : 'Maps', icon: <MapIcon className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'tricks', ar: `الحيل (${tricks.length})`, en: `Tricks (${tricks.length})`, icon: <Lightbulb className="w-3.5 h-3.5 shrink-0" /> },
+            { id: 'crosshairs', ar: `التصويب (${crosshairs.length})`, en: `Crosshairs (${crosshairs.length})`, icon: <Crosshair className="w-3.5 h-3.5 shrink-0" /> },
             { id: 'patches', ar: 'التحديثات', en: 'Patches', icon: <History className="w-3.5 h-3.5 shrink-0" /> },
           ].map((tab) => {
             const active = subTab === tab.id;
@@ -1075,7 +1059,8 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {displayedMaps
+          {maps
+            .filter((m, i, arr) => arr.findIndex((x) => x.displayName === m.displayName) === i)
             .filter(
               (m) =>
                 !q ||
@@ -1103,16 +1088,6 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
                     )}
                   </div>
                 </div>
-                {(!m.callouts || m.callouts.length === 0) && (
-                  <div className="p-4 flex flex-wrap gap-1.5">
-                    <span
-                      className="px-2.5 py-0.5 rounded-full text-[10px] font-bold"
-                      style={{ backgroundColor: 'var(--bg-muted)', color: 'var(--text-secondary)' }}
-                    >
-                      {mapModeLabel(m.displayNameEn || m.displayName, lang)}
-                    </span>
-                  </div>
-                )}
                 {m.callouts && m.callouts.length > 0 && (
                   <div className="p-4 flex flex-wrap gap-1.5">
                     {Array.from(new Set(m.callouts.map((c) => c.regionName)))
@@ -1202,12 +1177,12 @@ export const ValorantView: React.FC<ValorantViewProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <code dir="ltr" className="flex-1 min-w-0 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] text-slate-300 font-mono-code break-all text-left">
+                <code dir="ltr" className="flex-1 bg-[#070a10] rounded-xl px-3.5 py-2.5 text-[11px] text-slate-300 font-mono-code truncate text-left">
                   {ch.code}
                 </code>
                 <button
                   onClick={() => handleCopy(ch.id, ch.code)}
-                  className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#9b1c28] hover:bg-[#7f1520] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#9b1c28] hover:bg-[#7f1520] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   {copiedId === ch.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedId === ch.id ? (lang !== 'en' ? 'اتنسخ!' : 'Copied!') : lang !== 'en' ? 'نسخ الكود' : 'Copy'}</span>
@@ -1538,9 +1513,7 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, lang, curatedSetups, o
               style={{ backgroundColor: 'rgba(255, 255, 255, 0.04)' }}
             >
               <span className="text-[11px] sm:text-xs font-bold text-slate-300">
-                {videos && (videos.ar || videos.en)
-                  ? isEn ? 'More guides on YouTube' : 'المزيد من الشروحات على يوتيوب'
-                  : isEn ? 'Video guide coming soon — search YouTube meanwhile' : 'فيديو الشرح قريبًا — دوّر على يوتيوب دلوقتي'}
+                {isEn ? 'More guides on YouTube' : 'المزيد من الشروحات على يوتيوب'}
               </span>
               <div className="flex flex-wrap gap-2">
                 <a

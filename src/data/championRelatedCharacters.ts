@@ -104,7 +104,6 @@ export const CHAMPION_RELATED_CHARACTERS: Record<string, string[]> = {
   "Pyke": ["MissFortune", "Gangplank", "Ahri", "Braum", "Illaoi", "Yasuo", "Maokai", "Thresh", "Viego", "Lucian", "Senna", "Akshan", "Diana", "Graves", "Irelia", "Olaf", "Rengar", "Riven", "Vayne", "Gwen"],
   "Qiyana": ["Malphite", "Milio", "Rengar", "Skarner", "Zyra"],
   "Quinn": ["JarvanIV", "Garen", "Sona", "Shyvana"],
-  "Rammus": [],
   "Rakan": ["Xayah", "Zed", "LeeSin"],
   "RekSai": ["Skarner", "Yuumi", "Kaisa", "Taliyah"],
   "Rell": ["Ambessa", "Leblanc", "Samira", "Mordekaiser"],

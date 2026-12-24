@@ -12,8 +12,6 @@ export type GlossaryTerm = {
   term: string;
   /** The Arabic name, only where Arabic speakers actually use one. */
   ar?: string;
-  /** Other spellings people search with, Arabic or English. */
-  aliases?: string[];
   category: GlossaryCategory;
   /** One or two sentences: what it means, in plain Arabic. */
   short: string;
@@ -338,15 +336,6 @@ export const GLOSSARY: GlossaryTerm[] = [
 
   // In game
   {
-    id: 'gank',
-    term: 'Gank',
-    ar: 'جانك',
-    aliases: ['جانج', 'ganking'],
-    category: 'ingame',
-    short: 'هجوم مفاجئ من لاعب جاي من بره اللين، غالبًا الجانجلر، عشان يزود العدد على الخصم ويقتله أو يخليه يهرب.',
-    shortEn: 'A surprise attack from a player coming from outside the lane, usually the jungler, to outnumber the enemy and kill them or force them out.',
-  },
-  {
     id: 'ace',
     term: 'Ace',
     ar: 'إيس',
@@ -409,21 +398,22 @@ export const GLOSSARY: GlossaryTerm[] = [
 
 /** Normalised search: lower case, and Arabic diacritics and alef variants folded. */
 export function searchGlossary(query: string, terms: GlossaryTerm[] = GLOSSARY): GlossaryTerm[] {
-  const fold = (value: string) =>
-    value
+  const q = String(query || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\u064B-\u0652]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه');
+  if (!q) return terms;
+  return terms.filter((t) => {
+    const hay = [t.term, t.ar || '', t.short, t.detail || '', t.shortEn, t.detailEn || '']
+      .join(' ')
       .toLowerCase()
       .replace(/[\u064B-\u0652]/g, '')
       .replace(/[أإآ]/g, 'ا')
       .replace(/ى/g, 'ي')
       .replace(/ة/g, 'ه');
-  const q = fold(String(query || '').trim());
-  if (!q) return terms;
-  // A symbols-only query ("!!!", "%") is a search for nothing, not for all.
-  if (!/[\p{L}\p{N}]/u.test(q)) return [];
-  return terms.filter((t) => {
-    const hay = fold(
-      [t.term, t.ar || '', ...(t.aliases || []), t.short, t.detail || '', t.shortEn, t.detailEn || ''].join(' ')
-    );
     return hay.includes(q);
   });
 }

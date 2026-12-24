@@ -14,7 +14,6 @@ import {
   X,
 } from 'lucide-react';
 import type { Lang } from '../types';
-import { buildSentenceTimings, scaleSegmentsToDuration } from './ChampionFullStory';
 
 interface SyncSegment {
   start: number;
@@ -58,32 +57,6 @@ const AUDIO_BASE = 'https://audio.sobekgg.com/regions';
 const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 2] as const;
 const VOCAB_STORAGE_KEY = 'horus_saved_vocab_v1';
 const TRANSLATE_CACHE_KEY = 'horus_translate_cache_v1';
-
-const regionSyncCache = new Map<string, SyncSegment[] | null>();
-const regionSyncInflight = new Map<string, Promise<SyncSegment[] | null>>();
-function loadRegionSync(r2Slug: string, lang: string): Promise<SyncSegment[] | null> {
-  const key = `${r2Slug}-${lang}`;
-  if (regionSyncCache.has(key)) return Promise.resolve(regionSyncCache.get(key) ?? null);
-  let pending = regionSyncInflight.get(key);
-  if (!pending) {
-    // Preloaded while the reader is still closed, so keep it low priority:
-    // it must not compete with the region page's own text and hero image.
-    pending = fetch(`${AUDIO_BASE}/${r2Slug}/${lang}.json`, { priority: 'low' } as RequestInit)
-      .then((res) => (res.ok ? (res.json() as Promise<SyncPayload>) : null))
-      .then((data) => {
-        const list = Array.isArray(data?.segments)
-          ? data.segments.filter((seg) => Number.isFinite(seg?.start) && Number.isFinite(seg?.end) && typeof seg?.text === 'string')
-          : [];
-        const segs = list.length > 0 ? list : null;
-        regionSyncCache.set(key, segs);
-        regionSyncInflight.delete(key);
-        return segs;
-      })
-      .catch(() => { regionSyncCache.set(key, null); regionSyncInflight.delete(key); return null; });
-    regionSyncInflight.set(key, pending);
-  }
-  return pending;
-}
 
 const translateCache = new Map<string, string>();
 function loadTranslateCache() {
@@ -197,8 +170,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
   const [translatingSeg, setTranslatingSeg] = useState<number | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const sentenceRefs = useRef<Record<string, HTMLElement | null>>({});
-  const audioPreloadRef = useRef<HTMLAudioElement | null>(null);
+  const activeSegRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setStoryLang(lang === 'en' ? 'en' : 'ar');
@@ -236,11 +208,22 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
       audioRef.current.currentTime = 0;
     }
 
-    void loadRegionSync(r2Slug, storyLang).then((segs) => {
-      if (cancelled) return;
-      setSegments(segs);
-      setLoading(false);
-    });
+    fetch(`${AUDIO_BASE}/${r2Slug}/${storyLang}.json`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((data: SyncPayload) => {
+        if (cancelled) return;
+        const list = Array.isArray(data?.segments) ? data.segments : [];
+        setSegments(list.length > 0 ? list : null);
+        if (typeof data?.duration === 'number' && data.duration > 0) {
+          setDuration(data.duration);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSegments(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
     return () => {
       cancelled = true;
@@ -263,40 +246,21 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
     };
   }, [readerOpen]);
 
-  const effectiveSegments = useMemo(
-    () => (segments ? scaleSegmentsToDuration(segments, duration) : null),
-    [segments, duration]
-  );
-  const sentenceTimings = useMemo(
-    () => (effectiveSegments ? buildSentenceTimings(effectiveSegments.map((seg) => seg.text), effectiveSegments) : []),
-    [effectiveSegments]
-  );
-  const timingsByPara = useMemo(() => {
-    const map = new Map<number, typeof sentenceTimings>();
-    for (const t of sentenceTimings) {
-      const list = map.get(t.paraIdx) || [];
-      list.push(t);
-      map.set(t.paraIdx, list);
+  const activeIndex = useMemo(() => {
+    if (!segments || currentTime <= 0) return -1;
+    for (let i = 0; i < segments.length; i += 1) {
+      if (currentTime >= segments[i].start && currentTime <= segments[i].end) {
+        return i;
+      }
     }
-    return map;
-  }, [sentenceTimings]);
-  const activeTiming = useMemo(() => {
-    if (!sentenceTimings.length || currentTime <= 0) return null;
-    const idx = sentenceTimings.findIndex((t, i) => {
-      const nextStart = sentenceTimings[i + 1]?.start ?? Number.POSITIVE_INFINITY;
-      return currentTime >= t.start - 0.15 && currentTime < Math.max(t.end, nextStart - 0.05);
-    });
-    return idx >= 0 ? sentenceTimings[idx] : null;
-  }, [sentenceTimings, currentTime]);
+    return -1;
+  }, [segments, currentTime]);
 
   useEffect(() => {
-    if (!readerOpen || !isPlaying || !autoScroll || !activeTiming) return;
-    const node = sentenceRefs.current[`${activeTiming.paraIdx}-${activeTiming.sentIdx}`];
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    if (rect.top >= 72 && rect.bottom <= window.innerHeight - 176) return;
-    node.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, [readerOpen, isPlaying, autoScroll, activeTiming]);
+    if (readerOpen && isPlaying && autoScroll && activeIndex >= 0 && activeSegRef.current) {
+      activeSegRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [readerOpen, isPlaying, autoScroll, activeIndex]);
 
   const handleTogglePlay = () => {
     const el = audioRef.current;
@@ -326,9 +290,8 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
   const jumpTo = (sec: number) => {
     const el = audioRef.current;
     if (!el) return;
-    const target = duration > 0 ? Math.min(duration, Math.max(0, sec)) : Math.max(0, sec);
-    el.currentTime = target;
-    setCurrentTime(target);
+    el.currentTime = sec;
+    setCurrentTime(sec);
     if (el.paused) {
       el.playbackRate = playbackRate;
       el.play().catch(() => setAudioError(true));
@@ -407,13 +370,6 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
     vocabList.some((item) => item.word.toLowerCase() === word.toLowerCase() && item.lang === storyLang);
 
   const audioSrc = r2Slug ? `${AUDIO_BASE}/${r2Slug}/${storyLang}.mp3` : '';
-  const preloadAudioMetadata = () => {
-    if (audioPreloadRef.current || !audioSrc) return;
-    const a = new Audio();
-    a.preload = 'metadata';
-    a.src = audioSrc;
-    audioPreloadRef.current = a;
-  };
   const activeIsAr = storyLang === 'ar';
 
   return (
@@ -431,9 +387,6 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
           {r2Slug && (
             <button
               type="button"
-              onMouseEnter={preloadAudioMetadata}
-              onFocus={preloadAudioMetadata}
-              onTouchStart={preloadAudioMetadata}
               onClick={() => setReaderOpen(true)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white cursor-pointer transition-transform active:scale-95"
               style={{ backgroundColor: regionColor }}
@@ -699,73 +652,66 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                 </div>
               )}
 
-              {effectiveSegments ? (
+              {segments ? (
                 <div
                   dir={activeIsAr ? 'rtl' : 'ltr'}
                   className="max-w-none text-base sm:text-lg leading-[2.1] text-justify"
                 >
-                  {effectiveSegments.map((seg, i) => (
-                    <React.Fragment key={`${seg.start}-${i}`}>
-                      {(timingsByPara.get(i) || []).map((t) => {
-                          const isActive =
-                            !!activeTiming && activeTiming.paraIdx === t.paraIdx && activeTiming.sentIdx === t.sentIdx;
-                          return (
-                            <span
-                              key={`${t.paraIdx}-${t.sentIdx}`}
-                              ref={(el) => { sentenceRefs.current[`${t.paraIdx}-${t.sentIdx}`] = el; }}
-                              onClick={() => jumpTo(t.start)}
-                              className="cursor-pointer rounded px-1 py-0.5 transition-colors hover:bg-white/10"
-                              style={{
-                                backgroundColor: isActive ? 'rgba(217,168,78,0.24)' : 'transparent',
-                                boxShadow: isActive ? '0 0 0 2px rgba(217,168,78,0.24)' : undefined,
-                                color: isActive ? '#ffffff' : activeTiming ? 'rgba(214,221,230,0.72)' : '#d6dde6',
-                                fontWeight: isActive ? 700 : 400,
-                                scrollMarginTop: '96px',
-                                scrollMarginBottom: '192px',
-                              }}
-                            >
-                              {activeIsAr
-                                ? t.text
-                                : t.text.split(/(\s+)/).map((tok, ti) =>
-                                    /^\s+$/.test(tok) ? (
-                                      tok
-                                    ) : (
-                                      <span
-                                        key={ti}
-                                        onClick={(e) => handleWordClick(tok, e)}
-                                        className="rounded px-0.5 hover:bg-[#d9a84e]/25 hover:text-[#f3cf7a] transition-colors"
-                                      >
-                                        {tok}
-                                      </span>
-                                    )
-                                  )}{' '}
-                            </span>
-                          );
-                        })}
-                      {!activeIsAr && (
-                        <button
-                          type="button"
-                          onClick={(e) => handleTranslateSegment(i, seg.text, e)}
-                          title="ترجم الجملة"
-                          className="inline-flex align-middle ms-1 p-0.5 rounded opacity-60 hover:opacity-100 hover:bg-white/10 text-[#d9a84e] cursor-pointer"
-                        >
-                          {translatingSeg === i ? (
-                            <Loader2 className="w-3 h-3 animate-spin" />
-                          ) : (
-                            <Languages className="w-3 h-3" />
-                          )}
-                        </button>
-                      )}{' '}
-                      {segTranslations[i] && (
+                  {segments.map((seg, i) => {
+                    const isActive = i === activeIndex;
+                    return (
+                      <React.Fragment key={`${seg.start}-${i}`}>
                         <span
-                          dir="rtl"
-                          className="inline-block mx-1 px-2 py-0.5 rounded text-sm font-medium text-[#f3cf7a] bg-white/[0.06]"
+                          ref={isActive ? (activeSegRef as React.RefObject<HTMLSpanElement | null>) : undefined}
+                          onClick={() => jumpTo(seg.start)}
+                          className="cursor-pointer rounded px-1 py-0.5 transition-colors hover:bg-white/10"
+                          style={{
+                            backgroundColor: isActive ? 'rgba(217,168,78,0.2)' : 'transparent',
+                            color: isActive ? '#ffffff' : '#d6dde6',
+                            fontWeight: isActive ? 700 : 400,
+                          }}
                         >
-                          ({segTranslations[i]})
-                        </span>
-                      )}
-                    </React.Fragment>
-                  ))}
+                          {activeIsAr
+                            ? seg.text
+                            : seg.text.split(/(\s+)/).map((tok, ti) =>
+                                /^\s+$/.test(tok) ? (
+                                  tok
+                                ) : (
+                                  <span
+                                    key={ti}
+                                    onClick={(e) => handleWordClick(tok, e)}
+                                    className="rounded px-0.5 hover:bg-[#d9a84e]/25 hover:text-[#f3cf7a] transition-colors"
+                                  >
+                                    {tok}
+                                  </span>
+                                )
+                              )}
+                          {!activeIsAr && (
+                            <button
+                              type="button"
+                              onClick={(e) => handleTranslateSegment(i, seg.text, e)}
+                              title="ترجم الجملة"
+                              className="inline-flex align-middle ms-1 p-0.5 rounded opacity-60 hover:opacity-100 hover:bg-white/10 text-[#d9a84e] cursor-pointer"
+                            >
+                              {translatingSeg === i ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <Languages className="w-3 h-3" />
+                              )}
+                            </button>
+                          )}
+                        </span>{' '}
+                        {segTranslations[i] && (
+                          <span
+                            dir="rtl"
+                            className="inline-block mx-1 px-2 py-0.5 rounded text-sm font-medium text-[#f3cf7a] bg-white/[0.06]"
+                          >
+                            ({segTranslations[i]})
+                          </span>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="max-w-none space-y-4">
@@ -795,7 +741,7 @@ export const RegionAudioStory: React.FC<RegionAudioStoryProps> = ({
                 boxShadow: '0 -10px 30px rgba(0,0,0,0.55)',
               }}
             >
-              <div dir="ltr" className="max-w-4xl mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3 space-y-2" style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom))' }}>
+              <div dir="ltr" className="max-w-4xl mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
                   <span
                     dir={activeIsAr ? 'rtl' : 'ltr'}

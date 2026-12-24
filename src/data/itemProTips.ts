@@ -1070,12 +1070,7 @@ export function getItemProTip(
   itemId?: string,
 ): string {
   const idKey = itemId ? LOL_ITEM_ID_TO_TIP_KEY[itemId] : undefined;
-  const nameKey = name.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const slugKey = itemId ? itemId.toLowerCase().replace(/[^a-z0-9]/g, '') : '';
-  // The display name wins over the numeric id map: the same id is Luden's
-  // Companion on LoL PC and Luden's Echo in Wild Rift, and Wild Rift slug
-  // ids (amaranths-twinguard) normalize to the tip key directly.
-  const key = ITEM_PRO_TIPS[nameKey] ? nameKey : idKey || (ITEM_PRO_TIPS[slugKey] ? slugKey : nameKey);
+  const key = idKey || name.toLowerCase().replace(/[^a-z0-9]/g, '');
   const found = ITEM_PRO_TIPS[key];
   if (found) return found[lang === 'en' ? 'en' : 'ar'];
   if (intoCount > 0 && fromCount === 0) {

@@ -72,7 +72,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     map: { x: 33, y: 46 },
     taglineAr: 'مملكة الشرف والعدل... اللي بتخاف من السحر',
     taglineEn: 'A kingdom of honour and justice — that fears magic.',
-    summaryAr: `ديماسيا اتأسست بعد حروب الرونز كملاذ من السحر، واتبتت على حجر البيتريكيت الأبيض اللي بيضعف السحر. المملكة بتقدّس العدل والشرف والواجب، لكنها بتشك في السحرة وبتعاملهم بحذر. بعد وفاة الملك جارفان الثالث، خلافة الأمير جارفان الرابع لسه مش محسومة، والمملكة منقسمة حوالين قوانينها المضادة للسحر.`,
+    summaryAr: '',
     summaryEn:
       'Founded after the Rune Wars as a refuge from sorcery, Demacia is built on petricite, a white stone that dampens magic. It prizes justice, honour and duty, yet treats mages with suspicion. After King Jarvan III’s death, the succession of Prince Jarvan IV is unresolved and the kingdom is divided over its anti-magic laws.',
     facts: [
@@ -130,11 +130,11 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
 
 وفوق كل ده، في حكايات عن أرواح قديمة أسطورية زي فوليبير وأورن وأنيفيا، ودم الـ Iceborn اللي بيمنح بعض البشر قوة الجليد. الوضع الحالي: الحرب راجعة، ومحدش هيعرف يهرب منها.`,
     summaryEn:
-      'The Freljord is a brutal northern land of ice and snow ruled by rival tribes: Ashe’s Avarosans, Sejuani’s Winter’s Claw and Lissandra’s Frostguard. An ancient war between three sisters shattered the region and brought near-endless winter, while old northern spirits and Iceborn blood still shape its fate.',
+      'The Freljord is a brutal northern land of ice and snow ruled by rival tribes: Ashe’s Avarosans, Sejuani’s Winter’s Claw and Lissandra’s Frostguard. An ancient war between three sisters shattered the region and brought near-endless winter, while old gods and Iceborn blood still shape its fate.',
     facts: [
       { labelAr: 'الحكم', valueAr: 'قبائل وعشائر متنافسة', labelEn: 'Government', valueEn: 'Rival tribes and clans' },
       { labelAr: 'البيئة', valueAr: 'جليد وثلوج وجبال بركانية', labelEn: 'Environment', valueEn: 'Ice, snow and volcanic mountains' },
-      { labelAr: 'مصدر القوة', valueAr: 'الدم الجليدي (Iceborn) وأرواح الشمال القديمة', labelEn: 'Source of power', valueEn: 'Iceborn blood and old northern spirits' },
+      { labelAr: 'مصدر القوة', valueAr: 'الدم الجليدي (Iceborn) وأرواح الشمال القديمة', labelEn: 'Source of power', valueEn: 'Iceborn blood and old gods' },
       { labelAr: 'الوضع الحالي', valueAr: 'حرب أهلية على وشك الانفجار', labelEn: 'Current situation', valueEn: 'Civil war on the horizon' },
     ],
     places: [
@@ -214,9 +214,9 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
 
 الوضع الحالي: الرياح اتغيرت. فيه همس في قلب الصحراء إن أزير رجع، وإن شوريما على وشك تنهض من جديد.`,
     summaryEn:
-      'Shurima was once a continent-spanning empire ruled by the Ascended, raised by the Sun Disc. Emperor Azir’s failed Ascension destroyed the capital and buried the empire in sand for millennia. Now nomads, treasure hunters and mercenaries roam the desert as whispers spread that Azir has returned.',
+      'Shurima was once a continent-spanning empire ruled by the Ascended god-warriors, raised by the Sun Disc. Emperor Azir’s failed Ascension destroyed the capital and buried the empire in sand for millennia. Now nomads, treasure hunters and mercenaries roam the desert as whispers spread that Azir has returned.',
     facts: [
-      { labelAr: 'الحكم', valueAr: 'إمبراطورية قديمة بقيادة الصاعدين', labelEn: 'Government', valueEn: 'Ancient emperor and Ascended Host' },
+      { labelAr: 'الحكم', valueAr: 'إمبراطورية قديمة بقيادة الصاعدين', labelEn: 'Government', valueEn: 'Ancient god-emperor and Ascended Host' },
       { labelAr: 'البيئة', valueAr: 'صحراء واسعة وواحات وآثار', labelEn: 'Environment', valueEn: 'Vast deserts, oases and ruins' },
       { labelAr: 'مصدر القوة', valueAr: 'قرص الشمس + دم الصاعدين', labelEn: 'Source of power', valueEn: 'The Sun Disc and Ascended blood' },
       { labelAr: 'الوضع الحالي', valueAr: 'نهضة جديدة بقيادة أزير', labelEn: 'Current situation', valueEn: 'A new rise under Azir' },
@@ -242,7 +242,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
 
 الوضع الحالي: تارجون لسه مكان مقدس ومغلق، بس اللي بيصعد القمة مش بيرجع زي ما كان أبدًا.`,
     summaryEn:
-      'Mount Targon is the tallest, most remote peak in Runeterra. Few who climb it return unchanged: some are chosen by celestial Aspects and gain immense celestial power and a destiny they barely understand. The mountain is also home to the sun-worshipping Solari, the moon-worshipping Lunari and the warrior Rakkor tribes.',
+      'Mount Targon is the tallest, most remote peak in Runeterra. Few who climb it return unchanged: some are chosen by celestial Aspects and gain godlike power and a destiny they barely understand. The mountain is also home to the sun-worshipping Solari, the moon-worshipping Lunari and the warrior Rakkor tribes.',
     facts: [
       { labelAr: 'الحكم', valueAr: 'قبائل وعقائد دينية (سولاري ولوناري)', labelEn: 'Government', valueEn: 'Tribes and religious orders (Solari, Lunari)' },
       { labelAr: 'البيئة', valueAr: 'قمم جبلية عالية وثلوج وسحاب', labelEn: 'Environment', valueEn: 'Towering peaks, snow and clouds' },
@@ -312,7 +312,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     ],
     startChampions: ['MissFortune', 'Gangplank', 'Pyke', 'Illaoi'],
     startReasonAr: 'ميس فورتشن بتطارد السلطة، وجانجبلاك ملك القراصنة السابق، وبايك ضحيته، وإيلاوي كاهنة روح البحر العظيمة.',
-    startReasonEn: 'Miss Fortune hunts power, Gangplank ruled before her, Pyke is his victim, and Illaoi speaks for the Mother Serpent.',
+    startReasonEn: 'Miss Fortune hunts power, Gangplank ruled before her, Pyke is his victim, and Illaoi speaks for a god.',
   },
   shadowisles: {
     id: 'shadowisles',
@@ -335,7 +335,7 @@ export const RUNETERRA_REGION_DETAILS: Record<string, RegionDetail> = {
     ],
     places: [
       { nameAr: 'أطلال هاليا', nameEn: 'Ruins of Helia', descAr: 'بقايا عاصمة الجزر المباركة القديمة.', descEn: 'The remnants of the Blessed Isles’ ancient capital.' },
-      { nameAr: 'قلعة فيجو', nameEn: 'Viego’s Palace', descAr: 'المكان اللي بدأت منه الكارثة وفضل شاهد عليها.', descEn: 'Where the Ruination began and where its wounds still fester.' },
+      { nameAr: 'قلعة فيجو', nameEn: 'فيغو’s Palace', descAr: 'المكان اللي بدأت منه الكارثة وفضل شاهد عليها.', descEn: 'Where the Ruination began and where its wounds still fester.' },
       { nameAr: 'شواطئ الضباب', nameEn: 'The Mistbound Shore', descAr: 'السواحل اللي بيوصل ليها الضباب الأسود ويخطف الأحياء.', descEn: 'The shores where the Black Mist reaches for the living.' },
     ],
     startChampions: ['Thresh', 'Yorick', 'Kalista', 'Hecarim'],

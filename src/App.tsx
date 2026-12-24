@@ -117,40 +117,6 @@ function resolveSectionFromParts(parts: string[]): NavSection {
   return VALID_SECTIONS.includes(first) ? first : 'not-found';
 }
 
-/**
- * Language carried by the URL itself. An explicit /en (or /ar) prefix wins
- * over any stored preference, and a shared unprefixed deep link is an Arabic
- * link: it must not open in English just because this browser visited /en
- * before. The prefix is consumed (stripped) before first render so every
- * section routes identically; hreflang/canonical still advertise /en.
- * A session flag records that this tab already chose a language, so in-app
- * navigation to unprefixed paths does not flip an English session to Arabic.
- */
-const INITIAL_URL_LANG: Lang | null = (() => {
-  try {
-    const hashParts = window.location.hash.startsWith('#/')
-      ? window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean)
-      : [];
-    const parts = hashParts.length
-      ? hashParts
-      : window.location.pathname.split('/').filter(Boolean);
-    if (parts[0] === 'en' || parts[0] === 'ar') {
-      const rest = parts.slice(1).join('/');
-      window.history.replaceState(null, '', `/${rest}${window.location.search}`);
-      try {
-        sessionStorage.setItem('sobek_url_lang', parts[0]);
-      } catch {
-        // ignore storage errors
-      }
-      return parts[0] as Lang;
-    }
-    if (parts.length > 0 && !sessionStorage.getItem('sobek_url_lang')) return 'ar';
-  } catch {
-    // ignore URL/storage errors
-  }
-  return null;
-})();
-
 export function App() {
   const [activeSection, setActiveSection] = useState<NavSection>(() => {
     const fromRoute = resolveSectionFromParts(getHashParts());
@@ -224,7 +190,6 @@ export function App() {
   const [navResetNonce, setNavResetNonce] = useState(0);
   const [esportsGame, setEsportsGame] = useState<'all' | 'wild-rift' | 'lol-pc' | 'valorant'>('all');
   const [lang, setLang] = useState<Lang>(() => {
-    if (INITIAL_URL_LANG) return INITIAL_URL_LANG;
     try {
       const saved = localStorage.getItem('horus_lang');
       if (saved === 'en' || saved === 'ar') return saved;
@@ -351,7 +316,7 @@ export function App() {
     }
     const prefs = data.prefs;
     if (prefs && typeof prefs === 'object') {
-      if (!INITIAL_URL_LANG && (prefs.lang === 'ar' || prefs.lang === 'en')) {
+      if (prefs.lang === 'ar' || prefs.lang === 'en') {
         setLang(prefs.lang);
       }
       if (prefs.theme === 'dark' || prefs.theme === 'light') {
@@ -462,13 +427,7 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [authUser, savedIds, notifyCreatorIds, lang, theme, customCreators, cloudSyncBump]);
 
-  const allCreators = useMemo(() => {
-    const byId = new Map<string, CreatorProfile>();
-    for (const c of [...adminCreators, ...customCreators, ...INITIAL_CREATORS]) {
-      if (!byId.has(c.id)) byId.set(c.id, c);
-    }
-    return Array.from(byId.values());
-  }, [adminCreators, customCreators]);
+  const allCreators = useMemo(() => [...adminCreators, ...customCreators, ...INITIAL_CREATORS], [adminCreators, customCreators]);
 
   useEffect(() => {
     const needsMobaData = activeSection === 'wild-rift' || activeSection === 'lol-pc';
@@ -494,17 +453,6 @@ export function App() {
     };
   }, [activeSection]);
 
-  const versionPromiseRef = useRef<{ nonce: number; promise: Promise<string> } | null>(null);
-  const getSharedVersion = () => {
-    if (!versionPromiseRef.current || versionPromiseRef.current.nonce !== syncNonce) {
-      versionPromiseRef.current = { nonce: syncNonce, promise: fetchLatestDDragonVersion() };
-    }
-    return versionPromiseRef.current.promise;
-  };
-  const sectionRef = useRef(activeSection);
-  sectionRef.current = activeSection;
-  const lastStreamSyncRef = useRef<{ sig: string; at: number }>({ sig: '', at: 0 });
-
   useEffect(() => {
     let active = true;
     setLoadingChampions(true);
@@ -512,7 +460,7 @@ export function App() {
 
     const runCatalogSync = () => {
       if (!active) return;
-      getSharedVersion().then((ver) => {
+      fetchLatestDDragonVersion().then((ver) => {
         if (!active) return;
         setLiveVersion(ver);
         fetchAllLolChampions(ver, lang).then((champs) => {
@@ -532,29 +480,6 @@ export function App() {
         setLoadingAgents(false);
       });
     };
-
-    const isCatalogScreen =
-      sectionRef.current === 'lol-pc' ||
-      sectionRef.current === 'wild-rift' ||
-      sectionRef.current === 'valorant' ||
-      sectionRef.current === 'search';
-    let catalogTimer: number | undefined;
-    if (isCatalogScreen) {
-      runCatalogSync();
-    } else {
-      catalogTimer = window.setTimeout(runCatalogSync, 3500);
-    }
-    return () => {
-      active = false;
-      if (catalogTimer !== undefined) window.clearTimeout(catalogTimer);
-    };
-    // Catalog refetch is keyed by lang/syncNonce only; creator/section
-    // changes must not restart champion/agent downloads.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, syncNonce]);
-
-  useEffect(() => {
-    let active = true;
 
     const runLiveStreamsSync = () => {
       if (!active) return;
@@ -605,36 +530,32 @@ export function App() {
       setLastSyncedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     };
 
-    // Live polling only where live state is on screen (home ticker, creators,
-    // matches/esports). Elsewhere one delayed sync keeps badges honest
-    // without a per-minute cycle, and a repeated first cycle (admin creators
-    // arriving right after mount) is skipped inside the same minute.
-    const pollSection = ['home', 'streamers', 'matches', 'esports', 'teams'].includes(activeSection);
-    const streamSig = allCreators.map((c) => c.id).join(',');
-    const runStreamOnce = () => {
-      const now = Date.now();
-      if (lastStreamSyncRef.current.sig === streamSig && now - lastStreamSyncRef.current.at < 55000) return;
-      lastStreamSyncRef.current = { sig: streamSig, at: now };
-      runLiveStreamsSync();
-    };
+    const isCatalogScreen =
+      activeSection === 'lol-pc' ||
+      activeSection === 'wild-rift' ||
+      activeSection === 'valorant' ||
+      activeSection === 'search';
+
+    let catalogTimer: number | undefined;
+    if (isCatalogScreen) {
+      runCatalogSync();
+    } else {
+      catalogTimer = window.setTimeout(runCatalogSync, 3500);
+    }
+
     const streamTimer = window.setTimeout(
-      runStreamOnce,
-      activeSection === 'streamers' ? 200 : activeSection === 'home' ? 1200 : 4500
+      runLiveStreamsSync,
+      activeSection === 'streamers' ? 200 : 4500
     );
-    const streamInterval = pollSection
-      ? window.setInterval(() => {
-          if (document.hidden) return;
-          lastStreamSyncRef.current = { sig: streamSig, at: Date.now() };
-          runLiveStreamsSync();
-        }, 60000)
-      : undefined;
+    const streamInterval = window.setInterval(runLiveStreamsSync, 60000);
 
     return () => {
       active = false;
+      if (catalogTimer !== undefined) window.clearTimeout(catalogTimer);
       window.clearTimeout(streamTimer);
-      if (streamInterval !== undefined) window.clearInterval(streamInterval);
+      window.clearInterval(streamInterval);
     };
-  }, [allCreators, activeSection, syncNonce]);
+  }, [allCreators, lang, syncNonce]);
 
   type LiveToastItem = {
     id: string;
@@ -763,7 +684,7 @@ export function App() {
   useEffect(() => {
     if (!needsItemData) return;
     let active = true;
-    getSharedVersion().then((ver) => {
+    fetchLatestDDragonVersion().then((ver) => {
       if (!active) return;
       fetchAllItems(ver, lang).then((items) => {
         if (!active) return;
@@ -880,27 +801,6 @@ export function App() {
     };
   }, [searchQuery, lang, allChampions, allItems, allAgents, allCreators]);
 
-  const [routeTick, setRouteTick] = useState(0);
-  useEffect(() => {
-    let lastPath = window.location.pathname;
-    const bump = () => {
-      window.setTimeout(() => {
-        if (window.location.pathname !== lastPath) {
-          lastPath = window.location.pathname;
-          setRouteTick((n) => n + 1);
-        }
-      }, 60);
-    };
-    window.addEventListener('popstate', bump);
-    window.addEventListener('hashchange', bump);
-    document.addEventListener('click', bump, true);
-    return () => {
-      window.removeEventListener('popstate', bump);
-      window.removeEventListener('hashchange', bump);
-      document.removeEventListener('click', bump, true);
-    };
-  }, []);
-
   useEffect(() => {
     const titles: Record<NavSection, { ar: string; en: string }> = {
       home: { ar: 'SOBEK GG | سوبك GG — منصة الرياضات الإلكترونية', en: 'SOBEK GG — Esports & Gaming Hub' },
@@ -930,41 +830,6 @@ export function App() {
       : (titles[activeSection] || titles.home);
     document.title = lang !== 'en' ? t.ar : t.en;
 
-    // Detail routes carry their own subject in the path; name it in the
-    // title/description instead of repeating the section label.
-    const routeParts = window.location.pathname.split('/').filter(Boolean);
-    const humanize = (slug: string) => {
-      let decoded = slug;
-      try { decoded = decodeURIComponent(slug); } catch { /* keep raw */ }
-      return decoded
-        .replace(/[-_]+/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase())
-        .trim();
-    };
-    const detailSlug =
-      (routeParts[0] === 'lol-pc' || routeParts[0] === 'wild-rift') && routeParts[2]
-        ? routeParts[2]
-        : routeParts[0] === 'lore' && routeParts[1] === 'champion' && routeParts[2]
-          ? routeParts[2]
-          : routeParts[0] === 'lore' && routeParts[1]
-            ? routeParts[1]
-            : routeParts[0] === 'valorant' && routeParts[2]
-              ? routeParts[2]
-              : routeParts[0] === 'items' && routeParts[2]
-                ? routeParts.slice(2).join(' ')
-                : routeParts[0] === 'streamers' && routeParts[2]
-                  ? routeParts[2]
-                  : routeParts[0] === 'esports' && routeParts[3]
-                    ? routeParts[3]
-                    : routeParts[0] === 'player' && routeParts[1]
-                      ? routeParts[1]
-                      : '';
-    const detailLabel = detailSlug ? humanize(detailSlug) : '';
-    if (detailLabel && activeSection !== 'not-found') {
-      const sectionLabel = (lang !== 'en' ? t.ar : t.en).split('|')[0].trim();
-      document.title = `${detailLabel} — ${sectionLabel} | SOBEK GG`;
-    }
-
     // Per-route social and search metadata. One sentence per page, the real
     // page imagery, and the language the visitor is reading in.
     const META: Record<string, { dAr: string; dEn: string; img: string }> = {
@@ -990,11 +855,7 @@ export function App() {
       'not-found': { dAr: 'الصفحة اللي بتدور عليها مش موجودة.', dEn: 'The page you asked for does not exist.', img: '/hero/wild-rift-card.webp' },
     };
     const meta = META[activeSection] || META.home;
-    const desc = detailLabel
-      ? lang === 'en'
-        ? `${detailLabel} on SOBEK GG: ${meta.dEn}`
-        : `${detailLabel} على SOBEK GG: ${meta.dAr}`
-      : lang === 'en' ? meta.dEn : meta.dAr;
+    const desc = lang === 'en' ? meta.dEn : meta.dAr;
     const put = (attr: 'name' | 'property', key: string, value: string) => {
       let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
       if (!el) {
@@ -1010,44 +871,17 @@ export function App() {
     put('property', 'og:description', desc);
     put('property', 'og:image', abs(meta.img));
     put('property', 'og:image:alt', lang === 'en' ? 'SOBEK GG' : 'سوبك GG');
-    put('property', 'og:type', activeSection === 'lore' && detailLabel ? 'article' : 'website');
-    const cleanPath = window.location.pathname.replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
-    const arUrl = abs(cleanPath);
-    const enUrl = abs(cleanPath === '/' ? '/en' : `/en${cleanPath}`);
-    put('property', 'og:url', lang === 'en' ? enUrl : arUrl);
-    const putLink = (rel: string, href: string, hreflang?: string) => {
-      const selector = hreflang
-        ? `link[rel="${rel}"][hreflang="${hreflang}"]`
-        : `link[rel="${rel}"]:not([hreflang])`;
-      let el = document.head.querySelector(selector) as HTMLLinkElement | null;
-      if (!el) {
-        el = document.createElement('link');
-        el.setAttribute('rel', rel);
-        if (hreflang) el.setAttribute('hreflang', hreflang);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('href', href);
-    };
-    putLink('canonical', lang === 'en' ? enUrl : arUrl);
-    putLink('alternate', arUrl, 'ar');
-    putLink('alternate', enUrl, 'en');
-    putLink('alternate', arUrl, 'x-default');
+    put('property', 'og:type', 'website');
+    put('property', 'og:url', window.location.href);
     put('property', 'og:locale', lang === 'en' ? 'en_US' : 'ar_AR');
     put('name', 'twitter:card', 'summary_large_image');
     put('name', 'twitter:title', document.title);
     put('name', 'twitter:description', desc);
     put('name', 'twitter:image', abs(meta.img));
-  }, [activeSection, lang, searchQuery, routeTick]);
+  }, [activeSection, lang, searchQuery]);
 
   useEffect(() => {
     const syncFromHash = () => {
-      const prefixParts = window.location.pathname.split('/').filter(Boolean);
-      if (prefixParts[0] === 'en' || prefixParts[0] === 'ar') {
-        const prefixLang = prefixParts[0] as Lang;
-        window.history.replaceState(null, '', `/${prefixParts.slice(1).join('/')}${window.location.search}`);
-        try { sessionStorage.setItem('sobek_url_lang', prefixLang); } catch { /* ignore */ }
-        setLang(prefixLang);
-      }
       if (window.location.hash.startsWith('#/')) {
         window.history.replaceState(null, '', toCleanPath(window.location.hash));
       }
@@ -1163,15 +997,6 @@ export function App() {
               ? (esportsGame === 'all' ? null : esportsGame)
               : null;
 
-  const toggleLang = () => {
-    const next: Lang = lang === 'ar' ? 'en' : 'ar';
-    setLang(next);
-    try { sessionStorage.setItem('sobek_url_lang', next); } catch { /* ignore */ }
-    const clean = window.location.pathname.replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
-    const target = next === 'en' ? (clean === '/' ? '/en' : `/en${clean}`) : clean;
-    window.history.replaceState(null, '', `${target}${window.location.search}`);
-  };
-
   return (
     <AppShell
       activeSection={activeSection}
@@ -1181,7 +1006,7 @@ export function App() {
       onSubmitSearch={handleSubmitSearch}
       searchSuggestions={searchSuggestions}
       lang={lang}
-      onToggleLang={toggleLang}
+      onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
       theme={theme}
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       savedCount={savedIds.length}
@@ -1513,7 +1338,7 @@ export function App() {
           <SettingsAdminView
             lang={lang}
             theme={theme}
-            onToggleLang={toggleLang}
+            onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
             onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
             authUser={authUser}
             isAdmin={isAdmin}
@@ -1665,7 +1490,7 @@ export function App() {
             <a href="/privacy" onClick={(e) => { e.preventDefault(); handleSelectSection('privacy'); }} className="hover:text-[var(--amber-text)] transition-colors">
               {lang !== 'en' ? 'سياسة الخصوصية' : 'Privacy'}
             </a>
-            <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[var(--emerald-text)] transition-colors">
+            <a href="https://wa.me/201005130715" target="_blank" rel="noreferrer" className="hover:text-[#22c55e] transition-colors">
               WhatsApp
             </a>
           </nav>

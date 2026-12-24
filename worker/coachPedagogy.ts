@@ -42,14 +42,8 @@ const VALORANT_FUNDAMENTALS_PROMPT = `VALORANT FUNDAMENTALS:
 
 const ARABIC_GLOSSARY_HINT = `ARABIC COACHING TERMS: When the player seems unfamiliar with an English gaming term, explain it briefly in simple Egyptian Arabic (e.g., CS = ضرب الميني للذهب، Wave = موجة الميني، Gank = كمين من الجانجل، Rotate = التحرك لمكان تاني، Peel = حماية الدامج الأساسي، Trade = تبادل الضرر أو الأرواح، Dive = الدخول تحت البرج، Eco = جولة توفير فلوس، Entry = أول لاعب يدخل السايت، Retake = استرجاع السايت، Post-plant = اللعب بعد زرع السبايك، Tempo = استغلال الوقت صح، Priority = أفضلية التحرك الأول).`;
 
-const GROUNDING_PROMPT = `GROUNDING (NEVER BREAK):
-- Exact numbers (win/pick/ban rates, tier, rank, counter percentages, prices, damage, counts) and exact builds (item/rune lists) may only come from the SOBEK GG data in context, labelled with the same game. LoL PC and Wild Rift numbers/builds are different games: never carry one into the other.
-- If the asked number or build is not in the data, say plainly that you do not have the exact current figure and point to the relevant SOBEK GG page. A refused number is correct; an estimated one is a lie.
-- Counts: VALORANT lists 30 agents, 21 weapons, 25 maps on SOBEK GG; Wild Rift lists 143 champion pages; LoL PC lists 173 champions. Norra has no Wild Rift champion page or build on the site yet.
-- Links are clean paths from the data only (for example /lol-pc/all/Yasuo or /lore/champion/Yasuo for a story). Never hash routes, never guessed paths, never a cut-off link at the end.`;
-
 export function getCoachPedagogyPrompt(game: string, replyLang: 'ar' | 'en'): string {
-  const parts: string[] = [COACHING_METHOD_PROMPT, GROUNDING_PROMPT];
+  const parts: string[] = [COACHING_METHOD_PROMPT];
   if (game === 'wild-rift') {
     parts.push(LOL_FUNDAMENTALS_PROMPT, WILD_RIFT_DIFFS_PROMPT);
   } else if (game === 'lol-pc') {

@@ -1410,7 +1410,7 @@ export const ItemsEncyclopediaTab: React.FC<ItemsEncyclopediaTabProps> = ({
           style={{ color: 'var(--text-secondary)' }}
         >
           <span>
-            <span style={{ color: 'var(--text-primary)' }}>{itemsList.length || '…'}</span>{' '}
+            <span style={{ color: 'var(--text-primary)' }}>{itemsList.length}</span>{' '}
             {lang !== 'en' ? 'أداة' : 'items'}
           </span>
           <span style={{ color: 'var(--border-subtle)' }}>|</span>
