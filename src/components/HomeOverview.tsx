@@ -359,7 +359,7 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                     theme === 'light'
                       ? {
                           backgroundColor: '#ffffff',
-                          color: '#f1f5f9',
+                          color: 'var(--text-primary)',
                         }
                       : {
                           backgroundColor: '#0a0e15',
@@ -709,11 +709,11 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                 titleEn: 'League of Legends',
                 subAr: t3(
                   lang,
-                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
-                  `${totalChampionsCount || '169+'} بطل بالمهارات، القصص، والتجهيزات`,
-                  `${totalChampionsCount || '169+'} Champions, Lore & Builds`
+                  `${totalChampionsCount || '173+'} بطل بالمهارات، القصص، والتجهيزات`,
+                  `${totalChampionsCount || '173+'} بطل بالمهارات، القصص، والتجهيزات`,
+                  `${totalChampionsCount || '173+'} Champions, Lore & Builds`
                 ),
-                subEn: `${totalChampionsCount || '169+'} Champions, Lore & Builds`,
+                subEn: `${totalChampionsCount || '173+'} Champions, Lore & Builds`,
                 img: '/hero/zaahen-card.webp',
                 accent: getGameColors('lol-pc', theme).accent,
                 tag: 'PC MOBA',

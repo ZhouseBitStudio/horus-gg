@@ -134,12 +134,17 @@ export function recordCoachFeedback(liked: boolean): void {
   saveCoachMemory(mem);
 }
 
-export function getPlayerProfileLine(): string {
+export function getPlayerProfileLine(options?: { includeMains?: boolean }): string {
   const mem = loadCoachMemory();
-  const topChamps = Object.entries(mem.champs)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
-    .map(([k]) => k);
+  // Learned mains belong to past conversations: they are only shared
+  // inside a thread that already has messages, never leaked into a
+  // brand-new chat's first answer.
+  const topChamps = options?.includeMains
+    ? Object.entries(mem.champs)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([k]) => k)
+    : [];
   const topRoles = Object.entries(mem.roles)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)

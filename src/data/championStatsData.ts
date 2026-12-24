@@ -1013,6 +1013,33 @@ export const WR_CHAMPION_STATS: Record<string, ChampionLiveStat> = {
   }
 };
 
+const WR_STAT_KEY_ALIASES: Record<string, string> = {
+  ksante: 'KSante',
+  kogmaw: 'KogMaw',
+  reksai: 'RekSai',
+};
+
+/**
+ * Merge the fresher bootstrap stats over the bundled snapshot. Bootstrap keys
+ * have shipped mis-cased (Ksante/Kogmaw/Reksai), which silently dropped those
+ * champions' stats, and the snapshot covers champions the fresher set misses.
+ * Champions absent from both (e.g. Bard, Diana) stay absent so the UI can
+ * show an honest empty state instead of invented numbers.
+ */
+export function mergeWrChampionStats(
+  remote: Record<string, ChampionLiveStat> | undefined | null
+): Record<string, ChampionLiveStat> {
+  if (!remote || Object.keys(remote).length === 0) return WR_CHAMPION_STATS;
+  const byLower = new Map(Object.keys(WR_CHAMPION_STATS).map((k) => [k.toLowerCase(), k]));
+  const merged: Record<string, ChampionLiveStat> = { ...WR_CHAMPION_STATS };
+  for (const [rawKey, stat] of Object.entries(remote)) {
+    if (!stat || typeof stat.winRate !== 'number') continue;
+    const key = WR_STAT_KEY_ALIASES[rawKey.toLowerCase()] || byLower.get(rawKey.toLowerCase()) || rawKey;
+    merged[key] = stat;
+  }
+  return merged;
+}
+
 export const CHAMPION_COUNTERS: Record<string, ChampionCounterData> = {
   Yasuo: {
     strongAgainst: ['Lux', 'Ahri', 'Syndra', 'Jinx'],

@@ -1,5 +1,5 @@
 {
-  "generatedFromCommit": "b8a37ff2734fa4ce306884f5ffa6d435a8667d43",
+  "generatedFromCommit": "20c560a8f591cce31f09e52cd9367e0f9b306782",
   "counts": {
     "dataFiles": 44,
     "tournaments": 73,
@@ -8,7 +8,7 @@
     "builds": 11,
     "proTricks": 102,
     "creators": 96,
-    "glossaryTerms": 43,
+    "glossaryTerms": 44,
     "glossaryCategories": 6,
     "leaks": 4,
     "valorantSetups": 5,
@@ -41,7 +41,7 @@
     },
     "glossary": {
       "GLOSSARY_CATEGORIES": 6,
-      "GLOSSARY": 43
+      "GLOSSARY": 44
     },
     "leaksData": {
       "LEAKS_DATA": 4
@@ -116,32 +116,32 @@
     "lore-bandle"
   ],
   "dataFiles": {
-    "src/data/buildsData.ts": "c86908a2d013ffd547f1cb89a8152d6704a7a2bb27bc2718771ad6c784cc110a",
+    "src/data/buildsData.ts": "410a84ad6605715c9978f9c8baa15b7e17914aec63c378f7f4d07a768432c411",
     "src/data/cdn.ts": "4214dae8623e3b7aa5881c5c768734984f0639d2740368037786a1a2cd9b6d1e",
-    "src/data/championLiveData.ts": "3804df66be7ed2580c5805fea062f9ca932c536bf160897edaf42136450a141a",
-    "src/data/championLoreData.ts": "cfc435c2e13746410c99861a05e741d6476c9cb18ebb66ada92aa8532037acf0",
+    "src/data/championLiveData.ts": "8d49540187b6462f05f5d030bab48b52976bc066aa5e785f3fea1166d1a5d99b",
+    "src/data/championLoreData.ts": "60e4c1f62bb9b185b2065eaa5b853a2ff3429498e24a4e0a82a1c85fd92bf9a9",
     "src/data/championLoreStories.ts": "02783b5fb06bb82f5b1956238af49a2deb0153ffd833443986380c7ed3e0f731",
-    "src/data/championRelatedCharacters.ts": "a5b22855edeaa80ace5e36edd203b0e18c517a8ce9f8e6659cc9f56345350ce6",
-    "src/data/championStatsData.ts": "3e4c1e55152f07e966eeb441086a647337d22ea7488143c62c731c5f934f4bdd",
+    "src/data/championRelatedCharacters.ts": "b9522e57c936f6181bf7701e473c99f10ef997fb0531617a2d63137c1c62448e",
+    "src/data/championStatsData.ts": "88cebf6da53989b398b4958828ddb338047414f4aaa62b8545ebf5d8c01220e6",
     "src/data/championTricksData.ts": "dfd79109bee80e5cf59553e01de4d74157dc4e4cc6c1d4f1774b499d567806ea",
     "src/data/championTricksExtra.ts": "8f5e1f400db26d24673b948fa656ab8f975a6cba6e6c9dafd671f5c4fe4dda97",
     "src/data/championTricksExtra2.ts": "5a82ddf5e2e7d5c344ee7a8df60c22cdd042fe0262965f2d12a401af46f29cbe",
     "src/data/championVsTips.ts": "a16b666561ba1d1680169b93315a0711dc7895154ff40b83de999f5d042dbf9f",
     "src/data/creatorsData.ts": "94935322cd7c1e937691cbba1c11c6e7061ea24feb3462cfd969f1058f530326",
     "src/data/crestAccent.ts": "5a82b614d3b596b4d93e2099137e0a33be303e0fba1d61e8fc563d98d439c90c",
-    "src/data/glossary.ts": "ebb656986f68e21228c1e0579c264be425b780c5c8f4c2d596d774d255926c8a",
+    "src/data/glossary.ts": "6d1bca452493028d46a91a84a61967549d31f84c811294179bbc65aad095a098",
     "src/data/historicTeams.ts": "66596d51c5b9ae322c4212bba862401be2926e4364f78477391aea8e9092b551",
     "src/data/itemDescriptionsAr.ts": "188ec2ba0f99a0427ff4d05830db0bf0c1731c75980492b0ca6e66b2b398e71a",
-    "src/data/itemProTips.ts": "e06a4f2c43fc7b1ab2078bcbee77a7efb3b34f74103e1166eb28dfab6a58ced1",
+    "src/data/itemProTips.ts": "ca1fd56d43ecebcd1bce1e566a62266989f49819613585097af05e73f4191eb8",
     "src/data/leaksData.ts": "81ce069b4f01317588c87304b96bfe25051344080cfc2dde0e6593d2b4a182e9",
     "src/data/lolPcControlTricks.ts": "87174e3cdce09c9af3758f36226fa96b5bc01ea0bf4742c3bfbf52cc4ffa1047",
     "src/data/lolRunesData.ts": "9fa7983b7c2435e43335779045a9ac9e0ce8db30fd9b71a19da132a5a126eae9",
     "src/data/lolTipsGuideData.ts": "e47d7790f8145520d9881bfc50bf01a350de2489a52f6f7a5c166c9f2982de34",
     "src/data/patchHistoryData.ts": "44fbc44b8f685aa52b7287180557f2d2258e25f9a2f37ec0a4ef308e8b8ae709",
-    "src/data/runeIcons.ts": "00ef64b6c85ef1754a98575b907a53b25e59de6385e48d01e72bce2e570e59ba",
-    "src/data/runeterraArchive.ts": "432f5cfd595f9ca4185488709e5a9f738044ba33dccae64be828c5c634fce881",
-    "src/data/runeterraRegionCopy.ts": "fb1d8b1820aa8b5a4c747bdc25731624cda581acf26a511e6b7d34154ba3309c",
-    "src/data/runeterraRegionDetails.ts": "19c2ddad371f6649f1710253c124963201db44af31d001d5569c17763602765e",
+    "src/data/runeIcons.ts": "f66a8dd0670d9ad53f1786ecb59773a518a0f999f0ff041ede3da01415a68deb",
+    "src/data/runeterraArchive.ts": "26f4c0d11163848149133799f8eb72670449d958bbcd3eda0a266f450f1ce693",
+    "src/data/runeterraRegionCopy.ts": "1b64a3529c99ae2a5911cfb0622155bcd7b7781568a99c6cb07932dcdfaace4e",
+    "src/data/runeterraRegionDetails.ts": "d529d06d2b65b7ec830d2e66d199594788c47a50f4f5c95487c8700d1be6b5d1",
     "src/data/runeterraTimeline.ts": "9a2a7e8ab121bf2d893ee336b5a95600adf4d93baa1128cd9e70ec49b2f8f3a0",
     "src/data/runeterraWorldData.ts": "76960fe1b641c7ebe93ebc6d24d55074237d13f2d6d7894c3fc855714bf57147",
     "src/data/spellsData.ts": "3f110b735aa42e2b971c2b5ad064269001f68a4b591baa4bc5987b3b3236a040",

@@ -8,7 +8,7 @@
  * longer than two characters.
  */
 
-const normalize = (value: string): string =>
+export const normalizeSearch = (value: string): string =>
   value
     .toLowerCase()
     .normalize('NFKD')
@@ -25,10 +25,13 @@ const normalize = (value: string): string =>
 // "ووكونغ" -> "وكونغ": doubled letters are a common spelling difference.
 const squeeze = (value: string) => value.replace(/(.)\1+/gu, '$1');
 
+// Damerau (optimal string alignment): an adjacent-letter swap is one typo,
+// not two, so "Yasou" still finds Yasuo.
 const editDistance = (a: string, b: string): number => {
   if (a === b) return 0;
   if (!a.length) return b.length;
   if (!b.length) return a.length;
+  let prevPrev: number[] = [];
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const row = [i];
@@ -38,16 +41,24 @@ const editDistance = (a: string, b: string): number => {
         row[j - 1] + 1,
         prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
       );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        row[j] = Math.min(row[j], prevPrev[j - 2] + 1);
+      }
     }
+    prevPrev = prev;
     prev = row;
   }
   return prev[b.length];
 };
 
 export const matchesSearch = (haystack: string, rawQuery: string): boolean => {
-  const query = normalize(rawQuery);
-  if (!query) return true;
-  const hay = normalize(haystack);
+  // An empty query is "no filter" for list views, but a query made only of
+  // symbols ("!!!", "%", "_") normalizes to empty too and must match
+  // nothing, not everything.
+  if (!rawQuery.trim()) return true;
+  const query = normalizeSearch(rawQuery);
+  if (!query) return false;
+  const hay = normalizeSearch(haystack);
   if (!hay) return false;
   if (hay.includes(query)) return true;
   // Space-insensitive containment helps multi-word handles ("Mr Zar3a" vs
@@ -91,4 +102,25 @@ export const matchesSearch = (haystack: string, rawQuery: string): boolean => {
         return editDistance(a, b) <= tolerance;
       })
     );
+};
+
+/**
+ * Ranking score for a name against a query: 0 = no match, higher is a
+ * closer match. Exact names must outrank fuzzy neighbours (the agent Miks
+ * over the champion Miss Fortune, the region Ionia over Ionian Boots).
+ */
+export const searchMatchScore = (haystack: string, rawQuery: string): number => {
+  if (!haystack || !rawQuery.trim()) return 0;
+  const query = normalizeSearch(rawQuery);
+  if (!query) return 0;
+  const hay = normalizeSearch(haystack);
+  if (!hay) return 0;
+  if (hay === query) return 100;
+  const hayWords = hay.split(' ');
+  if (hayWords.includes(query)) return 92;
+  if (hay.startsWith(query)) return 85;
+  if (hayWords.some((w) => w.startsWith(query))) return 78;
+  if (hay.includes(query)) return 70;
+  if (squeeze(hay).replace(/ /g, '') === squeeze(query).replace(/ /g, '')) return 68;
+  return matchesSearch(haystack, rawQuery) ? 40 : 0;
 };

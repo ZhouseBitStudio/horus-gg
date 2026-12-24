@@ -1,5 +1,5 @@
 import { getChampionLoreProfile } from '../data/championLoreData';
-import { WR_CHAMPION_STATS } from '../data/championStatsData';
+import { WR_CHAMPION_STATS, getLiveChampionData } from '../data/championStatsData';
 import { CURATED_CHAMPION_TRICKS, findCuratedChampionTrick } from '../data/championTricksData';
 import { EXTRA_CHAMPION_TRICKS } from '../data/championTricksExtra';
 import { EXTRA_CHAMPION_TRICKS_2 } from '../data/championTricksExtra2';
@@ -8,18 +8,25 @@ import { GLOSSARY } from '../data/glossary';
 import { ITEM_PRO_TIPS } from '../data/itemProTips';
 import { LEAKS_DATA } from '../data/leaksData';
 import { PRO_TRICKS } from '../data/buildsData';
-import { PATCH_TIMELINE, getChampionBuildsList } from '../data/patchHistoryData';
+import { PATCH_TIMELINE } from '../data/patchHistoryData';
 import { RUNE_AR_NAMES, RUNE_DESCRIPTIONS, isCurrentLolRune } from '../data/runeIcons';
 import { SUMMONER_SPELLS_INFO } from '../data/spellsData';
 import { TOURNAMENTS_DATA } from '../data/tournamentsData';
 import { CROSSHAIR_PRESETS, VALORANT_ROSTERS, VALORANT_SETUPS, VALORANT_TRICKS } from '../data/valorantData';
 import { CHAMPION_VIDEOS, VALORANT_VIDEOS } from '../data/videoGuidesData';
 import { WILD_RIFT_PROFILES } from '../data/wildRiftAbilities';
-import { WILD_RIFT_ITEMS_DB, getWildRiftBuildsList } from '../data/wildRiftItems';
+import { WILD_RIFT_ITEMS_DB } from '../data/wildRiftItems';
 import type { Lang } from '../types';
 import type { EsportsMatchEntry, LiveTwitchStreamInfo } from '../services/riotApi';
 
 export type CoachGameScope = 'all' | 'wild-rift' | 'lol-pc' | 'valorant';
+
+export interface CoachWrLiveStat {
+  winRate: number;
+  pickRate: number;
+  banRate: number;
+  lane: string;
+}
 
 export interface CoachMatchesSnapshot {
   live: EsportsMatchEntry[];
@@ -52,6 +59,8 @@ const CHAMP_ALIASES: Record<string, string> = {
   moundo: 'DrMundo',
   mundo: 'DrMundo',
   ياسو: 'Yasuo',
+  لوك: 'Locke',
+  نورا: 'Norra',
   يوني: 'Yone',
   زيد: 'Zed',
   ليسين: 'LeeSin',
@@ -310,7 +319,8 @@ export function buildCoachContext(
   lang: Lang,
   matches?: CoachMatchesSnapshot | null,
   historyText?: string,
-  liveStreamStatus?: string
+  liveStreamStatus?: string,
+  wrLiveStats?: Record<string, CoachWrLiveStat> | null
 ): string {
   const fullText = historyText ? `${query} ${historyText}` : query;
   const qLower = fullText.toLowerCase();
@@ -352,16 +362,17 @@ export function buildCoachContext(
   if (asksSiteFeatures) {
     chunks.push(
       '[SOBEK GG SITE PAGES & FEATURES]: ' +
-        'الحيل والنصائح / التريكات: #/lol-pc/tricks (LoL PC) و #/wild-rift/tricks (Wild Rift) | ' +
-        'التجهيزات والأدوات: #/items/lol-pc و #/items/wild-rift | ' +
-        'شجرة الرونز: #/runes | ' +
-        'التعويذ (Summoner Spells): #/lol-pc/spells و #/wild-rift/spells | ' +
-        'التحديثات والباتشات: #/patches | ' +
-        'المباريات والبطولات المباشرة: #/esports/matches | ' +
-        'الفرق: #/esports/teams | ' +
-        'صناع المحتوى والستريمرز Live: #/streamers | ' +
-        'VALORANT: #/valorant | ' +
-        'آخر بطل نزل في LoL PC: Zaahen (#/lol-pc/all/Zaahen).'
+        'الحيل والنصائح / التريكات: /lol-pc/tricks (LoL PC) و /wild-rift/tricks (Wild Rift) | ' +
+        'التجهيزات والأدوات: /items/lol-pc و /items/wild-rift | ' +
+        'شجرة الرونز: /lol-pc/runes | ' +
+        'التعويذ (Summoner Spells): /lol-pc/spells و /wild-rift/spells | ' +
+        'التحديثات والباتشات: /lol-pc/patches | ' +
+        'المباريات: /esports/matches/all | البطولات: /esports/tournaments/all | ' +
+        'الفرق: /esports/teams/all | ' +
+        'صناع المحتوى والستريمرز Live: /streamers/all | ' +
+        'قصص رونتيرا: /lore | ' +
+        'VALORANT: /valorant (30 agents, 21 weapons, 25 maps) | ' +
+        'آخر بطل نزل في LoL PC: Locke (/lol-pc/all/Locke).'
     );
   }
 
@@ -385,7 +396,7 @@ export function buildCoachContext(
           `[LIVE MATCHES NOW (${liveMatches.length})]: ` +
             liveMatches
               .slice(0, 4)
-              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 && m.score2 ? `${m.score1}-${m.score2}` : 'LIVE'}) - ${m.event} [${m.game}]`)
+              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 !== undefined && m.score2 !== undefined ? `${m.score1}-${m.score2}` : 'LIVE'}) - ${m.event} [${m.game}]`)
               .join(' | ')
         );
       } else {
@@ -413,7 +424,7 @@ export function buildCoachContext(
           `[RECENT RESULTS]: ` +
             resultMatches
               .slice(0, 4)
-              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 && m.score2 ? `${m.score1}-${m.score2}` : 'Final'}) - ${m.event}`)
+              .map((m) => `${m.team1} vs ${m.team2} (${m.score1 !== undefined && m.score2 !== undefined && !(m.score1 === '0' && m.score2 === '0') ? `${m.score1}-${m.score2}` : 'Final, score not reported'}) - ${m.event}`)
               .join(' | ')
         );
       }
@@ -454,11 +465,83 @@ export function buildCoachContext(
   }
 
   for (const champId of [...matchedChamps].slice(0, 3)) {
-    const stat = WR_CHAMPION_STATS[champId];
-    if (stat && (game === 'wild-rift' || game === 'all')) {
+    // Norra exists in Wild Rift stats data but has NO champion page or
+    // build on the site. Say exactly that; never invent a page/build.
+    if (champId === 'Norra') {
       chunks.push(
-        `[Wild Rift Stats: ${champId}] Lane: ${stat.lane} | WinRate: ${stat.winRate}% | PickRate: ${stat.pickRate}% | BanRate: ${stat.banRate}%`
+        '[Norra — NO SITE PAGE]: Norra is a Wild Rift champion, but SOBEK GG has no Norra champion page and no Norra build yet (Wild Rift lists 143 champion pages). Do not claim a page, build, win rate or link for her; point to /wild-rift/all instead.'
       );
+      continue;
+    }
+    const stat = WR_CHAMPION_STATS[champId];
+    const lolLive = getLiveChampionData(champId, 'lol-pc');
+    const wrLive = getLiveChampionData(champId, 'wild-rift');
+    const pages: string[] = [];
+    if (lolLive) pages.push(`LoL PC page: /lol-pc/all/${champId}`);
+    if (wrLive || WILD_RIFT_PROFILES[champId]) pages.push(`Wild Rift page: /wild-rift/all/${champId}`);
+    if (lolLive) pages.push(`Story page: /lore/champion/${champId}`);
+    if (pages.length > 0) chunks.push(`[Site Pages: ${champId}] ${pages.join(' | ')}`);
+
+    // Numbers are game-locked and come from the same data the champion
+    // pages render. LoL PC: live champion data (win rate/tier/counters).
+    if (lolLive && game !== 'wild-rift' && game !== 'valorant') {
+      const counters = (lolLive.counteredBy || [])
+        .filter((c) => c.wr != null)
+        .map((c) => `${c.id} ${c.wr}%`)
+        .join(', ');
+      const strong = (lolLive.strongAgainst || [])
+        .filter((c) => c.wr != null)
+        .map((c) => `${c.id} ${c.wr}%`)
+        .join(', ');
+      chunks.push(
+        `[LoL PC Stats: ${champId}]` +
+          (lolLive.winRate != null ? ` WinRate: ${lolLive.winRate}%` : '') +
+          (lolLive.tier ? ` | Tier: ${lolLive.tier}` : '') +
+          (lolLive.rank != null ? ` | Rank: ${lolLive.rank}` : '') +
+          (counters ? ` | Hardest counters (win rate vs them): ${counters}` : '') +
+          (strong ? ` | Strong against: ${strong}` : '') +
+          ' — LoL PC ONLY, never present these as Wild Rift numbers.'
+      );
+      if (lolLive.items?.length) {
+        chunks.push(
+          `[LoL PC Build: ${champId}] Items: ${lolLive.items.map((i) => i.name).join(', ')}` +
+            (lolLive.boots?.name ? ` | Boots: ${lolLive.boots.name}` : '') +
+            (lolLive.keystone ? ` | Keystone: ${lolLive.keystone}` : '') +
+            (lolLive.runes?.length ? ` | Runes: ${lolLive.runes.join(', ')}` : '') +
+            (lolLive.skillPriority ? ` | Skill order: ${lolLive.skillPriority}` : '')
+        );
+      }
+    }
+    // Wild Rift numbers only from the live stats the Wild Rift pages show
+    // (bootstrap championStats). The static WR_CHAMPION_STATS snapshot is
+    // stale versus the pages, so its numbers are never quoted; without
+    // live stats the coach must refuse the exact number.
+    if ((wrLive || WILD_RIFT_PROFILES[champId]) && game !== 'lol-pc' && game !== 'valorant') {
+      const liveStat = wrLiveStats?.[champId];
+      if (liveStat && Number.isFinite(liveStat.winRate)) {
+        chunks.push(
+          `[Wild Rift Stats: ${champId}] Lane: ${liveStat.lane} | WinRate: ${liveStat.winRate}% | PickRate: ${liveStat.pickRate}% | BanRate: ${liveStat.banRate}% — Wild Rift ONLY, never present these as LoL PC numbers.`
+        );
+      } else {
+        chunks.push(
+          `[Wild Rift Stats: ${champId}] Lane: ${stat?.lane || 'see page'}. Exact current Wild Rift win/pick/ban rates are NOT in this context: do not state or estimate them; point to /wild-rift/all/${champId}.`
+        );
+      }
+      const wrCounters = (wrLive?.counteredBy || [])
+        .filter((c) => c.wr != null)
+        .map((c) => `${c.id} ${c.wr}%`)
+        .join(', ');
+      if (wrCounters) {
+        chunks.push(`[Wild Rift Counters: ${champId}] Hardest matchups (win rate vs them): ${wrCounters}`);
+      }
+      if (wrLive?.items?.length) {
+        chunks.push(
+          `[Wild Rift Build: ${champId}] Items: ${wrLive.items.map((i) => i.name).join(', ')}` +
+            (wrLive.boots?.name ? ` | Boots: ${wrLive.boots.name}` : '') +
+            (wrLive.keystone ? ` | Keystone: ${wrLive.keystone}` : '') +
+            (wrLive.runes?.length ? ` | Runes: ${wrLive.runes.join(', ')}` : '')
+        );
+      }
     }
     const trickEntry = findCuratedChampionTrick(champId);
     if (trickEntry && game !== 'valorant') {
@@ -474,28 +557,10 @@ export function buildCoachContext(
       chunks.push(`[Wild Rift Abilities: ${champId}] ${abSummary}`);
     }
     const lore = getChampionLoreProfile(champId, [stat?.lane || 'Fighter'], champId);
-    if (lore) {
+    if (lore && lolLive) {
       chunks.push(
-        `[Lore: ${champId}] Region: ${lang === 'ar' ? lore.region.nameAr : lore.region.nameEn} | ${lang === 'ar' ? lore.summaryAr : lore.summaryEn}`
+        `[Lore: ${champId}] Region: ${lang === 'ar' ? lore.region.nameAr : lore.region.nameEn} | ${lang === 'ar' ? lore.summaryAr : lore.summaryEn} | Story page: /lore/champion/${champId}`
       );
-    }
-    if (game === 'wild-rift' || game === 'all') {
-      const wrBuilds = getWildRiftBuildsList([stat?.lane || 'Fighter'], champId);
-      if (wrBuilds.length > 0) {
-        const b = wrBuilds[0];
-        chunks.push(
-          `[Wild Rift Build: ${champId}] Items: ${b.items.map((i) => i.name).join(', ')} | Keystone: ${b.keystone}`
-        );
-      }
-    }
-    if (game === 'lol-pc' || game === 'all') {
-      const lolBuilds = getChampionBuildsList([stat?.lane || 'Fighter'], champId);
-      if (lolBuilds.length > 0) {
-        const b = lolBuilds[0];
-        chunks.push(
-          `[LoL PC Build: ${champId}] Items: ${b.items.map((i) => i.name).join(', ')} | Keystone: ${b.keystone}`
-        );
-      }
     }
     const champVid = CHAMPION_VIDEOS[champId];
     // CHAMPION_VIDEOS are LoL PC guides; do not offer them as Wild Rift ones.
@@ -538,7 +603,8 @@ export function buildCoachContext(
       (/فارس|fares/.test(qLower) && c.id === 'creator-faresgaming') ||
       (/شيكو|sheko/.test(qLower) && c.id === 'creator-shekottv') ||
       (/بانا|bana/.test(qLower) && c.id === 'creator-banaplayzz');
-    const tokenMatch = tokens.some((t) => t.length >= 3 && cHay.includes(t));
+    const nameHay = `${c.name} ${c.nameAr || ''} ${c.handle || ''}`.toLowerCase();
+    const tokenMatch = tokens.some((t) => t.length >= 4 && nameHay.includes(t));
 
     const include =
       isExactNameMatch ||
@@ -550,7 +616,7 @@ export function buildCoachContext(
           (isEgyptianMatch && c.kind === 'team')));
     if (include) {
       const g = c.games[0] || 'lol-pc';
-      const siteRoute = c.kind === 'team' ? `/esports/teams/${g}` : `/streamers/${g}/${c.id}`;
+      const siteRoute = c.kind === 'team' ? `/esports/teams/${g}/profile/${c.id}` : `/streamers/${g}/${c.id}`;
       const mainLinks = c.platforms.slice(0, 2).map((p) => `${p.platform}: ${p.url}`).join(' | ');
       const aliasHint =
         c.id === 'creator-mrzar3a' && /زلزال|zelzal/.test(qLower)
@@ -615,7 +681,7 @@ export function buildCoachContext(
     .slice(0, 3)
     .forEach(({ t }) => {
       chunks.push(
-        `[Tournament (${t.game}): ${lang === 'ar' ? t.nameAr : t.nameEn} (${t.year})] SitePage: /esports/tournaments/${t.game} | Winner: ${t.winner || 'TBD'} | Runner-up: ${t.runnerUp || '-'} | Score: ${t.score || '-'} | Status: ${t.status || 'complete'}${t.notesAr && lang === 'ar' ? ` | ${t.notesAr}` : t.notesEn ? ` | ${t.notesEn}` : ''}`
+        `[Tournament (${t.game}): ${lang === 'ar' ? t.nameAr : t.nameEn} (${t.year})] SitePage: /esports/tournaments/${t.game}/${t.id} | Winner: ${t.winner || 'TBD'} | Runner-up: ${t.runnerUp || '-'} | Score: ${t.score || '-'} | Status: ${t.status || 'complete'}${t.notesAr && lang === 'ar' ? ` | ${t.notesAr}` : t.notesEn ? ` | ${t.notesEn}` : ''}`
       );
     });
 
@@ -632,7 +698,9 @@ export function buildCoachContext(
     if (
       itemQuery.includes(nameLower) ||
       (item.nameAr && (fullText.includes(item.nameAr) || itemArTokens.some((t) => item.nameAr.includes(t)))) ||
-      itemLatinTokens.some((t) => t.length >= 4 && (nameLower.includes(t) || idNorm.includes(t)))
+      itemLatinTokens.some(
+        (t) => t.length >= 4 && (nameLower.split(/[^a-z0-9]+/).includes(t) || idNorm === t)
+      )
     ) {
       const stats = (lang === 'ar' ? item.statsAr : item.statsEn).slice(0, 3).join(', ');
       const passive = lang === 'ar' ? item.passiveAr : item.passiveEn;
@@ -704,6 +772,42 @@ export function buildCoachContext(
   }
 
   if (game === 'valorant' || game === 'all') {
+    const asksValorantCounts =
+      /كام|عدد|how many|count|agents|عملاء|أسلحة|اسلحة|weapons|خرائط|maps/i.test(qLower) &&
+      (game === 'valorant' || /valorant|فالورانت/i.test(qLower));
+    if (asksValorantCounts) {
+      chunks.push(
+        '[VALORANT COUNTS ON SOBEK GG]: 30 agents (/valorant/agents), 21 weapons (/valorant/weapons), 25 maps (/valorant/maps). These are the exact counts; do not state any other number.'
+      );
+    }
+    const VALORANT_AGENT_SLUGS = [
+      'astra', 'breach', 'brimstone', 'chamber', 'clove', 'cypher', 'deadlock', 'fade',
+      'gekko', 'harbor', 'hush', 'iso', 'jett', 'kay-o', 'killjoy', 'miks', 'neon', 'omen',
+      'phoenix', 'raze', 'reyna', 'sage', 'skye', 'sova', 'tejo', 'veto', 'viper', 'vyse',
+      'waylay', 'yoru',
+    ];
+    for (const slug of VALORANT_AGENT_SLUGS) {
+      const display = slug === 'kay-o' ? 'KAY/O' : slug.charAt(0).toUpperCase() + slug.slice(1);
+      if (qLower.includes(slug) || qLower.includes(display.toLowerCase())) {
+        const hasSetup = VALORANT_SETUPS.some((setup) => setup.agent.toLowerCase() === display.toLowerCase());
+        chunks.push(
+          `[VALORANT Agent Page: ${display}] ${display} HAS a page on SOBEK GG: /valorant/agents/${slug}` +
+            (hasSetup ? '.' : '. No setup/loadout data for this agent is in this context: do not invent a loadout, tier or lineups for them.')
+        );
+      }
+    }
+    const VALORANT_WEAPON_NAMES = [
+      'Classic', 'Shorty', 'Frenzy', 'Ghost', 'Sheriff', 'Bandit', 'Stinger', 'Spectre',
+      'Bucky', 'Judge', 'Bulldog', 'Guardian', 'Phantom', 'Vandal', 'Marshal', 'Outlaw',
+      'Operator', 'Ares', 'Odin',
+    ];
+    for (const weapon of VALORANT_WEAPON_NAMES) {
+      if (containsPhrase(tokens, weapon)) {
+        chunks.push(
+          `[VALORANT Weapon Page: ${weapon}] ${weapon} HAS a page on SOBEK GG: /valorant/weapons/${weapon}. Exact price/damage numbers are not in this context: do not state or estimate them; point to the weapon page.`
+        );
+      }
+    }
     const valAgentMap: Record<string, string> = {
       جيت: 'Jett', رينا: 'Reyna', أومين: 'Omen', اومين: 'Omen', سوفا: 'Sova', سايج: 'Sage',
       سايفر: 'Cypher', كيلجوي: 'Killjoy', فايبر: 'Viper', ريز: 'Raze', بريتش: 'Breach',
@@ -721,7 +825,7 @@ export function buildCoachContext(
           .map((l) => `${l.map} (${l.site} - ${l.side}): ${lang === 'ar' ? l.titleAr : l.titleEn} — ${lang === 'ar' ? l.descriptionAr : l.descriptionEn}`)
           .join(' | ');
         chunks.push(
-          `[VALORANT Agent Setup: ${setup.agent} (${setup.role}, Tier ${setup.tier})] BestMaps: ${setup.bestMaps.join(', ')} | Loadout: ${setup.weaponLoadout.fullBuy} | Lineups: ${lineupsText} | SitePage: /valorant`
+          `[VALORANT Agent Setup: ${setup.agent} (${setup.role}, Tier ${setup.tier})] BestMaps: ${setup.bestMaps.join(', ')} | Loadout: ${setup.weaponLoadout.fullBuy} | Lineups: ${lineupsText} | SitePage: /valorant/agents/${setup.agent.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
         );
         const valVid = VALORANT_VIDEOS[setup.agent];
         if (valVid) {
@@ -738,12 +842,18 @@ export function buildCoachContext(
       }
     }
     const valorantIntent = game === 'valorant' || qLower.includes('valorant') || query.includes('فالورانت');
+    let valTrickCount = 0;
     for (const tr of VALORANT_TRICKS) {
+      if (valTrickCount >= 2) break;
       const hay = `${tr.titleAr} ${tr.titleEn} ${tr.categoryAr} ${tr.categoryEn}`.toLowerCase();
-      if (valorantIntent && (tokens.some((t) => t.length >= 4 && coreQuery.includes(t) && hay.includes(t)) || qLower.includes('valorant') || query.includes('فالورانت'))) {
+      const trickTokens = coreLatinTokens.concat(coreArTokens).filter(
+        (t) => t.length >= 4 && !['valorant', 'فالورانت'].includes(t)
+      );
+      if (valorantIntent && trickTokens.some((t) => hay.includes(t))) {
         chunks.push(
           `[VALORANT Trick: ${lang === 'ar' ? tr.titleAr : tr.titleEn}] ${(lang === 'ar' ? tr.stepsAr : tr.stepsEn).join(' ')}`
         );
+        valTrickCount++;
       }
     }
     if (/crosshair|كروس|كروسهير|تصويب|إيم|aim/i.test(qLower)) {
@@ -765,9 +875,8 @@ export function buildCoachContext(
   // 7. Glossary & Patches
   for (const g of GLOSSARY) {
     if (
-      coreQuery.includes(g.term.toLowerCase()) ||
-      (g.ar && query.includes(g.ar)) ||
-      tokens.some((t) => t.length >= 4 && coreQuery.includes(t) && g.term.toLowerCase().includes(t))
+      containsPhrase(tokens, g.term) ||
+      (g.ar && query.includes(g.ar))
     ) {
       chunks.push(`[Term: ${g.term}${g.ar ? ` / ${g.ar}` : ''}] ${g.short}`);
     }

@@ -81,7 +81,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             }`}
           >
             <Swords className="w-4 h-4" style={{ color: accent }} />
-            <span>{lang !== 'en' ? `التجهيزات (${builds.length})` : `Builds (${builds.length})`}</span>
+            <span>{builds.length ? (lang !== 'en' ? `التجهيزات (${builds.length})` : `Builds (${builds.length})`) : (lang !== 'en' ? 'التجهيزات' : 'Builds')}</span>
           </button>
           <button
             onClick={() => setSubTab('tricks')}
@@ -90,7 +90,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
             }`}
           >
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>{lang !== 'en' ? `تريكات وميكانيكس (${gameTricks.length})` : `Tricks (${gameTricks.length})`}</span>
+            <span>{gameTricks.length ? (lang !== 'en' ? `تريكات وميكانيكس (${gameTricks.length})` : `Tricks (${gameTricks.length})`) : (lang !== 'en' ? 'تريكات وميكانيكس' : 'Tricks')}</span>
           </button>
         </div>
       </div>
@@ -105,7 +105,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                 <button
                   key={l.id}
                   onClick={() => setLane(l.id)}
-                  className={`px-3.5 py-1.5 text-xs font-bold border whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 min-h-[40px] text-xs font-bold border whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? 'text-white bg-white/10 border-white/30'
                       : 'text-slate-400 bg-[#0e1420] border-white/10 hover:text-white'
@@ -294,7 +294,7 @@ export const MobaBuildsView: React.FC<MobaBuildsViewProps> = ({
                                   className="w-10 h-10 border border-white/20 bg-[#080b12]"
                                 />
                               )}
-                              <span className="text-[10px] text-slate-300 mt-1 leading-tight">
+                              <span className="text-[10px] text-slate-300 mt-1 leading-tight break-words max-w-full">
                                 {lang !== 'en' ? item.nameAr : item.name}
                               </span>
                             </div>

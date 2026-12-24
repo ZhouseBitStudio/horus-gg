@@ -46,7 +46,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
     nameEn: 'Freljord',
     color: '#0284c7',
     descAr: 'أرض الجليد الأبدي والقبائل المحاربة وأرواح الشمال الأسطورية.',
-    descEn: 'Harsh frozen tundra ruled by warring tribes and ancient demigods.',
+    descEn: 'Harsh frozen tundra ruled by warring tribes and ancient northern spirits.',
   },
   piltover: {
     id: 'piltover',
@@ -73,7 +73,7 @@ export const RUNETERRA_REGIONS: Record<string, RuneterraRegionMeta> = {
     nameEn: 'Shurima',
     color: '#d97706',
     descAr: 'إمبراطورية الصحراء القديمة ومهد الصاعدين وقرص الشمس.',
-    descEn: 'Ancient desert empire of the Sun Disc and Ascended god-warriors.',
+    descEn: 'Ancient desert empire of the Sun Disc and the Ascended.',
   },
   void: {
     id: 'void',
@@ -292,7 +292,7 @@ const CHAMP_CONNECTIONS: Record<string, { allies: string[]; rivals: string[]; re
   },
   Vi: {
     allies: ['Caitlyn', 'Ekko'],
-    rivals: ['Jinx', 'Urgot', 'Sevika'],
+    rivals: ['Jinx', 'Urgot'],
     summaryAr: 'شرطية بيلتوفر السابقة من شوارع زون، تضرب بقفازيها الـ هيكستك لحماية المدينة وإيقاف جينكس.',
     summaryEn: 'Former Zaunite street tough turned Piltover Enforcer wielding massive Hextech gauntlets.',
     relationshipsAr: 'جينكس أخت في الصغرى؛ تحاول في إيقافها من غير أن تتخلى عن أمل استعادتها. كايتلين شريكتها في عملها كحامية لبيلتوفر، وعلاقتهما مبنية على الثقة رغم اختلاف خلفيتيهما. إيكو يعرف في من أيام شوارع زون، لكن واجبه في حماية المدينة يضعه في مواجهة جينكس.',

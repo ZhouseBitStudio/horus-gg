@@ -588,7 +588,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         className="fixed top-0 inset-x-0 z-40 border-b"
         style={{ backgroundColor: 'var(--header-bg)', borderColor: 'var(--border-subtle)' }}
       >
-        <div className="page-wrap h-14 flex items-center justify-between gap-3">
+        <div className="page-wrap h-14 flex items-center justify-between gap-2 xl:gap-3">
           {/* Start Cluster: Menu + Brand */}
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -633,7 +633,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           {/* Desktop Navigation — Tabs with crisp BrandMark & Horus Icons */}
           <nav
             aria-label={lang !== 'en' ? 'التنقل الرئيسي' : 'Main Navigation'}
-            className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1 min-w-0"
+            className="hidden lg:flex items-center h-full gap-0.5 xl:gap-1 min-w-0 overflow-hidden"
           >
             {primaryNavItems.map((item) => {
               const active = activeSection === item.id;
@@ -647,7 +647,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     setCoachFullPage(false);
                     onSelectSection(item.id);
                   }}
-                  className={`${item.id === 'esports' ? 'hidden xl:inline-flex' : 'inline-flex'} relative h-full px-2.5 xl:px-3 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 border-b-2`}
+                  className={`${item.id === 'esports' ? 'hidden 2xl:inline-flex' : 'inline-flex'} relative h-full px-2 2xl:px-2.5 items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 border-b-2`}
                   style={{
                     borderColor: active && !(showCoachModal && coachFullPage) ? 'var(--brand-gold)' : 'transparent',
                     color: active && !(showCoachModal && coachFullPage) ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -765,22 +765,6 @@ export const AppShell: React.FC<AppShellProps> = ({
                 BETA
               </span>
             </button>
-            {!isAppInstalled && (deferredInstallPrompt || isIosSafari) && (
-              <button
-                type="button"
-                onClick={handleInstallApp}
-                aria-label={lang !== 'en' ? 'تثبيت التطبيق' : 'Install App'}
-                className="hidden sm:inline-flex h-9 px-2.5 rounded-md items-center gap-1.5 text-xs font-bold cursor-pointer transition-colors border hover:bg-white/10 shrink-0"
-                style={{
-                  borderColor: 'var(--border-strong)',
-                  color: 'var(--text-primary)',
-                  backgroundColor: 'var(--bg-elevated)',
-                }}
-              >
-                <Download className="w-3.5 h-3.5 shrink-0 text-[var(--brand-gold)]" />
-                <span className="hidden xl:inline">{lang !== 'en' ? 'تثبيت' : 'Install'}</span>
-              </button>
-            )}
             <div className="relative group hidden sm:inline-flex shrink-0">
               <button
                 type="button"
@@ -971,8 +955,17 @@ export const AppShell: React.FC<AppShellProps> = ({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    aria-label={lang !== 'en' ? 'ابحث عن بطل أو عميل أو أداة أو صانع محتوى أو بطولة' : 'Search champion, agent, item, creator, or tournament'}
-                    placeholder={lang === 'ar' ? 'ابحث عن بطل أو عميل أو أداة أو صانع محتوى أو بطولة...' : 'Search champion, agent, item, creator, or tournament...'}
+                    onKeyDown={(e) => {
+                      // Explicit Enter: go to the full results page even
+                      // when no suggestion is showing.
+                      if (e.key === 'Enter' && searchQuery.trim() && onSubmitSearch) {
+                        e.preventDefault();
+                        onSubmitSearch(searchQuery.trim());
+                        setMobileMenuOpen(false);
+                      }
+                    }}
+                    aria-label={lang !== 'en' ? 'ابحث عن بطل أو قصة أو عميل أو سلاح أو أداة أو بطولة' : 'Search champion, story, agent, weapon, item, or tournament'}
+                    placeholder={lang === 'ar' ? 'ابحث عن بطل أو قصة أو عميل أو سلاح أو أداة أو بطولة...' : 'Search champion, story, agent, weapon, item, or tournament...'}
                     className="w-full min-h-[44px] text-sm py-2.5 ps-10 pe-3.5 rounded-lg border outline-none"
                     style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
                   />
@@ -1929,7 +1922,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       )}
 
-      {!fabHidden && !showCoachModal && showHorusTip && horusTipText && (() => {
+      {!fabHidden && !showCoachModal && !audioPlayerOpen && showHorusTip && horusTipText && (() => {
         const vw = typeof window !== 'undefined' ? window.innerWidth : 1024;
         const vh = typeof window !== 'undefined' ? window.innerHeight : 768;
         const safeFabY = audioPlayerOpen
@@ -1966,7 +1959,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 type="button"
                 onClick={() => setShowHorusTip(false)}
                 aria-label="Close tip"
-                className="text-zinc-400 hover:text-white cursor-pointer shrink-0 leading-none text-sm"
+                className="text-zinc-400 hover:text-white cursor-pointer shrink-0 leading-none text-sm min-w-9 min-h-9 -m-1.5 flex items-center justify-center"
               >
                 ×
               </button>
